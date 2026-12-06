@@ -125,6 +125,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/approve-learning-adjustments
+  label: Approving changes to how members learn
+  description: Approve or decline proposed changes to a member's learning approach and read the findings they rest on.
+  described: true
+  permissions:
+  - tech:permission/learning-effectiveness-review/approve-adjustment
+  - tech:permission/learning-effectiveness-review/read-progress-finding
+  basis: contributes
+  roles:
+  - tech:role/talent-pathway-steward
 - id: tech:access/assess-a-persons-capabilities
   label: Assess a person's capabilities
   description: Check that a person can be assessed, record prepared evidence, record the assessment and read it.
@@ -202,6 +212,19 @@ access_capabilities:
   roles:
   - tech:role/component-maintainer
   - tech:role/reference-architect
+- id: tech:access/check-member-progress
+  label: Checking a member's progress against the plan
+  description: Read a member's learning and evidence of growth, prepare and judge the comparison with the plan, record the progress finding and propose adjustments.
+  described: true
+  permissions:
+  - tech:permission/experiment-based-learning/read-learning
+  - tech:permission/learning-effectiveness-review/check-progress-against-plan
+  - tech:permission/learning-effectiveness-review/record-progress-finding
+  - tech:permission/learning-effectiveness-review/propose-adjustment
+  - tech:permission/learning-effectiveness-review/read-progress-finding
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor
 - id: tech:access/checking-a-members-tmlu-status
   label: Checking a member's TMLU status
   description: Learning that a member has a current TMLU, or no longer has one, for planning work, preparing the team's agreement or adjusting membership; never the content.
@@ -429,18 +452,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator
-- id: tech:access/experiment-based-learning
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/experiment-based-learning/list-fitting-experiments
-  - tech:permission/experiment-based-learning/record-learning-experiment
-  - tech:permission/experiment-based-learning/record-evidence-of-growth
-  - tech:permission/experiment-based-learning/read-learning
-  basis: owned_by
-  roles:
-  - tech:role/mentor
 - id: tech:access/facilitate-the-teams-side-of-allocation-and-tmlus
   label: Facilitate the team's side of allocations and TMLU negotiations
   description: See the allocation, its load and gaps, and whether a member's TMLU negotiation is open or concluded, to facilitate the team's consensus on an allocation and the team's side of a negotiation. No change to either.
@@ -518,10 +529,31 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/membership-coordinator
-- id: tech:access/incident-practice-guidance
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/incident-practice-contribution
+  label: Contributing to incident practices
+  description: Help draft incident practices from the detection and diagnostic tooling side, and see what is on offer; offering a practice is not included.
+  described: true
+  permissions:
+  - tech:permission/incident-practice-guidance/propose-incident-practice
+  - tech:permission/incident-practice-guidance/list-incident-practices
+  basis: contributes
+  roles:
+  - tech:role/observability-tooling-engineer
+- id: tech:access/incident-practice-reading
+  label: Reading offered incident practices
+  description: See the incident handling and post-incident review practices offered to Product Teams, for use in a team's own incident handling, runbooks and reviews.
+  described: true
+  permissions:
+  - tech:permission/incident-practice-guidance/list-incident-practices
+  basis: cross-team-caller
+  roles:
+  - pt:role/site-reliability-engineer
+  - pt:role/incident-coordinator
+  - pt:role/delivery-engineer
+- id: tech:access/incident-practice-stewardship
+  label: Looking after incident practices
+  description: Draft incident handling and post-incident review practices, decide which are offered to Product Teams, and see what is on offer.
+  described: true
   permissions:
   - tech:permission/incident-practice-guidance/propose-incident-practice
   - tech:permission/incident-practice-guidance/publish-incident-practice
@@ -530,6 +562,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/reliability-practice-engineer
+- id: tech:access/judged-trial-reading
+  label: See judged transfer trials
+  description: See how a migration method has been tried, for documenting portability patterns for other teams.
+  described: true
+  permissions:
+  - tech:permission/technology-transfer-experiments/read-judged-trial
+  basis: contributes
+  roles:
+  - tech:role/innovation-disseminator
 - id: tech:access/keep-the-recommendation-and-adoption-register
   label: Keep the recommendation and adoption register
   description: 'Keeping the one register true: entering recommendations and adoptions, finding the teams that adopted an item, and disposing of entries under the retention rules.'
@@ -555,19 +596,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
-- id: tech:access/learning-effectiveness-review
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/learning-effectiveness-review/check-progress-against-plan
-  - tech:permission/learning-effectiveness-review/record-progress-finding
-  - tech:permission/learning-effectiveness-review/propose-adjustment
-  - tech:permission/learning-effectiveness-review/approve-adjustment
-  - tech:permission/learning-effectiveness-review/read-progress-finding
-  basis: owned_by
-  roles:
-  - tech:role/capability-assessor
 - id: tech:access/licence-record-keeping
   label: Keep licence records
   description: Keep the approved licence assessments behind recommended components, show them on request and dispose of them under the retention rules.
@@ -743,6 +771,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/mentor-learning-on-experiments
+  label: Mentoring a member on experiments
+  description: Choose experiments that fit a member's plan, record the member's learning on them, and give evidence of the member's growth.
+  described: true
+  permissions:
+  - tech:permission/experiment-based-learning/list-fitting-experiments
+  - tech:permission/experiment-based-learning/record-learning-experiment
+  - tech:permission/experiment-based-learning/record-evidence-of-growth
+  - tech:permission/experiment-based-learning/read-learning
+  - tech:permission/learning-effectiveness-review/propose-adjustment
+  - tech:permission/learning-effectiveness-review/read-progress-finding
+  basis: owned_by
+  roles:
+  - tech:role/mentor
 - id: tech:access/migration-method-reading
   label: Reading migration methods
   description: Reading recorded migration methods to check ontology survival or to apply a method in a product.
@@ -923,10 +965,29 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
-- id: tech:access/portability-pattern-capture
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/portability-pattern-drafting
+  label: Draft and document portability patterns
+  description: Draft portability patterns for the Portability method steward's approval and see approved ones, to document them for other teams.
+  described: true
+  permissions:
+  - tech:permission/portability-pattern-capture/propose-portability-pattern
+  - tech:permission/portability-pattern-capture/read-portability-pattern
+  basis: contributes
+  roles:
+  - tech:role/innovation-disseminator
+- id: tech:access/portability-pattern-reading-for-reference-architectures
+  label: Use portability patterns in reference architectures
+  description: See approved portability patterns and the transfer records behind them, to decide whether reference architectures use them. The Reference architect is named with the capability in tech:journey/migration-method-development, stage 5, not in the graph's edges.
+  described: true
+  permissions:
+  - tech:permission/portability-pattern-capture/read-portability-pattern
+  basis: contributes
+  roles:
+  - tech:role/reference-architect
+- id: tech:access/portability-pattern-stewardship
+  label: Steward portability patterns
+  description: Draft portability patterns from transfer records, approve or decline them, and see the approved patterns.
+  described: true
   permissions:
   - tech:permission/portability-pattern-capture/propose-portability-pattern
   - tech:permission/portability-pattern-capture/approve-portability-pattern
@@ -1211,6 +1272,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/capability-assessor
+- id: tech:access/see-members-learning-on-experiments
+  label: Seeing who learns on an experiment
+  description: See which members are learning on an experiment the researcher runs. Proposed; whether the researcher may see it is open.
+  described: true
+  permissions:
+  - tech:permission/experiment-based-learning/read-learning
+  basis: cross-team-caller
+  roles:
+  - tech:role/technology-researcher
 - id: tech:access/see-own-pairings
   label: See own mentor pairings
   description: A Mentor reads the pairings the Mentor is part of.
@@ -1284,10 +1354,19 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/billing-operations-specialist
-- id: tech:access/standards-exception-advice
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/standards-exception-advice-reading
+  label: Reading the Technical Team's exception advice
+  description: Read the Technical Team's advice on a team's requested exception before deciding the request in Standards.
+  described: true
+  permissions:
+  - tech:permission/standards-exception-advice/read-exception-advice
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/standards-steward
+- id: tech:access/standards-exception-advising
+  label: Advising Standards on exception requests
+  description: Analyse the technical effect of a team's requested exception to an approved standard, give the Technical Team's advice to Standards and look back at advice given when a standard is revised.
+  described: true
   permissions:
   - tech:permission/standards-exception-advice/check-exception-effect
   - tech:permission/standards-exception-advice/issue-exception-advice
@@ -1295,6 +1374,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/standards-proposer
+- id: tech:access/standards-exception-architectural-assessment
+  label: Assessing the architectural effect of an exception
+  description: Help prepare the analysis of what a requested exception would change architecturally, and read the advice given.
+  described: true
+  permissions:
+  - tech:permission/standards-exception-advice/check-exception-effect
+  - tech:permission/standards-exception-advice/read-exception-advice
+  basis: contributes
+  roles:
+  - tech:role/reference-architect
 - id: tech:access/steward-tmlu-negotiations
   label: Steward TMLU negotiations
   description: Record that a member's TMLU negotiation with the team has been opened or has concluded, and see its status. Never the content of a TMLU outside the team's own records; no AI agent.
@@ -1307,9 +1396,9 @@ access_capabilities:
   roles:
   - tech:role/tmlu-steward
 - id: tech:access/team-decision-record-keeping
-  label: TODO
-  description: TODO
-  described: false
+  label: Keeping the team's decision record
+  description: Record the Technical Team's consensus decisions, review entries afterwards, find and read them, and carry out holds and disposal on the record.
+  described: true
   permissions:
   - tech:permission/team-decision-record-keeping/record-team-decision
   - tech:permission/team-decision-record-keeping/list-team-decisions
@@ -1319,6 +1408,27 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator
+- id: tech:access/team-decision-record-reading
+  label: Finding the team's decisions for planning
+  description: Find and read the Technical Team's recorded decisions to carry them out in the team's work plan.
+  described: true
+  permissions:
+  - tech:permission/team-decision-record-keeping/list-team-decisions
+  - tech:permission/team-decision-record-keeping/read-team-decision
+  basis: contributes
+  roles:
+  - tech:role/work-coordinator
+- id: tech:access/team-decision-record-retention
+  label: Carrying out holds and disposal on the team's decision record
+  description: Identify the decision records a legal hold or the retention schedule affects, record the hold, and dispose of records when allowed, alongside the team's TMLU records.
+  described: true
+  permissions:
+  - tech:permission/team-decision-record-keeping/list-team-decisions
+  - tech:permission/team-decision-record-keeping/record-legal-hold
+  - tech:permission/team-decision-record-keeping/dispose-decision-record
+  basis: contributes
+  roles:
+  - tech:role/tmlu-steward
 - id: tech:access/team-progress-tracking
   label: Tracking the team's progress
   description: Keeping the progress of the Technical Team's work recorded and visible to its members, reviewing its accuracy afterwards, and giving evidence of a member's delivered work to a TMLU review.
@@ -1471,22 +1581,10 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/agent-tooling-engineer
-- id: tech:access/technology-transfer-experiments
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/technology-transfer-experiments/propose-trial-result
-  - tech:permission/technology-transfer-experiments/approve-trial-result
-  - tech:permission/technology-transfer-experiments/decline-trial-result
-  - tech:permission/technology-transfer-experiments/read-judged-trial
-  basis: owned_by
-  roles:
-  - tech:role/portability-method-steward
-- id: tech:access/technology-transfer-support
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/technology-transfer-support-giving
+  label: Support a team's technology transfer
+  description: Give Product Teams guidance for their own technology transfers or for applying the method for a mandatory change, and record the support given.
+  described: true
   permissions:
   - tech:permission/technology-transfer-support/issue-transfer-guidance
   - tech:permission/technology-transfer-support/record-transfer-support
@@ -1494,6 +1592,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/portability-method-steward
+- id: tech:access/technology-transfer-support-reading
+  label: See technology transfer support
+  description: See what help a team has had with its technology transfer, alongside adoption help for the same change.
+  described: true
+  permissions:
+  - tech:permission/technology-transfer-support/read-transfer-support
+  basis: contributes
+  roles:
+  - tech:role/innovation-disseminator
 - id: tech:access/tmlu-review-evidence-of-delivered-work
   label: Giving evidence of delivered work to a TMLU review
   description: Setting a member's delivered work against the member's commitments for a review, and seeing whether the review has been held and with which result, to plan work against it.
@@ -1525,9 +1632,9 @@ access_capabilities:
   roles:
   - tech:role/consensus-facilitator
 - id: tech:access/tooling-needs-gathering
-  label: TODO
-  description: TODO
-  described: false
+  label: Gather teams' tooling needs
+  description: Record, draft and withdraw the tooling needs teams state, and keep the current view of them.
+  described: true
   permissions:
   - tech:permission/tooling-needs-gathering/record-tooling-need
   - tech:permission/tooling-needs-gathering/propose-tooling-need
@@ -1536,6 +1643,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/innovation-disseminator
+- id: tech:access/tooling-needs-reading-for-research
+  label: Use stated tooling needs as research input
+  description: See the current view of stated tooling needs when looking for candidate topics for the research agenda.
+  described: true
+  permissions:
+  - tech:permission/tooling-needs-gathering/list-tooling-needs
+  basis: contributes
+  roles:
+  - tech:role/technology-researcher
 - id: tech:access/transfer-availability-stewardship
   label: Making ready members available for selection
   description: Prepare and approve the listing of members found ready to transfer, see who is still available, and end a listing. Never selects or moves a member.
@@ -1568,6 +1684,28 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/capability-assessor
+- id: tech:access/transfer-trial-judgement
+  label: Judge transfer trials
+  description: Run and judge trial transfers of migration methods in tools-development sandboxes, and see the judged trials.
+  described: true
+  permissions:
+  - tech:permission/technology-transfer-experiments/propose-trial-result
+  - tech:permission/technology-transfer-experiments/approve-trial-result
+  - tech:permission/technology-transfer-experiments/decline-trial-result
+  - tech:permission/technology-transfer-experiments/read-judged-trial
+  basis: owned_by
+  roles:
+  - tech:role/portability-method-steward
+- id: tech:access/transfer-trial-running
+  label: Run transfer trials
+  description: Design and carry out trial transfers in a tools-development sandbox for the Portability method steward to judge, and see the judged trials.
+  described: true
+  permissions:
+  - tech:permission/technology-transfer-experiments/propose-trial-result
+  - tech:permission/technology-transfer-experiments/read-judged-trial
+  basis: contributes
+  roles:
+  - tech:role/technology-researcher
 - id: tech:access/vendor-and-licence-assessment
   label: Assess vendors, open-source components and licences
   description: Draft an assessment of technical fit, approve or decline it, and read the approved assessment.

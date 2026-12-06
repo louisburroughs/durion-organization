@@ -91,6 +91,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/alignment-amendment
+  terms:
+    en:
+    - Alignment amendment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/all-teams-audience-of-an-announcement
   terms:
     en:
@@ -127,7 +136,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
   related: []
 - key: mgmt:term/arranged-auditor
   terms:
@@ -474,6 +484,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/brand-usage-rules
+  terms:
+    en:
+    - Brand usage rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/brand-use-finding
+  terms:
+    en:
+    - Brand use finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/break-glass-access
   terms:
     en:
@@ -588,6 +616,15 @@ entries:
   terms:
     en:
     - Card spend
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/carrying-out-of-an-outcome
+  terms:
+    en:
+    - Carrying out of an outcome
   capabilities: []
   rules: []
   operations: []
@@ -1677,7 +1714,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
   related: []
 - key: mgmt:term/executed-ip-assignment
   terms:
@@ -3191,7 +3229,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
   related: []
 - key: mgmt:term/product-business-model
   terms:
@@ -3257,6 +3296,15 @@ entries:
   terms:
     en:
     - Profit-share eligibility
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/progress-of-the-management-team-s-own-work
+  terms:
+    en:
+    - Progress (of the Management Team's own work)
   capabilities: []
   rules: []
   operations: []
@@ -4138,6 +4186,15 @@ entries:
   - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
   - tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
   related: []
+- key: mgmt:term/standards-alignment-result
+  terms:
+    en:
+    - Standards alignment result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/statutory-financial-filing
   terms:
     en:
@@ -4684,6 +4741,15 @@ entries:
   terms:
     en:
     - Work location
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/work-plan-management-team
+  terms:
+    en:
+    - Work plan (Management Team)
   capabilities: []
   rules: []
   operations: []

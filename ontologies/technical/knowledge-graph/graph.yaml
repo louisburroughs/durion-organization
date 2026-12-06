@@ -7499,6 +7499,153 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/tooling-needs-gathering"]
+  - id: tech:term/learning-experiment
+    type: Concept
+    label: "Learning experiment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/progress-finding
+    type: Concept
+    label: "Progress finding"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/adjustment-to-the-learning-approach
+    type: Concept
+    label: "Adjustment (to the learning approach)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/learning-through-experiments
+    type: Concept
+    label: "Learning through experiments"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/incident-practice
+    type: Concept
+    label: "Incident practice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/exception-advice
+    type: Concept
+    label: "Exception advice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/analysis-of-an-exception-s-effect
+    type: Concept
+    label: "Analysis of an exception's effect"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/proposal-to-retire-a-standard
+    type: Concept
+    label: "Proposal to retire a standard"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/trial-transfer
+    type: Concept
+    label: "Trial transfer"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/trial-transfer-result
+    type: Concept
+    label: "Trial transfer result"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/judged-trial
+    type: Concept
+    label: "Judged trial"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/technology-transfer
+    type: Concept
+    label: "Technology transfer"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/transfer-guidance
+    type: Concept
+    label: "Transfer guidance"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/record-of-support-technology-transfer
+    type: Concept
+    label: "Record of support (technology transfer)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/transfer-record
+    type: Concept
+    label: "Transfer record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/portability-pattern
+    type: Concept
+    label: "Portability pattern"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/drafted-need
+    type: Concept
+    label: "Drafted need"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/usage-signals
+    type: Concept
+    label: "Usage signals"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/current-view-of-stated-needs
+    type: Concept
+    label: "Current view of stated needs"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/team-decision-record-technical-team
+    type: Concept
+    label: "Team decision record (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/decision-entry-technical-team
+    type: Concept
+    label: "Decision entry (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -18999,3 +19146,221 @@ edges:
   - from: tech:capability/tooling-needs-gathering
     to: tech:contract/tooling-needs-gathering
     type: documented_by
+  - from: tech:capability/experiment-based-learning
+    to: tech:capability/development-planning
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/experiment-based-learning.md"
+      note: "Its precondition 1 holds only because an agreed plan passed to Mentoring & skill growth (development-planning guarantee 3; journey trigger)."
+  - from: tech:capability/experiment-based-learning
+    to: tech:capability/practical-experimentation
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/experiment-based-learning.md"
+      note: "Its precondition 3 holds only because the experiment was set up there with a stated purpose and a ready sandbox (practical-experimentation preconditions 2 and 3; stage 1)."
+  - from: tech:capability/experiment-based-learning
+    to: tech:capability/research-agenda-setting
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (stage 1)"
+      note: "Both in stage 1; no source says a learning experiment must be on the agreed agenda."
+  - from: tech:capability/experiment-based-learning
+    to: tech:capability/sandbox-provisioning
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (stage 2)"
+      note: "Both in stage 2; the sandbox reaches the learning through the experiment."
+  - from: tech:capability/learning-effectiveness-review
+    to: tech:capability/experiment-based-learning
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/learning-effectiveness-review.md"
+      note: "Its precondition 2 holds only because the Mentor's evidence of growth was recorded there (experiment-based-learning guarantee 5; graph edge tech:role/mentor relates_to the review)."
+  - from: tech:capability/learning-effectiveness-review
+    to: tech:capability/development-planning
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/learning-effectiveness-review.md"
+      note: "Its precondition 1 holds only because an agreed plan was made there (graph: Onboarding & capability assessment is 'source of the development plans')."
+  - from: tech:capability/learning-effectiveness-review
+    to: tech:capability/capability-assessment
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (stage 4)"
+      note: "Both in stage 4; whether a periodic assessment is part of the check is open."
+  - from: tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+    to: tech:term/learning-experiment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+    to: tech:term/development-plan
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+    to: tech:term/evidence-of-growth-through-mentoring
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+    to: tech:term/experiment-findings
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+    to: tech:term/lab-environment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/incident-practice-guidance
+    to: pt:capability/incident-response
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/incident-practice-guidance.md (Related capabilities); pt:journey/product-incident stage 4"
+      note: "Both in stage 4 of pt:journey/product-incident; Incident response's contract lists no input from this capability and a team uses a practice by choice, so no requires."
+  - from: tech:capability/model-provider-watch
+    to: pt:capability/change-impact-tracing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; context map row 'Product engineering | Notice when an AI model provider changes a model or ends support'"
+      note: "Order only: stage 1 before stage 2; the model-change notice lands in Product engineering, not here, so not triggers."
+  - from: tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+    to: mgmt:term/approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+    to: mgmt:term/exception-to-an-approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+    to: tech:term/exception-advice
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+    to: tech:term/proposal-to-retire-a-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/mandatory-change-tooling
+    to: pt:capability/feature-implementation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/mandatory-change-tooling"
+      note: "Stage 4 before stage 6 of tech:journey/mandatory-change-method-supply; mere order, whether the tooling binds is undecided"
+  - from: tech:capability/cross-team-migration-method
+    to: pt:capability/feature-implementation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/cross-team-migration-method"
+      note: "Stage 5 (publication of the method) before stage 6; mere order, whether the method binds is undecided"
+  - from: tech:capability/technology-transfer-experiments
+    to: tech:capability/cross-team-migration-method
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/technology-transfer-experiments.md; tech:journey/mandatory-change-method-supply stage 3"
+      note: "Both in stage 3, 'Development and trial of the method'; not requires because whether a method for a mandatory change must be tried before it is supplied is open"
+  - from: tech:capability/shared-vendor-selection
+    to: tech:capability/technology-transfer-experiments
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/technology-transfer-experiments.md"
+      note: "Journey order, stage 2 then stage 3; no context-map row carries the selection here"
+  - from: tech:capability/technology-transfer-experiments
+    to: tech:capability/portability-pattern-capture
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/portability-pattern-capture.md"
+      note: "Journey order, stage 3 then stage 9; judged trials are one source of transfer records, not the only one"
+  - from: tech:capability/technology-transfer-support
+    to: tech:capability/cross-team-migration-method
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/technology-transfer-support.md"
+      note: "For a mandatory change, support's precondition 2 holds only because Cross-team migration method supplied the method (its guarantee 1)"
+  - from: tech:capability/technology-transfer-support
+    to: tech:capability/adoption-support
+    type: parallel_with
+    props:
+      basis: "tech:journey/mandatory-change-method-supply stage 7"
+      note: "Both in stage 7, 'Support to teams applying the method'"
+  - from: tech:capability/technology-transfer-support
+    to: pt:capability/feature-implementation
+    type: parallel_with
+    props:
+      basis: "tech:journey/product-technology-transfer-support stages 3 and 4; tech:journey/mandatory-change-method-supply stages 6 and 7"
+      note: "Support is given during the team's own work ('Support during the transfer')"
+  - from: tech:capability/technology-transfer-support
+    to: tech:capability/portability-pattern-capture
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/portability-pattern-capture.md"
+      note: "Journey order, stage 7 then stage 9; records of support are one source of transfer records, not the only one"
+  - from: tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+    to: tech:term/migration-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+    to: tech:term/method-for-a-mandatory-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+    to: tech:term/technology-transfer
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+    to: tech:term/transfer-guidance
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+    to: tech:term/portability-pattern
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+    to: tech:term/transfer-record
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+    to: tech:term/migration-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/tooling-needs-gathering
+    to: tech:capability/research-agenda-setting
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/tooling-needs-gathering.md; tech:catalog/contract/research-agenda-setting precondition 1"
+      note: "Journey order, stage 1 then stage 3; a stated tooling need is one kind of candidate topic, not the only one"
+  - from: tech:capability/tooling-needs-gathering
+    to: tech:capability/technology-scouting
+    type: parallel_with
+    props:
+      basis: "tech:journey/research-agenda-cycle stage 1"
+      note: "Both in stage 1, 'Collection of candidate topics'"
+  - from: tech:capability/tooling-needs-gathering
+    to: tech:capability/product-team-innovation-intake
+    type: parallel_with
+    props:
+      basis: "tech:journey/research-agenda-cycle stage 1"
+      note: "Both in stage 1, 'Collection of candidate topics'"
+  - from: tech:capability/team-decision-record-keeping
+    to: tech:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "tech:catalog/contract/team-decision-record-keeping; pt:catalog/invariant/consensus-not-voting"
+      note: "Precondition 1: a decision is recorded only because the team reached it by consensus (both at stage 4)."
+  - from: tech:capability/team-decision-record-keeping
+    to: tech:capability/team-work-planning
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5; tech:journey/team-consensus-decision puts recording (stage 4) before carrying the decision out in team plans (stage 5). Mere order."

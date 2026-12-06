@@ -484,8 +484,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent check a use of the corporate brand against the current usage rules and record the finding, for the Brand and communications steward to review afterwards.
+  described: true
 - id: mgmt:permission/brand-usage-rules/propose-usage-rules-change
   capability: mgmt:capability/brand-usage-rules
   kind: command
@@ -494,8 +494,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent draft a change to the corporate brand usage rules for a decision; the draft changes no current rule.
+  described: true
 - id: mgmt:permission/brand-usage-rules/publish-usage-rules
   capability: mgmt:capability/brand-usage-rules
   kind: command
@@ -504,8 +504,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent make an approved change to the corporate brand usage rules current, only once a person's approval is recorded.
+  described: true
 - id: mgmt:permission/brand-usage-rules/read-brand-usage-rules
   capability: mgmt:capability/brand-usage-rules
   kind: query
@@ -514,8 +514,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a person or an agent read the corporate brand usage rules now current.
+  described: true
 - id: mgmt:permission/break-glass-access-custody/record-critical-account-registration
   capability: mgmt:capability/break-glass-access-custody
   kind: command
@@ -4964,8 +4964,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record how each of the Management Team's planned work items stands against the plan, from the status gathered.
+  described: true
 - id: mgmt:permission/progress-tracking/publish-team-progress
   capability: mgmt:capability/progress-tracking
   kind: command
@@ -4974,8 +4974,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Make the progress of the Management Team's work, including whether a recorded outcome has been carried out, visible to its members.
+  described: true
 - id: mgmt:permission/progress-tracking/list-team-progress
   capability: mgmt:capability/progress-tracking
   kind: query
@@ -4984,8 +4984,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: List how the Management Team's planned work items stand against the plan.
+  described: true
 - id: mgmt:permission/provision-and-liability-accounting/propose-provision
   capability: mgmt:capability/provision-and-liability-accounting
   kind: command
@@ -5634,8 +5634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See how the agreement for a new Business Support service compares with the approved service standards that apply to it; changes nothing.
+  described: true
 - id: mgmt:permission/service-standards-alignment/propose-alignment-amendment
   capability: mgmt:capability/service-standards-alignment
   kind: command
@@ -5644,8 +5644,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft an amendment that would bring a service agreement in step with the service standards; the draft changes no agreement.
+  described: true
 - id: mgmt:permission/service-standards-alignment/approve-alignment-amendment
   capability: mgmt:capability/service-standards-alignment
   kind: command
@@ -5654,8 +5654,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Approve an amendment that brings a service agreement in step with the service standards and pass it on to be agreed by both sides.
+  described: true
 - id: mgmt:permission/service-standards-alignment/decline-alignment-amendment
   capability: mgmt:capability/service-standards-alignment
   kind: command
@@ -5664,8 +5664,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Decline a drafted amendment to a service agreement, so that nothing passes on and the agreement stays as it was.
+  described: true
 - id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: command
@@ -6664,8 +6664,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft or revise the Management Team's own work plan, including the work that carries out a recorded decision or deadlock outcome; the draft binds no one until approved.
+  described: true
 - id: mgmt:permission/team-work-planning/approve-work-plan
   capability: mgmt:capability/team-work-planning
   kind: command
@@ -6674,8 +6674,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted or revised plan so that it becomes the Management Team's current work plan and binds its members.
+  described: true
 - id: mgmt:permission/team-work-planning/read-work-plan
   capability: mgmt:capability/team-work-planning
   kind: query
@@ -6684,8 +6684,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the Management Team's current work plan, which shows which member is planned to do which work.
+  described: true
 - id: mgmt:permission/technical-team-placement/propose-placement-options
   capability: mgmt:capability/technical-team-placement
   kind: command

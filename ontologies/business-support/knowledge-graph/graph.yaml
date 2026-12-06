@@ -10521,6 +10521,90 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["bss:catalog/contract/marketing-methods-training-to-marketing-marketing-methods-training"]
+  - id: bss:term/marketing-template
+    type: Concept
+    label: "Marketing template"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/template-release-marketing
+    type: Concept
+    label: "Template release (marketing)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/template-adaptation
+    type: Concept
+    label: "Template adaptation"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/marketing-constraints
+    type: Concept
+    label: "Marketing constraints"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/compliant-pattern
+    type: Concept
+    label: "Compliant pattern"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/policy-shortfall
+    type: Concept
+    label: "Policy shortfall"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/agreed-path-to-meeting-a-policy
+    type: Concept
+    label: "Agreed path (to meeting a policy)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/open-risk-of-a-policy-shortfall
+    type: Concept
+    label: "Open risk (of a policy shortfall)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/legal-awareness-training
+    type: Concept
+    label: "Legal awareness training"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/training-release-legal-awareness
+    type: Concept
+    label: "Training release (legal awareness)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/notice-of-a-change-in-the-law
+    type: Concept
+    label: "Notice of a change in the law"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/recurring-question-legal
+    type: Concept
+    label: "Recurring question (legal)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -26496,3 +26580,176 @@ edges:
   - from: bss:subdomain/marketing-methods-training
     to: bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
     type: documented_by
+  - from: bss:capability/service-request-intake
+    to: bss:capability/marketing-template-provision
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/marketing-template-provision; bss:journey/marketing-method-lifecycle"
+      note: "Stage 1 (intake of the need) before stage 2. Not requires: no context-map row carries the need from Service request intake to Marketing methods & training."
+  - from: bss:capability/marketing-template-provision
+    to: bss:capability/marketing-method-library
+    type: parallel_with
+    props:
+      basis: "bss:journey/marketing-method-lifecycle"
+      note: "Both at stage 2; no source orders them."
+  - from: bss:capability/marketing-template-provision
+    to: bss:capability/market-and-competitor-research-methods
+    type: parallel_with
+    props:
+      basis: "bss:journey/marketing-method-lifecycle"
+      note: "Both at stage 2; no source orders them."
+  - from: bss:capability/marketing-template-provision
+    to: bss:capability/marketing-compliance-guidance
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/marketing-template-provision; bss:catalog/contract/marketing-compliance-guidance"
+      note: "Stage 2 (drafting) before stage 3 (building in constraints). Not requires: compliance guidance also works on methods, so a template is not its condition."
+  - from: bss:capability/marketing-template-provision
+    to: pt:capability/marketing-materials-production
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/marketing-template-provision"
+      note: "Stage 2 before stage 6 (use by teams); in pt:journey/marketing-campaign stage 2 before stage 3. Not requires: no team needs a template to produce material."
+  - from: bss:capability/marketing-template-provision
+    to: pt:capability/campaign-management
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/marketing-template-provision"
+      note: "Stage 2 before stage 6; campaign outlines are among the templates (graph description). Not requires."
+  - from: bss:capability/marketing-compliance-guidance
+    to: bss:capability/legal-constraint-explanation
+    type: parallel_with
+    props:
+      basis: "bss:catalog/contract/marketing-compliance-guidance"
+      note: "Both at stage 3. The explanation is the source of the legal constraints, but not requires: no context-map row carries it to Marketing methods & training."
+  - from: bss:capability/marketing-compliance-guidance
+    to: bss:capability/privacy-requirements-publication
+    type: parallel_with
+    props:
+      basis: "bss:catalog/contract/marketing-compliance-guidance"
+      note: "Both at stage 3. The published requirements are the source of the privacy constraints, but not requires: no section-1 row carries them to Marketing methods & training."
+  - from: bss:capability/marketing-compliance-guidance
+    to: mgmt:capability/brand-usage-rules
+    type: precedes
+    props:
+      basis: "bss:journey/marketing-method-lifecycle"
+      note: "Stage 3 before stage 4; order only."
+  - from: bss:capability/marketing-compliance-guidance
+    to: bss:capability/marketing-method-library
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/marketing-compliance-guidance"
+      note: "Stage 3 before publication in the library at stage 5. Not requires: whether this stage is a condition of publication is open. (The library also drafts at stage 2; no library-to-compliance edge is reported to avoid a cycle.)"
+  - from: bss:capability/marketing-compliance-guidance
+    to: pt:capability/marketing-materials-production
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/marketing-compliance-guidance"
+      note: "Stage 3 before use by teams at stage 6. In pt:journey/marketing-campaign both sit at stage 3, so the order holds for this journey only."
+  - from: bss:capability/marketing-template-provision
+    to: mgmt:capability/brand-usage-rules
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (marketing-method-lifecycle stages 2 and 4)"
+      note: "A template drafted at stage 2 is aligned with the usage rules at stage 4; not requires, because how far a template carries the rules is undecided."
+  - from: bss:capability/marketing-method-library
+    to: pt:capability/product-positioning
+    type: precedes
+    props:
+      basis: "bss:journey/marketing-method-lifecycle; bss:catalog/policy/marketing-and-analytics-methods-and-training-only"
+      note: "Stage 5 (publication) before stage 6 (use); not requires, the team needs no method"
+  - from: bss:capability/marketing-method-library
+    to: pt:capability/marketing-materials-production
+    type: precedes
+    props:
+      basis: "bss:journey/marketing-method-lifecycle"
+      note: "Stage 5 before stage 6; mere order"
+  - from: bss:capability/marketing-method-library
+    to: pt:capability/campaign-management
+    type: precedes
+    props:
+      basis: "bss:journey/marketing-method-lifecycle"
+      note: "Stage 5 before stage 6; mere order"
+  - from: bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+    to: bss:term/shared-marketing-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+    to: bss:term/marketing-template
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+    to: bss:term/marketing-constraints
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+    to: bss:term/marketing-training
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+    to: bss:term/training-request
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+    to: bss:term/method-need
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+    to: mgmt:term/product-brand
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/policy-non-conformance-handling
+    to: bss:capability/security-risk-assessment
+    type: requires
+    props:
+      basis: "bss:catalog/contract/policy-non-conformance-handling; bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk"
+      note: "The open risk is passed on and the path agreed only from an approved assessment of the risk the shortfall leaves open (contract precondition 3)."
+  - from: bss:capability/policy-non-conformance-handling
+    to: mgmt:capability/enterprise-risk-register
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Assessing security risk"
+      note: "Stage 4 before stage 5 ('Report to enterprise risk'); the open risk arrives through the row 'security risk'."
+  - from: bss:capability/legal-obligation-tracking
+    to: bss:capability/legal-awareness-training
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/legal-awareness-training, precondition 4; bss:catalog/contract/legal-obligation-tracking, guarantee 2"
+      note: "Stages 1 and 2 before stage 5; a change in the law is taught only once it stands in the obligations view. Not requires: recurring questions or a team's request also start training."
+  - from: bss:capability/legal-awareness-training
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/knowledge-graph/graph.yaml (journey stages)"
+      note: "Both at stage 5 of bss:journey/legal-obligation-tracking; no source orders them and how a legal change becomes a mandatory change is open."
+  - from: bss:capability/legal-awareness-training
+    to: pt:capability/mandatory-change-planning
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/knowledge-graph/graph.yaml (journey stages); pt:catalog/capability/mandatory-change-planning (Starts when)"
+      note: "Both at stage 5; no source orders them. The team's planning starts from Shared services management's declaration, not from this notice."
+  - from: bss:capability/team-decision-log
+    to: mgmt:capability/service-standards-alignment
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/contract/service-standards-alignment"
+      note: "Stage 2 then stage 5; alignment needs Business Support's recorded decision to offer the service (precondition 1), an input fact rather than a result made for it."
+  - from: bss:capability/service-catalog-publication
+    to: mgmt:capability/service-standards-alignment
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 3 then stage 5 (journey order; whether the check needs the described service is open)."
+  - from: bss:capability/service-level-definition
+    to: mgmt:capability/service-standards-alignment
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 4 then stage 5 (journey order; whether the check needs the service level is open)."

@@ -234,8 +234,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the product's approved tests on a built change in the pipeline and record whether it passed; it deploys nothing.
+  described: true
 - id: pt:permission/automated-testing/propose-test
   capability: pt:capability/automated-testing
   kind: command
@@ -244,8 +244,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or changed test for an approved contract; the test is not used until the Product engineer approves it.
+  described: true
 - id: pt:permission/automated-testing/approve-test
   capability: pt:capability/automated-testing
   kind: command
@@ -254,8 +254,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted test so that it runs with the product's tests; held by the Product engineer, never by an AI agent.
+  described: true
 - id: pt:permission/automated-testing/decline-test
   capability: pt:capability/automated-testing
   kind: command
@@ -264,8 +264,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted test so that it is not used; held by the Product engineer, never by an AI agent.
+  described: true
 - id: pt:permission/automated-testing/read-test-results
   capability: pt:capability/automated-testing
   kind: query
@@ -274,8 +274,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the recorded test results for a change or for the product.
+  described: true
 - id: pt:permission/backup-and-restore-operation/record-backup
   capability: pt:capability/backup-and-restore-operation
   kind: command
@@ -524,8 +524,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare or change a campaign plan, with its goals, channels, materials and spend, for approval; nothing is sent or spent.
+  described: true
 - id: pt:permission/campaign-management/approve-campaign-plan
   capability: pt:capability/campaign-management
   kind: command
@@ -534,8 +534,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a campaign plan and its spend, before anything is sent or spent.
+  described: true
 - id: pt:permission/campaign-management/hand-over-campaign
   capability: pt:capability/campaign-management
   kind: command
@@ -544,8 +544,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run an approved campaign through the channels and agencies in its plan, within the approved spend.
+  described: true
 - id: pt:permission/campaign-management/propose-campaign-review
   capability: pt:capability/campaign-management
   kind: command
@@ -554,8 +554,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare the review of what a campaign did against its plan and spend, for approval.
+  described: true
 - id: pt:permission/campaign-management/approve-campaign-review
   capability: pt:capability/campaign-management
   kind: command
@@ -564,8 +564,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a campaign review before it is relied on or passed to Business analytics.
+  described: true
 - id: pt:permission/campaign-management/read-campaign
   capability: pt:capability/campaign-management
   kind: query
@@ -574,8 +574,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See a campaign's plan, whether it is approved, its spend so far and its review.
+  described: true
 - id: pt:permission/capacity-and-cost-planning/propose-capacity-plan
   capability: pt:capability/capacity-and-cost-planning
   kind: command
@@ -684,8 +684,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, acting for the Catalog steward with no person present, trace a change of meaning through the product's knowledge graph and text references and record an impact report; it changes nothing the report names, and the Catalog steward reviews the report afterwards.
+  described: true
 - id: pt:permission/change-impact-tracing/publish-impact-report
   capability: pt:capability/change-impact-tracing
   kind: command
@@ -694,8 +694,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, acting for the Catalog steward with no person present, make a recorded impact report available to the Contract and tool curator, the Education content author, the Product marketer and, in an imposed-change journey, the Roadmap steward; it updates nothing and decides no roadmap order.
+  described: true
 - id: pt:permission/change-impact-tracing/read-impact-report
   capability: pt:capability/change-impact-tracing
   kind: query
@@ -704,8 +704,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Catalog steward and the roles who keep contracts, help content, positioning and the roadmap read the impact report of a change and whether it has been reviewed; it changes nothing.
+  described: true
 - id: pt:permission/channel-performance-analysis/record-channel-findings
   capability: pt:capability/channel-performance-analysis
   kind: command
@@ -1474,8 +1474,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Build a change to the product from approved planned work and put it to the Product engineer; nothing stands until approved.
+  described: true
 - id: pt:permission/feature-implementation/approve-feature-change
   capability: pt:capability/feature-implementation
   kind: command
@@ -1484,8 +1484,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a built change so that it stands and passes to DevOps as a release; held by the Product engineer, never by an AI agent.
+  described: true
 - id: pt:permission/feature-implementation/decline-feature-change
   capability: pt:capability/feature-implementation
   kind: command
@@ -1494,8 +1494,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a built change so that it does not stand; held by the Product engineer, never by an AI agent.
+  described: true
 - id: pt:permission/feature-implementation/read-feature-changes
   capability: pt:capability/feature-implementation
   kind: query
@@ -1504,8 +1504,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the product's built, approved and declined changes and how far planned work has come.
+  described: true
 - id: pt:permission/feedback-collection-and-consolidation/record-feedback
   capability: pt:capability/feedback-collection-and-consolidation
   kind: command
@@ -2104,8 +2104,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft or revise a piece of the team's marketing material for a stated need; it cannot be released until approved.
+  described: true
 - id: pt:permission/marketing-materials-production/approve-material
   capability: pt:capability/marketing-materials-production
   kind: command
@@ -2114,8 +2114,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a drafted piece of marketing material so that it can, or cannot, be released.
+  described: true
 - id: pt:permission/marketing-materials-production/read-material
   capability: pt:capability/marketing-materials-production
   kind: query
@@ -2124,8 +2124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the team's marketing material and whether each piece is approved.
+  described: true
 - id: pt:permission/member-departure-handling/record-resignation
   capability: pt:capability/member-departure-handling
   kind: command
@@ -2924,8 +2924,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft or revise the product's positioning, with AI-drafted options, for the team to agree; it does not make the positioning the team's.
+  described: true
 - id: pt:permission/product-positioning/record-positioning
   capability: pt:capability/product-positioning
   kind: command
@@ -2934,8 +2934,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the positioning the team has agreed by consensus as the team's positioning.
+  described: true
 - id: pt:permission/product-positioning/read-positioning
   capability: pt:capability/product-positioning
   kind: query
@@ -2944,8 +2944,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the team's positioning, or the current draft, and whether the team has agreed it.
+  described: true
 - id: pt:permission/product-purchasing/check-purchase-fit
   capability: pt:capability/product-purchasing
   kind: query
@@ -3474,8 +3474,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a person, or an AI agent acting for one, draft a release plan with its deployment risk and way back; it does not stand until the Delivery engineer accepts the risk.
+  described: true
 - id: pt:permission/release-planning-and-rollback/approve-release-plan
   capability: pt:capability/release-planning-and-rollback
   kind: command
@@ -3484,8 +3484,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Delivery engineer accept a release plan's deployment risk so that the release is ready for deployment.
+  described: true
 - id: pt:permission/release-planning-and-rollback/decline-release-plan
   capability: pt:capability/release-planning-and-rollback
   kind: command
@@ -3494,8 +3494,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Delivery engineer decline a release plan so that it does not stand.
+  described: true
 - id: pt:permission/release-planning-and-rollback/propose-roll-back
   capability: pt:capability/release-planning-and-rollback
   kind: command
@@ -3504,8 +3504,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a person, or an AI agent acting for one, draft the roll-back of a failed release or of a release an incident calls to take back; nothing is rolled back until it is approved.
+  described: true
 - id: pt:permission/release-planning-and-rollback/approve-roll-back
   capability: pt:capability/release-planning-and-rollback
   kind: command
@@ -3514,8 +3514,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the person who decides a roll-back approve it, so that production returns to the release's prepared way back.
+  described: true
 - id: pt:permission/release-planning-and-rollback/issue-release-notice
   capability: pt:capability/release-planning-and-rollback
   kind: command
@@ -3524,8 +3524,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Delivery engineer send Customer support the approved notice of what a release changes.
+  described: true
 - id: pt:permission/release-planning-and-rollback/read-release-plans
   capability: pt:capability/release-planning-and-rollback
   kind: query
@@ -3534,8 +3534,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a person or an AI agent see release plans, their accepted risk, their way back and any roll-back, without changing anything.
+  described: true
 - id: pt:permission/reliability-monitoring/record-reliability-measurement
   capability: pt:capability/reliability-monitoring
   kind: command
@@ -3854,8 +3854,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a person, or an AI agent acting for one, draft a security change to the product; nothing changes until the Product engineer approves it.
+  described: true
 - id: pt:permission/secure-coding/check-security-change
   capability: pt:capability/secure-coding
   kind: query
@@ -3864,8 +3864,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a person or an AI agent check a drafted security change against the published security policies and approved standards, without changing anything.
+  described: true
 - id: pt:permission/secure-coding/approve-security-change
   capability: pt:capability/secure-coding
   kind: command
@@ -3874,8 +3874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Product engineer approve a drafted security change so that it goes to DevOps as a release.
+  described: true
 - id: pt:permission/secure-coding/decline-security-change
   capability: pt:capability/secure-coding
   kind: command
@@ -3884,8 +3884,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Product engineer decline a drafted security change so that it does not stand.
+  described: true
 - id: pt:permission/secure-coding/read-security-changes
   capability: pt:capability/secure-coding
   kind: query
@@ -3894,8 +3894,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a person or an AI agent see the product's security changes, their state and their check results, without changing anything.
+  described: true
 - id: pt:permission/service-credit-and-refund-decisions/propose-credit-or-refund-decision
   capability: pt:capability/service-credit-and-refund-decisions
   kind: command

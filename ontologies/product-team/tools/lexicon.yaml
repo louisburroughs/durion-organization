@@ -288,6 +288,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/built-change
+  terms:
+    en:
+    - Built change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/business-model-outline
   terms:
     en:
@@ -301,6 +310,24 @@ entries:
   terms:
     en:
     - Calculated profit participation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/campaign-plan
+  terms:
+    en:
+    - Campaign plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/campaign-review
+  terms:
+    en:
+    - Campaign review
   capabilities: []
   rules: []
   operations: []
@@ -338,6 +365,15 @@ entries:
   terms:
     en:
     - Catalog version history
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/change-of-meaning
+  terms:
+    en:
+    - Change of meaning
   capabilities: []
   rules: []
   operations: []
@@ -743,6 +779,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/deployment-risk
+  terms:
+    en:
+    - Deployment risk
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/detection-of-a-failing-or-degraded-product
   terms:
     en:
@@ -783,6 +828,15 @@ entries:
   terms:
     en:
     - Draft of the marketing goals / draft of the sales targets
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/draft-positioning
+  terms:
+    en:
+    - Draft positioning
   capabilities: []
   rules: []
   operations: []
@@ -1062,6 +1116,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/hardening-of-the-product
+  terms:
+    en:
+    - Hardening (of the product)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/harvest-of-a-retiring-product
   terms:
     en:
@@ -1084,6 +1147,24 @@ entries:
   terms:
     en:
     - Help request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/impact-report
+  terms:
+    en:
+    - Impact report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/imposed-change
+  terms:
+    en:
+    - Imposed change
   capabilities: []
   rules: []
   operations: []
@@ -1259,6 +1340,15 @@ entries:
   terms:
     en:
     - Marketing portion (marketing fund)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/material-need
+  terms:
+    en:
+    - Material need
   capabilities: []
   rules: []
   operations: []
@@ -1537,6 +1627,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/piece-of-marketing-material
+  terms:
+    en:
+    - Piece of marketing material
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/plan
   terms:
     en:
@@ -1597,6 +1696,15 @@ entries:
   terms:
     en:
     - Portfolio decisions, funding and capacity received
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/positioning-the-team-s-positioning
+  terms:
+    en:
+    - Positioning (the team's positioning)
   capabilities: []
   rules: []
   operations: []
@@ -2059,6 +2167,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/release-plan
+  terms:
+    en:
+    - Release plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/reliability-measurement
   terms:
     en:
@@ -2328,6 +2445,15 @@ entries:
   documents:
   - pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
   related: []
+- key: pt:term/roll-back
+  terms:
+    en:
+    - Roll-back
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/runbook
   terms:
     en:
@@ -2377,6 +2503,15 @@ entries:
   terms:
     en:
     - Second source
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/security-change
+  terms:
+    en:
+    - Security change
   capabilities: []
   rules: []
   operations: []
@@ -2657,6 +2792,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/test-result
+  terms:
+    en:
+    - Test result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/tie-to-the-catalog-version
   terms:
     en:
@@ -2816,10 +2960,28 @@ entries:
   documents:
   - pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
   related: []
+- key: pt:term/verified-change
+  terms:
+    en:
+    - Verified change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/version-in-force
   terms:
     en:
     - Version in force
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/way-back
+  terms:
+    en:
+    - Way back
   capabilities: []
   rules: []
   operations: []

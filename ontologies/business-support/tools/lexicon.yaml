@@ -120,6 +120,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/agreed-path-to-meeting-a-policy
+  terms:
+    en:
+    - Agreed path (to meeting a policy)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/allocated-costs
   terms:
     en:
@@ -468,6 +477,15 @@ entries:
   operations: []
   documents:
   - bss:contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design
+  related: []
+- key: bss:term/compliant-pattern
+  terms:
+    en:
+    - Compliant pattern
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/confidentiality-wall
   terms:
@@ -1244,6 +1262,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/legal-awareness-training
+  terms:
+    en:
+    - Legal awareness training
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/legal-constraint
   terms:
     en:
@@ -1369,6 +1396,26 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/marketing-constraints
+  terms:
+    en:
+    - Marketing constraints
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+  related: []
+- key: bss:term/marketing-template
+  terms:
+    en:
+    - Marketing template
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+  related: []
 - key: bss:term/marketing-training
   terms:
     en:
@@ -1378,6 +1425,7 @@ entries:
   operations: []
   documents:
   - bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+  - bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
   related: []
 - key: bss:term/match-of-work-to-commitments
   terms:
@@ -1424,7 +1472,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
   related: []
 - key: bss:term/misroute
   terms:
@@ -1522,6 +1571,15 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: bss:term/notice-of-a-change-in-the-law
+  terms:
+    en:
+    - Notice of a change in the law
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/notice-of-what-needs-fixing
   terms:
     en:
@@ -1589,6 +1647,15 @@ entries:
   terms:
     en:
     - Open point (in an explanation)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/open-risk-of-a-policy-shortfall
+  terms:
+    en:
+    - Open risk (of a policy shortfall)
   capabilities: []
   rules: []
   operations: []
@@ -1801,6 +1868,15 @@ entries:
   terms:
     en:
     - Planned or recurring expense
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/policy-shortfall
+  terms:
+    en:
+    - Policy shortfall
   capabilities: []
   rules: []
   operations: []
@@ -2123,6 +2199,15 @@ entries:
   terms:
     en:
     - Recruiting partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/recurring-question-legal
+  terms:
+    en:
+    - Recurring question (legal)
   capabilities: []
   rules: []
   operations: []
@@ -2699,6 +2784,7 @@ entries:
   operations: []
   documents:
   - bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+  - bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
   related: []
 - key: bss:term/shared-secret
   terms:
@@ -2997,6 +3083,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/template-adaptation
+  terms:
+    en:
+    - Template adaptation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/template-release-marketing
+  terms:
+    en:
+    - Template release (marketing)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/terms-in-question
   terms:
     en:
@@ -3159,6 +3263,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/training-release-legal-awareness
+  terms:
+    en:
+    - Training release (legal awareness)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/training-release-marketing-or-analytics
   terms:
     en:
@@ -3177,6 +3290,7 @@ entries:
   operations: []
   documents:
   - bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+  - bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
   related: []
 - key: bss:term/transaction-contracts
   terms:

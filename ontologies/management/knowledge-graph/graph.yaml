@@ -13596,6 +13596,55 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/team-work-planning"]
+  - id: mgmt:term/brand-usage-rules
+    type: Concept
+    label: "Brand usage rules"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/brand-use-finding
+    type: Concept
+    label: "Brand use finding"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/work-plan-management-team
+    type: Concept
+    label: "Work plan (Management Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/progress-of-the-management-team-s-own-work
+    type: Concept
+    label: "Progress (of the Management Team's own work)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/carrying-out-of-an-outcome
+    type: Concept
+    label: "Carrying out of an outcome"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/alignment-amendment
+    type: Concept
+    label: "Alignment amendment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/standards-alignment-result
+    type: Concept
+    label: "Standards alignment result"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -34837,3 +34886,57 @@ edges:
   - from: mgmt:subdomain/standards
     to: tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
     type: documented_by
+  - from: mgmt:capability/brand-usage-rules
+    to: bss:capability/marketing-method-library
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (marketing-method-lifecycle stages 4 and 5)"
+      note: "Alignment at stage 4 comes before publication in the shared library at stage 5; order only, since whether a finding is a condition of publication is open."
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:capability/team-work-planning
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/team-work-planning, Related capabilities; mgmt:catalog/contract/team-decision-recording second output"
+      note: "Stage 5 before stage 6; the recorded decision passes as work to plan. Not requires: whether work rests on the consensus or the confirmed record is open (team decision recording contract, open question 6)."
+  - from: mgmt:capability/progress-tracking
+    to: mgmt:capability/team-work-planning
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/progress-tracking precondition 1"
+      note: "Precondition 1: there is an approved plan to track against only because planning made it the current plan (team work planning contract, guarantee 1)."
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: pt:capability/change-impact-tracing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Order only: stage 1 before stage 2 of pt:journey/external-change-into-roadmap."
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: pt:capability/change-impact-tracing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Order only: stage 1 before stage 2."
+  - from: mgmt:capability/standards-exception-and-non-conformance-handling
+    to: tech:capability/standards-exception-advice
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/standards-exception-and-non-conformance-handling precondition 2; tech:catalog/contract/standards-exception-advice guarantee 1; domain maps, Decisions from review"
+      note: "Its precondition 2 (a decision needs the Technical Team's advice) holds only because the advice capability gave it."
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: tech:capability/portability-pattern-capture
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/portability-pattern-capture.md; journey outcome"
+      note: "Journey order, stage 8 then stage 9 ('lessons are captured once the change closes'); not triggers, because what closes a change is not recorded"
+  - from: mgmt:capability/service-standards-alignment
+    to: mgmt:capability/service-agreement-management
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md"
+      note: "Both at stage 5 of this journey; the Management lifecycle journey orders them (check at stage 3, agreement at stage 4), so the order for a new service is a question for the steward."
+  - from: mgmt:capability/service-standards-alignment
+    to: bss:capability/team-capacity-planning
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 5 then stage 6 (journey order only)."

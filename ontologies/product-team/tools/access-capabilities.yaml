@@ -92,19 +92,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/consensus-facilitator
-- id: pt:access/automated-testing
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/automated-testing/record-test-run
-  - pt:permission/automated-testing/propose-test
-  - pt:permission/automated-testing/approve-test
-  - pt:permission/automated-testing/decline-test
-  - pt:permission/automated-testing/read-test-results
-  basis: owned_by
-  roles:
-  - pt:role/product-engineer
 - id: pt:access/backup-and-restore
   label: Run the product's backups and approve restores
   description: Run and record backups, draft, approve or decline restores of production data, and dispose of backups to the retention schedule.
@@ -205,20 +192,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
-- id: pt:access/campaign-management
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/campaign-management/propose-campaign-plan
-  - pt:permission/campaign-management/approve-campaign-plan
-  - pt:permission/campaign-management/hand-over-campaign
-  - pt:permission/campaign-management/propose-campaign-review
-  - pt:permission/campaign-management/approve-campaign-review
-  - pt:permission/campaign-management/read-campaign
-  basis: owned_by
-  roles:
-  - pt:role/product-marketer
 - id: pt:access/capacity-cost-forecast-reading
   label: Reading the production cost forecast for the budget
   description: Reading the approved capacity plan and its production and infrastructure cost forecast to gather the planned spend for the budget and the forecast. The Team finance steward has no graph edge to the capability; the basis is the journey stage 'Input to the budget and forecast' (pt:journey/capacity-and-cost-cycle, stage 3), so 'contributes' is the nearest value.
@@ -311,10 +284,30 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/contract-and-tool-curator
-- id: pt:access/change-impact-tracing
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/change-impact-report-for-roadmap
+  label: Read impact reports for re-prioritization
+  description: See what an imposed change reaches in the product when preparing the roadmap's re-prioritization for the team's consensus.
+  described: true
+  permissions:
+  - pt:permission/change-impact-tracing/read-impact-report
+  basis: cross-team-caller
+  roles:
+  - pt:role/roadmap-steward
+- id: pt:access/change-impact-report-reading
+  label: Read change impact reports
+  description: See what a change of meaning reaches in the contracts, help content or positioning one keeps, before updating them.
+  described: true
+  permissions:
+  - pt:permission/change-impact-tracing/read-impact-report
+  basis: contributes
+  roles:
+  - pt:role/contract-and-tool-curator
+  - pt:role/education-content-author
+  - pt:role/product-marketer
+- id: pt:access/change-impact-tracing-run
+  label: Run and review change impact tracing
+  description: Trace a change of meaning to what it reaches, make the report available to the roles concerned, and review it and any missed links afterwards.
+  described: true
   permissions:
   - pt:permission/change-impact-tracing/record-impact-report
   - pt:permission/change-impact-tracing/publish-impact-report
@@ -974,10 +967,10 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/consensus-facilitator
-- id: pt:access/feature-implementation
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/feature-building
+  label: Building the product
+  description: Build changes to the product from approved planned work and approve or decline them before they stand.
+  described: true
   permissions:
   - pt:permission/feature-implementation/propose-feature-change
   - pt:permission/feature-implementation/approve-feature-change
@@ -986,6 +979,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-engineer
+- id: pt:access/feature-progress-view
+  label: Following built changes
+  description: See which changes are built, approved or declined, to review designs, coordinate work and prepare deployments.
+  described: true
+  permissions:
+  - pt:permission/feature-implementation/read-feature-changes
+  basis: contributes
+  roles:
+  - pt:role/product-designer
+  - pt:role/work-coordinator
+  - pt:role/delivery-engineer
 - id: pt:access/flag-expansion-opportunities
   label: Flag expansion opportunities
   description: Record an expansion opportunity that the team's usage or customer analysis shows, for the Customer success partner to decide on.
@@ -1319,6 +1323,28 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - pt:role/pricing-steward
+- id: pt:access/marketing-analysis-contribution
+  label: Contributing analysis to marketing
+  description: Contribute customer and segment findings to the positioning and insights to campaign plans and reviews, and see the positioning and campaigns; approves nothing.
+  described: true
+  permissions:
+  - pt:permission/product-positioning/propose-positioning
+  - pt:permission/product-positioning/read-positioning
+  - pt:permission/campaign-management/propose-campaign-plan
+  - pt:permission/campaign-management/propose-campaign-review
+  - pt:permission/campaign-management/read-campaign
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/marketing-fund-oversight
+  label: Seeing campaigns funded from the marketing fund
+  description: See campaigns, their approved spend and spend so far, for the committed marketing fund; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/campaign-management/read-campaign
+  basis: contributes
+  roles:
+  - pt:role/profit-participation-steward
 - id: pt:access/marketing-goal-drafting
   label: Draft and record the team's marketing goals
   description: Prepare marketing goals and measures for the team, and record them as the team's once the team has agreed them by consensus.
@@ -1330,17 +1356,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-marketer
-- id: pt:access/marketing-materials-production
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/marketing-reading
+  label: Reading the team's marketing
+  description: See the team's positioning and approved marketing material for sales and for checks after a change of meaning; changes nothing.
+  described: true
   permissions:
-  - pt:permission/marketing-materials-production/propose-material
-  - pt:permission/marketing-materials-production/approve-material
+  - pt:permission/product-positioning/read-positioning
   - pt:permission/marketing-materials-production/read-material
-  basis: owned_by
+  basis: contributes
   roles:
-  - pt:role/product-marketer
+  - pt:role/account-executive
+  - pt:role/catalog-steward
 - id: pt:access/matching-purchases-to-the-budget
   label: Matching purchases to the budget
   description: Checking a planned purchase against the budget and reading the team's orders and submissions to match them to the budget.
@@ -1542,6 +1568,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/pipeline-test-running
+  label: Running tests in the delivery pipeline
+  description: Run the product's approved tests on built changes in the pipeline and read the results before release.
+  described: true
+  permissions:
+  - pt:permission/automated-testing/record-test-run
+  - pt:permission/automated-testing/read-test-results
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/plan-the-teams-work
   label: Plan the team's work
   description: Draft the team's work plan, record its approval for the members and read the planned work, without authority over any member.
@@ -1565,6 +1601,15 @@ access_capabilities:
   roles:
   - pt:role/account-executive
   - pt:role/team-finance-steward
+- id: pt:access/positioning-agreement-recording
+  label: Recording the team's agreed positioning
+  description: Record the positioning once the team has reached consensus on it.
+  described: true
+  permissions:
+  - pt:permission/product-positioning/record-positioning
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/post-incident-review-contribution
   label: Taking part in a post-incident review
   description: Prepare the timeline and draft findings, pass on committed fixes and lessons for the runbooks, and read past reviews.
@@ -1708,6 +1753,26 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/roadmap-steward
+- id: pt:access/product-marketing
+  label: Product marketing
+  description: Draft and approve the product's positioning, marketing material and campaigns, run approved campaigns and review them; record the positioning the team agreed.
+  described: true
+  permissions:
+  - pt:permission/product-positioning/propose-positioning
+  - pt:permission/product-positioning/record-positioning
+  - pt:permission/product-positioning/read-positioning
+  - pt:permission/marketing-materials-production/propose-material
+  - pt:permission/marketing-materials-production/approve-material
+  - pt:permission/marketing-materials-production/read-material
+  - pt:permission/campaign-management/propose-campaign-plan
+  - pt:permission/campaign-management/approve-campaign-plan
+  - pt:permission/campaign-management/hand-over-campaign
+  - pt:permission/campaign-management/propose-campaign-review
+  - pt:permission/campaign-management/approve-campaign-review
+  - pt:permission/campaign-management/read-campaign
+  basis: owned_by
+  roles:
+  - pt:role/product-marketer
 - id: pt:access/product-p-l-reading-for-decisions
   label: Reading the P&L reading for team decisions
   description: See the team's reading of its product P&L when the team agrees follow-up actions.
@@ -1738,17 +1803,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
-- id: pt:access/product-positioning
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/product-positioning/propose-positioning
-  - pt:permission/product-positioning/record-positioning
-  - pt:permission/product-positioning/read-positioning
-  basis: owned_by
-  roles:
-  - pt:role/product-marketer
 - id: pt:access/product-results-exchange-with-management-team
   label: Carry the product results exchange with the Management Team
   description: Hand the approved report to Product portfolio management, record the portfolio decisions, funding and capacity received, and read both. The role has no graph edge to the capability; journey stages name it.
@@ -1832,6 +1886,19 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/portfolio-steward
+- id: pt:access/product-test-authoring
+  label: Writing and approving the product's tests
+  description: Draft tests for the product's approved contracts, approve or decline drafted tests, and read results.
+  described: true
+  permissions:
+  - pt:permission/automated-testing/propose-test
+  - pt:permission/automated-testing/approve-test
+  - pt:permission/automated-testing/decline-test
+  - pt:permission/automated-testing/record-test-run
+  - pt:permission/automated-testing/read-test-results
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/product-usage-analysis
   label: Analyse product usage
   description: Run usage analysis on prepared data, record the insights and look at them afterwards.
@@ -2063,10 +2130,41 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
-- id: pt:access/release-planning-and-rollback
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/release-planning-and-rollback-contribute
+  label: Contribute to release plans
+  description: Drafting release plans with their content and risk assessment, and seeing plans and roll-backs, without accepting any risk.
+  described: true
+  permissions:
+  - pt:permission/release-planning-and-rollback/propose-release-plan
+  - pt:permission/release-planning-and-rollback/read-release-plans
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/release-planning-and-rollback-incident
+  label: Take a release back during an incident
+  description: Drafting the roll-back of a failed release or of one an incident calls to take back, and following plans and roll-backs while production is restored.
+  described: true
+  permissions:
+  - pt:permission/release-planning-and-rollback/propose-roll-back
+  - pt:permission/release-planning-and-rollback/read-release-plans
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/release-planning-and-rollback-incident-command
+  label: Decide a roll-back while commanding an incident
+  description: Drafting and approving a roll-back while commanding a product incident, if it is decided that the Incident coordinator approves roll-backs during an incident (open).
+  described: true
+  permissions:
+  - pt:permission/release-planning-and-rollback/propose-roll-back
+  - pt:permission/release-planning-and-rollback/approve-roll-back
+  - pt:permission/release-planning-and-rollback/read-release-plans
+  basis: contributes
+  roles:
+  - pt:role/incident-coordinator
+- id: pt:access/release-planning-and-rollback-own
+  label: Plan releases and roll them back
+  description: Planning each release, accepting or declining its deployment risk, preparing and using the way back, and telling Customer support what a release changes.
+  described: true
   permissions:
   - pt:permission/release-planning-and-rollback/propose-release-plan
   - pt:permission/release-planning-and-rollback/approve-release-plan
@@ -2078,6 +2176,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/release-planning-and-rollback-support-view
+  label: See what releases change
+  description: Seeing release plans and roll-backs so that customer support knows what a release changes.
+  described: true
+  permissions:
+  - pt:permission/release-planning-and-rollback/read-release-plans
+  basis: contributes
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/release-readiness-view
   label: Prepare releases for deployment
   description: Check that a release is ready for deployment and see what was deployed.
@@ -2375,10 +2482,10 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/pricing-steward
-- id: pt:access/secure-coding
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/secure-coding-build-and-approve
+  label: Build and approve security changes
+  description: Drafting, checking, approving and declining the security changes that keep the product within published security policies and approved standards, including hardening after a security incident.
+  described: true
   permissions:
   - pt:permission/secure-coding/propose-security-change
   - pt:permission/secure-coding/check-security-change
@@ -2388,6 +2495,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-engineer
+- id: pt:access/secure-coding-incident-view
+  label: Follow the hardening after an incident
+  description: Seeing which hardening changes were made after a security incident, for incident handling and the joint review.
+  described: true
+  permissions:
+  - pt:permission/secure-coding/read-security-changes
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/secure-coding-pipeline-checks
+  label: Run security checks in the delivery pipelines
+  description: Drafting and checking security changes from the results of the pipeline security checks, and seeing their state, without approving anything.
+  described: true
+  permissions:
+  - pt:permission/secure-coding/propose-security-change
+  - pt:permission/secure-coding/check-security-change
+  - pt:permission/secure-coding/read-security-changes
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/seeing-that-a-tmlu-was-reviewed
   label: Seeing that a member's TMLU was reviewed
   description: Sees only that a review was held and which result it had, for example before a removal is put to the team.

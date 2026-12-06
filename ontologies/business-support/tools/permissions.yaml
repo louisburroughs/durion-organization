@@ -1634,8 +1634,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send a request to the outside legal expert service to supply or check the legal content of a training, once the Regulatory advisor has approved sending it.
+  described: true
 - id: bss:permission/legal-awareness-training/record-service-training-content
   capability: bss:capability/legal-awareness-training
   kind: command
@@ -1644,8 +1644,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the legal content the outside legal expert service returned for a training.
+  described: true
 - id: bss:permission/legal-awareness-training/propose-training-release
   capability: bss:capability/legal-awareness-training
   kind: command
@@ -1654,8 +1654,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft new or revised legal awareness training, or a notice of a change in the law, and put it before the Regulatory advisor; nothing reaches a team until it is approved.
+  described: true
 - id: bss:permission/legal-awareness-training/approve-training-release
   capability: bss:capability/legal-awareness-training
   kind: command
@@ -1664,8 +1664,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a legal awareness training release or notice so that teams can take it; held only by a person in the Regulatory advisor role.
+  described: true
 - id: bss:permission/legal-awareness-training/read-approved-training
   capability: bss:capability/legal-awareness-training
   kind: query
@@ -1674,8 +1674,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Take approved legal awareness training or see which approved training exists; it shows nothing that is not approved.
+  described: true
 - id: bss:permission/legal-awareness-training/record-training-delivered
   capability: bss:capability/legal-awareness-training
   kind: command
@@ -1684,8 +1684,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that approved legal awareness training or a notice was delivered to the teams, without recording anything about an individual.
+  described: true
 - id: bss:permission/legal-constraint-explanation/hand-over-legal-question
   capability: bss:capability/legal-constraint-explanation
   kind: command
@@ -1964,8 +1964,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft the advertising, consent and privacy constraints, as Legal explained them and Privacy & data protection published them, into a marketing method or template for approval.
+  described: true
 - id: bss:permission/marketing-compliance-guidance/approve-constraints
   capability: bss:capability/marketing-compliance-guidance
   kind: command
@@ -1974,8 +1974,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve the constraints built into a marketing method or template; held by a person, never an AI agent.
+  described: true
 - id: bss:permission/marketing-compliance-guidance/check-affected-methods-and-templates
   capability: bss:capability/marketing-compliance-guidance
   kind: query
@@ -1984,8 +1984,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which published marketing methods and templates carry a constraint that changed after a change in marketing rules.
+  described: true
 - id: bss:permission/marketing-compliance-guidance/read-built-in-constraints
   capability: bss:capability/marketing-compliance-guidance
   kind: query
@@ -1994,8 +1994,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read which approved constraints a published marketing method or template carries and what each rests on.
+  described: true
 - id: bss:permission/marketing-method-library/propose-method-release
   capability: bss:capability/marketing-method-library
   kind: command
@@ -2054,8 +2054,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or revised shared marketing template and put it forward for the Marketing methods steward's approval; nothing is published by this alone.
+  described: true
 - id: bss:permission/marketing-template-provision/approve-template-release
   capability: bss:capability/marketing-template-provision
   kind: command
@@ -2064,8 +2064,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a proposed marketing template so that it is published for teams to adapt; held by a person, never an AI agent.
+  described: true
 - id: bss:permission/marketing-template-provision/read-published-template
   capability: bss:capability/marketing-template-provision
   kind: query
@@ -2074,8 +2074,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the approved, published marketing templates in order to adapt one for the team's own product.
+  described: true
 - id: bss:permission/marketing-training-delivery/propose-training-release
   capability: bss:capability/marketing-training-delivery
   kind: command
@@ -2534,8 +2534,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a team cannot yet meet a published security policy or privacy requirement, and what is missing.
+  described: true
 - id: bss:permission/policy-non-conformance-handling/propose-path
   capability: bss:capability/policy-non-conformance-handling
   kind: command
@@ -2544,8 +2544,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with the team, a path to meeting a policy from the approved assessment of the risk the shortfall leaves open.
+  described: true
 - id: bss:permission/policy-non-conformance-handling/record-agreed-path
   capability: bss:capability/policy-non-conformance-handling
   kind: command
@@ -2554,8 +2554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the path agreed with a team and pass the open risk to the Management Team's Enterprise risk; a person only, never an AI agent.
+  described: true
 - id: bss:permission/policy-non-conformance-handling/record-policy-met
   capability: bss:capability/policy-non-conformance-handling
   kind: command
@@ -2564,8 +2564,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record at follow-up that a team now meets the policy and close its shortfall.
+  described: true
 - id: bss:permission/policy-non-conformance-handling/read-non-conformance
   capability: bss:capability/policy-non-conformance-handling
   kind: query
@@ -2574,8 +2574,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'See a recorded shortfall: the policy concerned, the risk left open, the agreed path and whether it is open or met.'
+  described: true
 - id: bss:permission/post-incident-review/propose-post-incident-findings
   capability: bss:capability/post-incident-review
   kind: command

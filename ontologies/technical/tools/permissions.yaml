@@ -734,8 +734,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which experiments members can join might fit a member's development plan, as suggestions for the member's Mentor.
+  described: true
 - id: tech:permission/experiment-based-learning/record-learning-experiment
   capability: tech:capability/experiment-based-learning
   kind: command
@@ -744,8 +744,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a Mentor has chosen an experiment for a member to learn on, alongside the Mentor.
+  described: true
 - id: tech:permission/experiment-based-learning/record-evidence-of-growth
   capability: tech:capability/experiment-based-learning
   kind: command
@@ -754,8 +754,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a Mentor's evidence of the growth a member has shown in work on a learning experiment.
+  described: true
 - id: tech:permission/experiment-based-learning/read-learning
   capability: tech:capability/experiment-based-learning
   kind: query
@@ -764,8 +764,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which experiments a member is learning on, with which Mentor, and the evidence of growth recorded.
+  described: true
 - id: tech:permission/graduate-intake/record-graduate-received
   capability: tech:capability/graduate-intake
   kind: command
@@ -854,8 +854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft an incident handling or post-incident review practice, with AI help, for the Reliability practice engineer to accept or decline; nothing is offered to any team by this alone.
+  described: true
 - id: tech:permission/incident-practice-guidance/publish-incident-practice
   capability: tech:capability/incident-practice-guidance
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Accept a drafted incident practice and offer it to every Product Team; reserved to a person holding the Reliability practice engineer role.
+  described: true
 - id: tech:permission/incident-practice-guidance/decline-incident-practice
   capability: tech:capability/incident-practice-guidance
   kind: command
@@ -874,8 +874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted incident practice so that no team is offered it; reserved to a person holding the Reliability practice engineer role.
+  described: true
 - id: tech:permission/incident-practice-guidance/list-incident-practices
   capability: tech:capability/incident-practice-guidance
   kind: query
@@ -884,8 +884,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which incident handling and post-incident review practices are offered to Product Teams; shows no drafts and nothing about any product's incidents.
+  described: true
 - id: tech:permission/learning-effectiveness-review/check-progress-against-plan
   capability: tech:capability/learning-effectiveness-review
   kind: query
@@ -894,8 +894,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare a comparison of a member's evidence of growth with the member's development plan, for the Capability assessor to judge.
+  described: true
 - id: tech:permission/learning-effectiveness-review/record-progress-finding
   capability: tech:capability/learning-effectiveness-review
   kind: command
@@ -904,8 +904,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the Capability assessor's finding of whether a member is showing the growth set out in the development plan.
+  described: true
 - id: tech:permission/learning-effectiveness-review/propose-adjustment
   capability: tech:capability/learning-effectiveness-review
   kind: command
@@ -914,8 +914,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Propose a change to how a member is learning where the member's growth falls short of the plan.
+  described: true
 - id: tech:permission/learning-effectiveness-review/approve-adjustment
   capability: tech:capability/learning-effectiveness-review
   kind: command
@@ -924,8 +924,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a proposed change to how a member is learning, before it takes effect.
+  described: true
 - id: tech:permission/learning-effectiveness-review/read-progress-finding
   capability: tech:capability/learning-effectiveness-review
   kind: query
@@ -934,8 +934,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See a member's progress finding and any approved change to how the member is learning.
+  described: true
 - id: tech:permission/licence-clearance-record-keeping/record-licence-clearance
   capability: tech:capability/licence-clearance-record-keeping
   kind: command
@@ -1464,8 +1464,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a portability pattern from judged trials and records of support and put it to the Portability method steward for approval.
+  described: true
 - id: tech:permission/portability-pattern-capture/approve-portability-pattern
   capability: tech:capability/portability-pattern-capture
   kind: command
@@ -1474,8 +1474,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted portability pattern so that it is available to Reference architectures & patterns.
+  described: true
 - id: tech:permission/portability-pattern-capture/decline-portability-pattern
   capability: tech:capability/portability-pattern-capture
   kind: command
@@ -1484,8 +1484,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted portability pattern so that it never becomes a pattern.
+  described: true
 - id: tech:permission/portability-pattern-capture/read-portability-pattern
   capability: tech:capability/portability-pattern-capture
   kind: query
@@ -1494,8 +1494,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the approved portability patterns and the transfer records they draw on.
+  described: true
 - id: tech:permission/practical-experimentation/propose-experiment
   capability: tech:capability/practical-experimentation
   kind: command
@@ -2084,8 +2084,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare, with AI help, a working analysis of what a team's requested exception to an approved standard would change technically; it gives no advice and decides nothing.
+  described: true
 - id: tech:permission/standards-exception-advice/issue-exception-advice
   capability: tech:capability/standards-exception-advice
   kind: command
@@ -2094,8 +2094,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Give the Management Team's Standards subdomain the Technical Team's advice on a team's requested exception to an approved standard; it grants or refuses nothing.
+  described: true
 - id: tech:permission/standards-exception-advice/read-exception-advice
   capability: tech:capability/standards-exception-advice
   kind: query
@@ -2104,8 +2104,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the advice the Technical Team gave on a team's requested exception to an approved standard.
+  described: true
 - id: tech:permission/team-decision-record-keeping/record-team-decision
   capability: tech:capability/team-decision-record-keeping
   kind: command
@@ -2114,8 +2114,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record in the Technical Team's decision record a decision the team reached by consensus; an AI agent may do this unattended, and the Consensus facilitator reviews it afterwards.
+  described: true
 - id: tech:permission/team-decision-record-keeping/list-team-decisions
   capability: tech:capability/team-decision-record-keeping
   kind: query
@@ -2124,8 +2124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the list of decisions in the Technical Team's decision record, including those not yet reviewed.
+  described: true
 - id: tech:permission/team-decision-record-keeping/read-team-decision
   capability: tech:capability/team-decision-record-keeping
   kind: query
@@ -2134,8 +2134,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read one decision in the Technical Team's decision record.
+  described: true
 - id: tech:permission/team-decision-record-keeping/record-legal-hold
   capability: tech:capability/team-decision-record-keeping
   kind: command
@@ -2144,8 +2144,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record that a legal hold from Records management & retention covers, or no longer covers, the Technical Team's decision record.
+  described: true
 - id: tech:permission/team-decision-record-keeping/dispose-decision-record
   capability: tech:capability/team-decision-record-keeping
   kind: command
@@ -2154,8 +2154,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Dispose of a decision record of the Technical Team once the retention schedule allows it and no legal hold covers it.
+  described: true
 - id: tech:permission/team-risk-reporting/list-team-risks
   capability: tech:capability/team-risk-reporting
   kind: query
@@ -2344,8 +2344,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Carry out a trial transfer of a migration method in a tools-development sandbox and put the result to the Portability method steward; the result counts for nothing until judged.
+  described: true
 - id: tech:permission/technology-transfer-experiments/approve-trial-result
   capability: tech:capability/technology-transfer-experiments
   kind: command
@@ -2354,8 +2354,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Judge a trial transfer result and record the judged trial with the method it tried, so the method can be shown as tried.
+  described: true
 - id: tech:permission/technology-transfer-experiments/decline-trial-result
   capability: tech:capability/technology-transfer-experiments
   kind: command
@@ -2364,8 +2364,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a trial transfer result as not a reliable account of the trial, so nothing is recorded as judged.
+  described: true
 - id: tech:permission/technology-transfer-experiments/read-judged-trial
   capability: tech:capability/technology-transfer-experiments
   kind: query
@@ -2374,8 +2374,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the judged trials of a migration method.
+  described: true
 - id: tech:permission/technology-transfer-support/issue-transfer-guidance
   capability: tech:capability/technology-transfer-support
   kind: command
@@ -2384,8 +2384,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Give a Product Team that asked for help guidance for its own technology transfer or for applying the method for a mandatory change.
+  described: true
 - id: tech:permission/technology-transfer-support/record-transfer-support
   capability: tech:capability/technology-transfer-support
   kind: command
@@ -2394,8 +2394,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the support given to a team's technology transfer, with the team and the method, for later pattern capture.
+  described: true
 - id: tech:permission/technology-transfer-support/read-transfer-support
   capability: tech:capability/technology-transfer-support
   kind: query
@@ -2404,8 +2404,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See what technology transfer support has been recorded for a team or a method.
+  described: true
 - id: tech:permission/tmlu-negotiation/read-negotiation-status
   capability: tech:capability/tmlu-negotiation
   kind: query
@@ -2534,8 +2534,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a tooling need a team has stated, with the team it came from, as a candidate topic for the research agenda.
+  described: true
 - id: tech:permission/tooling-needs-gathering/propose-tooling-need
   capability: tech:capability/tooling-needs-gathering
   kind: command
@@ -2544,8 +2544,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a possible tooling need from usage signals or survey answers for the Innovation disseminator to record or leave.
+  described: true
 - id: tech:permission/tooling-needs-gathering/withdraw-tooling-need
   capability: tech:capability/tooling-needs-gathering
   kind: command
@@ -2554,8 +2554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Take a stated tooling need out of the current view when the team that stated it no longer has it.
+  described: true
 - id: tech:permission/tooling-needs-gathering/list-tooling-needs
   capability: tech:capability/tooling-needs-gathering
   kind: query
@@ -2564,8 +2564,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the stated tooling needs in the current view, each with the team it came from.
+  described: true
 - id: tech:permission/transfer-candidate-availability/propose-availability-profile
   capability: tech:capability/transfer-candidate-availability
   kind: command

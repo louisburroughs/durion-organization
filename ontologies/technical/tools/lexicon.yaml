@@ -5,6 +5,15 @@ id: tech:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: tech:term/adjustment-to-the-learning-approach
+  terms:
+    en:
+    - Adjustment (to the learning approach)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/adopting-team
   terms:
     en:
@@ -120,6 +129,15 @@ entries:
   terms:
     en:
     - Allocation proposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/analysis-of-an-exception-s-effect
+  terms:
+    en:
+    - Analysis of an exception's effect
   capabilities: []
   rules: []
   operations: []
@@ -336,6 +354,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/current-view-of-stated-needs
+  terms:
+    en:
+    - Current view of stated needs
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/decision-entry-technical-team
+  terms:
+    en:
+    - Decision entry (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/declaration-of-interest
   terms:
     en:
@@ -378,6 +414,16 @@ entries:
   terms:
     en:
     - Development plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+  related: []
+- key: tech:term/drafted-need
+  terms:
+    en:
+    - Drafted need
   capabilities: []
   rules: []
   operations: []
@@ -473,7 +519,18 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+  related: []
+- key: tech:term/exception-advice
+  terms:
+    en:
+    - Exception advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
   related: []
 - key: tech:term/experienced-mentor
   terms:
@@ -491,7 +548,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
   related: []
 - key: tech:term/fact-about-a-review
   terms:
@@ -585,6 +643,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/incident-practice
+  terms:
+    en:
+    - Incident practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/initial-assessment
   terms:
     en:
@@ -639,6 +706,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/judged-trial
+  terms:
+    en:
+    - Judged trial
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/lab-environment
   terms:
     en:
@@ -650,6 +726,26 @@ entries:
   - tech:operation/sandbox-provisioning/issue-sandbox
   - tech:operation/sandbox-provisioning/record-lab-environment-ready
   - tech:operation/sandbox-provisioning/check-sandbox-ready
+  documents:
+  - tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+  related: []
+- key: tech:term/learning-experiment
+  terms:
+    en:
+    - Learning experiment
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+  related: []
+- key: tech:term/learning-through-experiments
+  terms:
+    en:
+    - Learning through experiments
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
   related: []
 - key: tech:term/licence-record
@@ -784,6 +880,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
   - tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
   related: []
 - key: tech:term/migration-method
@@ -793,7 +890,9 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+  - tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
   related: []
 - key: tech:term/model-change-notice
   terms:
@@ -996,6 +1095,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/portability-pattern
+  terms:
+    en:
+    - Portability pattern
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+  related: []
 - key: tech:term/prepared-evidence
   terms:
     en:
@@ -1009,6 +1118,15 @@ entries:
   terms:
     en:
     - Profit share (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/progress-finding
+  terms:
+    en:
+    - Progress finding
   capabilities: []
   rules: []
   operations: []
@@ -1031,6 +1149,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/proposal-to-retire-a-standard
+  terms:
+    en:
+    - Proposal to retire a standard
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
   related: []
 - key: tech:term/proposed-match
   terms:
@@ -1146,6 +1274,15 @@ entries:
   terms:
     en:
     - Recommendation (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/record-of-support-technology-transfer
+  terms:
+    en:
+    - Record of support (technology transfer)
   capabilities: []
   rules: []
   operations: []
@@ -1438,6 +1575,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/team-decision-record-technical-team
+  terms:
+    en:
+    - Team decision record (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/team-known-to-depend-on-a-model
   terms:
     en:
@@ -1504,6 +1650,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/technology-transfer
+  terms:
+    en:
+    - Technology transfer
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+  related: []
 - key: tech:term/tmlu-negotiation
   terms:
     en:
@@ -1541,6 +1697,16 @@ entries:
   documents:
   - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
   related: []
+- key: tech:term/transfer-guidance
+  terms:
+    en:
+    - Transfer guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+  related: []
 - key: tech:term/transfer-hand-over
   terms:
     en:
@@ -1550,10 +1716,38 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/transfer-record
+  terms:
+    en:
+    - Transfer record
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+  related: []
 - key: tech:term/trial-results
   terms:
     en:
     - Trial results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/trial-transfer
+  terms:
+    en:
+    - Trial transfer
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/trial-transfer-result
+  terms:
+    en:
+    - Trial transfer result
   capabilities: []
   rules: []
   operations: []
@@ -1577,6 +1771,15 @@ entries:
   operations: []
   documents:
   - pt:contract/consensus-decisions-escalation-to-governance-escalations
+  related: []
+- key: tech:term/usage-signals
+  terms:
+    en:
+    - Usage signals
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/vendor-and-licence-assessment
   terms:

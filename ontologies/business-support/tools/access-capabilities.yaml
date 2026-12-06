@@ -1019,20 +1019,40 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/ip-recorder
-- id: bss:access/legal-awareness-training
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/legal-awareness-training-approval
+  label: Approve legal awareness training
+  description: Decide which legal awareness training and notices of a change in the law teams are given, and record their delivery.
+  described: true
   permissions:
-  - bss:permission/legal-awareness-training/hand-over-training-content
-  - bss:permission/legal-awareness-training/record-service-training-content
-  - bss:permission/legal-awareness-training/propose-training-release
   - bss:permission/legal-awareness-training/approve-training-release
-  - bss:permission/legal-awareness-training/read-approved-training
+  - bss:permission/legal-awareness-training/record-service-training-content
   - bss:permission/legal-awareness-training/record-training-delivered
   basis: owned_by
   roles:
   - bss:role/regulatory-advisor
+- id: bss:access/legal-awareness-training-format
+  label: Shape legal awareness training format
+  description: Bring the people-practice training format into legal awareness training drafts and see the approved training.
+  described: true
+  permissions:
+  - bss:permission/legal-awareness-training/propose-training-release
+  - bss:permission/legal-awareness-training/read-approved-training
+  basis: contributes
+  roles:
+  - bss:role/people-practice-trainer
+- id: bss:access/legal-awareness-training-preparation
+  label: Prepare legal awareness training
+  description: Ask the outside legal expert service for content and draft training releases and notices for approval.
+  described: true
+  permissions:
+  - bss:permission/legal-awareness-training/hand-over-training-content
+  - bss:permission/legal-awareness-training/propose-training-release
+  - bss:permission/legal-awareness-training/read-approved-training
+  basis: contributes
+  roles:
+  - bss:role/regulatory-advisor
+  - bss:role/contract-counsel
+  - bss:role/ip-recorder
 - id: bss:access/legal-constraint-explaining
   label: Explaining legal constraints to a team
   description: Putting a team's question to the outside legal expert service, recording what comes back, preparing the explanation and approving it before the team is told.
@@ -1196,10 +1216,22 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/marketing-analytics-trainer
-- id: bss:access/marketing-compliance-guidance
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/marketing-compliance-reference
+  label: Look up the constraints in marketing methods and templates
+  description: See which approved constraints a published method or template carries, for training, for Legal and Privacy follow-up, or to start a team's own material from them.
+  described: true
+  permissions:
+  - bss:permission/marketing-compliance-guidance/read-built-in-constraints
+  basis: cross-team-caller
+  roles:
+  - bss:role/marketing-analytics-trainer
+  - bss:role/regulatory-advisor
+  - bss:role/privacy-officer
+  - pt:role/product-marketer
+- id: bss:access/marketing-compliance-stewardship
+  label: Build constraints into marketing methods and templates
+  description: Draft and approve the advertising, consent and privacy constraints the shared methods and templates carry, and find which ones a change affects.
+  described: true
   permissions:
   - bss:permission/marketing-compliance-guidance/propose-constraints
   - bss:permission/marketing-compliance-guidance/approve-constraints
@@ -1241,10 +1273,10 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - mgmt:role/brand-communications-steward
-- id: bss:access/marketing-template-provision
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/marketing-template-stewardship
+  label: Keep the marketing templates
+  description: Draft, revise and approve the shared marketing templates teams adapt for their products.
+  described: true
   permissions:
   - bss:permission/marketing-template-provision/propose-template-release
   - bss:permission/marketing-template-provision/approve-template-release
@@ -1252,6 +1284,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/marketing-methods-steward
+- id: bss:access/marketing-template-use
+  label: Use the marketing templates
+  description: Pick up published marketing templates, to adapt them for a team's product or to teach with them.
+  described: true
+  permissions:
+  - bss:permission/marketing-template-provision/read-published-template
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-marketer
+  - bss:role/marketing-analytics-trainer
 - id: bss:access/marketing-training-content-contributor
   label: Marketing training content contributor
   description: Put forward the method content of marketing training for the trainer's approval.
@@ -2033,9 +2075,9 @@ access_capabilities:
   roles:
   - bss:role/privacy-officer
 - id: bss:access/policy-non-conformance-handling
-  label: TODO
-  description: TODO
-  described: false
+  label: Handle policy shortfalls
+  description: Record a team's shortfall against a security or privacy policy, work out and record a path to meeting it with the team, pass the open risk to Enterprise risk and close the shortfall when the policy is met.
+  described: true
   permissions:
   - bss:permission/policy-non-conformance-handling/record-shortfall
   - bss:permission/policy-non-conformance-handling/propose-path
@@ -2045,6 +2087,25 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/security-risk-architect
+- id: bss:access/policy-shortfall-reporting-from-operations
+  label: Report shortfalls found in monitoring
+  description: Record a shortfall that monitoring or incident work has found, and see its state.
+  described: true
+  permissions:
+  - bss:permission/policy-non-conformance-handling/record-shortfall
+  - bss:permission/policy-non-conformance-handling/read-non-conformance
+  basis: contributes
+  roles:
+  - bss:role/security-incident-responder
+- id: bss:access/policy-shortfall-view-for-team
+  label: See a team's own policy shortfall
+  description: 'See the record of a shortfall concerning the team''s product: the policy, the risk left open, the agreed path and its state.'
+  described: true
+  permissions:
+  - bss:permission/policy-non-conformance-handling/read-non-conformance
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-engineer
 - id: bss:access/post-incident-review-conduct
   label: Run security post-incident reviews
   description: Have findings drafted, approve them with the affected team and hand the approved lessons on.
@@ -2193,6 +2254,18 @@ access_capabilities:
   - bss:role/regulatory-advisor
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
+- id: bss:access/privacy-shortfall-assessment
+  label: Assess privacy shortfalls
+  description: Record a shortfall against a privacy requirement, take part in drafting the path to meeting it, close it at follow-up and see its record.
+  described: true
+  permissions:
+  - bss:permission/policy-non-conformance-handling/record-shortfall
+  - bss:permission/policy-non-conformance-handling/propose-path
+  - bss:permission/policy-non-conformance-handling/record-policy-met
+  - bss:permission/policy-non-conformance-handling/read-non-conformance
+  basis: contributes
+  roles:
+  - bss:role/privacy-officer
 - id: bss:access/privileged-access-register-keeping
   label: Keep the privileged access register
   description: Bringing the register up to date, reading who holds administrative access and listing what a single person or team holds.

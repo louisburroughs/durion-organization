@@ -9715,6 +9715,132 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/release-planning-and-rollback"]
+  - id: pt:term/security-change
+    type: Concept
+    label: "Security change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/hardening-of-the-product
+    type: Concept
+    label: "Hardening (of the product)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/positioning-the-team-s-positioning
+    type: Concept
+    label: "Positioning (the team's positioning)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/draft-positioning
+    type: Concept
+    label: "Draft positioning"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/material-need
+    type: Concept
+    label: "Material need"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/piece-of-marketing-material
+    type: Concept
+    label: "Piece of marketing material"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/campaign-plan
+    type: Concept
+    label: "Campaign plan"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/campaign-review
+    type: Concept
+    label: "Campaign review"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/release-plan
+    type: Concept
+    label: "Release plan"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/deployment-risk
+    type: Concept
+    label: "Deployment risk"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/way-back
+    type: Concept
+    label: "Way back"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/roll-back
+    type: Concept
+    label: "Roll-back"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/impact-report
+    type: Concept
+    label: "Impact report"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/change-of-meaning
+    type: Concept
+    label: "Change of meaning"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/imposed-change
+    type: Concept
+    label: "Imposed change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/built-change
+    type: Concept
+    label: "Built change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/test-result
+    type: Concept
+    label: "Test result"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/verified-change
+    type: Concept
+    label: "Verified change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -26174,3 +26300,105 @@ edges:
   - from: pt:subdomain/product-engineering
     to: tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
     type: documented_by
+  - from: pt:capability/secure-coding
+    to: pt:capability/incident-response
+    type: requires
+    props:
+      basis: "pt:catalog/contract/incident-response; context-map row 'SRE | Product engineering | fixes, sandbox environments'; pt:journey/security-incident-product-side stages 1, 2 and 5"
+      note: "Precondition 4: the fixes the contained incident calls for come from Incident response (output 'Fixes needed during the incident')."
+  - from: pt:capability/secure-coding
+    to: pt:capability/live-product-maintenance
+    type: parallel_with
+    props:
+      basis: "pt:journey/security-incident-product-side stage 5"
+      note: "Both at stage 5; no source orders them."
+  - from: pt:capability/secure-coding
+    to: pt:capability/backup-and-restore-operation
+    type: parallel_with
+    props:
+      basis: "pt:journey/security-incident-product-side stage 5"
+      note: "Both at stage 5 'Recovery and hardening'; no source orders recovery and hardening."
+  - from: pt:capability/secure-coding
+    to: pt:capability/post-incident-review
+    type: precedes
+    props:
+      basis: "pt:journey/security-incident-product-side stages 5 and 7"
+      note: "Stage 5 before stage 7; mere order."
+  - from: pt:capability/market-and-competitor-analysis
+    to: pt:capability/product-positioning
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/market-and-competitor-analysis (Outputs); pt:journey/product-positioning"
+      note: "Same stage here; in pt:journey/product-positioning the study is stage 1 and drafting stage 3, and the study's contract names positioning among its outputs; not requires, no source makes a study a condition"
+  - from: pt:capability/product-positioning
+    to: pt:capability/marketing-materials-production
+    type: parallel_with
+    props:
+      basis: "bss:journey/marketing-method-lifecycle"
+      note: "Same stage (6); no source in this journey orders them"
+  - from: pt:capability/product-positioning
+    to: pt:capability/campaign-management
+    type: parallel_with
+    props:
+      basis: "bss:journey/marketing-method-lifecycle"
+      note: "Same stage (6); no source in this journey orders them"
+  - from: pt:capability/marketing-materials-production
+    to: pt:capability/campaign-management
+    type: parallel_with
+    props:
+      basis: "bss:journey/marketing-method-lifecycle; pt:journey/marketing-campaign"
+      note: "Same stage (6); pt:journey/marketing-campaign orders them both ways (planning before materials, delivery after), so no single order holds"
+  - from: pt:capability/campaign-management
+    to: pt:capability/market-and-competitor-analysis
+    type: parallel_with
+    props:
+      basis: "bss:journey/marketing-method-lifecycle"
+      note: "Same stage (6); no source orders them"
+  - from: pt:capability/release-planning-and-rollback
+    to: pt:capability/incident-response
+    type: parallel_with
+    props:
+      basis: "pt:journey/product-incident stage 4; pt:catalog/contract/incident-response"
+      note: "Both at stage 4 'Handling and resolution'; a roll-back is part of the team's handling and no source makes either's output a precondition of the other."
+  - from: pt:capability/release-planning-and-rollback
+    to: pt:capability/post-incident-review
+    type: precedes
+    props:
+      basis: "pt:journey/product-incident stages 4 and 7"
+      note: "Stage 4 before stage 7; mere order."
+  - from: pt:capability/change-impact-tracing
+    to: pt:capability/production-ai-agent-oversight
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both used at stage 2 with no order given."
+  - from: pt:capability/change-impact-tracing
+    to: pt:capability/roadmap-prioritization
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/change-impact-tracing"
+      note: "Order only: stage 2 before stage 3; the report is an input but no source makes it a condition of re-prioritization."
+  - from: pt:capability/feature-implementation
+    to: pt:capability/mandatory-change-planning
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/feature-implementation.md"
+      note: "A mandatory change is built only once it is the team's approved planned work (planning guarantee 1); feature-implementation precondition 4"
+  - from: pt:capability/mandatory-change-planning
+    to: tech:capability/technology-transfer-support
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/technology-transfer-support.md"
+      note: "Journey order, stage 6 then stage 7; support answers the team's request, not its plan"
+  - from: pt:capability/automated-testing
+    to: pt:capability/feature-implementation
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/automated-testing.md"
+      note: "Precondition 1: there is something to test only once a change has been built (same stage 4 of pt:journey/mandatory-change-implementation)"
+  - from: pt:capability/automated-testing
+    to: pt:capability/release-deployment
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/automated-testing.md; pt:catalog/contract/release-deployment"
+      note: "Stage 4 before stage 5; a release is 'built and verified in the pipeline' (glossary). Not requires: Release deployment's precondition is the release's approval"
