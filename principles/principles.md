@@ -5,5 +5,5 @@
 3. **Customers, investors and team members are the three even legs of the tripod.** No leg outweighs another, and a decision that shortens one tips the whole.
 4. Running our products gives our customers a measurable strategic advantage in their market
 5. **Defend the moat by being better.** What makes us hard to replace is what our ontologies know and how fast they learn, not our code. We keep the lead by improving faster than anyone can copy.
-6. Bias towards action
+6. **Bias towards action.** When the choice is between acting and waiting, we lean towards acting. This is a principle, not a rule: it guides individuals, teams and the enterprise, and it does not replace the decision rights each of them holds.
 7. Perform the smallest experiments we can to learn something new.
