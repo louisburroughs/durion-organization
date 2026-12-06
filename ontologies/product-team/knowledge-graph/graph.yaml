@@ -8873,6 +8873,223 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/channel-performance-analysis"]
+  - id: pt:term/customer-dispute
+    type: Concept
+    label: "Customer dispute"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/prepared-referral
+    type: Concept
+    label: "Prepared referral"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/dispute-referral
+    type: Concept
+    label: "Dispute referral"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/reading-of-the-product-p-l
+    type: Concept
+    label: "Reading of the product P&L"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/product-p-l
+    type: Concept
+    label: "Product P&L"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/account-health
+    type: Concept
+    label: "Account health"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/at-risk-flag
+    type: Concept
+    label: "At-risk flag"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/architecture-decision
+    type: Concept
+    label: "Architecture decision"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/approved-standard
+    type: Concept
+    label: "Approved standard"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/exception-to-an-approved-standard
+    type: Concept
+    label: "Exception to an approved standard"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/approved-backup-and-recovery-requirements
+    type: Concept
+    label: "Approved backup and recovery requirements"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/restore
+    type: Concept
+    label: "Restore"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/backup
+    type: Concept
+    label: "Backup"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/recovery-rehearsal
+    type: Concept
+    label: "Recovery rehearsal"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/recovery-result
+    type: Concept
+    label: "Recovery result"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/shortfall-recovery
+    type: Concept
+    label: "Shortfall (recovery)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/analysis-question
+    type: Concept
+    label: "Analysis question"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/agreed-measures
+    type: Concept
+    label: "Agreed measures"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/marketing-effectiveness-insights
+    type: Concept
+    label: "Marketing effectiveness insights"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/channel-findings
+    type: Concept
+    label: "Channel findings"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/body-of-feedback
+    type: Concept
+    label: "Body of feedback"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/questions-and-complaints
+    type: Concept
+    label: "Questions and complaints"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/drafted-need
+    type: Concept
+    label: "Drafted need"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/feedback-reply
+    type: Concept
+    label: "Feedback reply"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/committed-r-d-fund
+    type: Concept
+    label: "Committed R&D fund"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/proposed-commitment-of-the-r-d-fund
+    type: Concept
+    label: "Proposed commitment (of the R&D fund)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/r-d-portion
+    type: Concept
+    label: "R&D portion"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/intended-result-of-a-roadmap-item
+    type: Concept
+    label: "Intended result (of a roadmap item)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/drafted-outcome-conclusion
+    type: Concept
+    label: "Drafted outcome conclusion"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/outcome-judgement
+    type: Concept
+    label: "Outcome judgement"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/drafted-roadmap-item
+    type: Concept
+    label: "Drafted roadmap item"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -24513,3 +24730,269 @@ edges:
   - from: pt:subdomain/sre
     to: bss:contract/security-operations-incident-response-to-sre-incident-handling
     type: documented_by
+  - from: pt:capability/customer-dispute-referral
+    to: pt:capability/customer-contract-register
+    type: requires
+    props:
+      basis: "pt:catalog/contract/customer-dispute-referral; graph description 'supplies the contract'"
+      note: "The contract supplied with a referral is the register's confirmed entry (precondition 2)."
+  - from: pt:capability/customer-dispute-referral
+    to: mgmt:capability/lawsuit-and-claim-intake
+    type: triggers
+    props:
+      basis: "mgmt:catalog/capability/lawsuit-and-claim-intake 'Starts when'; mgmt:journey/customer-dispute-claim trigger"
+      note: "The referral starts intake in Disputes & claims."
+  - from: pt:capability/product-p-l-review
+    to: bss:capability/product-results-explanation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/product-p-l-review precondition 1; bss:catalog/contract/product-results-explanation guarantee 1"
+      note: "Precondition 1 (the P&L for the closed period has been reported and explained) holds only because the explanation was given; both in stage 1."
+  - from: pt:capability/product-p-l-review
+    to: pt:capability/product-results-reporting
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/product-p-l-review; pt:catalog/contract/product-results-reporting open question 3"
+      note: "Stage 1 before stage 2. Not requires: no context-map row carries the reading to Product roadmap & improvement."
+  - from: pt:capability/product-p-l-review
+    to: pt:capability/commercial-results-reporting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Reporting product results and receiving portfolio decisions)"
+      note: "Stage 1 before stage 2 in this journey; mere order (the order is reversed in pt:journey/commercial-results-reporting)."
+  - from: pt:capability/account-health-monitoring
+    to: pt:capability/product-results-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both stage 1 of Reviewing product health and continuity; neither uses the other's output."
+  - from: pt:capability/account-health-monitoring
+    to: pt:capability/reliability-monitoring
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both stage 1; neither uses the other's output."
+  - from: pt:capability/account-health-monitoring
+    to: pt:capability/product-p-l-review
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both stage 1; neither uses the other's output."
+  - from: pt:capability/account-health-monitoring
+    to: pt:capability/product-health-assessment
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/product-health-assessment (input 'Other health signals', open question 3)"
+      note: "Stage 1 before stage 2; whether account health is an input of the assessment is open there, so not requires."
+  - from: pt:capability/architecture-and-framework-selection
+    to: pt:capability/production-infrastructure-operation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/architecture-and-framework-selection, Related capabilities; journey stages"
+      note: "Stage 1 before stage 2; no precondition of Production infrastructure operation names a recorded choice."
+  - from: pt:capability/backup-and-restore-operation
+    to: pt:capability/production-infrastructure-operation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/backup-and-restore-operation precondition 1"
+      note: "Backups need production running, which Production infrastructure operation produces (its guarantee 1)."
+  - from: pt:capability/reliability-monitoring
+    to: pt:capability/backup-and-restore-operation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/backup-and-restore-operation, Related capabilities; journey stages"
+      note: "Stage 3 before stage 4. Mere order."
+  - from: pt:capability/recovery-exercising
+    to: pt:capability/backup-and-restore-operation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/recovery-exercising precondition 1"
+      note: "A rehearsal from backup needs recorded backups, which Backup and restore operation produces (its guarantee 1)."
+  - from: pt:capability/recovery-exercising
+    to: pt:capability/billing-integration-operation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/recovery-exercising, Related capabilities; journey stages"
+      note: "Stage 4 before stage 5. Mere order."
+  - from: pt:capability/marketing-effectiveness-analysis
+    to: pt:capability/analytics-data-preparation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/marketing-effectiveness-analysis"
+      note: "Its precondition 1 holds only because the data was prepared."
+  - from: pt:capability/channel-performance-analysis
+    to: pt:capability/analytics-data-preparation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/channel-performance-analysis"
+      note: "Its precondition 1 holds only because the data was prepared."
+  - from: pt:capability/usage-analysis
+    to: pt:capability/analytics-data-preparation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/usage-analysis precondition 1"
+      note: "Usage analysis precondition 1 names prepared data from this capability."
+  - from: pt:capability/customer-analysis
+    to: pt:capability/analytics-data-preparation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/customer-analysis precondition 1"
+      note: "Customer analysis precondition 1 names prepared data from this capability."
+  - from: pt:capability/marketing-effectiveness-analysis
+    to: pt:capability/channel-performance-analysis
+    type: parallel_with
+    props:
+      basis: "bss:journey/analytics-method-lifecycle stage 5"
+      note: "Both at stage 5; neither needs the other."
+  - from: pt:capability/customer-off-boarding
+    to: pt:capability/feedback-collection-and-consolidation
+    type: triggers
+    props:
+      basis: "pt:catalog/contract/customer-off-boarding guarantee 7; pt:catalog/contract/feedback-collection-and-consolidation guarantee 3"
+      note: "Both stage 6 of Off-boarding a customer: when off-boarding records the reasons for leaving and passes them on, their consolidation starts."
+  - from: pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
+    to: pt:term/stated-need
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
+    to: pt:term/body-of-feedback
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
+    to: pt:term/roadmap-agreed-roadmap
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/customer-need-synthesis
+    to: pt:capability/feedback-collection-and-consolidation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/customer-need-synthesis precondition 1; graph description"
+      note: "Needs are drafted from the body of feedback that capability produces (both stage 2)."
+  - from: pt:capability/customer-need-synthesis
+    to: pt:capability/roadmap-prioritization
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/roadmap-prioritization (input 'Feedback and needs', open question 4)"
+      note: "Stage 2 before stage 6; stated needs are an input of prioritization, but whether they must be present is open there."
+  - from: pt:capability/feedback-loop-closure
+    to: pt:capability/roadmap-prioritization
+    type: requires
+    props:
+      basis: "pt:catalog/contract/feedback-loop-closure precondition 1; pt:catalog/contract/roadmap-prioritization guarantee 1"
+      note: "A reply rests only on the agreed roadmap that capability keeps."
+  - from: pt:capability/roadmap-item-handoff
+    to: pt:capability/feedback-loop-closure
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Agreeing the product roadmap)"
+      note: "Stage 8 before stage 9; mere order."
+  - from: pt:capability/improvement-outcome-review
+    to: pt:capability/r-d-fund-allocation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/r-d-fund-allocation (Related capabilities)"
+      note: "Stage 4 before stage 5 of pt:journey/roadmap-cycle; mere order, no precondition rests on the review."
+  - from: pt:capability/r-d-fund-allocation
+    to: pt:capability/operating-budget-planning
+    type: parallel_with
+    props:
+      basis: "pt:catalog/contract/r-d-fund-allocation (Related capabilities)"
+      note: "Both in stage 5; no source shows either using the other's output."
+  - from: pt:capability/r-d-fund-allocation
+    to: pt:capability/commitment-and-capacity-matching
+    type: parallel_with
+    props:
+      basis: "pt:catalog/contract/r-d-fund-allocation (Related capabilities)"
+      note: "Both in stage 5; no source shows either using the other's output."
+  - from: pt:capability/r-d-fund-allocation
+    to: pt:capability/roadmap-prioritization
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/roadmap-prioritization (input 'The R&D fund'); pt:catalog/contract/r-d-fund-allocation guarantee 5"
+      note: "Stage 5 before stage 6. Not requires: the roadmap takes the R&D fund only when the team has committed one."
+  - from: pt:capability/usage-analysis
+    to: pt:capability/improvement-outcome-review
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/improvement-outcome-review"
+      note: "Stage 3 before stage 4 of pt:journey/roadmap-cycle; usage insights are an input but not a recorded condition."
+  - from: pt:capability/customer-analysis
+    to: pt:capability/improvement-outcome-review
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/improvement-outcome-review"
+      note: "Stage 3 before stage 4. Mere order."
+  - from: pt:capability/commercial-results-reporting
+    to: pt:capability/improvement-outcome-review
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/improvement-outcome-review"
+      note: "Stage 3 before stage 4. Mere order."
+  - from: pt:capability/improvement-outcome-review
+    to: pt:capability/commitment-and-capacity-matching
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/improvement-outcome-review"
+      note: "Stage 4 before stage 5. Mere order."
+  - from: pt:capability/improvement-outcome-review
+    to: pt:capability/operating-budget-planning
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/improvement-outcome-review"
+      note: "Stage 4 before stage 5. Mere order."
+  - from: pt:capability/roadmap-item-handoff
+    to: pt:capability/roadmap-prioritization
+    type: requires
+    props:
+      basis: "pt:catalog/contract/roadmap-item-handoff"
+      note: "Precondition 1: the agreed roadmap is the output of Roadmap prioritization (its contract, guarantee 1)."
+  - from: pt:capability/team-decision-record
+    to: pt:capability/roadmap-item-handoff
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/roadmap-item-handoff"
+      note: "Stage 7 before stage 8. Mere order."
+  - from: pt:capability/work-planning
+    to: pt:capability/roadmap-item-handoff
+    type: requires
+    props:
+      basis: "pt:catalog/contract/work-planning; pt:catalog/contract/roadmap-item-handoff"
+      note: "Work planning's precondition 1 and input 'The roadmap items to plan' are Roadmap item handoff's output."
+  - from: pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+    to: pt:term/r-d-fund
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+    to: pt:term/split-of-the-profit-share
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+    to: pt:term/roadmap-agreed-roadmap
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+    to: pt:term/committed-r-d-fund
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
+    to: pt:term/roadmap-item
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
+    to: pt:term/roadmap-agreed-roadmap
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
+    to: pt:term/planned-work
+    type: relates_to
+    props:
+      role: "shared-meaning"

@@ -12761,6 +12761,146 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/health-and-safety-obligation-tracking"]
+  - id: mgmt:term/health-and-safety-obligations
+    type: Concept
+    label: "Health and safety obligations"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/health-and-safety-report-to-an-authority
+    type: Concept
+    label: "Health and safety report to an authority"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-continuity-plan
+    type: Concept
+    label: "Corporate continuity plan"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/mandatory-cross-team-change
+    type: Concept
+    label: "Mandatory cross-team change"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/fixed-date-of-a-mandatory-change
+    type: Concept
+    label: "Fixed date (of a mandatory change)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/progress-toward-the-fixed-date
+    type: Concept
+    label: "Progress (toward the fixed date)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/late-team-mandatory-change
+    type: Concept
+    label: "Late team (mandatory change)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/certification
+    type: Concept
+    label: "Certification"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/certification-body
+    type: Concept
+    label: "Certification body"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/certification-audit
+    type: Concept
+    label: "Certification audit"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/audit-evidence-certification
+    type: Concept
+    label: "Audit evidence (certification)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/strategic-partner
+    type: Concept
+    label: "Strategic partner"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/partnership-plan
+    type: Concept
+    label: "Partnership plan"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/fit-assessment
+    type: Concept
+    label: "Fit assessment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/suspected-financial-fraud
+    type: Concept
+    label: "Suspected financial fraud"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/fraud-findings
+    type: Concept
+    label: "Fraud findings"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/fraud-loss
+    type: Concept
+    label: "Fraud loss"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/investigation-record
+    type: Concept
+    label: "Investigation record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/pursuit-decision
+    type: Concept
+    label: "Pursuit decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/claim-pursuit
+    type: Concept
+    label: "Claim pursuit"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -33135,3 +33275,185 @@ edges:
   - from: mgmt:capability/health-and-safety-obligation-tracking
     to: mgmt:contract/health-and-safety-obligation-tracking
     type: documented_by
+  - from: mgmt:capability/health-and-safety-obligation-tracking
+    to: mgmt:capability/obligations-register-publication
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/health-and-safety-obligation-tracking; mgmt:catalog/policy/obligations-published-once-for-every-domain"
+      note: "Precondition 1 (the obligations are published) holds only because the register published them; stage 1 before stage 2."
+  - from: mgmt:capability/health-and-safety-obligation-tracking
+    to: mgmt:capability/employee-record-keeping
+    type: parallel_with
+    props:
+      basis: "journey-map, mgmt:journey/regulatory-filing stage 2"
+      note: "Both at stage 2; where people work bears on the obligations and no context-map row carries it to Compliance."
+  - from: mgmt:capability/health-and-safety-obligation-tracking
+    to: mgmt:capability/corporate-records-keeping
+    type: parallel_with
+    props:
+      basis: "journey-map, mgmt:journey/regulatory-filing stage 2"
+      note: "Both at stage 2; each supplies its own content and no source orders them."
+  - from: mgmt:capability/health-and-safety-obligation-tracking
+    to: mgmt:capability/regulatory-filings-and-inspections
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/regulatory-filings-and-inspections precondition 2; journey stages 2 and 4"
+      note: "Health and safety content is supplied at stage 2 for submission at stage 4; not requires, as only a filing with health and safety content needs it."
+  - from: mgmt:capability/health-and-safety-obligation-tracking
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: precedes
+    props:
+      basis: "journey-map, mgmt:journey/regulatory-filing"
+      note: "Order only: stage 2 before stage 3."
+  - from: mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
+    to: mgmt:term/obligation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
+    to: mgmt:term/obligations-register
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
+    to: mgmt:term/incident-facts
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
+    to: mgmt:term/health-and-safety-report
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
+    to: mgmt:term/health-and-safety-obligations
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/supplier-risk-and-exit-planning
+    to: mgmt:capability/corporate-continuity-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/corporate-continuity-planning.md (Related capabilities); journey map, Exiting or replacing a critical vendor"
+      note: "Stage 1 before stage 2 of the supplier-exit journey; the plan uses the accepted assessment but no context-map row carries it, so requires is not claimed"
+  - from: mgmt:capability/corporate-continuity-planning
+    to: mgmt:capability/enterprise-risk-register
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor, stage 2)"
+      note: "Both used in stage 2, Report to the enterprise risk register; neither waits on the other"
+  - from: mgmt:capability/supplier-risk-and-exit-planning
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor); mgmt:catalog/contract/mandatory-cross-team-change-coordination"
+      note: "Journey order (stage 4, then stage 5); the accepted exit plan is an input. Not requires: an exit plan is not the decision to exit, whose owner is not set."
+  - from: mgmt:capability/consensus-decision-making
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor, stage 4 gap)"
+      note: "Journey order only (stage 4, then stage 5); who decides the exit is a recorded gap."
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: bss:capability/contract-ending-and-transfer-support
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor)"
+      note: "Journey order only (stage 5, then stage 6); no source says the contract may end only after every team has migrated."
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: mgmt:capability/shared-vendor-contract-ownership
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor)"
+      note: "Journey order only (stage 5, then stage 6)."
+  - from: mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+    to: tech:term/mandatory-cross-team-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+    to: tech:term/fixed-date-of-a-mandatory-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+    to: mgmt:term/progress-toward-the-fixed-date
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/financial-fraud-investigation
+    to: mgmt:capability/fraud-prevention-strategy
+    type: precedes
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/fraud-prevention-strategy.md (Related capabilities); journey map, Investigating suspected financial fraud"
+      note: "Stage 5 before stage 6; the revision uses the findings, but no context-map row carries them to Compliance, so requires is not claimed"
+  - from: mgmt:capability/financial-fraud-controls
+    to: mgmt:capability/fraud-prevention-strategy
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/financial-fraud-controls.md precondition 1; mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy"
+      note: "The controls' precondition 1 holds only once the strategy has reached Accounting & financial reporting"
+  - from: mgmt:capability/fraud-prevention-strategy
+    to: mgmt:capability/provision-and-liability-accounting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Investigating suspected financial fraud, stage 6)"
+      note: "Both used in stage 6; neither waits on the other"
+  - from: mgmt:contract/compliance-to-accounting-financial-reporting-fraud-prevention-strategy
+    to: mgmt:term/fraud-prevention-strategy
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-accounting-financial-reporting-fraud-prevention-strategy
+    to: mgmt:term/fraud-control
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/certification-and-external-audits
+    to: mgmt:capability/control-remediation-follow-up
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt.undecided.audit-shortfall-link-not-agreed"
+      note: "Journey order only (control-testing-cycle stage 3, then stage 4; also certification-and-external-audit stage 4, then 5). Not requires: no agreed link carries a certification audit's findings to Compliance."
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:capability/strategic-theme-setting
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/strategic-partnership-planning.md; graph description ('in support of the corporate goals'); journey stage 1"
+      note: "A partner's fit is assessed against the corporate themes and goals that theme setting produces (contract precondition 1)."
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:capability/sanctions-and-export-screening
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/strategic-partnership-planning)"
+      note: "Identification and fit assessment (stage 1) come before screening of the partner (stage 2); no context-map row carries the partner to Compliance, so not requires."
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:capability/enterprise-risk-register
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/strategic-partnership-planning)"
+      note: "Stage 1 before stage 2 of the journey; no context-map row carries a partnership's risk from Strategy."
+  - from: mgmt:capability/financial-fraud-investigation
+    to: mgmt:capability/lawsuit-and-claim-intake
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Pursuing a claim against a supplier or other party); mgmt:catalog/contract/financial-fraud-investigation"
+      note: "Stage 1 before stage 2 of mgmt:journey/supplier-or-third-party-claim; the journey names the investigation among the sources of the reported failure. No context-map row and no rule on when a finding becomes a claim, so not requires or triggers."
+  - from: mgmt:capability/supplier-claim-pursuit
+    to: mgmt:capability/lawsuit-and-claim-intake
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/supplier-claim-pursuit; mgmt:catalog/contract/lawsuit-and-claim-intake guarantees 1 and 4"
+      note: "Precondition 1 (a recorded claim) holds only because intake recorded it; stage 2 before stage 3."
+  - from: mgmt:capability/supplier-claim-pursuit
+    to: mgmt:capability/outside-counsel-instruction
+    type: parallel_with
+    props:
+      basis: "journey-map stage 4"
+      note: "Both at stage 4; counsel is engaged 'where needed', so pursuit does not always require it."
+  - from: mgmt:capability/supplier-claim-pursuit
+    to: mgmt:capability/dispute-settlement-and-resolution
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/dispute-settlement-and-resolution, Inputs ('in other journeys, Claim pursuit'); journey stages 4 and 5"
+      note: "The matter is passed on for its end (guarantee 5); not requires, since that capability also takes matters from Defence direction."

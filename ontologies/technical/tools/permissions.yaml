@@ -14,8 +14,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft documentation of a packaged innovation or of approved tools and put it forward for the Innovation disseminator's approval.
+  described: true
 - id: tech:permission/adoption-documentation/approve-adoption-documentation
   capability: tech:capability/adoption-documentation
   kind: command
@@ -24,8 +24,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve drafted adoption documentation as accurate and sufficient, making it available to the teams.
+  described: true
 - id: tech:permission/adoption-documentation/decline-adoption-documentation
   capability: tech:capability/adoption-documentation
   kind: command
@@ -34,8 +34,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline drafted adoption documentation so that it reaches no team.
+  described: true
 - id: tech:permission/adoption-documentation/read-adoption-documentation
   capability: tech:capability/adoption-documentation
   kind: query
@@ -44,8 +44,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved documentation of a packaged innovation or of approved off-boarding tools.
+  described: true
 - id: tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report
   capability: tech:capability/advancement-and-transfer-reporting
   kind: query
@@ -244,8 +244,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare an intake check of a component handed over for the maintained reusable set, for the Component maintainer to decide on.
+  described: true
 - id: tech:permission/component-intake/approve-component-intake
   capability: tech:capability/component-intake
   kind: command
@@ -254,8 +254,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Take a component into the maintained reusable set, accepting the duty to maintain it.
+  described: true
 - id: tech:permission/component-intake/decline-component-intake
   capability: tech:capability/component-intake
   kind: command
@@ -264,8 +264,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline to take a candidate component into the maintained reusable set.
+  described: true
 - id: tech:permission/component-intake/check-component-intake
   capability: tech:capability/component-intake
   kind: query
@@ -274,8 +274,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a component is in the maintained reusable set.
+  described: true
 - id: tech:permission/component-maintenance-and-release/propose-component-release
   capability: tech:capability/component-maintenance-and-release
   kind: command
@@ -564,8 +564,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Keep an approved vendor and licence assessment against its component in the licence record, citing the licence advice given on it.
+  described: true
 - id: tech:permission/licence-clearance-record-keeping/read-licence-record
   capability: tech:capability/licence-clearance-record-keeping
   kind: query
@@ -574,8 +574,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the approved assessment and cited licence advice behind a component the Technical Team recommends.
+  described: true
 - id: tech:permission/licence-clearance-record-keeping/check-licence-record
   capability: tech:capability/licence-clearance-record-keeping
   kind: query
@@ -584,8 +584,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a licence record is kept for a component.
+  described: true
 - id: tech:permission/licence-clearance-record-keeping/dispose-licence-record
   capability: tech:capability/licence-clearance-record-keeping
   kind: command
@@ -594,8 +594,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Dispose of a licence record once the retention schedule allows it and no legal hold covers it.
+  described: true
 - id: tech:permission/member-transfer-handover/propose-hand-over-summary
   capability: tech:capability/member-transfer-handover
   kind: command
@@ -824,8 +824,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Apply the isolation rules to a provisioned tools-development sandbox and record that it reaches no production system and no Product Team's sandbox.
+  described: true
 - id: tech:permission/non-production-isolation/record-isolation-breach
   capability: tech:capability/non-production-isolation
   kind: command
@@ -834,8 +834,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record that a tools-development sandbox was found reaching a production system or a Product Team's sandbox.
+  described: true
 - id: tech:permission/non-production-isolation/check-sandbox-isolation
   capability: tech:capability/non-production-isolation
   kind: query
@@ -844,8 +844,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See whether a tools-development sandbox is recorded as isolated or has a breach recorded against it.
+  described: true
 - id: tech:permission/observability-pattern-adoption/propose-observability-practice
   capability: tech:capability/observability-pattern-adoption
   kind: command
@@ -854,8 +854,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft an observability practice from a reference architecture's observability pattern; the draft is offered to no team until the Observability tooling engineer approves it.
+  described: true
 - id: tech:permission/observability-pattern-adoption/approve-observability-practice
   capability: tech:capability/observability-pattern-adoption
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted observability practice so that it is offered to every Product Team; a person only, never an AI agent.
+  described: true
 - id: tech:permission/observability-pattern-adoption/decline-observability-practice
   capability: tech:capability/observability-pattern-adoption
   kind: command
@@ -874,8 +874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted observability practice so that no team is offered it; a person only, never an AI agent.
+  described: true
 - id: tech:permission/observability-pattern-adoption/list-observability-practices
   capability: tech:capability/observability-pattern-adoption
   kind: query
@@ -884,8 +884,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which observability practices are offered to Product Teams; drafts are not shown.
+  described: true
 - id: tech:permission/product-team-innovation-intake/record-innovation-received
   capability: tech:capability/product-team-innovation-intake
   kind: command
@@ -974,8 +974,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record, without a person acting on each item, how each piece of the Technical Team's planned work stands, from status gathered from work systems; the Work coordinator reviews accuracy afterwards.
+  described: true
 - id: tech:permission/progress-tracking/publish-team-progress
   capability: tech:capability/progress-tracking
   kind: command
@@ -984,8 +984,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Make the progress of the Technical Team's work visible to its members, without naming who did which work while that is undecided.
+  described: true
 - id: tech:permission/progress-tracking/list-team-progress
   capability: tech:capability/progress-tracking
   kind: query
@@ -994,8 +994,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read how the Technical Team's planned work stands, including work whose status is not known.
+  described: true
 - id: tech:permission/progress-tracking/check-delivered-work-against-commitments
   capability: tech:capability/progress-tracking
   kind: query
@@ -1004,8 +1004,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the evidence of one member's delivered work against the work matched to the member's confirmed commitments, for a TMLU review; this is personal data and never includes the TMLU's content.
+  described: true
 - id: tech:permission/readiness-review/record-mentoring-evidence
   capability: tech:capability/readiness-review
   kind: command

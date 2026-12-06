@@ -714,8 +714,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Gather, with AI help, the evidence for a certification audit, for the Standards steward to review; nothing is handed over.
+  described: true
 - id: mgmt:permission/certification-and-external-audits/approve-audit-evidence
   capability: mgmt:capability/certification-and-external-audits
   kind: command
@@ -724,8 +724,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that the Standards steward has reviewed the evidence gathered for a certification audit.
+  described: true
 - id: mgmt:permission/certification-and-external-audits/hand-over-audit
   capability: mgmt:capability/certification-and-external-audits
   kind: command
@@ -734,8 +734,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand an audit and its reviewed evidence to the certification body engaged for the certification.
+  described: true
 - id: mgmt:permission/certification-and-external-audits/record-audit-outcome
   capability: mgmt:capability/certification-and-external-audits
   kind: command
@@ -744,8 +744,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a certification body's outcome of an audit, and its findings, as coming from the body.
+  described: true
 - id: mgmt:permission/certification-and-external-audits/read-certification-status
   capability: mgmt:capability/certification-and-external-audits
   kind: query
@@ -754,8 +754,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which certifications stand as gained or kept, and which audits are handed over and waiting.
+  described: true
 - id: mgmt:permission/code-of-conduct-stewardship/propose-code-change
   capability: mgmt:capability/code-of-conduct-stewardship
   kind: command
@@ -1254,8 +1254,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft the corporation's own continuity plan or a revision of it, for the accountable role holder to approve; it stands only once approved.
+  described: true
 - id: mgmt:permission/corporate-continuity-planning/approve-continuity-plan
   capability: mgmt:capability/corporate-continuity-planning
   kind: command
@@ -1264,8 +1264,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a draft so that it stands as the corporation's continuity plan; a person only, never an AI agent.
+  described: true
 - id: mgmt:permission/corporate-continuity-planning/decline-continuity-plan
   capability: mgmt:capability/corporate-continuity-planning
   kind: command
@@ -1274,8 +1274,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a draft of the corporation's continuity plan, so that the plan last approved stays in force; a person only.
+  described: true
 - id: mgmt:permission/corporate-continuity-planning/read-continuity-plan
   capability: mgmt:capability/corporate-continuity-planning
   kind: query
@@ -1284,8 +1284,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the corporation's continuity plan as last approved, to exercise it, use it in an emergency or check a critical vendor against it.
+  described: true
 - id: mgmt:permission/corporate-performance-measurement/propose-measure
   capability: mgmt:capability/corporate-performance-measurement
   kind: command
@@ -2274,8 +2274,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Take up a fraud alert or a report of suspected financial fraud as an investigation and record where it stands, drawing on payment, expense, card, billing, refund and credit records that may identify people.
+  described: true
 - id: mgmt:permission/financial-fraud-investigation/record-findings
   capability: mgmt:capability/financial-fraud-investigation
   kind: command
@@ -2284,8 +2284,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the facts and the loss a fraud investigation has established; the findings may concern a named person.
+  described: true
 - id: mgmt:permission/financial-fraud-investigation/hand-over-findings
   capability: mgmt:capability/financial-fraud-investigation
   kind: command
@@ -2294,8 +2294,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass fraud findings, including a supplier's or another party's failure and the loss, to Compliance, Employment & separation, Disputes & claims or Enterprise risk, once a link to them is agreed.
+  described: true
 - id: mgmt:permission/financial-fraud-investigation/read-findings
   capability: mgmt:capability/financial-fraud-investigation
   kind: query
@@ -2304,8 +2304,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read a fraud investigation's record and findings, which may concern a named person.
+  described: true
 - id: mgmt:permission/financial-statement-preparation/propose-financial-statements
   capability: mgmt:capability/financial-statement-preparation
   kind: command
@@ -2424,8 +2424,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the corporation's fraud-prevention strategy as set or revised in Compliance; it operates and changes no fraud control.
+  described: true
 - id: mgmt:permission/fraud-prevention-strategy/publish-fraud-prevention-strategy
   capability: mgmt:capability/fraud-prevention-strategy
   kind: command
@@ -2434,8 +2434,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make the fraud-prevention strategy, or its latest revision, available to Accounting & financial reporting, which operates the fraud controls under it.
+  described: true
 - id: mgmt:permission/fraud-prevention-strategy/read-fraud-prevention-strategy
   capability: mgmt:capability/fraud-prevention-strategy
   kind: query
@@ -2444,8 +2444,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the fraud-prevention strategy as last published, to operate or review the fraud controls or record fraud risk.
+  described: true
 - id: mgmt:permission/funding-envelope-accounting/record-funding-envelope
   capability: mgmt:capability/funding-envelope-accounting
   kind: command
@@ -2544,8 +2544,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Send Organizational well-being the health and safety obligations exactly as Compliance has published them.
+  described: true
 - id: mgmt:permission/health-and-safety-obligation-tracking/propose-health-and-safety-content
   capability: mgmt:capability/health-and-safety-obligation-tracking
   kind: command
@@ -2554,8 +2554,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare, from the incident facts Organizational well-being reported back, the health and safety content of a filing or a report to an authority, for approval; it may hold facts about a person's health.
+  described: true
 - id: mgmt:permission/health-and-safety-obligation-tracking/approve-health-and-safety-content
   capability: mgmt:capability/health-and-safety-obligation-tracking
   kind: command
@@ -2564,8 +2564,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve prepared health and safety content or a report so that it is supplied for a filing or released to be made to an authority.
+  described: true
 - id: mgmt:permission/health-and-safety-obligation-tracking/check-health-and-safety-obligations
   capability: mgmt:capability/health-and-safety-obligation-tracking
   kind: query
@@ -2574,8 +2574,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which health and safety obligations apply, what reporting each requires and where its tracking stands; no fact about a person.
+  described: true
 - id: mgmt:permission/hiring-procedures/read-hiring-procedures
   capability: mgmt:capability/hiring-procedures
   kind: query
@@ -3174,8 +3174,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare a change every Product Team would have to make by a fixed date, for a person to declare; it binds no team.
+  described: true
 - id: mgmt:permission/mandatory-cross-team-change-coordination/publish-mandatory-change
   capability: mgmt:capability/mandatory-cross-team-change-coordination
   kind: command
@@ -3184,8 +3184,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Declare a prepared change mandatory and publish it with its fixed date to every Product Team.
+  described: true
 - id: mgmt:permission/mandatory-cross-team-change-coordination/record-team-progress
   capability: mgmt:capability/mandatory-cross-team-change-coordination
   kind: command
@@ -3194,8 +3194,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the progress a Product Team reports toward the fixed date of a declared mandatory change.
+  described: true
 - id: mgmt:permission/mandatory-cross-team-change-coordination/read-change-progress
   capability: mgmt:capability/mandatory-cross-team-change-coordination
   kind: query
@@ -3204,8 +3204,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which Product Teams have shown a declared mandatory change done and which are late.
+  described: true
 - id: mgmt:permission/market-intelligence-gathering/record-market-intelligence
   capability: mgmt:capability/market-intelligence-gathering
   kind: command
@@ -5274,8 +5274,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record an outside organization as a potential strategic partner so that its fit can be assessed; the record may name the partner's contact persons.
+  described: true
 - id: mgmt:permission/strategic-partnership-planning/propose-partnership-plan
   capability: mgmt:capability/strategic-partnership-planning
   kind: command
@@ -5284,8 +5284,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Put a fit assessment and a draft partnership plan before the decision to pursue or decline; this agrees nothing with the partner.
+  described: true
 - id: mgmt:permission/strategic-partnership-planning/record-partnership-decision
   capability: mgmt:capability/strategic-partnership-planning
   kind: command
@@ -5294,8 +5294,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the decision to pursue a strategic partnership or decline the opportunity, with the reasons, or that the partner withdrew.
+  described: true
 - id: mgmt:permission/strategic-partnership-planning/hand-over-partnership-plan
   capability: mgmt:capability/strategic-partnership-planning
   kind: command
@@ -5304,8 +5304,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Take a partnership that is to be pursued forward to screening and negotiation of terms; this signs nothing.
+  described: true
 - id: mgmt:permission/strategic-partnership-planning/read-partnership-plan
   capability: mgmt:capability/strategic-partnership-planning
   kind: query
@@ -5314,8 +5314,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See where a potential strategic partnership stands, including partner details that may name contact persons.
+  described: true
 - id: mgmt:permission/strategic-theme-setting/read-themes-and-goals
   capability: mgmt:capability/strategic-theme-setting
   kind: query
@@ -5364,8 +5364,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record whether the corporation pursues a claim it has against a supplier or another party, and how hard, as a person has decided it on the prepared assessment.
+  described: true
 - id: mgmt:permission/supplier-claim-pursuit/hand-over-pursuit-direction
   capability: mgmt:capability/supplier-claim-pursuit
   kind: command
@@ -5374,8 +5374,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send outside counsel the direction decided in Disputes & claims for pursuing a claim of the corporation, and record it with the claim.
+  described: true
 - id: mgmt:permission/supplier-claim-pursuit/record-counsel-report
   capability: mgmt:capability/supplier-claim-pursuit
   kind: command
@@ -5384,8 +5384,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record with a claim what outside counsel advises and reports on its pursuit, and pass the matter on for its end.
+  described: true
 - id: mgmt:permission/supplier-claim-pursuit/read-pursuit
   capability: mgmt:capability/supplier-claim-pursuit
   kind: query
@@ -5394,8 +5394,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the record of a claim the corporation is pursuing, including counsel's advice; it may identify the other party.
+  described: true
 - id: mgmt:permission/supplier-invoice-processing/record-supplier-invoice
   capability: mgmt:capability/supplier-invoice-processing
   kind: command

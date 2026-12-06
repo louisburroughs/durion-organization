@@ -14,6 +14,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/account-health
+  terms:
+    en:
+    - Account health
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/agreed-commercial-terms
   terms:
     en:
@@ -28,6 +37,15 @@ entries:
   terms:
     en:
     - Agreed exchange
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/agreed-measures
+  terms:
+    en:
+    - Agreed measures
   capabilities: []
   rules: []
   operations: []
@@ -60,6 +78,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/analysis-question
+  terms:
+    en:
+    - Analysis question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/approved-backup-and-recovery-requirements
+  terms:
+    en:
+    - Approved backup and recovery requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/approved-catalog
   terms:
     en:
@@ -71,6 +107,42 @@ entries:
   - pt:contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge
   - pt:contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
   - pt:contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
+  related: []
+- key: pt:term/approved-standard
+  terms:
+    en:
+    - Approved standard
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/architecture-decision
+  terms:
+    en:
+    - Architecture decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/at-risk-flag
+  terms:
+    en:
+    - At-risk flag
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/backup
+  terms:
+    en:
+    - Backup
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/baselines-commercial
   terms:
@@ -99,6 +171,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: pt:term/body-of-feedback
+  terms:
+    en:
+    - Body of feedback
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
   related: []
 - key: pt:term/bonus-allocation
   terms:
@@ -212,6 +294,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/channel-findings
+  terms:
+    en:
+    - Channel findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/closure-call
   terms:
     en:
@@ -274,6 +365,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: pt:term/committed-r-d-fund
+  terms:
+    en:
+    - Committed R&D fund
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
   related: []
 - key: pt:term/conflict-coaching-and-advice
   terms:
@@ -395,6 +496,15 @@ entries:
   documents:
   - pt:contract/sales-customer-contracts-to-customer-success-accounts-new-accounts
   - pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+  related: []
+- key: pt:term/customer-dispute
+  terms:
+    en:
+    - Customer dispute
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/customer-environment
   terms:
@@ -544,6 +654,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/dispute-referral
+  terms:
+    en:
+    - Dispute referral
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/draft-division-for-a-new-product-idea
   terms:
     en:
@@ -589,10 +708,37 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/drafted-need
+  terms:
+    en:
+    - Drafted need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-outcome-conclusion
+  terms:
+    en:
+    - Drafted outcome conclusion
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/drafted-revenue-expectations
   terms:
     en:
     - Drafted revenue expectations
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-roadmap-item
+  terms:
+    en:
+    - Drafted roadmap item
   capabilities: []
   rules: []
   operations: []
@@ -611,6 +757,15 @@ entries:
   terms:
     en:
     - Embedded billing integration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/exception-to-an-approved-standard
+  terms:
+    en:
+    - Exception to an approved standard
   capabilities: []
   rules: []
   operations: []
@@ -674,6 +829,15 @@ entries:
   terms:
     en:
     - Fact about a TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/feedback-reply
+  terms:
+    en:
+    - Feedback reply
   capabilities: []
   rules: []
   operations: []
@@ -846,6 +1010,15 @@ entries:
   documents:
   - pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
   related: []
+- key: pt:term/intended-result-of-a-roadmap-item
+  terms:
+    en:
+    - Intended result (of a roadmap item)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/key-dependency-finding
   terms:
     en:
@@ -904,6 +1077,15 @@ entries:
   terms:
     en:
     - Market study
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/marketing-effectiveness-insights
+  terms:
+    en:
+    - Marketing effectiveness insights
   capabilities: []
   rules: []
   operations: []
@@ -1116,7 +1298,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
   related: []
 - key: pt:term/opportunity-assessment
   terms:
@@ -1140,6 +1323,15 @@ entries:
   terms:
     en:
     - Order (of the team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/outcome-judgement
+  terms:
+    en:
+    - Outcome judgement
   capabilities: []
   rules: []
   operations: []
@@ -1216,6 +1408,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
   - pt:contract/project-management-to-product-engineering-planned-work
   related: []
 - key: pt:term/plans-and-prices
@@ -1258,6 +1451,15 @@ entries:
   terms:
     en:
     - Prepared data (for analysis)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/prepared-referral
+  terms:
+    en:
+    - Prepared referral
   capabilities: []
   rules: []
   operations: []
@@ -1326,6 +1528,15 @@ entries:
   operations: []
   documents:
   - pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+  related: []
+- key: pt:term/product-p-l
+  terms:
+    en:
+    - Product P&L
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/product-results-report
   terms:
@@ -1403,6 +1614,15 @@ entries:
   operations: []
   documents:
   - pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+  related: []
+- key: pt:term/proposed-commitment-of-the-r-d-fund
+  terms:
+    en:
+    - Proposed commitment (of the R&D fund)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/proposed-continuity-plan
   terms:
@@ -1490,10 +1710,38 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/questions-and-complaints
+  terms:
+    en:
+    - Questions and complaints
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/r-d-fund
   terms:
     en:
     - R&D fund
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+  related: []
+- key: pt:term/r-d-portion
+  terms:
+    en:
+    - R&D portion
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/reading-of-the-product-p-l
+  terms:
+    en:
+    - Reading of the product P&L
   capabilities: []
   rules: []
   operations: []
@@ -1522,6 +1770,24 @@ entries:
   terms:
     en:
     - Receivers (of a product)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/recovery-rehearsal
+  terms:
+    en:
+    - Recovery rehearsal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/recovery-result
+  terms:
+    en:
+    - Recovery result
   capabilities: []
   rules: []
   operations: []
@@ -1572,7 +1838,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
   related: []
 - key: pt:term/reliability-target-team-s-own
   terms:
@@ -1708,6 +1975,15 @@ entries:
   - pt:operation/responsibility-allocation/hand-over-allocation-finding
   documents: []
   related: []
+- key: pt:term/restore
+  terms:
+    en:
+    - Restore
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/result-indicators
   terms:
     en:
@@ -1790,6 +2066,9 @@ entries:
   operations: []
   documents:
   - pt:contract/business-analytics-to-product-roadmap-improvement-usage-insights
+  - pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
+  - pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
+  - pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
   related: []
 - key: pt:term/roadmap-item
   terms:
@@ -1798,7 +2077,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
   related: []
 - key: pt:term/runbook
   terms:
@@ -1888,6 +2168,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/shortfall-recovery
+  terms:
+    en:
+    - Shortfall (recovery)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/signature-route
   terms:
     en:
@@ -1913,7 +2202,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
   related: []
 - key: pt:term/standard-billing-service
   terms:
@@ -1932,7 +2222,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
   related: []
 - key: pt:term/stopped-service-status
   terms:

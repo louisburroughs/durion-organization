@@ -9583,6 +9583,139 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/breach-notification"]
+  - id: bss:term/common-metric-definition
+    type: Concept
+    label: "Common metric definition"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/reporting-inconsistency
+    type: Concept
+    label: "Reporting inconsistency"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/security-incident
+    type: Concept
+    label: "Security incident"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/breach-notification-triggers
+    type: Concept
+    label: "Breach notification triggers"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/notification-decision
+    type: Concept
+    label: "Notification decision"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/outside-assessment-of-notice-duties
+    type: Concept
+    label: "Outside assessment (of notice duties)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/incident-record
+    type: Concept
+    label: "Incident record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/data-catalog
+    type: Concept
+    label: "Data catalog"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/business-data-asset
+    type: Concept
+    label: "Business data asset"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/catalog-format
+    type: Concept
+    label: "Catalog format"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/data-inventory
+    type: Concept
+    label: "Data inventory"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/data-use-guidance
+    type: Concept
+    label: "Data-use guidance"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/data-classification
+    type: Concept
+    label: "Data classification"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/classification-scheme
+    type: Concept
+    label: "Classification scheme"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/data-the-vendor-will-touch
+    type: Concept
+    label: "Data the vendor will touch"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/tmlu-review
+    type: Concept
+    label: "TMLU review"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/review-result
+    type: Concept
+    label: "Review result"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/commitment-flag
+    type: Concept
+    label: "Commitment flag"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/licence-clearance-record
+    type: Concept
+    label: "Licence clearance record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -24522,3 +24655,187 @@ edges:
   - from: bss:capability/breach-notification
     to: bss:contract/breach-notification
     type: documented_by
+  - from: bss:capability/product-p-l-reporting
+    to: pt:capability/product-p-l-review
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Reviewing the product P&L after a period closes)"
+      note: "Both in stage 1; in pt:journey/product-p-l-review reporting is stage 2 and the review stage 3. Not requires: the review rests on the explanation, and who may read the view is undecided."
+  - from: bss:capability/reporting-standards-definition
+    to: bss:capability/product-p-l-reporting
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/context-map.md, section 1; bss:catalog/contract/product-p-l-reporting, Inputs"
+      note: "The context-map row carries the standards into Product economics & profit participation and the Product P&L reporting contract names them as an input; not requires because that contract leaves the input Open."
+  - from: bss:capability/reporting-standards-definition
+    to: bss:capability/cost-driver-analysis
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, bss:journey/product-pl-explanation"
+      note: "Stage 3 before stage 4; order only."
+  - from: bss:contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
+    to: bss:term/reporting-standards
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
+    to: bss:term/common-metric-definition
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
+    to: bss:term/product-level-p-l-view
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
+    to: bss:term/cost-allocation-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/privacy-requirements-publication
+    to: tech:capability/adoption-documentation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Building customer off-boarding automation)"
+      note: "Order only: stage 4 before stage 5; whether documentation waits for the privacy check is open."
+  - from: bss:capability/security-incident-response
+    to: bss:capability/breach-notification
+    type: triggers
+    props:
+      basis: "Business Support context map, section 1, 'breach notification triggers'; graph edge 'destination of breach notification triggers'"
+      note: "Security operations hands breach notification triggers to Privacy & data protection; both at stage 2 of bss:journey/vendor-failure-advice."
+  - from: bss:capability/service-request-intake
+    to: bss:capability/security-incident-response
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Advising a team when a vendor fails to deliver)"
+      note: "Stage 1 before stage 2; mere order, no row carries the report on from intake."
+  - from: bss:capability/security-incident-response
+    to: bss:capability/contract-obligation-advice
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3; mere order, stage 2 applies only when the failure is a security or data incident."
+  - from: bss:capability/breach-notification
+    to: bss:capability/contract-obligation-advice
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3; mere order."
+  - from: bss:contract/security-operations-incident-response-to-sre-incident-handling
+    to: bss:term/security-incident
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/security-operations-incident-response-to-sre-incident-handling
+    to: bss:term/breach-notification-triggers
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/security-operations-incident-response-to-sre-incident-handling
+    to: bss:term/incident-record
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/security-operations-incident-response-to-sre-incident-handling
+    to: mgmt:term/declared-emergency
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/data-catalog-maintenance
+    to: bss:capability/records-production
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stage 4); bss:catalog/contract/records-production"
+      note: "Both are used at stage 4 of bss:journey/records-production; the catalog says where records live while Records production finds and collects them. No precondition of Records production rests on the catalog."
+  - from: bss:capability/analytics-data-use-guidance
+    to: bss:capability/privacy-requirements-publication
+    type: requires
+    props:
+      basis: "bss:catalog/contract/privacy-requirements-publication, guarantee 1; bss:catalog/policy/privacy-requirements-published-once-for-every-team"
+      note: "Precondition 2 (a published requirement covers the matter) holds only because the privacy requirements are published."
+  - from: bss:capability/analytics-method-library
+    to: bss:capability/analytics-data-use-guidance
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, bss:journey/analytics-method-lifecycle"
+      note: "A method is drafted at stage 2 before it is checked at stage 3; not requires, the check binds nothing yet."
+  - from: bss:capability/goal-and-measure-setting-methods
+    to: bss:capability/analytics-data-use-guidance
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, bss:journey/analytics-method-lifecycle"
+      note: "Stage 2 before stage 3; order only."
+  - from: bss:capability/analytics-data-use-guidance
+    to: bss:capability/data-catalog-maintenance
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; graph relates_to 'source of data catalog and quality rules'"
+      note: "Same stage 3; no written source yet makes its output a precondition of the guidance."
+  - from: bss:capability/analytics-data-use-guidance
+    to: bss:capability/data-classification
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Same stage 3; as above."
+  - from: bss:capability/analytics-data-use-guidance
+    to: bss:capability/service-catalog-publication
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, bss:journey/analytics-method-lifecycle"
+      note: "Stage 3 before stage 4; order only."
+  - from: bss:capability/analytics-method-library
+    to: pt:capability/analytics-data-preparation
+    type: precedes
+    props:
+      basis: "bss:journey/analytics-method-lifecycle; Product Team context map, design principle 2"
+      note: "Publication at stage 4 before use at stage 5; not requires, a team adopts a method on demonstrated value."
+  - from: bss:capability/analytics-data-use-guidance
+    to: pt:capability/analytics-data-preparation
+    type: precedes
+    props:
+      basis: "bss:journey/analytics-method-lifecycle; graph relates_to bss:subdomain/business-analytics-methods-training"
+      note: "Stage 3 before stage 5; the graph names the guidance as a source; no row makes it a condition."
+  - from: bss:capability/dispute-case-support
+    to: mgmt:capability/supplier-claim-pursuit
+    type: precedes
+    props:
+      basis: "journey-map stages 2 and 3; Management context map, Business Support Team to Disputes & claims"
+      note: "Order only: stage 2 before stage 3; support may continue as the pursuit runs."
+  - from: bss:capability/data-classification
+    to: bss:capability/vendor-security-requirements
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stage 2)"
+      note: "Both are used at stage 2 of bss:journey/vendor-security-assessment; whether the classification must be approved before the requirements are applied is not recorded."
+  - from: bss:capability/data-classification
+    to: bss:capability/data-protection-impact-checks
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/data-protection-impact-checks (Inputs)"
+      note: "Stage 2 before stage 3; the check takes how data is classified as an input fact among the data inventory facts, not as a precondition."
+  - from: bss:capability/tmlu-review
+    to: bss:capability/tmlu-negotiation
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/tmlu-review.md, Related capabilities; bss:journey/unfulfilled-commitment-resolution"
+      note: "Stage 1 before stage 2: a commitment the direct discussion does not settle is renegotiated. Mere order: no precondition of the negotiation rests on a review's result."
+  - from: bss:capability/tmlu-review
+    to: bss:capability/tmlu-commitment-mediation
+    type: precedes
+    props:
+      basis: "Business Support context map, section 1, row 'unfulfilled commitments'; bss:catalog/contract/tmlu-commitment-mediation precondition 3 and open question 1"
+      note: "Stage 1 before stage 3, 'after direct discussion and renegotiation'. Mere order: whether the earlier steps are a condition of conflict coaching is undecided."
+  - from: bss:capability/licence-clearance-recording
+    to: bss:capability/open-source-licence-advice
+    type: requires
+    props:
+      basis: "bss graph description of licence-clearance-recording; bss:catalog/contract/open-source-licence-advice (Outputs note)"
+      note: "A clearance is recorded only from advice the service gave and that was passed on (precondition 1)."
+  - from: bss:capability/open-source-licence-advice
+    to: tech:capability/licence-clearance-record-keeping
+    type: precedes
+    props:
+      basis: "tech:journey/build-or-buy-decision; tech:catalog/contract/licence-clearance-record-keeping"
+      note: "Order only: stage 2 before stage 5; the advice is cited where given, not a precondition."

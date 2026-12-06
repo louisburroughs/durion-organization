@@ -134,8 +134,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read approved data-use guidance and the published requirements it rests on, to answer a team's question on using business data in its own analysis.
+  described: true
 - id: bss:permission/analytics-data-use-guidance/propose-data-use-guidance
   capability: bss:capability/analytics-data-use-guidance
   kind: command
@@ -144,8 +144,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft new, revised or privacy-sensitive data-use guidance, or the data-use check of a draft analytics method, for approval; nothing is issued by this alone.
+  described: true
 - id: bss:permission/analytics-data-use-guidance/approve-data-use-guidance
   capability: bss:capability/analytics-data-use-guidance
   kind: command
@@ -154,8 +154,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline drafted data-use guidance so that it is issued to teams; a person only.
+  described: true
 - id: bss:permission/analytics-method-library/propose-method-release
   capability: bss:capability/analytics-method-library
   kind: command
@@ -254,8 +254,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Privacy officer put an incident's facts and scope to the outside legal expertise for an assessment of notice duties.
+  described: true
 - id: bss:permission/breach-notification/record-outside-assessment
   capability: bss:capability/breach-notification
   kind: command
@@ -264,8 +264,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Privacy officer record the assessment of notice duties the outside legal expertise returns.
+  described: true
 - id: bss:permission/breach-notification/record-notification-decision
   capability: bss:capability/breach-notification
   kind: command
@@ -274,8 +274,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Privacy officer, and no AI agent, record the decision whether Durion notifies after a breach, with its reasons.
+  described: true
 - id: bss:permission/breach-notification/propose-breach-notices
   capability: bss:capability/breach-notification
   kind: command
@@ -284,8 +284,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Privacy officer, with an AI agent helping, prepare draft notices to authorities and affected people; it sends nothing.
+  described: true
 - id: bss:permission/breach-notification/read-notification-decision
   capability: bss:capability/breach-notification
   kind: query
@@ -294,8 +294,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Privacy officer and the Security incident responder read the recorded notification decision for an incident.
+  described: true
 - id: bss:permission/budget-and-limit-guidance/check-fit-within-budget-and-limits
   capability: bss:capability/budget-and-limit-guidance
   kind: query
@@ -774,8 +774,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a person or an AI agent acting for the Data steward add or update a business data asset's entry in the company-wide data catalog, reviewed afterwards by sampling.
+  described: true
 - id: bss:permission/data-catalog-maintenance/record-personal-data-marking
   capability: bss:capability/data-catalog-maintenance
   kind: command
@@ -784,8 +784,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the Privacy officer, or an agent acting for the Privacy officer with review afterwards, mark a catalog entry as describing data that holds personal data, which puts it in the data inventory.
+  described: true
 - id: bss:permission/data-catalog-maintenance/check-records-location
   capability: bss:capability/data-catalog-maintenance
   kind: query
@@ -794,8 +794,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Records manager or the Data steward ask the data catalog where the records a production request calls for live; it reveals places, not the records.
+  described: true
 - id: bss:permission/data-catalog-maintenance/list-entries-for-review
   capability: bss:capability/data-catalog-maintenance
   kind: query
@@ -804,8 +804,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Data steward see a sample of recently recorded catalog entries to review them.
+  described: true
 - id: bss:permission/data-classification/propose-classification
   capability: bss:capability/data-classification
   kind: command
@@ -814,8 +814,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent or a person acting for the Data steward propose a classification for described data; nothing stands until the Data steward approves it.
+  described: true
 - id: bss:permission/data-classification/approve-classification
   capability: bss:capability/data-classification
   kind: command
@@ -824,8 +824,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Data steward approve a proposed data classification so that it stands and the controls tied to it can be applied.
+  described: true
 - id: bss:permission/data-classification/read-classification
   capability: bss:capability/data-classification
   kind: query
@@ -834,8 +834,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the roles who apply security, privacy and retention controls read the approved classification of a body of data.
+  described: true
 - id: bss:permission/data-protection-impact-checks/propose-privacy-check-result
   capability: bss:capability/data-protection-impact-checks
   kind: command
@@ -1594,8 +1594,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Keep the licence advice the outside legal service gave on a component, with the question and the team that asked, as a licence clearance record.
+  described: true
 - id: bss:permission/licence-clearance-recording/read-licence-clearance
   capability: bss:capability/licence-clearance-recording
   kind: query
@@ -1604,8 +1604,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the licence clearance record for a component and an intended use, to show how the component was cleared.
+  described: true
 - id: bss:permission/licence-clearance-recording/dispose-licence-clearance-record
   capability: bss:capability/licence-clearance-recording
   kind: command
@@ -1614,8 +1614,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Dispose of a licence clearance record once its retention period has passed and no legal hold covers it.
+  described: true
 - id: bss:permission/market-and-competitor-research-methods/propose-method
   capability: bss:capability/market-and-competitor-research-methods
   kind: command
@@ -2534,8 +2534,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a new, changed or clarified reporting standard and its common metric definitions; nothing is published by this alone.
+  described: true
 - id: bss:permission/reporting-standards-definition/publish-reporting-standard
   capability: bss:capability/reporting-standards-definition
   kind: command
@@ -2544,8 +2544,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Publish a settled reporting standard once for every team and for Product economics & profit participation.
+  described: true
 - id: bss:permission/reporting-standards-definition/read-published-standard
   capability: bss:capability/reporting-standards-definition
   kind: query
@@ -2554,8 +2554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the published reporting standards and common metric definitions; drafts are not shown.
+  described: true
 - id: bss:permission/resignation-receipt/record-resignation
   capability: bss:capability/resignation-receipt
   kind: command
@@ -2834,8 +2834,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Security incident responder, with an AI agent helping in a session the responder drives, open the record of a reported security incident and start joint handling with the affected team.
+  described: true
 - id: bss:permission/security-incident-response/record-containment-and-recovery
   capability: bss:capability/security-incident-response
   kind: command
@@ -2844,8 +2844,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Security incident responder record containment and recovery decisions and the steps agreed with the Product Team, including a request to revoke compromised access.
+  described: true
 - id: bss:permission/security-incident-response/hand-over-breach-notification-triggers
   capability: bss:capability/security-incident-response
   kind: command
@@ -2854,8 +2854,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Security incident responder pass an incident's facts and scope, which may name people affected, to the Privacy officer for a notification assessment.
+  described: true
 - id: bss:permission/security-incident-response/read-security-incident
   capability: bss:capability/security-incident-response
   kind: query
@@ -2864,8 +2864,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Security incident responder, the Privacy officer and the affected Product Team's site reliability engineer read a security incident's record, which may name people or accounts.
+  described: true
 - id: bss:permission/security-risk-assessment/propose-security-risk-assessment
   capability: bss:capability/security-risk-assessment
   kind: command
@@ -3644,8 +3644,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a Business Support Team member's commitments have been reviewed or are under review, and the result, without seeing the TMLU or what was said.
+  described: true
 - id: bss:permission/tmlu-review/record-review-opened
   capability: bss:capability/tmlu-review
   kind: command
@@ -3654,8 +3654,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a review of a Business Support Team member's commitments, or a direct discussion over an unmet commitment, has been opened and why.
+  described: true
 - id: bss:permission/tmlu-review/propose-commitment-flag
   capability: bss:capability/tmlu-review
   kind: command
@@ -3664,8 +3664,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare, from a member's TMLU and the work delivered, a flag of a commitment that seems not to fit, for the people holding the review.
+  described: true
 - id: bss:permission/tmlu-review/record-review-result
   capability: bss:capability/tmlu-review
   kind: command
@@ -3674,8 +3674,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: 'Record the result the member and the rest of the team reached in a review: the commitments stand, or one is to be renegotiated.'
+  described: true
 - id: bss:permission/trade-compliance-advice/hand-over-trade-question
   capability: bss:capability/trade-compliance-advice
   kind: command

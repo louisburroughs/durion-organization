@@ -4,10 +4,10 @@
 id: tech:tools/access-capabilities
 status: draft
 access_capabilities:
-- id: tech:access/adoption-documentation
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/adoption-documentation-approval
+  label: Approving adoption documentation
+  description: Draft, approve or decline documentation of packaged innovations and approved tools, and read what is approved.
+  described: true
   permissions:
   - tech:permission/adoption-documentation/propose-adoption-documentation
   - tech:permission/adoption-documentation/approve-adoption-documentation
@@ -16,6 +16,29 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/innovation-disseminator
+- id: tech:access/adoption-documentation-drafting
+  label: Contributing to adoption documentation
+  description: Put forward drafted documentation with the validation evidence and limits, and read what is approved.
+  described: true
+  permissions:
+  - tech:permission/adoption-documentation/propose-adoption-documentation
+  - tech:permission/adoption-documentation/read-adoption-documentation
+  basis: contributes
+  roles:
+  - tech:role/innovation-generalizer
+- id: tech:access/adoption-documentation-reading
+  label: Reading adoption documentation
+  description: Read approved documentation to understand and adopt a packaged innovation or the off-boarding tools.
+  described: true
+  permissions:
+  - tech:permission/adoption-documentation/read-adoption-documentation
+  basis: cross-team-caller
+  roles:
+  - tech:role/component-maintainer
+  - tech:role/off-boarding-automation-engineer
+  - pt:role/customer-success-partner
+  - pt:role/delivery-engineer
+  - pt:role/product-engineer
 - id: tech:access/advancement-and-transfer-outcome-reading
   label: Reading reported advancement and transfer outcomes
   description: The work of taking an approved report in for pay and reward decisions on the Management side, or feeding it back into the Technical Team's talent practices.
@@ -157,10 +180,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/work-coordinator
-- id: tech:access/component-intake
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/component-intake-decision
+  label: Decide component intake
+  description: Prepare intake checks and accept or decline candidate components for the maintained reusable set.
+  described: true
   permissions:
   - tech:permission/component-intake/propose-component-intake
   - tech:permission/component-intake/approve-component-intake
@@ -169,6 +192,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/component-maintainer
+- id: tech:access/component-intake-hand-over
+  label: Hand components over for intake
+  description: Put a sourced, built or packaged component forward for intake and see whether it is in the reusable set.
+  described: true
+  permissions:
+  - tech:permission/component-intake/propose-component-intake
+  - tech:permission/component-intake/check-component-intake
+  basis: contributes
+  roles:
+  - tech:role/sourcing-analyst
+  - tech:role/innovation-disseminator
 - id: tech:access/conduct-and-conflict-of-interest-recording
   label: Record declared interests in a team decision
   description: Read the code and the rule Governance sets, record that a member has declared an interest or stood aside in a matter the Technical Team is deciding, and see the declarations for that matter. Touches personal data about members and, in hiring, may bear on a candidate. No AI agent may hold it.
@@ -327,10 +361,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
-- id: tech:access/licence-clearance-record-keeping
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/licence-record-keeping
+  label: Keep licence records
+  description: Keep the approved licence assessments behind recommended components, show them on request and dispose of them under the retention rules.
+  described: true
   permissions:
   - tech:permission/licence-clearance-record-keeping/record-licence-clearance
   - tech:permission/licence-clearance-record-keeping/read-licence-record
@@ -339,6 +373,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/sourcing-analyst
+- id: tech:access/licence-record-lookup
+  label: Look up licence records
+  description: See the licence basis behind a component, to link a register entry to it or before intake.
+  described: true
+  permissions:
+  - tech:permission/licence-clearance-record-keeping/read-licence-record
+  - tech:permission/licence-clearance-record-keeping/check-licence-record
+  basis: contributes
+  roles:
+  - tech:role/component-maintainer
 - id: tech:access/look-up-shared-component-releases
   label: Look up shared component releases
   description: Seeing which releases of a shared component are available, in order to embed one in a product or to design around it.
@@ -488,21 +532,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
-- id: tech:access/non-production-isolation
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/non-production-isolation/record-sandbox-isolated
-  - tech:permission/non-production-isolation/record-isolation-breach
-  - tech:permission/non-production-isolation/check-sandbox-isolation
-  basis: owned_by
-  roles:
-  - tech:role/sandbox-steward
-- id: tech:access/observability-pattern-adoption
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/observability-practice-adoption
+  label: Adopting observability practices
+  description: 'Turn reference architectures'' observability patterns into practices: draft them, approve or decline them, and see what is offered.'
+  described: true
   permissions:
   - tech:permission/observability-pattern-adoption/propose-observability-practice
   - tech:permission/observability-pattern-adoption/approve-observability-practice
@@ -511,6 +544,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/observability-tooling-engineer
+- id: tech:access/observability-practice-drafting
+  label: Contributing to observability practices
+  description: Draft observability practices for approval, checking their fit with reliability practices, and see what is offered.
+  described: true
+  permissions:
+  - tech:permission/observability-pattern-adoption/propose-observability-practice
+  - tech:permission/observability-pattern-adoption/list-observability-practices
+  basis: contributes
+  roles:
+  - tech:role/reliability-practice-engineer
+- id: tech:access/observability-practice-reading
+  label: Reading offered observability practices
+  description: See which observability practices the Technical Team offers, when setting up or reviewing a product's monitoring or designing how to observe a reference architecture.
+  described: true
+  permissions:
+  - tech:permission/observability-pattern-adoption/list-observability-practices
+  basis: cross-team-caller
+  roles:
+  - pt:role/site-reliability-engineer
+  - tech:role/reference-architect
 - id: tech:access/off-boarding-tools-approval
   label: Building and approving the off-boarding tools
   description: Putting forward off-boarding tools built to Business Support's process, approving or declining them before any Product Team can use them, and seeing what is currently approved.
@@ -575,18 +628,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/team-budget-steward
-- id: tech:access/progress-tracking
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/progress-tracking/record-work-status
-  - tech:permission/progress-tracking/publish-team-progress
-  - tech:permission/progress-tracking/list-team-progress
-  - tech:permission/progress-tracking/check-delivered-work-against-commitments
-  basis: owned_by
-  roles:
-  - tech:role/work-coordinator
 - id: tech:access/readiness-evidence-giving
   label: Giving evidence of a member's growth
   description: A Mentor's work of giving the evidence of growth a readiness review rests on, seeing it against the criteria and reading the finding.
@@ -698,6 +739,28 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/mentor
+- id: tech:access/sandbox-isolation-lookup
+  label: Checking a sandbox is isolated before testing
+  description: Check that the sandbox one builds or tests tools in is kept separate from production and from Product Teams' sandboxes.
+  described: true
+  permissions:
+  - tech:permission/non-production-isolation/check-sandbox-isolation
+  basis: contributes
+  roles:
+  - tech:role/off-boarding-automation-engineer
+  - tech:role/agent-tooling-engineer
+  - tech:role/technology-researcher
+- id: tech:access/sandbox-isolation-stewardship
+  label: Keeping sandboxes isolated
+  description: Apply isolation to tools-development sandboxes, record breaches and check their isolation.
+  described: true
+  permissions:
+  - tech:permission/non-production-isolation/record-sandbox-isolated
+  - tech:permission/non-production-isolation/record-isolation-breach
+  - tech:permission/non-production-isolation/check-sandbox-isolation
+  basis: owned_by
+  roles:
+  - tech:role/sandbox-steward
 - id: tech:access/sandbox-readiness-view
   label: See whether a sandbox is ready
   description: A member who needs a sandbox for tool development or trials, or who is onboarding a person, checking whether the sandbox or lab environment is ready before starting; sets nothing up.
@@ -771,6 +834,16 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/corporate-buyer
+- id: tech:access/shortfall-evidence-reading
+  label: Reading progress and evidence for a TMLU review
+  description: Reading the team's progress and one member's evidence of delivered work when a shortfall over the member's commitments has been raised.
+  described: true
+  permissions:
+  - tech:permission/progress-tracking/list-team-progress
+  - tech:permission/progress-tracking/check-delivered-work-against-commitments
+  basis: contributes
+  roles:
+  - tech:role/tmlu-steward
 - id: tech:access/standard-billing-integration
   label: Maintain and release the standard billing integration
   description: Draft changes to the integration, approve or decline them, publish a release for Product Teams to embed and read the current release.
@@ -804,6 +877,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/team-progress-tracking
+  label: Tracking the team's progress
+  description: Keeping the progress of the Technical Team's work recorded and visible to its members, reviewing its accuracy afterwards, and giving evidence of a member's delivered work to a TMLU review.
+  described: true
+  permissions:
+  - tech:permission/progress-tracking/record-work-status
+  - tech:permission/progress-tracking/publish-team-progress
+  - tech:permission/progress-tracking/list-team-progress
+  - tech:permission/progress-tracking/check-delivered-work-against-commitments
+  basis: owned_by
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/team-risk-report-reading
   label: Reading the Technical Team's reported risks
   description: Read an approved team risk report to take it into the enterprise risk register.

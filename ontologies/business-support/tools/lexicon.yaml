@@ -192,6 +192,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/breach-notification-triggers
+  terms:
+    en:
+    - Breach notification triggers
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/security-operations-incident-response-to-sre-incident-handling
+  related: []
 - key: bss:term/budget-and-limit-guidance
   terms:
     en:
@@ -241,6 +251,15 @@ entries:
   - bss:operation/budget-planning-advice/approve-budget-advice
   documents:
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: bss:term/business-data-asset
+  terms:
+    en:
+    - Business data asset
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/calculated-allocation
   terms:
@@ -300,6 +319,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/catalog-format
+  terms:
+    en:
+    - Catalog format
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/catalog-listing
   terms:
     en:
@@ -319,6 +347,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/classification-scheme
+  terms:
+    en:
+    - Classification scheme
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/coaching-engagement
   terms:
     en:
@@ -327,6 +364,25 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: bss:term/commitment-flag
+  terms:
+    en:
+    - Commitment flag
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/common-metric-definition
+  terms:
+    en:
+    - Common metric definition
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
   related: []
 - key: bss:term/company-record
   terms:
@@ -460,7 +516,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
   related: []
 - key: bss:term/cost-driver
   terms:
@@ -570,6 +627,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/data-catalog
+  terms:
+    en:
+    - Data catalog
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/data-classification
+  terms:
+    en:
+    - Data classification
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/data-inventory
+  terms:
+    en:
+    - Data inventory
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/data-protection-impact-check
   terms:
     en:
@@ -598,6 +682,24 @@ entries:
   documents:
   - bss:contract/contract-support-to-customer-success-accounts-customer-off-boarding-process
   - bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+  related: []
+- key: bss:term/data-the-vendor-will-touch
+  terms:
+    en:
+    - Data the vendor will touch
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/data-use-guidance
+  terms:
+    en:
+    - Data-use guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/deal-facts
   terms:
@@ -970,6 +1072,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/incident-record
+  terms:
+    en:
+    - Incident record
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/security-operations-incident-response-to-sre-incident-handling
+  related: []
 - key: bss:term/intended-use-of-a-component
   terms:
     en:
@@ -1069,6 +1181,15 @@ entries:
   terms:
     en:
     - Licence advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/licence-clearance-record
+  terms:
+    en:
+    - Licence clearance record
   capabilities: []
   rules: []
   operations: []
@@ -1243,6 +1364,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/notification-decision
+  terms:
+    en:
+    - Notification decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/obligations-view
   terms:
     en:
@@ -1301,6 +1431,15 @@ entries:
   terms:
     en:
     - Operating budget (Business Support Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/outside-assessment-of-notice-duties
+  terms:
+    en:
+    - Outside assessment (of notice duties)
   capabilities: []
   rules: []
   operations: []
@@ -1552,6 +1691,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
   - bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
   related: []
 - key: bss:term/product-results
@@ -1747,6 +1887,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/reporting-inconsistency
+  terms:
+    en:
+    - Reporting inconsistency
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/reporting-period
   terms:
     en:
@@ -1763,7 +1912,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
   related: []
 - key: bss:term/repository-rules
   terms:
@@ -1889,6 +2039,15 @@ entries:
   terms:
     en:
     - Retired identity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/review-result
+  terms:
+    en:
+    - Review result
   capabilities: []
   rules: []
   operations: []
@@ -2049,6 +2208,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: bss:term/security-incident
+  terms:
+    en:
+    - Security incident
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/security-operations-incident-response-to-sre-incident-handling
   related: []
 - key: bss:term/security-risk-assessment
   terms:
@@ -2494,6 +2663,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
+  related: []
+- key: bss:term/tmlu-review
+  terms:
+    en:
+    - TMLU review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/trade-compliance-advice
   terms:

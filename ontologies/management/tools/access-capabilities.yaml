@@ -394,10 +394,21 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
-- id: mgmt:access/certification-and-external-audits
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/certification-evidence-contribution
+  label: Contribute evidence to a certification audit
+  description: Help gather the evidence for a certification audit from the workplace systems, the asset register and technical knowledge, and see the certifications' status.
+  described: true
+  permissions:
+  - mgmt:permission/certification-and-external-audits/propose-audit-evidence
+  - mgmt:permission/certification-and-external-audits/read-certification-status
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+  - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/certification-management
+  label: Manage certifications and their audits
+  description: Prepare and review the evidence for a certification audit, hand the audit to the certification body, record what the body decides and keep the certifications' status.
+  described: true
   permissions:
   - mgmt:permission/certification-and-external-audits/propose-audit-evidence
   - mgmt:permission/certification-and-external-audits/approve-audit-evidence
@@ -407,6 +418,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/standards-steward
+- id: mgmt:access/certification-status-viewing
+  label: See Durion's certifications
+  description: See which certifications stand as gained or kept, for control testing and reporting.
+  described: true
+  permissions:
+  - mgmt:permission/certification-and-external-audits/read-certification-status
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/compliance-officer
+  - mgmt:role/corporate-secretary
 - id: mgmt:access/check-billing-configuration-against-the-finance-system
   label: Check billing configuration against the finance system
   description: Read how the billing service is set up, to keep billing data consistent with the separate finance system.
@@ -438,6 +459,18 @@ access_capabilities:
   - mgmt:permission/lawsuit-and-claim-intake/propose-legal-hold-request
   - mgmt:permission/lawsuit-and-claim-intake/approve-legal-hold-request
   - mgmt:permission/lawsuit-and-claim-intake/read-claim
+  basis: owned_by
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
+- id: mgmt:access/claim-pursuit
+  label: Pursuing the corporation's claims
+  description: Decide and record whether a claim of the corporation against a supplier or another party is pursued, direct outside counsel on it, record what counsel reports and follow the pursuit to its end.
+  described: true
+  permissions:
+  - mgmt:permission/supplier-claim-pursuit/record-pursuit-decision
+  - mgmt:permission/supplier-claim-pursuit/hand-over-pursuit-direction
+  - mgmt:permission/supplier-claim-pursuit/record-counsel-report
+  - mgmt:permission/supplier-claim-pursuit/read-pursuit
   basis: owned_by
   roles:
   - mgmt:role/disputes-and-claims-coordinator
@@ -743,10 +776,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/brand-communications-steward
-- id: mgmt:access/corporate-continuity-planning
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/corporate-continuity-plan-contributing
+  label: Contributing risk scenarios to the continuity plan
+  description: Draft revisions of the continuity plan from the risk scenarios and supplier exposure, and read the plan as approved.
+  described: true
+  permissions:
+  - mgmt:permission/corporate-continuity-planning/propose-continuity-plan
+  - mgmt:permission/corporate-continuity-planning/read-continuity-plan
+  basis: contributes
+  roles:
+  - mgmt:role/enterprise-risk-officer
+- id: mgmt:access/corporate-continuity-plan-keeping
+  label: Keeping the corporate continuity plan
+  description: Draft, approve or decline and read the corporation's own continuity plan.
+  described: true
   permissions:
   - mgmt:permission/corporate-continuity-planning/propose-continuity-plan
   - mgmt:permission/corporate-continuity-planning/approve-continuity-plan
@@ -755,6 +798,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/continuity-and-emergency-coordinator
+- id: mgmt:access/corporate-continuity-plan-reading
+  label: Checking a vendor against the continuity plan
+  description: Read the approved continuity plan to see how the loss of a critical vendor is addressed.
+  described: true
+  permissions:
+  - mgmt:permission/corporate-continuity-planning/read-continuity-plan
+  basis: contributes
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/corporate-measure-setting
   label: Setting and deciding the corporate performance measures
   description: Propose and decide the corporate performance measures and their baselines, have their values computed and read them.
@@ -1372,18 +1424,6 @@ access_capabilities:
   roles:
   - mgmt:role/management-budget-steward
   - mgmt:role/payables-specialist
-- id: mgmt:access/financial-fraud-investigation
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/financial-fraud-investigation/record-investigation
-  - mgmt:permission/financial-fraud-investigation/record-findings
-  - mgmt:permission/financial-fraud-investigation/hand-over-findings
-  - mgmt:permission/financial-fraud-investigation/read-findings
-  basis: owned_by
-  roles:
-  - mgmt:role/financial-controller
 - id: mgmt:access/financial-information-for-a-filing
   label: Supply financial information for a filing
   description: Give the financial information an offering filing needs when the outside legal service is instructed.
@@ -1483,10 +1523,32 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
-- id: mgmt:access/fraud-prevention-strategy
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/fraud-investigation-lead
+  label: Lead a financial fraud investigation
+  description: Take up suspected financial fraud, establish the facts and the loss, read the findings and report them to those who must act on them.
+  described: true
+  permissions:
+  - mgmt:permission/financial-fraud-investigation/record-investigation
+  - mgmt:permission/financial-fraud-investigation/record-findings
+  - mgmt:permission/financial-fraud-investigation/hand-over-findings
+  - mgmt:permission/financial-fraud-investigation/read-findings
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
+- id: mgmt:access/fraud-prevention-strategy-reading
+  label: Reading the fraud-prevention strategy
+  description: Read the published strategy to operate the fraud controls or record fraud risk in the register.
+  described: true
+  permissions:
+  - mgmt:permission/fraud-prevention-strategy/read-fraud-prevention-strategy
+  basis: contributes
+  roles:
+  - mgmt:role/financial-controller
+  - mgmt:role/enterprise-risk-officer
+- id: mgmt:access/fraud-prevention-strategy-setting
+  label: Setting the fraud-prevention strategy
+  description: Set, revise, publish and read the corporation's strategy against financial fraud.
+  described: true
   permissions:
   - mgmt:permission/fraud-prevention-strategy/record-fraud-prevention-strategy
   - mgmt:permission/fraud-prevention-strategy/publish-fraud-prevention-strategy
@@ -1572,9 +1634,9 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
 - id: mgmt:access/health-and-safety-obligation-tracking
-  label: TODO
-  description: TODO
-  described: false
+  label: Tracking health and safety obligations and reporting
+  description: Make the published health and safety obligations known to Organizational well-being, prepare and approve the health and safety content of filings and reports to authorities, and follow where each obligation stands.
+  described: true
   permissions:
   - mgmt:permission/health-and-safety-obligation-tracking/notify-health-and-safety-obligations
   - mgmt:permission/health-and-safety-obligation-tracking/propose-health-and-safety-content
@@ -1583,6 +1645,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/health-and-safety-obligations-view
+  label: Seeing the health and safety obligations that apply
+  description: See which health and safety obligations apply and what reporting they require, to run health and safety day to day against them.
+  described: true
+  permissions:
+  - mgmt:permission/health-and-safety-obligation-tracking/check-health-and-safety-obligations
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
 - id: mgmt:access/health-and-safety-report-handling
   label: Receive and follow up health and safety reports
   description: Record reports of hazards, injuries and illness, record their follow-up and the follow-up of a return from a long absence, read the records and pass incident facts to Compliance.
@@ -2133,10 +2204,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
-- id: mgmt:access/mandatory-cross-team-change-coordination
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/mandatory-change-coordination
+  label: Run a mandatory cross-team change
+  description: Prepare, declare and publish a change every Product Team must make by a fixed date, and track each team's progress to the date.
+  described: true
   permissions:
   - mgmt:permission/mandatory-cross-team-change-coordination/propose-mandatory-change
   - mgmt:permission/mandatory-cross-team-change-coordination/publish-mandatory-change
@@ -2145,6 +2216,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
+- id: mgmt:access/mandatory-change-progress-viewing
+  label: Follow a mandatory change's progress
+  description: See which teams have shown a declared mandatory change done and which are late, to follow up a vendor exit, a standard or a risk.
+  described: true
+  permissions:
+  - mgmt:permission/mandatory-cross-team-change-coordination/read-change-progress
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/corporate-buyer
+  - mgmt:role/standards-steward
+  - mgmt:role/enterprise-risk-officer
+  - pt:role/work-coordinator
+- id: mgmt:access/mandatory-change-technical-judgement
+  label: Advise on a mandatory change's scope
+  description: Help prepare a mandatory change with technical judgement on its scope and feasibility, and follow its progress.
+  described: true
+  permissions:
+  - mgmt:permission/mandatory-cross-team-change-coordination/propose-mandatory-change
+  - mgmt:permission/mandatory-cross-team-change-coordination/read-change-progress
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
 - id: mgmt:access/market-intelligence-interpretation
   label: Interpreting market intelligence
   description: Record and read market intelligence on technology trends and on signals for the products and new ventures; the Portfolio steward also records key-account input.
@@ -3148,10 +3241,22 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/workplace-technology-planner
-- id: mgmt:access/strategic-partnership-planning
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/strategic-partnership-contribution
+  label: Contribute to strategic partnership planning
+  description: Bring potential partners, assess a partner's technology or portfolio fit, and shape the draft plan, without recording the decision or taking the partnership forward.
+  described: true
+  permissions:
+  - mgmt:permission/strategic-partnership-planning/record-potential-partner
+  - mgmt:permission/strategic-partnership-planning/propose-partnership-plan
+  - mgmt:permission/strategic-partnership-planning/read-partnership-plan
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+  - mgmt:role/portfolio-steward
+- id: mgmt:access/strategic-partnership-leadership
+  label: Lead strategic partnership planning
+  description: Identify potential strategic partners, shape the plan, record the decision to pursue or decline, and take a partnership forward to screening and negotiation.
+  described: true
   permissions:
   - mgmt:permission/strategic-partnership-planning/record-potential-partner
   - mgmt:permission/strategic-partnership-planning/propose-partnership-plan
@@ -3213,18 +3318,6 @@ access_capabilities:
   roles:
   - mgmt:role/well-being-and-safety-coordinator
   - mgmt:role/trade-compliance-officer
-- id: mgmt:access/supplier-claim-pursuit
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/supplier-claim-pursuit/record-pursuit-decision
-  - mgmt:permission/supplier-claim-pursuit/hand-over-pursuit-direction
-  - mgmt:permission/supplier-claim-pursuit/record-counsel-report
-  - mgmt:permission/supplier-claim-pursuit/read-pursuit
-  basis: owned_by
-  roles:
-  - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/supplier-invoice-hand-off-and-follow-up
   label: Handing off and following the corporation's supplier invoices
   description: Hand an invoice for a corporate order to Payables, and see whether invoices for the corporation's orders are matched or need attention.

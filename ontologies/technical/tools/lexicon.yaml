@@ -23,6 +23,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/adoption-documentation
+  terms:
+    en:
+    - Adoption documentation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/advancement-of-a-member
   terms:
     en:
@@ -157,6 +166,15 @@ entries:
   terms:
     en:
     - Built off-boarding tools (awaiting approval)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/candidate-component
+  terms:
+    en:
+    - Candidate component
   capabilities: []
   rules: []
   operations: []
@@ -360,7 +378,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
   related: []
 - key: tech:term/graduate-hire
   terms:
@@ -407,6 +426,42 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/intake-check
+  terms:
+    en:
+    - Intake check
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/isolated-sandbox
+  terms:
+    en:
+    - Isolated sandbox
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/isolation-breach
+  terms:
+    en:
+    - Isolation breach
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/isolation-rules
+  terms:
+    en:
+    - Isolation rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/joint-experiment
   terms:
     en:
@@ -427,6 +482,15 @@ entries:
   - tech:operation/sandbox-provisioning/issue-sandbox
   - tech:operation/sandbox-provisioning/record-lab-environment-ready
   - tech:operation/sandbox-provisioning/check-sandbox-ready
+  documents: []
+  related: []
+- key: tech:term/licence-record
+  terms:
+    en:
+    - Licence record
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
   related: []
 - key: tech:term/listing-for-selection
@@ -473,7 +537,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
   related: []
 - key: tech:term/matter-under-decision
   terms:
@@ -573,6 +638,26 @@ entries:
   - tech:operation/new-hire-onboarding/hand-over-to-assessment
   documents: []
   related: []
+- key: tech:term/observability-pattern
+  terms:
+    en:
+    - Observability pattern
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+  related: []
+- key: tech:term/observability-practice
+  terms:
+    en:
+    - Observability practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+  related: []
 - key: tech:term/off-boarding-tools
   terms:
     en:
@@ -606,6 +691,15 @@ entries:
   terms:
     en:
     - Outcome report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/packaged-innovation
+  terms:
+    en:
+    - Packaged innovation
   capabilities: []
   rules: []
   operations: []
@@ -660,6 +754,15 @@ entries:
   terms:
     en:
     - Profit share (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/progress-of-the-team-s-work
+  terms:
+    en:
+    - Progress of the team's work
   capabilities: []
   rules: []
   operations: []
@@ -1197,6 +1300,15 @@ entries:
   terms:
     en:
     - Work plan (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/work-systems
+  terms:
+    en:
+    - Work systems
   capabilities: []
   rules: []
   operations: []

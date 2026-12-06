@@ -6745,6 +6745,90 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling"]
+  - id: tech:term/isolation-rules
+    type: Concept
+    label: "Isolation rules"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/isolated-sandbox
+    type: Concept
+    label: "Isolated sandbox"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/isolation-breach
+    type: Concept
+    label: "Isolation breach"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/adoption-documentation
+    type: Concept
+    label: "Adoption documentation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/packaged-innovation
+    type: Concept
+    label: "Packaged innovation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/observability-pattern
+    type: Concept
+    label: "Observability pattern"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/observability-practice
+    type: Concept
+    label: "Observability practice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/progress-of-the-team-s-work
+    type: Concept
+    label: "Progress of the team's work"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/work-systems
+    type: Concept
+    label: "Work systems"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/licence-record
+    type: Concept
+    label: "Licence record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/candidate-component
+    type: Concept
+    label: "Candidate component"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/intake-check
+    type: Concept
+    label: "Intake check"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -17485,3 +17569,101 @@ edges:
   - from: tech:subdomain/reliability-observability-practices
     to: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
     type: documented_by
+  - from: tech:capability/non-production-isolation
+    to: tech:capability/sandbox-provisioning
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/non-production-isolation.md; ontologies/technical/knowledge-catalog/contracts/sandbox-provisioning.md"
+      note: "Precondition 1 (the sandbox has been provisioned) holds only because Sandbox provisioning set it up (its guarantee 1 and output 'The provisioned sandbox, for isolation and upkeep')."
+  - from: tech:capability/non-production-isolation
+    to: tech:capability/customer-off-boarding-automation-tooling
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/non-production-isolation.md guarantee 3; customer-off-boarding-automation-tooling contract guarantee 5"
+      note: "Both in stage 3: the sandbox is kept separate while the tools are built and tested in it; neither contract's preconditions name the other's output."
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: tech:capability/adoption-documentation
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/adoption-documentation.md precondition 1"
+      note: "Stages 2-3 before 5; only approved tools are documented. Not requires: no agreed link brings the tools to Packaging & dissemination."
+  - from: tech:capability/adoption-documentation
+    to: tech:capability/component-maintenance-and-release
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/adoption-documentation.md"
+      note: "Both stage 5, 'Release and documentation for Product Teams'; no source shows either using the other's output."
+  - from: tech:capability/adoption-documentation
+    to: pt:capability/customer-off-boarding
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/adoption-documentation.md guarantee 4"
+      note: "Order only: stage 5 before stage 6. Not requires: documentation binds no team, and the off-boarding contract leaves open whether the tools are needed."
+  - from: tech:capability/observability-pattern-adoption
+    to: pt:capability/reliability-monitoring
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/observability-pattern-adoption.md (Related capabilities); pt:catalog/contract/reliability-monitoring (Inputs)"
+      note: "Both in stage 3 of pt:journey/production-environment-establishment; Reliability monitoring takes 'Observability practices and tooling' as an input whose need is Open in its contract, so no requires is shown."
+  - from: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    to: tech:term/observability-practice
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    to: tech:term/observability-pattern
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    to: pt:term/operational-signals
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    to: pt:term/reliability-measurement
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/progress-tracking
+    to: tech:capability/tmlu-review
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/progress-tracking.md; ontologies/technical/knowledge-catalog/contracts/tmlu-review.md (Inputs)"
+      note: "Both in stage 1 of tech:journey/tmlu-commitment-shortfall; TMLU review takes 'Evidence of delivered work against the member's commitments' from Project management. Not requires: the TMLU review contract leaves open whether a review can be held without it."
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:capability/vendor-and-licence-assessment
+    type: requires
+    props:
+      basis: "tech:catalog/contract/licence-clearance-record-keeping precondition 1; graph mode reason"
+      note: "A licence record is kept only for an assessment the Sourcing analyst approved; that capability produces it."
+  - from: tech:capability/licence-clearance-record-keeping
+    to: bss:capability/licence-clearance-recording
+    type: parallel_with
+    props:
+      basis: "tech:journey/build-or-buy-decision stage 5 gap"
+      note: "Same stage (5); no source orders them; whether they are one record is open."
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:capability/component-intake
+    type: precedes
+    props:
+      basis: "tech:journey/build-or-buy-decision"
+      note: "Order only: stage 5 before stage 6; no source makes a licence record a condition of intake."
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:capability/component-intake
+    type: precedes
+    props:
+      basis: "tech:journey/build-or-buy-decision; tech:catalog/contract/component-intake"
+      note: "Order only: stage 3 before stage 6; packaged innovations are taken in with no build-or-buy outcome."
+  - from: tech:capability/component-intake
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "tech:journey/innovation-packaging-and-release; tech:catalog/contract/component-intake"
+      note: "Order only: take-on (stage 4) before register recording (stage 5) in innovation packaging; same stage (6) in build-or-buy."
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:capability/component-intake
+    type: requires
+    props:
+      basis: "tech:catalog/contract/component-maintenance-and-release precondition 1; tech:catalog/contract/component-intake guarantee 1"
+      note: "Its precondition 1, 'The component is in the maintained reusable set', holds only because intake's guarantee 1 made it true. Outside this journey (shared-component-lifecycle, stages 1 and 2)."

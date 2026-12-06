@@ -54,8 +54,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record each customer account's health from usage, support and stopped-service signals and flag accounts at risk; it may hold customer contacts' details and decides nothing for the customer.
+  described: true
 - id: pt:permission/account-health-monitoring/read-account-health
   capability: pt:capability/account-health-monitoring
   kind: query
@@ -64,8 +64,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See one customer account's health, the signals behind it, any stop for non-payment and any at-risk flag; it may show customer contacts' details.
+  described: true
 - id: pt:permission/account-health-monitoring/list-account-health
   capability: pt:capability/account-health-monitoring
   kind: query
@@ -74,8 +74,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See account health across the product's customers, with the accounts flagged at risk, for review or for the product health review.
+  described: true
 - id: pt:permission/analytics-data-preparation/record-analysis-question
   capability: pt:capability/analytics-data-preparation
   kind: command
@@ -84,8 +84,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the question an analysis must answer, as the Business analyst framed it; prepares no data.
+  described: true
 - id: pt:permission/analytics-data-preparation/record-prepared-data
   capability: pt:capability/analytics-data-preparation
   kind: command
@@ -94,8 +94,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Collect and prepare usage, customer and commercial data for a recorded analysis question; can touch customer data.
+  described: true
 - id: pt:permission/analytics-data-preparation/check-prepared-data
   capability: pt:capability/analytics-data-preparation
   kind: query
@@ -104,8 +104,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See whether data has been prepared for an analysis question and what it includes; changes nothing.
+  described: true
 - id: pt:permission/analytics-data-preparation/request-data-quality-review
   capability: pt:capability/analytics-data-preparation
   kind: command
@@ -114,8 +114,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Report a data quality problem found while preparing data, for the data's owner to fix at source.
+  described: true
 - id: pt:permission/approved-knowledge-publishing/publish-approved-catalog
   capability: pt:capability/approved-knowledge-publishing
   kind: command
@@ -154,8 +154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft an architecture or framework choice for the product, with the options and the standards that apply; records nothing.
+  described: true
 - id: pt:permission/architecture-and-framework-selection/record-architecture-decision
   capability: pt:capability/architecture-and-framework-selection
   kind: command
@@ -164,8 +164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the product's agreed architecture or framework choice, within the approved standards or on a granted exception.
+  described: true
 - id: pt:permission/architecture-and-framework-selection/request-standards-exception
   capability: pt:capability/architecture-and-framework-selection
   kind: command
@@ -174,8 +174,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the team's agreed request for an exception to an approved standard to the Management Team's Standards subdomain.
+  described: true
 - id: pt:permission/architecture-and-framework-selection/record-exception-decision
   capability: pt:capability/architecture-and-framework-selection
   kind: command
@@ -184,8 +184,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record Standards' decision on the team's exception request and apply it to the product's recorded choice.
+  described: true
 - id: pt:permission/architecture-and-framework-selection/read-architecture-decisions
   capability: pt:capability/architecture-and-framework-selection
   kind: query
@@ -194,8 +194,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the product's recorded architecture decisions, the exceptions they rest on and requests awaiting Standards.
+  described: true
 - id: pt:permission/authorized-venture-handover/propose-venture-handover-material
   capability: pt:capability/authorized-venture-handover
   kind: command
@@ -234,8 +234,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Take and record scheduled backups of the product's production data and configuration, which may include customer personal data.
+  described: true
 - id: pt:permission/backup-and-restore-operation/propose-restore
   capability: pt:capability/backup-and-restore-operation
   kind: command
@@ -244,8 +244,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a restore of the product's production data or configuration from a backup; nothing is overwritten until approved.
+  described: true
 - id: pt:permission/backup-and-restore-operation/approve-restore
   capability: pt:capability/backup-and-restore-operation
   kind: command
@@ -254,8 +254,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted restore so that it overwrites the product's production data or configuration.
+  described: true
 - id: pt:permission/backup-and-restore-operation/decline-restore
   capability: pt:capability/backup-and-restore-operation
   kind: command
@@ -264,8 +264,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted restore so that production data is left unchanged.
+  described: true
 - id: pt:permission/backup-and-restore-operation/dispose-backup
   capability: pt:capability/backup-and-restore-operation
   kind: command
@@ -274,8 +274,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Dispose of a backup whose retention has passed and which no legal hold covers.
+  described: true
 - id: pt:permission/backup-and-restore-operation/read-backups
   capability: pt:capability/backup-and-restore-operation
   kind: query
@@ -284,8 +284,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which backups exist, whether they ran, which a legal hold covers, and the restores drafted or made.
+  described: true
 - id: pt:permission/billing-integration-operation/record-subscription-in-billing-service
   capability: pt:capability/billing-integration-operation
   kind: command
@@ -574,8 +574,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Measure how each sales and marketing channel performs and record the findings for Sales and Marketing.
+  described: true
 - id: pt:permission/channel-performance-analysis/read-channel-findings
   capability: pt:capability/channel-performance-analysis
   kind: query
@@ -584,8 +584,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read recorded findings on how each sales and marketing channel performs; changes nothing.
+  described: true
 - id: pt:permission/commercial-results-reporting/record-commercial-results-report
   capability: pt:capability/commercial-results-reporting
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See flagged signals that a customer disagreement over its contract may have become a dispute, including the account history; changes nothing.
+  described: true
 - id: pt:permission/customer-dispute-referral/propose-referral
   capability: pt:capability/customer-dispute-referral
   kind: command
@@ -874,8 +874,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Assemble a customer's contract entry and the facts of a disagreement into a prepared referral for the Account executive; sends nothing.
+  described: true
 - id: pt:permission/customer-dispute-referral/hand-over-referral
   capability: pt:capability/customer-dispute-referral
   kind: command
@@ -884,8 +884,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Refer a customer dispute, with its contract and facts, to the Management Team's Disputes & claims; reserved to a person, never an AI agent.
+  described: true
 - id: pt:permission/customer-dispute-referral/read-referral
   capability: pt:capability/customer-dispute-referral
   kind: query
@@ -894,8 +894,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether and when a customer dispute was referred and what was supplied with it.
+  described: true
 - id: pt:permission/customer-environment-and-data-migration/propose-migration-result
   capability: pt:capability/customer-environment-and-data-migration
   kind: command
@@ -994,8 +994,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft customer needs from the team's customer feedback or discovery findings for the Customer insight steward to confirm; a draft reaches no one else.
+  described: true
 - id: pt:permission/customer-need-synthesis/approve-stated-need
   capability: pt:capability/customer-need-synthesis
   kind: command
@@ -1004,8 +1004,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm a drafted customer need so that it becomes a stated need available to the roadmap; it decides nothing on the roadmap.
+  described: true
 - id: pt:permission/customer-need-synthesis/decline-stated-need
   capability: pt:capability/customer-need-synthesis
   kind: command
@@ -1014,8 +1014,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted customer need so that it is not stated.
+  described: true
 - id: pt:permission/customer-need-synthesis/list-stated-needs
   capability: pt:capability/customer-need-synthesis
   kind: query
@@ -1024,8 +1024,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the team's stated customer needs and the drafts awaiting confirmation.
+  described: true
 - id: pt:permission/customer-off-boarding/propose-off-boarding-case
   capability: pt:capability/customer-off-boarding
   kind: command
@@ -1234,8 +1234,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Add questions, complaints and signals that reach Customer feedback & discovery to the team's one body of customer feedback, merging duplicates; it may hold customer contacts' details.
+  described: true
 - id: pt:permission/feedback-collection-and-consolidation/list-feedback
   capability: pt:capability/feedback-collection-and-consolidation
   kind: query
@@ -1244,8 +1244,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the team's body of customer feedback by problem, source or period; it may show customer contacts' details.
+  described: true
 - id: pt:permission/feedback-loop-closure/propose-feedback-reply
   capability: pt:capability/feedback-loop-closure
   kind: command
@@ -1254,8 +1254,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft, from the agreed roadmap, what customers who gave feedback are to be told became of it; uses customer contacts' details and sends nothing.
+  described: true
 - id: pt:permission/feedback-loop-closure/approve-feedback-reply
   capability: pt:capability/feedback-loop-closure
   kind: command
@@ -1264,8 +1264,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a reply to a customer on what became of its feedback, so that it is given to the customer; uses customer contacts' details.
+  described: true
 - id: pt:permission/feedback-loop-closure/decline-feedback-reply
   capability: pt:capability/feedback-loop-closure
   kind: command
@@ -1274,8 +1274,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted reply to a customer so that it is not given.
+  described: true
 - id: pt:permission/feedback-loop-closure/list-feedback-replies
   capability: pt:capability/feedback-loop-closure
   kind: query
@@ -1284,8 +1284,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which customers have been told, or are to be told, what became of their feedback; shows customer contacts' details.
+  described: true
 - id: pt:permission/financial-risk-reporting/propose-financial-risk-report
   capability: pt:capability/financial-risk-reporting
   kind: command
@@ -1344,8 +1344,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a conclusion on whether a released improvement achieved what the roadmap intended, for the Roadmap steward to accept or decline.
+  described: true
 - id: pt:permission/improvement-outcome-review/approve-outcome-conclusion
   capability: pt:capability/improvement-outcome-review
   kind: command
@@ -1354,8 +1354,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Accept a drafted outcome conclusion so that it is recorded as the team's judgement of the improvement's effect.
+  described: true
 - id: pt:permission/improvement-outcome-review/decline-outcome-conclusion
   capability: pt:capability/improvement-outcome-review
   kind: command
@@ -1364,8 +1364,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted outcome conclusion so that it does not stand.
+  described: true
 - id: pt:permission/improvement-outcome-review/read-outcome-judgements
   capability: pt:capability/improvement-outcome-review
   kind: query
@@ -1374,8 +1374,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the recorded judgements on what released improvements achieved, and drafts awaiting acceptance.
+  described: true
 - id: pt:permission/innovation-sharing/propose-innovation-write-up
   capability: pt:capability/innovation-sharing
   kind: command
@@ -1564,8 +1564,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Measure which positioning, materials and campaigns worked against the agreed measures and record the insights for Marketing.
+  described: true
 - id: pt:permission/marketing-effectiveness-analysis/read-effectiveness-insights
   capability: pt:capability/marketing-effectiveness-analysis
   kind: query
@@ -1574,8 +1574,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read recorded insights on which positioning, materials and campaigns worked; changes nothing.
+  described: true
 - id: pt:permission/member-departure-handling/record-resignation
   capability: pt:capability/member-departure-handling
   kind: command
@@ -2304,8 +2304,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the team's product P&L for a closed period as Business Support reported and explained it; it does not give access to the Management Team's books.
+  described: true
 - id: pt:permission/product-p-l-review/record-p-l-reading
   capability: pt:capability/product-p-l-review
   kind: command
@@ -2314,8 +2314,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record the team's reading of its product P&L for a period, which the Team finance steward reviews afterwards; it changes no figure and decides no action.
+  described: true
 - id: pt:permission/product-p-l-review/read-p-l-reading
   capability: pt:capability/product-p-l-review
   kind: query
@@ -2324,8 +2324,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the team's recorded reading of its product P&L for a period, for the team's own decisions.
+  described: true
 - id: pt:permission/product-purchasing/check-purchase-fit
   capability: pt:capability/product-purchasing
   kind: query
@@ -2644,8 +2644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with the options modelled, a proposal for committing the team's agreed R&D portion to named R&D work, for the team to decide; it commits nothing.
+  described: true
 - id: pt:permission/r-d-fund-allocation/record-r-d-commitment
   capability: pt:capability/r-d-fund-allocation
   kind: command
@@ -2654,8 +2654,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the commitment of the R&D fund that the team agreed by consensus, which makes it available to the product roadmap.
+  described: true
 - id: pt:permission/r-d-fund-allocation/read-r-d-fund
   capability: pt:capability/r-d-fund-allocation
   kind: query
@@ -2664,8 +2664,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the R&D fund the team has committed for a period and the work it is committed to, or that none has been committed.
+  described: true
 - id: pt:permission/recovery-exercising/propose-recovery-result
   capability: pt:capability/recovery-exercising
   kind: command
@@ -2674,8 +2674,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run a scripted rehearsal of the product's recovery from backup and draft its result for confirmation.
+  described: true
 - id: pt:permission/recovery-exercising/approve-recovery-result
   capability: pt:capability/recovery-exercising
   kind: command
@@ -2684,8 +2684,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm a drafted recovery result against the approved requirements, recording it as met or as a shortfall.
+  described: true
 - id: pt:permission/recovery-exercising/decline-recovery-result
   capability: pt:capability/recovery-exercising
   kind: command
@@ -2694,8 +2694,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted recovery result so that it does not stand.
+  described: true
 - id: pt:permission/recovery-exercising/read-recovery-results
   capability: pt:capability/recovery-exercising
   kind: query
@@ -2704,8 +2704,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the product's recorded recovery results and shortfalls, and drafts awaiting confirmation.
+  described: true
 - id: pt:permission/reliability-monitoring/record-reliability-measurement
   capability: pt:capability/reliability-monitoring
   kind: command
@@ -2914,8 +2914,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a roadmap item from an improvement in the agreed roadmap, ready to be planned once confirmed.
+  described: true
 - id: pt:permission/roadmap-item-handoff/approve-roadmap-item
   capability: pt:capability/roadmap-item-handoff
   kind: command
@@ -2924,8 +2924,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm that a drafted roadmap item says what the team meant.
+  described: true
 - id: pt:permission/roadmap-item-handoff/decline-roadmap-item
   capability: pt:capability/roadmap-item-handoff
   kind: command
@@ -2934,8 +2934,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted roadmap item so that it is not handed on.
+  described: true
 - id: pt:permission/roadmap-item-handoff/hand-over-roadmap-items
   capability: pt:capability/roadmap-item-handoff
   kind: command
@@ -2944,8 +2944,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand confirmed roadmap items to Project management to be planned into work.
+  described: true
 - id: pt:permission/roadmap-item-handoff/list-roadmap-items
   capability: pt:capability/roadmap-item-handoff
   kind: query
@@ -2954,8 +2954,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which roadmap items have been handed on for planning, and which drafts await confirmation.
+  described: true
 - id: pt:permission/roadmap-prioritization/record-prioritization-proposal
   capability: pt:capability/roadmap-prioritization
   kind: command

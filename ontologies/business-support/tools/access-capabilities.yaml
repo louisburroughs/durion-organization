@@ -83,17 +83,6 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/profit-participation-calculator
-- id: bss:access/analytics-data-use-guidance
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/analytics-data-use-guidance/read-data-use-guidance
-  - bss:permission/analytics-data-use-guidance/propose-data-use-guidance
-  - bss:permission/analytics-data-use-guidance/approve-data-use-guidance
-  basis: owned_by
-  roles:
-  - bss:role/analytics-methods-steward
 - id: bss:access/analytics-methods-stewardship
   label: Keeping the shared analytics methods
   description: Draft, approve and read the shared analytics methods and the goal and measure-setting method, so that teams have sound methods for their own analysis.
@@ -159,16 +148,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/security-incident-responder
-- id: bss:access/breach-notification
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/breach-notification-decision
+  label: Decide on breach notification
+  description: Have notice duties assessed by outside legal expertise, record whether Durion notifies and why, and prepare draft notices; follow the incident's record.
+  described: true
   permissions:
   - bss:permission/breach-notification/hand-over-notification-assessment
   - bss:permission/breach-notification/record-outside-assessment
   - bss:permission/breach-notification/record-notification-decision
   - bss:permission/breach-notification/propose-breach-notices
   - bss:permission/breach-notification/read-notification-decision
+  - bss:permission/security-incident-response/read-security-incident
   basis: owned_by
   roles:
   - bss:role/privacy-officer
@@ -510,22 +500,39 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-credit-financial-advisor
-- id: bss:access/data-catalog-maintenance
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/data-catalog-personal-data-marking
+  label: Mark catalog entries that hold personal data
+  description: Mark which catalog entries describe data holding personal data, for the data inventory Privacy & data protection starts from.
+  described: true
+  permissions:
+  - bss:permission/data-catalog-maintenance/record-personal-data-marking
+  basis: contributes
+  roles:
+  - bss:role/privacy-officer
+- id: bss:access/data-catalog-records-lookup
+  label: Look up where records live for a production
+  description: Ask the data catalog where the records a production request calls for live, before finding and collecting them in Records production.
+  described: true
+  permissions:
+  - bss:permission/data-catalog-maintenance/check-records-location
+  basis: contributes
+  roles:
+  - bss:role/records-manager
+- id: bss:access/data-catalog-upkeep
+  label: Keep the data catalog
+  description: Describe business data assets in the company-wide catalog and review a sample of the entries afterwards.
+  described: true
   permissions:
   - bss:permission/data-catalog-maintenance/record-catalog-entry
-  - bss:permission/data-catalog-maintenance/record-personal-data-marking
-  - bss:permission/data-catalog-maintenance/check-records-location
   - bss:permission/data-catalog-maintenance/list-entries-for-review
+  - bss:permission/data-catalog-maintenance/check-records-location
   basis: owned_by
   roles:
   - bss:role/data-steward
-- id: bss:access/data-classification
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/data-classification-decision
+  label: Classify data
+  description: Propose and approve the classification of data, such as the data a vendor will touch, so that the controls that apply are known.
+  described: true
   permissions:
   - bss:permission/data-classification/propose-classification
   - bss:permission/data-classification/approve-classification
@@ -533,6 +540,48 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/data-steward
+- id: bss:access/data-classification-use
+  label: Use data classifications in controls
+  description: Read the approved classification of data when applying vendor security requirements, privacy checks or retention rules.
+  described: true
+  permissions:
+  - bss:permission/data-classification/read-classification
+  basis: contributes
+  roles:
+  - bss:role/security-risk-architect
+  - bss:role/vendor-security-liaison
+  - bss:role/privacy-officer
+  - bss:role/records-manager
+- id: bss:access/data-use-guidance-stewardship
+  label: Keep the analytics data-use guidance
+  description: Draft, approve and read the guidance teams follow when using business data in their own analysis.
+  described: true
+  permissions:
+  - bss:permission/analytics-data-use-guidance/read-data-use-guidance
+  - bss:permission/analytics-data-use-guidance/propose-data-use-guidance
+  - bss:permission/analytics-data-use-guidance/approve-data-use-guidance
+  basis: owned_by
+  roles:
+  - bss:role/analytics-methods-steward
+- id: bss:access/data-use-guidance-teaching
+  label: Teach the data-use guidance
+  description: Read the approved data-use guidance to cover it in analytics training.
+  described: true
+  permissions:
+  - bss:permission/analytics-data-use-guidance/read-data-use-guidance
+  basis: contributes
+  roles:
+  - bss:role/marketing-analytics-trainer
+- id: bss:access/data-use-guidance-use
+  label: Look up how data may be used in analysis
+  description: Read the approved data-use guidance before preparing data for the team's own analysis.
+  described: true
+  permissions:
+  - bss:permission/analytics-data-use-guidance/read-data-use-guidance
+  basis: cross-team-caller
+  roles:
+  - pt:role/business-analyst
+  - pt:role/customer-insight-steward
 - id: bss:access/delegated-limits-publishing
   label: Publishing the delegated limits
   description: Keeping the service catalog's delegated limits identical to what the Management Team has set.
@@ -926,10 +975,21 @@ access_capabilities:
   roles:
   - tech:role/sourcing-analyst
   - pt:role/product-engineer
-- id: bss:access/licence-clearance-recording
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/licence-clearance-lookup
+  label: Show how a component was cleared
+  description: Look up the licence clearance record for a component a team asked about, to show later how it was cleared.
+  described: true
+  permissions:
+  - bss:permission/licence-clearance-recording/read-licence-clearance
+  basis: cross-team-caller
+  roles:
+  - tech:role/sourcing-analyst
+  - tech:role/component-maintainer
+  - pt:role/product-engineer
+- id: bss:access/licence-clearance-record-keeping
+  label: Keep licence clearance records
+  description: Record licence advice as clearances, look them up, and dispose of them under the retention schedule and legal holds.
+  described: true
   permissions:
   - bss:permission/licence-clearance-recording/record-licence-clearance
   - bss:permission/licence-clearance-recording/read-licence-clearance
@@ -1477,6 +1537,37 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-tmlu-record-keeper
+- id: bss:access/own-tmlu-review-keeping
+  label: Keeping the team's own TMLU reviews
+  description: Opening reviews of Business Support Team members' commitments, preparing them and recording the result the people reached.
+  described: true
+  permissions:
+  - bss:permission/tmlu-review/read-review-status
+  - bss:permission/tmlu-review/record-review-opened
+  - bss:permission/tmlu-review/propose-commitment-flag
+  - bss:permission/tmlu-review/record-review-result
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
+- id: bss:access/own-tmlu-review-preparation
+  label: Preparing the team's own TMLU reviews from delivered work
+  description: Setting work delivered against members' commitments to prepare a review, and seeing whether a review is open and its result.
+  described: true
+  permissions:
+  - bss:permission/tmlu-review/read-review-status
+  - bss:permission/tmlu-review/propose-commitment-flag
+  basis: contributes
+  roles:
+  - bss:role/bss-work-coordinator
+- id: bss:access/own-tmlu-review-status
+  label: Knowing the state of the team's own TMLU reviews
+  description: Seeing that a member's review or direct discussion was held and which result it had, for decisions and escalation inside the team.
+  described: true
+  permissions:
+  - bss:permission/tmlu-review/read-review-status
+  basis: contributes
+  roles:
+  - bss:role/bss-consensus-steward
 - id: bss:access/own-unmatched-work-viewing
   label: See the Business Support Team's unmatched work
   description: See which planned work no member's commitments cover, to prepare a TMLU review or identify a staffing need.
@@ -1972,10 +2063,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/consensus-facilitator
-- id: bss:access/reporting-standards-definition
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/reporting-standards-stewardship
+  label: Keep the reporting standards
+  description: Draft, clarify and publish the reporting standards and common metric definitions, and read what is published.
+  described: true
   permissions:
   - bss:permission/reporting-standards-definition/propose-reporting-standard
   - bss:permission/reporting-standards-definition/publish-reporting-standard
@@ -1983,6 +2074,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/analytics-methods-steward
+- id: bss:access/reporting-standards-teaching
+  label: Teach the reporting standards
+  description: Read the published reporting standards to teach them in analytics training.
+  described: true
+  permissions:
+  - bss:permission/reporting-standards-definition/read-published-standard
+  basis: contributes
+  roles:
+  - bss:role/marketing-analytics-trainer
+- id: bss:access/reporting-standards-use
+  label: Report by the standards
+  description: Read the published reporting standards to build product results or a team's own reports by them.
+  described: true
+  permissions:
+  - bss:permission/reporting-standards-definition/read-published-standard
+  basis: cross-team-caller
+  roles:
+  - bss:role/product-economics-analyst
+  - pt:role/business-analyst
+  - pt:role/team-finance-steward
 - id: bss:access/request-route-upkeep-review
   label: Checking request routes against routings
   description: See which requests were routed to which domain, to keep the published request routes right.
@@ -2134,18 +2245,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/security-risk-architect
-- id: bss:access/security-incident-response
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/security-incident-coordination
+  label: Coordinate a security incident
+  description: Open and keep the record of a security incident, decide containment and recovery with the affected team, and hand on facts that may trigger notification duties.
+  described: true
   permissions:
   - bss:permission/security-incident-response/record-security-incident
   - bss:permission/security-incident-response/record-containment-and-recovery
   - bss:permission/security-incident-response/hand-over-breach-notification-triggers
   - bss:permission/security-incident-response/read-security-incident
+  - bss:permission/breach-notification/read-notification-decision
   basis: owned_by
   roles:
   - bss:role/security-incident-responder
+- id: bss:access/security-incident-joint-handling
+  label: Take part in handling a security incident in your product
+  description: Read the record of a security incident affecting your product while you handle it jointly with Business Support's security operations.
+  described: true
+  permissions:
+  - bss:permission/security-incident-response/read-security-incident
+  basis: cross-team-caller
+  roles:
+  - pt:role/site-reliability-engineer
 - id: bss:access/security-risk-assessing
   label: Assessing security risk
   description: Drafting, approving and reading security risk assessments.
@@ -2457,18 +2578,6 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/tmlu-steward
-- id: bss:access/tmlu-review
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/tmlu-review/read-review-status
-  - bss:permission/tmlu-review/record-review-opened
-  - bss:permission/tmlu-review/propose-commitment-flag
-  - bss:permission/tmlu-review/record-review-result
-  basis: owned_by
-  roles:
-  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/trade-compliance-advice-reading
   label: Reading trade-compliance advice one asked for
   description: Read the approved advice on a trade question one's own team or Compliance asked.

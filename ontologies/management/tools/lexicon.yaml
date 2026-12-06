@@ -173,6 +173,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/audit-evidence-certification
+  terms:
+    en:
+    - Audit evidence (certification)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/auditor-s-report
   terms:
     en:
@@ -591,6 +600,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/certification
+  terms:
+    en:
+    - Certification
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/certification-audit
+  terms:
+    en:
+    - Certification audit
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/certification-body
+  terms:
+    en:
+    - Certification body
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/certified-outcome-of-a-vote
   terms:
     en:
@@ -631,6 +667,15 @@ entries:
   terms:
     en:
     - Claim
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/claim-pursuit
+  terms:
+    en:
+    - Claim pursuit
   capabilities: []
   rules: []
   operations: []
@@ -915,6 +960,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/corporate-continuity-plan
+  terms:
+    en:
+    - Corporate continuity plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/corporate-performance-measures
   terms:
     en:
@@ -1127,6 +1181,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/security-operations-incident-response-to-sre-incident-handling
   - mgmt:contract/brand-corporate-communications-to-customer-support-emergency-messages
   related: []
 - key: mgmt:term/delegated-decision
@@ -1598,6 +1653,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/fit-assessment
+  terms:
+    en:
+    - Fit assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/fixed-date-of-a-mandatory-change
+  terms:
+    en:
+    - Fixed date (of a mandatory change)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/fraud-alert
   terms:
     en:
@@ -1614,6 +1687,25 @@ entries:
   capabilities: []
   rules: []
   operations: []
+  documents:
+  - mgmt:contract/compliance-to-accounting-financial-reporting-fraud-prevention-strategy
+  related: []
+- key: mgmt:term/fraud-findings
+  terms:
+    en:
+    - Fraud findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/fraud-loss
+  terms:
+    en:
+    - Fraud loss
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
   related: []
 - key: mgmt:term/fraud-prevention-strategy
@@ -1623,7 +1715,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/compliance-to-accounting-financial-reporting-fraud-prevention-strategy
   related: []
 - key: mgmt:term/funding-envelope
   terms:
@@ -1684,6 +1777,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/health-and-safety-obligations
+  terms:
+    en:
+    - Health and safety obligations
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
+  related: []
 - key: mgmt:term/health-and-safety-record
   terms:
     en:
@@ -1697,6 +1800,16 @@ entries:
   terms:
     en:
     - Health and safety report
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
+  related: []
+- key: mgmt:term/health-and-safety-report-to-an-authority
+  terms:
+    en:
+    - Health and safety report to an authority
   capabilities: []
   rules: []
   operations: []
@@ -1780,7 +1893,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
   related: []
 - key: mgmt:term/instruction-to-counsel
   terms:
@@ -1840,6 +1954,15 @@ entries:
   terms:
     en:
     - Investigation findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/investigation-record
+  terms:
+    en:
+    - Investigation record
   capabilities: []
   rules: []
   operations: []
@@ -1957,6 +2080,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/late-team-mandatory-change
+  terms:
+    en:
+    - Late team (mandatory change)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/leave-entitlement
   terms:
     en:
@@ -2051,6 +2183,15 @@ entries:
   terms:
     en:
     - Mandate (of a venture)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/mandatory-cross-team-change
+  terms:
+    en:
+    - Mandatory cross-team change
   capabilities: []
   rules: []
   operations: []
@@ -2249,6 +2390,7 @@ entries:
   operations: []
   documents:
   - bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
+  - mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
   - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
   related: []
 - key: mgmt:term/obligations-register
@@ -2259,6 +2401,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
   - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
   related: []
 - key: mgmt:term/offboarding
@@ -2470,6 +2613,15 @@ entries:
   terms:
     en:
     - Owning function
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/partnership-plan
+  terms:
+    en:
+    - Partnership plan
   capabilities: []
   rules: []
   operations: []
@@ -2844,6 +2996,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/progress-toward-the-fixed-date
+  terms:
+    en:
+    - Progress (toward the fixed date)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+  related: []
 - key: mgmt:term/proposed-close
   terms:
     en:
@@ -2960,6 +3122,15 @@ entries:
   documents:
   - mgmt:contract/procurement-to-payables-purchases-for-payment
   - pt:contract/purchasing-outside-services-to-payables-purchases-for-payment
+  related: []
+- key: mgmt:term/pursuit-decision
+  terms:
+    en:
+    - Pursuit decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/quotes-and-proposals
   terms:
@@ -3644,6 +3815,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/strategic-partner
+  terms:
+    en:
+    - Strategic partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/strategic-priorities
   terms:
     en:
@@ -3752,6 +3932,15 @@ entries:
   terms:
     en:
     - Support request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/suspected-financial-fraud
+  terms:
+    en:
+    - Suspected financial fraud
   capabilities: []
   rules: []
   operations: []
