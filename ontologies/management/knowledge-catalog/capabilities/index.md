@@ -159,6 +159,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Supplier payment](supplier-payment.md) | Pays suppliers for the corporation's own purchases within the scheduled payment runs and records every payment. | draft |
 | [Supplier risk and exit planning](supplier-risk-and-exit-planning.md) | Assesses the risk of losing a vendor the corporation or every product depends on, and prepares how Durion would leave or replace it. | draft |
 | [Tax assessment handling](tax-assessment-handling.md) | Supplies the facts and records when a tax authority raises an assessment, enquiry or audit, for which the response is led from Compliance as the single point of contact, and asks for a legal hold on the records concerned to be requested... | draft |
+| [Tax planning](tax-planning.md) | Plans the corporation's tax position ahead of filing, including keeping track of which jurisdictions its people, customers and revenue create tax obligations and registrations in. | draft |
 | [Tax return preparation](tax-return-preparation.md) | Prepares and files the corporation's tax returns from the books. | draft |
 | [Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.md) | Keeps the books for each team and for the corporation as a whole, recording revenue, payments and payroll costs. | draft |
 | [Team decision recording](team-decision-recording.md) | Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. | draft |

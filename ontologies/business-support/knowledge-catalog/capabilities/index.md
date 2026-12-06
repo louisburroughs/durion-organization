@@ -17,6 +17,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Budget and limit guidance](budget-and-limit-guidance.md) | Advises a team on how to buy within its budget and the outside-buying limits the Management Team sets. | draft |
 | [Budget planning advice](budget-planning-advice.md) | Helps a team draft and review its budget against its actual product results. | draft |
 | [Budget-to-actuals tracking](budget-to-actuals-tracking.md) | Comparing the Business Support Team's spending with its operating budget and adjusting plans when they diverge. | draft |
+| [Business data ownership assignment](business-data-ownership-assignment.md) | Names an accountable owner and a steward for each business data asset across Durion (graph description, candidate). | draft |
 | [Compliant-path design](compliant-path-design.md) | Designs compliant alternatives with a team when its preferred path is blocked. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Business Support Team's own collective decisions by consensus of its members. | draft |
 | [Consensus facilitation](consensus-facilitation.md) | Facilitates a team's discussion so it can reach its own consensus decision. | draft |

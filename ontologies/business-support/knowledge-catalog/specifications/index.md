@@ -17,6 +17,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Budget and limit guidance](budget-and-limit-guidance.feature) | 4 scenarios. | draft |
 | [Budget planning advice](budget-planning-advice.feature) | 4 scenarios. | draft |
 | [Budget-to-actuals tracking](budget-to-actuals-tracking.feature) | 4 scenarios. | draft |
+| [Business data ownership assignment](business-data-ownership-assignment.feature) | 5 scenarios. | draft |
 | [Compliant-path design](compliant-path-design.feature) | 4 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
 | [Consensus facilitation](consensus-facilitation.feature) | 5 scenarios. | draft |
