@@ -1,0 +1,114 @@
+---
+id: tech:catalog/contract/ambiguity-detection
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/ambiguity-detection
+graph_nodes: [tech:capability/ambiguity-detection]
+sources:
+  - tech:catalog/capability/ambiguity-detection
+  - tech:catalog/specification/ambiguity-detection
+  - pt:catalog/policy/domain-agents-propose-stewards-decide
+  - pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+  - tech:catalog/contract/domain-modeling-and-context-mapping-method
+  - tech:catalog/contract/rule-proposal-for-stewards
+  - tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+  - guidelines/product-ontology/README.md
+  - guidelines/product-ontology/02-lifecycle.md
+  - guidelines/product-ontology/07-domain-agents.md
+---
+
+# Ambiguity detection: capability contract
+
+Promises every Product Team that applies it, and the stewards who resolve what it raises, that the ambiguity-detection method makes a domain agent raise each ambiguous or conflicting term or rule it finds as an open question, report a contradiction between agents or maps as a cross-team conflict without a winner, and put to the steward only what changes the model; and that a version of the method reaches teams only once the Agent methods engineer has approved it, binds no team and runs nothing for any team. Written for `tech:journey/domain-agent-method-release`, stage 3. The names "drafted ambiguity-detection method version" and "approved ambiguity-detection method" are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The knowledge-engineering method | The domain-first lifecycle and the domain modeling and context mapping method the detection follows | Ontology engineering methods (context-map row "knowledge-engineering method"; `tech:catalog/contract/domain-modeling-and-context-mapping-method`, outputs; journey stage 2) | no | always |
+| The criteria for ambiguous or conflicting terms and rules | What makes a term or rule ambiguous or conflicting | Ontology methodologist (`tech:role/ontology-methodologist`, graph relation). Open: no criteria are written (entry, open question 1) | no | to draft a version |
+| The need for a new or revised method | That domain agents need a new or revised way to find ambiguities | A Product Team, Knowledge Engineering or the Technical Team's own experiments (journey trigger and stage 1). Open: no context-map row carries a Product Team's need into Domain agent methods | no | to draft a new version |
+| The approval or the decline | The Agent methods engineer's finding that a drafted version raises ambiguities as open questions and leaves meaning to stewards, or does not | Agent methods engineer (`tech:role/agent-methods-engineer`) | no | always, before a version is available |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A drafted ambiguity-detection method version, awaiting approval | How domain agents are to find and report ambiguous or conflicting terms and rules, as drafted with AI | Agent methods engineer | no |
+| The approved ambiguity-detection method | The version a Product Team may apply to its own ontology work | Knowledge acquisition & practitioner research (Product Team), by the "domain agent methods" row; Automation & agent tooling (same domain, "agent tooling" row) | no |
+| That no version stands | That a drafted version was declined | Agent methods engineer | no |
+
+## Preconditions
+
+1. To draft a version: the knowledge-engineering method it follows is available from Ontology engineering methods (context-map row "knowledge-engineering method"; journey stage 2 before stage 3).
+2. To approve or decline: a drafted version exists (specification, fourth scenario, Given).
+3. For a Product Team to rely on the method: the Agent methods engineer has approved the version (fourth and fifth scenarios; graph mode reason).
+
+## Guarantees
+
+1. Under the method, every ambiguous or conflicting term or rule a domain agent finds is raised as an open question that names its item and offers a few options with a recommendation; the agent chooses no meaning, and the point is resolved only by a human steward ("An ambiguous or conflicting term or rule a domain agent finds is raised as an open question, not resolved"; rule 5; guide 2, step 6; guide 7, "Asking the steward", Proposed; Product Team policy `domain-agents-propose-stewards-decide`, statements 1 and 2).
+2. Under the method, a contradiction between agents or between maps is reported as a cross-team conflict for a human to resolve; no winner is picked, and the report says what the answer would change ("A contradiction between agents or maps is reported as a cross-team conflict without a winner"; rule 17 and guide 7, Proposed).
+3. Under the method, an open question goes to the steward only where its answer would change a journey's stages, a capability's owner or a specification's outcome; the rest is parked in the owning domain map ("Only an ambiguity that changes the model goes to the steward now"; guide 7, Proposed).
+4. Under the method, no gap is filled with a plausible meaning or rule; where nothing supports one, the point stays open (rule 6; guide 7, "Who may invent"; no scenario of its own).
+5. A version of the method is available to Product Teams only once the Agent methods engineer has approved it; a declined version does not stand, and a version approved earlier is unchanged ("A version of the method does not reach Product Teams until the Agent methods engineer approves it"; graph mode reason).
+6. The approved method binds no team: each team applies it by choice; the Technical Team runs no domain agent for a team and resolves no ambiguity in any team's ontology ("The approved method binds no team and resolves no ambiguity for it"; Technical domain map, purpose).
+
+## Error behaviour
+
+`tech.not-ready.knowledge-engineering-method-not-available` and `tech.not-ready.domain-agent-method-not-published` exist (the first is worded for the rule-proposal method; its use here is proposed in the notes); the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A version is to be drafted and the knowledge-engineering method it follows is not available | `tech.not-ready.knowledge-engineering-method-not-available` | Nothing is drafted on an assumed lifecycle (precondition 1) | Has Ontology engineering methods supply the method, then tries again |
+| A version is to be drafted and no criteria for ambiguous or conflicting terms and rules are written | `tech.undecided.ambiguity-criteria-not-defined` | No version is drafted on invented criteria | Stops and raises the open question (entry, open question 1) |
+| A version is to be approved, declined or read and none exists | `tech.not-found.ambiguity-detection-method-not-found` | Nothing is changed or returned | Checks which version is meant, or has one drafted |
+| A drafted version is to be relied on, or passed to a team, before the Agent methods engineer has approved it | `tech.not-ready.ambiguity-detection-method-not-approved` | It goes nowhere (guarantee 5) | Puts the drafted version to the Agent methods engineer |
+| The Agent methods engineer finds a drafted version lets an agent resolve an ambiguity, pick a winner or fill a gap | `tech.declined.ambiguity-detection-method-not-accepted` | The version does not stand; a version approved earlier is unchanged (guarantee 5) | Changes the draft and proposes it again |
+| A version is to be shown as missing no ambiguity that would mislead stewards, and no way of testing that is defined | `tech.undecided.ambiguity-detection-check-not-defined` | No version is described as tested on an invented test | Stops and raises the open question (entry, open question 2) |
+| A team asks for the method and no version has been published to Product Teams | `tech.not-ready.domain-agent-method-not-published` | Nothing is given in its place | Waits for, or asks for, a published version |
+| The capability is asked to resolve an ambiguity or a conflict in a team's ontology, decide meaning, run a domain agent for a team, or require a team to apply the method | `tech.declined.outside-ambiguity-detection` | None of it is done here (guarantees 1 and 6) | The team's agents raise the point and its stewards resolve it; Standards for anything binding |
+
+## Rules enforced
+
+- [`pt:catalog/policy/domain-agents-propose-stewards-decide`](../../../product-team/knowledge-catalog/policies/domain-agents-propose-stewards-decide.md), statements 1 and 2: guarantee 1.
+- [`pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`](../../../product-team/knowledge-catalog/policies/evidence-becomes-knowledge-only-through-the-catalog.md): guarantee 1 (resolution only by a steward).
+- Product ontology guidelines, rules 5 and 6 (Established), guide 2 step 6 (Established): guarantees 1 and 4. No catalog entry.
+- Rules 16 and 17 and guide 7 (Proposed): guarantees 1 to 4. No catalog entry; stated as Proposed.
+- Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police"): guarantee 6. No catalog entry.
+- Guarantee 5 rests on the graph's candidate mode and its reason; no rule in a catalog states it.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/domain-agent-method-release` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Ambiguity detection | requires | Domain modeling and context mapping method (`tech:capability/domain-modeling-and-context-mapping-method`) | Precondition 1: the method it follows comes from Ontology engineering methods, whose contract names Domain agent methods as a receiver on the "knowledge-engineering method" row; stage 2 before stage 3 |
+| Ambiguity detection | parallel_with | Agent-led domain research (`tech:capability/agent-led-domain-research`) | Both in stage 3, "Design of the research, ambiguity-detection and rule-proposal steps" |
+| Ambiguity detection | parallel_with | Rule proposal for stewards (`tech:capability/rule-proposal-for-stewards`) | Both in stage 3; an unsupported point stays an open question under both methods |
+| Ambiguity detection | precedes | Practical experimentation (`tech:capability/practical-experimentation`) | Stage 3 before stage 4, "Trial of the method in a tools-development sandbox" |
+
+## Links
+
+- Capability entry: [`../capabilities/ambiguity-detection.md`](../capabilities/ambiguity-detection.md)
+- Specification: [`../specifications/ambiguity-detection.feature`](../specifications/ambiguity-detection.feature)
+- Rules: [`domain-agents-propose-stewards-decide`](../../../product-team/knowledge-catalog/policies/domain-agents-propose-stewards-decide.md); [`evidence-becomes-knowledge-only-through-the-catalog`](../../../product-team/knowledge-catalog/policies/evidence-becomes-knowledge-only-through-the-catalog.md); [guidelines, rules 5 and 6](../../../../guidelines/product-ontology/README.md#the-rules-on-one-page)
+- Decisions: Technical domain map, purpose.
+- Cross-domain contracts it relies on: [`domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md`](domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md) (draft; its "research and ambiguity-detection methods" row is still marked open).
+
+## Open questions
+
+1. What counts as ambiguous or conflicting; no criteria are written (entry, open question 1): the second input and the `undecided` criteria row.
+2. How a method version is tested for missed ambiguities (entry, open question 2).
+3. No context-map row carries a Product Team's need for a method into Domain agent methods; the third input is open.
+4. Whether the Agent methods engineer alone approves (entry, open question 4).
+5. What happens to open questions raised under a revised version (entry, open question 5).
+6. Route of publication through Packaging & dissemination (entry, open question 3).

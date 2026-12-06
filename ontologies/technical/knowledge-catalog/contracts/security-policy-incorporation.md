@@ -1,0 +1,109 @@
+---
+id: tech:catalog/contract/security-policy-incorporation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/security-policy-incorporation
+graph_nodes: [tech:capability/security-policy-incorporation]
+sources:
+  - tech:catalog/capability/security-policy-incorporation
+  - tech:catalog/specification/security-policy-incorporation
+  - bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies
+  - bss:catalog/contract/security-policy-and-standards
+  - bss:catalog/policy/security-policies-published-once-for-every-team
+  - tech:catalog/contract/mcp-tool-catalog-generation
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+---
+
+# Security policy incorporation: capability contract
+
+Promises Standards (Management Team), and every team a standard may later bind, that a proposed technical standard carries Business Support's published security policy with nothing lost or altered, confirmed by the Standards proposer; and promises Security policy & risk that Technical standards uses only published policies, keeps no version of its own and changes none. Written for `tech:journey/mcp-generator-release`, stage 3; what that stage checks is open (open question 1). The names "mapped draft" and "confirmed incorporation" are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The published security policy | A security policy or standard every team must meet, with its explanation | Security policy & risk (Business Support), on the row "security policies" (`bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies`) | no | always |
+| Notice of a revision or retirement | That a published policy was revised or retired, and what replaces it | Security policy & risk, same row | no | when it happens; what follows is open (open question 3) |
+| The draft standard | The technical standard being proposed or revised | Technical standards, same subdomain (`tech:journey/technical-standard-proposal`, stage 2) | no | always |
+| The mapped draft | The policy's clauses mapped into the draft standard with AI help (graph mode reason) | Technical standards, same subdomain | no | always |
+| The confirmation or the decline | The Standards proposer's finding that nothing in the policy was lost or altered, or that something was | Standards proposer (`tech:role/standards-proposer`) | no | always, before the proposal goes on |
+| Privacy requirements | Business Support's privacy requirements to build in | Open: no row carries them to Technical standards (open question 2) | no | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The mapped draft, awaiting confirmation | The draft standard with the policy's clauses mapped in | Standards proposer | no |
+| A confirmed incorporation | The proposed standard carrying the published policy, confirmed as complete and unaltered | Technical standards, which submits the proposal to Standards on the row "proposed ⇄ approved standards (Standards)" | no |
+| That the mapping does not stand | That the mapping was declined or not confirmed | Technical standards | no |
+
+## Preconditions
+
+1. The security policy is approved and published by Security policy & risk (scenario "Only a published policy is built into a standard"; cross-domain contract, error behaviour).
+2. A draft standard exists that the policy bears on (scenario "A published security policy is carried into a proposed standard ...", Given).
+3. For the proposal to go on: the Standards proposer has confirmed that nothing in the policy was lost or altered (same scenario; graph owner and mode reason).
+4. For a confirmed incorporation to be read: one has been confirmed (guarantee 1).
+
+## Guarantees
+
+1. A proposed standard carries an incorporated policy only once the Standards proposer has confirmed nothing in it was lost or altered (scenario "A published security policy is carried into a proposed standard once the Standards proposer confirms it").
+2. A mapping that is declined or not confirmed is not carried into the proposal; confirmed incorporations and the published policy are unchanged (scenario "A mapping that loses or alters the policy goes nowhere").
+3. Only published policies are incorporated; a draft policy is never built into a standard (scenario "Only a published policy is built into a standard"; `bss:catalog/policy/security-policies-published-once-for-every-team`).
+4. Technical standards keeps no version of a security policy and changes none; a change to a policy is for Security policy & risk (scenario "Technical standards keeps no version of its own and changes no policy"; cross-domain contract, Permitted interactions; same policy, point 3).
+5. The proposal binds no team until Standards approves it, and incorporation neither adds to nor takes from the force the published policy already has as Business Support's policy (scenario "The proposal binds no team until Standards approves it"; Technical domain map, "Who approves technical standards?"; same policy, points 2 and 4).
+
+It promises nothing about checking an MCP generator's permission mapping, about privacy requirements, or about what follows the revision or retirement of an incorporated policy (open questions 1 to 3).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A draft security policy is to be built into a standard | `bss.not-ready.security-policy-not-approved` (existing) | Nothing is incorporated (guarantee 3) | Uses only published policies |
+| A proposed standard needs a security policy that does not exist | `bss.not-found.no-security-policy-covers-question` (existing) | No policy is invented (guarantee 4) | Takes the need to the Security risk architect |
+| The incorporation is to go on, or be read as confirmed, before the Standards proposer confirms it (precondition 3) | `tech.not-ready.security-policy-incorporation-not-confirmed` (new) | Nothing goes on in the proposal (guarantee 2) | Takes the mapped draft to the Standards proposer |
+| The Standards proposer finds something lost or altered | `tech.declined.security-policy-incorporation-not-accepted` (new) | Not carried into the proposal; the policy is unchanged (guarantee 2) | Maps the policy again from the published text |
+| An incorporation is asked about, confirmed or declined and none exists | `tech.not-found.security-policy-incorporation-not-found` (new) | Nothing is changed | Has the mapping drafted |
+| The incorporation is asked to weaken, extend or restate a policy, or to keep a version of it in Technical standards | `tech.declined.security-policy-changed-only-by-security-policy-risk` (new) | Nothing in the policy is changed (guarantee 4) | Takes the change to Security policy & risk |
+| A proposal carrying an incorporated policy is relied on as binding before Standards approves it | `mgmt.not-ready.standard-not-approved` (existing) | It binds no team (guarantee 5) | Takes the proposal through Standards |
+| A generator's permission mapping is to be checked against security policy before release | `tech.undecided.generator-security-check-not-defined` (existing) | Nothing is described as checked on an assumed rule | Stops and raises the open question (open question 1) |
+| Privacy requirements are to be built into a standard | `tech.undecided.privacy-requirements-route-to-technical-standards` (new) | Nothing is incorporated on an assumed route | Stops and raises the open question (open question 2) |
+| An incorporated policy is revised or retired and a proposal or standard built on it is to be kept, redrafted or withdrawn | `tech.undecided.incorporation-after-policy-revision` (new) | The proposal or standard is not changed on an assumed rule | Stops and raises the open question (open question 3) |
+
+## Rules enforced
+
+- [`bss:catalog/policy/security-policies-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md): guarantees 3, 4 and 5.
+- "Only approved standards are binding" (Technical domain map, Decisions from review; Management domain map, Standards row): guarantee 5. No catalog entry.
+- The capability's candidate mode, reason and owner (graph): precondition 3, guarantees 1 and 2. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/mcp-generator-release`. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Security policy incorporation | requires | Security policy and standards (`bss:capability/security-policy-and-standards`, Business Support) | Precondition 1: a published policy exists only because Security policy & risk approved and published it (cross-domain contract; both at stage 3) |
+| MCP tool catalog generation (`tech:capability/mcp-tool-catalog-generation`) | precedes | Security policy incorporation | Stage 2 before stage 3 only. Not `requires`: what stage 3 checks, and whether release waits on it, is open (`tech.undecided.generator-security-check-not-defined`) |
+
+Not reported: an edge with Sandbox provisioning, Cross-context validation, Component maintenance and release or the Product Team's capabilities; no source shows anything passing between them and this capability.
+
+## Links
+
+- Capability entry: [`../capabilities/security-policy-incorporation.md`](../capabilities/security-policy-incorporation.md)
+- Specification: [`../specifications/security-policy-incorporation.feature`](../specifications/security-policy-incorporation.feature)
+- Rules: [`security-policies-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md)
+- Decisions: Technical domain map, Decisions from review, "Who approves technical standards?"; scope decision "Security, identity & compliance".
+- Cross-domain contracts it relies on: [`security-policy-risk-to-technical-standards-security-policies`](../../../business-support/knowledge-catalog/contracts/security-policy-risk-to-technical-standards-security-policies.md) (Business Support, draft). None written for the row "proposed ⇄ approved standards (Standards)": the proposal is submitted by Standards proposal drafting, not by this capability.
+
+## Open questions
+
+1. What stage 3 of `tech:journey/mcp-generator-release` checks, where it sits and whether release waits on it (entry, open question 1; for the steward).
+2. How privacy requirements reach Technical standards (entry, open question 2).
+3. What follows the revision or retirement of an incorporated policy (entry, open question 3).
+4. Whether a security standard binds before incorporation (entry, open question 4).
+5. Whether Business Support confirms the mapping (entry, open question 5).

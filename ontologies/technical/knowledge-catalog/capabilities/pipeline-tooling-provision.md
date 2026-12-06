@@ -1,0 +1,110 @@
+---
+id: tech:catalog/capability/pipeline-tooling-provision
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/pipeline-tooling-provision]
+sources:
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, basis "map"; mode, secondary mode, mode reason, owner role, contributing roles and relation to pt:subdomain/devops; none agreed)
+  - "ontologies/technical/domain-models/domain-map.md (purpose, \"Practices and tooling, not execution\" and \"Demonstrate, don't police\"; Delivery Practices & Tooling, CI/CD practices & pipeline tooling; Scope decisions, \"DevOps, CI/CD & reliability\" and \"Production operations\"; Decisions from review, \"Lab environments\")"
+  - "ontologies/technical/domain-models/context-map.md (section 1, rows into CI/CD practices & pipeline tooling and \"Tools-development sandboxes | Technology research & experiments\"; section 2, Delivery Practices & Tooling partnership and open host service to Product Teams; section 4, \"CI/CD practices & pipeline tooling | pipeline tooling, CI checks | Out to the team\")"
+  - ontologies/product-team/domain-models/context-map.md (Technical Team, "DevOps | pipeline tooling, CI checks | Into the Product Team")
+  - ontologies/technical/domain-models/journey-map.md (Developing and releasing pipeline tooling; Adopting pipeline tooling in a Product Team; Providing automation for a Product Team's pipeline; Providing and evolving contract compatibility checks; Responding to a fault in delivery tooling)
+  - ontologies/product-team/domain-models/journey-map.md (Establishing and evolving the delivery pipeline, stage 1)
+  - ontologies/management/domain-models/journey-map.md (Approving a technical standard, stage 6)
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - tech:catalog/contract/sandbox-provisioning
+  - tech:catalog/contract/non-production-isolation
+---
+
+# Pipeline tooling provision
+
+Providing pipeline tooling, templates and practices that Product Teams adopt and run in their own pipelines (graph description).
+
+## Where it sits
+
+Subdomain **CI/CD practices & pipeline tooling**, in the Technical Team's **Delivery Practices & Tooling** domain: "Pipeline tooling and practices, including checks that reject missing or stale documentation and permissions and that refresh the MCP catalog" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+What sits elsewhere:
+
+- **Running the pipelines:** each Product Team's **DevOps** (graph relation "adoption and running of the pipelines"; Technical domain map, Scope decisions, "DevOps, CI/CD & reliability": "Practices and tooling only. Product Teams build, deploy and run their own products").
+- **Where tooling is developed and tested:** the Technical Team's **Tools-development sandboxes** (Experimentation & Innovation), never production ([policy](../policies/tools-development-sandboxes-are-non-production.md)).
+- **Validation beyond the originating team, packaging and documentation:** Generalization & validation and Packaging & dissemination (Experimentation & Innovation), stages 4 and 5 of *Developing and releasing pipeline tooling*.
+- **What crosses into the subdomain from other Technical domains**, as the context map records it: ontology checks (Ontology quality & validation tooling), the tool-catalog refresh (MCP tool generation), standards checks (Technical standards) and automation (Automation & agent tooling). Inside Delivery Practices & Tooling the subdomains work as a partnership with a shared model ("Pipeline, check, contract, signal"), so contract steps from API documentation & contract tooling and monitoring hooks from Reliability & observability practices reach the tooling without a cross-domain contract.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`).
+- **Contributing:** API contract steward (`tech:role/api-contract-steward`), "Wiring of contract and documentation steps into the pipeline templates"; Observability tooling engineer (`tech:role/observability-tooling-engineer`), "Deployment-monitoring hooks in the pipeline templates".
+- Named beside it in the journeys: the Product Team's Delivery engineer (`pt:role/delivery-engineer`), who takes the tooling into the team's pipeline; the Innovation disseminator (`tech:role/innovation-disseminator`) in *Adopting pipeline tooling in a Product Team*, stage 2.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI builds and maintains templates and tooling; a role approves each release because every Product Team's pipeline inherits it." Which role approves is not named; the contract assumes the accountable role (Open questions 3). What the deterministic secondary mode covers is not recorded.
+
+## Starts when
+
+- In `tech:journey/pipeline-tooling-development`, stage 3, "Building of the tooling and its practice": after needs are gathered (stage 1) and a practice is tried in a tools-development sandbox (stage 2). The journey's trigger: "Product Teams report a delivery need, or a Technical Team experiment shows a better pipeline practice".
+- In other journeys: a check or automation built elsewhere in the Technical Team is to be hosted in the pipeline tooling (*Providing automation for a Product Team's pipeline*, stage 3; *Providing and evolving contract compatibility checks*, stage 3), a corrected version is needed after a fault (*Responding to a fault in delivery tooling*, stage 4), or a team asks to see the tooling on its own case (*Adopting pipeline tooling in a Product Team*, stage 2).
+
+## Ends when
+
+*Proposed* boundary, drawn from the candidate journeys and not from a decision: a release of the tooling and its practice has been approved by a person and is available for Product Teams to take into the pipelines they run themselves. Validation beyond the originating team (stage 4), packaging and documentation (stage 5) and recording a recommendation (stage 6) are other capabilities. Whether a release is made available before or only after those stages is not decided (Open questions 1).
+
+## Exceptions
+
+Settled by a domain or context map, or a catalog rule:
+
+- **Built and tested only in a tools-development sandbox.** Nothing is built, tested or run in production or in a product ([policy](../policies/tools-development-sandboxes-are-non-production.md), points 1 and 2; Technical context map, "Tools are developed and tested in the Technical Team's own sandboxes, not in production").
+- **Provided, not run.** The Technical Team runs no team's pipeline and deploys nothing for a team; DevOps runs the tooling (Technical domain map, Scope decisions, "DevOps, CI/CD & reliability" and "Production operations").
+- **Binds no team.** Adoption is driven by demonstrated value; only standards approved by the Management Team's Standards subdomain bind (Technical domain map, purpose, "Demonstrate, don't police"; context map, open host service "Tooling the teams run themselves"). The graph's mode reason says every Product Team's pipeline "inherits" a release; that is read here as the reason for approval, not as an obligation (Open questions 4).
+- **A release is not a recommendation.** Recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)).
+
+Following from the candidate mode (not a decision):
+
+- Tooling drafted with AI help is available to no team until a person has approved it; a declined draft is available to no team.
+
+Not settled; each is an open question:
+
+- The release and versioning practice for pipeline tooling, and whether a release waits for validation and packaging (Open questions 1).
+- How a stated need or an experiment's result reaches this subdomain, and how a built release reaches validation, packaging and the register (Open questions 2).
+- Which role approves a release (Open questions 3).
+- Whether a check that tests an approved standard may be made mandatory in Product Team pipelines (Open questions 4).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft): points 1 and 2.
+- [One register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft): a release records no recommendation by itself.
+- "Product Teams are customers. Interfaces to them are services or published constraints with help to meet them, never routine approval gates" (context-map design rules). Recorded; no catalog entry.
+- No law is stated. No rule sets a release practice, an approver or whether use binds a team; none can be linked.
+
+## Used by
+
+- `tech:journey/pipeline-tooling-development` (*Developing and releasing pipeline tooling*), stage 3, "Building of the tooling and its practice". The specification and contract are written for this journey.
+- Also, in the graphs: `tech:journey/pipeline-tooling-adoption` (stage 2, "Demonstration of the tooling on the team's case"), `tech:journey/pipeline-automation-request` (stage 3, "Hosting in pipeline tooling"), `tech:journey/contract-compatibility-check-lifecycle` (stage 3, "Integration of the check into pipeline tooling"), `tech:journey/delivery-tooling-fault-response` (stage 4, "Release of the corrected tooling"), `pt:journey/delivery-pipeline-lifecycle` (stage 1, "Adoption of pipeline tooling") and `mgmt:journey/technical-standard-approval` (stage 6, "Help to meet the standard and automated checks").
+
+## Specification
+
+[`../specifications/pipeline-tooling-provision.feature`](../specifications/pipeline-tooling-provision.feature)
+
+## Contract
+
+[`../contracts/pipeline-tooling-provision.md`](../contracts/pipeline-tooling-provision.md) (draft). The release reaches the Product Teams' DevOps over the row "pipeline tooling, CI checks", whose cross-domain contract already exists: [`../contracts/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md`](../contracts/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) (draft; it holds only the dependency watch tooling so far, and says other capabilities may add to it).
+
+## Personal data
+
+None. A release of pipeline tooling and its practice names no member and holds no product's data.
+
+## Open questions
+
+1. **Release practice.** The journey records as a gap that "No versioning or release practice is named for the Technical Team's own pipeline tooling; component-maintenance-and-release covers embedded components, not pipeline tooling" (stage 5). Not settled either: whether a release is made available to teams by this subdomain directly (row "pipeline tooling, CI checks") or only once Packaging & dissemination has packaged it (row "packaged reusable assets"), and whether it must first be validated beyond the originating team, given that *Responding to a fault in delivery tooling* releases a corrected version with no validation stage (`tech.undecided.pipeline-tooling-release-practice-not-defined`).
+2. **Hand-overs inside the Technical Team with no context-map row.** A stated tooling need from Packaging & dissemination, an experiment's result from Technology research & experiments, a sandbox from Tools-development sandboxes, and the built release to Generalization & validation, Packaging & dissemination and Reusable frameworks & components all cross from or to another domain, and no row carries them (`tech.undecided.pipeline-tooling-route-not-agreed`).
+3. **Approver.** The graph says only "a role approves each release". The contract assumes the Pipeline tooling engineer.
+4. **Binding.** The mode reason's "every Product Team's pipeline inherits it" against "Demonstrate, don't police". Whether a check for an approved standard may be made mandatory in team pipelines is a recorded gap of *Turning an approved standard into a documentation and permissions check*, stage 4.
+5. **Register.** Whether pipeline tooling belongs in the one recommendation register is a recorded gap (stage 6); it is the register's question, not this capability's.
+6. **Secondary mode.** What the deterministic secondary mode covers (for example template generation with no AI) is not recorded.
+7. **Role question, parked:** who holds the Pipeline tooling engineer role belongs in the Management domain map's open questions.

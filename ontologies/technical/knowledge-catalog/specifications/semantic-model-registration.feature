@@ -1,0 +1,48 @@
+# id: tech:catalog/specification/semantic-model-registration
+# status: draft
+# steward: TBD
+# capability: tech:capability/semantic-model-registration
+# sources: ontologies/technical/domain-models/domain-map.md (Shared semantic model registry; Decisions from review
+#          "Who governs shared semantic models?" and "How many registers ...?"),
+#          ontologies/technical/domain-models/context-map.md (Product Teams, "shared model registry; originating team
+#          governs"),
+#          ontologies/business-support/domain-models/journey-map.md (Bringing a business data asset under governance,
+#          stages 1 and 4),
+#          ontologies/technical/domain-models/journey-map.md (Registering a shared semantic model, stage 3 and outcome),
+#          pt:catalog/contract/shared-model-registration (output "A model offered for registration"),
+#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate)
+# rules: tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them;
+#        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies;
+#        tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 2)
+# Not covered, because undecided: whether a business data asset with no model offered is registered; registration
+# criteria; when a person checks an unclear entry; the versioning convention and entry statuses; offers from teams
+# that are not Product Teams; rights to reuse. See Open questions in capabilities/semantic-model-registration.md.
+Feature: Semantic model registration
+
+  Scenario: A model offered by the team that built it is registered with that team as its governing team
+    Given a Product Team's Domain modeler has approved offering a model the team built, as part of declaring a business data asset
+    When the model reaches the shared semantic model registry
+    Then the registry entry records the model with the offering team as its governing team, and its scope of meaning
+    And other teams can find the entry through the shared model registry
+
+  Scenario: Registration moves no governance and changes nothing in the team's ontology
+    Given a model has been registered with its governing team
+    When the registry entry is recorded
+    Then the governing team still decides whether the model changes, is corrected or is withdrawn
+    And nothing in the governing team's product ontology has been changed by registration
+
+  Scenario: A model is not registered with a team that did not build it as its governor
+    Given a model is put forward for the registry by a team that did not build it
+    When registration is attempted
+    Then no registry entry names that team as the model's governing team
+    And the team is pointed to the team that built the model
+
+  Scenario: A shared model is a separate record from the recommendation and adoption register
+    Given a model has been registered in the shared semantic model registry
+    When the registration is recorded
+    Then nothing is entered in the recommendation and adoption register
+
+  Scenario: Registration is not the data asset's catalog entry
+    Given a business data asset under governance has a model registered for it
+    When the registry entry is recorded
+    Then no entry in Business Support's data catalog has been made or changed by registration

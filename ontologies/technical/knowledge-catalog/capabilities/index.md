@@ -11,10 +11,14 @@ What the business can do. Back to the [catalog index](../index.md).
 | [ADR and DDR practice](adr-and-ddr-practice.md) | Maintains the practice for recording architecture and domain decisions alongside specifications (graph description). | draft |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.md) | Reports advancement and transfer outcomes to the Management Team, including members who are ready but have remained unselected for a long time, so the team is seen to be neither second-class nor a holding area. | draft |
 | [Advancement criteria definition](advancement-criteria-definition.md) | Defines and publishes clear criteria and paths by which a member advances. | draft |
+| [Agent action trail tooling](agent-action-trail-tooling.md) | Provides tooling that records what a product's agent did, with which tool and on which ontology rule, so the Product Team can trace and review its actions (graph description). | draft |
 | [Agent evaluation tooling](agent-evaluation-tooling.md) | Provides tooling a Product Team can run to evaluate whether its agent's actions are correct, before release and while the agent is in use (graph description). | draft |
 | [Agent framework evaluation](agent-framework-evaluation.md) | Assesses and demonstrates agent frameworks and automation tools that teams could adopt. | draft |
+| [Agent-led domain research](agent-led-domain-research.md) | Defines how domain agents gather and cite evidence about a domain, following the knowledge-engineering lifecycle (graph description). | draft |
 | [Agent tooling from methods](agent-tooling-from-methods.md) | Turns the domain agent methods into reusable tooling that teams can run themselves (graph description). | draft |
+| [AI-assisted interview method](ai-assisted-interview-method.md) | Maintains the method for structured, AI-assisted interviews of domain practitioners (graph description). | draft |
 | [Ambiguity detection](ambiguity-detection.md) | Defines how domain agents find ambiguous or conflicting terms and rules and raise them as open questions (graph description). | draft |
+| [Architecture demonstration](architecture-demonstration.md) | Builds working demonstrations of an architecture so that teams can judge it on demonstrated value rather than instruction (graph description, meaning unchanged). | draft |
 | [Billing service sourcing](billing-service-sourcing.md) | Sources the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
 | [Capability and cross-domain contract method](capability-and-cross-domain-contract-method.md) | Provides the method and templates for capability contracts and contracts between domains (graph description). | draft |
@@ -27,6 +31,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Component maintenance and release](component-maintenance-and-release.md) | Maintains, versions and releases the shared frameworks and components that products embed. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md) | Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Technical Team's own collective decisions by consensus among its members. | draft |
+| [Contract compatibility checking](contract-compatibility-checking.md) | Provides checks that detect incompatible changes between versions of an API contract (graph description, meaning unchanged). | draft |
 | [Cross-context validation](cross-context-validation.md) | Tests that a generalized innovation works beyond the team and product where it started. | draft |
 | [Cross-team migration method](cross-team-migration-method.md) | Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.md) | Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product. | draft |
@@ -41,6 +46,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Graduate intake](graduate-intake.md) | Receives graduate hires coming from universities and the research community into onboarding. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Hiring selected members in line with corporate personnel and budget procedures. | draft |
 | [Incident practice guidance](incident-practice-guidance.md) | Offers incident handling and post-incident review practices for the reliability incidents Product Teams manage themselves (graph description, unchanged in meaning). | draft |
+| [Innovation adoption reporting](innovation-adoption-register.md) | Passes each packaged innovation the Technical Team has recommended, and the teams that adopted it, to the one register kept in Reusable frameworks & components. | draft |
 | [Innovation packaging](innovation-packaging.md) | Turns a validated innovation into a packaged, reusable asset that other teams can pick up. | draft |
 | [Knowledge graph and catalog method](knowledge-graph-and-catalog-method.md) | Defines how agreed meaning moves from a domain model into the knowledge graph and the authoritative catalog (graph description). | draft |
 | [Learning effectiveness review](learning-effectiveness-review.md) | Checks whether mentoring, experiments and training are producing the skill growth set out in members' development plans, and adjusts the approach where they are not. | draft |
@@ -60,9 +66,12 @@ What the business can do. Back to the [catalog index](../index.md).
 | [New-hire onboarding](new-hire-onboarding.md) | Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment. | draft |
 | [Non-production isolation](non-production-isolation.md) | Keeps the Technical Team's tools-development sandboxes separate from any production system and from the Product Teams' own product-development sandboxes. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.md) | Turns the observability patterns in the reference architectures into practices and tooling Product Teams can use (graph description, unchanged in meaning). | draft |
+| [Ontology check integration](ontology-check-integration.md) | Packages ontology quality checks and agent automation so they run as pipeline steps (graph description). | draft |
 | [Ontology consistency checking](ontology-consistency-checking.md) | Provides tooling that checks an ontology's layers and entries for contradictions and broken references (graph description). | draft |
 | [Ontology coverage measurement](ontology-coverage-measurement.md) | Provides tooling that measures how much of a product's domain its ontology covers. | draft |
+| [Ontology freshness measurement](ontology-freshness-measurement.md) | Provides tooling that detects stale ontology content against its sources (graph description, meaning unchanged). | draft |
 | [Ontology method coaching](ontology-method-coaching.md) | Coaches Product Teams in using the ontology engineering methods and templates while each team stays accountable for its own ontology (graph description). | draft |
+| [Ontology practice assessment](ontology-practice-assessment.md) | Assesses how well the ontology engineering methods are working across products and where the knowledge practice itself has gaps, as input to revising the methods (graph description). | draft |
 | [OpenAPI specification generation](openapi-specification-generation.md) | Provides tooling that generates `OpenAPI.yaml` from a product's API source. | draft |
 | [Operating budget planning](operating-budget-planning.md) | Preparing and agreeing the Technical Team's operating budget. | draft |
 | [Pattern catalog curation](pattern-catalog-curation.md) | Collects, describes and keeps current the patterns that have been proven in use, including portability patterns (graph description). | draft |
@@ -70,6 +79,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Pipeline ontology checks](pipeline-ontology-checks.md) | Packages the ontology measurements as checks that Product Teams run in their own pipelines. | draft |
 | [Portability pattern capture](portability-pattern-capture.md) | Recording the lessons of technology transfers as portability patterns that reference architectures can use (graph description). | draft |
 | [Practical experimentation](practical-experimentation.md) | Designing and running hands-on experiments that investigate a new technology, tool or method and record what was learned. | draft |
+| [Practitioner observation method](practitioner-observation-method.md) | Maintains the method for observing domain practitioners at work and turning observations into evidence for the domain model (graph description, meaning unchanged). | draft |
 | [Practitioner research safeguards](practitioner-research-safeguards.md) | Sets the safeguards that practitioner interviews and observation must follow (graph description). | draft |
 | [Product Team innovation intake](product-team-innovation-intake.md) | Receiving innovations that Product Teams discover locally and investigating them through experiments. | draft |
 | [Profit-share allocation](profit-share-allocation.md) | Allocating the Technical Team's agreed percentage of total company profits among its members. | draft |
@@ -78,12 +88,15 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Recommendation and adoption register](recommendation-and-adoption-register.md) | Keeps the Technical Team's one register of what it has recommended, covering components, frameworks and packaged innovations, and of which teams adopted each one. | draft |
 | [Recommended component watch](recommended-component-watch.md) | Watches the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and reviews the recommendation when one occurs. | draft |
 | [Research agenda setting](research-agenda-setting.md) | Choosing which technologies, tools and methods the Technical Team investigates next, from scouting results, Product Team innovations and stated needs (graph description). | draft |
+| [Research method piloting](research-method-piloting.md) | Pilots new interview and observation methods with domain practitioners before offering them to Product Teams (graph description). | draft |
 | [Research partnership coordination](research-partnership-coordination.md) | Working with universities and the research community on shared research questions and experiments. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the Technical Team's responsibilities among its members. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.md) | Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each, and reallocating a member's responsibilities and planning cover during a long... | draft |
 | [Reverse engineer existing product](reverse-engineer-existing-product.md) | Maintains the method and tooling for turning an existing product's code, decision records, stories and business-rule documents into ontology drafts that the Product Team reviews and agrees (graph description). | draft |
 | [Rule proposal for stewards](rule-proposal-for-stewards.md) | Defines how domain agents draft candidate rules, labelled as proposals, for human stewards to decide meaning (graph description). | draft |
 | [Sandbox provisioning](sandbox-provisioning.md) | Sets up the non-production environments in which the Technical Team develops and tests its tools. | draft |
+| [Security policy incorporation](security-policy-incorporation.md) | Builds Business Support's security and privacy policies into the standards the Technical Team proposes (graph description). | draft |
+| [Semantic model registration](semantic-model-registration.md) | Recording reusable semantic models and domain knowledge in the shared semantic model registry, each with the team that built and governs it (graph description). | draft |
 | [Shared model adoption support](shared-model-adoption-support.md) | Helping other teams find, adopt and reuse models registered in the shared semantic model registry. | draft |
 | [Shared vendor selection](shared-vendor-selection.md) | Selects, and when needed reselects, the vendor for a component every product depends on, and hands the choice over for contracting. | draft |
 | [Staffing needs planning](staffing-needs-planning.md) | Working out which skills and how many members the team needs, including enough experienced mentors. | draft |

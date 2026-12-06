@@ -1,0 +1,52 @@
+# id: tech:catalog/specification/contract-compatibility-checking
+# status: draft
+# steward: TBD
+# capability: tech:capability/contract-compatibility-checking
+# sources: ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling; purpose; scope decisions),
+#          ontologies/technical/domain-models/context-map.md ("capability & cross-domain contracts"; "pipeline tooling,
+#          CI checks"; domain coupling), ontologies/technical/domain-models/journey-map.md (Providing and evolving contract
+#          compatibility checks), ontologies/product-team/domain-models/journey-map.md (Changing product behavior through
+#          the catalog first, stage 5), guidelines/product-ontology/05-contracts-and-tools.md ("Backend contracts",
+#          Established), graph mode and mode reason (candidate)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
+#        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+# Not covered, because undecided: what follows an incompatible change (whether a pipeline stops, how it bears on the
+# release decision); which kinds of change count as incompatible; how a deliberate breaking change is versioned and
+# announced; which route carries the check to a Product Team. See Open questions in
+# capabilities/contract-compatibility-checking.md.
+Feature: Contract compatibility checking
+
+  Scenario: The compatibility check is released only after it is tested in a tools-development sandbox
+    Given the API contract steward has built or revised the contract compatibility check
+    And it reads contracts in the approved form of the contract method
+    And it has been developed and tested in a tools-development sandbox
+    When the contract compatibility check is released
+    Then the release says what it compares and which kinds of change it reports as incompatible
+    And it is available to CI/CD practices & pipeline tooling to integrate into the pipeline tooling
+
+  Scenario: A Product Team checks a changed contract in its own pipeline
+    Given a Product Team has taken a release of the contract compatibility check into its own pipeline
+    And the Contract and tool curator has changed a contract while the catalog changes for a roadmap item
+    When the team runs the check on the earlier and the changed version of the contract
+    Then the team has contract compatibility findings for the two versions
+    And each incompatible contract change the release can detect is reported
+    And the findings stay with the team
+
+  Scenario: The check changes nothing and decides nothing for the team
+    Given a Product Team runs the contract compatibility check
+    When an incompatible contract change is reported
+    Then nothing in the team's contracts, API documentation or permissions is changed by the check
+    And the team remains accountable for its own contracts and decides what it does with the finding
+    And the Technical Team runs no pipeline, approves or blocks nothing, and runs nothing in production
+
+  Scenario: The same two versions give the same findings
+    Given a release of the contract compatibility check
+    And two versions of a contract that have not changed
+    When the check is run on them again
+    Then the contract compatibility findings are the same
+
+  Scenario: The check is not built on a contract method that is not approved
+    Given the contract method is being revised and the revision has not been approved
+    When the API contract steward is to revise the contract compatibility check
+    Then the check is revised only to the approved method
+    And no release reads contracts in the drafted form

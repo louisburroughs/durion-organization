@@ -1,0 +1,103 @@
+---
+id: tech:catalog/capability/contract-compatibility-checking
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/contract-compatibility-checking]
+sources:
+  - ontologies/technical/knowledge-graph/graph.yaml (tech:capability/contract-compatibility-checking; its part_of, relates_to and owned_by edges)
+  - ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling, API documentation & contract tooling; purpose; scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review, "Who approves technical standards?")
+  - ontologies/technical/domain-models/context-map.md (Specification & contract methods to API documentation & contract tooling, "capability & cross-domain contracts"; CI/CD practices & pipeline tooling to Product Teams, "pipeline tooling, CI checks"; domain coupling)
+  - ontologies/technical/domain-models/journey-map.md (Providing and evolving contract compatibility checks; Releasing the specification and contract method, stage 4)
+  - ontologies/product-team/domain-models/journey-map.md (Changing product behavior through the catalog first, stage 5; Keeping contracts, API documentation and the MCP catalog in step, stage 2; Checking the ontology before a release, stage 4)
+  - ontologies/product-team/domain-models/context-map.md
+  - guidelines/product-ontology/05-contracts-and-tools.md
+  - guidelines/product-ontology/06-quality.md
+  - mgmt:rag/organizational-operating-model
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - pt:catalog/policy/catalog-updated-before-behavior-changes
+  - tech:catalog/contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
+  - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - pt:catalog/contract/contract-definition
+---
+
+# Contract compatibility checking
+
+Provides checks that detect incompatible changes between versions of an API contract (graph description, meaning unchanged).
+
+## Where it sits
+
+API documentation & contract tooling subdomain, Delivery Practices & Tooling domain, Technical Team ("Swagger/OpenAPI documentation standards, generation of `OpenAPI.yaml`, and contract compatibility checks", Technical domain map). (A subdomain says where the responsibility lives; it does not act.) The graph relates it to Specification & contract methods (Knowledge Engineering) as the "source of capability and cross-domain contracts", carried by the context-map row "capability & cross-domain contracts" ([cross-domain contract](../contracts/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts.md)), and to CI/CD practices & pipeline tooling, in the same domain, as the "running of the checks in pipelines". CI/CD practices & pipeline tooling reaches each Product Team's DevOps with "pipeline tooling, CI checks" ([cross-domain contract](../contracts/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md)); no row carries API documentation & contract tooling to a Product Team directly (Open questions, 1).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: API contract steward (`tech:role/api-contract-steward`).
+- Contributing: Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`), "running of the compatibility checks as pipeline steps".
+- When a Product Team runs the check: its Contract and tool curator and Product engineer (`pt:role/contract-and-tool-curator`, `pt:role/product-engineer`; `pt:journey/catalog-first-behavior-change`, stage 5; `pt:journey/pre-release-ontology-check`, stage 4) and its Delivery engineer (`pt:role/delivery-engineer`; `tech:journey/contract-compatibility-check-lifecycle`, stage 4).
+
+## How it is done
+
+Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: "Comparing two versions of a contract for incompatible changes is rule-based and runs as code."
+
+## Starts when
+
+- The check is to be built or revised: a team or the contract method asks for detection of breaking API changes, or a missed break is found (trigger of `tech:journey/contract-compatibility-check-lifecycle`, stage 2), or the contract method is released and the tooling is aligned with it (`tech:journey/specification-method-release`, stage 4).
+- A Product Team runs the check in its own pipeline on a changed contract: when a roadmap item changes the product's contracts and permissions (`pt:journey/catalog-first-behavior-change`, stage 5), when a contract changes (`pt:journey/contract-and-tool-release-cycle`, stage 2), or before a release (`pt:journey/pre-release-ontology-check`, stage 4).
+
+## Ends when
+
+A release of the contract compatibility check, saying what it compares and which kinds of change it reports as incompatible, is available to CI/CD practices & pipeline tooling to integrate into pipeline tooling (*Proposed:* "a release of the contract compatibility check"; `tech:journey/contract-compatibility-check-lifecycle`, stage 3); or, when a team runs it, the team has the check's findings on the two versions of its contract (*Proposed:* "contract compatibility findings"), which stay with the team. The journey's outcome is that "teams run a current compatibility check that reports incompatible contract changes before release".
+
+## Exceptions
+
+Settled by recorded decisions:
+
+- The Technical Team runs no team's pipeline and nothing in production; Product Teams run the check themselves (Technical domain map, purpose, Delivery Practices & Tooling and scope decisions "DevOps, CI/CD & reliability" and "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md)).
+- The check is developed and tested only in the Technical Team's tools-development sandboxes ([policy](../policies/tools-development-sandboxes-are-non-production.md)).
+- The check reports; it changes nothing in a team's contracts and approves or blocks nothing. The team stays accountable for its own ontology, its contracts included ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md); Technical context map, Delivery Practices & Tooling to Product Teams, open host service, "Tooling the teams run themselves").
+- The check reads contracts in the approved form of the contract method, not in a draft (cross-domain contract on the row "capability & cross-domain contracts", permitted interactions).
+- Only standards approved by the Management Team's Standards subdomain bind a team; guide 6's "Contract compatibility | Every build" and guide 5's "verify contract compatibility" are *Proposed* CI controls, so running the check is advice until approved (Technical domain map, Decisions from review, "Who approves technical standards?").
+
+Not settled; each is an open question:
+
+- Which route carries the check to a Product Team (Open questions, 1).
+- What follows an incompatible change: whether the team's pipeline stops, and how it bears on the team's release decision (Open questions, 3).
+- How a deliberate breaking change is versioned and announced (journey-map gap, `tech:journey/contract-compatibility-check-lifecycle`, stage 2) (Open questions, 4).
+- Which kinds of change count as incompatible (Open questions, 2).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
+- [Product Teams stay accountable for their own ontologies; Knowledge Engineering supplies methods and tooling](../policies/product-teams-stay-accountable-for-their-ontologies.md) (Technical Team, draft).
+- [The catalog is updated before the product's behaviour changes](../../../product-team/knowledge-catalog/policies/catalog-updated-before-behavior-changes.md) (Product Team, draft): the journey this entry is written for runs the check before engineering changes the code.
+- Guide 5, "Backend contracts" (*Established*): "Use contract validation to preserve behavior when a module is replaced and to detect incompatible changes" (also operating model, section on contracts). No catalog entry restates it.
+- Guide 5, Proposed CI controls, and guide 6, "Contract compatibility | Every build" (*Proposed*): shown only as open questions.
+
+## Used by
+
+- `pt:journey/catalog-first-behavior-change`, stage 5, "Update of contracts and permissions" (written for this).
+- `pt:journey/contract-and-tool-release-cycle`, stage 2, "Compatibility check".
+- `pt:journey/pre-release-ontology-check`, stage 4, "Check of contracts, permissions and generated tools".
+- `tech:journey/contract-compatibility-check-lifecycle`, stage 2, "Building or revision of the check".
+- `tech:journey/specification-method-release`, stage 4, "Alignment with contract tooling".
+
+## Specification
+
+[`../specifications/contract-compatibility-checking.feature`](../specifications/contract-compatibility-checking.feature)
+
+## Contract
+
+[`../contracts/contract-compatibility-checking.md`](../contracts/contract-compatibility-checking.md) (draft). The release reaches teams through CI/CD practices & pipeline tooling ([`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](../contracts/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md), which today holds only the dependency watch tooling; open question 1).
+
+## Open questions
+
+1. **The route to Product Teams.** The graph relates this capability to CI/CD practices & pipeline tooling for "running of the checks in pipelines", and that subdomain's row "pipeline tooling, CI checks" reaches DevOps. Both subdomains are in Delivery Practices & Tooling, so they may share a model without a row. *Proposed:* the check reaches teams on that row, and its cross-domain contract (open question 1 there) gains the check. In this journey, though, the check is run by the Contract and tool curator, in Contracts & MCP tool catalog, not by DevOps. Needs agreement from `pt-product-ontology` and `pt-product-development`; the same gap is recorded for OpenAPI generation (`tech:catalog/capability/openapi-specification-generation`, open question 1).
+2. **What is compared, and what counts as incompatible.** The graph says "versions of an API contract" and relates the capability to the source of "capability and cross-domain contracts". Whether the check compares the capability and cross-domain contracts, the generated `OpenAPI.yaml`, or both, and which kinds of change it reports as incompatible, is not recorded. The rules are to come from the contract method (`tech:journey/contract-compatibility-check-lifecycle`, stage 1), which does not state them (`tech:catalog/contract/capability-and-cross-domain-contract-method`).
+3. **What follows an incompatible change.** Whether the team's pipeline stops and how a finding bears on the team's release decision is not decided; the Product Team records the same question from its side (`pt:catalog/contract/contract-definition`, open question 3, `pt.undecided.incompatible-contract-change`). A rule a team must accept would have to be an approved standard.
+4. **Deliberate breaking changes.** How a breaking change the team intends is versioned and announced is not defined (journey-map gap). No versioning scheme is recorded in the repository.
+5. **Missed or false findings.** The lifecycle ends with "Learning from missed or false findings" (`tech:capability/tooling-needs-gathering`), but no context-map row carries a team's findings back to the Technical Team.
+6. **Which earlier version the change is compared with:** the version last released with the product, or the version tied to the catalog version (`pt:journey/contract-and-tool-release-cycle`, stage 6), is not recorded.
+7. **Who approves a release of the check** before it is made available: not recorded (the same gap as `tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`, open question 3).

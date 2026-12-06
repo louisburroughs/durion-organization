@@ -1,0 +1,44 @@
+# id: pt:catalog/specification/support-issue-pattern-capture
+# status: draft
+# steward: TBD
+# capability: pt:capability/support-issue-pattern-capture
+# sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges,
+#          relation to Customer feedback & discovery),
+#          ontologies/product-team/domain-models/context-map.md (rows "questions & complaints", "grounded answers"),
+#          ontologies/product-team/domain-models/journey-map.md (Checking the ontology before a release, stage 5;
+#          Resolving a customer support request, stage 6),
+#          guidelines/product-ontology/08-how-to-build.md (step 21, point 6),
+#          pt:catalog/contract/support-request-handling
+# rules: pt:catalog/invariant/consensus-not-voting,
+#        pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+# Not covered, because undecided: how recurring or unanswered questions reach competency testing (no
+# context-map row); whether a pattern may carry a customer's details; which role reviews patterns and when;
+# the form of recorded patterns; what counts as recurring; how long patterns are kept.
+# See Open questions in capabilities/support-issue-pattern-capture.md.
+Feature: Support issue pattern capture
+
+  Scenario: Recurring questions and complaints are recorded as patterns for feedback and discovery
+    Given customer support requests and their recorded resolutions are held in Customer support
+    And the same question or complaint recurs across them
+    When the requests are classified
+    Then the question or complaint is recorded as a support issue pattern, with how often it recurs and the requests it was seen in
+    And the pattern is available to Customer feedback & discovery as questions and complaints
+
+  Scenario: Patterns are recorded without waiting for a person
+    Given a question or complaint recurs across customer support requests
+    When it is recorded as a support issue pattern
+    Then it is recorded without a person approving it first
+    And the recorded patterns are open to review in Customer feedback & discovery
+
+  Scenario: A recurring question support could not answer from the approved catalog is marked as a gap
+    Given a release of the product is being prepared
+    And a question recurs that the Support specialist could not answer from the approved catalog
+    When it is recorded as a support issue pattern
+    Then the pattern shows that the question was not answered from the approved catalog
+    And it is not given as an answer or as a change to the catalog
+
+  Scenario: A pattern is evidence, not a stated need, a decision or a rule
+    Given a support issue pattern has been recorded
+    When it is asked for as a stated need, as a decision on the roadmap or as a rule of the product
+    Then it is not given as any of these
+    And it is taken to Customer need synthesis for a need, to the team's consensus for the roadmap, or to the catalog for meaning
