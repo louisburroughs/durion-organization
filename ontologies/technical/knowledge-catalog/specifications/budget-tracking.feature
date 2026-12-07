@@ -8,7 +8,8 @@
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026: the budget, and any
 #          change to it, is agreed by the team's consensus),
 #          ontologies/management/domain-models/journey-map.md (team-spend-and-results-reporting stage 4),
-#          ontologies/technical/domain-models/journey-map.md (budget-tracking-and-adjustment stages 1 to 3)
+#          ontologies/technical/domain-models/journey-map.md (budget-tracking-and-adjustment stages 1 to 3),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2 and 3)
 # rules: mgmt:catalog/policy/spend-reported-back-to-each-team, pt:catalog/invariant/consensus-not-voting
 # Not covered, because undecided: what counts as a variance; what happens when no spend report reaches the team; whether
 # spend of a period that is not closed is tracked. See Open questions in capabilities/budget-tracking.md.
@@ -46,3 +47,17 @@ Feature: Budget tracking
     When that team follows its spend
     Then it follows it in its own budget tracking
     And the Technical Team's budget tracking compares nothing for that team
+
+  Scenario: Spending within an agreed budget line is checked, not confirmed
+    Given the Technical Team has agreed its operating budget with a line for a kind of spend
+    And a spend of that kind is proposed, such as a member's external training
+    When the spend is checked against the budget
+    Then the check shows whether the spend falls within the agreed budget line
+    And no new decision and no confirmation is needed for a spend within the line
+
+  Scenario: An overspend the team cannot cover goes to facilitation, then Governance
+    Given the team's spending exceeds its operating budget
+    And the team has not been able to settle it by consensus
+    When the overspend is taken further
+    Then it goes to Business Support's consensus facilitation, then to Governance
+    And the outcome returns the matter to the team, which must then agree itself

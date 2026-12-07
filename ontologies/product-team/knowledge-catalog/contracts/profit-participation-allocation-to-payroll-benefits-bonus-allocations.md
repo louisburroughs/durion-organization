@@ -33,14 +33,17 @@ Profit participation allocation (Product Team, Finance) owns the meaning of "bon
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The agreed bonus allocations | The bonus each member covered by the team's bonus structure is to be paid, from the bonus portion of the team's profit participation | yes; a member's bonus. Held in Profit participation allocation, and in Payroll & benefits once handed over | When the team has agreed them by consensus (`pt:catalog/contract/bonus-structure-design`, preconditions 4 and 5) |
+| The bonus allocations | The bonus each member covered by the team's standing bonus structure is to be paid, from the bonus portion of the team's profit participation, worked out by rule (Finance 1) | yes; a member's bonus. Held in Profit participation allocation's own record of per-member allocations, and in Payroll & benefits once handed over; never in the team decision record (Finance 4) | When the team has a standing structure and has agreed the bonus portion (`pt:catalog/contract/bonus-structure-design`, preconditions 4 and 5) |
+| "Nothing allocated" | That no allocation results for the period; the bonus portion is held (Finance 4) | no | Instead of allocations, for that period |
+| A correction or withdrawal before payment | A change to allocations sent and not yet paid; one that changes the split of the profit share is sent only after the team's consensus (Finance 4) | yes | Before payment |
 | The team and the period the allocations are for | Which team's profit participation, and for which period | no | With the allocations. The period is Open (question 3) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The outcome of the payout | That the allocations were paid, or which could not be paid | yes; held in Payroll & benefits | Open: neither map shows anything coming back (the link is one-way; question 2) |
+| A failing item | An allocation that failed Payroll & benefits' check of facts (current employee, member of the team, total within the bonus portion), with reasons; only the failing item comes back (Finance 3) | yes; held in Payroll & benefits | When the check fails. Open: neither map yet shows it coming back (the link is one-way; question 2) |
+| The outcome of the payout | That the allocations were paid | yes; held in Payroll & benefits | Open: not decided (question 2) |
 | When allocations must arrive to be paid in a given payroll | A date or cut-off | no | Open: not recorded (question 3) |
 
 ## Permitted interactions

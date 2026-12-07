@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/quarterly-tmlu-review-facilitation
 graph_nodes: [bss:capability/quarterly-tmlu-review-facilitation]
-sources: [bss:catalog/capability/quarterly-tmlu-review-facilitation, bss:catalog/specification/quarterly-tmlu-review-facilitation, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/policy/team-keeps-its-own-tmlu-records, pt:catalog/contract/tmlu-review, bss:catalog/contract/tmlu-commitment-negotiation-support, bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, mgmt:rag/organizational-operating-model]
+sources: [bss:catalog/capability/quarterly-tmlu-review-facilitation, bss:catalog/specification/quarterly-tmlu-review-facilitation, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/policy/team-keeps-its-own-tmlu-records, pt:catalog/contract/tmlu-review, bss:catalog/contract/tmlu-commitment-negotiation-support, bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13)]
 ---
 
 # Quarterly TMLU review facilitation: capability contract
@@ -21,6 +21,7 @@ Promises a team that asks for it support through the review of a member's TMLU, 
 | Request for support with a review | That the team wants support with the review of a member's TMLU | Responsibilities & TMLUs (Product Team), `pt:role/tmlu-steward` (candidate). How it arrives is open (open question 1); for other teams no context-map row carries it (open question 4) | yes: it shows that a named member's review is open | always |
 | TMLU procedures | The procedures TMLU work follows, including any review interval; content not recorded | Governance (Management Team) | no | always |
 | The review conversation | What the member and the team say about the member's commitments | The member and the members who take part; it stays in the review and the team's own TMLU records | yes | always, for support of the conversation |
+| The team's review dates | The dates the team gives so that it can be reminded; held only when the team asks for reminders (steward survey, Coaching & Advice 7) | Responsibilities & TMLUs of the team that asks | yes: they are about named members' reviews | only for reminders |
 | Material for an agenda | What the team chooses to share to prepare the review, for example commitments compared with delivered work (`pt:catalog/contract/tmlu-review`, inputs) | Responsibilities & TMLUs (Product Team). What AI may be given of it is open (open question 5) | yes | Open |
 
 ## Outputs
@@ -28,7 +29,7 @@ Promises a team that asks for it support through the review of a member's TMLU, 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Support for the review | The supported conversation itself | Responsibilities & TMLUs (Product Team) | no |
-| Reminder that a review is due | A notice to the team that a review falls due | `pt:role/tmlu-steward`. Open: on what date and from what schedule (open questions 2 and 3) | yes: it is about a named member's review |
+| Reminder that a review is due | A notice to the team that a review falls due | `pt:role/tmlu-steward`. Only on the dates the team gave when it asked for reminders (steward survey, Coaching & Advice 7) | yes: it is about a named member's review |
 | Agenda for the review | Structure for the conversation, for the team to use or leave, prepared with the help of AI | Responsibilities & TMLUs (Product Team), which keeps what it uses | yes, where it concerns a named member |
 | That the support has ended | A fact about the support, never a result or anything said | Responsibilities & TMLUs (Product Team); held in TMLU facilitation | yes: it is about a named member's review |
 

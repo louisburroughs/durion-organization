@@ -20,9 +20,9 @@ Promises a team that asks for it support in identifying the needs its members' T
 | --- | --- | --- | --- | --- |
 | Request for support | That the team wants support in identifying the needs its members' TMLUs must cover | Responsibilities & TMLUs of the team that asks, through Service request intake (steward survey, Coaching & Advice 4). Settled for a Product Team (`pt:role/tmlu-steward`, candidate) and for the Business Support Team (`bss:role/bss-tmlu-record-keeper`; steward survey, Coaching & Advice 6); for the Technical Team (`tech:role/tmlu-steward`) and the Management Team no context-map row carries it (open question 5) | no | always |
 | What the team says about its needs | What members put forward about outcomes, responsibilities and dependencies | The team's members; it stays in the team and in the engagement. What TMLU facilitation may note of it is open (open question 3) | yes, where it concerns a named member | always |
+| TMLU procedures | The procedures TMLU work follows; content not recorded | Governance (Management Team) | no | always |
 
 Responsibilities already allocated are **not** an input: needs are identified before responsibilities are allocated and commitments negotiated (steward survey, Coaching & Advice 5).
-| TMLU procedures | The procedures TMLU work follows; content not recorded | Governance (Management Team) | no | always |
 
 ## Outputs
 

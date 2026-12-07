@@ -6,7 +6,8 @@
 #          ontologies/management/domain-models/context-map.md (sections 2 and 3),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/outbound-disclosure-check;
 #          mgmt:journey/capital-raise, stage 3),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
 # rules: mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company, mgmt:catalog/policy/obligations-published-once-for-every-domain
 # Not covered, because undecided: how the two halves of the gate combine into one decision; which material
 # must pass the gate; material for which no obligation is published; what tells returned for change from
@@ -44,3 +45,10 @@ Feature: Outbound disclosure compliance check
     When the material is checked against legal and regulatory obligations
     Then it is checked against the published version of the obligations register
     And no other list of obligations is used
+
+  Scenario: In a product's sale, the check is a step of stage 7 and release waits for it
+    Given a product is being sold or spun off
+    And material about it is to leave the company at stage 7 of the sale
+    When the material is brought to Compliance's half of the gate
+    Then the check is made as a step of stage 7
+    And the material does not leave the company before the outcome

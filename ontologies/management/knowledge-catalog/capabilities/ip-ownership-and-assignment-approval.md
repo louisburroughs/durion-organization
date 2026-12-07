@@ -77,7 +77,7 @@ Not settled; each is an open question:
 
 ## Personal data
 
-A prepared assignment may identify the party the IP moves from or to, who may be a person (for example an employee or a contractor; `bss:journey/ip-assignment`, trigger). That identity is personal data. Where the assignment itself is held is open (open question 3). Nothing about a person is stored in this repository.
+A prepared assignment may identify the party the IP moves from or to, who may be a person (for example an employee or a contractor; `bss:journey/ip-assignment`, trigger). That identity is personal data, held in the IP register in Product portfolio management (Strategy & Governance 13). Nothing about a person is stored in this repository.
 
 ## Specification
 

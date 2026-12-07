@@ -18,6 +18,7 @@ sources:
   - bss:catalog/contract/consensus-facilitation
   - bss:catalog/contract/service-request-intake
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11)
 ---
 
 # Facilitation, coaching and advice requests
@@ -61,9 +62,10 @@ Settled by the sources:
 - **Asking is not a gate.** Apart from the order set for a hiring decision before escalation, the team decides whether to ask; Business Support's services are services the team requests, never routine approval gates (context-map design rules; `bss:catalog/contract/consensus-facilitation`, guarantee 6).
 - **What is said stays confidential.** Coaching stays confidential (Product Team context map, design principle 5); on escalation the Management Team learns only which steps were taken ([coaching content stays behind the confidentiality wall](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md)).
 
+- **Every request for help in a disagreement is made here, and any member may ask alone.** The team's agreement is not needed. The capability also asks for a check of the steps that remain before escalation (`bss:capability/escalation-readiness-guidance`), which the Consensus facilitator may offer after a failed facilitation (steward survey, Management 11, 7 December 2026).
+
 Not settled; each is an open question:
 
-- Whether the request needs the team's agreement, or one member may ask alone.
 - By which route the request reaches Business Support.
 - What the request may say about the matter and the members.
 - The team withdraws or changes its request.
@@ -97,10 +99,10 @@ That a named team, or named members, asked for help with a disagreement is perso
 
 ## Open questions
 
-1. **Who may ask.** The graph has the Team governance liaison submit "the team's agreed request"; `pt:journey/tmlu-review`, stage 3, has help "where the members ask for it". Whether a request needs the team's agreement (and of what kind, when the team is asking because it cannot agree), or whether any member may ask alone, is not recorded.
+1. **Who may ask.** Settled: any member may ask alone (steward survey, Management 11). The graph's "the team's agreed request" (Team governance liaison) states the old position and is listed for the graph.
 2. **The route.** The Product Team context map carries "conflict coaching" between Consensus decisions & escalation and Business Support; no row carries consensus facilitation to a Product Team, though the decisions of 5 December 2026 name it as the Product Team's route (`bss:catalog/contract/consensus-facilitation`, open question 1). Whether a request passes through Business Support's service request intake (the journey's stage 1 lists it; the Business Support context map routes "coaching and conflict coaching services" through the service catalog, not facilitation by name) or goes straight to the providing subdomain is not recorded.
 3. **What the request says.** Which facts about the matter and the members a request carries, and what Business Support may record of it.
-4. **Coaching for one member, and team coaching.** Business Support's journeys for individual and team coaching use this capability at stage 1, while the context map carries "coaching" to Responsibilities & TMLUs, not to Consensus decisions & escalation. Whether every request for coaching sits here is not recorded.
+4. **Coaching for one member, and team coaching.** Business Support's journeys for individual and team coaching use this capability at stage 1, while the context map carries "coaching" to Responsibilities & TMLUs, not to Consensus decisions & escalation. Settled for a disagreement: every request for help in one sits here (steward survey, Management 11). Whether requests for coaching outside a disagreement sit here is not recorded.
 5. **Other matters than hiring.** The decisions of 5 December 2026 set the order (facilitation, then escalation) for hiring decisions only. The escalation procedure and the criteria for persistent deadlock are open (domain map, open question 2).
 6. **Withdrawing or changing a request,** and what the team is told when the help has ended.
 7. **Role question, parked:** who holds the Consensus facilitator and Team governance liaison roles, for the Management domain map's open questions.

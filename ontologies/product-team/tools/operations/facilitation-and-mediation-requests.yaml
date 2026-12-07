@@ -116,7 +116,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 (who may ask), 2 (the route to Business Support) and 3 (what the request says). The outputs are marked personal data until question 3 is settled."
+    open_note: "Contract open questions 2 (the route to Business Support) and 3 (what the request says). The outputs are marked personal data until question 3 is settled. Who may ask was settled by the steward survey, Management 11 (7 December 2026): any member, alone."
 
   - id: "pt:operation/facilitation-and-mediation-requests/withdraw-help-request"
     purpose: "Withdraw a request the team has made of Business Support."
