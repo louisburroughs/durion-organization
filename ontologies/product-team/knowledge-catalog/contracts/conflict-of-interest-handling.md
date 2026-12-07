@@ -18,11 +18,12 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
 ---
 
 # Conflict of interest handling: capability contract
 
-Promises a Product Team that a member's personal stake in a matter is known to the team before it decides, that the rule applied to it is the one Governance sets and no other, and that nothing is recorded as a member's interest that the member has not declared. It promises nothing about what the rule requires: its content is not recorded. It sits in **Consensus decisions & escalation** (Product Team, Management domain). `pt:journey/tmlu-agreement` uses it at stage 3. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises a Product Team that a member's personal stake in a matter is known to the team before it decides, that the rule applied to it is the one Governance sets and no other, and that nothing is recorded as a member's interest that the member has not declared. What the rule requires was decided on 7 December 2026 for a personal stake and for a stake every decider shares (steward survey, Management other 18; guarantees 6 and 7); the rest of its content is not recorded. It sits in **Consensus decisions & escalation** (Product Team, Management domain). `pt:journey/tmlu-agreement` uses it at stage 3. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -40,7 +41,7 @@ Promises a Product Team that a member's personal stake in a matter is known to t
 | --- | --- | --- | --- |
 | The declared interests in the matter | That named members have declared a stake in the matter | Consensus decisions & escalation (Consensus facilitator; the team deciding) | yes |
 | A possible stake | That a check shows a member may have a stake the member has not declared | The member; Consensus facilitator | yes |
-| How the rule was applied | Open: what the rule required and what was done (open question 1) | Consensus decisions & escalation | yes |
+| How the rule was applied | That a member with a personal stake declared it and stood aside, or that a stake every decider shares was declared by each and the matter went ahead (steward survey, Management other 18) | Consensus decisions & escalation | yes |
 | That no stake is known | That no member has declared, and no check has shown, a stake in the matter | Consensus decisions & escalation | no |
 
 ## Preconditions
@@ -55,6 +56,8 @@ Promises a Product Team that a member's personal stake in a matter is known to t
 3. A possible stake found by a check is put to the member and to the Consensus facilitator, and is never recorded as the member's declared interest unless the member declares it ("A possible stake found by a check is not a declared interest"; graph mode reason, a candidate).
 4. Handling a stake decides nothing: the matter is a decision of the team only by consensus, never by a vote or tie-breaker ("Handling a stake does not replace consensus"; `pt:catalog/invariant/consensus-not-voting`).
 5. No AI agent declares an interest for a member or judges whether a decision stands (graph mode reason, a candidate). No scenario.
+6. A member with a personal stake in a matter declares it and stands aside from the decision; the team decides by consensus without that member (scenario "A member with a personal stake stands aside"; steward survey, Management other 18).
+7. A decision every decider shares in, such as a bonus allocation, goes ahead once every decider has declared the stake; nobody stands aside for a shared stake (scenario "A decision every decider shares in goes ahead with every stake declared"; steward survey, Management other 18).
 
 ## Error behaviour
 

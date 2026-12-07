@@ -19,6 +19,8 @@ sources:
   - mgmt:catalog/policy/published-roles-and-base-pay
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 10)
 ---
 
 # Experiment-based learning
@@ -36,7 +38,7 @@ Mentoring & skill growth subdomain, Talent Development domain, Technical Team. (
 Candidates from the graph; none is agreed.
 
 - Accountable: Mentor (`tech:role/mentor`).
-- Contributing: no role has a `relates_to` edge to this capability in the graph. The journey names the Technology researcher (`tech:role/technology-researcher`) at stage 1 and the Sandbox steward (`tech:role/sandbox-steward`) at stage 2; their part here is not recorded (Open questions, 2).
+- Contributing: no role has a `relates_to` edge to this capability in the graph. The journey names the Technology researcher (`tech:role/technology-researcher`) at stage 1 and the Sandbox steward (`tech:role/sandbox-steward`) at stage 2. Decided that the Technology researcher who owns an experiment agrees to host the member (Talent Development 8); the Sandbox steward's part is not recorded (Open questions, 2).
 - The member who learns takes part, but no role for the person in development is in any graph (as in [Mentor matching](mentor-matching.md), open question 8).
 
 ## How it is done
@@ -58,6 +60,11 @@ The member has worked on the chosen experiments alongside the Mentor, and the Me
 Settled by the graph's candidate mode (no recorded decision settles them):
 
 - Experiments an AI agent suggests as fitting the plan are not a choice: the member is not recorded as working on any of them until the Mentor chooses one.
+
+Settled by a recorded decision (Technical steward survey, 7 December 2026):
+
+- A member joins an experiment only once the Technology researcher who owns it has agreed to host the member (Talent Development 8).
+- A member a Product Team hired directly learns here only with a Technical Team mentor, matched on that Product Team's request (Talent Development 10).
 
 Settled by the catalog:
 

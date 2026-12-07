@@ -157,10 +157,10 @@ operations:
     kind: command
     when_to_use: >-
       Use it once the changes a release is to contain have been approved, so that Product Teams can
-      take it.
+      take it. The release is made through Component maintenance and release, with one approval.
     when_not_to_use: >-
       It embeds, deploys and runs nothing in any product and changes no product by itself. It sets no
-      date by which a team must take the release. It configures nothing in the billing service.
+      date by which a team must take the release. It never asks for a second approval.
     inputs:
       - fact: "A drafted change to the integration"
         from: "tech:subdomain/reusable-frameworks-components"

@@ -97,7 +97,7 @@ Accessibility design `requires` this capability (a drafted design); the edge is 
 
 ## Open questions
 
-1. When a design must be usability-tested before build (journey-map gap, stage 4).
+1. Settled on 7 December 2026 (Product Development 14): a change to a user workflow is usability-tested before build, otherwise at the team's choice; a design may be revised during build and the build follows the new version.
 2. No context-map row carries discovery findings from Customer feedback & discovery to Product design & UX.
 3. Who besides the Product designer records a design, and whether larger design changes need the team's consensus.
 4. No context-map row runs from Product design & UX to Catalog stewardship & change control for behaviour a design needs.

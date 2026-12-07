@@ -45,3 +45,15 @@ Feature: Market and competitor analysis
     When the Product Team considers its positioning, its prices or a new product
     Then no positioning and no price is set by the market study
     And no venture is authorized by the market study
+
+  Scenario: A study not approved does not inform an opportunity assessment
+    Given a market study has been prepared for a new product idea
+    And the Business analyst has not approved the market study
+    When the market study is asked for to inform the assessment of the opportunity
+    Then the market study does not inform the assessment
+
+  Scenario: A market study records its method and version
+    Given a market study is prepared for a new product with no history
+    When the market study is recorded
+    Then it states the method and the version used
+    And it gives market evidence and baselines recorded as starting values without judgement

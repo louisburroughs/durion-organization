@@ -51,6 +51,8 @@ Promises a Product Team that the off-boarding tools it is offered were built to 
 | Built off-boarding tools, awaiting approval | The tools as built and tested; available to no team | Off-boarding automation engineer | no |
 | The approved off-boarding tools | Tools a Product Team can run on its own product, built to the supplied process | Customer success & accounts (Product Team), by the context-map row "Tools that automate customer off-boarding". Open: whether they pass through the Technical Team's component release and documentation first (entry, open question 5) | no |
 | That nothing was built or approved | That no tools exist for the process, or that the build was declined | Whoever asked | no |
+| The withdrawal of the approval | That a failed validation or packaging has withdrawn the approval and the tools return for change (AI & Agent Engineering 8 and 11) | Automation & agent tooling; Agent tooling engineer | no |
+| The released version for the register | The released version of the tools, for the one register with the teams that adopt it (AI & Agent Engineering 1) | Reusable frameworks & components (Recommendation and adoption register). Open: no context-map row | no |
 
 ## Preconditions
 
@@ -66,6 +68,9 @@ Promises a Product Team that the off-boarding tools it is offered were built to 
 4. The Technical Team runs none of the tools on any product and returns, keeps or deletes no customer's data ("The Technical Team does not run the tools on any product").
 5. The tools are developed and tested in the Technical Team's tools-development sandboxes, never in a production environment ("The tools are developed and tested outside production").
 6. The capability supplies tools only: it develops no off-boarding process, sets no data rule, approves no off-boarding case and lifts no legal hold or retention rule; each stays where it sits (entry, Exceptions; `pt:catalog/contract/customer-off-boarding`, guarantees 2 and 3; no scenario of its own).
+7. No customer or personal data is used to test the tools in a sandbox unless Business Support's policy allows; tools tested in a sandbox that held forbidden data are tested again ("No customer or personal data is used ..."; "Tools tested in a sandbox that held forbidden data are retested"; AI & Agent Engineering 12).
+8. Approved tools go on only along the full innovation path, and a failed validation or packaging withdraws the approval and returns them for change ("Approved tools follow the full innovation path"; "A failed validation or packaging withdraws the approval"; AI & Agent Engineering 8 and 11).
+9. Every released version is entered in the one register, with the teams that adopt it ("A released version is entered in the one register"; AI & Agent Engineering 1).
 
 ## Error behaviour
 

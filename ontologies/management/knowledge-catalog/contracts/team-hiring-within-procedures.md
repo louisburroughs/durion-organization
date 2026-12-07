@@ -44,7 +44,7 @@ No budget fact is an output: the row "The budget confirmation, recorded" was rem
 
 ## Preconditions
 
-1. The Management Team has selected the person by consensus (specification, "The Management Team's selected member is handed over for employment"; made true by `mgmt:capability/member-selection` and `mgmt:capability/consensus-decision-making`).
+1. The Management Team has selected the person by consensus (specification, "The Management Team's selected member is handed over for employment"; made true by `mgmt:capability/member-selection` and `mgmt:capability/consensus-decision-making`); or, for the CEO or CTO founder role, the board has selected the person (steward survey decision, Team Management 14).
 2. The person was selected for a published role (specification, "The new member is hired into a published role at its published base pay"; made true by `mgmt:capability/role-and-pay-frameworks`).
 3. Removed by the decision of 5 December 2026 (it required the Management Team budget steward's confirmation that the hire fits the team budget). The number is kept so that references still hold.
 
@@ -56,6 +56,7 @@ There is no budget condition on the hand-over: the budget check is the team's ow
 2. Without a selection by consensus, nobody is handed over ("Nobody is handed over without a selection by consensus"). What the CEO or the CTO decides on the team's deadlock, after Business Support's coaching, is direction to the team and not its selection, so nobody is handed over on it alone ("Nobody is handed over on the outcome of an escalation alone"; decision of 5 December 2026, Management domain map, Decisions from review).
 3. The hand-over never employs the person and carries no offer: the offer and the hire approval sit in Talent acquisition and the employment agreement in Employment & separation ("The hand-over does not itself employ the person").
 4. The hand-over names the published role, and no base pay other than its published rate is put forward ("The new member is hired into a published role at its published base pay").
+5. For the CEO or CTO founder role, the person the board selected is handed over in the same way; the team's part before it is its budget check and its view to the board. Any other C-suite role is handed over as for any member, on the team's selection by consensus, within the role the board has set ("A founder role's selected person is handed over on the board's selection"; steward survey decision, Team Management 14).
 
 ## Error behaviour
 
@@ -65,7 +66,6 @@ There is no budget condition on the hand-over: the budget check is the team's ow
 | The role is not in the published role and pay frameworks | `mgmt.not-found.role-not-published` | Nobody is handed over | See the role and pay frameworks contract |
 | The hire does not fit the hiring procedures or a published role and rate | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | Open: the procedures are not defined | Stops and raises the open question (entry, open question 4). Fit with the team's own budget is not tested here (no budget condition on the hand-over) |
 | No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stops and raises the open question |
-| The role to be filled is a C-level role | `mgmt.undecided.own-hire-c-level-role` | Open: the board sets the C-level roles; how that joins the team's own hiring is not modelled | Stops and raises the open question (entry, open question 3) |
 | The people who would receive, approve or make the offer for the hire belong to the team that selected the person | `mgmt.undecided.own-hire-conflict-of-interest` | Open: no rule says how Governance's conflict-of-interest rule applies | Stops and raises the open question (entry, open question 2) |
 | After hand-over, a published condition is not met, or the selected person withdraws | the intake contract's own code, passed on (`mgmt.declined.published-condition-not-met`, `mgmt.withdrawn.selected-person-withdrew`) | See the [new-hire intake contract](new-hire-intake.md) | Open: what the team does with its vacancy |
 

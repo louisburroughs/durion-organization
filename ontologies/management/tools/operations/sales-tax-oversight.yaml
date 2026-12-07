@@ -102,11 +102,13 @@ operations:
       - fact: "A sales tax difference"
         to: "mgmt:role/financial-controller"
         personal_data: false
+      - fact: "A sales tax difference"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4, 7]
+    guarantees: [2, 3, 4, 7, 9]
     errors:
       - "mgmt.not-found.sales-tax-check-not-found"
-      - "mgmt.undecided.sales-tax-difference-follow-up"
       - "mgmt.undecided.sales-tax-work-division-with-oversight"
     permission: "mgmt:permission/sales-tax-oversight/issue-sales-tax-difference"
     callers:
@@ -120,7 +122,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, the flagged difference and what is to become of it."
     open: true
-    open_note: "What follows a flagged difference, and who else is told, are open (contract open question 3)."
+    open_note: "Settled: Tax & statutory filings decides each difference, then the books or the billing service configuration are corrected (Finance & Investor Relations 13). Still open: the division with billing provider management, and an operation for Tax & statutory filings' decision (record-difference-decision), which needs a permission added with scripts/generate_tools.py."
 
   - id: "mgmt:operation/sales-tax-oversight/list-sales-tax-checks"
     purpose: "List the checks recorded for a period, with their results and the differences flagged."
@@ -160,6 +162,6 @@ operations:
 
 open_questions:
   - "No event is defined: nothing this capability takes or gives crosses a domain boundary over a row it owns."
-  - "No operation corrects a difference: where a difference is put right is open (mgmt.undecided.sales-tax-difference-follow-up)."
+  - "No operation corrects a difference here, by design: Tax & statutory filings decides it and the correction is made in Accounting & financial reporting or billing service configuration (Finance & Investor Relations 13). mgmt.undecided.sales-tax-difference-follow-up is no longer raised; its removal from errors.md is listed in the knock-on notes."
   - "The input 'The period asked about' is a Proposed shape; the contract's precondition 4 only needs that a check has been recorded."
   - "The limits the AI works within and the period of the review are not recorded (entry open question 8)."

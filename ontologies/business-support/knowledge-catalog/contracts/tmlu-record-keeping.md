@@ -96,7 +96,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: guarantees 3 to 5 and precondition 3.
 - The TMLU procedures sit in Governance (Management domain map, Decisions from review, "Who owns the TMLU procedures?"); not in a catalog. Would show as what a record holds and how agreement is shown; Open until they are.
 
-Guarantee 6 rests on the graph's mode reason, which is a candidate.
+Guarantee 6 rests on the graph's mode reason, which is a candidate. Guarantees 8 and 9 and precondition 1's consensus rest on the steward survey, Team Management 5 and 8 (7 December 2026). `bss.undecided.own-tmlu-agreement-before-recording` and `bss.undecided.own-tmlu-commitments-for-matching` are no longer used here.
 
 ## Related capabilities
 
@@ -123,11 +123,11 @@ The edge `bss:capability/work-to-commitment-matching` requires `bss:capability/t
 2. How long a TMLU record is kept, from when the period runs, and whether earlier versions follow it. Precondition 3 cannot be checked until the schedule sets a period.
 3. Who in the team may see the content of a member's TMLU, and whether an AI agent may read TMLU records at all.
 4. What the TMLU procedures require of a record.
-5. Whether the team agrees a TMLU by consensus before it is recorded (TMLU negotiation contract, open question 5).
+5. Settled; no longer open: the team agrees a TMLU by consensus before it is recorded (steward survey, Team Management 5, 7 December 2026).
 6. What closing a record does, and what becomes of the record of a member who transfers.
 7. When and how custody of an original passes to Governance in a termination case, and what stays with the team.
-8. What of the members' commitments Project management reads for work-to-commitment matching: the content, or a reduced view. Guarantee 2 and the graph's relation pull in different directions; both capabilities are in Team Management, where a model may be shared.
+8. Settled; no longer open: Project management reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8, 7 December 2026). Which facts beyond capacity and availability count is not listed.
 9. How the team confirms a hold or a disposal to Records management & retention, and how it learns a hold is lifted.
 10. What the record keeper's approval of a legal hold covers, and whether it can be withheld.
-11. Guarantees 5 and 7 and precondition 2 have no scenario.
+11. Guarantees 5, 7 and 9 and precondition 2 have no scenario.
 12. Employment-record law for a TMLU: none is stated (US federal and the states involved, not listed; Canada by province). The RAG holds no source on TMLUs as records.

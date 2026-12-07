@@ -5,7 +5,8 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Decisions from review,
 #          "Who owns time worked, leave and the record of where people work?" and "How are roles and
 #          base pay set?"), ontologies/management/domain-models/journey-map.md (new-hire-employment,
-#          stages 6 and 7), ontologies/management/knowledge-graph/graph.yaml (the capability's edges)
+#          stages 6 and 7), ontologies/management/knowledge-graph/graph.yaml (the capability's edges),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay
 # Scope: the opening of the record for a new employee only (mgmt:journey/new-hire-employment, stage 6).
 # Not covered, because undecided: what the record holds beyond where the person works; a work location

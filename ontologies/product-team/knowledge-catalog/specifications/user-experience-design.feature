@@ -5,10 +5,11 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (Product design & UX; Decisions from review,
 #          "Who covers design and user experience?"), ontologies/product-team/domain-models/context-map.md
 #          (Product design & UX | Product engineering | designs), ontologies/product-team/knowledge-graph/graph.yaml
-#          (candidate mode and roles), guidelines/product-ontology/README.md (rule 3, Established)
+#          (candidate mode and roles), guidelines/product-ontology/README.md (rule 3, Established),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
 # rules: pt:catalog/policy/team-designs-its-own-product
-# Not covered, because undecided: when a design must be usability-tested before build; how discovery
-# findings reach design; whether a design must use the product's own design system.
+# Not covered, because undecided: how discovery findings reach design; whether a design must use the
+# product's own design system.
 # See Open questions in capabilities/user-experience-design.md.
 Feature: User experience design
 

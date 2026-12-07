@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/03-knowledge-authority.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
 ---
 
 # Rule classification and state modeling: capability contract
@@ -41,7 +43,8 @@ Promises the team that every rule found is classified as one of four kinds, that
 | A classified rule | The rule with its kind: external constraint, domain invariant, application policy or configurable policy | Catalog stewardship & change control | no |
 | A draft policy, invariant or state model | A draft catalog entry, accepted by the Catalog steward as fit to go forward, not yet approved meaning | Catalog stewardship & change control (Meaning approval, `pt:capability/meaning-approval`), after the team's agreement of the model | no |
 | Rules needing evidence | The rules classified as external constraints or invariants that no held source supports | Practitioner researcher, Knowledge acquisition & practitioner research | no |
-| A technical choice set apart | A rule found that states how the software is built, with the business decision it implements | Open: no context-map row carries it to Product engineering (open question 4) | no |
+| A technical choice set apart | A rule found that states how the software is built, with the business decision it implements | Product engineering's ADR set, linked both ways to the Domain Decision Record (Product Ontology 3). Open: no context-map row carries it to Product engineering (open question 4) | no |
+| The decision behind a business rule | The business decision a drafted rule rests on | Model decision record (`pt:capability/model-decision-record`), recorded as a Domain Decision Record (Product Ontology 3) | no |
 
 ## Preconditions
 
