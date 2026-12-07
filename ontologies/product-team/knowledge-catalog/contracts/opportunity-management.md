@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
 ---
 
 # Opportunity management: capability contract

@@ -117,7 +117,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "How a licence need becomes an order, and who states it to Corporate purchasing, are open (contract open question 3)."
+    open_note: "A missing licence starts a corporate purchase and the set-up waits (Shared Operations 13); who states it to Corporate purchasing, the tracking or joiner and leaver setup, is open (contract open question 3)."
 
 events: []
 

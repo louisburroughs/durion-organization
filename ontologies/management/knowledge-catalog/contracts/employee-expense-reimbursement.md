@@ -60,6 +60,8 @@ Promises an employee that a claim within the expense rules is reimbursed, promis
 3. A claim outside the expense rules is never reimbursed by the check: it is held for a role holder, and is reimbursed only on that role holder's decision ("A claim outside the expense rules goes to a role holder and is not paid by the check"; rests on the capability's candidate mode).
 4. A reimbursed expense is passed on for recording and is in the books of the team it belongs to ("A reimbursed expense is recorded in the books of the team it belongs to").
 5. Nothing here changes a team's budget (books policy, point 5; no scenario).
+6. A claim a financial fraud control holds is neither reimbursed nor rejected until a role other than the employee who claimed it releases it ("A claim held by a fraud control waits for release by another role"; Finance & Investor Relations 9).
+7. The reimbursement is paid only in a payment run released by a role separate from scheduling and paying (Finance & Investor Relations 4).
 
 ## Error behaviour
 

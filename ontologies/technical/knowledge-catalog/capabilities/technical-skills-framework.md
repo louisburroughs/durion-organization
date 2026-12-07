@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/contract/role-competency-definition
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 2)
 ---
 
 # Technical skills framework
@@ -61,10 +62,14 @@ Settled by the Management domain map:
 
 - The framework determines no role a person is hired into and no base pay: the Management Team determines both (Decisions from review, "How are roles and base pay set?").
 
+Settled by the Technical steward survey, 7 December 2026:
+
+- The technical skills framework and the Management Team's role and pay framework are drafted in parallel, and neither waits for the other; it is the publication of the advancement criteria, not the framework, that reads the published role and pay framework as a precondition (Talent Development 2). Needs agreement from `mgmt-human-resources`.
+
 Not settled by any recorded decision; each is an open question:
 
 - The framework and the Management Team's role competencies say different things. Which prevails is not decided (gap in `tech:journey/technical-skills-framework-upkeep`, stage 5; `mgmt.undecided.competencies-and-technical-skills-framework`).
-- No framework has been approved yet when role competencies for a technical role are to be defined, or when a person is to be assessed.
+- No framework has been approved yet when a person is to be assessed. (When role competencies for a technical role are to be defined, neither framework waits for the other: Talent Development 2.)
 - The framework is revised while a person's assessment, development plan or advancement review rests on the earlier version.
 - The team does not reach consensus on a revision (upkeep journey, stage 4).
 

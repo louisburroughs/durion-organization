@@ -13,6 +13,7 @@ sources:
   - bss:catalog/contract/contract-negotiation-support
   - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
 ---
 
 # Customer terms negotiation
@@ -51,6 +52,7 @@ Settled by a recorded rule or decision:
 - The decision on every term stays with the team; Business Support's position on a term is support, never a decision ([Contract negotiation support contract](../../../business-support/knowledge-catalog/contracts/contract-negotiation-support.md), guarantee 3).
 - No customer credit is agreed: customers pay subscription fees by card on file or prepayment, and neither customer credit nor what happens on non-payment is a case-by-case decision (Product Team domain map, Decisions from review, "Who decides customer credit and what happens on non-payment?").
 - Negotiation may go on while the prospect's trade-screening match is pending; the result is a condition of signing and of activation, not of agreeing terms. A blocked result closes the opportunity, and the negotiation with it (steward survey, Go-to-Market 2).
+- A negotiated expansion is one request with any renewal, and its setup is agreed before the subscription changes; a self-service upgrade within the plan's rules is not negotiated and goes straight to Subscription order handling (Go-to-Market 15).
 
 Not settled; each is an open question:
 

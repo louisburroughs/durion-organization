@@ -96,12 +96,12 @@ operations:
       - fact: "The cost of the bonuses, by team"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "mgmt.not-found.bonus-allocation-not-received"
       - "mgmt.not-found.allocated-person-not-on-payroll"
-      - "mgmt.undecided.bonus-allocation-checks-not-defined"
+      - "mgmt.undecided.bonus-allocation-exceeds-bonus-portion"
       - "mgmt.withdrawn.bonus-allocation-withdrawn"
       - "mgmt.not-ready.payroll-rules-not-published-for-work-location"
     permission: "mgmt:permission/bonus-payout/issue-bonuses-for-payment"
@@ -111,7 +111,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The checks before paying, the pay cycle and where the approval before money moves sits are open (contract open questions 1 and 4); the cost reaches the books with the pay run's payroll costs, a row with no cross-domain contract."
+    open_note: "The checks before paying are settled (recorded decision, payroll status, total; steward survey Human Resources 13); what follows a failed check, the pay cycle and where the approval before money moves sits are open (contract open questions 1 and 4). The cost reaches the books with the pay run's payroll costs, a row with no cross-domain contract."
 
   - id: "mgmt:operation/bonus-payout/check-bonus-payout"
     purpose: "Say whether the bonuses a team allocated have been paid."
@@ -147,7 +147,7 @@ operations:
 
 open_questions:
   - "The row 'Bonus allocations from the team's profit participation' (Product Teams to Payroll & benefits) has no cross-domain contract, and the Product Team owns what is exposed; no event is defined here, and the allocations are named as an input fact."
-  - "What is checked before paying, and what follows a failed check, is not decided; a builder or buyer cannot fix the behaviour of issue-bonuses-for-payment until it is."
+  - "What is checked before paying is settled (steward survey Human Resources 13); what follows a failed check is not, and no error code covers an unrecorded decision or a Management Team allocation without board-approved rules."
   - "No operation moves money: payment happens in the pay run, which is not designed yet (payroll processing's secondary mode has a role holder approve each pay run)."
-  - "Allocations from the Business Support, Technical and Management Teams are not designed here; no context-map row carries them."
+  - "Allocations from the Business Support, Technical and Management Teams take the same operations (steward survey Human Resources 13), but no context-map row carries them yet, so only the Product Team's source is named."
   - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
