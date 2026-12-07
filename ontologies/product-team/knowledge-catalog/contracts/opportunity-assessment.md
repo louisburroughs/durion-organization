@@ -15,6 +15,10 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
 ---
 
 # Opportunity assessment: capability contract
@@ -25,9 +29,10 @@ Promises whoever prepares a venture proposal that an opportunity assessment it r
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The new product idea | An idea referred as a candidate new product | Local innovation (context map: "new product ideas"). Open: other origins (open question 1) | no | always |
+| The new product idea | An idea taken up in New product & ontology proposals as a candidate new product | Local innovation, through New product idea referral, for an idea from an innovation (context map: "new product ideas"); straight from a customer need or a scope review otherwise (Product Evolution 7) | no | always |
 | The scope of the existing product | What the team's present product mandate covers | Product roadmap & improvement (same domain) | no | always |
-| Evidence of customer needs | Needs beyond the existing product's scope, by kind | Customer insight steward (candidate role); held in Customer feedback & discovery. Open: no context-map row carries it | no, as *Proposed* (needs by kind, no named person); Open (open question 3) | always (graph, mode reason) |
+| Evidence of customer needs | Needs beyond the existing product's scope, by kind, from discovery research (which may include non-customers) or from feedback already held, with its basis stated | Customer feedback & discovery (Customer discovery research, or feedback already held; Product Evolution 8 and 9); Customer insight steward (candidate role). Open: no context-map row carries it | no, as *Proposed* (needs by kind, no named person); the research applies the Research privacy safeguards, widened to cover it (Product Evolution 9) | always (Product Evolution 8) |
+| The market study | A study of the new market | Marketing (Market and competitor analysis; Product Evolution 9). Open: no context-map row carries it | no | used where one exists; not a condition (Product Evolution 8) |
 | Customer and usage analysis | Analysis for the opportunity case | Business analyst (candidate role); Business analytics. Open: no context-map row carries it | no | Open |
 | The approval of the assessment | That the accountable role approves or declines the assembled case and its claims about who it serves | Venture proposer (candidate role) | no | always, before the assessment supports a proposal |
 

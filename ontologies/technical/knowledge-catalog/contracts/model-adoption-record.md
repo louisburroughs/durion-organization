@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
 ---
 
 # Model adoption record: capability contract

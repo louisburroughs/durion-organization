@@ -5,9 +5,10 @@
 # sources: ontologies/management/domain-models/domain-map.md (Enterprise risk; Organizational well-being),
 #          ontologies/management/domain-models/context-map.md (All domains to Risk & Compliance; design rules),
 #          ontologies/management/domain-models/journey-map.md (enterprise risk reporting cycle, stage 6 and
-#          outcome), ontologies/management/knowledge-graph/graph.yaml
+#          outcome), ontologies/management/knowledge-graph/graph.yaml,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
 # rules: none in the catalog; the context-map rows above
-# Not covered, because undecided: the link that carries insight to each domain or team; the limits the
+# Not covered, because undecided: the rows still missing for some reporters; the limits the
 # sharing runs within; whether one team's reported risk may be shown to another; who receives insight;
 # whether a domain or team that did not report receives it; insight found wrong after it was shared.
 # See Open questions in capabilities/risk-insight-sharing.md.
@@ -39,3 +40,9 @@ Feature: Risk insight sharing
     Given risk insight has been shared
     When the enterprise risk register is read
     Then its risk entries are as they were before the sharing
+
+  Scenario: Insight goes back to a Product Team over its own row
+    Given a Product Team has reported risk into the enterprise risk register
+    When risk insight is shared
+    Then the Product Team receives the insight that concerns it over its own context-map row with Enterprise risk
+    And the insight does not pass through Product portfolio management

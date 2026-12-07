@@ -17,6 +17,7 @@ sources:
   - pt:catalog/contract/shared-model-registration
   - tech:catalog/contract/shared-model-fault-notification
   - tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
 ---
 
 # Model adoption record
@@ -60,10 +61,10 @@ Settled by a domain map, a context map or a catalog rule:
 - **A separate record.** Adoptions of shared models are recorded here and never in the recommendation and adoption register; adoptions of components and packaged innovations are recorded in that register and never here ([policy](../policies/one-register-of-recommendations-and-adoptions.md), points 1 and 2).
 - **The record governs nothing.** Recording an adoption never changes the model or who governs it ([policy](../policies/shared-semantic-models-are-governed-by-the-team-that-built-them.md), point 1), and never changes, approves, requires or stops anything in the adopting team's ontology ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 and 2; context-map design rules, "never routine approval gates").
 - **It is not the product's dependency record.** The adopting team records its dependency on the model in its own product (Shared asset dependency tracking, `tech:journey/shared-model-reuse`, stage 4); this record does not replace it.
+- **A decision not to adopt, only if the team shares it.** A Product Team's decision not to adopt a registered model is recorded only when the team chooses to share it, with its reason (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 6). Nothing is asked of a team that does not.
 
 Not settled; each is an open question:
 
-- Whether a team's decision not to adopt is recorded (Open questions 1).
 - How the version is named while no versioning convention exists (Open questions 3).
 - How a team that stops using a model, or whose product is handed over or retired, leaves the record (Open questions 4).
 - How long the record is kept (Open questions 5).
@@ -96,7 +97,7 @@ None intended. The record names the model, the version and the adopting team, ne
 
 ## Open questions
 
-1. **A decision not to adopt.** The journey's outcome says the team "has adopted a compatible registered model (or decided not to), and the registry records the adoption and version". Whether a decision not to adopt is also recorded, and for what use, is not recorded.
+1. **A decision not to adopt.** Decided 7 December 2026 (Knowledge Engineering 6): recorded only when the team chooses to share it, with its reason (Exceptions). How a shared decision reaches the record is open with question 2.
 2. **How an adoption reaches the record.** The Product Team contract passes the adopted model on to this record, but the cross-domain contract for the two-way row lists no adoption report (its open question 2), and whether the adopting team reports it or the registry reads it is not recorded.
 3. **Version.** "Versioning convention for registered models is not defined" (gap, `tech:journey/shared-model-version-update`, stage 2). Until it is, the version is recorded only as the registry entry names it, and nothing is recorded on an assumed version.
 4. **Leaving the record.** How a team that stops using a model, moves to another version without a record, or whose product is handed over, retired or sold, leaves or changes the record is not recorded (`tech:journey/shared-model-governance-handover`, stage 1 gap: "No step tells the registry when a governing team changes").

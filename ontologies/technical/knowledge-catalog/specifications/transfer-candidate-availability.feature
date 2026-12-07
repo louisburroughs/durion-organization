@@ -6,12 +6,13 @@
 #          "Who decides a transfer?"),
 #          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
 #          Answering a team's request for Technical Team candidates),
-#          ontologies/management/domain-models/journey-map.md (Authorizing and establishing a new venture, stage 5)
+#          ontologies/management/domain-models/journey-map.md (Authorizing and establishing a new venture, stage 5),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
 # Not covered, because undecided: who selects for a new Product Team that does not exist yet, and what
 # the roles forming its first members may be shown; whether a member may decline to be put forward;
-# what a profile holds and who may see it; when a listing ends; the Business Support side of the link;
-# use for cover, redeployment or a retired product's team.
+# what a profile holds and who may see it; when a listing ends other than on a lapsed finding; the
+# Business Support side of the link; use for cover, redeployment or a retired product's team.
 # See Open questions in capabilities/transfer-candidate-availability.md.
 Feature: Transfer candidate availability
 
@@ -41,6 +42,12 @@ Feature: Transfer candidate availability
     When no Product Team and not the Business Support Team has selected the member
     Then the member remains a member of the Technical Team
     And no transfer is decided by the member being available
+
+  Scenario: A listing ends when its readiness finding lapses
+    Given a member is available for selection on a readiness finding
+    When the set period for the finding has passed
+    Then the member is no longer available for selection
+    And the member is listed again only after a new readiness review finds the member ready
 
   Scenario: A team that asks learns that no ready member matches its need
     Given a Product Team has asked which Technical Team members are available for a need it has

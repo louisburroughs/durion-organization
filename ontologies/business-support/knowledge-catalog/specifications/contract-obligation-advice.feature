@@ -9,8 +9,7 @@
 #          subdomain decides a service credit or refund; no separate limit for credits and refunds),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
@@ -73,8 +72,3 @@ Feature: Contract obligation advice
     When the Contract counsel has approved the advice
     Then the team has written advice on the renewal terms and makes its own decision with it
     And the advice is not given by Vendor management advice, which advises on vendor renewals only
-
-  Scenario: What a vendor contract obliges on data return goes to the capability that recovers the data
-    Given a team is ending a vendor contract and has asked what it obliges
-    When the approved advice covers the return of Durion's data
-    Then what the contract obliges on data return is passed to the capability that recovers the data

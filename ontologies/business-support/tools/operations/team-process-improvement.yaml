@@ -78,7 +78,7 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: conditional
-        note: "In the service performance review, stage 4; no context-map row, and whether an action agreed there binds the team is open (contract open questions 1 and 2)."
+        note: "In the service performance review, stage 4; no context-map row (contract open question 1). An action agreed there is a proposal to the team, not binding without its consensus (steward survey, Team Management 4)."
       - fact: "A process improvement another team showed at a kaizen and gemba walk"
         from: "bss:subdomain/project-management"
         personal_data: false

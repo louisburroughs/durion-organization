@@ -73,13 +73,15 @@ All codes below are new with this contract, except where marked (exists).
 | A vote or tie-breaker is proposed to settle the change | `bss.declined.own-vote-or-tie-breaker` (exists) | The change is not decided | Return to seeking consensus |
 | A process change is asked to change a service agreement or a published service level | `bss.declined.own-process-change-alters-no-service-level` | The agreement and the service level stand (guarantee 3) | Take the service level to Service level definition and the agreement to Service agreement management |
 | The team's process changes are asked for and none is recorded | `bss.not-found.own-process-change-not-found` | Nothing changes | Propose a change, or ask again after the team has adopted one |
-| An improvement action agreed with the Management Team in a service performance review is to be carried out without the team's own consensus | `bss.undecided.own-review-improvement-action-binding` | Open; nothing is carried out on the caller's assumption | Stop and raise the open question (open question 2) |
+| An improvement action agreed with the Management Team in a service performance review is to be carried out without the team's own consensus | `bss.declined.own-process-change-not-adopted-by-team` (exists) | Nothing is carried out (guarantee 6) | Put the action to the team's consensus decision as a proposed change |
 | A review result is to come in from Shared services management, or the state of improvement actions is to go back to it | `bss.undecided.own-service-review-handover` | Open; nothing crosses on an assumed message | Stop and raise the open question (open question 1) |
 | A process measure would show which member did which work | `bss.undecided.own-process-measure-names-member` | Open; no measure naming a member is read | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
 
-- `pt:catalog/invariant/consensus-not-voting`: a change is adopted by consensus only (precondition 2, guarantees 1 and 2, the vote code).
+- `pt:catalog/invariant/consensus-not-voting`: a change is adopted by consensus only (precondition 2, guarantees 1, 2 and 6, the vote code).
+
+Guarantee 6 rests on the steward survey, Team Management 4, and guarantee 7 on Team Management 14; no catalog entry states either.
 - `bss:catalog/policy/usage-is-not-a-basis-for-charging`: the usage figures read here are never used to charge a team (input "Figures on the team's services").
 
 Guarantee 5 rests on the domain maps' Decisions from review, not on a catalog entry (entry, open question 6).
@@ -111,8 +113,8 @@ Outside this journey: `bss:capability/team-process-improvement` requires `bss:ca
 ## Open questions
 
 1. No context-map row carries figures from Service usage & demand reporting to Project management, a review result from Shared services management to Project management, or the state of improvement actions back.
-2. Whether an improvement action agreed with the Management Team at stage 4 of the service performance review binds the team without its own consensus.
-3. Stage 4 of the journey uses no consensus capability.
+2. Settled; no longer open: an improvement action agreed at stage 4 of the service performance review does not bind the team without its own consensus (guarantee 6; steward survey, Team Management 4).
+3. Stage 4 of the journey uses no consensus capability, though adoption is the team's consensus (steward survey, Team Management 4); listed for the graph.
 4. Whether process measures, including delivery figures, may show an individual member's work.
 5. How often the team measures its processes.
 6. Guarantee 5 has no scenario and rests on no catalog entry.

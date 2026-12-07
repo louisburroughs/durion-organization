@@ -25,7 +25,7 @@ Promises the Management Team a drafted people strategy for the company as a whol
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The corporate themes and goals | The themes and goals the people strategy follows | Strategy (Strategy & Governance). Open: no context-map row carries them to Talent acquisition | no | always |
-| The portfolio plans and the funding envelopes | Plans for products and Product Teams; funding envelopes | Product portfolio management; Capital planning (journey stage 1). Open: whether the strategy, or only the workforce plan, uses them | no | Open |
+| The portfolio's team capacity needs | Plans for products and Product Teams, as team capacity needs; never funding envelopes (steward survey Human Resources 15) | Product portfolio management (journey stage 1). Open: whether the strategy, or only the workforce plan, uses them | no | Open |
 | The teams' own staffing intentions | What each team intends for its own membership; never a named person | Each team's Membership & hiring (journey stage 2). Open: how they are gathered without becoming an approval gate (journey gap) | no | Open |
 | That the Management Team has agreed the drafted strategy | A decision of the Management Team, reached by consensus | Consensus decisions & escalation (Team Management) | no | before the strategy stands as agreed |
 

@@ -40,18 +40,19 @@ Promises Pricing, budgeting & expense advisory, and whoever else in Financial Ad
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Proposed cost driver analysis | The drivers found and their measured effect, awaiting review | Candidate role Product economics analyst | no (subject to Open question 6) |
-| Cost driver analysis | What drives the product's costs and how much each driver moves them, as reviewed (specification, scenario 1). What a driver is and how it is measured is Open (Open question 4) | Product economics & profit participation (held there); Pricing, budgeting & expense advisory (same domain), to ground advice | no (subject to Open question 6) |
-| The analysis for the team | Open: the graph has Team budget & P&L (Product Team) as the destination; no context-map row carries it (Open question 3) | Open | Open |
+| Cost driver analysis | What drives the product's costs and how much each driver moves them, as reviewed (specification, scenario 1). What a driver is and how it is measured is Open (Open question 4); until it is agreed, the interim method is stated and the analysis is labelled provisional (Financial Advisory 2) | Product economics & profit participation (held there); Pricing, budgeting & expense advisory (same domain), to ground advice | no (subject to Open question 6) |
+| The analysis for the team | The reviewed analysis, carried in the message "team P&L explained" that Product results explanation sends (Financial Advisory 3) | Team budget & P&L (Product Team) | no |
 | Record of the analysis | Open (entry, open question 7) | Open | Open |
 
 ## Preconditions
 
 1. Team books and actuals for the team have been received from Accounting & financial reporting (specification, Background; context maps, row "team books & actuals"). No capability of this journey makes it true.
-2. The product and the period to analyse are stated. In this journey they follow from the team's request for pricing advice (journey map, stage 1); no source says how the period is chosen (Open question 1).
+2. The product is stated; in this journey it follows from the team's request for pricing advice (journey map, stage 1).
+3. A product-level P&L view has been built for the product for a closed period. Made true by Product P&L reporting (`bss:capability/product-p-l-reporting`, its guarantees 1 and 6; Financial Advisory 1).
 
 ## Guarantees
 
-1. The analysis shows what drives the product's costs and how much each driver moves them, and rests on the team books and actuals as the Management Team keeps them. Scenario: "The cost drivers of a product are identified and measured from the books the Management Team keeps".
+1. The analysis shows what drives the product's costs and how much each driver moves them, and rests on the product-level P&L view for a closed period, built from the team books and actuals as the Management Team keeps them. Scenario: "The cost drivers of a product are identified and measured from the books the Management Team keeps".
 2. Once reviewed, the analysis is available to Pricing, budgeting & expense advisory to ground pricing, expense and budget advice. Same scenario; graph edge "use of the cost drivers to ground expense and budget advice".
 3. Nothing is made available as the analysis until the accountable role has reviewed and accepted it. Scenario: "The analysis is reviewed before anyone relies on it". This follows the capability's candidate mode in the graph, not a rule.
 4. The team books and actuals stay as the Management Team keeps them; no finance transaction is recorded by the Business Support Team. Scenario: "Analysing the costs changes nothing in the books".

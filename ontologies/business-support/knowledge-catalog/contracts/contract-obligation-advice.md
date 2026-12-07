@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/contract-obligation-advice
 graph_nodes: [bss:capability/contract-obligation-advice]
-sources: [bss:catalog/capability/contract-obligation-advice, bss:catalog/specification/contract-obligation-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml]
+sources: [bss:catalog/capability/contract-obligation-advice, bss:catalog/specification/contract-obligation-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)"]
 ---
 
 # Contract obligation advice: capability contract

@@ -6,18 +6,33 @@
 #          "Who approves technical standards?"), ontologies/technical/domain-models/context-map.md (section 2,
 #          "Proposals that aren't approved stay advice"; Product Teams row "technical standards"),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason, roles),
-#          mgmt:catalog/contract/standards-publication-and-versioning, pt:catalog/contract/architecture-and-framework-selection
+#          mgmt:catalog/contract/standards-publication-and-versioning, pt:catalog/contract/architecture-and-framework-selection,
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
 # rules: none in a catalog; recorded in the domain and context maps only (see "Rules it depends on" in the entry)
-# Not covered, because undecided: which side publishes the approved text (the stage 6 boundary with Standards);
-# how a team's question reaches Technical standards; when a proposal is shown to teams; what follows a review that
-# finds guidance wrong; guidance on a new version. See Open questions in capabilities/standards-publication-and-guidance.md.
+# Not covered, because undecided: how a team's question reaches Technical standards; when a proposal is shown to
+# teams; what follows a review that finds guidance wrong; guidance on a new version. See Open questions in
+# capabilities/standards-publication-and-guidance.md.
 Feature: Standards publication and guidance
 
   Scenario: An approved standard is given guidance to meet it
     Given Standards has approved a technical standard and it is published
     When guidance to meet the standard is published
     Then the Product Teams have the guidance with the approved standard it helps to meet
+    And the guidance names the testable checks for the standard
     And the guidance adds no requirement to the approved standard
+
+  Scenario: The approved text is published by Standards, not here
+    Given Standards has approved a technical standard
+    When the approved text is to be published
+    Then Standards publishes it
+    And this capability publishes only the guidance to meet it
+
+  Scenario: Advice for a returned proposal is marked "returned" with the reason
+    Given a proposed standard has been shown to the teams as advice
+    When Standards returns the proposal to the Technical Team with reasons
+    Then the advice is marked "returned" with Standards' reason
+    And it is not withdrawn
+    And it binds no team
 
   Scenario: A proposal is shown to teams only as advice
     Given a proposed standard has not been approved by Standards

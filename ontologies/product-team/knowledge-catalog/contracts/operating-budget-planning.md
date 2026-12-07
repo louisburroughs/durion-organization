@@ -17,11 +17,17 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
 ---
 
 # Operating budget planning: capability contract
 
-Promises a Product Team that the cost of a planned hire is set against its operating budget, so the team knows whether the hire fits before the vacancy is opened, and that the vacancy can be opened only on a result of "fits". Written for `pt:journey/member-hiring`, stage 2 ("Check of the hire against the team budget"); the capability's other eight journeys were not examined. The capability sits in **Team budget & P&L** (`pt:subdomain/team-budget-pl`). It is a draft of a candidate capability; all roles named are candidates.
+Promises a Product Team that the cost of a planned hire is set against its operating budget, so the team knows whether the hire fits before the vacancy is opened, and that the vacancy can be opened only on a result of "fits". Written for `pt:journey/member-hiring`, stage 2 ("Check of the hire against the team budget"). Guarantees 7 to 11 were added from the steward survey decisions of 7 December 2026 (Finance 5 to 9 and 11) for setting and revising the budget (`pt:journey/operating-budget-setting`, `pt:journey/budget-revision`); the capability's other journeys were not examined. The capability sits in **Team budget & P&L** (`pt:subdomain/team-budget-pl`). It is a draft of a candidate capability; all roles named are candidates.
 
 ## Inputs
 

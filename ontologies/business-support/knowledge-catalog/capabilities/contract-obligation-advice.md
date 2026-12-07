@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/contract-obligation-advice]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/capability/contract-ending-and-transfer-support, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)"]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/capability/contract-ending-and-transfer-support, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)"]
 ---
 
 # Contract obligation advice
@@ -52,8 +52,6 @@ Settled by a recorded source:
 - **A dispute is not run here.** Disputes and litigation are owned by the Management Team's Disputes & claims; Legal advises and supports the case (domain map, Decisions from review).
 - **A question that becomes a dispute passes whole to Disputes & claims** (Legal 7). This capability stops advising on it; Contract support's work continues only as [dispute case support](dispute-case-support.md).
 - **Advice is always on request** (Legal 6), from a team or from Contract support for its own preparation, and feeds the capability that asked. It is never a fixed step or a precondition; what the contract obliges binds whether or not advice was asked.
-- **What a vendor contract obliges on data return passes to the capability that recovers the data** (Legal 11), when a team vendor's exit is supported.
-
 Not settled; each is an open question:
 
 - The signed contract cannot be found, or its history is incomplete.

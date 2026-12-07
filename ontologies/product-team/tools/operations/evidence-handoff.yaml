@@ -71,8 +71,8 @@ operations:
       approver_role: "pt:role/catalog-steward"
       moment: after_effect
       what_is_approved: "That the package carries each piece's provenance and no research records; never the meaning it supports."
-    open: true
-    open_note: "Whether provenance may name a practitioner is open (contract open question 1)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 4): provenance names a pseudonymous research record; names stay in the restricted research store. An error code for provenance that would name a practitioner is still to be defined."
 
   - id: "pt:operation/evidence-handoff/hand-over-evidence-package"
     purpose: "Hand a recorded evidence package to Catalog stewardship & change control for the catalog to consider."

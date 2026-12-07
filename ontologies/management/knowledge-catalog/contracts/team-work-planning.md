@@ -51,19 +51,20 @@ Promises the Management Team that it has one current work plan, that a draft or 
 ## Preconditions
 
 1. The work to plan is set out: a recorded decision of the team, the recorded outcome of a deadlock, or another source of work the journeys name ("The recorded outcome of a deadlock the team resolved is carried out through the team's plan", Given; `mgmt:journey/mgmt-work-planning-cycle`, trigger; `mgmt:journey/mgmt-own-deadlock`, stage 5 before stage 6).
-2. For approval: a draft or revised plan has been proposed ("A draft plan binds no member until it is approved", Given).
-3. For work that carries out a hiring decision decided after a deadlock: the team itself has reached consensus on it ("Direction on a deadlocked hiring decision is not planned as the team's decision"; made true by `mgmt:capability/consensus-decision-making`; Management domain map, Decisions from review, 5 December 2026).
+2. For approval: a draft or revised plan has been proposed, and the members have approved it by consensus ("A draft plan binds no member until the members approve it by consensus", Given; steward survey decision, Team Management 3).
+3. For work that carries out direction the CEO or the CTO gave after a deadlock on people and hiring, finance or sales: the team itself has reached consensus on it ("An answer that is direction is not planned until the team reaches consensus"; "Direction on a deadlocked hiring decision is not planned as the team's decision"; made true by `mgmt:capability/consensus-decision-making`; Management domain map, Decisions from review, 5 and 7 December 2026).
 
 ## Guarantees
 
-1. An approved plan is the team's current work plan, and progress can be tracked against it ("The recorded outcome of a deadlock the team resolved is carried out through the team's plan"; `mgmt:journey/mgmt-work-planning-cycle`, outcome).
-2. A draft or a revision binds no member until it is approved; the current plan stands ("A draft plan binds no member until it is approved"; graph mode reason, candidate).
-3. The recorded outcome of a deadlock the team resolved by consensus is carried out through the team's current plan (first scenario; `mgmt:journey/mgmt-own-deadlock`, stage 6 and outcome).
-4. Direction from the CEO or the CTO on a hiring decision is not planned as the team's decision: no work to open the vacancy or to hand over a selected candidate is planned until the team itself reaches consensus ("Direction on a deadlocked hiring decision is not planned as the team's decision"; `mgmt:catalog/contract/own-deadlock-handling`, guarantee 6).
+1. A plan the members approved by consensus is the team's current work plan, and progress can be tracked against it ("The recorded outcome of a deadlock the team resolved is carried out through the team's plan"; `mgmt:journey/mgmt-work-planning-cycle`, outcome; steward survey decision, Team Management 3).
+2. A draft or a revision binds no member until the members approve it by consensus; the current plan stands ("A draft plan binds no member until the members approve it by consensus"; graph mode reason, candidate; steward survey decision, Team Management 3).
+3. The recorded outcome of a deadlock the team resolved by consensus is carried out through the team's current plan (first scenario; `mgmt:journey/mgmt-own-deadlock`, stage 6 and outcome). So is a CEO's answer on strategy and product direction or a CTO's answer on technical matters, as it stands, without a further consensus on the matter ("An answer that settles a deadlock is carried out as it stands"; Management domain map, Decisions from review, 7 December 2026).
+4. Direction from the CEO or the CTO on people and hiring, finance or sales is not planned as the team's decision: no work that carries it out, and for a hiring decision no work to open the vacancy or to hand over a selected candidate, is planned until the team itself reaches consensus ("An answer that is direction is not planned until the team reaches consensus"; "Direction on a deadlocked hiring decision is not planned as the team's decision"; `mgmt:catalog/contract/own-deadlock-handling`, guarantee 6).
 5. The plan allocates no responsibility; a need for one is passed to Responsibilities & TMLUs ("The plan allocates no responsibility"; domain map, Project management and Responsibilities & TMLUs).
 6. Planning makes, changes or reopens no decision of the team, and the plan holds no member's position on a deadlocked matter (entry, Exceptions and Personal data; no scenario).
+7. During an investigation of a complaint about a member, the team's work is replanned from the notice that the member's responsibilities need cover for a time; the plan holds no complaint content ("During an open complaint the team plans from a cover notice only"; steward survey decision, Team Management 11).
 
-It promises nothing about an outcome the CEO or the CTO decided on a matter other than hiring (open question 1).
+It promises nothing about which matters fall under which subject (open question 1), or about an outcome on a reserved matter beyond that it needs both the CEO and the CTO.
 
 ## Error behaviour
 
@@ -73,7 +74,7 @@ All codes below are new with this contract, except where marked (exists).
 | --- | --- | --- | --- |
 | A plan is to be drafted and no work to plan is set out | `mgmt.not-ready.team-work-to-plan-not-set-out` | No plan is drafted | Have the decision recorded, or the work set out, then start again |
 | A decision named as the source of work is not in the team's decision record | `mgmt.not-found.team-decision-not-recorded` (exists) | Nothing is planned from it | Check with Team decision recording whether the team has decided the matter |
-| A plan is to bind members and the draft or revision has not been approved | `mgmt.not-ready.team-work-plan-not-approved` | The current plan stands (guarantee 2) | Put the draft to the Management Team work coordinator |
+| A plan is to bind members and the members have not approved the draft or revision by consensus | `mgmt.not-ready.team-work-plan-not-approved` | The current plan stands (guarantee 2) | Put the draft to the members for their consensus |
 | A plan is asked for and the team has no current work plan | `mgmt.not-found.team-work-plan-not-found` | Nothing changes | Have a plan drafted and approved |
 | Work to open a vacancy or hand over a candidate is to be planned on direction from the CEO or the CTO before the team has reached consensus | `mgmt.not-ready.hiring-direction-awaits-team-consensus` | Nothing is planned for it (guarantee 4) | Take the matter back to the team's consensus decision |
 | The team still cannot reach consensus after direction on a hiring decision | `mgmt.undecided.no-consensus-after-direction` (exists) | Nothing is planned for it (guarantee 4) | Stop and raise the open question |

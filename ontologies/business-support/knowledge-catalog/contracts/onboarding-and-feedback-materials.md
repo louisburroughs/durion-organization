@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/onboarding-and-feedback-materials
 graph_nodes: [bss:capability/onboarding-and-feedback-materials]
-sources: [bss:catalog/capability/onboarding-and-feedback-materials, bss:catalog/specification/onboarding-and-feedback-materials, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+sources: [bss:catalog/capability/onboarding-and-feedback-materials, bss:catalog/specification/onboarding-and-feedback-materials, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5)]
 ---
 
 # Onboarding and feedback training and materials: capability contract
@@ -21,7 +21,9 @@ Promises a team training in onboarding new members and in giving each other feed
 | Request for training or materials | That a team wants onboarding or feedback training, or picks up the published materials | Membership & hiring (Product Team). For the Technical and Management Teams: Open, no context-map row (entry, open question 9) | no | when a team is trained; the materials need no request |
 | Published role and pay frameworks | The published roles and base pay rates the materials must match | Talent acquisition (Management Team) | no | always |
 | Materials affected by a change | Which onboarding and feedback materials a changed framework touches | People-practice training & materials (from `bss:capability/role-and-pay-framework-alignment`, same subdomain) | no | when a framework changes |
-| Explanation of a changed employment obligation | What a changed obligation means for the materials | Open: Regulatory & compliance advisory holds it; no context-map row carries it here (entry, open question 2) | no | when an employment obligation changes |
+| Published obligations register | The employment obligations the materials rest on, and changes to them | Compliance (Management Team), read directly (People Enablement 3); no context-map row yet | no | when an employment obligation changes |
+| Explanation of a changed employment obligation | What a changed obligation means for the materials | Regulatory & compliance advisory, on request only; revision does not wait for it (People Enablement 3). No context-map row yet (entry, open question 2) | no | when the trainer asks |
+| Published privacy requirements | What the materials must meet on privacy | Privacy & data protection; the Privacy officer helps when the trainer is unsure (People Enablement 4) | no | at approval of a release, where published |
 | Outside programmes and materials | What training providers offer | Training & coaching providers (external party, through an anti-corruption layer) | no | when an outside programme is used |
 
 ## Outputs

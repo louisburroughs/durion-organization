@@ -6,13 +6,14 @@
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions
 #          "Security, identity & compliance" and "Production operations"),
 #          ontologies/technical/domain-models/journey-map.md (Warning adopters of a faulty packaged innovation, stages 2 to 4),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 3, 4 and 5)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/security-policies-published-once-for-every-team
-# Not covered, because undecided: which subdomain warns when the packaged innovation has become a shared
-# component; faulty delivery or ontology validation tooling; a security-relevant fault; teams not shown in the
-# register; the hand-overs with no context-map row; what the guidance says and whether or by when a team must act.
+# Not covered, because undecided: which capability of Packaging & dissemination corrects or withdraws a faulty
+# packaged innovation outside the maintained reusable set; teams not shown in the register; the hand-overs with
+# no context-map row; what the guidance says and whether or by when a team must act.
 # See Open questions in capabilities/adopter-fault-notification.md.
 Feature: Adopter fault notification
 
@@ -40,3 +41,21 @@ Feature: Adopter fault notification
     Then nothing is required of the team by the warning itself
     And the Technical Team fixes, deploys and runs nothing in the product
     And what binds the team comes only from an approved standard or a Business Support security or privacy policy
+
+  Scenario: A packaged innovation taken into the maintained reusable set is not warned about here
+    Given a packaged innovation has been taken into the maintained reusable set
+    When a fault in it is confirmed
+    Then no warning about it is drafted in adopter fault notification
+    And Reusable frameworks & components warns its adopters and corrects or withdraws it
+
+  Scenario: A fault in other Technical Team tooling goes to the subdomain that supplied it
+    Given a fault is found in Technical Team tooling that is not a packaged innovation
+    When a warning to its adopters is asked for here
+    Then no warning is drafted in adopter fault notification
+    And the fault goes to the subdomain that supplied the tooling, which warns its adopters using the one register
+
+  Scenario: A security-relevant finding goes once to Vulnerability tracking
+    Given a confirmed fault in a packaged innovation is security-relevant
+    When the adopters are warned
+    Then the security-relevant finding is sent once to Business Support's Vulnerability tracking, which tells the owning team
+    And the warning to adopters covers everything else and does not repeat the security notice

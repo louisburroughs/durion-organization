@@ -18,10 +18,9 @@ Promises a team that asks for it a person who facilitates its discussion so that
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for consensus facilitation | That a team wants help reaching consensus on a decision | The team's Consensus decisions & escalation (Product Team), `pt:role/consensus-facilitator` (candidate); no context-map row carries it (open question 1). Routing through Service catalog & service levels is recorded for coaching and conflict coaching, not for facilitation by name (open question 2) | no. What intake may record of it is open (open question 6) | always |
+| Request for consensus facilitation | That a team wants help reaching consensus on a decision. Any member may ask alone (steward survey, Coaching & Advice 3) | The team's own request operation in its Consensus decisions & escalation (Product Team: `pt:capability/facilitation-and-mediation-requests`), made by a person (AI may only draft it), reaching Business Support through Service request intake as a catalog service (steward survey, Coaching & Advice 4). The context-map rows are not yet recorded (open question 1) | no. What intake may record of it is open (open question 6) | always |
 | The matter to decide | The question the team must decide collectively, as the team words it | The team's Consensus decisions & escalation; it stays the team's | depends on the matter | always |
 | What the team says in the discussion | What members say, their positions and their proposals | The team's members; it stays in the engagement, in Consensus facilitation & escalation support | yes | always |
-| That the matter is a hiring decision | That the decision is one to open a vacancy or to select a candidate | The team's Consensus decisions & escalation | no | when the facilitation follows a failed hiring consensus |
 
 ## Outputs
 
@@ -29,13 +28,14 @@ Promises a team that asks for it a person who facilitates its discussion so that
 | --- | --- | --- | --- |
 | The facilitated discussion | The facilitation itself | The team that asked | no |
 | Agenda and summary of the options | What the Consensus facilitator prepared for the discussion, with the help of AI | The team that asked; held in Consensus facilitation & escalation support | Open: whether it draws on what the team said (open question 5) |
-| That a facilitated discussion took place | A fact about the engagement, never anything said | The team that asked; held in Consensus facilitation & escalation support; on escalation it is one of the steps already taken (`bss:capability/escalation-process-history`). Open: whether the outcome may be noted with it (open question 4) | yes: it is about a named team's members |
+| That a facilitated discussion took place | A fact about the engagement, never anything said and never whether the team reached consensus (steward survey, Coaching & Advice 2) | The team that asked; held in Consensus facilitation & escalation support; on escalation it is one of the steps already taken (`bss:capability/escalation-process-history`) | yes: it is about a named team's members |
+| That the help has ended | That Business Support's help with the request has ended, so that the team's record of the request closes (steward survey, Coaching & Advice 4) | The team's Consensus decisions & escalation, through Service request intake | no |
 
 The team's decision is **not** an output of this capability. It is the team's, reached and recorded in the team (`pt:capability/consensus-decision-making`).
 
 ## Preconditions
 
-1. A team has asked for help reaching consensus on a decision (scenario "A team that asks is facilitated and reaches its own consensus decision"; entry, "Starts when"). Open for a newly formed team: whether it asks or is offered facilitation (open question 3).
+1. A team, or any one of its members, has asked for help reaching consensus on a decision (scenarios "A team that asks is facilitated and reaches its own consensus decision" and "Any member may ask alone"; steward survey, Coaching & Advice 3). A newly formed team is offered facilitation at start-up and accepts it by asking (scenario "A new team is offered facilitation and accepts it by asking"; steward survey, Coaching & Advice 4). That the team's members have their first TMLUs is not a precondition (steward survey, Coaching & Advice 5).
 2. The matter is one the team must decide collectively (`pt:catalog/contract/consensus-decision-making`; `mgmt:catalog/contract/common-consensus-decision-making`, precondition 1). A disagreement between people is handled in Conflict coaching & advice (entry, Exceptions).
 
 ## Guarantees

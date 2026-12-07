@@ -55,19 +55,19 @@ operations:
       - fact: "The method for the mandatory change"
         from: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
-        required: open
-        note: "No context-map row carries it to a Product Team; whether it binds is undecided."
+        required: conditional
+        note: "An optional input the team may use (Product Development 3); no context-map row carries it to a Product Team."
       - fact: "The tooling for the mandatory change"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
-        required: open
-        note: "The row lands in DevOps; whether the team must use it is undecided."
+        required: conditional
+        note: "An optional input the team may use (Product Development 3); the row lands in DevOps."
     outputs:
       - fact: "The built change, awaiting approval"
         to: "pt:role/product-engineer"
         personal_data: false
-    preconditions: [1, 2, 4]
-    guarantees: [2, 3, 4, 6]
+    preconditions: [1, 2, 4, 6]
+    guarantees: [2, 3, 4, 6, 8, 9]
     errors:
       - "pt.not-found.planned-work-not-found"
       - "pt.not-ready.work-plan-not-approved"
@@ -75,8 +75,7 @@ operations:
       - "mgmt.not-ready.mandatory-change-not-declared"
       - "pt.declined.choice-departs-from-approved-standard"
       - "pt.undecided.approved-standards-not-written"
-      - "tech.undecided.migration-method-binding-on-teams"
-      - "tech.undecided.mandatory-change-tooling-use-binding"
+      - "pt.not-ready.design-held-for-accessibility-barrier"
       - "mgmt.undecided.mandatory-change-method-and-tooling-route"
     permission: "pt:permission/feature-implementation/propose-feature-change"
     callers:
@@ -90,7 +89,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built change, before it stands and is passed on as a release."
     open: true
-    open_note: "Contract open questions 1 and 2: whether the method and tooling bind the team, and how they reach Product engineering."
+    open_note: "Contract open question 2: how the method and tooling reach Product engineering. Whether they bind was settled 7 December 2026 (Product Development 3: optional inputs)."
 
   - id: "pt:operation/feature-implementation/approve-feature-change"
     purpose: "Approve a built change, so that it stands and is passed to DevOps as a release."
@@ -112,15 +111,21 @@ operations:
         personal_data: false
         required: always
         note: ""
+      - fact: "The test result"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "From Automated testing; the change passes to DevOps only once its tests pass (Product Development 7)."
     outputs:
       - fact: "A release"
         to: "pt:subdomain/devops"
         personal_data: false
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2, 3, 5]
     guarantees: [1, 5]
     errors:
       - "pt.not-found.feature-change-not-found"
       - "pt.not-ready.feature-change-not-approved"
+      - "pt.declined.change-failed-automated-tests"
       - "pt.not-permitted.deployment-sits-in-devops"
     permission: "pt:permission/feature-implementation/approve-feature-change"
     callers:

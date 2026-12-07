@@ -27,7 +27,7 @@ sources:
 
 # Pipeline tooling provision: capability contract
 
-Promises the Product Teams that a release of pipeline tooling and its practice is built and tested only in a tools-development sandbox, is available to them only once a person has approved it, and is theirs to take up and run in their own pipelines by their own choice; it runs no team's pipeline, deploys nothing and records no recommendation. Written for `tech:journey/pipeline-tooling-development`, stage 3. The name "release of pipeline tooling" and the grouping of inputs and outputs are *Proposed*.
+Promises the Product Teams that a release of pipeline tooling and its practice is built and tested only in a tools-development sandbox, carries a Semantic Versioning version number, is available to them directly on the row "pipeline tooling, CI checks" only once a Pipeline tooling engineer other than its builder has approved it, and is theirs to take up and run in their own pipelines by their own choice; it runs no team's pipeline, deploys nothing and records no recommendation. Written for `tech:journey/pipeline-tooling-development`, stage 3. The name "release of pipeline tooling" and the grouping of inputs and outputs are *Proposed*.
 
 ## Inputs
 
@@ -37,15 +37,14 @@ Promises the Product Teams that a release of pipeline tooling and its practice i
 | The ready sandbox | A tools-development sandbox set up and kept separate from production for building and testing the tooling | Tools-development sandboxes (Sandbox provisioning, precondition 1 "the development of a tool", guarantee 1; Non-production isolation, guarantees 1 and 2); Sandbox steward. Open: no context-map row to this subdomain (entry, open question 2) | no | always |
 | Checks or automation to host | Ontology checks, the tool-catalog refresh, standards checks or automation to be carried in the pipeline tooling | Ontology quality & validation tooling, MCP tool generation, Technical standards, Automation & agent tooling (context-map rows into CI/CD practices & pipeline tooling) | no | when the release carries them |
 | Contract and documentation steps; deployment-monitoring hooks | Steps and hooks for the pipeline templates | API contract steward; Observability tooling engineer (graph contributing roles; same domain, shared model) | no | when the release carries them |
-| The approval or the decline of a drafted release | Whether the drafted release may be made available | Pipeline tooling engineer (graph mode reason, "a role approves each release"; which role is open, entry open question 3) | no | always, before a release is made available |
+| The approval or the decline of a drafted release | Whether the drafted release may be made available | A Pipeline tooling engineer other than the one who built the release (decision, Delivery Practices & Tooling 4) | no | always, before a release is made available |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted release, awaiting approval | Pipeline tooling and the practice it carries out, built and tested in a sandbox, not yet available to any team | Pipeline tooling engineer | no |
-| The release of pipeline tooling | An approved release of the tooling and its practice, for a team to take into the pipeline it runs itself | Product Teams' DevOps (row "pipeline tooling, CI checks"; cross-domain contract). Open: whether it goes to the teams directly or only once packaged (entry, open question 1) | no |
-| The release for validation and packaging | The same release, for validation beyond the originating team and for packaging and documentation | Open: Generalization & validation and Packaging & dissemination; no context-map row (entry, open question 2) | no |
+| The release of pipeline tooling | An approved release of the tooling and its practice, with its Semantic Versioning version number, for a team to take into the pipeline it runs itself | Product Teams' DevOps, directly, on the row "pipeline tooling, CI checks" (cross-domain contract; decision, Delivery Practices & Tooling 4) | no |
 | That a drafted release was declined | That the draft does not stand | Pipeline tooling engineer | no |
 
 ## Preconditions
@@ -53,7 +52,7 @@ Promises the Product Teams that a release of pipeline tooling and its practice i
 1. A need or a better practice to build for has been named ("Pipeline tooling is built and tested only in a tools-development sandbox", Given; journey trigger). How it reaches this subdomain is open (`tech.undecided.pipeline-tooling-route-not-agreed`).
 2. A tools-development sandbox is ready for building and testing the tooling and is kept separate from production (same scenario; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, points 1 and 2; Sandbox provisioning, guarantee 1; Non-production isolation, guarantees 1 and 2).
 3. For approving or declining: a release has been drafted and tested in that sandbox ("Tooling drafted with AI help reaches no team until a person approves it", Given).
-4. For making a release available: a person holding the approving role has approved it ("An approved release of pipeline tooling is available to every Product Team", second Given). Rests on the candidate mode; which role is open (entry, open question 3).
+4. For making a release available: a Pipeline tooling engineer other than the one who built it has approved it, and it carries a Semantic Versioning version number ("An approved release of pipeline tooling is available to every Product Team", second Given; scenario "A release is approved by a Pipeline tooling engineer other than its builder"; decision, Delivery Practices & Tooling 4).
 
 ## Guarantees
 

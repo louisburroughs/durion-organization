@@ -18,11 +18,12 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
 ---
 
 # Regulatory requirements translation: capability contract
 
-Promises Standards publication and versioning, and through it every team, that a regulatory requirement Compliance hands to Standards is either turned into a working standard that meets it or found to be met by existing approved standards, and that nothing reaches publication as a working standard until the accountable role has approved it. It states no law and does not change the obligation.
+Promises Standards publication and versioning, and through it every team, that a regulatory requirement Compliance hands to Standards is either turned into a working standard that meets it or found to be met by existing approved standards, and that nothing reaches publication as a working standard until the Management Team has approved it by consensus with the CTO's agreement (decisions-steward-survey.md, Shared Operations 1). It states no law and does not change the obligation.
 
 ## Inputs
 

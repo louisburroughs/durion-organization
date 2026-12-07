@@ -17,6 +17,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
 ---
 
 # Transfer candidate availability: capability contract

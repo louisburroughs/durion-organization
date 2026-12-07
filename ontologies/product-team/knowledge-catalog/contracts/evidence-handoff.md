@@ -16,6 +16,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/04-practitioner-research.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
 ---
 
 # Evidence handoff: capability contract
@@ -27,15 +29,15 @@ Promises Catalog stewardship & change control that the evidence it receives from
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A held RAG source | A source accepted as evidence, with its provenance and licence | RAG source curation (`pt:catalog/contract/rag-source-curation`, output "Evidence for the catalog") | no | when the evidence is a reference source |
-| Research findings | Findings from practitioner interviews and observation, recorded as evidence (guide 4, *Established*: "attributed evidence") | Practitioner interviews and observation, in this subdomain | open (open question 1) | when the evidence comes from practitioner research |
+| Research findings | Findings from practitioner interviews and observation, recorded as evidence (guide 4, *Established*: "attributed evidence") | Practitioner interviews and observation, in this subdomain | no name: attributed to a pseudonymous research record (Product Ontology 4) | when the evidence comes from practitioner research |
 | What the evidence is for | The rule, term or gap the evidence bears on (journey stage 14: "unsupported rules") | Domain modeler (journey stage 14); or the proposal received in `pt:journey/meaning-approval` | no | always |
-| Provenance | Where each piece of evidence came from (RAG source, interview, decision; guide 6) | Practitioner researcher | open (open question 1) | always |
+| Provenance | Where each piece of evidence came from (RAG source, interview, decision; guide 6); for practitioner evidence, a pseudonymous research record in the RAG | Practitioner researcher | no name (Product Ontology 4) | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The evidence package | The gathered evidence, each piece with its provenance, linked to what it is for | Catalog stewardship & change control (row "evidence"); Catalog steward | open (open question 1) |
+| The evidence package | The gathered evidence, each piece with its provenance, linked to what it is for | Catalog stewardship & change control (row "evidence"); Catalog steward | no name (Product Ontology 4) |
 | The review afterwards | That the Catalog steward has reviewed the handoff, and when | Knowledge acquisition & practitioner research; Practitioner researcher | no |
 
 ## Preconditions

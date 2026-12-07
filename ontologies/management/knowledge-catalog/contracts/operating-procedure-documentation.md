@@ -14,6 +14,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - CLAUDE.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
 ---
 
 # Operating procedure documentation: capability contract
@@ -102,6 +104,6 @@ The `requires` edges to Disclosure policy and TMLU procedure stewardship (the ot
 ## Open questions
 
 1. Who the named owner is, and whether the owner's approval and the catalog steward's approval are one act (entry, open questions 1 and 2). Preconditions 3 and 4 cannot be met until then.
-2. Whether taking in a change need belongs here (entry, open question 3). The contract lists it as an input and a *Proposed* output only.
+2. Settled on 7 December 2026 (Strategy & Governance 3): taking in a change need belongs to the capability that sets the rule; a need raised here is passed on (guarantee 7). Stage 1 of the journey still uses this capability.
 3. The graph relates the capability to the Technical Team's Ontology engineering methods and to Standards; no context-map row from the Technical Team carries modelling and cataloguing methods to Governance by that name. Needs agreement from `tech-knowledge-engineering` and `mgmt-shared-operations`.
 4. Guarantee 5 has no scenario.
