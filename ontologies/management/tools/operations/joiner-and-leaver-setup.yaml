@@ -193,7 +193,8 @@ operations:
         personal_data: false
     preconditions: []
     guarantees: [6]
-    errors: []
+    errors:
+      - "mgmt.not-ready.no-leaver-signal"
     permission: "mgmt:permission/joiner-and-leaver-setup/request-leaver-access-revocation"
     callers:
       roles:

@@ -16,6 +16,8 @@ sources:
   - mgmt:catalog/capability/regulatory-filings-and-inspections
   - mgmt:catalog/capability/tax-assessment-handling
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations other 19)
 ---
 
 # Statutory financial filing
@@ -103,9 +105,10 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 2. How the outside filing service is engaged and instructed, and whether it is the same firm as the outside tax firm of [Tax return preparation](tax-return-preparation.md). No context-map row links such a service to Tax & statutory filings, and `mgmt:journey/tax-and-statutory-filing-cycle` records that the use of an outside preparer is not decided, while the graph records `provider: third-party`.
 3. The context map connects only Tax authorities to Tax & statutory filings. A statutory financial filing due to another authority (for example the place of incorporation) has no external-party row.
 4. Who signs a filing for the corporation, and whether anyone beyond the Financial controller approves it (the CEO is named at the sign-off stage of the filing cycle).
-5. Whether year-end payroll returns sit here or in Payroll & benefits (gap in `mgmt:journey/year-end-payroll-reporting`, stage 3).
-6. Whether registering with a tax authority in a new place is this capability, or a capability not yet named (gap in `mgmt:journey/tax-obligation-in-new-jurisdiction`, stage 3).
-7. Whether a filing that draws on the annual statements must wait for the audit report and the board's approval of the statements (gap in `mgmt:journey/annual-financial-statements-and-audit`, stage 4).
+5. **Settled (Finance & Investor Relations 12, 7 December 2026):** year-end payroll returns stay in Payroll & benefits.
+6. **Settled (Finance & Investor Relations 12):** registering with a tax authority is this capability; the capability covers every statutory financial filing to the authority it is due to.
+7. **Settled (Finance & Investor Relations 12):** a filing that needs final figures requires board-approved statements from Financial statement preparation. Which filings need final figures is not stated.
 8. Whether a filing names persons, and which safeguards then apply.
 9. What follows when a filing is late, rejected or questioned, and where the line lies between a routine question on a filing and an inquiry that Compliance leads (the same line is open in [Tax assessment handling](tax-assessment-handling.md), open question 2).
-10. Whether a fee or amount due with a filing is paid through Capital planning's payment run, as tax is in the filing cycle's stage 5.
+10. Whether a fee or amount due with a filing is paid through Capital planning's payment run, as tax is in the filing cycle's stage 5. Settled for every payment due, tax included: it comes through Payables (Finance & Investor Relations 4).
+11. Point 9 also bears on the line between routine notices and inquiries, which is set in Compliance (Finance & Investor Relations other 19); the line itself is not recorded yet.

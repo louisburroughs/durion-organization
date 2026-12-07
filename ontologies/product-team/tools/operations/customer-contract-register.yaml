@@ -256,6 +256,44 @@ operations:
     open: true
     open_note: "No retention period is written and no row carries the schedule or a hold notice (contract open question 3)."
 
+  - id: "pt:operation/customer-contract-register/hand-over-chargeback-evidence"
+    purpose: "Supply evidence for a card chargeback from the confirmed register entries, for central billing's response through the billing provider."
+    kind: command
+    when_to_use: >-
+      Use it when Revenue collection & billing operations asks for evidence on a chargeback (stage 2 of the card chargeback journey; steward survey, Go-to-Market 16).
+    when_not_to_use: >-
+      Never draw evidence from a proposed entry that is not confirmed.
+      It refers nothing to Disputes & claims and decides nothing about the chargeback; Customer dispute referral never refers a chargeback.
+    inputs:
+      - fact: "A request for chargeback evidence"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it (contract open question 7)."
+    outputs:
+      - fact: "Chargeback evidence"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 7]
+    errors:
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.not-ready.register-entry-not-confirmed"
+      - "pt.undecided.chargeback-evidence-handover-not-agreed"
+    permission: "pt:permission/customer-contract-register/hand-over-chargeback-evidence"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/account-executive"
+      moment: before_effect
+      what_is_approved: "The evidence drawn from the register, before it leaves the team."
+    open: true
+    open_note: "Decided as a step of Sales & customer contracts (Go-to-Market 16); no context-map row carries the request or the evidence (contract open question 7), and the role that supplies it is a parked role question."
+
 events:
   - id: "pt:event/customer-contract-register/promised-service-levels"
     direction: emits

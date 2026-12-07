@@ -75,7 +75,7 @@ operations:
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 6]
     errors:
       - "mgmt.not-ready.no-leaver-signal"
       - "mgmt.not-found.asset-not-in-register"
@@ -116,7 +116,7 @@ operations:
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 7]
     errors:
       - "mgmt.not-ready.no-leaver-signal"
       - "mgmt.not-found.asset-not-in-register"

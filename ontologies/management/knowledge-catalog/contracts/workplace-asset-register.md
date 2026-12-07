@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 18)
 ---
 
 # Workplace asset register: capability contract
@@ -50,6 +52,8 @@ Promises whoever recovers a departing employee's technology that the register te
 3. Company software whose release from the person is reported is shown as no longer held by that person ("Released company software is no longer recorded as held by the person who left").
 4. The register changes only on what is reported: a device with no reported recovery stays shown as held by the person ("The register changes only on what is reported"; graph mode reason, candidate).
 5. The register recovers no device, closes no account and removes no access (same scenario; entry, Where it sits).
+6. A device's return is shown on the confirmation of the role holder who received it alone; no further agreement is asked (Shared Operations other 18; "A returned device is shown on the role holder's confirmation alone").
+7. Company software is shown as released only once the legal hold check has cleared, since no licence is released before then (Shared Operations 14).
 
 ## Error behaviour
 

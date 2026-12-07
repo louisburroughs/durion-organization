@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/capability/well-being-programmes
   - mgmt:catalog/capability/exit-feedback-collection
   - mgmt:catalog/capability/pay-and-reward-decisions
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17)
 ---
 
 # Engagement measurement
@@ -59,9 +60,14 @@ Settled by a recorded statement:
 
 - What one person answered or showed stays inside Human Resources: "Personal data stays inside this domain" (Management domain map). Outside Human Resources, people-risk signals are aggregate only, "never individual data" (domain map, Organizational well-being; context map, Organizational well-being to Enterprise risk).
 
+Settled by a recorded decision (steward survey Human Resources 17):
+
+- Engagement signals come from anonymous surveys and are shared in aggregate only, Talent retention included.
+- Patterns from coaching arrive only after a privacy check.
+- Benefits advisers receive aggregates only.
+
 Not settled; each is an open question:
 
-- How engagement is measured while individual data stays inside the domain (gap in `mgmt:journey/engagement-and-retention-review`, stage 1).
 - A group is so small that an aggregate would still point to one person.
 - A person does not answer. Nothing says a person must take part or may be asked again.
 - A signal holds a complaint about conduct or pay, which is received in Employment & separation (domain map), or a health and safety report.
@@ -95,11 +101,11 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. How engagement is measured while individual data stays inside the domain: what is asked or observed, of whom, how often, and whether answers are tied to a person at all. Recorded as a gap in `mgmt:journey/engagement-and-retention-review`, stage 1, and in the Management glossary ("Engagement signals"). For the steward: the specification has no scenario for the gathering itself until this is decided.
+1. Partly closed (steward survey Human Resources 17): engagement is measured by anonymous surveys, so answers are not tied to a person. What is asked, of whom and how often is not recorded.
 2. The "set privacy limits" the AI works within, and what the accountable role reviews afterwards. Not recorded; the capability's mode rests on them. Needs agreement from `bss-data-management-security` (privacy policies sit in Business Support).
 3. What an engagement signal is in kind. The sources name as signals, or feed into them: exit feedback in aggregate ([Exit feedback collection](exit-feedback-collection.md)), take-up of well-being programmes in aggregate ([Well-being programmes](well-being-programmes.md) contract, Outputs), and, in `mgmt:journey/benefits-programme-renewal`, "take-up and employee signals" about the benefit plans. Whether themes from employees' HR enquiries count is open in that entry too.
 4. The level of aggregation, and what happens for a small group. The same gap is recorded for well-being take-up, exit feedback and health and safety trends.
-5. What Talent retention receives. The context-map row carries "engagement signals" both ways; the pay and reward decisions contract takes them "in aggregate". Whether Talent retention, inside Human Resources, may see anything that is not aggregate is not recorded.
+5. **Closed** (steward survey Human Resources 17): Talent retention receives aggregates only.
 6. What Talent retention sends back, the other way of the same row, besides exit feedback.
 7. Whether a person may decline to take part, and whether a person is asked again.
 8. What happens when a signal holds a complaint or a health and safety report: whether and how it passes to employee relations in Employment & separation or to workplace health and safety, and whether the person is told.

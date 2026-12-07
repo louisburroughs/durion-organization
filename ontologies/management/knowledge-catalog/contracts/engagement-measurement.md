@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17)
 ---
 
 # Engagement measurement: capability contract
@@ -29,7 +30,8 @@ Promises Talent retention and the work inside Organizational well-being that use
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | What calls for the measuring | That a benefits plan comes up for renewal or the people strategy calls for a change; an engagement survey or review point; a rise in departures; a well-being programme to be designed or reviewed | Well-being and safety coordinator (Organizational well-being); Reward and retention specialist (Talent retention) | no | always. Open: whether measuring also runs on a schedule of its own |
-| What people answer or show | What a person says or shows about their engagement. Open: what is asked or observed, and whether it is tied to a person (entry, open question 1) | The workforce; held in Organizational well-being | yes. Open, as in the cell to the left | Open |
+| Anonymous survey answers | What people answer in an anonymous survey, not tied to a person (steward survey Human Resources 17). Open: what is asked, of whom and how often (entry, open question 1) | The workforce; held in Organizational well-being | no, being anonymous | when a survey is run |
+| Patterns from coaching | Patterns, after a privacy check (steward survey Human Resources 17) | Conflict coaching & advice (Business Support); no context-map row names it | no | when available |
 | Exit feedback as an engagement signal | The reasons people gave for leaving, in aggregate | Exit feedback collection (Talent retention) | no, once aggregate | when exit feedback has been passed on (exit feedback contract, guarantee 4) |
 | Take-up and effect of well-being programmes | Facts in aggregate about how a programme or support is used | Well-being programmes (Organizational well-being) | no | when a programme is reviewed (`mgmt:journey/well-being-programme-cycle`, stage 5) |
 | Take-up of the benefit plans on offer | Facts in aggregate about how the plans are used. Open: whether this is an engagement signal or a separate input to benefits programme design (entry, open question 10) | Benefits administration (Payroll & benefits) | no | Open |

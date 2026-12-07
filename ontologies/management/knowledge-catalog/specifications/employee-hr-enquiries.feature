@@ -6,7 +6,8 @@
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: employee relations;
 #          a team member's long absence),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/long-absence stage 1;
-#          mgmt:journey/employee-hr-enquiry; mgmt:journey/wage-complaint stage 1)
+#          mgmt:journey/employee-hr-enquiry; mgmt:journey/wage-complaint stage 1),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay, mgmt:catalog/policy/obligations-published-once-for-every-domain
 # Not covered, because undecided: what makes a question sensitive or disputed; the limits the AI agent
 # answers within; a question about another person or from someone who is not the employee concerned;
@@ -26,6 +27,12 @@ Feature: Employee HR enquiries
     When the question is received
     Then the question is passed to a person in Human Resources
     And the AI agent does not settle it
+
+  Scenario: A health or leave enquiry goes to a person first
+    Given an employee asks a question about their health or their leave
+    When the question is received
+    Then the question is passed to a person in Human Resources first
+    And the AI agent does not answer it on its own
 
   Scenario: A question that records and published rules do not answer goes to a person
     Given an employee asks a question about their pay, benefits, leave or employment

@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [pt:capability/customer-contract-register]
 sources:
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 16)
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; Decisions from review)
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -48,6 +49,8 @@ The signed contract is in the register with what it obliges the team to do and t
 
 Settled by a recorded rule or decision:
 
+- **Chargeback evidence.** At stage 2 of `mgmt:journey/card-chargeback`, evidence is supplied by an evidence-supply step in Sales & customer contracts, drawn from this register; Customer dispute referral still never refers a chargeback (steward survey, Go-to-Market 16). Written as an operation of this capability; whether it becomes its own capability is for the graph.
+
 - A contract that is not signed is not entered: a draft, agreed terms and a contract returned with reasons bind nobody ([contract signature rule](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md); [Above-limit contract signature contract](../../../management/knowledge-catalog/contracts/above-limit-contract-signature.md), guarantee 4).
 - An extracted entry that the Account executive has not confirmed is not the register's entry (graph mode reason; candidate).
 - Disposal of a contract record under a legal hold is suspended; the team, as holder, carries the hold out ([retention and legal-hold rule](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)).
@@ -69,6 +72,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `bss:journey/contract-request-to-signature`, stage 8, "Filing of the signed contract".
+- `mgmt:journey/card-chargeback`, stage 2, "Gathering of evidence from the Product Team" (Go-to-Market 16; not yet in the graph).
 - Product Team journey map, among others: *Winning a customer* (stage 6); *Self-service sign-up to an active subscription* (stage 4); *Amending a customer contract for renewal or expansion* (stage 4); *Getting an above-limit contract signed* (stage 4); reading of the promised service levels by SRE and by plan design; checks against the contract for service credits, disputes, support cases, account reviews, off-boarding, product transfer and product retirement.
 
 ## Specification

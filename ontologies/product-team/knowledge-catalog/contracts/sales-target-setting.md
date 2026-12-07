@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
 ---
 
 # Sales target setting: capability contract
@@ -40,7 +41,6 @@ Promises the team, and the roles that forecast and measure against its targets, 
 | --- | --- | --- | --- |
 | The draft of the sales targets | Targets and their measures, marked as a draft | The team, through Consensus decisions & escalation | no, as *Proposed* (no named customer); Open (open question 6) |
 | The team's sales targets | The targets and measures the team agreed | Pricing & subscriptions (`pt:capability/revenue-expectation-forecasting`) and Business analytics (`pt:capability/commercial-results-reporting`, `pt:capability/channel-performance-analysis`), same domain | as above |
-| The team's sales targets, for the budget | The same | Team budget & P&L (graph edge; Team finance steward). Open: no context-map row carries it (open question 4) | as above |
 
 ## Preconditions
 
@@ -54,8 +54,9 @@ Promises the team, and the roles that forecast and measure against its targets, 
 3. Without consensus the draft stays a draft; no vote or tie-breaker makes it the team's targets ("Without consensus there are no agreed sales targets").
 4. The targets are the team's own: Business Support supplies the method and help in applying it and sets no target ("The team sets its own targets with Business Support's method"; `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`).
 5. Scenarios and measures modelled by AI enter the draft only as the Account executive chooses them, and none is a target until the team has agreed it ("Scenarios modelled by AI are not targets"; graph, mode reason, candidate).
+6. Agreed sales targets stay inside Go-to-Market: they reach Team budget & P&L only as Revenue expectation forecasting's single revenue expectation, over the existing row from Pricing & subscriptions, and are never sent there directly ("Agreed targets reach the budget only through the revenue expectation"; steward survey, Business Support table, Marketing & Analytics Enablement other 18, answered by `pt-go-to-market`).
 
-It promises nothing about the period, the measures, how agreed targets are changed, how they reach the budget, or targets for a named customer (open questions 1 to 6).
+It promises nothing about the period, the measures, how agreed targets are changed, or targets for a named customer (open questions 1 to 3, 5 and 6).
 
 ## Error behaviour
 
@@ -72,7 +73,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The period the targets cover must be known and no rule sets it | `pt.undecided.commercial-goal-period-undefined` (*new*) | Open | Stop and raise the open question (open question 1) |
 | It must be known what the measures are, or whether they must use common metric definitions | `pt.undecided.goal-measure-definitions-undefined` (*new*) | No measure is given as required on an assumed definition | Stop and raise the open question (open question 2) |
 | Agreed targets are to be changed | `pt.undecided.decision-revisiting` | The agreed targets stay as they are | Stop and raise the open question (open question 3) |
-| The agreed targets are to pass to Team budget & P&L | `pt.undecided.sales-targets-handover-to-budget-not-agreed` (*new*) | Nothing crosses on an unrecorded link | Stop and raise the open question (open question 4) |
+| The agreed targets are to be sent to Team budget & P&L directly | `pt.not-permitted.sales-targets-sent-to-budget-directly` (new with the steward-survey decisions; replaces the undecided hand-over code) | Nothing is sent (guarantee 6) | Take the targets into Revenue expectation forecasting, whose revenue expectation goes to the budget |
 | A target is to be set for a named customer | `pt.undecided.sales-targets-by-named-customer` (*new*) | No target names a customer | Stop and raise the open question (open question 6) |
 
 ## Rules enforced
@@ -99,14 +100,14 @@ Not reported: edges to the stage 4 referrals (conditional on a question arising)
 - Specification: [`../specifications/sales-target-setting.feature`](../specifications/sales-target-setting.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`marketing-and-analytics-methods-and-training-only`](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)
 - Decisions: none recorded for this capability.
-- Cross-domain contracts it relies on: none written. No context-map row carries the targets to Team budget & P&L or the draft to Consensus decisions & escalation (reported in the notes). The revenue expectation's own use of the targets is in [`revenue-expectation-forecasting.md`](revenue-expectation-forecasting.md).
+- Cross-domain contracts it relies on: none written. No context-map row carries the draft to Consensus decisions & escalation (reported in the notes); the targets do not go to Team budget & P&L (guarantee 6). The revenue expectation's own use of the targets is in [`revenue-expectation-forecasting.md`](revenue-expectation-forecasting.md).
 
 ## Open questions
 
 1. The period targets are set for, and how often.
 2. What the measures are and whether they must use common metric definitions. Needs agreement from `bss-marketing-analytics-enablement`.
 3. Whether and how agreed targets are changed.
-4. How the targets reach Team budget & P&L: directly (a new context-map row) or only through revenue expectations. Needs agreement from `pt-finance`.
+4. Settled (Marketing & Analytics Enablement other 18): only through the revenue expectation; no new row. The graph's edge to Team budget & P&L ("use of the targets in the budget and forecast") is to be reworded.
 5. Whether the revenue expectation must use the targets.
 6. Whether targets may name a customer. Needs agreement from `bss-data-management-security`.
 7. Which role drafts the targets at stage 3 of `bss:journey/method-application-help` (parked as a role question).

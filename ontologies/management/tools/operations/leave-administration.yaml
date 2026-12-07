@@ -175,7 +175,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether unused leave is paid, carried or lost, and by when, is open (contract open question 1); so is which capability settles final pay after a resignation (contract open question 2)."
+    open_note: "Whether unused leave is paid, carried or lost, and by when, is open (contract open question 1). Final pay is handed over by Offboarding for every leaver (steward survey Human Resources 2)."
 
   - id: "mgmt:operation/leave-administration/record-long-absence"
     purpose: "Record that an employee is on a long absence, and the return, so that the leave is administered."
@@ -204,18 +204,22 @@ operations:
       - fact: "What the leave means for pay and benefits"
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: true
-      - fact: "Notice of an absence to the member's team"
+      - fact: "Notice of a long absence and of the return to the member's team"
         to: "open"
         personal_data: true
+      - fact: "A request for an accommodation on return"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+      - fact: "That the person has not returned from a long absence"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 4, 5]
+    guarantees: [1, 4, 5, 7, 9]
     errors:
       - "mgmt.not-found.employee-record-not-opened"
       - "mgmt.not-ready.work-location-not-recorded"
       - "mgmt.not-ready.leave-rules-not-published-for-work-location"
       - "mgmt.undecided.long-absence-not-defined"
-      - "mgmt.undecided.absence-notice-to-team"
-      - "mgmt.undecided.no-return-from-long-absence"
     permission: "mgmt:permission/leave-administration/record-long-absence"
     callers:
       roles:
@@ -223,7 +227,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What makes an absence long, what the member's team is told and by which message, and what follows when the person does not return are open (entry open questions 6 and 7; contract error behaviour). The graph's secondary mode has a person handle each long absence."
+    open_note: "The team is told the fact only at the start and at return, an accommodation goes to Organizational well-being, and a non-return is recorded in Employment & separation (steward survey Human Resources 16). The notice goes to one of four teams' Responsibilities & TMLUs, which no context-map row names, so its destination stays open; what makes an absence long is open (entry open question 7). The graph's secondary mode has a person handle each long absence."
 
 open_questions:
   - "Everything that leaves this capability inside the journey stays in Human Resources (one domain, shared model); no event is defined."

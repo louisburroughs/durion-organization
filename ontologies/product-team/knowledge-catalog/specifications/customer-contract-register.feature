@@ -5,7 +5,8 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (Sales & customer contracts; Decisions from review:
 #          what the team owes a customer after signature; the record of promised service levels; reach of legal
 #          holds and the retention schedule), ontologies/product-team/domain-models/context-map.md (service levels
-#          promised to each customer), ontologies/product-team/knowledge-graph/graph.yaml (mode reason)
+#          promised to each customer), ontologies/product-team/knowledge-graph/graph.yaml (mode reason),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 16)
 # rules: pt:catalog/policy/team-keeps-its-customer-contract-register,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
@@ -43,3 +44,10 @@ Feature: Customer contract register
     Given a legal hold covers contract records the team holds
     When disposal of one of those records is asked for
     Then the record is kept
+
+  Scenario: Chargeback evidence is supplied from the register
+    Given a customer has raised a card chargeback through the billing provider
+    And Revenue collection & billing operations has asked for evidence
+    When the evidence is supplied
+    Then it is drawn from the confirmed register entry only
+    And nothing is referred to Disputes & claims

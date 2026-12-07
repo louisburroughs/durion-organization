@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 12)
 ---
 
 # Statutory financial filing: capability contract
@@ -32,7 +33,7 @@ Promises the corporation that a statutory financial filing prepared by the outsi
 | --- | --- | --- | --- | --- |
 | That a statutory financial filing has fallen due | Which filing, for which authority and period, and by when. Open: nothing records which filings are due (entry, open question 1) | Compliance ("Tax rules", in the published form of the obligations register); Financial controller | no | always |
 | Financial records | The figures of the closed period the filing covers ("Filings come from the books") | Accounting & financial reporting (same domain) | no. Open: records that show persons (entry, open question 8) | always |
-| The approved financial statements | The statements of the year, when a filing draws on them | Accounting & financial reporting ([Financial statement preparation](../capabilities/financial-statement-preparation.md)) | no | when a filing draws on them. Open: whether audited and through the board stage first (entry, open question 7) |
+| The board-approved financial statements | The statements of the year, approved by the board, when a filing needs final figures (Finance & Investor Relations 12) | Accounting & financial reporting ([Financial statement preparation](../capabilities/financial-statement-preparation.md)) | no | always, for a filing that needs final figures |
 | The prepared filing | What the outside filing service hands back | Outside filing service (third-party expert service). Open: how it is engaged (entry, open question 2) | Open (entry, open question 8) | always |
 | The approval or the decline of the filing | The Financial controller's decision | Financial controller | no | always, before a filing is submitted |
 | Who may sign the filing | A signatory on Governance's list | Governance (signing authority register) | yes (the signatory's identity) | when a filing must be signed. Open: who signs (entry, open question 4) |
@@ -44,7 +45,7 @@ Promises the corporation that a statutory financial filing prepared by the outsi
 | --- | --- | --- | --- |
 | The instruction to prepare a filing | Which filing is due and the financial records for it | Outside filing service (external party; no context-map row, entry open question 2) | Open |
 | The prepared filing, for approval | The filing as handed back | Financial controller | Open |
-| The statutory financial filing submitted | The approved filing | The authority it is due to (external party, through an anti-corruption layer; context map: Tax authorities, "Filings, assessments". Open: authorities other than tax authorities, entry open question 3) | Open |
+| The statutory financial filing submitted | The approved filing, tax registration included (Finance & Investor Relations 12) | The authority it is due to, whichever it is (external party, through an anti-corruption layer; context map: Tax authorities, "Filings, assessments". Authorities other than tax authorities have no external-party row yet, entry open question 3) | Open |
 | The record of the filing made | Which filing was submitted, for which period, when and to whom (*Proposed* shape) | Tax & statutory filings (kept) | no |
 
 ## Preconditions
@@ -55,6 +56,7 @@ Promises the corporation that a statutory financial filing prepared by the outsi
 4. For submitting: the outside filing service has handed back a prepared filing and the Financial controller has approved it (scenarios "A statutory financial filing is submitted once the Financial controller has approved it", "A prepared filing is not submitted until it is approved").
 5. For submitting a filing that must be signed: a signatory for the corporation is on Governance's list ([Signing authority is kept in Governance](../policies/signing-authority-kept-in-governance.md)). Open: who signs (entry, open question 4).
 6. For submitting: where the disclosure policy reaches the filing, it has passed the disclosure gate ([disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md), point 2). Open: whether it reaches a statutory filing.
+7. For a filing that needs final figures: the board has approved the financial statements, received from Financial statement preparation ("A filing that needs final figures waits for board-approved statements"; Finance & Investor Relations 12).
 
 ## Guarantees
 
@@ -65,6 +67,8 @@ Promises the corporation that a statutory financial filing prepared by the outsi
 5. No offering filing is made here; it is left to New investor relations ("An offering filing is not made as a statutory financial filing"; domain map).
 6. Nothing is answered to an authority's inquiry, assessment or audit from here, and no legal hold is requested except through Compliance (entry, Exceptions; domain map, Decisions from review; no scenario, covered by [Tax assessment handling](tax-assessment-handling.md)).
 7. No filing is made, or left unmade, on an assumption about what the law requires: which filings are due rests on Compliance's published rules and the outside filing service's expertise (entry, Rules it depends on; no scenario).
+8. Every statutory financial filing, tax registration included, is made here to the authority it is due to; payroll returns are not made here, they stay in Payroll & benefits ("Payroll returns are not made here"; Finance & Investor Relations 12).
+9. No filing that needs final figures is submitted before the board has approved the financial statements (Finance & Investor Relations 12).
 
 ## Error behaviour
 
@@ -82,7 +86,8 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | A filing is to be submitted and it is not approved | `mgmt.not-ready.statutory-filing-not-approved` (*new*) | Nothing is submitted (guarantee 2) | Takes the prepared filing to approval |
 | A filing must be signed and nobody is named to sign for the corporation | `mgmt.undecided.filing-signatory-not-named` | Nothing is submitted unsigned where a signature is needed | Stops and raises the open question with Governance |
 | A filing is to be submitted and has not passed the disclosure gate, where the gate reaches it | `mgmt.not-ready.communication-not-cleared-at-disclosure-gate` | Nothing is submitted | Takes it through the gate |
-| A filing draws on the annual statements and it is not settled whether it waits for the audit report and the board stage | `mgmt.undecided.filing-before-audit-and-board-stage` (*new*) | Nothing is submitted on the strength of an assumption | Stops and raises the open question (entry, open question 7) |
+| A filing that needs final figures is to be submitted and the board has not approved the statements | `mgmt.not-ready.board-decision-not-given` | Nothing is submitted (guarantee 9) | Waits for the board's approval of the statements |
+| A payroll return is asked for here | Code to be added (see the knock-on notes for this domain) | Nothing is filed (guarantee 8) | Takes it to Payroll & benefits |
 | A filing is late, or the authority rejects it or asks for more | `mgmt.undecided.tax-or-statutory-filing-late-or-rejected` (*new*) | Open | Stops and raises the open question; an inquiry goes to Compliance (guarantee 6) |
 
 ## Rules enforced
@@ -100,11 +105,12 @@ Edges to other capabilities of the journey *Producing the annual financial state
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Statutory financial filing | requires | Period close (`mgmt:capability/period-close`) | Precondition 2 holds only because the period close has closed the books the filing covers |
-| Board reporting (`mgmt:capability/board-reporting`) | precedes | Statutory financial filing | Order only: stage 4 before stage 5. Not `requires`: whether the board approves the statements, and whether a filing waits for it, is a journey gap |
+| Board reporting (`mgmt:capability/board-reporting`) | precedes | Statutory financial filing | Order only: stage 4 before stage 5. The board's approval reaches this capability with the statements (precondition 7) |
+| Statutory financial filing | requires | Financial statement preparation (`mgmt:capability/financial-statement-preparation`) | *Proposed after Finance & Investor Relations 12* (the graph is not changed here): a filing that needs final figures requires the board-approved statements |
 | Statutory financial filing | parallel_with | Tax return preparation (`mgmt:capability/tax-return-preparation`) | Both are in stage 5 here and in stage 3 of the filing cycle; no source orders them |
 | Statutory financial filing | parallel_with | Investor reporting (`mgmt:capability/investor-reporting`) | Both are in stage 5; no source orders them |
 
-No edge is reported from Financial statement preparation: the filing rests on the books, and whether a filing needs the approved statements is open (entry, open question 7).
+The edge to Financial statement preparation replaces the earlier note that none was reported (Finance & Investor Relations 12).
 
 ## Links
 
@@ -118,8 +124,8 @@ No edge is reported from Financial statement preparation: the filing rests on th
 
 1. Precondition 1 has no content: no source states which statutory financial filings are due (entry, open question 1).
 2. How the outside filing service is engaged (entry, open question 2).
-3. Authorities other than tax authorities have no external-party row (entry, open question 3).
+3. Settled: the capability covers every statutory financial filing to the authority it is due to, tax registration included, and not payroll returns (Finance & Investor Relations 12). Authorities other than tax authorities still have no external-party row (entry, open question 3).
 4. Who signs, and whether anyone beyond the Financial controller approves (entry, open question 4).
-5. Whether a filing waits for the audit report and the board stage (entry, open question 7).
+5. Settled: a filing that needs final figures waits for board-approved statements (Finance & Investor Relations 12). Which filings need final figures is not stated.
 6. What follows a late, rejected or questioned filing (entry, open question 9).
 7. The personal-data cells marked Open follow from entry open question 8.

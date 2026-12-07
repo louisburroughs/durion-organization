@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
 ---
 
 # Employee HR enquiries: capability contract
@@ -57,6 +58,7 @@ Promises an employee who asks about their pay, benefits, leave or employment an 
 3. An enquiry that is a complaint about conduct or pay is passed to complaint intake in Employment & separation and is not investigated or decided here ("An enquiry that is really a complaint is passed on"; Decisions from review, employee relations).
 4. Answering changes no pay, leave, benefit or employment agreement. A notice that arrives as an enquiry is passed to the capability that records it; the enquiry administers no leave and plans no cover ("An employee's question is answered from records and published rules"; "Notice of a long absence that arrives as an enquiry is passed to leave administration").
 5. The question and the answer are not passed to a team or to another domain on this contract (entry, Rules it depends on: "Personal data stays inside this domain"; no scenario).
+6. A question about health or leave is passed to a person in Human Resources first; the AI agent does not answer it on its own ("A health or leave enquiry goes to a person first"; steward survey Human Resources 16).
 
 ## Error behaviour
 
@@ -99,7 +101,7 @@ Promises an employee who asks about their pay, benefits, leave or employment an 
 
 ## Open questions
 
-1. What makes a question sensitive or disputed (entry, open question 1). Guarantee 2 passes the question on and gives no test.
+1. What makes a question sensitive or disputed beyond health and leave (guarantee 6; entry, open question 1). Guarantee 2 passes the question on and gives no test.
 2. The limits the AI agent answers within (entry, open question 2). The capability's mode has a person review afterwards; there is nothing yet to review against.
 3. Who may ask, and about whom (entry, open question 3). Precondition 1 is written for the employee concerned only.
 4. Which role a question goes to (entry, open question 4): the Outputs table names roles by subject, from the graph's contributing edges.
