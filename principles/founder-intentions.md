@@ -80,3 +80,12 @@ An intention is not a decision. A decision is made only when it is recorded in a
 - **Refines:** principles 9 (corporate responsibility is not decentralized) and 3 (the investors' leg); builds on I-7.
 - **Settles:** who accepts a residual risk above appetite (risk treatment journey, stage 3 gap): no acceptance step exists above appetite; the only routes are further treatment or a change to the appetite through its setting path. Also settles the above-appetite parts of steward survey Data Management & Security 11 and Shared Operations 5, and limits any team's or role's acceptance of a risk to risks within appetite. It bears on Strategy & Governance 18 (a treatment that is not agreed) and on Risk & Compliance 6.
 
+### I-9. A position above appetite does not wait
+
+- **Recorded:** 7 December 2026, from the founder's answer to the durion-founder agent's question R3, relayed by the calling session.
+- **Question:** When the reported risk position goes above appetite, does it wait for the next regular report? (A: no, it goes at once to Governance and the board is told at once; B: at once to the Management Team, the board in the next regular report; C: only in the next regular report.)
+- **Founder's words:** "a"
+- **Founder's intent (paraphrase of option A):** no. A risk position above appetite goes at once to Governance, and the board is told at once, outside the regular reporting cycle.
+- **Refines:** principles 3 (the investors' leg) and 6 (bias towards action); builds on I-7 and I-8.
+- **Settles:** what follows a reported position above appetite (cash and payment run cycle, question from mgmt-risk-compliance-1): an out-of-cycle report to Governance and the board, not a wait for the next report; stage 6 of that journey (a forecast shortfall that takes the position above appetite starts such a report); and the missing above-appetite scenario in the risk appetite reporting specification. How often regular reports run stays policy content (I-2).
+
