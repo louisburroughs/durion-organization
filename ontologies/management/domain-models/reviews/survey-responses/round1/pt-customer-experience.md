@@ -24,3 +24,9 @@ Survey section: Customer Experience (Product Team), questions 1 to 11, and other
 | other 12 | Same as Architecture & Standards 1 | Answer there. | Survey sends it to Architecture & Standards question 1 | |
 | other 13 | Same as Coaching & Advice 9 | Answer there. | Survey sends it to Coaching & Advice question 9 | |
 | other 14 | Cannot respond | Whether the licence clearance record and the licence record are one record or two is for Legal and Architecture & Standards; Customer off-boarding only reads the result. | Owned by Legal (survey "Why"), needs `tech-architecture-standards` | other team: `bss-legal` (licence clearance recording) and `tech-architecture-standards` (component sourcing record) |
+
+## Cross-team questions routed to me
+
+| Survey lines | Outcome | Response | Because |
+| --- | --- | --- | --- |
+| 890, 1316 (help content half only), 1739, 3178, 3498, 4313 | Answer E at 890, 1316 and 4313; Answer C at 3498; the recommended "both, from one source" option at 1739 and 3178 | Approved help content is written once in Customer onboarding & education from the approved catalog and published from that one source to both the support desk's help centre and in-product help; this is the default for every Product Team, which may add further channels for its product. The usability session material half of 1316 and 4313 is left to `pt-product-development` (with `bss-data-management-security` at 4313). | Customer onboarding & education holds help content written from the product ontology (Product Team domain map); one source for both channels keeps answers consistent and avoids a third copy such as a separate documentation site; the generic model should set a default rather than leave it open. Proposal, not a decision. |

@@ -30,3 +30,9 @@ Steward survey, section "Finance (Product Team)". All responses are proposals; n
 | other 18 | Answer A | Each Product Team records the AI models it depends on with the components it ships, and a model change notice goes to Product engineering, which passes it to Purchasing & outside services and SRE inside the team. | Product Team domain map: the team records the components it ships; Automation & agent tooling watches model providers and tells the teams (recorded); needs `tech-ai-agent-engineering`. | |
 | other 19 | Answer A (leaning) | Billing is a bought service Durion operates; well-being and counsel are handed to providers, with one counsel relationship in Legal. | Owner `mgmt-finance-investor-relations` recommends A; well-being and counsel to be confirmed by `mgmt-human-resources` and `bss-legal`. | |
 | other 20 | Answer B (leaning) | Each team keeps its own records, like TMLUs, with a record-keeping capability where needed; Human Resources keeps only the employee record. | Owner `mgmt-human-resources` recommends B; CLAUDE.md (teams keep their own TMLUs); where drafts sit is `pt-product-ontology`'s. | |
+
+## Cross-team questions routed to me
+
+| Survey lines | Outcome | Response | Because |
+| --- | --- | --- | --- |
+| 2330–2336 (Marketing & Analytics Enablement, other 18) | Agree with Answer B | As the receiver, Team budget & P&L takes agreed sales targets only as part of Pricing & subscriptions' revenue expectations; no direct sales-target row is added, and the budget's revenue line rests on that one reconciled figure. | Product Team context map already has the row Pricing & subscriptions to Team budget & P&L (revenue expectations); inside Go-to-Market subdomains may share a model, so targets reach the budget once, reconciled; a second row would give the budget two revenue figures. Owner `pt-go-to-market` recommends B. |
