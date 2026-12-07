@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
 ---
 
 # Well-being programmes: capability contract
@@ -31,14 +33,16 @@ Promises the remote workforce that a well-being programme is run with a person l
 | The agreed people strategy | The strategy as the Management Team agreed it | People strategy (Talent acquisition) | no | when a programme follows a people strategy |
 | Engagement and people-risk signals | Signals in aggregate | Engagement measurement, Aggregate people-risk reporting (Organizational well-being) | no | when a programme follows them (`mgmt:journey/well-being-programme-cycle`, stage 1) |
 | The people affected by a collective separation | That a measure has recorded people affected, and who they are. Open: which facts pass (entry, open question 5) | Collective separation measures (Employment & separation); held in Employment & separation | yes | for support in a collective separation |
-| What a wellness provider offers | A provider's offer, translated at the edge | Benefits & wellness providers (external party). Open: how a provider is engaged (entry, open question 6) | no | when a provider is used; Open |
+| What a wellness provider offers | A provider's offer, translated at the edge. Outside providers deliver well-being support; Organizational well-being chooses them and Procurement contracts them in advance (steward survey Human Resources 18) | Benefits & wellness providers (external party) | no | always, for support |
+| That the chosen provider is contracted | Procurement holds the contract (steward survey Human Resources 18) | Procurement (Shared Operations); no context-map row yet | no | before support is delivered |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The well-being programme, running | That a programme is running for the remote workforce | The workforce. Open: how it is announced; the announcement sits in Brand & corporate communications and no context-map row carries it | no |
-| Well-being support, available to the people an event concerns | That support is available to them; who it was made available to is held in Organizational well-being | The people affected. Open: whether that includes people whose employment has ended (entry, open question 3) | yes |
+| Well-being support, available to the people an event concerns | That support is available to them; who it was made available to is held in Organizational well-being | The people affected: those who leave and those who stay (steward survey Human Resources 4). Open: for how long after employment ends (entry, open question 3) | yes |
+| The provider chosen, for sourcing and contracting | Which provider Organizational well-being chose | Procurement (Shared Operations); no context-map row yet | no |
 | Take-up and effect, in aggregate | Facts in aggregate about how a programme or support is used | Engagement measurement (Organizational well-being); Well-being and safety coordinator | no. Open: the level of aggregation (entry, open question 8) |
 
 ## Preconditions
@@ -52,10 +56,11 @@ Promises the remote workforce that a well-being programme is run with a person l
 1. A well-being programme that has been designed runs for the remote workforce, and a person leads its delivery; AI helps and does not lead ("A well-being programme runs for the remote workforce"; rests on the capability's candidate mode).
 2. Take-up and effect are known in aggregate ("Take-up and effect are known in aggregate"; outcome of `mgmt:journey/well-being-programme-cycle`).
 3. No individual's take-up of a programme or of support leaves Human Resources (same scenario; Management domain map, "Personal data stays inside this domain").
-4. In a collective separation, well-being support is available to the people affected ("Well-being support is available to the people affected by a collective separation"; `mgmt:journey/collective-separation`, stage 7).
+4. In a collective separation, well-being support is available from the announcement, to those who leave and to those who stay ("Well-being support is available to the people affected by a collective separation"; steward survey Human Resources 4).
 5. Well-being support ends nobody's employment and changes nothing in who is affected; both stay where they sit in Employment & separation (same scenario; `mgmt:catalog/invariant/only-management-ends-employment`).
 6. Nothing is carried from a people strategy into a programme until the strategy is agreed ("Only an agreed people strategy is carried into a well-being programme").
 7. A provider's own terms are translated at the edge and do not become Management Team terms (Management context map, External parties; no scenario).
+8. Well-being support is delivered by outside providers that Organizational well-being chose and Procurement contracted in advance; no provider is first sought when an event happens ("Support is delivered by a provider engaged in advance"; steward survey Human Resources 18).
 
 ## Error behaviour
 
@@ -66,7 +71,7 @@ All codes below but the first are new and proposed in the run notes; they are no
 | A programme is to follow a people strategy the Management Team has not agreed | `mgmt.not-ready.people-strategy-not-agreed` | Nothing is carried from the draft into the programme (guarantee 6) | Waits for the Management Team's consensus decision on the strategy |
 | Support in a collective separation is asked for and no measure has recorded the people affected | `mgmt.not-ready.people-affected-not-recorded` | Support is made available to nobody on an assumption of who is affected (guarantee 5) | Has the people affected recorded in Collective separation measures |
 | A programme is asked for and none is recorded | `mgmt.not-found.well-being-programme-not-recorded` | Nothing is returned as a programme | Designs a programme, or corrects the request |
-| Support is asked for a person who is not an employee (employment ended; an employee's family), or it is not settled what the support holds | `mgmt.undecided.well-being-support-recipients-and-content` | Open | Stops and raises the open question (entry, open questions 1 to 3) |
+| Support is asked for an employee's family, or for how long after employment ends it lasts, or what it holds | `mgmt.undecided.well-being-support-recipients-and-content` | Support for leavers and those who stay holds (guarantee 4); the rest is open | Stops and raises the open question (entry, open questions 1 to 3) |
 | Facts about a person are to be given to a wellness provider and no rule says what may be given | `mgmt.undecided.personal-data-to-well-being-provider` | No personal data is handed over | Stops and raises the open question (entry, open question 7) |
 | An individual's take-up is asked for from outside Human Resources | `mgmt.not-permitted.individual-well-being-take-up-requested` | Nothing about an individual is returned (guarantee 3) | Asks for take-up in aggregate |
 | The group is so small that an aggregate could show one person's take-up | `mgmt.undecided.well-being-aggregation-level` | No aggregate is returned for that group | Stops and raises the open question (entry, open question 8) |
