@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 11)
 ---
 
 # Tax planning: capability contract
@@ -34,7 +35,7 @@ Promises the corporation that its tax position is planned ahead of filing on the
 | Where employees work and are paid | The jurisdictions (places) where the corporation employs and pays people | Payroll & benefits (graph). Open: no context-map row (entry, open question 3) | Open: *Proposed* places only (entry, open question 7) | always. Open |
 | Where customers are billed | The jurisdictions where customers are billed, from the billing service | Revenue collection & billing operations (same domain); Billing operations specialist | no | always |
 | A new location | That a team hires in a new state, or customers or revenue arrive from a new state or from Canada | Payroll & benefits or Employment & separation (open), Revenue collection & billing operations (new-jurisdiction journey, stage 1) | no | in the new-jurisdiction journey |
-| The outside adviser's advice | What the outside adviser hands back on a position | Outside adviser (third-party expert service). Open: whether used and how engaged (entry, open question 2) | Open | Open |
+| The outside adviser's advice | What the outside tax firm hands back on a position | The one outside tax firm (third-party expert service; Finance & Investor Relations 11). Open: how engaged (entry, open question 2) | Open | always, for a planning position |
 | The Financial controller's decision on the plan | That the plan stands | Financial controller | no | always, before a plan stands |
 
 ## Outputs
@@ -110,7 +111,7 @@ Outside this journey, the graph links the plan to Capital planning's cash plan (
 ## Open questions
 
 1. What a tax plan holds and how often it is made (entry, open question 1).
-2. Whether an outside adviser is used, how it is engaged, and whether it is the outside tax firm (entry, open question 2).
+2. Settled: the adviser is the one outside tax firm and a Finance role approves (Finance & Investor Relations 11). Still open: how it is engaged (entry, open question 2).
 3. How where employees work reaches Tax & statutory filings (entry, open question 3).
 4. What is passed to Capital planning, and when (entry, open question 4).
 5. Which states and provinces are involved (entry, open question 5).

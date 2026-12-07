@@ -42,7 +42,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: routine administration can be scripted, but changes to access on payroll, finance and billing systems need a role holder's approval. Whether the routine set-up of ordinary company software for a new employee is "routine administration" that needs no approval is not recorded: see Open questions.
+Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: routine administration can be scripted, but changes to access on payroll, finance and billing systems need a role holder's approval. A new employee's standard software bundle needs no per-joiner approval (decisions-steward-survey.md, Shared Operations 13), so the candidate mode no longer matches the set-up for a new employee: see Open questions.
 
 ## Starts when
 
@@ -56,7 +56,6 @@ The new employee has the company software (part of the journey's outcome: "a wor
 
 None of these is settled by a recorded decision; each is an open question.
 
-- A piece of company software needs a licence and none is available. The need goes to Procurement, where software is bought; whether the rest of the set-up goes ahead meanwhile is not recorded.
 - The software is not set up by the first day.
 - The hire does not go ahead after the set-up has started.
 
@@ -65,6 +64,8 @@ Settled by a recorded decision:
 - The set-up would need company software that is not held: it is bought through Procurement, not in Workplace technology & support.
 - A request to change the configuration or the data of the HR/payroll, finance or billing system is not carried out here: those sit with Payroll & benefits, Accounting & financial reporting and Revenue collection & billing operations.
 - A request to grant access is not carried out here: access is granted in Identity & access management.
+- A new employee gets a standard software bundle with no per-joiner approval; only payroll, finance or billing access needs an approval, granted in Identity & access management (Shared Operations 13).
+- A piece of company software needs a licence and none is available: a corporate purchase is started and the set-up waits for it (Shared Operations 13).
 
 ## Rules it depends on
 
@@ -88,10 +89,10 @@ Settled by a recorded decision:
 
 ## Open questions
 
-1. **Whether setting up a new employee's ordinary company software needs a role holder's approval.** The graph's primary mode is AI-led and human-approved, but its reason names approval only for "changes to access on payroll, finance and billing systems" and calls routine administration scriptable. The specification follows the primary mode; a decision could remove the approval for routine set-up.
+1. **Whether setting up a new employee's ordinary company software needs a role holder's approval.** The graph's primary mode is AI-led and human-approved, but its reason names approval only for "changes to access on payroll, finance and billing systems" and calls routine administration scriptable. Decided (Shared Operations 13): the standard bundle needs no per-joiner approval, and the specification now follows that. The graph's mode is not yet changed; the tool design keeps its approval blocks until it is.
 2. **Whose work the set-up is.** [Joiner and leaver setup](joiner-and-leaver-setup.md) promises that the new employee "has the company software" when the setup is complete, and this capability is a stage of its own in *Equipping a new joiner* but is not listed in stage 8 of *Employing a person a team has selected* (that entry's open question 8). This draft reads the joiner setup as the checklist and this capability as the work on the software.
-3. **Which company software a new employee gets** (every employee the same, by published role, or by the responsibilities held in the team) is not recorded.
-4. **Whether set-up waits for a licence**, and what happens when none is available by the first day.
+3. **Which company software a new employee gets**: a standard bundle (Shared Operations 13). What the bundle holds, and whether anything outside it is set up, is not recorded.
+4. **Whether set-up waits for a licence**: decided, it waits (Shared Operations 13). What happens when none is available by the first day is not recorded.
 5. **Whether a new employee is set up on the HR/payroll, finance or billing platforms as part of this journey**, and who asks. The context map carries platform administration to the three owning subdomains; no source says a joiner's set-up uses those rows. No cross-domain contract exists for any of the three rows.
 6. No catalog rule states the split of platform administration from configuration and data; it is recorded in the domain map and the context map only.
 7. The content of Business Support's security and access policies is not in the repository, and no context-map row carries them to the Management Team.

@@ -116,3 +116,4 @@ No edge to Corporate records keeping (`mgmt:capability/corporate-records-keeping
 4. Readers with no context-map row (entry, open question 7): the output to Customer success & accounts rests on the graph alone.
 5. Self-service customers and partner contracts (entry, open questions 3 and 4).
 6. Guarantee 6 has no scenario; guarantee 2 rests on a candidate mode.
+7. Chargeback evidence (Go-to-Market 16): decided as a step of Sales & customer contracts drawn from this register; written here as an operation of this capability until the graph says whether it is its own capability. No context-map row carries the request or the evidence between Revenue collection & billing operations and Sales & customer contracts. Needs agreement from `mgmt-finance-investor-relations`.
