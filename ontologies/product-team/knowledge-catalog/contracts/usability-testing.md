@@ -91,8 +91,8 @@ Not yet in the graph (Product Development 15): Usability testing `requires` Rese
 
 ## Open questions
 
-1. When a design must be usability-tested before build (journey-map gap, stage 4).
+1. Settled on 7 December 2026 (Product Development 14): any change to a user workflow is tested before build; otherwise at the team's choice.
 2. No context-map row between Customer feedback & discovery and Product design & UX, although the graph relates them.
 3. No external-party row connects the product's users to Product design & UX.
-4. Privacy safeguards, recording and retention of session material; the law depends on the participants' states (and provinces), which are not listed.
+4. Where session material is kept is settled (Product Development 15: the product research repository, restricted access, its own retention; needs agreement from `bss-data-management-security`). What the safeguards and the retention period are is not recorded; the law depends on the participants' states (and provinces), which are not listed.
 5. Who may take part and how they are recruited.

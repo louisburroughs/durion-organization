@@ -14,6 +14,9 @@ sources:
   - ontologies/technical/domain-models/context-map.md (Component sourcing, "billing requirements ⇄ standard billing service")
   - ontologies/management/knowledge-catalog/glossary.md (Finance system, Configuration change (finance system), Shared vendor, Delegated limits)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
 ---
 
 # Billing service configuration
@@ -104,3 +107,6 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 6. What looking after the billing data covers, and which of Business Support's security and privacy policies bind it.
 7. How a need reaches this capability from a Product Team and from the Technical Team (billing requirements): no row carries a configuration need.
 8. Outside rules that bear on billing configuration (card-data security, sales tax on new plans, notice to customers of a price change; US federal and the states involved, then Canada) have no source in the RAG.
+9. **Settled (Finance & Investor Relations 13, 7 December 2026):** this capability sets a new plan's sales tax treatment before the plan goes live; a plan does not go live without it. A sales tax difference found later is corrected here only after Tax & statutory filings has decided it. What the treatment must be (which states, which product taxability) is not stated and no source is in the RAG.
+10. **Settled (Finance & Investor Relations 7):** at a product's financial wind-down, billing for the product ends only after the unused prepayments have been refunded.
+11. **Settled (Finance & Investor Relations 5):** Durion runs billing itself on a bought service; the mode and in-house provider stand. The split with the Product Team's own configuration capability (question 1) is not settled by it.

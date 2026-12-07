@@ -59,6 +59,7 @@ Promises the team that every place where its product's operation, knowledge or c
 4. It holds and uses no emergency access: break-glass access is held by the Management Team, in Workplace technology & support (scenario "Emergency access to a critical account is not held by the team's tracking").
 5. A dependency is recorded as reduced only when it is shared or documented and cover is in place (scenario "A dependency is reduced when it is shared or documented and cover is in place").
 6. It reallocates no responsibility, changes no TMLU, changes no access and hires nobody (the same scenario; capability entry, Exceptions).
+7. When the team has lost most of its people, the remaining members speak for it in the assessment; if none remain, the role in Product portfolio management that holds the rebuild does, with the people arranged as cover (scenario "A team that has lost most of its people is still spoken for"; Product Evolution 11).
 
 ## Error behaviour
 
@@ -73,7 +74,8 @@ Promises the team that every place where its product's operation, knowledge or c
 | A dependency is looked for and the findings hold none for it | `pt.not-found.key-dependency-not-found` | Nothing is changed | Check whether findings have been prepared and agreed |
 | It must be said whether an account is critical, or whether a dependency threatens support of the product, and no rule says | `pt.undecided.key-dependency-criteria` | Open | Stop and raise the open question (open question 3) |
 | The critical accounts, the continuity risk or what remains covered are to pass to the Management Team, and no agreed message carries them | `pt.undecided.key-dependency-report-not-agreed` | No fact about a named holder leaves the team on an unrecorded link | Stop and raise the open question (open questions 1 and 2) |
-| The team's side is needed and the team has too few members to hold the accountable role | `pt.undecided.team-side-without-members` (existing) | Open: no source says who holds the team's side | Stop and raise the open question (open question 4) |
+
+The row for `pt.undecided.team-side-without-members` was removed: who speaks for a team that has lost most of its people is settled (Product Evolution 11; guarantee 7).
 
 ## Rules enforced
 
@@ -104,7 +106,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `mgmt:journey/pr
 1. No context-map row carries who holds which responsibility (from Responsibilities & TMLUs), which accounts and provider access exist (from DevOps), the critical accounts identified (to Workplace technology & support), the product's continuity risk (to Enterprise risk) or what remains covered (to Product portfolio management).
 2. What the Portfolio steward is given in a rebuild: the agreed findings as they stand, a fresh assessment, or something else; and whether it names the remaining members.
 3. What makes an account critical, when a dependency threatens support of the product, and whether the tracking runs on a schedule.
-4. Who holds the team's side when most members have left and nobody holds the Continuity steward role.
+4. *Settled (Product Evolution 11):* the remaining members hold the team's side; if none remain, the role in Product portfolio management that holds the rebuild does, with the people arranged as cover. Who agrees findings in the Continuity steward's place when nobody holds that role is not recorded.
 5. Whether the Continuity steward's agreement is enough for a finding to stand, or the team agrees findings and remedies by consensus (`pt:journey/product-health-and-continuity-review`, stage 5).
 6. Whether a dependency on a single vendor or provider is tracked here.
 7. Who may see findings that name a single holder, how long they are kept, and what applies to them. No legal point is stated here; US federal and state law (states not listed) and Canadian law on employee personal information would bear on it and no source is in the RAG.

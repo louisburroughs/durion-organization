@@ -6,13 +6,14 @@
 #          Decisions from review, "Who buys, and who advises?"),
 #          ontologies/business-support/domain-models/context-map.md (section 1, "vendor security requirements"),
 #          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 3),
-#          ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: what follows when a vendor does not meet a requirement; which evidence from a
-# vendor is acceptable; whether an assessment is required before a vendor contract is signed; whether the
-# requirements bear on a customer or partner contract; how the requirements reach Contract support. See Open
-# questions in capabilities/vendor-security-requirements.md.
+# Not covered, because undecided: what follows when a vendor does not meet a requirement, beyond recommended terms;
+# which evidence from a vendor is acceptable; whether the requirements bear on a customer or partner contract; the
+# context-map row that carries the results to Contract support. See Open questions in
+# capabilities/vendor-security-requirements.md.
 Feature: Vendor security requirements
   The security requirements vendors must meet are defined, and vendors are assessed against them with help for
   the team that asks.

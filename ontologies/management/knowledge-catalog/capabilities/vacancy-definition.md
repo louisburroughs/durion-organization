@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/capability/common-vacancy-definition
   - mgmt:catalog/specification/common-vacancy-definition
   - mgmt:catalog/contract/common-vacancy-definition
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Vacancy definition
@@ -96,7 +97,7 @@ The slot's open questions apply and are not repeated. The Management Team's own:
 
 1. **Of whom the opening is "asked".** The graph description says the team is "asking for the vacancy to be opened"; the Hiring procedures contract has the procedures "used, not started" (slot entry, open question 1). For the Management Team the question has a further side: the team that would be asked, if any step exists, is itself, in Talent acquisition. Whether the conflict-of-interest rule that Governance sets bears on that is not recorded (the hand-over contract holds the same point as `mgmt.undecided.own-hire-conflict-of-interest`). Needs agreement from `mgmt-human-resources` and `mgmt-strategy-governance`.
 2. **"Search" or "vacancy".** This journey's stage 3 is named "opening of the search"; the shape and the other teams say "opening of the vacancy". Whether "search" means anything other than the vacancy is not recorded.
-3. **A C-level role.** The board sets the C-level roles (domain map), and the journey records at stage 3 that "how a board-level search joins the team's own selection is not modelled" (slot entry, Differences, 6). Whether the Management Team defines the vacancy for a C-level role at all, or the board does, is not recorded. Until it is, this entry binds vacancies below C-level only by implication, not by decision.
+3. *Settled (steward survey decision, Team Management 14; needs agreement from `mgmt-strategy-governance`):* for the CEO and CTO founder roles the board defines the vacancy, not this capability. For any other C-suite role, held as a regular team member, the Management Team defines the vacancy here as for any member, within a role the board has set. The graph's owner of vacancy definition is unchanged for those; how the founder-role case is drawn in the journey is for the graph.
 4. **Who approves the role description.** The filler's reason says "the team approves it"; the accountable candidate role is the membership steward. Whether the approval is one role's, or the team's and so a second consensus in the stage, is not recorded (slot entry, Differences, 3). The decision of 5 December 2026 names one consensus before selection, the one to open the vacancy.
 5. **This review.** The graph marks the filler as "not yet reviewed by the team's domain agent". This entry binds it as the graph has it: the description, the mode and the owner role are unchanged and stay candidates. The domain agent's view is that nothing in the graph node contradicts the domain map's Membership & hiring row; the mode reason's "the team approves it" is the one point that needs a decision (question 4).
 6. **Role question, parked:** who holds the Management Team membership steward role (Management domain map, open question 7).

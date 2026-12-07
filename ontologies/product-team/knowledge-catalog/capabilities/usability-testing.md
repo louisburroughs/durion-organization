@@ -11,6 +11,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - pt:catalog/policy/team-designs-its-own-product
   - pt:catalog/capability/customer-discovery-research
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
 ---
 
 # Usability testing

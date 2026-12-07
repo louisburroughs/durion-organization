@@ -8,9 +8,10 @@
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: break-glass access is held by the
 #          Management Team, in Workplace technology & support);
 #          ontologies/product-team/domain-models/journey-map.md ("Reducing a key-person dependency");
-#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode)
+#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
 # Not specified because undecided: what the Portfolio steward is given in a rebuild and how it reaches Product portfolio
-#          management; who holds the team's side when most members have left; what makes an account critical and when a
+#          management; who agrees findings when nobody holds the Continuity steward role; what makes an account critical and when a
 #          dependency threatens support of the product; whether the team agrees findings by consensus; how the critical
 #          accounts reach break-glass custody and how the continuity risk reaches Enterprise risk; vendor dependencies.
 Feature: Key dependency tracking

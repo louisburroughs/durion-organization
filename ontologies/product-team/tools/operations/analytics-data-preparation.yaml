@@ -107,7 +107,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What customer data may be prepared is open (contract open question 1)."
+    open_note: "Settled: prepared data records its method and version; a retired method is a notice (steward survey, Go-to-Market 8). Still open: what customer data may be prepared (contract open question 1)."
 
   - id: "pt:operation/analytics-data-preparation/check-prepared-data"
     purpose: "Tell whether data has been prepared for a question, and what it includes and leaves out."

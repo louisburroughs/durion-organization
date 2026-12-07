@@ -19,11 +19,13 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
 ---
 
 # Dispute settlement and resolution: capability contract
 
-Promises the corporation that a dispute ends in a recorded settlement, judgment or withdrawal; that a settlement or a withdrawal by the corporation binds it only on a person's decision; that the legal judgement in a settlement is outside counsel's; and that what the corporation owes or is owed is passed to Enterprise risk for insurance recovery and the risk register. Who decides to settle, how a settlement is signed and how it is paid are open. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the corporation that a dispute ends in a recorded settlement, judgment or withdrawal; that a settlement or a withdrawal by the corporation binds it only on a person's decision; that the legal judgement in a settlement is outside counsel's; and that what the corporation owes or is owed is passed to Enterprise risk for insurance recovery and the risk register. Who decides to settle was decided on 7 December 2026 (steward survey Risk & Compliance 13); how a settlement within limits is signed and how it is paid are open here. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 

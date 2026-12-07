@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/tmlu-procedure-guidance
 graph_nodes: [bss:capability/tmlu-procedure-guidance]
-sources: [bss:catalog/capability/tmlu-procedure-guidance, bss:catalog/specification/tmlu-procedure-guidance, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/contract/tmlu-commitment-negotiation-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md]
+sources: [bss:catalog/capability/tmlu-procedure-guidance, bss:catalog/specification/tmlu-procedure-guidance, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/contract/tmlu-commitment-negotiation-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13)]
 ---
 
 # TMLU procedure guidance: capability contract

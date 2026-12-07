@@ -14,6 +14,10 @@ sources:
   - guidelines/product-ontology/03-knowledge-authority.md
   - guidelines/product-ontology/06-quality.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
 ---
 
 # Catalog change control
@@ -52,10 +56,15 @@ Settled by a catalog rule:
 - Planned work that needs behaviour the approved catalog and contracts do not describe is not built until the catalog is updated (`pt:catalog/contract/feature-implementation`, precondition 2 and its error `pt.not-ready.behaviour-not-in-approved-catalog`).
 - The Catalog steward declines an update: it does not stand (graph mode reason).
 
+Decided 7 December 2026 (steward survey):
+
+- A change of meaning is approved under the team's agreed decision rights (Product Ontology 1).
+- A fault the checks find is a finding weighed under those rights; it stops an update only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking (Product Ontology 10).
+- Before a release, this subdomain gathers all findings into one pre-release report for Release planning (`pt:capability/release-planning-and-rollback`) and the team's release decision; a recurring support question the catalog does not answer is reported as a gap now, and missing support input as a separate gap (Product Ontology 11).
+- When a change of behaviour is rolled back, the catalog reverts only if the meaning is withdrawn (Product Ontology 14).
+
 Not settled (open questions):
 
-- Who approves the meaning itself: the Catalog steward alone or the team by consensus (gap in `pt:journey/meaning-approval`, stage 4).
-- What follows when the validation tooling finds a fault in an update.
 - Where the line falls between a change of meaning and an ordinary fix.
 
 ## Rules it depends on
@@ -79,8 +88,8 @@ Not settled (open questions):
 
 ## Open questions
 
-1. Who approves a change of meaning: the Catalog steward alone or the team by consensus (journey gap, `pt:journey/meaning-approval`, stage 4). The graph puts the approval of each catalog update with the Catalog steward; guide 3 says substantive changes need the team's decision rights.
-2. What follows when the validation tooling finds a fault: whether the update cannot stand, or the Catalog steward may approve it with the fault recorded.
+1. *Decided* (Product Ontology 1): under the team's decision rights.
+2. *Decided* (Product Ontology 10): a finding, blocking only under an approved standard or an adopted check.
 3. Where the line falls between a change of meaning and an ordinary implementation fix, and who decides it for a given piece of planned work.
 4. No context-map row carries planned work that needs uncatalogued behaviour from Product engineering or Project management to Catalog stewardship & change control (`pt:catalog/contract/feature-implementation`, open question 7), nor tells Product engineering that the catalog is ready.
 5. Whether the team must use the Technical Team's validation tooling, or may check with its own (the Technical Team demonstrates rather than polices).

@@ -14,11 +14,17 @@ sources:
   - tech:catalog/contract/technical-skills-framework
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:catalog/invariant/only-management-ends-employment
+  - tech:catalog/capability/mentor-matching
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 9)
 ---
 
 # Development planning
 
 Turns an assessment into a development plan that mentoring then works from.
+
+Decided 7 December 2026 (Technical steward survey): the mentor is matched first, and the person and the matched mentor agree each plan and each revision here; no other role approves it (Talent Development 8). The plan is an input to the first TMLU: the member and affected colleagues weigh its goals when they negotiate the first commitments in Responsibilities & TMLUs, the mentor may advise, and the TMLU stage requires the plan and the mentor match (Talent Development 9). Plans stay in the Technical Team's own record (Talent Development 5).
 
 The capability is a proposal in the graph (`basis: proposal`). The Technical context map names the development plan ("Assessment sets each person's development plan") and lists it in Talent Development's shared model; no domain map names a planning capability.
 

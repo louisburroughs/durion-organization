@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/invariant/only-management-ends-employment
   - mgmt:catalog/contract/offboarding
   - bss:catalog/contract/access-revocation
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
 ---
 
 # Member departure handling
@@ -57,7 +58,7 @@ So a person holding the Membership coordinator role receives the resignation and
 From the journeys that use it:
 
 - A Product Team member resigns (`pt:journey/member-resignation`, trigger; `mgmt:journey/voluntary-separation`, stage 1, "Receipt of the resignation in the team").
-- A member leaves in another way and the team's side has to be handled: `mgmt:journey/death-in-service` uses it at stage 4, "Reallocation of responsibilities", and `bss:journey/person-access-lifecycle` at stage 5, "Leaver signal and revocation", next to Termination execution. How the team learns of a departure that is not a resignation is not recorded (Open questions 5).
+- A member leaves in another way and the team's side has to be handled: `mgmt:journey/death-in-service` uses it at stage 4, "Reallocation of responsibilities", and `bss:journey/person-access-lifecycle` at stage 5, "Leaver signal and revocation", next to Termination execution. Every departure is covered: a departure that is not a resignation is learned from Employment & separation, and in a termination the team is told when the member is told, never before (steward survey, Management 15, 7 December 2026).
 - The departure of a member who holds ontology knowledge (`pt:journey/ontology-handover-readiness`, trigger and stage 1, "Identification of knowledge held by few").
 
 ## Ends when
@@ -79,7 +80,6 @@ Settled by a source:
 Not settled; each is an open question:
 
 - A member withdraws a resignation after it has passed to Employment & separation.
-- A member leaves other than by resignation (termination, retirement, death): no source says how the team learns of it or what this capability then does.
 - Whether the team gives any signal of its own that a member is leaving, for access to be removed (`bss:journey/person-access-lifecycle`, stage 5; no context-map row).
 - What the team is told back by Employment & separation, for instance when the employment ends.
 - A departure that leaves the team too few members to run its product.
@@ -112,10 +112,10 @@ That a member has resigned or is leaving is a fact about the member. It is held 
 ## Open questions
 
 1. **No context-map row carries the effect of a departure from Membership & hiring to Product succession & continuity.** The two are in different domains (Management; Product Evolution), between which only agreed messages cross; the hand-over rests on the graph only.
-2. **What this capability does at stage 5 of `bss:journey/person-access-lifecycle`.** No context-map row carries a signal from Membership & hiring to Identity & access management or to Workplace technology & support; the Management glossary's *Leaver signal* (a proposed term) comes from Employment & separation. Whether the team gives a signal of its own, to whom, and when, is not decided. The row "DevOps | access requests | Two-way" is between DevOps and Business Support, not from here.
+2. **What this capability does at stage 5 of `bss:journey/person-access-lifecycle`.** Settled in part: the team sends no leaver signal (steward survey, Management 15); the leaver signal comes from Employment & separation. Whether the stage should still use this capability is for the graph.
 3. **What a resignation passed on holds**, and whether the member's reason is ever taken in. Not recorded.
 4. **Which rule the "fixed step" follows** (the graph's deterministic secondary mode), including any time within which a resignation is passed on. None is recorded.
-5. **A departure other than by resignation** (termination, retirement, death): the route by which the team learns of it is not recorded. `mgmt:catalog/contract/offboarding` leaves "What the person's team is told" open (`mgmt.undecided.team-notification-of-departure`), and `mgmt:journey/death-in-service`, stage 1, carries the gap "Who tells the team and how is not decided."
+5. **A departure other than by resignation.** Settled: the team learns of it from Employment & separation, in a termination when the member is told (steward survey, Management 15). Still open: no context-map row carries the notice, and on the Management side `mgmt:catalog/contract/offboarding` leaves "What the person's team is told" open (`mgmt.undecided.team-notification-of-departure`), and `mgmt:journey/death-in-service`, stage 1, carries the gap "Who tells the team and how is not decided."
 6. **A withdrawn resignation.** The handling is not recorded.
 7. **What Employment & separation tells the team afterwards** (for instance when the employment ends). No row carries anything back.
 8. **Where the team's membership is recorded**, and whether this capability records that the person is no longer a member. The graph description does not say so (the Technical Team's matching capability does, for its own team). A tool design elsewhere proposes a team register Durion builds; not decided.

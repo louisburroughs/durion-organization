@@ -52,3 +52,9 @@ Feature: Product Team innovation intake
     When the innovation has not been generalized
     Then product team innovation intake has offered nothing of it to another team for reuse
     And promising results are available for generalization and validation
+
+  Scenario: An untrialled innovation is received; a trial's result is kept with it
+    Given a Product Team has shared an innovation it discovered locally
+    When the team has run a local trial in its own sandbox, or has run none
+    Then the innovation is received either way
+    And when a trial was run, its result is recorded with the received innovation as the shared write-up carries it

@@ -51,11 +51,13 @@ Promises whoever relies on agent tooling built from a method (validation beyond 
 | Built method tooling, awaiting approval | The tooling as built with AI and tested in a sandbox; it goes nowhere yet | Agent methods engineer | no |
 | The approved method tooling | Tooling found to still match its method, for validation, packaging and registration | Automation & agent tooling. Open: to Generalization & validation (stage 4) and Packaging & dissemination (stage 5), no context-map row (entry, open question 5) | no |
 | That no tooling stands | That the build was declined or is not approved | Whoever asked | no |
+| The withdrawal of the approval | That a failed validation or packaging has withdrawn the approval and the tooling returns for change (AI & Agent Engineering 8 and 11) | Automation & agent tooling; Agent tooling engineer | no |
+| The released version for the register | The released version of the tooling, for the one register with its adopters (AI & Agent Engineering 1) | Reusable frameworks & components (Recommendation and adoption register). Open: no context-map row | no |
 
 ## Preconditions
 
 1. The method to be implemented has been published to Product Teams (journey trigger; specification, first scenario, Given).
-2. To build: the method has been selected for tooling (stage 1; first scenario, Given). Open: on what measure (entry, open question 1).
+2. To build: the method has been selected for tooling, which it can be only once it is used beyond its origin (stage 1; first scenario, Given; "A method is selected for tooling only once it is used beyond its origin"; AI & Agent Engineering 11). Open: the number of teams (entry, open question 1).
 3. To build: a tools-development sandbox is ready (Sandbox provisioning; first scenario, Given).
 4. To build tooling that uses a model from an AI model provider: an approved model integration exists (`tech:catalog/contract/model-integration`, guarantees 1 and 3; context map, section 3).
 5. To approve or decline: built tooling exists (second and third scenarios, Given).
@@ -68,6 +70,10 @@ Promises whoever relies on agent tooling built from a method (validation beyond 
 4. What the tooling produces stays a proposal for the team's human stewards; the tooling decides no meaning and puts no rule into any catalog ("The tooling leaves meaning to human stewards"; Technical domain map, Domain agent methods; guidelines, rule 5).
 5. Approved tooling is available for validation beyond the originating team and obliges no team to adopt it; it becomes a recommendation only once entered in the register ("Approved tooling goes on to validation and binds no team"; one-register policy; "Demonstrate, don't police").
 6. Where the tooling uses a model, it reaches the provider only through the model integration's anti-corruption layer (context map, section 3; no scenario of its own).
+7. Approved tooling goes on only along the full innovation path: validation in use beyond its origin team (at least one product), reuse readiness, licence check, component intake, adoption documentation and Component adoption support ("Approved tooling follows the full innovation path"; AI & Agent Engineering 11).
+8. A failed validation or packaging withdraws the approval, and the tooling returns for change and goes on to no team ("A failed validation or packaging withdraws the approval ..."; AI & Agent Engineering 8 and 11).
+9. Every released version is entered in the one register, with the teams that adopt it ("A released version is entered in the one register"; AI & Agent Engineering 1).
+10. No customer or personal data is used to test the tooling in a sandbox unless Business Support's policy allows (AI & Agent Engineering 12; no scenario of its own while the policy is not stated).
 
 ## Error behaviour
 

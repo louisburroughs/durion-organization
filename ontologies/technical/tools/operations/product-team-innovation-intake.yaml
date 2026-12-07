@@ -46,8 +46,8 @@ operations:
       - fact: "The result of the local trial"
         from: "pt:subdomain/local-innovation"
         personal_data: false
-        required: open
-        note: "Open: whether a trial is needed before sharing (entry, open question 4)."
+        required: conditional
+        note: "When a trial was run: a trial is optional and runs in the Product Team's own sandbox; the shared write-up carries its result (Experimentation & Innovation 14)."
       - fact: "That the innovation comes from a product being retired"
         from: "pt:subdomain/local-innovation"
         personal_data: false
@@ -66,7 +66,7 @@ operations:
         to: "tech:subdomain/technology-research-experiments"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 6]
     errors:
       - "tech.not-ready.innovation-not-shared"
       - "tech.undecided.innovation-source-not-a-product-team"
@@ -80,7 +80,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a harvest holds beyond innovations, a trial before sharing, data in what is shared and other sources are open (contract open questions 3 and 6; entry, open questions 3, 4, 6 and 8)."
+    open_note: "What a harvest holds beyond innovations, data in what is shared and other sources are open (contract open questions 3 and 6; entry, open questions 3, 6 and 8). A local trial is optional (Experimentation & Innovation 14)."
 
   - id: "tech:operation/product-team-innovation-intake/record-early-generalization-view"
     purpose: "Record a person's early view of how far a received innovation could be generalized."

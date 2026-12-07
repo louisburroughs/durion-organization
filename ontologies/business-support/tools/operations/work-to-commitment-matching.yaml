@@ -109,13 +109,14 @@ operations:
     open_note: ""
 
   - id: "bss:operation/work-to-commitment-matching/approve-work-match"
-    purpose: "Approve a proposed match that the member has confirmed, so that the work is recorded as matched."
+    purpose: "Record a match the member has accepted within the agreed plan, so that the work is recorded as matched."
     kind: command
     when_to_use: >-
-      Use it when a person holding the Business Support work coordinator role confirms a proposed match the
-      member has confirmed against the member's TMLU.
+      Use it when the member has accepted the work assigned within the plan the team agreed. The work
+      coordinator adds no approval of their own and only confirms that the record matches the member's
+      acceptance (steward survey, Team Management 8).
     when_not_to_use: >-
-      Never called by an AI agent, and never without the member's confirmation. It changes no commitment
+      Never called by an AI agent, and never without the member's acceptance. It changes no commitment
       and no work plan.
     inputs:
       - fact: "The proposed match of planned work to members"
@@ -123,20 +124,22 @@ operations:
         personal_data: true
         required: always
         note: ""
-      - fact: "That the member confirms the work assigned against the member's TMLU"
+      - fact: "That the member accepts the work assigned within the agreed plan"
         from: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "The member's own confirmation; no role in the graph stands for a member."
+        note: "The member's own acceptance; no role in the graph stands for a member."
     outputs:
-      - fact: "Which planned work is matched to which member, who confirmed it"
+      - fact: "Which planned work is matched to which member, who accepted it"
         to: "bss:subdomain/project-management"
         personal_data: true
+      - fact: "Evidence of delivered work against the member's commitments"
+        to: "bss:role/bss-tmlu-record-keeper"
+        personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 4]
+    guarantees: [1, 2, 4, 6, 7]
     errors:
       - "bss.not-ready.own-matching-member-not-confirmed"
-      - "bss.not-ready.own-matching-not-approved"
     permission: "bss:permission/work-to-commitment-matching/approve-work-match"
     callers:
       roles:
@@ -147,9 +150,9 @@ operations:
       required: true
       approver_role: "bss:role/bss-work-coordinator"
       moment: before_effect
-      what_is_approved: "That the work is recorded as matched to the member who confirmed it."
+      what_is_approved: "That the record matches the member's acceptance within the agreed plan (steward survey, Team Management 8); not an approval of the match."
     open: true
-    open_note: "What the approval adds to the member's confirmation, and what happens when a member does not confirm, are open (contract open questions 2 and 3)."
+    open_note: "Settled: no approval beyond the member's acceptance (steward survey, Team Management 8). Still open: what happens when a member does not accept (contract open question 3), and when the evidence of delivered work is passed on (contract open question 7)."
 
 events: []
 
