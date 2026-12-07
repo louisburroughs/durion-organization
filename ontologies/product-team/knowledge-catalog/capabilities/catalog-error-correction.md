@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
 ---
 
 # Catalog error correction
@@ -83,10 +84,10 @@ Decided 7 December 2026 (steward survey):
 - The Catalog steward approves the corrected meaning under the team's decision rights agreed in Ontology bundle setup (Product Ontology 1).
 - The Technical Team's rule correction method is optional coaching; a correction does not wait for it (Product Ontology 12).
 - A correction takes Data governance's approved assessment (Business Support, `bss:subdomain/data-governance-stewardship`) as input; the correction notice crosses to Customer support on the "grounded answers" row; Support request handling tells the customers given a wrong answer; a rule needing remodeling goes in as a scope change through Product roadmap & improvement, not remodeled here (Product Ontology 13; needs agreement from `pt-customer-experience`).
+- A version is in force from release, so the notice's "since when" is the release that carried the wrong version (Product Evolution 16).
 
 Not settled; each is an open question:
 
-- What "since when" means: which moment a version is in force from is not defined (2).
 - When a catalog error counts as product risk to report to Enterprise risk (journey gap, same journey, stage 8) (4).
 
 ## Rules it depends on
@@ -122,7 +123,7 @@ Only the first journey was examined for this entry; the second was read for the 
 ## Open questions
 
 1. *Decided* (Product Ontology 1): the Catalog steward approves under the team's decision rights.
-2. **"Since when."** The notice states since when the error was in force, which Catalog version history establishes; which moment a version is in force from (approval, publication or release of the behaviour) is not defined (`pt:catalog/contract/catalog-version-history`, open question 2). In `pt:journey/ai-agent-misbehaviour` no stage uses Catalog version history.
+2. **"Since when."** The notice states since when the error was in force, which Catalog version history establishes. *Decided* (Product Evolution 16): a version is in force from release, so "since when" is the release that carried the wrong version. In `pt:journey/ai-agent-misbehaviour` no stage uses Catalog version history.
 3. *Decided* (Product Ontology 13): Support request handling tells them; how is Customer support's side, in `pt:journey/wrong-answer-correction`.
 4. **Risk.** When a catalog error counts as product risk to report to Enterprise risk is not stated (gap on stage 8 of `pt:journey/catalog-error-correction`). For an agent's wrong action, the risk report goes from SRE (`pt:catalog/contract/sre-to-enterprise-risk-risk-from-own-ai-agents`).
 5. **What the published-language contracts carry.** The notice crosses on "grounded answers" (Product Ontology 13), but that row's cross-domain contract, and those to Customer onboarding & education and Marketing, expose only "That the published language has changed", not what was wrong and since when. No row yet carries Data governance's assessment in, or a scope change to Product roadmap & improvement.

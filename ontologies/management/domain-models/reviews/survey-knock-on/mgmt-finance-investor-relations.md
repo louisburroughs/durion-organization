@@ -117,8 +117,8 @@ Where a new error code is needed, a contract says "Code to be added (see the kno
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| 1 | Payables (Mgmt) | Pricing, budgeting & expense advisory (BSS) | The team's spend report (supplier, expense and card spend) | Published language |
-| 1 | Payables (Mgmt) | Product Teams, Technical Team, BSS (team budget) | Existing rows "Expense and company-card spend" widen to include supplier spend | Published language (applied: technical) (applied: product-team) |
+| 1 | Payables (Mgmt) | Pricing, budgeting & expense advisory (BSS) | The team's spend report (supplier, expense and card spend) | Published language (applied: business-support) |
+| 1 | Payables (Mgmt) | Product Teams, Technical Team, BSS (team budget) | Existing rows "Expense and company-card spend" widen to include supplier spend | Published language (applied: technical) (applied: product-team) (applied: business-support) |
 | 2 | Capital planning; New investor relations (Mgmt) | Governance (Mgmt) | Allocation, borrowing and raise terms for board approval, after consensus | Customer/supplier |
 | 2, 14 | New investor relations (Mgmt) | External legal counsel | Financing documents and offering filings prepared by counsel | ACL |
 | 5 | Revenue collection & billing operations (Mgmt) | DevOps (PT) | The stop or resumption to apply, with the integration's report back | Customer/supplier (two-way) |
@@ -127,7 +127,7 @@ Where a new error code is needed, a contract says "Code to be added (see the kno
 | 7 | Product portfolio management (Mgmt) | Revenue collection & billing operations; Accounting & financial reporting (Mgmt) | Retirement decision with end date; discretionary credits once the team is gone | Published language |
 | 8 | Product succession & continuity (PT) | Payables (Mgmt) | Final invoices of ended vendors, and the cards that pay them | Customer/supplier (applied: product-team) |
 | 9 | Accounting & financial reporting (Mgmt) | Compliance (Mgmt) | Fraud findings without names; named hand-over when Accounting is implicated | Published language |
-| 10 | Product economics & profit participation (BSS) | Accounting & financial reporting (Mgmt) | Advice on the cost allocation method in, the method as set out | Customer/supplier (two-way) |
+| 10 | Product economics & profit participation (BSS) | Accounting & financial reporting (Mgmt) | Advice on the cost allocation method in, the method as set out | Customer/supplier (two-way) (applied: business-support) |
 | 10 | Accounting & financial reporting (Mgmt) | External auditors | Material accounting policies | ACL |
 | 11 | Tax & statutory filings (Mgmt) | Outside tax firm | Records supplied; returns and planning advice back | ACL |
 | 12 | Financial statement preparation, Accounting & financial reporting (Mgmt) | Tax & statutory filings (Mgmt) | Board-approved statements (inside the domain; no row needed, listed for completeness) | Shared model |
@@ -151,7 +151,7 @@ Where a new error code is needed, a contract says "Code to be added (see the kno
 | 5 | pt-product-development | product-team billing-integration-operation | Applies the stop or resumption automatically and reports back. |
 | 6 | pt-customer-experience | product-team stopped-service-customer-handling, customer-off-boarding | Answer "paid, resumption pending" from the status; send disputes of a stop to Revenue collection; off-board a subscription ended after the set period. |
 | 7 | pt-customer-experience | product-team service-credit-and-refund-decisions | Discretionary credits at a wind-down stay here until the team is gone. |
-| 8 | pt-product-evolution, pt-finance | product-team product-retirement-execution, team-vendor-exit-planning | Retirement execution ends vendors and hands final invoices and cards to Payables. |
+| 8 | pt-product-evolution, pt-finance | product-team product-retirement-execution, team-vendor-exit-planning | Retirement execution ends vendors and hands final invoices and cards to Payables. (applied: pt-product-evolution, product-retirement-execution) |
 | 1, 10 | bss-financial-advisory | business-support budget-planning-advice, cost allocation and profit participation calculation | Take the spend report; apply the cost allocation method set in Accounting. |
 | 2, 3 | mgmt-strategy-governance | board-reporting (contract, operations) | Accept allocation, borrowing and raise terms for board approval; `mgmt.undecided.capital-allocation-approval-not-defined` is no longer needed. |
 | 7 | mgmt-strategy-governance | product-succession-and-retirement | Pass the retirement decision with its end date to Revenue collection and Accounting. |

@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
 ---
 
 # Catalog error correction: capability contract
@@ -36,7 +37,7 @@ Promises the team, and everything that relies on the product's approved catalog,
 | That the entry is wrong, and the evidence | The finding that the entry is wrong, with what shows it (an agent's wrong action, an incident, a rule review, a support question or a customer dispute) | Catalog steward, at stage 4 of `pt:journey/ai-agent-misbehaviour` with the Contract and tool curator and the Product engineer; at stage 2 of `pt:journey/catalog-error-correction` with the Practitioner researcher and the Domain modeler. No context-map row carries it in from SRE, Incident response or Customer support (open question 5) | Open: an agent's action trail or a customer's question may hold personal data, held in SRE or Customer support (open question 6) | always |
 | The approved assessment | Data governance's approved assessment of the wrong entry, taken as the correction's evidence (Product Ontology 13) | Business Support, Data governance & stewardship (`bss:subdomain/data-governance-stewardship`). Open: no context-map row carries it here | Open: as for the evidence above | always, once the finding is to be corrected |
 | The correction method | The Technical Team's rule correction method, used only if the team asks for it, as coaching (Product Ontology 12) | Technical Team (Ontology quality & validation tooling) | no | optional |
-| When the wrong version was in force | The version in force at a given time | Catalog stewardship & change control (Catalog version history, `pt:capability/catalog-version-history`) | no | to issue the notice. Which moment counts is Open (open question 2) |
+| When the wrong version was in force | The version in force at a given time | Catalog stewardship & change control (Catalog version history, `pt:capability/catalog-version-history`) | no | to issue the notice. A version is in force from release (Product Evolution 16) |
 | What relies on the entry | The contracts, tools, support answers, help content and product behaviour built on the entry | Catalog stewardship & change control (Change impact tracing, `pt:capability/change-impact-tracing`, same subdomain). *Proposed:* taken from there, not traced here | no | to issue the notice |
 | The approval or decline | That the Catalog steward approves or declines the drafted correction and the notice | Catalog steward | Open: whether the approver recorded is a role or a person (`pt:catalog/contract/catalog-version-history`, open question 4) | always, before a correction stands or a notice is issued |
 
@@ -81,7 +82,6 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | The Catalog steward declines the drafted correction | `pt.declined.entry-correction-not-accepted` (new) | The correction does not stand (guarantee 1) | Change the draft and put it again |
 | A drafted correction is looked for and none exists | `pt.not-found.entry-correction-not-found` (new) | Nothing is changed | Check which correction is meant |
 | A notice is to be issued and when the wrong version was in force has not been established | `pt.not-ready.error-period-not-established` (new) | No notice is issued (precondition 4) | Have the version in force established from Catalog version history |
-| It must be said since when, and no rule says which moment a version is in force from | `pt.undecided.version-in-force-not-defined` (existing) | Open | Stop and raise the open question (open question 2) |
 | A correction is asked and Data governance's approved assessment is not to hand | pt.not-ready.data-governance-assessment-not-approved (*to be defined*, survey knock-on) | Nothing is drafted (precondition 5) | Obtain the approved assessment from Data governance |
 | The wrong version is to be changed or removed rather than superseded | `pt.not-permitted.catalog-history-not-rewritten` (existing) | The wrong version stays (guarantee 2) | Correct by a new version |
 | The capability is asked to regenerate a contract or tool, correct an answer, help content or code, or halt or restore the agent | `pt.not-permitted.correction-changes-nothing-relying` (new) | Nothing is changed here (guarantee 5) | Take it where it sits: Contracts & MCP tool catalog, Customer support, Customer onboarding & education, Product engineering, or Production AI agent oversight in SRE |
@@ -119,7 +119,7 @@ Outside this journey, Catalog version history establishes "since when" (precondi
 ## Open questions
 
 1. *Decided* (Product Ontology 1): the Catalog steward approves under the team's decision rights.
-2. Which moment a version is "in force" from, and so what "since when" in the notice means (`pt:catalog/contract/catalog-version-history`, open question 2).
+2. *Decided* (Product Evolution 16): a version is in force from release, so "since when" in the notice is the release that carried the wrong version (`pt:catalog/contract/catalog-version-history`, guarantee 7).
 3. *Partly decided* (Product Ontology 13): Support request handling tells customers given a wrong answer (guarantee 6). Still open: when a catalog error is reported to Enterprise risk (gap on stage 8 of `pt:journey/catalog-error-correction`).
 4. *Partly decided* (Product Ontology 13): the notice crosses on "grounded answers". The cross-domain contract on that row exposes only "That the published language has changed" and must be extended by the steward; whether it also crosses to Customer onboarding & education and Marketing is not recorded.
 5. No context-map row carries a suspected error in from SRE, Incident response or Customer support, or the notice out to SRE or Product engineering.

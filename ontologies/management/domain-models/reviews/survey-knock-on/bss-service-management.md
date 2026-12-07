@@ -47,14 +47,14 @@ Pass 1 for `bss-service-management`, from the rows "Service Management 1" to "Se
 
 | Decision | From (team, subdomain) | To (team, subdomain or external party) | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| Service Management 1 | Business Support, Team & individual coaching | Business Support, Sourcing & purchasing advice | Need for an outside coach to be bought for Business Support's own capacity or expertise | Customer–supplier |
-| Service Management 1 | Business Support, Team & individual coaching | Business Support, Contract support | Contract with an outside coaching provider, routed for signature | Customer–supplier |
-| Service Management 1 | Business Support, Regulatory & compliance advisory | Business Support, Sourcing & purchasing advice | Choice of an outside law firm for Business Support's own capacity | Customer–supplier |
-| Service Management 1 | Business Support, Team budget & profit-share allocation | Business Support, Team & individual coaching; Regulatory & compliance advisory | The team's own budget, within which outside help is bought | Customer–supplier |
-| Service Management 2 | Business Support, Team & individual coaching; Regulatory & compliance advisory | Business Support, Consensus decisions & escalation | An outside provider that did not deliver, returned to the choice of remedy | Partnership (same team) |
-| Service Management 6 | Business Support, Service catalog & service levels | Management, Governance | A service agreement change or withdrawal the agreement owner does not accept, escalated; Governance's perspective back to both sides | Two-way, escalation (not a gate) |
-| Service Management 7 | Business Support, Service catalog & service levels | Business Support, Contract support | The published delegated signature limit, read by the one limit check in Signature routing | Open host service, published language |
-| Service Management 7 | Product Team, Sales & customer contracts; Purchasing & outside services | Business Support, Contract support | A contract for the signature-limit check (Signature routing), routed above the limit to Management Team signature | Open host service (a service, not an approval) (applied: product-team) |
+| Service Management 1 | Business Support, Team & individual coaching | Business Support, Sourcing & purchasing advice | Need for an outside coach to be bought for Business Support's own capacity or expertise | Customer–supplier (applied) |
+| Service Management 1 | Business Support, Team & individual coaching | Business Support, Contract support | Contract with an outside coaching provider, routed for signature | Customer–supplier (applied) |
+| Service Management 1 | Business Support, Regulatory & compliance advisory | Business Support, Sourcing & purchasing advice | Choice of an outside law firm for Business Support's own capacity | Customer–supplier (applied) |
+| Service Management 1 | Business Support, Team budget & profit-share allocation | Business Support, Team & individual coaching; Regulatory & compliance advisory | The team's own budget, within which outside help is bought | Customer–supplier (applied) |
+| Service Management 2 | Business Support, Team & individual coaching; Regulatory & compliance advisory | Business Support, Consensus decisions & escalation | An outside provider that did not deliver, returned to the choice of remedy | Partnership (same team) (applied) |
+| Service Management 6 | Business Support, Service catalog & service levels | Management, Governance | A service agreement change or withdrawal the agreement owner does not accept, escalated; Governance's perspective back to both sides | Two-way, escalation (not a gate) (applied: business-support) |
+| Service Management 7 | Business Support, Service catalog & service levels | Business Support, Contract support | The published delegated signature limit, read by the one limit check in Signature routing | Open host service, published language (applied) |
+| Service Management 7 | Product Team, Sales & customer contracts; Purchasing & outside services | Business Support, Contract support | A contract for the signature-limit check (Signature routing), routed above the limit to Management Team signature | Open host service (a service, not an approval) (applied: product-team) (applied: business-support) |
 
 ## Domain map
 

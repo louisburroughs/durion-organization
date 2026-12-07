@@ -22,6 +22,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 18)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
 ---
 
 # Supplier payment: capability contract

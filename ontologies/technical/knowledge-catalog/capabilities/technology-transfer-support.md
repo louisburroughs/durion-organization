@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 12)
 ---
 
 # Technology transfer support
@@ -65,7 +66,7 @@ Settled by a recorded decision, a domain or context map or a catalog rule:
 - **Support during a transfer follows the team's decision or a declared change.** Help with a transfer follows the team's decision to transfer (stage 1 before stages 2 and 4 of the home journey) or, for a mandatory change, the declaration (stage 1 of this journey). The method a team is helped to apply for a mandatory change is the one supplied by Cross-team migration method.
 - **Support is not a recommendation.** Recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)); a method matched to a team's transfer binds no team (Technical domain map, purpose: only Standards-approved standards bind).
 - **The method for a mandatory change is offered.** Only the change by the fixed date binds a Product Team; the method is offered, so support helps a team apply it, or helps a team that makes the change its own way (steward survey decision, Experimentation & Innovation 8).
-- **The Product Team runs the ontology check.** Whether a transfer kept the product's ontology is measured against the product's catalog and graph before the transfer (same concepts, rules and contracts, with their specifications still passing); ontology coverage states domain coverage and guide 6 completeness. The Product Team runs the check; Technology portability & migration methods supplies tooling and helps on request (steward survey decision, Experimentation & Innovation 9).
+- **The Product Team runs the ontology check.** Whether a transfer kept the product's ontology is measured against the product's catalog and graph before the transfer (same concepts, rules and contracts, with their specifications still passing); ontology coverage states domain coverage and guide 6 completeness. The Product Team runs the check; Technology portability & migration methods supplies tooling and helps on request (steward survey decision, Experimentation & Innovation 9). The check waits for the transfer to be released, and coverage and consistency are measured after the release (steward survey decision, Knowledge Engineering 12).
 - **A change that failed because of Technical Team tooling.** The team reports it to the subdomain that supplied the tooling as a tooling fault; help with the team's change comes through this capability (steward survey decision, Experimentation & Innovation 4). Support does not correct the tooling.
 
 Not settled; each is an open question:

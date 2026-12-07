@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15)
 ---
 
 # Agent tooling from methods
@@ -70,7 +71,7 @@ Settled by a recorded decision, a domain or context map, the graph (candidate), 
 - **A model only through an anti-corruption layer.** Where the tooling uses a model from an AI model provider, it reaches it through a model integration's anti-corruption layer (context map, section 3; [Model integration](model-integration.md)).
 - **It binds no team.** Approved tooling is a candidate recommendation; a recommendation exists only in the one register, and teams adopt by choice ([policy](../policies/one-register-of-recommendations-and-adoptions.md); journey outcome "adopted by choice"; "Demonstrate, don't police").
 - **The method itself is not changed here.** Methods are designed in Domain agent methods (`tech:journey/domain-agent-method-release`); the tooling follows them.
-- **The full innovation path.** Tooling built from a domain agent method or from another team's process follows the full innovation path from selection to Component adoption support; a failed validation returns it for change (decisions-steward-survey, AI & Agent Engineering 11).
+- **The full innovation path.** Tooling built from a domain agent method or from another team's process follows the full innovation path from selection to Component adoption support; a failed validation returns it for change (decisions-steward-survey, AI & Agent Engineering 11). Cross-context validation checks, as one of its checks beyond the origin context, that the tooling still leaves meaning to human stewards in other teams' contexts (Experimentation & Innovation 15).
 - **A failed validation or packaging withdraws the approval** (decisions-steward-survey, AI & Agent Engineering 8).
 - **No customer or personal data in a sandbox** unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12).
 

@@ -29,8 +29,8 @@ Promises Reusable frameworks & components, which keeps the one register, that ea
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A recommended packaged innovation | That the Technical Team recommends a packaged innovation, and which one | Packaging & dissemination itself (Innovation packaging; Adoption documentation). Open: what makes it recommended and which role decides (entry, open question 2); whether ontology quality and validation tooling from Ontology quality & validation tooling counts (entry, open question 1) | no | always, to report a recommendation |
-| An adoption | That a team has adopted a recommended packaged innovation, and which team | Open: the graph names Product engineering's "confirmation of what was adopted"; in this journey the team's record sits in Shared asset dependency tracking. No context-map row carries either back (entry, open question 4) | no | always, to report an adoption |
+| A recommended packaged innovation | That the Technical Team recommends a packaged innovation, and which one | Packaging & dissemination itself (Innovation packaging; Adoption documentation). Open: what makes it recommended and which role decides (entry, open question 2). Ontology quality tooling is a component in the one register (steward survey decision, Knowledge Engineering 4) | no | always, to report a recommendation |
+| An adoption | That a team has adopted a recommended packaged innovation, and which team, as the team's own record shows it: each product's shipped-component record (Product engineering, `pt:capability/shipped-component-inventory`; Architecture & Standards 9) and, for ontology quality tooling, the team's own dependency record (in this journey, Shared asset dependency tracking; Knowledge Engineering 4). No report is asked of the team. Open: no context-map row carries either record to this subdomain (entry, open question 4) | no | always, to report an adoption |
 | The register's standing for an item | Whether the register shows the item as recommended | Reusable frameworks & components (`tech:catalog/contract/recommendation-and-adoption-register`, output "The register entry") | no | to report an adoption |
 | The origin team | Which Product Team the packaged innovation started in | Technology research & experiments (Product Team innovation intake, output "The received innovation"; same domain) | no | when the innovation started in a Product Team |
 
@@ -50,7 +50,7 @@ Promises Reusable frameworks & components, which keeps the one register, that ea
 1. To report a recommendation: the item is a packaged innovation and the Technical Team recommends it (first scenario, Given; graph description). Open: whether ontology quality and validation tooling counts, and what makes an item recommended (entry, open questions 1 and 2).
 2. To report a recommendation: the item, and that the Technical Team recommends it, are stated (first scenario, Given).
 3. To report an adoption: the register shows the item as recommended (second scenario, Given; third scenario).
-4. To report an adoption: a team has adopted the item, and the team is stated (second scenario, Given). Open: what shows it (entry, open question 4).
+4. To report an adoption: the team's own record shows that the team has adopted the item, and the team is stated (second scenario, Given; Architecture & Standards 9; Knowledge Engineering 4).
 5. To send an adoption report to the origin team: the packaged innovation started in a Product Team, and that team is recorded as its origin (sixth scenario, Given; steward survey decision, Experimentation & Innovation 2).
 
 ## Guarantees
@@ -65,7 +65,9 @@ Promises Reusable frameworks & components, which keeps the one register, that ea
 8. Nothing a product ships is passed as an adoption: that record stays with the Product Team (policy, point 3). No scenario states it.
 9. When an adoption of a packaged innovation that started in a Product Team is reported, the origin team is also sent an adoption report naming the adopting teams and no person; the report asks nothing of the origin team ("The team where an innovation started is told of its adoption"; steward survey decision, Experimentation & Innovation 2).
 
-It promises nothing about whether every adoption is reported: what shows an adoption is open (entry, open question 4).
+10. An adoption is counted only from the adopting team's own record (a product's shipped-component record, or for ontology quality tooling the team's own dependency record), and no report of its adoption is asked of the team ("An adoption is counted from the team's own record"; steward survey decisions, Architecture & Standards 9 and Knowledge Engineering 4).
+
+It promises nothing about whether every adoption is reported: no context-map row yet carries the teams' records to this subdomain (entry, open question 4).
 
 ## Error behaviour
 
@@ -81,9 +83,8 @@ Codes marked *new* are proposed in this run's notes; the others exist in `contra
 | This capability is asked to make the entry in the register itself, or to keep its own register | `tech.declined.packaging-is-not-registering` | Nothing is recorded here as a register (guarantees 1 and 2) | Has the entry made by the Recommendation and adoption register |
 | A report is asked to require a team to adopt the item | `tech.declined.recommendation-is-not-a-requirement` | Nothing is required of any team (guarantee 6) | A requirement on every team comes only from a standard approved in Standards |
 | The register cannot take the report | `tech.provider-unavailable.adoption-register-unavailable` (*new*) | Nothing is counted as passed (guarantee 2) | Reports again when the register can take it |
-| It is needed whether the item (here, ontology quality and validation tooling) is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` | Nothing is passed on an assumption | Stops and raises the open question (entry, open question 1) |
+| It is needed whether an item other than ontology quality tooling, not packaged here, is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` | Nothing is passed on an assumption | Stops and raises the open question (entry, open question 1) |
 | It is needed whether a packaged innovation is recommended, and which role decides it | `tech.undecided.innovation-recommendation-decision-not-defined` (*new*) | No recommendation is passed on an assumption | Stops and raises the open question (entry, open question 2) |
-| It is needed what shows that a team has adopted the item | `tech.undecided.adoption-confirmation-source` | No adoption is passed on an assumption | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -97,7 +98,7 @@ Edges to other capabilities of `tech:journey/ontology-quality-tool-release`. Rep
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Innovation adoption reporting | triggers | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | What is passed is what the register enters (graph description, "to the one register"; register contract, input "A recommendation … Packaging & dissemination, for packaged innovations"; `tech:journey/recommendation-register-upkeep` "Comes from" this capability) |
-| Shared asset dependency tracking (`pt:capability/shared-asset-dependency-tracking`) | precedes | Innovation adoption reporting | Order only: teams adopt and record the tooling at stage 5 before adopters are reported at stage 6. No `requires`: no source says that record is what shows an adoption (entry, open question 4) |
+| Shared asset dependency tracking (`pt:capability/shared-asset-dependency-tracking`) | precedes | Innovation adoption reporting | Teams adopt and record the tooling at stage 5 before adopters are reported at stage 6. Knowledge Engineering 4 makes the team's own dependency record what shows an adoption of ontology quality tooling (precondition 4), so a `requires` edge is now supported; the graph keeps `precedes` until it is changed (survey knock-on notes) |
 | Cross-context validation (`tech:capability/cross-context-validation`) | precedes | Innovation adoption reporting | Order only: stage 3 before stage 6. Whether a validated item counts as a recommendation is open (entry, open question 1) |
 
 No `requires` edge is reported: no precondition here is shown by a source to hold only because another capability of this journey produced it. Precondition 3 rests on the register, which in this journey sits in the same stage.
@@ -112,9 +113,9 @@ No `requires` edge is reported: no precondition here is shown by a source to hol
 
 ## Open questions
 
-1. Whether ontology quality and validation tooling is a recommendation the register holds (entry, open question 1). Needs agreement from `tech-architecture-standards`.
+1. Settled for ontology quality tooling (Knowledge Engineering 4): a component in the one register. Other items not packaged here stay open (entry, open question 1). Needs agreement from `tech-architecture-standards`.
 2. What makes a packaged innovation recommended, and which role decides (entry, open question 2).
 3. Which context-map row, if any, carries recommendation and adoption reports to Reusable frameworks & components (entry, open question 3).
-4. What shows an adoption, and how it reaches Packaging & dissemination (entry, open question 4). Until it is answered, precondition 4 cannot be checked by rule, although the candidate mode is deterministic.
+4. Settled (Architecture & Standards 9; Knowledge Engineering 4): the team's own record shows an adoption. How that record reaches Packaging & dissemination has no context-map row, and which record governs when a team has both a shipped-component record and a dependency record is not said (entry, open question 4).
 5. Whether changes and withdrawals of a recommendation pass through here (entry, open question 5).
 6. The adoption report to the origin team travels on the "innovations discovered locally" link (Experimentation & Innovation 2), whose rows in both teams' context maps run one way and do not name it yet; no cross-domain contract carries it (entry, open question 6).

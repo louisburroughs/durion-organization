@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
 ---
 
 # Risk appetite reporting: capability contract
@@ -31,6 +32,7 @@ Promises Governance that what it receives as the risk appetite reporting is the 
 | The enterprise risk picture | The risks in the enterprise risk register, as assessed and ranked | Enterprise risk (`mgmt:capability/enterprise-risk-register`, `mgmt:capability/risk-assessment-and-treatment`) | no; people risk in aggregate only | always |
 | Control status | The state of the controls behind the position | Compliance (context map, "Obligations; control status") | no | Open: whether always |
 | Financial exposure | A funding gap or commitment an approved cash forecast shows | Capital planning, through the register (cross-domain contract `capital-planning-to-enterprise-risk-financial-exposure`) | no | when reported |
+| A shortfall above appetite | That Cash flow and treasury management has found a shortfall above the risk appetite, which triggers the immediate report | Cash flow and treasury management (`mgmt:capability/cash-flow-and-treasury-management`; steward survey Finance & Investor Relations 4) | no | when a shortfall is above appetite |
 | The approval or the decline | The Enterprise risk officer's decision on the drafted report | Enterprise risk officer | no | before the report reaches Governance |
 
 ## Outputs
@@ -53,6 +55,7 @@ Promises Governance that what it receives as the risk appetite reporting is the 
 3. The position takes into account each kind of risk reported to Enterprise risk (delivery, financial, technical, security and people risk), including the financial exposure a cash forecast shows ("The reported position draws on every kind of risk reported").
 4. Nothing in the report is a fact about one person ("People risk appears in aggregate only").
 5. The reporting never sets or changes the risk appetite; setting and checking it remain in Governance ("Reporting does not set the risk appetite").
+6. A shortfall above the risk appetite that Cash flow and treasury management reports triggers an immediate report to Governance, outside the reporting period, approved by the Enterprise risk officer like any other; a shortfall within appetite waits for the period's report ("A shortfall above appetite is reported at once"; steward survey Finance & Investor Relations 4).
 
 ## Error behaviour
 
@@ -67,7 +70,6 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 | A fact about one person is asked for, or would enter the report | `mgmt.not-permitted.individual-data-in-risk-reporting` | Nothing about a person is reported (guarantee 4) | Asks for, or supplies, the aggregate |
 | A domain's or team's report for the period is missing, and it must be known whether the position may be reported without it | `mgmt.undecided.risk-position-with-reports-missing` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
 | The position is above the appetite and it must be known what follows | `mgmt.undecided.risk-position-above-appetite` | The position is reported as it is; nothing else follows | Stops and raises the open question (entry, open question 2) |
-| A cash forecast shows a shortfall and a report outside the period is to follow | `mgmt.undecided.forecast-shortfall-escalation` (existing) | The exposure is in the register; nothing else follows | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -81,7 +83,7 @@ Only edges to capabilities of `mgmt:journey/cash-and-payment-run-cycle`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Cash flow and treasury management (`mgmt:capability/cash-flow-and-treasury-management`) | precedes | Risk appetite reporting | Stage 1 before stage 6: the approved forecast shows the shortfall and passes it to Enterprise risk as financial exposure (its guarantee 5) before the position is reported. Not `requires`: the report does not depend on a shortfall |
+| Cash flow and treasury management (`mgmt:capability/cash-flow-and-treasury-management`) | triggers | Risk appetite reporting | A shortfall above appetite triggers the immediate report (guarantee 6; steward survey Finance & Investor Relations 4). Replaces the earlier `precedes`. Not `requires`: the period's report does not depend on a shortfall |
 
 No edge is reported to `mgmt:capability/credit-facility-management` (same stage): no source says whether the two run together or in an order.
 
@@ -90,14 +92,14 @@ No edge is reported to `mgmt:capability/credit-facility-management` (same stage)
 - Capability entry: [`../capabilities/risk-appetite-reporting.md`](../capabilities/risk-appetite-reporting.md)
 - Specification: [`../specifications/risk-appetite-reporting.feature`](../specifications/risk-appetite-reporting.feature)
 - Rules: none in the catalog; see Rules enforced.
-- Decisions: none recorded for this capability.
+- Decisions: steward survey Finance & Investor Relations 4 (immediate report on a shortfall above appetite).
 - Cross-domain contracts it relies on: [`enterprise-risk-to-governance-risk-appetite-reporting`](enterprise-risk-to-governance-risk-appetite-reporting.md) (draft, written in this run); [`capital-planning-to-enterprise-risk-financial-exposure`](capital-planning-to-enterprise-risk-financial-exposure.md) (draft).
 
 ## Open questions
 
 1. How the risk appetite is set and reaches Enterprise risk (entry, open question 1); until then precondition 1 cannot hold.
 2. What follows a position above the appetite (entry, open question 2).
-3. The reporting period and a report outside it after a forecast shortfall (entry, open question 3). Its answer decides whether cash flow and treasury management `triggers` this capability.
+3. The reporting period (entry, open question 3). *Decided (steward survey Finance & Investor Relations 4):* a shortfall above appetite triggers the immediate report (guarantee 6), so Cash flow and treasury management `triggers` this capability; `mgmt.undecided.forecast-shortfall-escalation` is no longer raised here.
 4. Reporting with a domain's report missing (entry, open question 4).
 5. What the position contains and what the approval tests (entry, open questions 5 and 6).
 6. Whether the enterprise risk register or this capability is the Enterprise risk end of the financial exposure contract (that contract's open question 4): this run proposes the register receives it and this capability reads it from there.

@@ -15,18 +15,22 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 ---
 
 # Vision and mission stewardship: capability contract
 
-Promises those who draft, communicate and oversee the corporate strategy one current vision and mission, decided by people and never a draft, and a report of where drafted themes and goals align with them. The capability is a proposal no domain map names; the contract promises nothing about who decides.
+Promises those who draft, communicate and oversee the corporate strategy one current vision and mission, decided by people and never a draft, and a report of where drafted themes and goals align with them.
+
+Decided (steward survey decisions, Strategy & Governance 2): the vision and mission fold into theme setting. They are decided with the themes and goals by the Management Team's consensus, and the board does not approve them (Strategy & Governance 1). This contract stands until the graph folds the capability into Strategic theme setting; its decision input is then that capability's.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A proposed vision or mission, or a change | A draft; never the vision and mission | Strategy (Chief executive officer; Chief technology officer for the technology side; candidates) | no | when they are formulated or revised |
-| The decision on the vision and mission | That the people accountable have decided them. Open: who decides (entry, open question 2) | Open | no | before a vision and mission stand |
+| The decision on the vision and mission | That the Management Team has decided them by consensus, with the themes and goals (Strategy & Governance 1 and 2) | Consensus decisions & escalation (Management Team) | no | before a vision and mission stand |
 | Drafted themes and goals | A draft of the corporate themes and goals | Strategy (`mgmt:capability/strategic-theme-setting`) | no | for the alignment check |
 | Decision rights and approvals | The authority within which strategy is set. Open: its content | Governance | no | always |
 
@@ -41,7 +45,7 @@ All three receiving subdomains are in the Strategy & Governance domain (shared k
 
 ## Preconditions
 
-1. For a vision and mission to stand: the people accountable have decided them; a draft is not enough ("A draft is not the vision and mission"). Open: who decides.
+1. For a vision and mission to stand: the Management Team has decided them by consensus, with the themes and goals; a draft is not enough ("A draft is not the vision and mission"; Strategy & Governance 1 and 2).
 2. For the alignment check: a vision and mission stand and themes and goals have been drafted ("The themes and goals are checked against the vision and mission").
 
 ## Guarantees
@@ -61,8 +65,6 @@ All codes below are new with this contract.
 | A draft is to stand, be passed on or be communicated and the people accountable have not decided it | `mgmt.not-ready.vision-and-mission-not-decided` | The vision and mission that stand, if any, stay as they are (guarantee 2) | Take the draft to the decision |
 | An alignment check is asked for and no themes and goals have been drafted | `mgmt.not-ready.no-draft-themes-to-align` | Nothing is reported as aligned | Draft the themes and goals first |
 | The vision and mission are to be communicated outside the company by this capability | `mgmt.not-permitted.vision-and-mission-communicated-outside-communications` | Nothing is communicated (guarantee 4) | Pass them to Brand & corporate communications |
-| Who decides the vision and mission has to be known | `mgmt.undecided.vision-and-mission-decision-authority` | No draft comes to stand on an assumed authority | Stop and raise the open question (entry, open question 2) |
-| Whether the board must approve the vision and mission has to be known | `mgmt.undecided.vision-and-mission-board-approval` | Open | Stop and raise the open question (entry, open question 2) |
 | Drafted themes and goals do not align with the vision and mission | `mgmt.undecided.themes-not-aligned-with-vision-and-mission` | The report says where they do not align (guarantee 3). Open: what follows | Stop and raise the open question (entry, open question 3) |
 | The vision or mission is changed while themes, goals or communications rest on it | `mgmt.undecided.vision-and-mission-changed-while-relied-on` | The changed vision and mission pass on as in guarantee 4. Open: what happens to what rested on the old ones | Stop and raise the open question |
 
@@ -95,6 +97,6 @@ Edges to capabilities of `mgmt:journey/corporate-strategy-cycle` only.
 ## Open questions
 
 1. The journey's outcome publishes the vision and mission "to every team and to Capital planning"; no context-map row carries them out of the domain. Reported as hand-overs with no row; no cross-domain contract was written.
-2. Whether the capability exists apart from Strategic theme setting, and who decides (entry, open questions 1 and 2). Both change precondition 1 and the first two scenarios.
+2. *Settled* (Strategy & Governance 1 and 2): the vision and mission fold into Strategic theme setting and are decided by Management Team consensus. Folding the capability into Strategic theme setting is a graph change, listed in the notes; until it is made this contract stands.
 3. The alignment check runs on drafted themes and goals (stage 5), after the review at stage 4; the journey shows the capability at stage 4 only.
 4. "Vision" and "mission" are in no glossary.

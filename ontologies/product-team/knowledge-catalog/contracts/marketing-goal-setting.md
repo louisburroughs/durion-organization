@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # Marketing goal setting: capability contract
@@ -55,8 +56,9 @@ Nothing leaves the Product Team from this capability.
 3. Without consensus the draft stays a draft; no vote or tie-breaker makes it the team's goals ("Without consensus there are no agreed marketing goals"; `pt:catalog/invariant/consensus-not-voting`).
 4. The goals are the team's own: Business Support supplies the method and help in applying it and chooses no goal or measure ("The team sets its own goals with Business Support's method"; `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`).
 5. Data and candidate measures supplied by AI enter the draft only as the Product marketer chooses them, and none is a goal until the team has agreed it ("Candidate measures from AI are not goals"; graph, mode reason, candidate).
+6. Agreed goals are held in the Team decision record and are reopened only by the team's consensus; where they rested on wrong information, that is corrected on record and members are told, and the goals stay as they are until the team agrees otherwise (steward survey, Management 7; no scenario).
 
-It promises nothing about the period the goals cover, what the measures are, whether they use common metric definitions, how agreed goals are changed, or how goals bear on the marketing fund (open questions 1 to 5).
+It promises nothing about the period the goals cover, what the measures are, whether they use common metric definitions, or how goals bear on the marketing fund (open questions 1, 2, 4 and 5).
 
 ## Error behaviour
 
@@ -72,7 +74,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | Marketing goals are looked for and none are recorded | `pt.not-found.marketing-goals-not-found` (*new*) | Nothing is returned | Draft the goals |
 | The period the goals cover must be known and no rule sets it | `pt.undecided.commercial-goal-period-undefined` (*new*) | Open | Stop and raise the open question (open question 1) |
 | It must be known what the measures, segments or channels are, or whether a measure must use common metric definitions | `pt.undecided.goal-measure-definitions-undefined` (*new*) | No measure is given as required on an assumed definition | Stop and raise the open question (open question 2) |
-| Agreed goals are to be changed | `pt.undecided.decision-revisiting` | The agreed goals stay as they are | Stop and raise the open question (open question 3) |
+| Agreed goals are to be changed without the team's consensus to reopen them | `pt.not-ready.no-consensus-decision-to-record` | The agreed goals stay as they are (guarantee 6) | Take the change to the team's consensus (Consensus decision-making) |
 
 ## Rules enforced
 
@@ -105,7 +107,7 @@ Not reported: edges to the stage 4 referrals (legal and privacy questions arise 
 
 1. The period goals are set for, and how often.
 2. What the measures are, which segments and channels, and whether measures must use common metric definitions. Needs agreement from `bss-marketing-analytics-enablement`.
-3. Whether and how agreed goals are changed.
+3. Settled (steward survey, Management 7): agreed goals are reopened only by the team's consensus (guarantee 6).
 4. Whether baselines are a condition of drafting.
 5. How the goals bear on the marketing fund committed from the profit share. Needs agreement from `pt-finance`.
 6. No context-map row carries a Go-to-Market matter to Consensus decisions & escalation; the consensus contract accepts matters from any of the team's domains.

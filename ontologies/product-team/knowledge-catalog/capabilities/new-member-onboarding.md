@@ -12,6 +12,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - mgmt:catalog/contract/new-hire-intake
   - mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 10)
 ---
 
 # New member onboarding
@@ -93,6 +94,6 @@ Who the new member is, what they have been introduced to and when they joined ar
 4. **Devices and accounts.** The graph relates onboarding to Workplace technology support, but no context-map row joins Membership & hiring to it; how the team learns that the member's working access is ready, and what onboarding does when it is not, is not recorded.
 5. **Onboarding training and materials.** The context-map row "people-practice training" carries them, and the Business Support cross-domain contract covers hiring and interviewing only for now. Whether onboarding training is on request, as hiring training is, is not yet written there.
 6. **Successor members.** The Continuity steward contributes, but no context-map row joins Membership & hiring to Product succession & continuity, and how a single-holder responsibility reaches onboarding is not recorded.
-7. **Mentoring.** Whether Technical Team mentoring applies to members a Product Team hired directly is a gap in the integration journey (stage 3).
+7. Settled: **mentoring.** Technical Team mentor matching serves a member the Product Team hired directly only on the team's request, as a service, not as a stage of the integration journey (Technical steward survey, Talent Development 10, agreed by `pt-management` in the survey knock-on pass, 7 December 2026). The journey's stage 3 and the context-map row are for the graph steward and the cartographer.
 8. **AI-autonomous learning.** The secondary mode would have AI deliver product and process learning on demand. What it may read, and whether it keeps any record about the member, is undecided.
 9. **Role question, parked:** who holds the Membership coordinator role is a role question for the Management domain map's open questions.

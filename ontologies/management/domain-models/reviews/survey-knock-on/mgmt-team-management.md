@@ -120,7 +120,7 @@ Domain agent `mgmt-team-management`. Decisions: `ontologies/management/domain-mo
 
 | Decision | Agent | File | What it needs |
 | --- | --- | --- | --- |
-| TM 1 | `pt-management` | ontologies/product-team/knowledge-catalog (team decision record) | Fold the decision record into the consensus act |
+| TM 1 | `pt-management` | ontologies/product-team/knowledge-catalog (team decision record) | Fold the decision record into the consensus act (not applied: conflicts with the Product Team decision Management 7, under which the Team decision record also holds received binding decisions that are no consensus act, and with pt-finance's and pt-go-to-market's rows that keep it as a capability; `pt-management` does not agree for the Product Team) |
 | TM 1, 15 | `bss-team-management` | ontologies/business-support/knowledge-catalog (team decision log; staffing-needs-identification specification) | Fold the decision log; remove the approval of the drafted need |
 | TM 7, 10 | `tech-team-management`, `tech-talent-development` | ontologies/technical/knowledge-catalog (mentor-capacity-monitoring, responsibility-cover-planning, conduct and conflict-of-interest application) | Carry TM 7; one conflict-of-interest shape (TM 10) |
 | TM 9, 12, 13, 14 | `mgmt-strategy-governance` | Executive decision list, consensus-unless policy, conflict-of-interest rule, board's founder-role hiring | Board approves list changes; one executive per entry except the joint below-C-level complaint outcome; intake of disputed stakes; founder-role hiring |

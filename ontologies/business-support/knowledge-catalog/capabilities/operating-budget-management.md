@@ -16,6 +16,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1)
 ---
 
 # Operating budget management
@@ -63,6 +65,8 @@ Settled by a recorded decision:
 - **A budget check before a staffing need or outside help.** When no present member can cover a responsibility or the team is short of capacity, the team checks its own budget first, then decides by consensus between a staffing need and outside help within its limits (steward survey, Team Management 9). The check is the same self-managed check as for a hire: a result, not an approval.
 - **The agreed budget reaches the books as a fact the team owns.** The agreed operating budget goes to the Management Team's books as a fact the team owns, not as something the books approve; profit share stays outside the operating budget, in its own allocation (steward survey, Team Management 11).
 - **The team buys as a Product Team does.** The Business Support Team places its own orders and confirms its own expense claims and card spend against its operating budget; Payables (Management Team) pays (steward survey, Team Management 12).
+- **No consensus for each purchase within the budget.** A role that owns a Business Support service buys within the agreed operating budget and the Management Team's limits without a consensus decision per purchase: the people-practice trainer decides fit and buys an outside training programme (steward survey, People Enablement 9, 7 December 2026).
+- **Outside help in a shortfall comes from the team's own budget.** When the team lacks coaching or legal capacity, it buys outside help itself, from its own operating budget and within its limits, after its own budget check and through a purchase stage (sourcing advice, contract, signature routing) (steward survey, Service Management 1, 7 December 2026; Team Management 9).
 
 Not settled; each is an open question:
 

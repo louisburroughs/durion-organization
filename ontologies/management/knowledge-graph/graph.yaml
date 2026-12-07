@@ -1878,7 +1878,7 @@ nodes:
     sources: ["mgmt:catalog/capability/certification-and-external-audits", "mgmt:catalog/contract/certification-and-external-audits"]
   - id: mgmt:capability/ai-agent-standards-approval
     type: Capability
-    label: "AI agent standards approval"
+    label: "AI agent standards review"
     description: "Reviewing and approving the requirements the Technical Team proposes for how product AI agents behave, how much autonomy they have and how they are checked, as standards each Product Team's agent works within."
     props:
       status: candidate
@@ -1890,7 +1890,7 @@ nodes:
     sources: ["mgmt:catalog/capability/ai-agent-standards-approval", "mgmt:catalog/contract/ai-agent-standards-approval"]
   - id: mgmt:capability/backup-and-recovery-requirements-approval
     type: Capability
-    label: "Backup and recovery requirements approval"
+    label: "Backup and recovery requirements review"
     description: "Reviewing and approving the product backup and recovery requirements the Technical Team proposes, as standards each Product Team meets."
     props:
       status: candidate
@@ -1981,8 +1981,8 @@ nodes:
     props:
       status: candidate
       basis: map
-      mode: ai-led-human-approved
-      mode_secondary: [deterministic]
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Routine administration can be scripted, but changes to access on payroll, finance and billing systems need a role holder's approval."
     sources: ["mgmt:catalog/capability/company-software-administration", "mgmt:catalog/contract/company-software-administration"]
@@ -1994,7 +1994,7 @@ nodes:
       status: candidate
       basis: map
       mode: ai-autonomous
-      mode_secondary: [ai-assisted]
+      mode_secondary: [ai-assisted, ai-led-human-approved]
       provider: in-house
       mode_reason: "AI can resolve most support requests within set limits; a person takes the cases it cannot, and outcomes are reviewed afterwards."
     sources: ["mgmt:catalog/capability/workplace-user-support", "mgmt:catalog/contract/workplace-user-support"]
@@ -4680,7 +4680,7 @@ nodes:
           gap: "How Standards reviews a proposal (who is consulted, whether Product Teams comment before approval) is not set in the domain map."
         - name: "Check against security policy and regulatory obligations"
           roles: ["bss:role/security-risk-architect", "mgmt:role/compliance-officer"]
-          gap: "No capability names this cross-check as a step of approval; it is inferred from the context-map constraint that Business Support's security policies and legal obligations bind as they are."
+          gap: "The check against Business Support's security policies and Compliance's obligations is required before Standards decides (Shared Operations 2); no capability names it as a step of approval."
         - name: "Approval decision"
           roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer"]
           gap: "Whether approval is a Management Team consensus decision or sits on the CEO/CTO list is open (domain map open question 6)."
@@ -4915,6 +4915,8 @@ nodes:
         - name: "Declaration of the change as mandatory"
           roles: ["mgmt:role/shared-services-agreement-owner", "mgmt:role/chief-technology-officer"]
           gap: "Whether declaring a change mandatory is a consensus decision or on the CEO/CTO list is open (open question 6)."
+        - name: "Trial of the migration method"
+          roles: ["tech:role/portability-method-steward"]
         - name: "Supply of method and tooling"
           roles: ["tech:role/portability-method-steward", "tech:role/pipeline-tooling-engineer"]
         - name: "Planning and doing of the work in each product"
@@ -5265,7 +5267,6 @@ nodes:
           roles: ["tech:role/sourcing-analyst"]
         - name: "Decision to exit"
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/chief-technology-officer", "mgmt:role/management-consensus-facilitator"]
-          gap: "Who decides to exit a shared vendor is not set."
         - name: "Migration of every team"
           roles: ["mgmt:role/shared-services-agreement-owner"]
         - name: "Contract termination and data return"
@@ -16476,11 +16477,6 @@ edges:
     props:
       role: "source of what was paid to each supplier"
   - from: mgmt:capability/sourcing-strategy-and-spend-overview
-    to: pt:subdomain/purchasing-outside-services
-    type: relates_to
-    props:
-      role: "source of the team's own purchases and vendors for the overview"
-  - from: mgmt:capability/sourcing-strategy-and-spend-overview
     to: bss:subdomain/sourcing-purchasing
     type: relates_to
     props:
@@ -24505,47 +24501,47 @@ edges:
     to: tech:capability/cross-team-migration-method
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: mgmt:journey/mandatory-cross-team-change
     to: tech:capability/migration-method-development
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: mgmt:journey/mandatory-cross-team-change
     to: tech:capability/mandatory-change-tooling
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: mgmt:journey/mandatory-cross-team-change
     to: pt:capability/mandatory-change-planning
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/mandatory-cross-team-change
     to: pt:capability/release-deployment
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/mandatory-cross-team-change
     to: mgmt:capability/mandatory-cross-team-change-coordination
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/mandatory-cross-team-change
     to: tech:capability/mandatory-change-tooling
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/mandatory-cross-team-change
     to: mgmt:capability/standards-exception-and-non-conformance-handling
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/mandatory-cross-team-change
     to: mgmt:capability/enterprise-risk-register
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/mandatory-cross-team-change
     to: mgmt:domain/shared-operations
     type: relates_to
@@ -33061,12 +33057,6 @@ edges:
       basis: "ontologies/management/domain-models/journey-map.md"
       note: "Stage 4 before stage 5."
   - from: mgmt:capability/workplace-technology-planning
-    to: mgmt:capability/vendor-sourcing-and-selection
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Introducing, running and retiring an internal system, stages 1 and 2); mgmt:catalog/contract/vendor-sourcing-and-selection precondition 1"
-      note: "Requirements at stage 1, sourcing and contracting at stage 2. Whether approved system requirements are a condition of sourcing is not recorded, so not 'requires'."
-  - from: mgmt:capability/workplace-technology-planning
     to: mgmt:capability/hr-payroll-system-configuration
     type: parallel_with
     props:
@@ -33491,12 +33481,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
       note: "Order of the journey only (stage 2, then stage 3); whether drafting waits for an accepted assessment is open."
-  - from: mgmt:capability/supplier-risk-and-exit-planning
-    to: mgmt:capability/shared-vendor-contract-ownership
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
-      note: "Order of the journey only (stage 2, then stage 5)."
   - from: mgmt:capability/shared-vendor-contract-ownership
     to: tech:capability/standard-billing-integration
     type: precedes
@@ -34602,12 +34586,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor); mgmt:catalog/contract/mandatory-cross-team-change-coordination"
       note: "Journey order (stage 4, then stage 5); the accepted exit plan is an input. Not requires: an exit plan is not the decision to exit, whose owner is not set."
-  - from: mgmt:capability/consensus-decision-making
-    to: mgmt:capability/mandatory-cross-team-change-coordination
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor, stage 4 gap)"
-      note: "Journey order only (stage 4, then stage 5); who decides the exit is a recorded gap."
   - from: mgmt:capability/mandatory-cross-team-change-coordination
     to: bss:capability/contract-ending-and-transfer-support
     type: precedes
@@ -35037,18 +35015,6 @@ edges:
     props:
       basis: "mgmt:journey/annual-financial-statements-and-audit stage 5"
       note: "Both in stage 5; no source orders them."
-  - from: mgmt:capability/certification-and-external-audits
-    to: mgmt:capability/standards-exception-and-non-conformance-handling
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, Gaining and keeping a certification"
-      note: "Stage 4 (audit and findings recorded in Standards) before stage 5; no source says a finding starts this capability by itself"
-  - from: mgmt:capability/standards-exception-and-non-conformance-handling
-    to: mgmt:capability/control-remediation-follow-up
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, Gaining and keeping a certification"
-      note: "Both in stage 5; no source orders them or splits the findings between them"
   - from: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
     to: pt:term/approved-standard
     type: relates_to
@@ -35318,12 +35284,6 @@ edges:
     props:
       basis: "mgmt:journey/obligation-adoption; mgmt:catalog/contract/mandatory-cross-team-change-coordination (Inputs)"
       note: "Stage 4 before stage 6; coordination names Standards as the source of a forcing change from a standard or regulation, and only where one is needed."
-  - from: mgmt:capability/mandatory-cross-team-change-coordination
-    to: tech:capability/migration-method-development
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md; tech:catalog/contract/migration-method-development precondition 1"
-      note: "Stage 2 (declaration) then stage 3 of the journey; not requires, because the capability also develops methods with no declared change, and whether it drafts the method of a declared change is open."
   - from: mgmt:capability/media-relations
     to: mgmt:capability/emergency-communications-coordination
     type: requires
@@ -35567,24 +35527,12 @@ edges:
     props:
       basis: "mgmt:catalog/contract/ai-agent-standards-approval precondition 1"
       note: "There is nothing to decide without the proposal (precondition 1)."
-  - from: mgmt:capability/standards-publication-and-versioning
-    to: mgmt:capability/ai-agent-standards-approval
-    type: requires
-    props:
-      basis: "mgmt:catalog/contract/standards-publication-and-versioning precondition 1; mgmt:catalog/contract/ai-agent-standards-approval guarantee 1"
-      note: "Publication's precondition 1 is approval by an approving capability; approved requirements pass to it (guarantee 1)."
   - from: mgmt:capability/backup-and-recovery-requirements-approval
     to: tech:capability/backup-and-recovery-requirements-proposal
     type: requires
     props:
       basis: "mgmt:catalog/contract/backup-and-recovery-requirements-approval precondition 1"
       note: "There is nothing to decide without the proposal (precondition 1)."
-  - from: mgmt:capability/standards-publication-and-versioning
-    to: mgmt:capability/backup-and-recovery-requirements-approval
-    type: requires
-    props:
-      basis: "mgmt:catalog/contract/standards-publication-and-versioning precondition 1; mgmt:catalog/contract/backup-and-recovery-requirements-approval guarantee 1"
-      note: "Publication's precondition 1 is approval by an approving capability; approved requirements pass to it (guarantee 1)."
   - from: mgmt:capability/backup-and-recovery-requirements-approval
     to: tech:capability/standards-check-definition
     type: precedes
@@ -36579,3 +36527,84 @@ edges:
     props:
       role: "source of matters referred straight to Disputes & claims from a Product Team's Customer success & accounts"
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)"
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: mgmt:capability/technical-standards-approval
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)"
+      note: "AI agent requirements are reviewed, then decided in Standards by consensus with the CTO's agreement."
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: mgmt:capability/technical-standards-approval
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)"
+      note: "Backup and recovery requirements are reviewed, then decided in Standards by consensus with the CTO's agreement."
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: tech:capability/cross-team-migration-method
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)"
+      note: "The declaration that a change is mandatory triggers the Technical Team's method."
+  - from: mgmt:journey/supplier-exit
+    to: mgmt:capability/corporate-continuity-planning
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: mgmt:capability/supplier-risk-and-exit-planning
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5, 6)"
+      note: "Procurement holds the contract once the risk assessment and exit plan are prepared and the CTO has agreed them."
+  - from: mgmt:capability/sourcing-strategy-and-spend-overview
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "destination of a team vendor's risk"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)"
+  - from: mgmt:capability/service-performance-review
+    to: mgmt:capability/service-agreement-management
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)"
+      note: "A lasting shortfall feeds an agreement change."
+  - from: mgmt:capability/vendor-sourcing-and-selection
+    to: mgmt:capability/workplace-technology-planning
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 12)"
+      note: "The owning function states and accepts an internal system's or device's requirements before sourcing."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:capability/corporate-purchasing
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)"
+      note: "A missing licence starts a corporate purchase, and set-up waits for it."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:capability/break-glass-access-custody
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)"
+      note: "A sole-held account goes into break-glass custody first."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: bss:capability/legal-hold-handling
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)"
+      note: "No account is closed, licence released or device wiped until the legal hold check clears."
+  - from: mgmt:journey/mandatory-cross-team-change
+    to: tech:capability/technology-transfer-experiments
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/product-ontology-guideline-approval
+    to: tech:capability/standards-proposal-drafting
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4, 5)"
+      note: "The Management Team decides an exit, and declares a change mandatory, by consensus."

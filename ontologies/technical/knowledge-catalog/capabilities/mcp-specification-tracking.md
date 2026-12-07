@@ -10,6 +10,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md (Scouting a new technology into an experiment; Taking up a change to the MCP specification; Revising the API documentation standards)
   - ontologies/technical/domain-models/capability-map.md (MCP tool generation)
   - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 13)
 ---
 
 # MCP specification tracking
@@ -30,7 +31,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** MCP generator maintainer (`tech:role/mcp-generator-maintainer`), whose description includes "their tracking of the MCP specification".
 - **Contributing:** Agent tooling engineer (`tech:role/agent-tooling-engineer`): "Impact of MCP specification changes on agent frameworks and model integration".
-- **In the journey this entry is written for** (`tech:journey/technology-scouting-to-experiment`, stage 1), the stage names the Technology researcher, the Model provider watcher and the Agent tooling engineer. The MCP generator maintainer is not named in that stage (Open questions 2).
+- **In the journey this entry was written for** (`tech:journey/technology-scouting-to-experiment`, stage 1), the stage names the Technology researcher, the Model provider watcher and the Agent tooling engineer. The capability leaves that stage (Experimentation & Innovation 13), so the absence of the MCP generator maintainer there no longer matters (Open questions 2).
 
 ## How it is done
 
@@ -39,7 +40,7 @@ Candidate, from the graph: mode **AI-led, human-approved**, with **AI-autonomous
 ## Starts when
 
 - "The MCP specification body publishes a new or changed version of the specification" (`tech:journey/mcp-specification-change-uptake`, trigger; stage 1, "Detection of the specification change").
-- In `tech:journey/technology-scouting-to-experiment`, stage 1, "Scouting of the technology", alongside Technology scouting and Model provider watch. The journey's trigger ("spotted by scouting, a vendor, an open-source community or a model provider change") does not name a change to the MCP specification (Open questions 1).
+- Not in `tech:journey/technology-scouting-to-experiment`: a change to the MCP specification does not start the scouting journey, the capability leaves its stage 1, and MCP specification change uptake keeps its own journey (Technical decisions-steward-survey, Experimentation & Innovation 13).
 
 ## Ends when
 
@@ -55,10 +56,10 @@ Settled by a recorded decision, a domain map or a context-map row:
 - **A change every team must make by a fixed date is not run or tracked here.** The Management Team tracks it in Shared services management; the Technical Team supplies the method and tooling (Technical domain map, Decisions from review). `tech:journey/mcp-specification-change-uptake` hands such a case to the mandatory cross-team change ("Leads to").
 - **The OpenAPI specification and knowledge formats are not tracked here.** The same external party sends the OpenAPI specification to API documentation & contract tooling and knowledge formats to the Shared semantic model registry (Technical context map, section 3).
 - **Notice to adopting teams is not given here.** `tech:journey/mcp-specification-change-uptake`, stage 4, uses Component adoption support and the Recommendation and adoption register for it.
+- **A specification change does not start the scouting journey.** It is taken up in `tech:journey/mcp-specification-change-uptake`; nothing is passed from here to scouting or the research agenda (Experimentation & Innovation 13).
 
 Not settled; each is an open question:
 
-- A change that is worth an experiment rather than, or as well as, a generator update (Open questions 5).
 - A proposed update the MCP generator maintainer declines (Open questions 6).
 - The specification cannot be read (Open questions 7).
 
@@ -72,7 +73,7 @@ No rule is recorded on how soon a change is detected, which versions or parts of
 
 ## Used by
 
-- `tech:journey/technology-scouting-to-experiment`, "Scouting a new technology into an experiment", stage 1, Scouting of the technology. The specification and contract are written for this journey.
+- `tech:journey/technology-scouting-to-experiment`, "Scouting a new technology into an experiment", stage 1, Scouting of the technology: the specification and contract were written for this journey; the capability leaves the stage (Experimentation & Innovation 13), and the graph change is pending.
 - Also, in the graphs, not taken through phase 5 here: `tech:journey/mcp-specification-change-uptake` (stages 1 and 2), `tech:journey/api-documentation-standard-revision` (stage 1) and `pt:journey/shared-asset-change-response` (stage 1).
 
 ## Specification
@@ -89,11 +90,11 @@ None is needed. A change record names a version and parts of a published specifi
 
 ## Open questions
 
-1. **Does a change to the MCP specification start this journey?** The journey's trigger names scouting, a vendor, an open-source community and a model provider change, not a specification body; the capability's own route is `tech:journey/mcp-specification-change-uptake`. Whether it belongs in stage 1 here decides that stage's capabilities. Needs agreement from `tech-experimentation-innovation`.
-2. **The accountable role is absent from the stage.** Stage 1 names the Technology researcher, the Model provider watcher and the Agent tooling engineer; the MCP generator maintainer, who owns the capability, is not named.
+1. **Does a change to the MCP specification start this journey?** Decided: no. The capability leaves stage 1 of `tech:journey/technology-scouting-to-experiment`, and MCP specification change uptake keeps its own journey (Experimentation & Innovation 13; this domain agrees).
+2. **The accountable role is absent from the stage.** Moot once the capability leaves the scouting stage (open question 1).
 3. **The limits of unattended watching.** The mode reason allows AI to watch "unattended"; which sources, versions (published or draft) and parts of the specification are watched, and how often, is not recorded.
 4. **Where tracking stops and generation begins.** The description says tracking "translates" changes "into generator updates"; the uptake journey puts the update itself in stage 3 under MCP tool catalog generation. Both sit in MCP tool generation, so this is a boundary inside one subdomain.
-5. **Passing a change on to scouting or the research agenda.** In this journey the stage-1 finding would reach Research agenda setting (stage 2) in Technology research & experiments. No context-map row runs from MCP tool generation, or from AI & Agent Engineering, to Technology research & experiments (the contract for Technology scouting records the same gap for inputs from this domain). Needs agreement from `tech-experimentation-innovation`.
+5. **Passing a change on to scouting or the research agenda.** Decided by the same row: a specification change is not passed to scouting or the research agenda (Experimentation & Innovation 13).
 6. **A declined update.** What follows when the MCP generator maintainer declines a proposed generator update (a revised proposal, a record that the change is not taken up, a notice to anyone) is not recorded.
 7. **The specification cannot be read.** Through what the published specification is received, and what follows when it cannot be read, is not recorded.
 8. **Effect on agent frameworks.** The Agent tooling engineer's contribution is the impact on agent frameworks and model integration, which sit in Automation & agent tooling; how that assessment reaches this capability is not recorded beyond the shared model inside the domain.

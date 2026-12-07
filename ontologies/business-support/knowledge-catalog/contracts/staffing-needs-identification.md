@@ -16,6 +16,8 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 15)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 15)
 ---
 
 # Staffing needs identification: capability contract
@@ -28,7 +30,7 @@ Promises the Business Support Team that a stated staffing need states the skills
 | --- | --- | --- | --- | --- |
 | The demand view | The demand for the Business Support Team's services | Service usage & demand reporting (Service Management domain); Service demand analyst | no | always |
 | The view of work against commitments | Where the team's work exceeds its members' commitments | Project management; Business Support work coordinator | yes, where it shows one member's commitments; held in the team's own records (Project management; Responsibilities & TMLUs) | always |
-| Workforce planning for the company | People strategy and workforce planning. Open: how it bears on the team's need | Talent acquisition, Management Team | no | Open |
+| Workforce planning for the company | People strategy and workforce planning; it informs the team's need and binds it to nothing (Management steward survey, Human Resources 15) | Talent acquisition, Management Team. No context-map row (open question 1) | no | when the team uses it; never a condition |
 
 ## Outputs
 
@@ -49,6 +51,8 @@ Promises the Business Support Team that a stated staffing need states the skills
 2. A drafted staffing need is not passed on to the budget check until the Business Support membership coordinator confirms its wording; until then nothing changes. The confirmation is of the record, not an approval for the team, and no separate approval or consensus on the need is asked for ("A drafted staffing need is not passed on until a person confirms its wording"; steward survey, Team Management 4).
 3. Stating a staffing need opens no vacancy and decides nothing: what to do about the need is the team's consensus decision on opening a vacancy, at stage 3, after the budget check ("Stating a staffing need does not open a vacancy").
 4. A staffing need names skills and roles, never a member or a candidate ("A staffing need names skills and roles, not a person").
+5. No role approves a stated staffing need: once its wording is confirmed (guarantee 2) it goes straight to the team's own budget check, and declining a draft's wording does not stop a member from stating the need ("No role approves a stated staffing need"; Management steward survey, Team Management 15).
+6. The company's people strategy and workforce plan inform the need and bind it to nothing; a need that differs from the plan is stated all the same ("The company's workforce plan informs the need and binds it to nothing"; Management steward survey, Human Resources 15).
 
 ## Error behaviour
 
@@ -57,7 +61,6 @@ Promises the Business Support Team that a stated staffing need states the skills
 | The demand view or the view of work against commitments is missing | `bss.not-ready.staffing-need-inputs-missing` | No staffing need is drafted | Obtain the missing view (Service usage & demand reporting; Project management), then start again |
 | A drafted staffing need is to be passed on to the budget check and the accountable role has not confirmed its wording | `bss.not-ready.staffing-need-not-approved` | The need is not passed on (guarantee 2) | Ask the Business Support membership coordinator to confirm or decline the draft's wording |
 | Whether a shortfall counts as a staffing need cannot be told, because no measure is defined | `bss.undecided.staffing-need-measure` | Open | Stops and raises the open question (entry, open question 2) |
-| The need appears to conflict with the company's workforce planning | `bss.undecided.staffing-need-and-workforce-planning` | Open: no source says how the two relate | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -88,6 +91,6 @@ Edges to capabilities of `bss:journey/member-hiring`. The last row rests on the 
 1. No context-map row carries the demand view from Service usage & demand reporting, or workforce planning from Talent acquisition, into Membership & hiring. No cross-domain contract was written and the tool design has no event.
 2. What makes a shortfall a staffing need is not defined.
 3. Settled; no longer open: the accountable role confirms the wording of the drafted need before it goes to the budget check; it is not an approval for the team (guarantee 2; steward survey, Team Management 4).
-4. How the company's workforce planning bears on the team's need; the input is marked Open.
+4. Settled; no longer open: the company's workforce planning informs the team's need and binds it to nothing (guarantee 6; Management steward survey, Human Resources 15, 7 December 2026).
 5. Which capability in Project management supplies the view of work against commitments.
 6. What is recorded when no staffing need is stated, and for how long, is not recorded.

@@ -6,10 +6,10 @@
 #          ontologies/management/domain-models/context-map.md (Standards to Shared services management, "Service standards"),
 #          ontologies/business-support/domain-models/journey-map.md (Introducing a new Business Support service, stages 2 to 5),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason),
-#          mgmt:catalog/contract/service-agreement-management (guarantee 4), mgmt:catalog/contract/standards-publication-and-versioning (guarantee 5)
+#          mgmt:catalog/contract/service-agreement-management (guarantee 4), mgmt:catalog/contract/standards-publication-and-versioning (guarantee 5),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
 # Limited to bss:journey/new-service-introduction. Not covered, because undecided: a new service that cannot meet an
-# applicable service standard; whether the check must finish before the agreement is agreed; which service standards
-# apply to which service. See Open questions in capabilities/service-standards-alignment.md.
+# applicable service standard; which service standards apply to which service. See Open questions in capabilities/service-standards-alignment.md.
 Feature: Service standards alignment
 
   Scenario: A new service's agreement is brought in step with the service standards
@@ -46,3 +46,10 @@ Feature: Service standards alignment
     And Business Support has not decided by consensus to offer it
     When alignment of its agreement with the service standards is asked for
     Then no agreement is checked or amended for the service
+
+  Scenario: The check is finished before a new service's agreement is made
+    Given Business Support has decided by consensus to offer a new service, and recorded the decision
+    And the check of its agreement against the service standards is not finished
+    When the service agreement is to be made
+    Then no agreement is made for the service
+    And it is made only once the check is finished

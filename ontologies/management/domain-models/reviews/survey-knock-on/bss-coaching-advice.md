@@ -147,10 +147,10 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 
 | Decision | Agent | File | What it needs |
 | --- | --- | --- | --- |
-| CA 4 | `pt-management` | product-team/tools/operations/facilitation-and-mediation-requests.yaml and its contract | A person asks and AI only drafts. The team's operation is the request. Close the team's record when Business Support reports help ended |
-| CA 3 | `pt-management` | product-team/knowledge-catalog/contracts/tmlu-review.md | "The team or a member" asks for coaching. Change to: only the member; the team may suggest |
-| CA 12 | `pt-management` | product-team tmlu-record-keeping (entry, contract, tool) | Consensus before recording; legal hold needs no TMLU-steward approval |
-| CA 8 | `pt-management`, `tech-team-management`, `mgmt-team-management` | Their catalog and tool files citing `bss:catalog/*/tmlu-commitment-mediation` | Cite `disagreement-mediation` instead (not applied by mgmt-team-management: no Team Management file cites it, nothing to change) |
+| CA 4 | `pt-management` | product-team/tools/operations/facilitation-and-mediation-requests.yaml and its contract | A person asks and AI only drafts. The team's operation is the request. Close the team's record when Business Support reports help ended (applied) |
+| CA 3 | `pt-management` | product-team/knowledge-catalog/contracts/tmlu-review.md | "The team or a member" asks for coaching. Change to: only the member; the team may suggest (applied) |
+| CA 12 | `pt-management` | product-team tmlu-record-keeping (entry, contract, tool) | Consensus before recording; legal hold needs no TMLU-steward approval (applied) |
+| CA 8 | `pt-management`, `tech-team-management`, `mgmt-team-management` | Their catalog and tool files citing `bss:catalog/*/tmlu-commitment-mediation` | Cite `disagreement-mediation` instead (not applied by mgmt-team-management: no Team Management file cites it, nothing to change) (not applied by pt-management: no Product Team Management catalog or tool file cites it; only the Product Team graph and four journey review notes do) |
 | CA 4 | `bss-service-management` | Service catalog and service request intake files | List consensus facilitation, conflict coaching, TMLU facilitation and walks as catalog services. Route requests. Offer facilitation to a new team at start-up |
 | CA 12 | `bss-team-management` | business-support tmlu-record-keeping files; `own-tmlu-legal-hold-not-approved` | Legal hold needs no TMLU-steward approval |
 | CA 6 | `bss-team-management` | business-support contracts escalation-to-management-team.md and consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated.md, and tools/operations/escalation-to-management-team.yaml | Stop using `bss.undecided.consensus-facilitation-of-own-team` |
@@ -162,7 +162,7 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 | CA 9, 10 | `mgmt-team-management` | management cross-team-improvement-sharing | Offer includes "in use". `requires` becomes `triggers` (applied; the graph edge itself is the steward's) |
 | CA 7 | `mgmt-strategy-governance` | TMLU procedures (tmlu-procedure-stewardship) | The review interval stays Governance's procedure content |
 | CA 11 | `bss-data-management-security` | New policy in business-support/knowledge-catalog/policies/ | Write the one rule on what may be shown at a walk or shared as a pattern |
-| CA 11 | `mgmt-human-resources` | management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md; retention-risk-review contract | The policy now binds anonymised pattern sharing |
+| CA 11 | `mgmt-human-resources` | management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md; retention-risk-review contract | The policy now binds anonymised pattern sharing (applied) |
 | CA 15 | Owning agents of the billing service (`tech-architecture-standards`, `mgmt-finance-investor-relations`, `pt-product-development`) | technical/knowledge-catalog/contracts/billing-service-sourcing.md; management/knowledge-catalog/contracts/non-payment-service-stop.md | Carry the billing-service decision; nothing sits in Coaching & Advice |
 | CA 19 | `tech-ai-agent-engineering`, `mgmt-shared-operations` | technical/knowledge-catalog/contracts/model-integration.md; model-provider-watch.md | AI model provider contract held by the Management Team, with its register; nothing sits in Coaching & Advice |
 

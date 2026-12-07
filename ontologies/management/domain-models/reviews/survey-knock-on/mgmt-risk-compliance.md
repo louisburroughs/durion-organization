@@ -92,8 +92,8 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| Risk & Compliance 2 | Consensus decisions & escalation (Management; and each team's Team Management) | Enterprise risk | Referral of a possible emergency | customer/supplier (applied: technical, already present) (applied: product-team, already present) |
-| Risk & Compliance 2 | Security operations & incident response (Business Support) | Enterprise risk | Referral of a possible emergency | customer/supplier |
+| Risk & Compliance 2 | Consensus decisions & escalation (Management; and each team's Team Management) | Enterprise risk | Referral of a possible emergency | customer/supplier (applied: technical, already present) (applied: product-team, already present) (applied: business-support) |
+| Risk & Compliance 2 | Security operations & incident response (Business Support) | Enterprise risk | Referral of a possible emergency | customer/supplier (applied: business-support, already present) |
 | Risk & Compliance 3 | Any team or subdomain | Enterprise risk | Notice of a loss that may be insured | open host service |
 | Risk & Compliance 3 | Enterprise risk | Talent acquisition | Insurers' conditions for the published conditions of employment | customer/supplier |
 | Risk & Compliance 4 | Product Team (the domain that reports data loss) | Enterprise risk | First and final report of customer data loss | customer/supplier (applied: product-team) |
@@ -102,9 +102,9 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 | Risk & Compliance 8 | Compliance | Governance | A remediation disagreement that does not rest on a legal obligation | customer/supplier |
 | Risk & Compliance 9 | Standards | Compliance | Certification findings, refusal or loss, as shortfalls | customer/supplier |
 | Risk & Compliance 9 | Compliance | Governance | Control status, for the board | customer/supplier |
-| Risk & Compliance 10 | Compliance | Records management & retention (Business Support) | Requests to widen or release a legal hold | customer/supplier (existing hold row widened) |
-| Risk & Compliance 11 | Privacy & data protection (Business Support) | Compliance | Privacy review when personal data is found in an inquiry | customer/supplier |
-| Risk & Compliance 12 | Compliance | Regulatory & compliance advisory (Business Support, Contract drafting) | The party's screening result | published language |
+| Risk & Compliance 10 | Compliance | Records management & retention (Business Support) | Requests to widen or release a legal hold | customer/supplier (existing hold row widened) (applied: business-support) |
+| Risk & Compliance 11 | Privacy & data protection (Business Support) | Compliance | Privacy review when personal data is found in an inquiry | customer/supplier (applied: business-support) |
+| Risk & Compliance 12 | Compliance | Regulatory & compliance advisory (Business Support, Contract drafting) | The party's screening result | published language (applied: business-support) |
 | Risk & Compliance 12 | Purchasing & outside services (Product Team) | Compliance | A request to screen a vendor at selection | customer/supplier (applied: product-team) |
 | Risk & Compliance 13 | Disputes & claims | Governance | A settlement or pursuit above a limit for the CEO's decision and signature; a material matter for the board | customer/supplier |
 | Risk & Compliance 13 | Disputes & claims | Customer success & accounts (Product Team) | Request for a service-credit decision in a settlement; the decision back | customer/supplier (a service to the team, not a gate) (applied: product-team) |
@@ -132,9 +132,9 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 | Risk & Compliance 1 | `mgmt-strategy-governance` | `ontologies/management/knowledge-catalog/contracts/enterprise-risk-to-brand-*` (cross-domain) | It still raises `mgmt.undecided.emergency-closure`; closing is now decided. |
 | Risk & Compliance 2 | `mgmt-team-management` | Consensus decisions & escalation entries and contracts | A referral to Enterprise risk, and the incident-role exception to consensus. (applied) |
 | Risk & Compliance 2, 4 | `bss-data-management-security` | Security operations & incident response; Privacy & data protection | A direct referral without waiting for the Privacy officer; the duty-to-notify check before customers are told. |
-| Risk & Compliance 3 | `mgmt-human-resources` | Talent acquisition (published conditions of employment) | Insurers' conditions as an input. |
+| Risk & Compliance 3 | `mgmt-human-resources` | Talent acquisition (published conditions of employment) | Insurers' conditions as an input. (applied) |
 | Risk & Compliance 5 | `pt-team-management`, `tech-*` (technical risk reporting) | Team Management and technical risk reporting entries | One approved report per cycle; "no risk" when none; aggregates only. |
-| Risk & Compliance 7 | `mgmt-human-resources` | Organizational well-being; HR aggregate reporting | Named health and safety and control-test evidence stays in HR; send aggregates, merge or withhold small groups. |
+| Risk & Compliance 7 | `mgmt-human-resources` | Organizational well-being; HR aggregate reporting | Named health and safety and control-test evidence stays in HR; send aggregates, merge or withhold small groups. (applied) |
 | Risk & Compliance 9 | `mgmt-shared-operations` | Standards (certification) | Findings, refusal or loss go to Compliance as shortfalls; certifications to pursue are proposed to the Management Team. |
 | Risk & Compliance 10 | `mgmt-finance-investor-relations` | Tax & statutory filings; tax assessment or audit journey | Routine questions on a filed return stay in Tax; an assessment runs the inquiry journey. |
 | Risk & Compliance 12 | `bss-legal` | `bss:capability/contract-drafting` (entry, contract) | Contract drafting requires the party's screening result. |
@@ -144,7 +144,7 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 | Risk & Compliance 13 | `mgmt-strategy-governance` | `above-limit-contract-signature`; policy `contracts-above-delegated-limits-signed-in-governance`; the list of CEO decisions | Settlements above a limit are listed for the CEO and signed in Governance; the board decides material matters. |
 | Risk & Compliance 13 | Product Team agent for Customer success & accounts | Service-credit capability | Decides a service credit in a settlement within the team pricing limit. |
 | Risk & Compliance 14 | `mgmt-shared-operations` | `corporate-purchasing` (entry, contract) | Engagement of outside counsel from Disputes & claims. |
-| Risk & Compliance 15 | `mgmt-human-resources` | Employment & separation | A row straight to Disputes & claims for claims by employees and former employees. |
+| Risk & Compliance 15 | `mgmt-human-resources` | Employment & separation | A row straight to Disputes & claims for claims by employees and former employees. (not applied: a context-map row is the cartographers' work, and no Employment & separation capability is named to send the claim) |
 | Risk & Compliance 15 | `mgmt-finance-investor-relations` | `financial-fraud-investigation`; Accounting & financial reporting | A row straight to Disputes & claims for a fraud loss; fraud implicating the Financial controller is not investigated there. |
 | Risk & Compliance 15 | `bss-legal` | `dispute-case-support`; the cross-domain contract to Disputes & claims | Once counsel is instructed, Legal supplies history and earlier advice, not the case analysis; the first reading runs beside intake. |
 | Risk & Compliance 4 (Other: Finance 4 "Same as") | `mgmt-finance-investor-relations` | Payables | How a settlement or judgment is paid (`mgmt.undecided.settlement-payment-not-defined`). |

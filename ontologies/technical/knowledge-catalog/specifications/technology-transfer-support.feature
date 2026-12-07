@@ -8,7 +8,8 @@
 #          ontologies/product-team/domain-models/context-map.md (the row "technology transfer support"),
 #          ontologies/technical/domain-models/journey-map.md (Supplying the method for a mandatory
 #          cross-team change, stages 5 to 8; Supporting a Product Team's technology transfer),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4, 8 and 9)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4, 8 and 9;
+#          Knowledge Engineering 12)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 1 to 3);
 #        context-map design rules (no routine approval gates)
 # The third scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a recorded
@@ -56,6 +57,7 @@ Feature: Technology transfer support
 
   Scenario: The Product Team runs the ontology check after its transfer
     Given a Product Team has moved its application to another technology
+    And the transfer has been released
     When it is to be checked whether the transfer kept the product's ontology
     Then the Product Team checks it against the product's catalog and graph from before the transfer
     And Technology portability & migration methods supplies tooling and helps when the team asks

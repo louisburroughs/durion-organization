@@ -125,7 +125,7 @@ Decisions: the Talent Development rows of `ontologies/technical/domain-models/de
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| TD1 | Membership & hiring (Product Team; Business Support Team) | Advancement & transfer pathways (Technical) | views on advancement and transfer criteria | Customer/supplier; mirror in both teams' maps (applied: technical) (applied: product-team) |
+| TD1 | Membership & hiring (Product Team; Business Support Team) | Advancement & transfer pathways (Technical) | views on advancement and transfer criteria | Customer/supplier; mirror in both teams' maps (applied: technical) (applied: product-team) (applied: business-support) |
 | TD2 | Talent acquisition (Management) | Advancement & transfer pathways (Technical) | published role and pay framework | Published constraint; mirror in the Management map (applied: technical) |
 | TD1 | Advancement & transfer pathways | Consensus decisions & escalation (Technical) | readiness finding for advancement | Inside the team, between domains: agreed message (applied) |
 | TD1 | Consensus decisions & escalation | Advancement & transfer pathways (Technical) | advancement decision by consensus | Inside the team, between domains: agreed message (applied) |
@@ -136,7 +136,7 @@ Decisions: the Talent Development rows of `ontologies/technical/domain-models/de
 | TD10 | Membership & hiring (Product Team) | Mentoring & skill growth (Technical) | request for a mentor for a directly hired member, and the mentoring service | Service on request; mirror in the Product Team map (applied: technical) (applied: product-team) |
 | TD8 | Mentoring & skill growth | Team budget & profit-share allocation (Technical) | training cost checked against the agreed budget | Inside the team, between domains: agreed message (applied) |
 | TD7 | Membership & hiring (Technical) | Onboarding & capability assessment | admission by consensus | Inside the team, between domains: agreed message (applied) |
-| other 14 | Identity & access management (Business Support) | Onboarding & capability assessment (Technical) | lab access granted to an existing sandbox | Service; mirror in the Business Support map (applied: technical) |
+| other 14 | Identity & access management (Business Support) | Onboarding & capability assessment (Technical) | lab access granted to an existing sandbox | Service; mirror in the Business Support map (applied: technical) (applied: business-support) |
 | TD11, E&I11 | Universities & research community | Onboarding & capability assessment | change the existing "graduate hires" row's direction to Two-way (graduate feedback), through the anti-corruption layer | External party, anti-corruption layer (applied) |
 
 ## Domain map
@@ -162,13 +162,13 @@ Decisions: the Talent Development rows of `ontologies/technical/domain-models/de
 | TD2 | `mgmt-human-resources` | `ontologies/management/knowledge-catalog/contracts/role-and-pay-frameworks.md` | Its published framework is read by advancement criteria publication; the frameworks are drafted in parallel. |
 | other 14, other 15 | `bss-data-management-security` | `ontologies/business-support/knowledge-catalog/contracts/access-provisioning.md` and related | Lab access to an existing sandbox for a newly placed person; identity separate from accounts. |
 | TD5 | `bss-data-management-security` | Records management & retention entries | The team's own record of assessments, plans, findings and course records. |
-| TD10 | `pt-management` | `pt:journey/new-member-integration` files and `ontologies/product-team/domain-models/context-map.md` | Mentor matching is a service on request, not a stage. |
+| TD10 | `pt-management` | `pt:journey/new-member-integration` files and `ontologies/product-team/domain-models/context-map.md` | Mentor matching is a service on request, not a stage. (applied for `pt-management`: agreed, and new-member-onboarding entry and specification updated; the journey stage and the context-map row are the graph steward's and the cartographer's) |
 | other 14 | `tech-experimentation-innovation` | `ontologies/technical/knowledge-catalog/contracts/sandbox-provisioning.md` | The lab-access request is part of Sandbox provisioning; the person joins an existing sandbox. |
 | TD8 | `tech-experimentation-innovation` | `ontologies/technical/knowledge-catalog/contracts/practical-experimentation.md` | The researcher's agreement to host a learning member. |
 | TD11, E&I11 | `tech-experimentation-innovation` | `ontologies/technical/knowledge-catalog/contracts/research-partnership-coordination.md` | Leaves graduate intake stage 4 unless a recorded partnership exists. |
 | TD11 | `mgmt-strategy-governance` | Governance entries on partnership agreement | Management agreement and a research agreement before anything is shared with a research partner. |
 | other 16 | `tech-team-management`, `mgmt-finance-investor-relations` | Team budget and books entries | Each team's agreed budget is written to the Management Team's books. |
-| other 19 | `pt-product-evolution` and the Product Team's owners | Product Team store entries | Help content, usability material and new-idea models in the team's own stores. |
+| other 19 | `pt-product-evolution` and the Product Team's owners | Product Team store entries | Help content, usability material and new-idea models in the team's own stores. (applied: pt-product-evolution, new-idea models already stated in proposed-ontology-drafting by Product Evolution 2; help content and usability material are other owners') |
 
 ## Open points
 

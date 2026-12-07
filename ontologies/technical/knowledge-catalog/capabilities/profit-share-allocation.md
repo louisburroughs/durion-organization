@@ -20,6 +20,8 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
 ---
 
 # Profit-share allocation
@@ -64,10 +66,12 @@ Settled by a recorded decision or a domain-map statement:
 - **A prepared proposal is not an allocation.** Only what the team has agreed by consensus is the team's allocation; a majority never decides and no vote or tie-breaker settles it ([Consensus, not voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md), as far as the sources extend it to every team; Technical domain map, Consensus decisions & escalation).
 - **The size of the share is not the team's to set.** The profit participation rules sit in Accounting & financial reporting and Business Support applies them; the team allocates the share it is given ([Profit participation rules are set by the Management Team and applied by Business Support](../../../management/knowledge-catalog/policies/profit-participation-rules-set-by-management-applied-by-business-support.md)).
 - **Base pay is untouched.** More than base pay comes only through profit sharing, and base pay stays the published rate for the role ([Which profits a member shares in follows the team the member belongs to](../../../management/knowledge-catalog/policies/profit-sharing-follows-team-membership.md), point 1).
+- **One route to payout.** Bonus payout in Payroll & benefits takes every team's allocation by one route, with the team's recorded decision; the allocation stays the team's, and nothing is paid while consensus fails (Management decisions from the steward survey, Human Resources 13).
+- **A profit-rule change is explained before it applies.** Business Support's Financial Advisory tells every affected team the effect before the effective date, on a modelled figure that states the date, with a calculated participation (Business Support decisions from the steward survey, Financial Advisory 11).
+- **A failed consensus** goes to Business Support's consensus facilitation, then Governance, and returns to the team (Team Management 3).
 
 Not settled; each is an open question below:
 
-- The team does not reach consensus on the allocation.
 - A person's membership of the team changed within the period, or the person has left the team or Durion.
 - The agreed allocation does not add up to the team's calculated share.
 - Part of the share is to go to something other than the members.
@@ -105,7 +109,7 @@ Law on pay is not stated here. The Management catalog holds two external constra
 4. **Every member has a personal stake in this matter.** The common consensus contract stops on a personal stake (`mgmt.undecided.personal-stake-in-decision`) and the conflict-of-interest rule's content is not recorded, so nothing says how the rule reads when all members are interested.
 5. **Whom the allocation covers.** Whether a person who joined, left, transferred or was in development for part of the period shares, and from when membership counts, is not recorded (the Management policy's open questions; the Product Team's `pt.undecided.bonus-coverage-on-membership-change`). Whether a new hire placed in the team for onboarding is a member for this purpose is open too.
 6. **Whether the allocation must add up to the calculated share**, and what happens to a part left unallocated. The graph calls the arithmetic rule-based and no source gives the rule.
-7. **How the agreed allocation reaches Payroll & benefits.** No context-map row carries it: the Management map's row is "Product Teams | Payroll & benefits | Bonus allocations from the team's profit participation", and the bonus payout contract covers a Product Team's allocations only. The Technical Team's map has no row to Payroll & benefits.
+7. **How the agreed allocation reaches Payroll & benefits.** The route is decided (one route to Bonus payout with a recorded decision; Human Resources 13), but no context-map row carries it: the Management map's row is "Product Teams | Payroll & benefits | Bonus allocations from the team's profit participation", and the bonus payout contract covers a Product Team's allocations only. The Technical Team's map has no row to Payroll & benefits.
 8. **How the calculated share reaches the team.** Business Support's map shows "Product economics & profit participation | profit participation | Out to the team" for the Technical Team; the Technical Team's map has no matching row.
 9. **Outside evidence is missing** on whether any pay-equity or non-discrimination requirement bears on how a team shares profit among its members (US federal and the states involved, which are not listed; then Canada). Nothing is stated until a source is in the RAG.
 10. **Who in the team may see each member's allocation**, and how long the record is kept, are not recorded (the retention schedule reaches the records each team keeps itself; no period is set for this record).

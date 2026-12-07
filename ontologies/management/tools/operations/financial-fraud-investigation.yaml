@@ -152,7 +152,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the findings to any of the four destinations, and when a finding becomes a claim is undecided (contract open questions 1 and 5). Settled: findings reach Compliance without names, except a named hand-over of a suspicion implicating someone in Accounting & financial reporting (Finance & Investor Relations 9)."
+    open_note: "A row runs straight from Accounting & financial reporting to Disputes & claims (Risk & Compliance 15), not yet drawn in the context map; no row carries findings to Employment & separation or Enterprise risk, and when a finding becomes a claim is undecided (contract open questions 1 and 5). Settled: findings reach Compliance without names, except a named hand-over of a suspicion implicating someone in Accounting & financial reporting (Finance & Investor Relations 9)."
 
   - id: "mgmt:operation/financial-fraud-investigation/read-findings"
     purpose: "Read an investigation's record and findings."

@@ -20,6 +20,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - mgmt:catalog/policy/tax-withholding-on-a-bonus
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
 ---
 
 # Bonus payout: capability contract

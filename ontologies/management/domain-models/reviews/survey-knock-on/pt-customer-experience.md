@@ -98,7 +98,7 @@ Carried by `pt-customer-experience`. All files under `ontologies/product-team/`.
 | CE 6 | Sales & customer contracts | Customer support | Service levels promised to each customer (read) | Between domains inside the team; agreed message (needs agreement from `pt-go-to-market`) (not applied: conditional on agreement from pt-go-to-market, not recorded) |
 | CE 11 | Technical Team, Design systems & UX practices | Customer onboarding & education | Accessibility practice guidance for help content and training | Open host service; both teams' maps (applied: technical) (applied: product-team) |
 | Shared Ops other 19 | Customer onboarding & education | Customers | Help content, one source to help centre and in-product help | External party through an anti-corruption layer (applied) |
-| CE 8 | Business Support, Privacy & data protection | Customer success & accounts | Privacy policy governing customer off-boarding | Published constraint; both teams' maps (applied: product-team) |
+| CE 8 | Business Support, Privacy & data protection | Customer success & accounts | Privacy policy governing customer off-boarding | Published constraint; both teams' maps (applied: product-team) (applied: business-support) |
 | CE 9 | Product succession & continuity | Customer success & accounts | One off-boarding case per customer on a retirement | Between domains inside the team (applied) |
 | CE 9 | Customer success & accounts | DevOps | Per-customer environment closure call | Between domains inside the team; check whether a row exists (applied) |
 
@@ -114,7 +114,7 @@ Carried by `pt-customer-experience`. All files under `ontologies/product-team/`.
 | Decision | Agent | File | What it needs |
 | --- | --- | --- | --- |
 | CE 9 | pt-product-development | customer-environment-closure (contract precondition 1, retirement scenario) | Closure called for and approved per customer |
-| CE 9 | pt-product-evolution | product-retirement-execution | Opens one off-boarding case per customer |
+| CE 9 | pt-product-evolution | product-retirement-execution | Opens one off-boarding case per customer (applied) |
 | CE 1 | pt-product-development | DevOps contract using `pt.undecided.failed-migration-or-unaccepted-setup` | The unaccepted-setup half is settled |
 | CE 6 | pt-go-to-market | customer-contract-register contract | Customer support as a reader of promised service levels |
 | CE 10 | pt-go-to-market | product-launch-coordination entry and contract | Stage 4 uses the release-education-readiness result |

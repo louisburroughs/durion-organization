@@ -91,7 +91,7 @@ operations:
         to: "pt:subdomain/customer-support"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6, 7]
     errors:
       - "pt.not-permitted.service-stop-sits-in-central-billing"
       - "pt.declined.customer-credit-not-agreed"
@@ -116,12 +116,12 @@ operations:
     open_note: "The restoration steps, the plan state and what is kept of the answer are open (contract open questions 2, 3 and 7)."
 
   - id: "pt:operation/stopped-service-customer-handling/hand-over-disputed-enquiry"
-    purpose: "Pass a customer's dispute of the stop or the charge to the Support specialist, with what is known of it."
+    purpose: "Pass a customer's dispute of the stop or the charge to the Support specialist, who sends a dispute of the stop to Revenue collection & billing operations."
     kind: command
     when_to_use: >-
       Use it whenever a customer disputes a stop for non-payment or the charge behind it.
     when_not_to_use: >-
-      It decides nothing about the dispute and passes nothing outside Customer support while the route is open.
+      It decides nothing about the dispute; Revenue collection & billing operations decides it (steward survey, Finance & Investor Relations 6).
     inputs:
       - fact: "The customer's enquiry"
         from: "external party: customers"
@@ -131,10 +131,13 @@ operations:
       - fact: "A disputed case taken by a person"
         to: "pt:role/support-specialist"
         personal_data: true
+      - fact: "A dispute of the stop"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
     preconditions: [1, 2]
     guarantees: [3]
     errors:
-      - "pt.undecided.stopped-service-dispute-route"
+      - "pt.not-permitted.service-stop-sits-in-central-billing"
       - "pt.not-found.support-request-not-found"
     permission: "pt:permission/stopped-service-customer-handling/hand-over-disputed-enquiry"
     callers:
@@ -147,8 +150,7 @@ operations:
       approver_role: "pt:role/support-specialist"
       moment: after_effect
       what_is_approved: "That the case was rightly taken from AI to a person, reviewed when the Support specialist takes it."
-    open: true
-    open_note: "Where a disputed case goes after the Support specialist takes it is open (contract open question 4)."
+    open: false
 
   - id: "pt:operation/stopped-service-customer-handling/notify-stopped-account"
     purpose: "Tell Customer success & accounts that an account's service has stopped or resumed for non-payment."

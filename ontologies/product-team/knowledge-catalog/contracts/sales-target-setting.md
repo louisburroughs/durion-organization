@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # Sales target setting: capability contract
@@ -55,8 +56,9 @@ Promises the team, and the roles that forecast and measure against its targets, 
 4. The targets are the team's own: Business Support supplies the method and help in applying it and sets no target ("The team sets its own targets with Business Support's method"; `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`).
 5. Scenarios and measures modelled by AI enter the draft only as the Account executive chooses them, and none is a target until the team has agreed it ("Scenarios modelled by AI are not targets"; graph, mode reason, candidate).
 6. Agreed sales targets stay inside Go-to-Market: they reach Team budget & P&L only as Revenue expectation forecasting's single revenue expectation, over the existing row from Pricing & subscriptions, and are never sent there directly ("Agreed targets reach the budget only through the revenue expectation"; steward survey, Business Support table, Marketing & Analytics Enablement other 18, answered by `pt-go-to-market`).
+7. Agreed targets are held in the Team decision record and are reopened only by the team's consensus; where they rested on wrong information, that is corrected on record and members are told, and the targets stay as they are until the team agrees otherwise (steward survey, Management 7; no scenario).
 
-It promises nothing about the period, the measures, how agreed targets are changed, or targets for a named customer (open questions 1 to 3, 5 and 6).
+It promises nothing about the period, the measures, or targets for a named customer (open questions 1, 2, 5 and 6).
 
 ## Error behaviour
 
@@ -72,7 +74,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | Sales targets are looked for and none are recorded | `pt.not-found.sales-targets-not-found` (*new*) | Nothing is returned | Draft the targets |
 | The period the targets cover must be known and no rule sets it | `pt.undecided.commercial-goal-period-undefined` (*new*) | Open | Stop and raise the open question (open question 1) |
 | It must be known what the measures are, or whether they must use common metric definitions | `pt.undecided.goal-measure-definitions-undefined` (*new*) | No measure is given as required on an assumed definition | Stop and raise the open question (open question 2) |
-| Agreed targets are to be changed | `pt.undecided.decision-revisiting` | The agreed targets stay as they are | Stop and raise the open question (open question 3) |
+| Agreed targets are to be changed without the team's consensus to reopen them | `pt.not-ready.no-consensus-decision-to-record` | The agreed targets stay as they are (guarantee 7) | Take the change to the team's consensus (Consensus decision-making) |
 | The agreed targets are to be sent to Team budget & P&L directly | `pt.not-permitted.sales-targets-sent-to-budget-directly` (new with the steward-survey decisions; replaces the undecided hand-over code) | Nothing is sent (guarantee 6) | Take the targets into Revenue expectation forecasting, whose revenue expectation goes to the budget |
 | A target is to be set for a named customer | `pt.undecided.sales-targets-by-named-customer` (*new*) | No target names a customer | Stop and raise the open question (open question 6) |
 
@@ -106,7 +108,7 @@ Not reported: edges to the stage 4 referrals (conditional on a question arising)
 
 1. The period targets are set for, and how often.
 2. What the measures are and whether they must use common metric definitions. Needs agreement from `bss-marketing-analytics-enablement`.
-3. Whether and how agreed targets are changed.
+3. Settled (steward survey, Management 7): agreed targets are reopened only by the team's consensus (guarantee 7).
 4. Settled (Marketing & Analytics Enablement other 18): only through the revenue expectation; no new row. The graph's edge to Team budget & P&L ("use of the targets in the budget and forecast") is to be reworded.
 5. Whether the revenue expectation must use the targets.
 6. Whether targets may name a customer. Needs agreement from `bss-data-management-security`.

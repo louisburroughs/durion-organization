@@ -8,10 +8,12 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason),
 #          tech:catalog/contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
 #          (Permitted interactions),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2;
+#          Architecture & Standards 9; Knowledge Engineering 4)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions
-# Not covered, because undecided: whether ontology quality and validation tooling is a packaged innovation the
-# register holds; what makes an item recommended and which role decides; what shows an adoption; whether
+# Not covered, because undecided: whether items other than ontology quality tooling, not packaged here, are
+# recommendations the register holds; what makes an item recommended and which role decides; how the teams'
+# records reach this subdomain; whether
 # changes and withdrawals of a recommendation pass through here; what the report to the origin team holds
 # beyond the item and the adopting teams, and when it is sent.
 # See Open questions in capabilities/innovation-adoption-register.md.
@@ -56,3 +58,9 @@ Feature: Innovation adoption reporting
     Then the origin team is sent an adoption report on the "innovations discovered locally" link
     And the report names the adopting teams and no person
     And it asks nothing of the origin team
+
+  Scenario: An adoption is counted from the team's own record
+    Given the register shows a recommended packaged innovation
+    When a team's adoption of it is to be reported
+    Then the adoption is counted from the team's own record: its product's shipped-component record, or for ontology quality tooling its own dependency record
+    And no report of the adoption is asked of the team

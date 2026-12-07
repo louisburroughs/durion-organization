@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
 ---
 
 # Sales channel selection: capability contract
@@ -88,7 +89,7 @@ Edges within `pt:journey/sales-channel-review` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/channel-performance-analysis` | precedes | `pt:capability/sales-channel-selection` | Stage 1 before stage 2. Not `requires`: for a new product the proposal rests on market evidence and baselines instead (Go-to-Market 8) |
-| `pt:capability/sales-channel-selection` | precedes | `pt:capability/consensus-decision-making` | Stage 2 before stage 3: the proposal is the matter the team decides. Not `requires`: the consensus contract takes a matter from any domain and promises nothing particular to channels |
+| `pt:capability/sales-channel-selection` | requires | `pt:capability/consensus-decision-making` | Precondition 2: the sales channels bind the team, so consensus is a precondition, not only the next stage (steward survey, Management 6). Replaces the `precedes` edge read from stage order; graph change listed in the notes |
 | `pt:capability/sales-channel-selection` | precedes | `pt:capability/campaign-management` | Stage 2 before stage 4: marketing is aligned to the channels the team agreed. Not `requires`: campaign management starts on other occasions without a channel decision (Campaign management entry, Starts when) |
 
 Not reported: `pt:capability/analytics-data-preparation` (it comes before channel performance analysis, which that contract already records as `requires`).

@@ -2,10 +2,10 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/post-incident-review
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk; bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk; bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling; ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
 # Roles are candidates from the graphs. "Blameless" rests on the candidate Incident coordinator role and on a candidate journey stage name.
 # Not specified because undecided: how lessons from a declared emergency reach the continuity plan and the risk register;
-#          how lessons reach the Technical Team; whether committing to fixes is a decision of the team by consensus;
+#          whether committing to fixes is a decision of the team by consensus;
 #          which incidents are reviewed.
 Feature: Post-incident review
   Reviewing incidents and turning what was learned into fixes for the product.

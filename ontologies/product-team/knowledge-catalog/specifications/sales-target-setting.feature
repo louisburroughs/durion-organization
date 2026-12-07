@@ -9,7 +9,8 @@
 #          bss:catalog/policy/marketing-and-analytics-methods-and-training-only,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
 # Not covered, because undecided: the period targets are set for; which measures and whether they use common metric
-# definitions; changing agreed targets; targets for a named customer.
+# definitions; targets for a named customer. (Changing agreed targets is settled by Management 7: reopened only by
+# consensus; it rests on the Team decision record's specification.)
 # See Open questions in capabilities/sales-target-setting.md.
 Feature: Sales target setting
 

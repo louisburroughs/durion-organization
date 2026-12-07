@@ -9,15 +9,15 @@
 #          ontologies/business-support/domain-models/journey-map.md (Keeping and disposing of applicant
 #          records, stage 1; Keeping a sensitive record in a restricted repository),
 #          graph node bss:capability/restricted-repository-management (description, mode reason and
-#          relates_to edges, candidate)
+#          relates_to edges, candidate),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)
 # rules: bss:catalog/policy/access-follows-access-policy,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Scope: written for bss:journey/applicant-record-lifecycle, stage 1. Whether the applicant record is
-# kept in a restricted repository provided here is undecided, so no scenario names the applicant record;
-# the scenarios state what holds for any record a restricted repository holds.
+# Scope: written for bss:journey/applicant-record-lifecycle, stage 1. The applicant record is held in
+# Candidate screening support, not here (People Enablement 2); the other scenarios state what holds for
+# any record a restricted repository holds.
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: whether applicant records are kept in a restricted repository and who
-# is then their holder; which records count as sensitive; what the repository rules say; what the
+# Not covered, because undecided: which records count as sensitive; what the repository rules say; what the
 # Records manager may decide for a case the rules do not cover; how a record arrives from another
 # domain. See Open questions in capabilities/restricted-repository-management.md.
 Feature: Restricted repository management
@@ -47,3 +47,10 @@ Feature: Restricted repository management
     When the record is to be placed
     Then the record is not placed by rule
     And the case goes to the Records manager
+
+  # Business Support steward survey, People Enablement 2.
+  Scenario: An applicant record stays with Candidate screening support
+    Given an applicant record is opened for a screened role
+    When it is put forward for a restricted repository
+    Then it is not placed in a restricted repository provided here
+    And Candidate screening support holds it and carries out Records management & retention's rules on it, disposal of a non-hire record included

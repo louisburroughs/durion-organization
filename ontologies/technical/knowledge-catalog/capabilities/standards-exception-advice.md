@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
 ---
 
 # Standards exception advice
@@ -59,12 +60,14 @@ Settled by a recorded decision or a domain map:
 - **The advice binds no team.** Only standards approved in Standards bind teams; the Technical Team demonstrates rather than polices (Technical domain map, purpose and Decisions from review, "Who approves technical standards?"). Until Standards grants an exception, the approved standard still applies (`mgmt:catalog/contract/standards-exception-and-non-conformance-handling`, guarantee 3).
 - **The advice changes nothing in a product.** The Technical Team owns practices and tooling, not execution (scope decision "Architecture & platform services"); each Product Team chooses its own architectures within the approved standards.
 - **No advice on a standard that is not approved and published.** An unapproved standard binds no team, so there is nothing to except (Management domain map, Standards row: "Only approved standards bind teams").
+- **No advice on a security policy or a legal obligation.** A shortfall against a Business Support security policy is an exception request to Business Support's Security policy & risk, and a legal obligation cannot be excepted (Management steward-survey decisions, Shared Operations 3).
+- **What follows the request is Standards'.** A team that cannot meet a standard asks Standards for an exception, decided after this advice; the risk is entered in the enterprise risk register and the standard applies meanwhile; certification findings go to Compliance (Shared Operations 3). None of it is done here.
 
 Not settled; each is an open question:
 
 - Advice given to a team before it asks Standards (Open questions 2).
-- Advice on a shortfall rather than a request (Open questions 3).
-- A standard that embeds a security policy or a legal obligation (Open questions 4).
+- Advice on a shortfall not brought as a request (Open questions 3).
+- Which part of an approved standard that only embeds a security policy or a legal obligation may be excepted (Open questions 4).
 - A request from the Business Support Team or from the Technical Team itself (Open questions 5).
 
 ## Rules it depends on
@@ -97,8 +100,8 @@ None is needed. A request names a standard, a product and the departure asked fo
 
 1. **What an exception means in this journey.** The imposed change may be a mandatory cross-team change, a retired standard or an ending AI model (journey trigger). Only an exception to an approved standard goes to Standards; whether a team may ask for an exception to a mandatory change or a later date, and where, is not decided (`mgmt:catalog/capability/mandatory-cross-team-change-coordination`, open question 2; `pt:catalog/capability/mandatory-change-planning`, open question 2). An exception to a retirement is not described anywhere. Settled in part (steward survey, Architecture & Standards 14): teams must make a declared change by the date, and the Technical Team's method and tooling for it bind only if approved as a standard, so departing from a method that is not a standard needs no exception and no advice here; whether a later date may be asked for is still not decided.
 2. **Advice before the request.** `pt:journey/standards-exception` puts "Advice from the Technical Team" (stage 2) before the team agrees to ask (stage 3) and submits to Standards (stage 4), with the Product engineer as a role. The graph description and the domain-map decision make it advice to Standards on a request already made. No context-map row carries exception advice from Technical standards to Product engineering.
-3. **Advice on a shortfall.** The Management graph uses this capability in `mgmt:journey/standard-non-conformance` (stage 2), and the Management contract assesses a shortfall "with the Technical Team's advice" (its guarantee 4). The capability's description and the context-map row name advice on requests only (also `mgmt:catalog/capability/standards-exception-and-non-conformance-handling`, open question 8).
-4. **A standard that embeds a security policy or a legal obligation.** Standards cannot except it alone and the hand-off is not modelled (Management journey, exception request, stage 3 gap). Whether the Technical Team still advises on the technical effect, and how its advice sits beside Business Support's security view, is not recorded. Security is Business Support's (Technical scope decision "Security, identity & compliance").
+3. **Advice on a shortfall.** The Management graph uses this capability in `mgmt:journey/standard-non-conformance` (stage 2), and the Management contract assesses a shortfall "with the Technical Team's advice" (its guarantee 4). The capability's description and the context-map row name advice on requests only (also `mgmt:catalog/capability/standards-exception-and-non-conformance-handling`, open question 8). Settled in part (Shared Operations 3): a team that cannot meet a standard asks Standards for an exception, so the shortfall reaches this capability as a request; certification findings go to Compliance.
+4. **A standard that embeds a security policy or a legal obligation.** Settled in part (Shared Operations 3): an exception to a security policy is asked of Business Support's Security policy & risk, and a legal obligation cannot be excepted, so no advice is given on either. Where an approved standard only embeds such a policy or obligation, which part may still be excepted in Standards, with this advice, is not recorded.
 5. **Requests from teams other than Product Teams**, including the Technical Team's own: no context-map row carries them to Standards (`mgmt:catalog/capability/standards-exception-and-non-conformance-handling`, open question 6). Where the Technical Team asks, it would advise on its own request.
 6. **Whether the requesting team receives the advice**, or only Standards' decision (`mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions`, open question 3); and how "talk with the team" (graph mode reason) happens with no row for it.
 7. **Keeping the advice for later revision.** "No capability records exceptions granted so their pattern can inform a revision" (gap, `tech:journey/standards-exception-advice`, stage 4); no register of granted exceptions exists (Management journey, stage 6 gap).

@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance other 16)
 ---
 
 # Payment run planning: capability contract
@@ -27,7 +28,7 @@ Promises Payables, and the rest of Finance & Investor Relations, that a payment 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The cash plan | The approved cash forecast (Management glossary, "Cash plan") | Capital planning (cash flow and treasury management; same subdomain) | no | always |
-| The payments due for the run | Every payment due, tax payments included (Finance & Investor Relations 4). Open: as totals or payment by payment (entry, open question 7) | Payables (same domain); held there. No payment due comes from another subdomain | Only what a payment needs (Finance & Investor Relations other 17); yes if a payment due names an employee or a supplier who is an individual | always, for a run Payables executes |
+| The payments due for the run | Every payment due, tax payments included (Finance & Investor Relations 4), and a settlement, judgment or penalty the corporation owes (Risk & Compliance other 16). Open: which Payables capability takes in a payment due that is not a supplier's or an employee's. Open: as totals or payment by payment (entry, open question 7) | Payables (same domain); held there. No payment due comes from another subdomain | Only what a payment needs (Finance & Investor Relations other 17); yes if a payment due names an employee or a supplier who is an individual | always, for a run Payables executes |
 | The payroll due for the pay period | What a calculated payroll needs funded, for approval here (Human Resources 14). Open: whether it is a total (entry, open question 7); no context-map row carries it yet | Payroll & benefits (Human Resources), which runs the payroll; what a named person is paid stays there | Open; no if a total | when the run is for a payroll |
 | The approval or the decline of a prepared run | A role holder's decision on the run | Treasurer (candidate role). Open: who may approve and release (entry, open questions 1 and 6) | no | always, before a run stands |
 

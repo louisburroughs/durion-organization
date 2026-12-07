@@ -119,32 +119,32 @@ Teams are Management unless another team is named.
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
 | HR 2 | Employment & separation | Workplace technology & support | Leaver signal (device and account recovery) | Published event |
-| HR 2 | Employment & separation | Identity & access management (Business Support) | Leaver signal (access revocation) | Published event |
+| HR 2 | Employment & separation | Identity & access management (Business Support) | Leaver signal (access revocation) | Published event (not applied: business-support, conflicts with DMS 2, 8 and the existing row: Business Support receives the joiner and leaver signals from Workplace technology & support) |
 | HR 6 | Talent acquisition | Workplace technology & support | Joiner signal, on signing | Published event |
-| HR 6 | Talent acquisition | Identity & access management (Business Support) | Joiner signal, on signing | Published event |
+| HR 6 | Talent acquisition | Identity & access management (Business Support) | Joiner signal, on signing | Published event (not applied: business-support, conflicts with DMS 2, 8 and the existing row: Business Support receives the joiner and leaver signals from Workplace technology & support) |
 | HR 2 | Membership & hiring | Governance | Resignation of the CEO or CTO founder role, taken to the board | Customer/supplier |
 | HR 3 | Product portfolio management | Talent acquisition | Signal of a collective measure | Published event |
-| HR 3 | Membership & hiring (Product, Business Support, Technical and Management Teams) | Employment & separation | Places offered to people affected by a collective measure | Customer/supplier (applied: technical) (applied: product-team) |
+| HR 3 | Membership & hiring (Product, Business Support, Technical and Management Teams) | Employment & separation | Places offered to people affected by a collective measure | Customer/supplier (applied: technical) (applied: product-team) (applied: business-support) |
 | HR 15 | Talent acquisition | Capital planning | Funding gap of a cut workforce plan | Customer/supplier |
 | HR 15 | Talent acquisition | Consensus decisions & escalation | Draft people strategy and workforce plan for consensus | Customer/supplier |
 | HR 4 | Talent retention | Every team's Membership & hiring | Exit feedback in aggregate | Published language (applied: technical) (applied: product-team) |
 | HR 4, 18 | Organizational well-being | Procurement | Choice of benefits, well-being and outplacement providers; contract held by Procurement | Customer/supplier |
 | HR 4, 18 | Outplacement providers (external) | Employment & separation | Outplacement services | Anti-corruption layer |
-| HR 5 | Employment & separation | Team & individual coaching (Business Support) | Coaching offered for a peer disagreement | Customer/supplier |
+| HR 5 | Employment & separation | Team & individual coaching (Business Support) | Coaching offered for a peer disagreement | Customer/supplier (applied: business-support) |
 | HR 5 | Employment & separation | Governance (the board) | Report about a C-level executive | Customer/supplier |
 | HR 7 | Payroll & benefits | State tax and unemployment authorities (external) | Payroll tax registration | Anti-corruption layer |
 | HR 7 | Payroll & benefits | State new-hire reporting agency (external) | New-hire report | Anti-corruption layer |
-| HR 8 | Membership & hiring (Business Support and Technical Teams) | Talent acquisition | Selected hire, by the Product Team's route | Customer/supplier (applied: technical) |
+| HR 8 | Membership & hiring (Business Support and Technical Teams) | Talent acquisition | Selected hire, by the Product Team's route | Customer/supplier (applied: technical) (applied: business-support) |
 | HR 9 | Onboarding & capability assessment (Technical Team) | Talent retention | Role-changing outcomes, by name | Published language (applied: technical) |
-| HR 10 | Membership & hiring (Product, Business Support and Management Teams) | Talent retention | Agreed move between teams, the member's agreement, withdrawal | Customer/supplier (applied: product-team) |
-| HR 12 | Membership & hiring (each team) | Talent acquisition | Request for an unpublished role | Customer/supplier (applied: technical) (applied: product-team) |
+| HR 10 | Membership & hiring (Product, Business Support and Management Teams) | Talent retention | Agreed move between teams, the member's agreement, withdrawal | Customer/supplier (applied: product-team) (applied: business-support) |
+| HR 12 | Membership & hiring (each team) | Talent acquisition | Request for an unpublished role | Customer/supplier (applied: technical) (applied: product-team) (applied: business-support) |
 | HR 12 | Talent acquisition | Brand & corporate communications | Frameworks published, for announcement (names nobody) | Published event |
 | HR 12 | Technical skills framework (Technical Team) | Talent acquisition | Skills framework, read to check its fit | Published language (applied: technical) |
-| HR 13 | Profit-share allocation (Business Support, Technical and Management Teams) | Payroll & benefits | Bonus allocations (only the Product Team's row exists) | Customer/supplier (applied: technical) |
+| HR 13 | Profit-share allocation (Business Support, Technical and Management Teams) | Payroll & benefits | Bonus allocations (only the Product Team's row exists) | Customer/supplier (applied: technical) (applied: business-support) |
 | HR 13 | Governance | Payroll & benefits | Board-approved profit rules for the Management Team's allocation | Published language |
-| HR 16 | Payroll & benefits | Responsibilities & TMLUs (each team) | Fact of a long absence and of the return | Published event (applied: technical) (applied: product-team) |
+| HR 16 | Payroll & benefits | Responsibilities & TMLUs (each team) | Fact of a long absence and of the return | Published event (applied: technical) (applied: product-team) (applied: business-support) |
 | HR 16 | Payroll & benefits | Compliance | De-identified incident facts | Customer/supplier |
-| HR 17 | Team & individual coaching (Business Support) | Organizational well-being | Coaching patterns after a privacy check | Published language |
+| HR 17 | Team & individual coaching (Business Support) | Organizational well-being | Coaching patterns after a privacy check | Published language (applied: business-support) |
 
 ## Domain map
 
@@ -168,10 +168,10 @@ Teams are Management unless another team is named.
 | HR 7, 14 | `mgmt-finance-investor-relations` | Statutory financial filing; payroll funding (Capital planning, Payables); profit-share eligibility rule (Accounting & financial reporting) | Registrations other than payroll tax stay in Statutory financial filing. Capital planning approves and releases funding, and Payables pays. The time-split rule for a year with a move |
 | HR 8, 9 | `tech-talent-development`, `tech-team-management` | technical-team placement intake; onboarding & capability assessment; advancement-and-transfer-reporting contract; `tech.undecided.placement-or-own-selection` | No further selection for a placed person, and a self-selected hire skips placement. Only role-changing outcomes cross by name |
 | HR 12 | `tech-talent-development` | technical-skills-framework (entry, contract, tool) | The framework must fit the published competencies; `mgmt.undecided.competencies-and-technical-skills-framework` can be dropped there |
-| HR 15 | `pt-management`, `bss-team-management`, `tech-team-management` | need-identification slot fillers | The people strategy and workforce plan inform and bind no one |
-| HR 10 | `pt-management`, `bss-team-management`, `tech-team-management`, `mgmt-team-management` | Member transfer, exchange and rebuild capabilities | Every agreed move is reported to Advancement outcome intake, with the member's agreement and any withdrawal (not applied by mgmt-team-management: Team Management has no transfer, exchange or rebuild capability) |
+| HR 15 | `pt-management`, `bss-team-management`, `tech-team-management` | need-identification slot fillers | The people strategy and workforce plan inform and bind no one (applied for `pt-management`) |
+| HR 10 | `pt-management`, `bss-team-management`, `tech-team-management`, `mgmt-team-management` | Member transfer, exchange and rebuild capabilities | Every agreed move is reported to Advancement outcome intake, with the member's agreement and any withdrawal (not applied by mgmt-team-management: Team Management has no transfer, exchange or rebuild capability) (applied by pt-management to member exchange and Technical Team member selection; not to team rebuild cooperation: in a rebuild the move is made in Product portfolio management, and which side reports it is not recorded) |
 | HR 13 | `pt-finance`, `bss-team-management`, `tech-team-management`, `mgmt-team-management` | Profit-share allocation capabilities | One route to Bonus payout, with a recorded decision; nothing while consensus fails (applied: mgmt-team-management) |
-| HR 16 | `pt-management` | knowledge-catalog/contracts/long-absence-cover.md | The team is told the fact only, at start and at return. A non-return is recorded in Employment & separation (`mgmt.undecided.no-return-from-long-absence` no longer used on the Management side) |
+| HR 16 | `pt-management` | knowledge-catalog/contracts/long-absence-cover.md | The team is told the fact only, at start and at return. A non-return is recorded in Employment & separation (`mgmt.undecided.no-return-from-long-absence` no longer used on the Management side) (applied) |
 | HR 12 | `bss-people-enablement` | Cross-domain contract `talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks` (Management catalog, owned by the Management side) | Its Exposed table should add the role competencies (not applied: the file is in the Management catalog and owned by the Management side (Talent acquisition), not a People Enablement file; for `mgmt-human-resources`) |
 | HR 17 | `bss-coaching-advice` | Coaching pattern outputs | Patterns reach Organizational well-being only after a privacy check |
 

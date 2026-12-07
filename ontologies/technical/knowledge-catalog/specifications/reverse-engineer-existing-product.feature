@@ -5,10 +5,12 @@
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason; candidate),
 #          ontologies/technical/domain-models/domain-map.md (Decisions from review on a method for an existing product),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stages 5, 7, 8, 12, 13),
-#          guidelines rules 2, 5, 6 and 10 (Established) and 11 (Proposed); guide 8, steps 3 and 16
+#          guidelines rules 2, 5, 6 and 10 (Established) and 11 (Proposed); guide 8, steps 3 and 16,
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 and 2)
 # "Ontology draft" and "method revision" are proposed names.
-# Not covered, because undecided: whether the Technical Team reads a product's artifacts itself; how personal data in
+# Not covered, because undecided: whether the Technical Team drafts from decision records and business-rule
+# documents at a team's request; how personal data in
 # the artifacts is kept out of drafts; where a recovered rule's decision is drafted. See Open questions in
 # capabilities/reverse-engineer-existing-product.md.
 Feature: Reverse engineer existing product
@@ -43,3 +45,15 @@ Feature: Reverse engineer existing product
     And the Ontology methodologist has not approved it
     When a Product Team runs the tooling
     Then the team runs the last approved version of the method and tooling
+
+  Scenario: At the team's request, the Technical Team drafts from code and stories
+    Given a Product Team has asked the Technical Team to draft from its running product's code and stories
+    When the Technical Team produces the drafts
+    Then each draft is labelled as a proposal for the team to review
+    And screen and endpoint stories are recorded as evidence
+    And every conflict between a story and the code is listed as a gap for the steward
+
+  Scenario: Without a request, the Technical Team reads no product's artifacts
+    Given a Product Team has not asked the Technical Team to draft from its product
+    When the Technical Team is asked to read the product's code and stories
+    Then nothing of the product's artifacts is read by the Technical Team

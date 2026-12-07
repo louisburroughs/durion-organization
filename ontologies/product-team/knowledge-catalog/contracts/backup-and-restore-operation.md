@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
 ---
 
 # Backup and restore operation: capability contract
@@ -29,7 +30,7 @@ Promises the Product Team, its customers' data and the teams that rely on its re
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Production running | The product's production data and configuration to back up | DevOps (`pt:catalog/contract/production-infrastructure-operation`, guarantee 1) | yes: customer data may include personal data. Held in DevOps, in the product | always |
-| The approved backup and recovery requirements | What a backup must meet | Standards, Management Team, proposed by Technical standards (graph). No context-map row ends in DevOps | no | always. Open: not written (open question 1) |
+| The approved backup and recovery requirements | What a backup must meet | Standards, Management Team, proposed by Technical standards (graph): decided in Technical standards approval (`mgmt:capability/technical-standards-approval`) by Management Team consensus with the CTO's agreement, the decision recorded there with its reasons (Shared Operations 1). No context-map row ends in DevOps | no | always. Open: not written (open question 1) |
 | A need to restore | That data or configuration is to be restored, and from which backup | DevOps; SRE when it leads recovery in an incident or a customer data loss (graph) | yes, when the data restored is customer data | when a restore is needed |
 | The approval | That the Delivery engineer approves or declines the drafted restore | Delivery engineer | no | always, before a restore takes effect |
 | The retention schedule and legal holds | How long backups are kept, and which data a hold covers | Records management & retention, Business Support Team (graph; no context-map row to DevOps) | no | always, before a backup is disposed of |

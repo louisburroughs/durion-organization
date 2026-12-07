@@ -46,7 +46,6 @@ operations:
       - "bss.not-ready.ip-to-register-not-stated"
       - "bss.not-found.ip-asset-not-in-record"
       - "bss.undecided.ip-registration-scope"
-      - "mgmt.undecided.ip-record-holder"
       - "bss.undecided.personal-data-to-legal-expert-service"
       - "mgmt.not-permitted.ip-assignment-outside-management-team"
       - "mgmt.not-permitted.ip-licensing-out-of-scope"
@@ -135,7 +134,7 @@ operations:
       moment: before_effect
       what_is_approved: "The prepared application, before it is put forward for Management Team approval."
     open: true
-    open_note: "Where the application goes for approval and by which message is open; the graph names Product portfolio management, no context-map row carries it (contract open question 1)."
+    open_note: "The application goes for approval to Product portfolio management (Strategy & Governance 13); by which message is open, since no context-map row carries it (contract open question 1)."
 
   - id: "bss:operation/ip-registration-preparation/hand-over-ip-registration-filing"
     purpose: "File an application the Management Team has approved with the offices."
@@ -150,21 +149,25 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: always
-        note: "Open: no context-map row carries the decision back, and whether registrations are approved there is open."
+        note: "Approved there, on Legal's advice, with a decline recorded (Strategy & Governance 13). Open: no context-map row carries the decision back."
       - fact: "The prepared application, held where the capability sits"
         from: "bss:subdomain/intellectual-property-support"
         personal_data: false
         required: always
+      - fact: "The executed assignment"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: true
+        required: conditional
+        note: "Where the asset needs an assignment to be Durion's: the filing waits for it (Strategy & Governance 13)."
     outputs:
       - fact: "The filing"
         to: "external party: patent and trademark offices"
         personal_data: false
-    preconditions: [3, 4]
-    guarantees: [2]
+    preconditions: [3, 4, 5]
+    guarantees: [2, 7, 8]
     errors:
       - "bss.not-ready.ip-registration-not-approved-by-management"
       - "mgmt.undecided.ip-registration-approval"
-      - "bss.undecided.ip-registration-before-assignment"
       - "bss.undecided.ip-registration-fee-payment-route"
       - "bss.undecided.personal-data-to-legal-expert-service"
     permission: "bss:permission/ip-registration-preparation/hand-over-ip-registration-filing"
@@ -179,7 +182,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the approved application, as worded, is filed with the offices."
     open: true
-    open_note: "Who files (the outside service or Intellectual property support), whether filing waits for an executed assignment, and how fees reach Payables are open (contract open questions 3 and 4)."
+    open_note: "A filing waits for an executed assignment where one is needed (Strategy & Governance 13); the error code for that wait is still to be defined. Who files (the outside service or Intellectual property support) and how fees reach Payables are open (contract open question 4)."
 
   - id: "bss:operation/ip-registration-preparation/record-ip-registration-outcome"
     purpose: "Record the offices' outcome, granted or refused, and pass it to IP recording."
@@ -202,7 +205,6 @@ operations:
     guarantees: [3]
     errors:
       - "bss.undecided.ip-registration-office-action-handling"
-      - "mgmt.undecided.ip-record-holder"
     permission: "bss:permission/ip-registration-preparation/record-ip-registration-outcome"
     callers:
       roles:

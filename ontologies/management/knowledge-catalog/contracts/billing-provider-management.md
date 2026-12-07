@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 ---
 
 # Billing provider management: capability contract
@@ -38,6 +39,7 @@ Promises everyone who relies on the standard billing service that a matter in th
 | The outcome of the matter | What became of the matter. *Proposed:* shape only (entry, open question 3) | Revenue collection & billing operations | as the matter |
 | The provider's sales tax handling, for review | How the provider handles sales tax, for the tax position (graph, Financial controller's contribution) | Financial controller; Tax & statutory filings (same domain). Open: what the review needs (entry, open question 2) | no |
 | That a matter is not handled here | That the matter concerns the contract, the vendor relationship or console access | Whoever brought it | no |
+| A billing provider performance matter | A matter in the provider's performance, with what was raised and its outcome so far (Shared Operations 8) | Procurement (Shared Operations; corporate vendor management). No context-map row yet | as the matter |
 
 ## Preconditions
 
@@ -54,6 +56,7 @@ Promises everyone who relies on the standard billing service that a matter in th
 5. No tax return is prepared or filed here ("Working with the provider on sales tax files no return").
 6. The configuration of the billing service is not changed here (entry, Exceptions; billing service configuration contract, guarantee 1; no scenario).
 7. A matter is raised with the provider by a person: no AI agent deals with the provider with no person present (rests on the capability's candidate mode; no scenario).
+8. A billing provider performance matter passes to Procurement (Shared Operations 8; "A billing provider performance matter passes to Procurement").
 
 ## Error behaviour
 
@@ -68,7 +71,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | A change to the configuration of the billing service is asked for here | `mgmt.not-permitted.billing-configuration-change-outside-configuration` (*new*) | The configuration is unchanged (guarantee 6) | Uses billing service configuration (`mgmt:catalog/contract/billing-service-configuration`) |
 | An outcome is to be recorded and the provider has not answered | `mgmt.provider-unavailable.billing-provider-not-answered` (*new*) | No outcome is recorded; the matter stays raised | Asks the provider again; Open (entry, open question 4) |
 | A matter or its outcome is asked about and none is held | `mgmt.not-found.provider-matter-not-found` (*new*) | Nothing is returned | Checks whether the matter was raised |
-| It must be settled whether a day-to-day matter has become a vendor performance matter, or how it reaches Procurement | `mgmt.undecided.provider-matter-to-procurement-handover` (*new*) | Nothing is handed over by assumption; the contract is unchanged | Stops and raises the open question (entry, open question 1) |
+| It must be settled whether a day-to-day matter has become a performance matter (a performance matter passes to Procurement: Shared Operations 8) | `mgmt.undecided.provider-matter-to-procurement-handover` (*new*) | Nothing is handed over by assumption; the contract is unchanged | Stops and raises the open question (entry, open question 1) |
 | It must be settled how sales tax work divides with sales tax oversight | `mgmt.undecided.sales-tax-work-division-with-oversight` (*new*) | No return is prepared or filed here (guarantee 5) | Stops and raises the open question (entry, open question 2) |
 | It must be settled what customer data may be shared with the provider for a matter | `mgmt.undecided.customer-data-shared-with-billing-provider` (*new*) | No customer data is shared by assumption | Stops and raises the open question (entry, open question 6) |
 
@@ -101,7 +104,7 @@ Edges to other capabilities of the journey *Contracting a vendor every product d
 
 ## Open questions
 
-1. The hand-over of a vendor performance matter, and of experience of the vendor's service, to Procurement has no context-map row (entry, open question 1).
+1. *Settled in direction* (Shared Operations 8): billing provider performance matters pass to Procurement (guarantee 8), and the Billing operations role may record vendor experience there. Still open: where a day-to-day matter becomes a performance matter, and the context-map row (entry, open question 1).
 2. The division of sales tax work with sales tax oversight (entry, open question 2). The output "The provider's sales tax handling, for review" stays inside Finance & Investor Relations.
 3. The outputs "The outcome of the matter" and "That a matter is not handled here" are *Proposed* shape with no row behind them.
 4. A provider that does not answer, and the service levels of the contract (entry, open question 4).

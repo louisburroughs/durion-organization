@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
 ---
 
 # Commercial results reporting: capability contract
@@ -57,7 +58,7 @@ Agreed goals are not a precondition: the report is used to prepare baselines bef
 2. Where no goals are agreed, the report gives the results as baselines, starting values without judgement, and says so ("Results are reported as baselines before goals are agreed"; steward survey, Go-to-Market 8).
 3. The figures are computed the same way every time: the same prepared data gives the same figures. Commentary added by AI is marked as commentary and kept apart from the figures ("The same data gives the same figures"; rests on the candidate mode).
 4. No report is produced from data that has not been prepared ("No report is produced from data that has not been prepared").
-5. The report decides nothing: it changes no budget, target, price or roadmap, and the decision stays with the role or the team that makes it ("The report decides nothing"; `pt:catalog/invariant/consensus-not-voting`). It is not a record in the books and not the product P&L (entry, Exceptions).
+5. The report decides nothing: it changes no budget, target, price or roadmap, and the decision stays with the role or the team that makes it ("The report decides nothing"; `pt:catalog/invariant/consensus-not-voting`). It is not a record in the books and not the product P&L (entry, Exceptions). Where it informs the next budget, it does so through Revenue and cost forecasting, never directly into the draft budget (steward survey, Finance 6).
 6. Every report records the method and the version used; a retired method does not stop work in progress, which is marked as done with a retired method ("The report records the method and version used"; Go-to-Market 8).
 
 It promises nothing about which results the report holds, about billing and revenue data being included or complete, or about the report reaching another domain (questions 1, 2, 3 and 7).

@@ -43,7 +43,7 @@ operations:
         to: "mgmt:role/workplace-technology-administrator"
         personal_data: true
     preconditions: [4]
-    guarantees: [4, 5, 7, 11]
+    guarantees: [4, 5, 7, 11, 12]
     errors:
       - "bss.undecided.legal-hold-notice-handover-message"
       - "bss.undecided.legal-hold-holder-confirmation"
@@ -128,7 +128,7 @@ operations:
         to: "bss:subdomain/records-management-retention"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 3, 4, 8, 10, 11]
+    guarantees: [1, 3, 4, 8, 10, 11, 13]
     errors:
       - "bss.declined.legal-hold-scope-not-accepted"
       - "bss.undecided.legal-hold-notice-handover-message"

@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
 ---
 
 # Post-incident review: capability contract
@@ -42,7 +43,7 @@ Promises the Product Team that a handled incident is reviewed without blame, tha
 | The committed fixes | Fixes to build in the product | Product engineering (row "SRE \| Product engineering \| fixes, sandbox environments") | no |
 | Lessons for the runbooks | What the runbooks should change | On-call and operating procedures, SRE (same subdomain; `pt:journey/on-call-arrangement`, stage 4) | no |
 | Lessons from a declared emergency | What the team learned, for the continuity plan and the risk register | Enterprise risk. Open: no context-map row from SRE (open question 1) | no |
-| Lessons for the Technical Team's practices | What the incident shows about methods and tooling | Technical Team. Open: no context-map row from SRE (open question 2) | no |
+| Lessons for the Technical Team's practices | What the incident shows about reliability methods and tooling | Incident practice guidance (`tech:capability/incident-practice-guidance`), Reliability & observability practices, Technical Team, directly as an input; not through Product Team innovation intake (Delivery Practices & Tooling 3). The context-map row is still to be confirmed (open question 2) | no |
 
 ## Preconditions
 
@@ -56,8 +57,9 @@ Promises the Product Team that a handled incident is reviewed without blame, tha
 3. The findings state causes in the product and in how it is run, and name no member as to blame (scenario "The review is blameless").
 4. Where security was involved, the Security incident responder takes part in the review of the product side (scenario "A security incident in the product is reviewed jointly with security operations").
 5. After a declared emergency, the review covers the team's own product side and neither reviews nor changes the binding decisions made in Enterprise risk (scenario "After a declared emergency the team reviews its own product side"; Management policy, points 1 and 2).
+6. Lessons from the review for reliability practice go directly to Incident practice guidance in the Technical Team as an input (scenario "Lessons for reliability practice go directly to Incident practice guidance"; Delivery Practices & Tooling 3).
 
-It promises nothing about which incidents are reviewed, how soon after an incident, how lessons reach Enterprise risk or the Technical Team, or whether committing to fixes is a decision of the whole team.
+It promises nothing about which incidents are reviewed, how soon after an incident, how lessons reach Enterprise risk, or whether committing to fixes is a decision of the whole team.
 
 ## Error behaviour
 
@@ -71,7 +73,6 @@ Codes are proposed in the notes for the team's `contracts/errors.md`, except tho
 | A finding would name a member as to blame | `pt.not-permitted.member-named-as-to-blame` | The finding is not recorded in that form (guarantee 3) | Restate it as a cause in the product or in how it is run |
 | The review is asked to review or change a binding decision of a declared emergency | `pt.not-permitted.reserved-emergency-authority-not-held-in-team` (new, this run, from Incident response) | Nothing is changed (guarantee 5) | Take the point to Enterprise risk through Consensus decisions & escalation |
 | Lessons from a declared emergency are to go from SRE to Enterprise risk and no context-map row carries them | `pt.undecided.emergency-lessons-handover-not-agreed` | The lessons stay in the review record | Stop and raise the open question (open question 1) |
-| Lessons are to go from SRE to the Technical Team and no context-map row carries them | `pt.undecided.incident-lessons-to-technical-team-not-agreed` | The lessons stay in the review record | Stop and raise the open question (open question 2) |
 | It must be said whether committing to fixes is a decision of the team by consensus | `pt.undecided.fix-commitment-decision` | Fixes agreed by the people taking part are recorded as theirs; nothing is recorded as a team decision | Stop and raise the open question (open question 3) |
 | It must be said which incidents are reviewed | `pt.undecided.incidents-to-review` | Open | Stop and raise the open question (open question 4) |
 | Facts about a person are to be recorded with the review | `pt.undecided.personal-data-in-incident-record` (new, this run, from Incident response) | Open | Stop and raise the open question (open question 5) |
@@ -107,7 +108,7 @@ Not reported: edges with `mgmt:capability/continuity-plan-exercising` and `mgmt:
 Question 1 is for the steward; the rest are parked.
 
 1. **Lessons from a declared emergency to Enterprise risk:** no capability names a corporate review and no context-map row carries the team's lessons from SRE. Would change stage 7 of `mgmt:journey/cross-team-emergency`.
-2. **Lessons to the Technical Team:** no context-map row from SRE.
+2. **Lessons to the Technical Team.** Settled (Delivery Practices & Tooling 3): they go directly to Incident practice guidance as an input. Which context-map row carries them is still to be confirmed.
 3. **Who commits to fixes:** the people taking part, or the team by consensus.
 4. **Which incidents are reviewed.**
 5. **What the review record holds about people.**

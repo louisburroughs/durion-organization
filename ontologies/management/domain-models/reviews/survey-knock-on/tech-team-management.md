@@ -113,11 +113,11 @@ Decisions: the Team Management rows of `ontologies/technical/domain-models/decis
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| TM9 | Business Support, Consensus facilitation & escalation support | Technical, Responsibilities & TMLUs | TMLU facilitation when negotiation or review stalls | Service (customer–supplier) (applied: technical) |
+| TM9 | Business Support, Consensus facilitation & escalation support | Technical, Responsibilities & TMLUs | TMLU facilitation when negotiation or review stalls | Service (customer–supplier) (applied: technical) (applied: business-support) |
 | TM10 | Management, Governance | Technical, Responsibilities & TMLUs | TMLU procedures and their changes | Published constraint (applied: technical) |
 | TM10 | Technical, Responsibilities & TMLUs | Management, Governance | The original TMLU when a termination case opens (the team keeps a copy) | Agreed message (applied: technical) |
 | TM14 | Technical, Project management | Management, Shared services management | A method or tooling for a mandatory change cannot be ready by the fixed date | Agreed message (applied: technical) |
-| TM3 | Business Support, Consensus facilitation & escalation support | Technical, Consensus decisions & escalation | Consensus facilitation for every matter (the existing row covers hiring only) | Service, two-way (applied: technical) |
+| TM3 | Business Support, Consensus facilitation & escalation support | Technical, Consensus decisions & escalation | Consensus facilitation for every matter (the existing row covers hiring only) | Service, two-way (applied: technical) (applied: business-support) |
 | TM3 | Technical, Consensus decisions & escalation | Management, Governance | Any matter escalated after facilitation, and the outcome back to the team (the existing row covers hiring only, out only) | Agreed message, two-way (applied: technical) |
 
 ## Domain map
@@ -137,7 +137,7 @@ Decisions: the Team Management rows of `ontologies/technical/domain-models/decis
 | TM6, TM12 | tech-talent-development | development-planning, member-transfer-handover, mentor-capacity-monitoring contracts | Mirror the `requires` edges and the stage 5 addition. |
 | TM14 | mgmt-shared-operations | Shared services management contract and context map | The row for a mandatory change that cannot be ready in time. |
 | TM10 | mgmt-strategy-governance | Governance TMLU procedure and custody files | Procedures and their changes published; custody of the original only when a termination case opens. |
-| TM4 | pt-management, bss-team-management | Their commitment-matching and cover-planning files | The same design: the member's agreement is the approval. |
+| TM4 | pt-management, bss-team-management | Their commitment-matching and cover-planning files | The same design: the member's agreement is the approval. (not applied for `pt-management`: a Technical Team decision does not settle the Product Team's design, and the Product Team decision Finance 7, as pt-finance carries it, keeps the accountable role's approval for matching; left in commitment-and-capacity-matching open question 4) |
 | TM2 | mgmt-team-management, bss-team-management, pt-finance | Payout journey stage 2 and their profit-share files | Allocation by each team's consensus; escalation by the common route. (applied: mgmt-team-management, profit-share files; the journey stage is the steward's) |
 
 ## Open points

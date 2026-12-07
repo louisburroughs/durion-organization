@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 12)
 ---
 
 # Technology transfer support: capability contract
@@ -38,7 +39,7 @@ Promises a Product Team moving its own application to another technology, or app
 | A migration method | A drafted or decided migration method that may fit the transfer | Migration method development, same subdomain (`tech:journey/product-technology-transfer-support`, stage 2) | no | for a team's own transfer, when one exists |
 | Migration guidance on a model change | Guidance when a model a team depends on changes or ends | Model provider watcher (`tech:role/model-provider-watcher`), contributing role in the graph. Open: whether it is part of the model change notice (entry, open question 6) | no | when given |
 | What the team reports back | What the team's transfer taught | Product Team. Open: the row is two-way but what flows back is not recorded (entry, open question 2) | no | Open |
-| A request for help with the ontology check | That the team, running its own ontology check after a transfer, asks for tooling or help | Product engineering, Product Team (row "technology transfer support"; steward survey decision, Experimentation & Innovation 9) | no | when the team asks |
+| A request for help with the ontology check | That the team, running its own ontology check after its transfer has been released, asks for tooling or help | Product engineering, Product Team (row "technology transfer support"; steward survey decisions, Experimentation & Innovation 9 and Knowledge Engineering 12) | no | when the team asks, after the transfer's release |
 | A change that failed because of Technical Team tooling | That the team's change failed because of tooling the Technical Team supplied, and that the team has reported the tooling fault to the subdomain that supplied it | Product engineering, Product Team (steward survey decision, Experimentation & Innovation 4) | no | when it happens |
 
 ## Outputs
@@ -62,7 +63,7 @@ Promises a Product Team moving its own application to another technology, or app
 3. Analysis or examples an AI agent prepared reach the team only as guidance the Portability method steward has given ("Analysis prepared with AI is not guidance until the Portability method steward gives it"). Rests on the graph's candidate mode.
 4. The team does the work of its transfer in its own product; support does no work in any product, runs nothing in production and tracks no change to its date ("The team carries out its own transfer"; graph description; Technical domain map, purpose and Decisions from review; Management policy, points 1 to 3).
 5. Support approves, requires and stops nothing the team chooses, and records no recommendation ("Support approves, requires and stops nothing"; context-map design rules; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`). For a mandatory change the method is offered: support helps a team that applies it and a team that makes the change its own way, and only the change by the fixed date binds (steward survey decision, Experimentation & Innovation 8).
-6. Whether a transfer kept the product's ontology is checked by the Product Team against its catalog and graph from before the transfer; support supplies tooling and helps on request and gives no verdict of its own ("The Product Team runs the ontology check after its transfer"; steward survey decision, Experimentation & Innovation 9).
+6. Whether a transfer kept the product's ontology is checked by the Product Team against its catalog and graph from before the transfer, once the transfer has been released, with ontology coverage and consistency after the release; support supplies tooling and helps on request and gives no verdict of its own ("The Product Team runs the ontology check after its transfer"; steward survey decisions, Experimentation & Innovation 9 and Knowledge Engineering 12).
 7. A team whose change failed because of Technical Team tooling gets help with its change here; the tooling fault itself is handled by the subdomain that supplied the tooling, and support corrects no tooling ("A change that failed because of tooling is helped here; the fault goes to the supplier"; steward survey decision, Experimentation & Innovation 4).
 
 Not promised, because nothing recorded supports it: support for teams other than Product Teams (entry, open question 1); help that rescues a team that will miss the fixed date (entry, open question 3).

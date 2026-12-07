@@ -6,9 +6,9 @@
 #          from review, shared vendor decision; billing service separate from the finance system),
 #          ontologies/management/domain-models/context-map.md (Billing service provider),
 #          ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles)
-# Not covered, because undecided: when a day-to-day matter becomes a vendor performance matter for
-# Procurement; the division of sales tax work with sales tax oversight; a provider that does not respond.
+#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+# Not covered, because undecided: where a day-to-day matter becomes a performance matter; the division of sales tax work with sales tax oversight; a provider that does not respond.
 # See Open questions in capabilities/billing-provider-management.md.
 Feature: Billing provider management
 
@@ -40,3 +40,9 @@ Feature: Billing provider management
     Given the billing provider handles sales tax
     When a matter in the provider's sales tax handling is taken up with the provider
     Then no tax return is prepared or filed in Revenue collection & billing operations
+
+  Scenario: A billing provider performance matter passes to Procurement
+    Given a matter concerns the billing provider's performance
+    When the matter is brought to billing provider management
+    Then it passes to Procurement
+    And the contract is not changed in Revenue collection & billing operations

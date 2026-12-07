@@ -22,6 +22,9 @@
 # Decided 5 December 2026: the result binds; the vacancy cannot be opened until the hire fits the existing budget.
 # Decided 7 December 2026 (steward survey, Team Management 9 and 10): a budget check comes before a staffing need or
 #          outside help; spending that diverges changes the budget only by consensus.
+# Decided 7 December 2026 (steward survey, People Enablement 9 and Service Management 1): a role buys within the agreed
+#          budget and the Management Team's limits with no consensus per purchase; outside help in a coaching or legal
+#          shortfall is bought from the team's own budget, after its budget check.
 Feature: Operating budget management
   Setting and managing the Business Support Team's own operating budget.
 

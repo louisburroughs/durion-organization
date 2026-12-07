@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Mandatory cross-team change coordination
@@ -65,6 +67,8 @@ Settled by a recorded decision:
 - No change is declared without a recorded decision behind it: an approved standard that forces it, or a decision to exit a vendor (Shared Operations 4). A shared vendor's change that is not an exit is not a basis on its own.
 - The vendor's exit has not been decided: nothing is declared on an exit plan alone; the exit is decided by Management Team consensus after Enterprise risk checks the continuity plan (Shared Operations 5).
 - A team cannot meet a change forced by an approved standard by the date: it asks Standards for an exception, the risk is entered in the enterprise risk register, and the standard applies meanwhile (Shared Operations 3).
+- How a team shows the change done: the Technical Team's tooling is optional; its check result is accepted evidence, or the team declares the change with its own proof, and either reaches Shared services management (Technical decisions, Delivery Practices & Tooling 6).
+- The Technical Team cannot have the method or tooling ready in time: it tells Shared services management at once, which decides what gives way (Technical decisions, Team Management 14).
 
 Not settled; each is an open question:
 
@@ -100,5 +104,5 @@ Not settled; each is an open question:
 5. How the declared change and its fixed date reach the Technical Team, which plans its method and tooling work to the date (Technical glossary, "Fixed date"): no context-map row runs from Shared services management to the Technical Team for it.
 6. **What forces the change in a vendor's exit.** Decided (Shared Operations 4 and 5): the decision to exit, taken by Management Team consensus after Enterprise risk checks the continuity plan; not the exit plan alone.
 7. How a fixed date is chosen, and whether it may be moved once published: nothing is recorded.
-8. What "progress" a team reports, and what counts as having shown the change done (the Technical Team's tooling "shows that it is done"; what it shows is not recorded here).
+8. What "progress" a team reports. What counts as having shown the change done is decided (Delivery Practices & Tooling 6): the tooling's check result or the team's own proof.
 9. How this rule fits the context-map design rule that the only constraints a team must accept as they are are approved standards, Business Support's security and privacy policies, and legal and financial obligations, when the change is forced by a shared vendor (policy, open questions).

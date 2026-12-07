@@ -11,6 +11,8 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - mgmt:rag/organizational-operating-model
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 15)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 15)
 ---
 
 # Staffing needs identification
@@ -51,11 +53,15 @@ Checking the hire against the team budget (stage 2), deciding to open the vacanc
 
 ## Exceptions
 
-No recorded decision settles an exception for this capability. Each of these is an open question:
+Settled by a recorded decision:
+
+- **No role approves a stated need.** A stated need goes straight to the team's own budget check, in every team (Management steward survey, Team Management 15, 7 December 2026). The membership coordinator's confirmation of a draft's wording (Team Management 4) is not an approval, and declining a draft's wording does not stop a member from stating the need.
+- **The workforce plan informs and binds nothing.** The company's people strategy and workforce plan inform teams and bind none (Management steward survey, Human Resources 15); a need that differs from it is stated all the same.
+
+Each of these is an open question:
 
 - The demand view or the view of work against commitments is missing or out of date.
 - The shortfall could be closed without a hire (reallocating responsibilities, or buying an outside service within limits). The choice is the team's consensus decision, not this capability's; no Team Management capability covers buying help for the team itself (journey map, gap on "Reviewing team capacity against demand", stage 3).
-- The need conflicts with the company's workforce planning in Talent acquisition. The graph relates the two; no source says how.
 
 ## Rules it depends on
 
@@ -88,6 +94,6 @@ A stated staffing need names skills and roles, never a person. The view of work 
 1. **No context-map row carries what this capability takes in from outside Team Management.** The demand view comes from Service usage & demand reporting (Service Management domain) and workforce planning from Talent acquisition (Management Team); the context map says "Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation)", and Membership & hiring is one of the four. No cross-domain contract was written.
 2. **What makes a shortfall a staffing need** is not defined: no source gives a measure, a threshold or a period.
 3. Settled; no longer open: the membership coordinator drafts the need and confirms its wording before it goes to the budget check; that is a confirmation of the record, not an approval for the team, and the need is not agreed by a consensus decision of its own (steward survey, Team Management 4, 7 December 2026; decision of 5 December 2026, Management domain map, Decisions from review).
-4. **How the company's workforce planning bears on the team's own need** (information only, or a constraint) is not recorded.
+4. Settled; no longer open: the company's workforce planning informs the team's need and binds it to nothing (Management steward survey, Human Resources 15, 7 December 2026).
 5. **Which capability supplies the view of work against commitments.** The graph names the subdomain (Project management) and the contributing role, not a capability; Team capacity planning and Work-to-commitment matching both sit there.
 6. **Role question, parked:** who holds the Business Support membership coordinator role is a role question for the Management domain map's open questions.

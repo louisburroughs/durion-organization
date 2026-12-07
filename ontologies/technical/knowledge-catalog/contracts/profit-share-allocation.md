@@ -122,7 +122,7 @@ Edges to capabilities of `mgmt:journey/profit-share-bonus-payout` only.
 2. *Closed (Team Management 3, 7 December 2026):* a failed consensus on the allocation takes the same route as hiring: Business Support's consensus facilitation, then Governance, with the matter returned to the team.
 3. Whether the Technical Team's share may or must go to something other than its members (entry, open question 2).
 4. Whom the allocation covers when membership changed within the period (entry, open question 5).
-5. How the agreed allocation reaches Payroll & benefits, and what is checked there; no context-map row and no payout contract covers the Technical Team (entry, open question 7).
+5. How the agreed allocation reaches Payroll & benefits. Settled in part (Human Resources 13): one route to Bonus payout for every team, with a recorded decision; payroll checks the recorded decision, payroll status and total. No context-map row carries it from the Technical Team (entry, open question 7).
 6. The Technical Team's context map does not mirror Business Support's "profit participation" row (entry, open question 8).
 7. Whether the allocation must add up to the calculated share, and the rule for the arithmetic (entry, open question 6).
 8. How a personal stake is handled when every member has one (entry, open question 4).

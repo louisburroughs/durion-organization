@@ -4697,7 +4697,6 @@ nodes:
       stages:
         - name: "Statement of the intended result"
           roles: ["pt:role/roadmap-steward"]
-          gap: "How intended results are expressed for a roadmap item is not decided."
         - name: "Release to customers"
           roles: ["pt:role/delivery-engineer", "pt:role/education-content-author"]
         - name: "Collection of usage, feedback and support signals"
@@ -4818,7 +4817,6 @@ nodes:
           roles: ["pt:role/innovation-liaison", "pt:role/product-engineer"]
         - name: "Funding of a trial"
           roles: ["pt:role/profit-participation-steward", "pt:role/innovation-liaison"]
-          gap: "Whether an innovation trial must be funded from the R&D share or the operating budget is not decided."
         - name: "Small-scale trial"
           roles: ["pt:role/innovation-liaison", "pt:role/product-engineer", "pt:role/delivery-engineer"]
         - name: "Recording of intellectual property"
@@ -5004,7 +5002,6 @@ nodes:
           roles: ["mgmt:role/portfolio-steward", "mgmt:role/continuity-and-emergency-coordinator"]
         - name: "Handover to the cover"
           roles: ["pt:role/continuity-steward", "pt:role/site-reliability-engineer"]
-          gap: "The domain map does not say who in the team does the handover when most members have left."
         - name: "Running of the product under cover"
           roles: ["pt:role/site-reliability-engineer", "pt:role/product-engineer"]
           gap: "Roles held by cover from outside the team are not modelled."
@@ -5036,12 +5033,12 @@ nodes:
           roles: ["pt:role/customer-success-partner", "pt:role/delivery-engineer", "bss:role/data-steward"]
         - name: "Ending of vendor contracts"
           roles: ["pt:role/team-purchasing-coordinator", "bss:role/vendor-relationship-advisor"]
+        - name: "Harvest of reusable knowledge and innovations"
+          roles: ["pt:role/innovation-liaison", "tech:role/innovation-generalizer"]
         - name: "Keeping or disposal of records"
           roles: ["bss:role/records-manager", "pt:role/retirement-coordinator"]
         - name: "Switching off the product"
           roles: ["pt:role/retirement-coordinator", "pt:role/delivery-engineer"]
-        - name: "Harvest of reusable knowledge and innovations"
-          roles: ["pt:role/innovation-liaison", "tech:role/innovation-generalizer"]
         - name: "Report of completion to the Management Team"
           roles: ["pt:role/team-governance-liaison", "mgmt:role/portfolio-steward"]
           gap: "What happens to the team and its members after retirement is not decided."
@@ -21871,11 +21868,6 @@ edges:
     props:
       home: true
   - from: pt:journey/product-transfer
-    to: pt:capability/product-handover
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/product-transfer
     to: pt:capability/product-continuity-planning
     type: uses
     props:
@@ -22074,27 +22066,27 @@ edges:
     to: bss:capability/records-disposal
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: pt:journey/product-retirement
     to: pt:capability/product-retirement-execution
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: pt:journey/product-retirement
     to: pt:capability/production-infrastructure-operation
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: pt:journey/product-retirement
     to: pt:capability/innovation-sharing
     type: uses
     props:
-      stage: 8
+      stage: 6
   - from: pt:journey/product-retirement
     to: tech:capability/product-team-innovation-intake
     type: uses
     props:
-      stage: 8
+      stage: 6
   - from: pt:journey/product-retirement
     to: pt:capability/product-results-reporting
     type: uses
@@ -24993,18 +24985,18 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Stage 2 before stage 4; mere order."
-  - from: pt:capability/opportunity-assessment
-    to: pt:capability/new-product-idea-referral
-    type: requires
+  - from: pt:capability/new-product-idea-referral
+    to: pt:capability/opportunity-assessment
+    type: precedes
     props:
-      basis: "ontologies/product-team/knowledge-catalog/contracts/opportunity-assessment.md, precondition 1; contracts/new-product-idea-referral.md, guarantee 1"
-      note: "Opportunity assessment's precondition 1 (a new product idea has been referred) holds only because the referral was approved."
-  - from: pt:capability/proposed-ontology-drafting
-    to: pt:capability/new-product-idea-referral
-    type: requires
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)"
+      note: "Ideas from a local innovation come through the referral; ideas from a customer need or a scope review go straight to New product & ontology proposals."
+  - from: pt:capability/new-product-idea-referral
+    to: pt:capability/proposed-ontology-drafting
+    type: precedes
     props:
-      basis: "ontologies/product-team/knowledge-catalog/contracts/proposed-ontology-drafting.md, precondition 1"
-      note: "Proposed ontology drafting's precondition 1 names this capability as what makes it true."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)"
+      note: "Ideas from a local innovation come through the referral; ideas from a customer need or a scope review go straight to New product & ontology proposals."
   - from: pt:capability/new-product-idea-referral
     to: pt:capability/market-and-competitor-analysis
     type: precedes
@@ -26168,10 +26160,10 @@ edges:
       note: "Both in stage 3, Transfer of operation and access; no source shows either using the other's output."
   - from: pt:capability/product-handover
     to: pt:capability/on-call-and-operating-procedures
-    type: precedes
+    type: requires
     props:
-      basis: "journey map; pt:catalog/contract/on-call-and-operating-procedures precondition 3"
-      note: "Stages 1 and 2 before stage 3. The precondition is the Management Team's decision, which Product handover does not produce, so not requires."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)"
+      note: "Handover requires approved runbooks and receiving members on call."
   - from: pt:capability/product-handover
     to: pt:capability/production-infrastructure-operation
     type: precedes
@@ -26214,12 +26206,12 @@ edges:
     props:
       basis: "journey map"
       note: "Stage 3 before stage 4. Mere order."
-  - from: pt:capability/product-continuity-planning
-    to: pt:capability/product-handover
-    type: parallel_with
+  - from: pt:capability/product-handover
+    to: pt:capability/product-continuity-planning
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Both at stage 1, Planning of the handover; no source shows either using the other's output there."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)"
+      note: "Handover requires an agreed transfer plan, which is part of Product continuity planning."
   - from: pt:capability/product-continuity-planning
     to: pt:capability/approved-knowledge-publishing
     type: precedes
@@ -26244,12 +26236,12 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Both at stage 2 of pt:journey/product-transfer; no source states an order or a dependency."
-  - from: pt:capability/catalog-version-history
-    to: pt:capability/product-handover
-    type: parallel_with
+  - from: pt:capability/product-handover
+    to: pt:capability/catalog-version-history
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/knowledge-graph/graph.yaml"
-      note: "Both at stage 2 of pt:journey/product-transfer; the Continuity steward contributes 'Completeness of the history for handover'. pt:journey/ontology-handover-readiness puts the history (stage 2) before the hand-over (stage 4), so the steward may prefer precedes."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)"
+      note: "Handover requires complete version history."
   - from: pt:contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
     to: pt:term/approved-catalog
     type: relates_to
@@ -27187,12 +27179,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/context-map.md and ontologies/technical/domain-models/context-map.md, row 'innovations discovered locally'; pt:catalog/contract/innovation-sharing (guarantee 1)"
       note: "The approved hand-over is what the Technical Team's intake receives."
-  - from: pt:capability/product-retirement-execution
-    to: pt:capability/innovation-sharing
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (Retiring a product)"
-      note: "Journey stage 7 before stage 8; mere order, and whether the order is right is open."
   - from: pt:capability/innovation-sharing
     to: pt:capability/product-results-reporting
     type: precedes
@@ -28319,12 +28305,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Both used at stage 2 with no order given."
-  - from: pt:capability/change-impact-tracing
-    to: pt:capability/roadmap-prioritization
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/change-impact-tracing"
-      note: "Order only: stage 2 before stage 3; the report is an input but no source makes it a condition of re-prioritization."
   - from: pt:capability/feature-implementation
     to: pt:capability/mandatory-change-planning
     type: requires
@@ -30633,3 +30613,60 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 16)"
       note: "On non-return the cover stands until the team reallocates by consensus."
+  - from: pt:journey/product-retirement
+    to: pt:capability/innovation-capture
+    type: uses
+    props:
+      stage: 6
+  - from: pt:capability/innovation-sharing
+    to: pt:capability/production-infrastructure-operation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)"
+      note: "At retirement the harvest comes before records are disposed of and the product is switched off."
+  - from: pt:capability/innovation-sharing
+    to: bss:capability/records-disposal
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)"
+      note: "At retirement the harvest comes before records are disposed of and the product is switched off."
+  - from: pt:capability/product-retirement-execution
+    to: pt:capability/production-infrastructure-operation
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)"
+      note: "Product retirement execution orders the switch-off; Production infrastructure operation in DevOps carries it out."
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:capability/strategic-domain-modeling
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)"
+      note: "Strategic domain modeling drafts a new product idea's ontology outline."
+  - from: pt:capability/improvement-outcome-review
+    to: pt:capability/roadmap-item-handoff
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)"
+      note: "Every roadmap item states a measurable intended result when handed on; the review compares against it."
+  - from: pt:capability/product-handover
+    to: bss:capability/access-provisioning
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)"
+      note: "Handover requires receiving members with production access, granted by Identity & access management under Business Support's policy."
+  - from: pt:capability/product-handover
+    to: bss:capability/access-revocation
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)"
+      note: "Both teams hold on-call and access for an overlap during a transfer."
+  - from: pt:journey/product-transfer
+    to: bss:capability/access-provisioning
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/product-transfer
+    to: bss:capability/access-revocation
+    type: uses
+    props:
+      stage: 3

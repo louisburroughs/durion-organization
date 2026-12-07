@@ -125,7 +125,7 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
 | AAE1 | MCP tool generation; Automation & agent tooling (Technical) | Reusable frameworks & components (Technical) | Released versions for the one register; adopting teams back | Customer–supplier (between domains, agreed message) (applied) |
-| AAE3 | MCP tool generation (Technical) | Data Management & Security (Business Support; subdomain to be confirmed) | Referral of a mapping that grants more than permissions.yaml allows | Customer–supplier (Business Support as service) (applied: technical) |
+| AAE3 | MCP tool generation (Technical) | Data Management & Security (Business Support; subdomain to be confirmed) | Referral of a mapping that grants more than permissions.yaml allows | Customer–supplier (Business Support as service) (applied: technical) (not applied: business-support, the Business Support subdomain is to be confirmed) |
 | AAE3 | Technical standards (Technical) | MCP tool generation (Technical) | Approved permission-mapping rules | Conformist to an approved standard (applied) |
 | AAE5 | Automation & agent tooling (Technical) | Technical standards (Technical) | Confirmed AI agent requirements draft, via AI agent standards proposal | Customer–supplier (applied) |
 | AAE6 | Automation & agent tooling (Technical) | Reliability & observability practices (Technical) | Released trail tooling and its reader | Customer–supplier (applied) |
@@ -157,7 +157,7 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 | AAE3, AAE6 | bss-data-management-security | Data Management & Security catalog | Receives over-grant referrals; decides what agent activity reaches Security monitoring |
 | AAE7 | mgmt-shared-operations | Procurement capabilities and contracts | Shared AI model provider contract with an account per team |
 | AAE2 | pt-product-ontology | Product ontology regeneration and generator-fault handling | Regeneration after a generator fault is advised, not required |
-| AAE10 | tech-knowledge-engineering | Ontology engineering methods catalog | The Ontology methodologist writes the ambiguity criteria first |
+| AAE10 | tech-knowledge-engineering | Ontology engineering methods catalog | The Ontology methodologist writes the ambiguity criteria first (applied) |
 
 ## Open points
 

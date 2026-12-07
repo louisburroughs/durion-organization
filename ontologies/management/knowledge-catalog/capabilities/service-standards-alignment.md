@@ -62,10 +62,13 @@ Settled by the sources:
 - The agreement already meets every applicable service standard: no amendment is drafted (graph description, "keeping ... in step").
 - The Shared services agreement owner has not approved, or declines, a drafted amendment: nothing passes on and the agreement is not amended on it (mode reason).
 
+Settled by a recorded decision:
+
+- The check is finished before the service agreement for a new Business Support service is made (check precedes agreement, as in the Management lifecycle journey) (Business Support decisions, Service Management 5).
+
 Not settled; each is an open question:
 
 - The new service cannot meet an applicable service standard however its agreement is worded.
-- Whether the check must be finished before the agreement is agreed.
 - Which published service standards apply to which service.
 
 ## Rules it depends on
@@ -91,7 +94,7 @@ No catalog rule yet. Recorded in the maps, not yet as catalog entries:
 
 ## Open questions
 
-1. **Order within stage 5.** The Business Support journey has the check and the agreement in one stage; the Management lifecycle journey checks first (stage 3) and agrees after (stage 4). Whether the agreement for a new service may be agreed before the check is finished, or with a gap still open, is not recorded.
+1. **Order within stage 5.** Decided (Service Management 5): the check precedes the agreement for a new service. The Business Support journey still has both in one stage (a graph change for the steward). Whether an agreement may be made with a gap still open belongs to open question 2.
 2. **A standard the service cannot meet.** What follows when a new service cannot meet an applicable service standard by amending its agreement: Business Support changes the service, asks Standards for an exception (the domain map says Standards decides "a team's request for an exception"), or the service is not offered. Not recorded.
 3. **Which standards apply.** Standards publication and versioning passes on "whether the standard is one shared services must meet", but nothing says which service standard applies to which service or team, and no service standard is recorded yet.
 4. **Business Support's view of the result.** The check's result is not among what the "Service agreements" cross-domain contract exposes; whether Business Support sees it before agreeing, and over that row, is not recorded.

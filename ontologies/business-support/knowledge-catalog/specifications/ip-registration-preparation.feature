@@ -6,12 +6,13 @@
 #          and registrations for Management Team approval"; Decisions from review, legal advice by a third-party expert
 #          service), ontologies/business-support/domain-models/context-map.md (section 3, Patent & trademark offices),
 #          ontologies/business-support/domain-models/journey-map.md (IP registration from proposal to maintained
-#          registration), mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+#          registration), mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: where and by which route the Management Team approves a registration, and what
-# follows a decline; which IP Durion registers and where; whether filing waits for an executed assignment; who files;
+# Not covered, because undecided: by which route the Management Team approves a registration, and what
+# follows a decline beyond its record; which IP Durion registers and where; who files;
 # prosecution; office fees; an application that identifies a person. See Open questions in
 # capabilities/ip-registration-preparation.md.
 Feature: IP registration preparation
@@ -46,3 +47,11 @@ Feature: IP registration preparation
     When its registration is prepared
     Then no intellectual property has moved into or out of Durion
     And who owns the asset is not decided in Intellectual property support
+
+  Scenario: A filing waits for an executed assignment
+    Given Product portfolio management has approved a prepared IP registration application
+    And the asset needs an assignment to be Durion's
+    And the assignment has not been executed
+    When a filing with the offices is considered
+    Then nothing has been filed with the offices
+    And the filing goes ahead once the assignment has been executed

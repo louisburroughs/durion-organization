@@ -135,7 +135,9 @@ operations:
       against the method and finds that it implements the method and leaves meaning to human stewards.
     when_not_to_use: >-
       Never called by an AI agent. It records no recommendation and requires no team to adopt. The
-      approved tooling goes on only along the full innovation path (AI & Agent Engineering 11).
+      approved tooling goes on only along the full innovation path (AI & Agent Engineering 11), whose
+      validation checks that it still leaves meaning to human stewards in other teams' contexts
+      (Experimentation & Innovation 15).
     inputs:
       - fact: "Built method tooling, awaiting approval"
         from: "tech:subdomain/automation-agent-tooling"

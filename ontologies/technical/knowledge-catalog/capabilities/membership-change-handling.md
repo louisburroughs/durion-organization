@@ -16,6 +16,8 @@ sources:
   - mgmt:catalog/invariant/only-management-ends-employment
   - pt:catalog/contract/technical-team-member-selection
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
 ---
 
 # Membership change handling
@@ -74,7 +76,9 @@ Settled by a source:
 - **The employment side of a resignation.** Not this capability: a resignation "starts in the member's own team, in Membership & hiring, and passes to Employment & separation for the employment side" (Technical and Management domain maps, Decisions from review, "Where is a team member's resignation handled?"). The team ends nobody's employment ([Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)).
 - **A member made available and not selected.** The membership does not change: being ready or available is not a transfer and decides none ([A transfer needs selection by the receiving team](../policies/transfer-needs-selection-by-the-receiving-team.md)).
 - **Role, pay, profit-share eligibility, the employment record and access of a member who moves.** Not this capability: they are stages 2 to 5 of `mgmt:journey/employee-transfer-between-teams`, in the Management Team and Business Support.
-- **The transfer outcome to the Management Team.** It goes from Advancement & transfer pathways to Talent retention (Technical context map, "advancement & transfer outcomes"), not from here.
+- **The transfer outcome to the Management Team.** It goes from Advancement & transfer pathways to Talent retention (Technical context map, "advancement & transfer outcomes"), not from here. Advancement outcome intake receives every agreed move, with the member's agreement and any withdrawal (Management decisions from the steward survey, Human Resources 10).
+- **The member's agreement and a withdrawal.** The member must agree to a move, and a move may be withdrawn before it takes effect; the membership is adjusted only for an agreed move that has not been withdrawn (Human Resources 10).
+- **The TMLU on transfer out.** It ends and its record stays closed in the team; closing it sits in TMLU record keeping (Talent Development 4).
 
 Not settled; each is an open question:
 
@@ -82,7 +86,6 @@ Not settled; each is an open question:
 - A member leaves the team other than by resignation or selection (termination, retirement, death, the end of a placement): the description says "when a member leaves", and no source says how the team learns of it.
 - How the move date is agreed, and whether the Technical Team can delay a selected member's move (`tech:journey/membership-adjustment-after-transfer`, stage 2, "Agreement of the move date and handover").
 - A person coming into the Technical Team from another team (a member exchange, or a move back): the description covers leaving only.
-- Whether the member's TMLU record moves with the member or stays closed in the team (`tech:journey/membership-adjustment-after-transfer`, stage 4, gap).
 
 ## Rules it depends on
 

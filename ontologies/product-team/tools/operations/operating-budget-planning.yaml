@@ -241,7 +241,7 @@ operations:
 events:
   - id: "pt:event/operating-budget-planning/draft-budget-for-advice"
     direction: emits
-    fact: "The team's request for advice with its draft operating budget, or the change to it, with the planned hire in it"
+    fact: "The team's request for advice with its draft operating budget, or the change to it, with the planned hire in it, and the product results, forecast and recorded spend the team has assembled (Financial Advisory 7)"
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
@@ -257,6 +257,7 @@ open_questions:
   - "No cross-domain contract carries the result of the check from Team budget & P&L to Membership & hiring for stage 3, so no event is defined for it. Settled by the decision of 5 December 2026: stage 3 needs the result (the vacancy can be opened only on a result of fits); what is passed on is the result of the team's own check, never a confirmation. Where the result is recorded and how long a result of fits stands are Open (contract open question 10)."
   - "The approver named is the capability's owning role, but a budget or a change to it is agreed only by the team's consensus (guarantee 4). The approval here confirms the record, not the decision; whether a single role may do that is a role question, and no role is agreed yet."
   - "No error code exists for a budget change the team does not reach consensus on: the contract leaves it Open as belonging to Consensus decision-making's contract. propose-revised-budget and approve-budget-decision list no codes for it."
-  - "The request for advice is expected to be made through an operation of Business Support's capability budget-planning-advice; none is defined here."
+  - "The request for advice is expected to be made through an operation of Business Support's capability budget-planning-advice; none is defined here. The team assembles its product results, forecast and recorded spend and shares them with the request; advice without results or a forecast comes back as partial advice naming what is missing (Financial Advisory 5 and 7)."
+  - "No operation drafts the operating budget itself (guarantees 7 to 11). When one is added: limit guidance may arrive as 'not given, values missing', and the stage is neither skipped nor waited on (Procurement Advisory 2); the draft takes the revenue expectation in the forecast, never sales targets (Marketing & Analytics Enablement other 18; proposed code pt.not-permitted.sales-targets-sent-to-budget-directly, not yet in errors.md)."
   - "How a planned hire is costed, and whether the budget must be the agreed one for the current period, are Open (contract open questions 3 and 6); a builder cannot fix the check's rule until they are answered."
   - "Settled; no longer open: a result of does not fit stops the vacancy, whether or not an alternative is taken (contract open question 1; decision of 5 December 2026). Still Open: what the team does after that result, and what the existing budget covers (contract open questions 8 and 9)."

@@ -17,6 +17,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
 ---
 
 # Recovery exercising: capability contract
@@ -28,9 +30,9 @@ Promises the Product Team, and the parts of Durion that rely on its product's re
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A recorded backup and the restore procedure | That backups exist and how a restore is done | DevOps (`pt:catalog/contract/backup-and-restore-operation`, guarantee 1); Delivery engineer | no. The backed-up data may hold personal data; whether a rehearsal uses it is open (open question 3) | always |
-| The approved backup and recovery requirements | What recovery must meet | Standards, Management Team (graph) | no | when approved. Not written yet (open question 2) |
+| The approved backup and recovery requirements | What recovery must meet | Standards, Management Team (graph): decided in Technical standards approval (`mgmt:capability/technical-standards-approval`) by Management Team consensus with the CTO's agreement, recorded there with its reasons (Shared Operations 1) | no | when approved. Not written yet (open question 2) |
 | The team's own recorded recovery targets | What recovery must meet until requirements are approved | SRE; the team (Product Development 6) | no | while no requirements are approved |
-| Recovery exercise practice and tooling | How to rehearse | Reliability & observability practices, Technical Team (graph; nearest row "observability practices & tooling") | no | when it exists |
+| Recovery exercise practice and tooling | How to rehearse | Reliability & observability practices, Technical Team, on the row to SRE and DevOps renamed "reliability and observability practices & tooling", which carries recovery practice (Delivery Practices & Tooling 1; the context map still reads "observability practices & tooling"). Backup and recovery requirements still travel the standards path | no | when it exists and the team chooses |
 | The confirmation | That the Site reliability engineer confirms or does not accept the drafted result | Site reliability engineer | no | always, before a result is recorded |
 
 ## Outputs

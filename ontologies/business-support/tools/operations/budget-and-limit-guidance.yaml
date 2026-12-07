@@ -45,7 +45,7 @@ operations:
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
         required: conditional
-        note: "Over the row 'team budgets', whose contract is open; meanwhile the team states it itself. When missing, the budget part is 'values missing' (contract guarantee 7). Whether the current period's budget counts while the next is set is contract open question 1."
+        note: "Over the row 'team budgets', whose contract is open; meanwhile the team states it itself. When missing, the budget part is 'values missing' (contract guarantee 7). While the budget is being set, it is the team's draft (contract guarantee 8; Finance 5)."
       - fact: "The published outside-buying limits"
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
@@ -59,11 +59,10 @@ operations:
         to: "bss:role/sourcing-advisor"
         personal_data: false
     preconditions: [2]
-    guarantees: [4, 6, 7]
+    guarantees: [4, 6, 7, 8]
     errors:
       - "bss.not-ready.planned-buying-not-stated"
       - "bss.undecided.team-budget-handover-to-sourcing"
-      - "bss.undecided.budget-to-guide-within"
     permission: "bss:permission/budget-and-limit-guidance/check-fit-within-budget-and-limits"
     callers:
       roles:
@@ -71,15 +70,15 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 5: whether the current period's budget counts while the next is being set, and how the published limits reach this subdomain. Missing limits or budget no longer stop it (Procurement Advisory 2). Whether a team's own role may run the check itself is not recorded."
+    open_note: "Contract open question 5: how the published limits reach this subdomain. While the budget is being set the check is against the team's draft (contract guarantee 8; Finance 5). Missing limits or budget no longer stop it (Procurement Advisory 2). Whether a team's own role may run the check itself is not recorded."
 
   - id: "bss:operation/budget-and-limit-guidance/issue-budget-and-limit-guidance"
     purpose: "Give a team guidance on how its planned buying fits within its budget and the published outside-buying limits."
     kind: command
     when_to_use: >-
       Use it when a team has asked how to buy within its budget and limits and has stated what
-      it plans to buy; in this journey, while it gathers what its next operating budget must
-      cover. It explains the fit, states each limit as published and, when the buying does not
+      it plans to buy; in this journey, on the team's draft operating budget, before the team
+      agrees it by consensus (Finance 5). It explains the fit, states each limit as published and, when the buying does not
       fit the budget, says so and points to Financial Advisory's alternatives.
     when_not_to_use: >-
       Do not use it when the team has not asked. It never approves or refuses a purchase,
@@ -124,11 +123,10 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "bss.not-ready.planned-buying-not-stated"
       - "bss.undecided.team-budget-handover-to-sourcing"
-      - "bss.undecided.budget-to-guide-within"
       - "bss.undecided.purchase-above-outside-buying-limit"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/budget-and-limit-guidance/issue-budget-and-limit-guidance"
@@ -143,7 +141,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the guidance given on fit within the budget and the published limits was sound; never the team's purchase, order, budget or decision."
     open: true
-    open_note: "Contract open questions 1 to 4: whether the current period's budget counts while the next is being set (a missing budget or limits give 'not given, values missing', Procurement Advisory 2), what follows above a limit, who gives the guidance in this stage and where it arrives, and whether the review comes before or after the team receives it."
+    open_note: "Contract open questions 2 to 4 (question 1 is settled: the team's draft, Finance 5; a missing budget or limits give 'not given, values missing', Procurement Advisory 2): what follows above a limit, who gives the guidance in this stage and where it arrives, and whether the review comes before or after the team receives it."
 
   - id: "bss:operation/budget-and-limit-guidance/list-budget-and-limit-guidance"
     purpose: "List the budget and limit guidance given, for the review afterwards."

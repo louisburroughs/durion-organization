@@ -68,6 +68,11 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 | PE 15 | Product Team | pt.not-permitted.handover-grants-no-access | The handover is asked to grant or revoke access itself |
 | PE 10 | Product Team | Retire pt.undecided.retirement-harvest-scope-undefined | No longer raised by innovation-sharing |
 | PE 11 | Product Team | Update "Raised by" of pt.undecided.team-side-without-members | No longer raised by product-handover or key-dependency-tracking |
+| SG13 (Management; pass 2) | Product Team | pt.not-ready.venture-ip-assignment-not-executed | A venture hand-over is asked for while an assignment of IP from outside Durion that the venture needs is not executed (raised by authorized-venture-handover) |
+| E&I 14 (Technical; pass 2) | Product Team | pt.not-permitted.local-innovation-trial-outside-sandbox | A trial is to run outside the Product Team's own sandbox, or to use customer data Business Support's privacy rules do not allow; retires pt.undecided.local-innovation-trial-environment-undefined (no other user) |
+| Finance 6 (pass 2) | Product Team | Retire pt.undecided.roadmap-handover-to-budget-not-agreed | No longer raised by roadmap-prioritization (its only user) |
+| Management 7 (pass 2) | Product Team | Update "Raised by" of pt.undecided.decision-revisiting | No longer raised by roadmap-prioritization (now `pt.not-ready.roadmap-order-not-agreed`) |
+| Finance 9 (pass 2) | Product Team | Update "Raised by" of pt.undecided.funding-request-route-not-defined | No longer raised by product-results-reporting or the product-results cross-domain contract; retire if no other file uses it (pt-finance's notes list it) |
 
 ## Context-map links implied
 
@@ -77,12 +82,12 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 | PE 5 | Technical generalization & validation (Technical Team) | Local innovation | Outcome and credit of a shared innovation | Into the Product Team (applied: technical) (applied: product-team) |
 | PE 10 | Local innovation | Shared semantic model registry (Technical Team) | Harvested ontology of a retired product | Out to the Technical Team (applied: technical) (applied: product-team) |
 | PE 13 | Product succession & continuity | DevOps | Order to switch off a retired product | Inside the Product Team, between domains (applied) |
-| PE 12 | Contract support (Business Support, Legal) | Product succession & continuity | Signed contract-ending notices | Into the Product Team (service) (applied: product-team) |
-| PE 12 | Records management / Data management & security (Business Support) | Product succession & continuity | Approved data rules for a retirement | Into the Product Team (published constraint) (applied: product-team) |
+| PE 12 | Contract support (Business Support, Legal) | Product succession & continuity | Signed contract-ending notices | Into the Product Team (service) (applied: product-team) (applied: business-support) |
+| PE 12 | Records management / Data management & security (Business Support) | Product succession & continuity | Approved data rules for a retirement | Into the Product Team (published constraint) (applied: product-team) (applied: business-support) |
 | PE 9 | Customer feedback & discovery | New product & ontology proposals | Evidence of customer needs | Inside the Product Team, between domains (applied) |
 | PE 9 | Marketing | New product & ontology proposals | Market study, where one exists | Inside the Product Team, between domains (applied) |
 | PE 6 | Profit participation allocation (or Team budget & P&L) | Local innovation | Trial funding (existing row "R&D fund" ends in Product roadmap & improvement) | Inside the Product Team, between domains (not applied: names two possible source subdomains (Profit participation allocation or Team budget & P&L)) |
-| PE 15 | Identity & access management (Business Support) | Product succession & continuity | Receivers' access granted, handing-over team's revoked | Into the Product Team (service) (applied: product-team) |
+| PE 15 | Identity & access management (Business Support) | Product succession & continuity | Receivers' access granted, handing-over team's revoked | Into the Product Team (service) (applied: product-team) (applied: business-support) |
 | PE 14, 15 | Catalog stewardship & change control | Product succession & continuity | Complete version history with holds | Inside the Product Team, between domains (applied) |
 | PE 14 | SRE | Product succession & continuity | Approved runbooks, on-call | Inside the Product Team, between domains (applied) |
 | PE 19 | Team budget & P&L | Product roadmap & improvement | The team's P&L | Inside the Product Team, between domains (applied) |
@@ -113,8 +118,8 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 | PE 9 | pt-customer-experience | customer-discovery-research | Evidence of customer needs to New product & ontology proposals |
 | PE 19 | pt-customer-experience | customer success capabilities | Account health aggregated without personal data; feedback outcomes to customers |
 | PE 9 | pt-go-to-market | market-and-competitor-analysis | Market study used where it exists, not a condition |
-| PE 13 | pt-management | work-planning | Schedules retirement steps only |
-| PE 3 | pt-management | mandatory-change-planning | Binding date carried with an imposed change |
+| PE 13 | pt-management | work-planning | Schedules retirement steps only (applied) |
+| PE 3 | pt-management | mandatory-change-planning | Binding date carried with an imposed change (applied) |
 | PE 5, 10 | tech-experimentation-innovation | innovation generalization journey, semantic-model-registration | Report outcome and credit back; receive harvested ontology |
 | PE 4, 11, 17 | mgmt-strategy-governance | Product portfolio management, Standards | Rebuild role speaks for an empty team; Technical advice reach; record keeping |
 | PE 18 | bss-coaching-advice | kaizen capabilities | Kaizen walks reviewed there, not in Improvement outcome review |
@@ -135,3 +140,35 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 | PE 12 | Business Support's Legal 12 (hold counts as complete; Product portfolio management confirms completion) overlaps retirement execution and is left to bss-legal's pass |
 | PE 19 | Context-map rows not written (Pass 1 does not touch context maps); inputs point to subdomains pending the rows |
 | All | New error codes are plain text in contracts; tool designs will need them once errors.md defines them. Validators could not be run in this pass (no shell available to this agent) |
+
+## Pass 2: rows from other domains
+
+Paths are under `ontologies/product-team/knowledge-catalog/` and `ontologies/product-team/tools/operations/`. All files stay `status: draft`. Validators could not be run (no shell available to this agent); precondition and guarantee numbers and error codes were checked by hand.
+
+| From | Decision | File | What changed, or why not |
+| --- | --- | --- | --- |
+| mgmt-finance-investor-relations | Finance & Investor Relations 8 | product-retirement-execution (entry, specification, contract, tool design) | Vendors ended here; final invoices to Payables, paying cards to Company card administration with the vendors each pays. Guarantee 11, 1 scenario, 2 outputs, a proposed `precedes` to `mgmt:capability/company-card-administration` |
+| pt-customer-experience | Customer Experience 9 | product-retirement-execution (same four files) | One off-boarding case per customer in Customer success & accounts, closure called for and approved per customer. Guarantee 10, 1 scenario, 1 output, a proposed `triggers` to `pt:capability/customer-off-boarding` |
+| mgmt-strategy-governance | Strategy & Governance 13 | authorized-venture-handover (four files) | Hand-over waits for the executed assignment of IP from outside Durion: input, precondition 4, guarantee 6, 1 scenario, proposed code; related edge to `mgmt:capability/ip-ownership-and-assignment-approval` turned to `requires`; open question 6 partly settled |
+| pt-finance | Finance 9 | product-results-reporting (four files); contracts/product-roadmap-improvement-to-product-portfolio-management-product-results.md | Leaves the budget-revision funding stage; extra funding is a separate request to Product portfolio management. Guarantee 5, 1 scenario; funding-request input, output and `pt.undecided.funding-request-route-not-defined` removed from both contracts and two operations; budget-revision related edges withdrawn; open questions settled |
+| pt-finance | Finance 6 | roadmap-prioritization (four files) | Agreed roadmap goes to Revenue and cost forecasting (output to `pt:subdomain/team-budget-pl`), guarantee 7, 1 scenario; `pt.undecided.roadmap-handover-to-budget-not-agreed` removed; related edge to revenue-and-cost-forecasting turned to `precedes` |
+| pt-management | Management 7 | roadmap-prioritization (four files) | Reopened only by consensus: guarantee 8, 1 scenario; `pt.undecided.decision-revisiting` replaced by `pt.not-ready.roadmap-order-not-agreed` |
+| pt-management | Management 6 | contracts/new-venture-proposal.md | Related edge `new-venture-proposal requires pt:capability/consensus-decision-making` added (precondition 2 already required it) |
+| pt-product-development | Product Development 11 | product-continuity-planning (entry, contract, tool design) | Input: vendor services the product depends on and vendor failure notice, from Reliability monitoring (SRE). What the plan does with a failure notice is not stated, so no guarantee or scenario. The row named no capability; Product continuity planning is the subdomain's capability that already takes vendor dependencies |
+| pt-product-ontology | Product Ontology 13 | scope-change-initiation (four files) | A rule needing remodeling from Catalog stewardship & change control taken in as a candidate scope change: input, precondition 1 widened, guarantee 8, 1 scenario, proposed `triggers` from catalog-error-correction and rule-correctness-review |
+| tech-experimentation-innovation | Experimentation & Innovation 14 | local-innovation-trials (four files) | Trial optional, in the team's own sandbox, customer data only as Business Support's privacy rules allow; precondition 5, guarantees 5 and 6, 2 scenarios, privacy-rules input, proposed code replacing `pt.undecided.local-innovation-trial-environment-undefined`; open questions 1 and 5 settled |
+| tech-experimentation-innovation | Experimentation & Innovation 2, 14 | innovation-sharing (four files); contracts/local-innovation-to-technology-research-experiments-innovations-discovered-locally.md | Write-up carries the trial result when there is one; adoption report received on the "innovations discovered locally" link and attached to the record. Guarantees 6 and 7, 2 scenarios, 2 inputs, proposed `triggers` from `tech:capability/innovation-adoption-register`. No operation records the adoption report (adding one needs permissions reassembled) |
+| tech-talent-development | Talent Development other 19 | proposed-ontology-drafting | No change: new-idea domain models kept in the team's product ontology repository is already stated (Product Evolution 2). Help content and usability material belong to other owners |
+
+Graph changes these imply (for the Product Team and Management knowledge stewards; written after stage A's graph rows were gathered, so listed here for the README):
+
+| Decision | Team graph | Change |
+| --- | --- | --- |
+| Customer Experience 9 | Product Team | Add `pt:capability/product-retirement-execution triggers pt:capability/customer-off-boarding` (also in pt-customer-experience's notes) |
+| Finance & Investor Relations 8 | Product Team / Management | Add `pt:capability/product-retirement-execution precedes mgmt:capability/company-card-administration` |
+| Strategy & Governance 13 | Product Team | Replace any `authorized-venture-handover precedes mgmt:capability/ip-ownership-and-assignment-approval` by `pt:capability/authorized-venture-handover requires mgmt:capability/ip-ownership-and-assignment-approval` |
+| Finance 9 | Product Team | Remove the six typed edges of product-results-reporting in `pt:journey/budget-revision` (from operating-budget-planning, consensus-decision-making, trade-off-reporting; to mgmt capital-allocation, mgmt team-spending-decisions, team-decision-record) (stage use already in pt-finance's notes) |
+| Finance 6 | Product Team | Replace `roadmap-prioritization parallel_with revenue-and-cost-forecasting` by `roadmap-prioritization precedes revenue-and-cost-forecasting` |
+| Management 6 | Product Team | Add `pt:capability/new-venture-proposal requires pt:capability/consensus-decision-making` |
+| Product Ontology 13 | Product Team | Add `pt:capability/catalog-error-correction triggers pt:capability/scope-change-initiation` and `pt:capability/rule-correctness-review triggers pt:capability/scope-change-initiation` |
+| Experimentation & Innovation 2 | Technical / Product Team | Add `tech:capability/innovation-adoption-register triggers pt:capability/innovation-sharing` |

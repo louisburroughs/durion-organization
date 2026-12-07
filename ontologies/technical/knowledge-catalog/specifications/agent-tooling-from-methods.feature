@@ -8,7 +8,8 @@
 #          ontologies/technical/domain-models/journey-map.md (Turning agent methods into reusable tooling),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
 #          guidelines/product-ontology/README.md (rule 5),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 8, 11 and 12)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 8, 11 and 12;
+#          Experimentation & Innovation 15)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # Not covered, because undecided: how many teams count as use beyond the origin (policy content, parked) and who
@@ -57,6 +58,7 @@ Feature: Agent tooling from methods
     Given the Agent methods engineer has approved the built tooling
     When it goes on towards adoption
     Then it is validated in use beyond its origin team, in at least one product
+    And the validation checks that it still leaves meaning to human stewards in other teams' contexts
     And it passes reuse readiness, a licence check, component intake and adoption documentation
     And adopting teams are helped through Component adoption support
 

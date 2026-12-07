@@ -178,12 +178,17 @@ operations:
         personal_data: true
         required: always
         note: ""
+      - fact: "The team's recorded decision on the allocation"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Bonus payout takes every team's allocation by one route, with a recorded decision (Human Resources 13)."
     outputs:
       - fact: "The agreed allocation, for payout"
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: true
     preconditions: [3]
-    guarantees: [2, 5, 6]
+    guarantees: [2, 5, 6, 7]
     errors:
       - "tech.not-ready.profit-share-allocation-not-agreed"
       - "tech.undecided.allocation-hand-over-to-payroll-not-defined"
@@ -196,7 +201,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 5: no context-map row and no payout contract carries the Technical Team's allocation to Payroll & benefits; the destination rests on the graph relation and the journey only."
+    open_note: "Contract open question 5: the route is decided (one route to Bonus payout with a recorded decision; nothing while consensus fails; Human Resources 13), but no context-map row or cross-domain contract carries the Technical Team's allocation to Payroll & benefits yet."
 
 open_questions:
   - "No event is written: no cross-domain contract carries the calculated share into the team or the agreed allocation to Payroll & benefits (contract open questions 5 and 6)."

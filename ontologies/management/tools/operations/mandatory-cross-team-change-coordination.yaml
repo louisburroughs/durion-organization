@@ -118,12 +118,17 @@ operations:
         personal_data: false
         required: always
         note: "Open: what progress consists of and how often it is reported."
+      - fact: "Evidence the change is made"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "The check result of the Technical Team's optional tooling, or the team's own declaration with its own proof; both accepted (Delivery Practices & Tooling 6)."
     outputs:
       - fact: "The progress of every team to the fixed date"
         to: "mgmt:role/shared-services-agreement-owner"
         personal_data: false
     preconditions: [4]
-    guarantees: [4]
+    guarantees: [4, 9]
     errors:
       - "mgmt.not-found.mandatory-change-not-found"
       - "mgmt.not-ready.mandatory-change-not-declared"
@@ -135,7 +140,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a team's progress consists of and what shows the change done are open (contract open question 5)."
+    open_note: "What shows the change done is decided (Delivery Practices & Tooling 6: the tooling's check result or the team's own proof). What a team's progress consists of is open (contract open question 5). The Technical Team's report that it cannot be ready in time (Team Management 14, guarantee 10) has no operation: no context-map row carries it yet."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/read-change-progress"
     purpose: "Tell, for a declared change, which Product Teams have shown it done and which are late against the fixed date."

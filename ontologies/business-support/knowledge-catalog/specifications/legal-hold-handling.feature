@@ -10,7 +10,9 @@
 #          stage 4),
 #          graph node bss:capability/legal-hold-handling (description, mode reason and relates_to
 #          edges, candidate),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13, 14)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13, 14),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)
 # rules: bss:catalog/policy/who-may-request-a-legal-hold,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Scope: the workplace mail and chat of a departing person, run in Workplace technology & support
@@ -74,3 +76,18 @@ Feature: Legal hold handling
     When the hold is placed
     Then every holder of records it covers is told to suspend disposal
     And when any holder's disposal is about to take effect, it checks again whether a hold covers the records
+
+  # Management steward survey, Shared Operations 14.
+  Scenario: On a departure, accounts, licences and devices wait for the hold check to clear
+    Given a person is leaving Durion
+    When Workplace technology & support checks for holds on the person's mailbox, chat, accounts and devices
+    Then no account is closed, licence released or device wiped until the check clears
+    And where a hold applies, the records are preserved before anything is closed, released or wiped
+
+  # Product Team steward survey, Product Development 12.
+  Scenario: Held data is preserved before a product's switch-off
+    Given a product is to be switched off
+    And a legal hold covers data in the product
+    When the Product Team prepares the switch-off
+    Then the Product Team is told of the hold
+    And the held data is preserved before the product is switched off

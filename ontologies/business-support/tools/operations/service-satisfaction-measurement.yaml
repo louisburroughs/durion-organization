@@ -4,8 +4,9 @@
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Kept visible: a team is asked, never required to answer. No operation here withholds
-# a service, charges a team, decides anything about the people-practice materials or
-# carries the content of any coaching.
+# a service, charges a team or carries the content of any coaching. Feedback on the
+# people-practice materials, and from screeners, is collected in People-practice training
+# & materials, not here (steward survey, People Enablement 6).
 
 id: "bss:tools/operations/service-satisfaction-measurement"
 status: draft
@@ -78,8 +79,8 @@ operations:
       The answer is a fact the team supplies, not a request that anything be approved.
     when_not_to_use: >-
       Do not record anything of the content of a coaching.
-      It records no answer for a team that was not asked, and it does not take in a complaint
-      or feedback from screeners.
+      It records no answer for a team that was not asked, and it does not take in a complaint,
+      feedback on the people-practice materials or feedback from screeners.
     inputs:
       - fact: "The satisfaction answer"
         from: "pt:subdomain/purchasing-outside-services"
@@ -96,11 +97,10 @@ operations:
         to: "bss:subdomain/service-usage-demand-reporting"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 7]
+    guarantees: [1, 4, 7]
     errors:
       - "bss.not-ready.no-recorded-request-to-ask-about"
       - "bss.undecided.satisfaction-about-coaching-services"
-      - "bss.undecided.screener-feedback-collection"
       - "bss.undecided.satisfaction-handover-message"
     permission: "bss:permission/service-satisfaction-measurement/record-satisfaction-answer"
     callers:
@@ -114,14 +114,13 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was recorded is what the team said and holds nothing of the content of a coaching."
     open: true
-    open_note: "Contract open questions 3 and 6: screeners' feedback has no capability; whether an answer holds personal data, how long it is kept and what law limits its collection are not recorded."
+    open_note: "Contract open question 5: whether an answer holds personal data, how long it is kept and what law limits its collection are not recorded."
 
   - id: "bss:operation/service-satisfaction-measurement/publish-satisfaction-result"
     purpose: "Report the satisfaction result for a service, summarised from teams' answers, alongside usage and service level performance."
     kind: command
     when_to_use: >-
-      Use it when teams have answered for a service and a result is wanted, for example when a
-      scheduled review of the people-practice materials falls due.
+      Use it when teams have answered for a service and a result is wanted.
       The result is reported at once and reviewed afterwards.
     when_not_to_use: >-
       Do not use it to work out a charge to a team.
@@ -137,7 +136,7 @@ operations:
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
         required: open
-        note: "Team usage reporting and Service level performance reporting have no catalog entry yet."
+        note: "From Team usage reporting and Service level performance reporting; when it is needed is not recorded."
     outputs:
       - fact: "The satisfaction result"
         to: "bss:role/service-demand-analyst"
@@ -163,7 +162,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that the reported result rests on the answers teams gave."
     open: true
-    open_note: "Contract open questions 5 and 6: what the review afterwards covers, what counts as a poor result and what the follow-up is are not recorded; the result is written as holding no personal data until Privacy & data protection has reviewed it."
+    open_note: "Contract open questions 4 and 5: what the review afterwards covers, what counts as a poor result and what the follow-up is are not recorded; the result is written as holding no personal data until Privacy & data protection has reviewed it."
 
   - id: "bss:operation/service-satisfaction-measurement/read-satisfaction-result"
     purpose: "Read the reported satisfaction result for a service."

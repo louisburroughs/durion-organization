@@ -25,6 +25,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15)
 ---
 
 # Agent tooling from methods: capability contract
@@ -70,7 +71,7 @@ Promises whoever relies on agent tooling built from a method (validation beyond 
 4. What the tooling produces stays a proposal for the team's human stewards; the tooling decides no meaning and puts no rule into any catalog ("The tooling leaves meaning to human stewards"; Technical domain map, Domain agent methods; guidelines, rule 5).
 5. Approved tooling is available for validation beyond the originating team and obliges no team to adopt it; it becomes a recommendation only once entered in the register ("Approved tooling goes on to validation and binds no team"; one-register policy; "Demonstrate, don't police").
 6. Where the tooling uses a model, it reaches the provider only through the model integration's anti-corruption layer (context map, section 3; no scenario of its own).
-7. Approved tooling goes on only along the full innovation path: validation in use beyond its origin team (at least one product), reuse readiness, licence check, component intake, adoption documentation and Component adoption support ("Approved tooling follows the full innovation path"; AI & Agent Engineering 11).
+7. Approved tooling goes on only along the full innovation path: validation in use beyond its origin team (at least one product), in which Cross-context validation checks that the tooling still leaves meaning to human stewards in other teams' contexts (decisions-steward-survey, Experimentation & Innovation 15), reuse readiness, licence check, component intake, adoption documentation and Component adoption support ("Approved tooling follows the full innovation path"; AI & Agent Engineering 11).
 8. A failed validation or packaging withdraws the approval, and the tooling returns for change and goes on to no team ("A failed validation or packaging withdraws the approval ..."; AI & Agent Engineering 8 and 11).
 9. Every released version is entered in the one register, with the teams that adopt it ("A released version is entered in the one register"; AI & Agent Engineering 1).
 10. No customer or personal data is used to test the tooling in a sandbox unless Business Support's policy allows (AI & Agent Engineering 12; no scenario of its own while the policy is not stated).

@@ -169,7 +169,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What makes the history complete for a handover is not defined, so every call stops on pt.undecided.catalog-history-in-product-transfer beyond listing entries with no recorded version (contract open question 1)."
+    open_note: "Decided 7 December 2026 (Product Evolution 15): the whole history passes with its holds. Who holds it afterwards and carries out retention and holds is open (contract open question 1). The output is flagged as no personal data while the contract leaves it open (contract open question 4)."
 
   - id: "pt:operation/catalog-version-history/record-legal-hold"
     purpose: "Record that a legal hold is applied to, or lifted from, catalog history the team holds."
@@ -246,7 +246,7 @@ events: []
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract links Catalog stewardship & change control with Records management & retention or with Product succession & continuity (contract, Links)."
-  - "No operation passes the history to a receiving team or successors, or changes who holds it: what passes and who holds it afterwards are not recorded (contract open question 1)."
+  - "No operation passes the history to a receiving team or successors, or changes who holds it: the whole history passes with its holds (Product Evolution 15), but who holds it afterwards is not recorded (contract open question 1)."
   - "No operation produces records for a dispute or a request: that is Records production in the Business Support Team (pt:journey/ontology-records-request, stage 4)."
   - "No operation records the evidence behind a version: whether it is part of the history is not recorded (contract open question 6)."
   - "The approver is flagged as personal data until it is decided whether a role, the team or a person is recorded; the flags have not been reviewed by Data Management & Security."

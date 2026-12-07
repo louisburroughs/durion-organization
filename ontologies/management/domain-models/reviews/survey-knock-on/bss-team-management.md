@@ -84,18 +84,18 @@ Decisions: the Team Management rows of `ontologies/business-support/domain-model
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| TM1 | Candidate screening support (People Enablement) | Membership & hiring (Team Management) | Applicants and applicant record from the first application; screened shortlist only on request | Customer-supplier, inside Business Support |
-| TM3 | Membership & hiring (Team Management) | Talent acquisition (Management Team) | The team's selected hire, handed over by the team only | Customer-supplier (if not already a row) |
-| TM6 | Responsibilities & TMLUs (Team Management) | Consensus facilitation & escalation support (Coaching & Advice) | A first TMLU not agreed, for mediation by a member outside the debate | Customer-supplier, inside Business Support |
-| TM6 | Consensus decisions & escalation (Team Management) | Governance (Management Team) | A first TMLU still not agreed after mediation; the outcome returns to the team | Escalation, published route |
-| TM6 | Responsibilities & TMLUs (Team Management) | Technical Team (transfer pathway) | Transfer reported with the first TMLU marked pending | Published fact (applied: technical) |
-| TM16 | TMLU facilitation (Coaching & Advice) | Responsibilities & TMLUs (Team Management) | Facilitation of the team's own TMLUs by a member not party | Customer-supplier, inside Business Support |
-| TM7, TM16 | Responsibilities & TMLUs (Team Management) | Conflict coaching & advice (Coaching & Advice) | An unmet commitment of the team's own member, for coaching by a member not party | Customer-supplier, inside Business Support |
-| TM16 | Team & individual coaching (Coaching & Advice) | Membership & hiring (Team Management) | Coaching for a new member, on request | Customer-supplier, inside Business Support |
-| TM14 | Project management (Team Management) | Team & individual coaching (Coaching & Advice) | A process improvement to show at a walk, process only | Customer-supplier, inside Business Support |
-| TM11 | Team budget & profit-share allocation (Team Management) | Accounting & financial reporting (Management Team) | The agreed operating budget, as a fact the team owns | Published language |
-| TM11 | Accounting & financial reporting (Management Team) | Team budget & profit-share allocation (Team Management) | All the team's actuals from the books (payroll cost, supplier, expense, card spend) | Published language |
-| TM12 | Team budget & profit-share allocation (Team Management) | Payables (Management Team) | Orders, claims and card spend the team has confirmed against its budget, for payment | Customer-supplier |
+| TM1 | Candidate screening support (People Enablement) | Membership & hiring (Team Management) | Applicants and applicant record from the first application; screened shortlist only on request | Customer-supplier, inside Business Support (applied) |
+| TM3 | Membership & hiring (Team Management) | Talent acquisition (Management Team) | The team's selected hire, handed over by the team only | Customer-supplier (if not already a row) (applied: business-support) |
+| TM6 | Responsibilities & TMLUs (Team Management) | Consensus facilitation & escalation support (Coaching & Advice) | A first TMLU not agreed, for mediation by a member outside the debate | Customer-supplier, inside Business Support (applied) |
+| TM6 | Consensus decisions & escalation (Team Management) | Governance (Management Team) | A first TMLU still not agreed after mediation; the outcome returns to the team | Escalation, published route (applied: business-support) |
+| TM6 | Responsibilities & TMLUs (Team Management) | Technical Team (transfer pathway) | Transfer reported with the first TMLU marked pending | Published fact (applied: technical) (applied: business-support) |
+| TM16 | TMLU facilitation (Coaching & Advice) | Responsibilities & TMLUs (Team Management) | Facilitation of the team's own TMLUs by a member not party | Customer-supplier, inside Business Support (applied) |
+| TM7, TM16 | Responsibilities & TMLUs (Team Management) | Conflict coaching & advice (Coaching & Advice) | An unmet commitment of the team's own member, for coaching by a member not party | Customer-supplier, inside Business Support (applied) |
+| TM16 | Team & individual coaching (Coaching & Advice) | Membership & hiring (Team Management) | Coaching for a new member, on request | Customer-supplier, inside Business Support (applied) |
+| TM14 | Project management (Team Management) | Team & individual coaching (Coaching & Advice) | A process improvement to show at a walk, process only | Customer-supplier, inside Business Support (applied) |
+| TM11 | Team budget & profit-share allocation (Team Management) | Accounting & financial reporting (Management Team) | The agreed operating budget, as a fact the team owns | Published language (applied: business-support) |
+| TM11 | Accounting & financial reporting (Management Team) | Team budget & profit-share allocation (Team Management) | All the team's actuals from the books (payroll cost, supplier, expense, card spend) | Published language (applied: business-support) |
+| TM12 | Team budget & profit-share allocation (Team Management) | Payables (Management Team) | Orders, claims and card spend the team has confirmed against its budget, for payment | Customer-supplier (applied: business-support) |
 
 ## Domain map
 
@@ -112,7 +112,7 @@ Decisions: the Team Management rows of `ontologies/business-support/domain-model
 | TM1 | `bss-people-enablement` | ontologies/business-support/knowledge-catalog/*/application-intake.*, preliminary-candidate-screening.* | Intake and applicant record from the first application for every open role of the Business Support Team; screening only on request. (applied) |
 | TM2 | `bss-people-enablement` | ontologies/business-support/knowledge-catalog/*/screening-criteria-definition.*, preliminary-candidate-screening.* | Criteria checked against published hiring practices and US federal equal-employment rules before screening, by the screening role. (applied) |
 | TM2 | `bss-legal` | Regulatory & compliance advisory files | Asked only when the screening role is unsure. |
-| TM3 | `mgmt-human-resources` | ontologies/management/knowledge-catalog/*/talent-acquisition files | Receives a Business Support hire only from the team. |
+| TM3 | `mgmt-human-resources` | ontologies/management/knowledge-catalog/*/talent-acquisition files | Receives a Business Support hire only from the team. (applied) |
 | TM6 | `bss-coaching-advice` | Consensus facilitation & escalation support files | Mediation of a first TMLU not agreed, by a member outside the debate. |
 | TM6 | `mgmt-strategy-governance` | Governance escalation files | A first TMLU escalated after mediation: a new perspective, returned to the team. |
 | TM6 | `tech-talent-development` | ontologies/technical/ transfer-to-business-support files | Transfer reported with the first TMLU marked pending. |
@@ -121,7 +121,7 @@ Decisions: the Team Management rows of `ontologies/business-support/domain-model
 | TM12 | `mgmt-shared-operations` | Corporate procurement files | The Business Support Team's own purchases are not corporate buying. |
 | TM13 | `mgmt-team-management` | ontologies/management/ Responsibilities & TMLUs | A TMLU record-keeping capability if Management Team members have TMLUs. (not applied: no graph node yet and no mode, provider or owning role decided; see the CA 13 row in bss-coaching-advice) |
 | TM14, TM16 | `bss-coaching-advice` | Team & individual coaching, TMLU facilitation, tmlu-commitment-negotiation-support | Walks show the process only; coaching of the own team on request by a member not party; stop using `bss.undecided.tmlu-facilitation-of-own-team`. |
-| TM17 to TM20 | `bss-service-management`, `bss-people-enablement`, `bss-legal`, `mgmt-strategy-governance`, `mgmt-human-resources`, `mgmt-shared-operations`, `mgmt-finance-investor-relations` | Their own files | Usage reports, screening and venture records, one authoritative register or check per fact, outside accounts and non-payment stops; nothing in Team Management files. |
+| TM17 to TM20 | `bss-service-management`, `bss-people-enablement`, `bss-legal`, `mgmt-strategy-governance`, `mgmt-human-resources`, `mgmt-shared-operations`, `mgmt-finance-investor-relations` | Their own files | Usage reports, screening and venture records, one authoritative register or check per fact, outside accounts and non-payment stops; nothing in Team Management files. (mgmt-human-resources: not applied: names no Human Resources file or exact change) |
 
 ## Open points
 

@@ -15,6 +15,8 @@ sources:
   - bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)
 ---
 
 # Outside counsel instruction
@@ -52,6 +54,7 @@ Settled by the sources:
 - A Management role instructs outside counsel and works with the result; the legal judgement is counsel's (policy, point 6).
 - AI compares firms, drafts instructions and reviews bills; a role holder chooses and instructs (graph, mode reason; candidate).
 - Counsel's invoices are paid in Payables, not here (graph edge; journey stage 9).
+- There is one outside counsel relationship for the corporation; Disputes & claims instructs counsel within it and sets up none of its own (steward survey, Business Support, People Enablement 17 and Legal 17). Whether that means one firm is not stated.
 
 Not settled; each is an open question:
 

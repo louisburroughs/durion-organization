@@ -112,27 +112,27 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 
 | Decision | From (team, subdomain) | To (team, subdomain or external party) | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| SO2 | Business Support, Security policy & risk | Management, Standards | Published security policies for the check before a decision | Published constraint |
+| SO2 | Business Support, Security policy & risk | Management, Standards | Published security policies for the check before a decision | Published constraint (applied: business-support) |
 | SO2 | Management, Compliance | Management, Standards | Obligations for the check before a decision | Agreed message |
 | SO3 | Management, Standards | Management, Enterprise risk | Risk of an accepted exception or an open shortfall | Agreed message |
 | SO3 | Management, Standards | Management, Compliance | Certification findings | Agreed message |
-| SO3 | Product Teams, Product engineering | Business Support, Security policy & risk | Request for an exception to a security policy; decision back | Service (applied: product-team) |
+| SO3 | Product Teams, Product engineering | Business Support, Security policy & risk | Request for an exception to a security policy; decision back | Service (applied: product-team) (applied: business-support) |
 | SO4 | Management, Shared services management | Technical, Technology portability & migration methods | Declared mandatory change that starts the method | Agreed message (applied: technical) |
 | SO5 | Management, Enterprise risk | Management, Procurement | Risk appetite; continuity-plan check before an exit | Agreed message |
 | SO5, SO8 | Management, Procurement | Management, Enterprise risk | Accepted supplier risk assessment; a team vendor's risk | Agreed message |
 | SO6 | Management, Procurement | Management, Compliance | Proposed supplier for sanctions screening; result back | Agreed message, two-way |
-| SO6 | Business Support, Data Management & Security (subdomain to be confirmed) | Management, Procurement | Vendor security and privacy check results | Service |
+| SO6 | Business Support, Data Management & Security (subdomain to be confirmed) | Management, Procurement | Vendor security and privacy check results | Service (not applied: business-support, the Business Support subdomain is to be confirmed) |
 | SO8 | Management, Payables | Management, Procurement | Payment records, including teams' own purchases, for the spend overview | Agreed message |
 | SO8 | Management, Revenue collection & billing operations | Management, Procurement | Billing provider performance matters | Agreed message |
 | SO9 | Management, Team budget & profit-share allocation | Management, Procurement | Recorded capital decision for routine spending | Agreed message |
 | SO9 | Management, Board reporting (Strategy & Governance) | Management, Procurement | Board's capital decision for larger items | Agreed message |
 | SO9 | Management, the requesting subdomain (e.g. Workplace technology & support) | Management, Payables | Requester's confirmation of receipt | Agreed message |
-| SO10 | Management, Shared services management | Business Support, Service catalog & service levels | Technical Team services for the service catalog | Open host service |
-| SO11 | Management, Shared services management | Business Support or Technical Team (providing team) | Service review reports and proposed improvements; adoption or decline back | Two-way, own row (not applied: technical: no Technical Team subdomain is named) |
+| SO10 | Management, Shared services management | Business Support, Service catalog & service levels | Technical Team services for the service catalog | Open host service (applied: business-support) |
+| SO11 | Management, Shared services management | Business Support or Technical Team (providing team) | Service review reports and proposed improvements; adoption or decline back | Two-way, own row (not applied: technical: no Technical Team subdomain is named) (not applied: business-support, no Business Support subdomain is named) |
 | SO12 | Management, Payroll & benefits; Accounting & financial reporting | Management, Workplace technology & support | System requirements needs and acceptance; access confirmation | Agreed message |
-| SO12 | Business Support, Security policy & risk | Management, Workplace technology & support | Security and access policies | Published constraint, own row |
-| SO14 | Business Support, Records management & retention | Management, Workplace technology & support | Legal hold check cleared for a leaver | Agreed message |
-| SO14 | Management, Workplace technology & support | Business Support, Identity & access management | Request to revoke a leaver's access at once | Service |
+| SO12 | Business Support, Security policy & risk | Management, Workplace technology & support | Security and access policies | Published constraint, own row (applied: business-support) |
+| SO14 | Business Support, Records management & retention | Management, Workplace technology & support | Legal hold check cleared for a leaver | Agreed message (applied: business-support) |
+| SO14 | Management, Workplace technology & support | Business Support, Identity & access management | Request to revoke a leaver's access at once | Service (applied: business-support) |
 
 ## Domain map
 
@@ -170,7 +170,7 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 | SO15 | mgmt-finance-investor-relations, bss-coaching-advice | Their unattended AI operations | A person confirms irreversible or outward effects; needs agreement |
 | SO18 | pt agents (Product Team) | Product Team confirmations | Routine confirmations of a fact stand on the role holder alone |
 | SO19 | pt-customer-experience | Customer onboarding & education | Help content written once and published to both channels (no Shared Operations file) |
-| SO20 | pt-product-ontology, tech-knowledge-engineering | `pt:journey/catalog-error-correction` | Rule correctness review method, then ontology rule correction method |
+| SO20 | pt-product-ontology, tech-knowledge-engineering | `pt:journey/catalog-error-correction` | Rule correctness review method, then ontology rule correction method (applied) |
 
 ## Open points
 

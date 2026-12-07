@@ -10,11 +10,13 @@
 #          the capability; tech:journey/profit-share-allocation-cycle),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/profit-share-bonus-payout, stage 2),
 #          ontologies/management/domain-models/domain-map.md (Payroll & benefits; Decisions from review on profit sharing),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2 and 3)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2 and 3),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
 # Not specified because undecided: the basis for allocating among members; whether part of the share may go to
 # something other than the members; how a personal stake that
 # every member has is handled; whom the allocation covers when membership changed within the period; whether the
-# allocation must add up to the calculated share; how the agreed allocation reaches Payroll & benefits.
+# allocation must add up to the calculated share; how the agreed allocation crosses to Payroll & benefits (no
+# context-map row yet).
 # See Open questions in capabilities/profit-share-allocation.md.
 Feature: Profit-share allocation
   Allocating the Technical Team's agreed percentage of total company profits among its members.
@@ -59,3 +61,10 @@ Feature: Profit-share allocation
     Then nothing has been paid by the team
     And paying what the team allocated sits in Payroll & benefits
     And each member's base pay stays the published rate for the member's role
+
+  Scenario: The agreed allocation goes to Bonus payout by the one route, with the recorded decision
+    Given the team has agreed its allocation by consensus and recorded the decision
+    When the allocation is passed on to be paid
+    Then it goes to Bonus payout in Payroll & benefits by the route every team's allocation takes
+    And the team's recorded decision goes with it
+    And the allocation stays the team's

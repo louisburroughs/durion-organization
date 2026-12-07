@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)
 ---
 
 # Legal hold handling: capability contract
@@ -68,6 +70,8 @@ The mailbox and chat themselves never enter this capability; they stay in Workpl
 9. A request to lift a hold is received only from the requester that placed it ("Only the requester that placed a hold may ask to lift it"; Data Management & Security 13).
 10. An urgent hold request made without the outside legal service's view is received and placed like any other, once the Records manager has approved what it covers; the requester confirms it afterwards ("An urgent hold is placed without waiting for the outside service's view"; Data Management & Security 13).
 11. Every holder of records a hold covers is told, and a holder can check for holds at the moment a disposal takes effect ("Every holder is told, and each disposal checks for holds when it takes effect"; Data Management & Security 14).
+12. On a departure, the answer to Workplace technology & support's check is its clearance: no account is closed, licence released or device wiped until the check clears ("On a departure, accounts, licences and devices wait for the hold check to clear"; Management steward survey, Shared Operations 14).
+13. Before a product is switched off, the Product Team (DevOps) is told of any hold covering data in the product, and the held data is preserved first ("Held data is preserved before a product's switch-off"; Product Team steward survey, Product Development 12).
 
 ## Error behaviour
 
@@ -119,7 +123,7 @@ Not reported, because the sources do not show it: `Company software administrati
 3. How a holder confirms that it has suspended disposal (entry, open question 3).
 4. Decided (Data Management & Security 13): only the requester that placed a hold may ask to lift it (entry, open question 5).
 5. What a request and a scope contain, including what they record about a person, and who may read it (entry, open question 6). Needs a privacy requirement from Privacy & data protection (same domain).
-6. How the check is ordered against the closing of accounts (stage 2) and the release of licences (stage 6) (entry, open question 4). Needs agreement from `mgmt-shared-operations`.
+6. Decided (Management steward survey, Shared Operations 14): no account is closed, licence released or device wiped until the hold check clears (guarantee 12). The journey's stage order still has to follow it (entry, open question 4).
 7. Whether the cross-domain contracts for the "Legal hold requests" rows are written on the requesters' side (they own the request) or here (Records management & retention owns the hold). Not decided; none exists yet.
 8. What the law requires to be preserved, in the US (federal and the states involved) and in Canada: no source in the RAG (entry, open question 7).
 9. Whether more than the Records manager's approval is needed (entry, open question 8).

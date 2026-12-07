@@ -205,7 +205,6 @@ operations:
     errors:
       - "pt.not-ready.entry-correction-not-approved"
       - "pt.not-ready.error-period-not-established"
-      - "pt.undecided.version-in-force-not-defined"
     permission: "pt:permission/catalog-error-correction/issue-correction-notice"
     callers:
       roles:

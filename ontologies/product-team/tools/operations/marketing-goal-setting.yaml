@@ -79,7 +79,7 @@ operations:
     when_not_to_use: >-
       Never use it for a draft the team has not agreed, or on a vote or a tie-breaker.
       Never use it with no person present.
-      It does not change goals already agreed: how they are changed is open.
+      It changes goals already agreed only when the team's consensus has reopened them (steward survey, Management 7).
     inputs:
       - fact: "The draft of the marketing goals"
         from: "pt:subdomain/marketing"
@@ -97,20 +97,20 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 6]
     errors:
       - "pt.not-ready.marketing-goals-not-drafted"
       - "pt.declined.consensus-not-reached"
       - "pt.declined.vote-or-tie-breaker"
-      - "pt.undecided.decision-revisiting"
+      - "pt.not-ready.no-consensus-decision-to-record"
     permission: "pt:permission/marketing-goal-setting/publish-agreed-marketing-goals"
     callers:
       roles:
         - "pt:role/product-marketer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Changing agreed goals is open (contract open question 3)."
+    open: false
+    open_note: "Settled (steward survey, Management 7): agreed goals are reopened only by the team's consensus (contract guarantee 6)."
 
   - id: "pt:operation/marketing-goal-setting/read-marketing-goals"
     purpose: "Read the team's marketing goals and agreed measures, or a draft marked as a draft."

@@ -94,12 +94,12 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 6]
+    guarantees: [2, 3, 6, 7]
     errors:
       - "pt.not-ready.sales-targets-not-drafted"
       - "pt.declined.consensus-not-reached"
       - "pt.declined.vote-or-tie-breaker"
-      - "pt.undecided.decision-revisiting"
+      - "pt.not-ready.no-consensus-decision-to-record"
       - "pt.not-permitted.sales-targets-sent-to-budget-directly"
     permission: "pt:permission/sales-target-setting/publish-agreed-sales-targets"
     callers:
@@ -107,8 +107,8 @@ operations:
         - "pt:role/account-executive"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Settled: targets reach the budget only as the revenue expectation (Marketing & Analytics Enablement other 18). Still open: changing agreed targets (contract open question 3)."
+    open: false
+    open_note: "Settled: targets reach the budget only as the revenue expectation (Marketing & Analytics Enablement other 18); agreed targets are reopened only by the team's consensus (Management 7; contract guarantee 7)."
 
   - id: "pt:operation/sales-target-setting/read-sales-targets"
     purpose: "Read the team's sales targets and their measures, or a draft marked as a draft."

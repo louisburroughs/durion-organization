@@ -12,6 +12,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - pt:catalog/capability/backup-and-restore-operation
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
 ---
 
 # Recovery exercising
@@ -28,7 +29,7 @@ The graph relates the capability to three other subdomains:
 
 - **DevOps** (Product Team, same domain, which shares a model): source of the backups and the restore procedure ([Backup and restore operation](backup-and-restore-operation.md)).
 - **Enterprise risk** (Management Team): destination of the product's recovery results for the corporate continuity plan. No context-map row carries them (open question 2).
-- **Reliability & observability practices** (Technical Team): source of recovery exercise practices. The nearest context-map row is "SRE | observability practices & tooling | Into the Product Team"; whether it covers recovery practice is not recorded.
+- **Reliability & observability practices** (Technical Team): source of recovery exercise practices. The context-map row "SRE | observability practices & tooling | Into the Product Team" is to become "reliability and observability practices & tooling" and carries recovery practice (Delivery Practices & Tooling 1).
 
 The Management graph also relates `mgmt:capability/backup-and-recovery-requirements-approval` to SRE: "fulfilment of the approved requirements for its product".
 
@@ -108,4 +109,4 @@ Product Team journeys:
 4. **Whether a rehearsal may touch production.** A restore overwrites production data and needs the Delivery engineer's approval (Backup and restore operation); whether a rehearsal uses production, a copy or one of SRE's non-production environments is not recorded.
 5. **How often recovery is rehearsed** outside the triggers above.
 6. **Recovery from loss of service.** The graph description names it beside recovery from backup; no journey stage or scenario covers it yet.
-7. **Whether the row "observability practices & tooling" carries recovery exercise practice** from the Technical Team.
+7. **Whether the row "observability practices & tooling" carries recovery exercise practice** from the Technical Team. Settled (Delivery Practices & Tooling 1): it does, renamed "reliability and observability practices & tooling"; the context-map row is not yet renamed.

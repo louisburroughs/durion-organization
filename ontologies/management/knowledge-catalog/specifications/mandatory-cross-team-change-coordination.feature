@@ -7,7 +7,9 @@
 #          and tooling ...?"), ontologies/management/domain-models/context-map.md (Product Teams and Shared
 #          services management), ontologies/management/domain-models/journey-map.md (Running a mandatory
 #          cross-team change, stages 2 to 5; Exiting or replacing a critical vendor, stage 5),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3, 4 and 5)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3, 4 and 5),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6;
+#          Team Management 14)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
 # Decided (Shared Operations 4): the Management Team declares by consensus, only on a recorded decision (an
 # approved standard that forces change, or a decision to exit a vendor); the declaration triggers the Technical
@@ -68,3 +70,15 @@ Feature: Mandatory cross-team change coordination
     Then the method comes from the Technical Team's Technology portability and migration methods
     And the tooling comes from the Technical Team's CI/CD practices and pipeline tooling
     And neither is made in Shared services management
+
+  Scenario: A team shows the change done with the tooling's check or its own proof
+    Given a mandatory cross-team change has been declared
+    When a Product Team shows the change done, with the check result of the Technical Team's tooling or with its own proof
+    Then either is accepted as evidence in Shared services management
+    And no team is made to use the Technical Team's tooling
+
+  Scenario: Shared services management decides what gives way when the Technical Team cannot be ready
+    Given a mandatory cross-team change has been declared
+    And the Technical Team finds that the method or tooling the change counts on cannot be ready in time
+    When the Technical Team tells Shared services management at once
+    Then Shared services management decides what gives way

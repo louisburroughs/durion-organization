@@ -16,6 +16,7 @@ sources:
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
   - pt:catalog/contract/revenue-expectation-forecasting
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # Sales target setting
@@ -90,7 +91,7 @@ Not settled; each is an open question:
 
 1. The period targets are set for, and how often.
 2. What the measures are, and whether a measure must use Business Support's common metric definitions. The graph names Business analytics methods & training as their source; the context-map row "analytics methods, training" lands in Business analytics, not Sales & customer contracts.
-3. Whether and how agreed targets are changed.
+3. Settled (steward survey, Management 7): agreed targets, like every decision in the Team decision record, are reopened only by the team's consensus.
 4. **How the agreed targets reach Team budget & P&L.** Settled (steward survey, Business Support table, Marketing & Analytics Enablement other 18): the targets stay inside Go-to-Market and reach Team budget & P&L only as Revenue expectation forecasting's single revenue expectation, over the existing row; no new row. Stage 5 of commercial goal setting hands over the forecast, not the targets. The graph's edge to Team budget & P&L ("use of the targets in the budget and forecast") is to be reworded.
 5. Whether the revenue expectation must use the targets (the Revenue expectation forecasting contract leaves this open, its open question 3).
 6. Whether targets may be broken down by customer; if a customer can be a person, a target would be personal data. *Proposed:* targets state the product's results by kind (plan, segment, channel) and name no customer.

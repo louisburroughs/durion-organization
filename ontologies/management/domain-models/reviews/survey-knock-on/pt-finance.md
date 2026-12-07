@@ -91,7 +91,7 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 | Finance 8, 10 | Product Team, Team budget & P&L | Management, Accounting & financial reporting | Agreed team budget | Agreed message (applied: product-team) |
 | Finance 8, 10 | Management, Accounting & financial reporting | Product Team, Team budget & P&L | Actuals, including issued credits and refunds as costs | Agreed message (applied: product-team) |
 | Finance 9 | Product Team, Team budget & P&L | Management, Product portfolio management | Funding request, and the decision back | Agreed message (two-way) (applied: product-team) |
-| Finance 12 | Management, Governance (above limit); Business Support, Contract support (within limit) | Product Team, Purchasing & outside services | Signature result | Agreed message (applied: product-team) |
+| Finance 12 | Management, Governance (above limit); Business Support, Contract support (within limit) | Product Team, Purchasing & outside services | Signature result | Agreed message (applied: product-team) (applied: business-support) |
 | Finance 13 | Management, Procurement | Product Team, Purchasing & outside services | Published list of shared vendors (may widen the existing row) | Published constraint (applied: product-team) |
 | Finance 11 | Product Team, Purchasing & outside services; Team budget & P&L | Management, Governance | Above-limit purchases and budget items for decision | Agreed message (escalation, not a routine gate) (applied: product-team) |
 | Finance 6 | Product Team, DevOps | Product Team, Team budget & P&L | Capacity cost | Agreed message (applied) |
@@ -111,16 +111,16 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 
 | Decision | Agent | File | What it needs |
 | --- | --- | --- | --- |
-| Finance 4 | `pt-management` | team-decision-record (capability, specification, contract, tool design) | Holds only the bonus structure and the split, never per-member allocations |
-| Finance 2 | `pt-management` | consensus-decision-making | Only a stake particular to one member counts; a shared stake does not |
-| Finance 6, 7 | `pt-management` | commitment-and-capacity-matching | Feeds the forecast, not the budget; plans stand on the role's approval |
-| Finance 9 | `pt-management` | trade-off-reporting | Leaves the budget-revision journey |
+| Finance 4 | `pt-management` | team-decision-record (capability, specification, contract, tool design) | Holds only the bonus structure and the split, never per-member allocations (applied) |
+| Finance 2 | `pt-management` | consensus-decision-making | Only a stake particular to one member counts; a shared stake does not (applied) |
+| Finance 6, 7 | `pt-management` | commitment-and-capacity-matching | Feeds the forecast, not the budget; plans stand on the role's approval (applied) |
+| Finance 9 | `pt-management` | trade-off-reporting | Leaves the budget-revision journey (applied) |
 | Finance 6, 7 | `pt-product-development` | capacity-and-cost-planning | Capacity cost feeds the forecast; plan stands on the role's approval |
 | Finance 18 | `pt-product-development` | Product engineering capability that receives the model change notice | Passes it to Purchasing & outside services and SRE |
 | Finance 6, 7 | `pt-go-to-market` | revenue-expectation-forecasting; commercial-results-reporting | Feeds the forecast, not the budget directly |
 | Finance 7, 10, 11 | `pt-customer-experience` | service-credit-and-refund-decisions | Issued credit is a cost from the books; limit check; commits no spend outside the budget |
-| Finance 9 | `pt-product-evolution` | product-results-reporting | Leaves the budget-revision funding stage |
-| Finance 6 | `pt-product-evolution` | roadmap-prioritization | Agreed roadmap feeds the forecast |
+| Finance 9 | `pt-product-evolution` | product-results-reporting | Leaves the budget-revision funding stage (applied) |
+| Finance 6 | `pt-product-evolution` | roadmap-prioritization | Agreed roadmap feeds the forecast (applied) |
 | Finance 3, 4 | `mgmt-human-resources` | bonus-payout (capability, specification, contract, tool design) | Checks facts only; returns a failing item with reasons; accepts "nothing allocated" and corrections; a code for the failing item |
 | Finance 3 | `mgmt-strategy-governance` | Governance capability for corporate bonus rules (none exists) | Sets the bonus rules |
 | Finance 2 | `mgmt-strategy-governance` | Conflict-of-interest rule | Particular stake only |

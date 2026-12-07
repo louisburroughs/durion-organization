@@ -67,8 +67,8 @@ All codes are new with this contract and are proposed in the notes. No scenario 
 | A generator update is to be taken forward to release and the MCP generator maintainer has not approved it | `tech.not-ready.generator-update-not-approved` | The update does not go to release (guarantee 2) | Waits for the approval |
 | The MCP generator maintainer declines a proposed generator update | `tech.declined.generator-update-declined` | The update does not go to release; the change record stands. Open: what follows (entry, open question 6) | Stops and raises the open question |
 | Watching or recording is to run with no person present and no limits are set, or the case lies outside them | `tech.undecided.mcp-watch-limits-not-set` | Nothing is recorded unattended | Stops and raises the open question (entry, open question 3); a person may record it |
-| A change is to be passed to scouting, the research agenda or another subdomain outside AI & Agent Engineering, by a link no context-map row carries | `tech.undecided.mcp-change-handover-not-agreed` | Nothing crosses on an assumed link; the change record stands | Stops and raises the open question (entry, open questions 1 and 5) |
-| Tracking is asked to release a generator, regenerate a product's tool catalog, tell adopting teams, run or track a mandatory change, or track the OpenAPI specification or knowledge formats | `tech.declined.outside-mcp-specification-tracking` | None of it is done here (guarantees 4 and 5) | MCP tool catalog generation for the release; the Product Team for its catalog; Component adoption support for notice to adopting teams; Shared services management (Management Team) for a mandatory change; API documentation & contract tooling for the OpenAPI specification; the Shared semantic model registry for knowledge formats |
+| A change is to be passed to a subdomain outside AI & Agent Engineering, by a link no context-map row carries | `tech.undecided.mcp-change-handover-not-agreed` | Nothing crosses on an assumed link; the change record stands | Stops and raises the open question (entry, open question 5) |
+| Tracking is asked to release a generator, regenerate a product's tool catalog, tell adopting teams, run or track a mandatory change, track the OpenAPI specification or knowledge formats, or start the scouting journey with a specification change | `tech.declined.outside-mcp-specification-tracking` | None of it is done here (guarantees 4, 5 and 7) | The change is taken up in MCP specification change uptake; MCP tool catalog generation for the release; the Product Team for its catalog; Component adoption support for notice to adopting teams; Shared services management (Management Team) for a mandatory change; API documentation & contract tooling for the OpenAPI specification; the Shared semantic model registry for knowledge formats |
 | The published specification cannot be read | `tech.provider-unavailable.mcp-specification-not-readable` | No change is recorded on a guess (guarantee 6). Open: what follows (entry, open question 7) | Tries again later |
 
 ## Rules enforced
@@ -80,15 +80,7 @@ All codes are new with this contract and are proposed in the notes. No scenario 
 
 ## Related capabilities
 
-Edges to other capabilities of `tech:journey/technology-scouting-to-experiment` only. Report only; proposed.
-
-| This capability | Edge | Other capability | Why |
-| --- | --- | --- | --- |
-| MCP specification tracking | parallel_with | Technology scouting (`tech:capability/technology-scouting`) | Both in stage 1; no source shows either using the other's output (the Technology scouting contract lists no input from MCP tool generation) |
-| MCP specification tracking | parallel_with | Model provider watch (`tech:capability/model-provider-watch`) | Both in stage 1, in two subdomains of AI & Agent Engineering watching two different outside sources; no source shows either using the other's output |
-| MCP specification tracking | precedes | Research agenda setting (`tech:capability/research-agenda-setting`) | Order only: stage 1, then stage 2. Not `requires` or `triggers`: no context-map row carries a change from MCP tool generation to Technology research & experiments (entry, open question 5) |
-
-No edge to the capabilities of stages 3 to 6 is reported: no source shows a specification change reaching them except through the research agenda.
+This contract was written for `tech:journey/technology-scouting-to-experiment`, stage 1. The capability leaves that stage (decisions-steward-survey, Experimentation & Innovation 13), so the edges first reported for it (`parallel_with` Technology scouting, `parallel_with` Model provider watch, `precedes` Research agenda setting) are withdrawn. Edges within `tech:journey/mcp-specification-change-uptake` are not reported here; the pass 1 notes record the `triggers` edge to Generator validation for other languages (AI & Agent Engineering 4).
 
 ## Links
 
@@ -100,10 +92,10 @@ No edge to the capabilities of stages 3 to 6 is reported: no source shows a spec
 
 ## Open questions
 
-1. Whether a change to the MCP specification starts `tech:journey/technology-scouting-to-experiment` at all (entry, open question 1).
+1. Decided: a change to the MCP specification does not start `tech:journey/technology-scouting-to-experiment`; the capability leaves its stage 1, and the change is taken up in `tech:journey/mcp-specification-change-uptake` (Experimentation & Innovation 13; entry, open question 1).
 2. The limits of unattended watching; the fourth input is open (entry, open question 3).
 3. Where tracking stops and generator update begins; the fourth output is open there (entry, open question 4).
-4. Passing a change on to scouting or the research agenda has no context-map row; the fifth output is open (entry, open question 5).
+4. Decided by the same row: nothing is passed to scouting or the research agenda (guarantee 7; entry, open question 5).
 5. What follows a declined update (entry, open question 6).
 6. Through what the specification is received and what follows when it cannot be read (entry, open question 7).
 7. Guarantees 5 and 6 have no scenario of their own.

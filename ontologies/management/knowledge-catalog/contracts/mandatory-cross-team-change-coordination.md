@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Mandatory cross-team change coordination: capability contract
@@ -37,6 +39,8 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 | The method for the change | How the change is made | Technology portability & migration methods, Technical Team (context map, "The method for a mandatory change every team must make by a fixed date") | no | after declaration (journey stage 3) |
 | The tooling for the change | The pipeline tooling with which each team makes the change and shows it is done | CI/CD practices & pipeline tooling, Technical Team (context map, "The tooling for a mandatory change ...") | no | after declaration (journey stage 3) |
 | A team's progress | How far a Product Team has come toward making and showing the change by the fixed date | Project management, each Product Team (context map, "progress back"; cross-domain contract) | no | after the change is published |
+| Evidence the change is made | Either the check result of the Technical Team's tooling, which a team may use or not, or the team's own declaration with its own proof (Delivery Practices & Tooling 6, Technical) | The Product Team; the check result from CI/CD practices & pipeline tooling where the team used it | no | when a team shows the change done |
+| The Technical Team cannot be ready in time | That the method or tooling the change counts on cannot be met by the date (Team Management 14, Technical) | The Technical Team, at once. Open: no context-map row carries it yet | no | when it happens |
 
 ## Outputs
 
@@ -64,6 +68,8 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 6. No method or tooling for the change is made here; they come from the Technical Team ("The method and the tooling come from the Technical Team"; policy, point 2).
 7. A declaration starts the Technical Team's method for the change ("A change every Product Team must make is declared mandatory with its fixed date"; Shared Operations 4; needs agreement from `tech-experimentation-innovation`).
 8. For a change forced by an approved standard, a team that cannot make it by the date asks Standards for an exception; the risk is entered in the enterprise risk register and the standard applies meanwhile ("A team that cannot meet a change forced by a standard asks for an exception"; Shared Operations 3).
+9. A change is shown done by either of two kinds of evidence, both accepted: the check result of the Technical Team's tooling, which no team is made to use, or the team's own declaration with its own proof (Delivery Practices & Tooling 6; "A team shows the change done with the tooling's check or its own proof").
+10. When the Technical Team reports that the method or tooling a mandatory change counts on cannot be ready in time, Shared services management decides what gives way (Team Management 14, Technical; "Shared services management decides what gives way when the Technical Team cannot be ready").
 
 ## Error behaviour
 
@@ -115,5 +121,6 @@ Edges to other capabilities of `mgmt:journey/supplier-exit` only.
 2. What follows when a team will miss the fixed date of a change forced by a vendor's exit (for a standard, Shared Operations 3 settles it), and by which link the late teams reach Standards or Enterprise risk (entry, open question 2).
 3. Whether the change binds every Product Team or every team (entry, open question 3).
 4. How the method and the tooling reach the Product Teams, and the change reaches the Technical Team (entry, open questions 4 and 5).
-5. What a team's progress consists of and what shows the change done (entry, open question 8).
+5. What a team's progress consists of (entry, open question 8). What shows the change done is decided (Delivery Practices & Tooling 6, guarantee 9).
+7. What "gives way" can mean when the Technical Team cannot be ready in time (the date, the scope, or the method), and which role decides it, are not recorded (guarantee 10); the context-map row the decision implies (Technical Team to Shared services management) is not yet in either map.
 6. Decided (Shared Operations 4 and 5): in a vendor's exit, the exit is decided by Management Team consensus before the change is declared.

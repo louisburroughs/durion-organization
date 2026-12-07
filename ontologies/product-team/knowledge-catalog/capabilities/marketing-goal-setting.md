@@ -15,6 +15,7 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # Marketing goal setting
@@ -91,7 +92,7 @@ Not settled; each is an open question:
 
 1. Which periods marketing goals are set for, and how often. No rule records a planning or budgeting cycle's length.
 2. What the measures are, which segments and channels the goals are set per, and whether a measure must use Business Support's common metric definitions (`bss:capability/reporting-standards-definition`; the context-map row "analytics methods, training" lands in Business analytics, not Marketing).
-3. Whether the goals may be changed once agreed, and how (the same question is open for any recorded team decision, `pt.undecided.decision-revisiting`).
+3. Settled (steward survey, Management 7): agreed goals, like every decision in the Team decision record, are reopened only by the team's consensus.
 4. Whether baselines must be reported before goals are drafted. `pt:journey/commercial-goal-setting` puts baselines at stage 1; no source makes them a condition.
 5. How the goals relate to the marketing fund in `pt:journey/profit-funded-marketing-and-r-d`: whether goals must fit what the fund pays for, and whether committing the fund needs goals first. Not recorded.
 6. Where help with applying the goal-setting method stops and the team's own goal-setting begins (gap in `bss:journey/method-application-help`, stage 2; held on Business Support's side).

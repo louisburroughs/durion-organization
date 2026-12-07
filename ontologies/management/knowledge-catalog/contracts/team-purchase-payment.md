@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 18)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 ---
 
 # Team purchase payment: capability contract
@@ -51,6 +52,7 @@ Promises a Product Team that a purchase it has made within its limits and passed
 | The payment due | The purchase as a payment due for a run (payment run planning contract, Inputs) | Capital planning (same domain) | as the purchase |
 | The payment | The payment made to the supplier (context map: "Payments") | Suppliers (external party); Banks & lenders (external party), which carry it out | yes where the supplier is an individual |
 | The payment, for recording | That the supplier was paid, and for which team (context map, Payables to Accounting & financial reporting: "Payments") | Accounting & financial reporting (same domain) | as above |
+| Payment records, for the spend overview | The team's paid purchases as Payables records them; no new duty falls on the team (Shared Operations 8) | Procurement (Shared Operations; sourcing strategy and spend overview). No context-map row yet | yes where the supplier is an individual |
 | What became of the purchase | Whether it is waiting, paid or stopped on an open question. *Proposed:* shape only (entry, open question 6) | Purchasing & outside services (Product Team). Open: no context-map row carries it back | no |
 
 ## Preconditions

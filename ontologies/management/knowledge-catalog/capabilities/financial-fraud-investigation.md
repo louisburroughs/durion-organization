@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/capability/financial-fraud-controls
   - mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Financial fraud investigation
@@ -103,7 +104,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. **Settled (Finance & Investor Relations 9, amended in review, 7 December 2026):** a finding or suspicion that implicates someone in Accounting & financial reporting passes to Compliance by named hand-over, and Compliance has it investigated by an outside investigator; other findings reach Compliance without names. No context-map row carries either yet, and how the outside investigator is engaged is not recorded.
 2. How an investigation that involves an employee joins HR's investigation (`mgmt:capability/complaint-investigation`) and what facts about the employee cross (gap in `mgmt:journey/suspected-financial-fraud`, stage 4).
-3. How the findings reach Compliance, Employment & separation, Disputes & claims and Enterprise risk: the graph names all four as destinations, and no context-map row carries any of them.
+3. How the findings reach Compliance, Employment & separation, Disputes & claims and Enterprise risk: the graph names all four as destinations. Settled for two: findings reach Compliance without names, with a named hand-over when someone in Accounting & financial reporting is implicated (Finance & Investor Relations 9), and a row runs straight from Accounting & financial reporting to Disputes & claims (Risk & Compliance 15). Neither row is drawn in the context map yet; Employment & separation and Enterprise risk have none.
 4. How records are preserved: Accounting & financial reporting may not request a legal hold itself; the journey gap says it "would go through Compliance or Disputes & claims", which is not recorded as a route.
 5. When a finding that a supplier or another party owes the corporation becomes a claim for Disputes & claims; the same point is open for a vendor issue (`mgmt.undecided.vendor-issue-to-claim-handover`).
 6. Whether and by whom suspected fraud is reported to law enforcement or another authority. No source in the repository; Compliance is the single point of contact for government inquiries, which is not the same thing.

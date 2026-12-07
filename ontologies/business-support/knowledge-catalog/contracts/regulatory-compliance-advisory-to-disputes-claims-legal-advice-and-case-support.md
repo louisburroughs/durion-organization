@@ -11,7 +11,7 @@ context_map_link:
   carries: Legal advice and case support on disputes and litigation
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/regulatory-compliance-advisory, mgmt:subdomain/disputes-claims]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/capability/dispute-case-support, bss:catalog/specification/dispute-case-support, bss:catalog/policy/legal-supports-disputes-run-by-the-management-team, bss:catalog/policy/legal-advice-from-third-party-expert-service]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/capability/dispute-case-support, bss:catalog/specification/dispute-case-support, bss:catalog/policy/legal-supports-disputes-run-by-the-management-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)"]
 ---
 
 # Regulatory & compliance advisory to Disputes & claims, legal advice and case support: cross-domain contract
@@ -33,7 +33,8 @@ Regulatory & compliance advisory (Business Support Team, Legal) owns the meaning
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The case support | The legal analysis of the third-party expert service, the contract history and the earlier advice found for the case | Open: yes where a party to the dispute is a person or a contact is named | Once a person holding the Regulatory advisor or Contract counsel role hands it over, for a dispute or claim Disputes & claims runs |
+| The case support | The contract history and the earlier advice found for the case; and, before Disputes & claims instructs outside counsel, the third-party expert service's legal analysis (Risk & Compliance 15) | Open: yes where a party to the dispute is a person or a contact is named | Once a person holding the Regulatory advisor or Contract counsel role hands it over, for a dispute or claim Disputes & claims runs |
+| The first reading | The Legal domain's first reading of the matter | Open, as above | Beside intake, without waiting for it to finish (Risk & Compliance 15) |
 
 ## Required
 
@@ -49,7 +50,7 @@ This is a **service to the Management Team**: support for an activity it owns. N
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Disputes & claims (Management Team) | Ask for case support, or not; direct the case, instruct outside counsel and resolve the dispute, with or without the support | Treat the support as a decision in the dispute |
-| Regulatory & compliance advisory | Have the case analysed by the third-party expert service; supply the analysis, the contract history and the earlier advice found | Direct the defence, instruct counsel for the dispute, settle, or decide anything in the dispute; place a hold itself; write a legal analysis in the service's place |
+| Regulatory & compliance advisory | Give a first reading beside intake; until outside counsel is instructed, have the case analysed by the third-party expert service; supply the contract history and the earlier advice found | Direct the defence, instruct counsel for the dispute, settle, or decide anything in the dispute; place a hold itself; write a legal analysis in the service's place; supply case analysis once Disputes & claims has instructed outside counsel, whose analysis the case then rests on (Risk & Compliance 15) |
 
 ## Shared meaning
 
@@ -70,7 +71,7 @@ This is a **service to the Management Team**: support for an activity it owns. N
 | The Legal domain is asked to direct, settle or decide | `bss.declined.dispute-run-in-disputes-claims` | Decides itself |
 | The Legal domain is asked to instruct counsel for the dispute | `bss.declined.dispute-counsel-instructed-from-disputes-claims` | Instructs counsel itself |
 | The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Open |
-| It must be said whose analysis the case rests on | `bss.undecided.case-analysis-service-or-dispute-counsel` | Stops and raises the open question |
+| Case analysis is asked of the Legal domain once outside counsel is instructed | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (replaces `bss.undecided.case-analysis-service-or-dispute-counsel`) | Takes the analysis from its outside counsel; receives history and earlier advice |
 
 ## Links
 
@@ -83,6 +84,6 @@ This is a **service to the Management Team**: support for an activity it owns. N
 
 1. The row is one-way. How the opening of a dispute and what the case needs reach the Legal domain, and whether the outcome comes back, are not carried by a row.
 2. The row names "legal advice" beside "case support". Which Legal capability gives that advice to Disputes & claims (this one, contract obligation advice or legal constraint explanation) is not recorded; this contract covers case support.
-3. Whose legal analysis the case rests on once Disputes & claims has instructed outside counsel, and whether the Legal domain may pass anything to that counsel directly (the external party connects to Disputes & claims on the Management map). Needs agreement from `mgmt-risk-compliance`.
+3. *Partly closed by Risk & Compliance 15:* once Disputes & claims has instructed outside counsel, the case rests on counsel's analysis and the Legal domain supplies history and earlier advice. Whether the Legal domain may pass anything to that counsel directly (the external party connects to Disputes & claims on the Management map) is still open.
 4. Contract history comes from Contract support, and the row names Regulatory & compliance advisory only. Inside the Legal domain the two share a model (context map, section 2); whether the row should name both is not recorded.
 5. Whether what crosses is protected from disclosure, and how it must be handled (no source in the RAG; US federal and the states involved, then Canada).

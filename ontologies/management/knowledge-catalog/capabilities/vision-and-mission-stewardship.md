@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/vision-and-mission-stewardship]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance: Strategy, Governance, Brand & corporate communications; open question 6)
   - ontologies/management/domain-models/context-map.md (section 1, Governance to Strategy; section 2, Strategy & Governance shared kernel)
   - ontologies/management/domain-models/journey-map.md
@@ -77,8 +79,8 @@ No catalog policy or invariant covers this capability. It rests on statements th
 
 ## Open questions
 
-1. No domain map, decision or operating-model passage names a corporate vision or mission; the capability rests on the graph's proposal and the candidate journey. Whether Durion keeps a vision and mission apart from its themes and goals is for the steward: it changes the journey's stages (stage 4) and whether this capability exists.
-2. Who decides the vision and mission (Management Team consensus, the CEO, or the board), and whether the board approves or only oversees (gap in the journey, stage 6; Management domain map, open question 6). For the steward: it changes the specification's outcome.
+1. *Settled* (steward survey decisions, Strategy & Governance 2): the vision and mission fold into theme setting; Durion does not keep them apart from its themes and goals. The capability is to be folded into [Strategic theme setting](strategic-theme-setting.md) in the graph (stage 4 of `mgmt:journey/corporate-strategy-cycle` joins that capability's stage); this entry stands until then.
+2. *Settled* (Strategy & Governance 1 and 2): the Management Team decides them by consensus with the themes and goals; the board oversees and does not approve.
 3. What follows when the themes and goals do not align: whether the themes are revised, the vision is, or the difference may stand.
 4. Whether the vision and mission bind a Product Team. They are not among the constraints a team must accept as they are, and no context-map row carries them to any team.
 5. No context-map row carries the vision and mission to Capital planning or to the Business Support, Technical or Product Teams, although the journey's outcome publishes them there. Reported as hand-overs with no row.

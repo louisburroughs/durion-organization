@@ -9,14 +9,15 @@
 #          ontologies/product-team/domain-models/domain-map.md (Profit participation allocation),
 #          ontologies/product-team/domain-models/journey-map.md (bonus-structure-and-payout, stage 4),
 #          ontologies/management/knowledge-graph/graph.yaml (mgmt:capability/bonus-payout, mode reason),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3, 4)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay, mgmt:catalog/policy/tax-withholding-on-a-bonus
 # Scope: paying the bonus allocations a team passes on (written from pt:journey/bonus-structure-and-payout,
 # stage 4; every team's allocation takes the same route, steward survey Human Resources 13).
 # Not covered: the pay run, its approval and the posting to the books.
-# Not covered, because undecided: what follows a failed check; what the total is checked against; the
-# corporate rules a bonus structure must fit; a person who is not on payroll or has left; a withdrawn or
-# changed allocation; the pay cycle; state and provincial tax and wage rules.
+# Not covered, because undecided: where the bonus portion comes from; a person who has left; an
+# allocation changed after it is taken into a pay run; the pay cycle; state and provincial tax and wage
+# rules.
 # See Open questions in capabilities/bonus-payout.md.
 Feature: Bonus payout
 
@@ -69,9 +70,24 @@ Feature: Bonus payout
     Given a team has passed a bonus allocation to Payroll & benefits
     When the allocation is checked before money moves
     Then payroll checks that the team's decision is recorded
-    And payroll checks the payroll status of each person named
-    And payroll checks the total
+    And payroll checks that each person named is a current employee on payroll and a member of the team
+    And payroll checks that the total is within the team's bonus portion
     And nothing else in the team's decision is weighed
+    And no role approves the team's choice
+
+  Scenario: Only a failing item is returned, with reasons
+    Given a team has passed bonus allocations to Payroll & benefits
+    And one allocation names a person who is not a member of the team
+    When the allocations are checked before money moves
+    Then that allocation is not paid
+    And it is returned to the team with the reasons it failed
+    And the allocations that pass are paid
+
+  Scenario: Nothing allocated is accepted and a correction before payment replaces the allocation
+    Given a team has reported "nothing allocated" for a period
+    When the report reaches Payroll & benefits
+    Then nothing is paid and the share is held
+    And a correction the team sends before payment replaces the allocation it corrects
 
   Scenario: Nothing is paid while the team's consensus fails
     Given a team has not reached consensus on its bonus allocation
