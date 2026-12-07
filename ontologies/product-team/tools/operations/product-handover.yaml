@@ -125,14 +125,13 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5, 6]
+    guarantees: [1, 2, 4, 5, 6, 7, 8, 9]
     errors:
       - "pt.not-ready.product-handover-not-decided"
       - "pt.not-ready.product-receivers-not-known"
       - "pt.not-permitted.matter-reserved-outside-team"
       - "pt.not-permitted.not-part-of-product-handover"
       - "pt.undecided.product-handover-scope"
-      - "pt.undecided.team-side-without-members"
     permission: "pt:permission/product-handover/hand-over-product"
     callers:
       roles:
@@ -142,7 +141,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 3 and 6: no context-map row carries the handover, so the receiving subdomain is open; who hands over when most members have left; the hand-back from cover and a handover to a buyer."
+    open_note: "Contract open questions 2 and 6: no context-map row carries the handover, so the receiving subdomain is open; the hand-back from cover and a handover to a buyer. Settled: the remaining members, or the Product portfolio management role that holds the rebuild, speak for the team (Product Evolution 11); access is granted and revoked by Identity & access management, not here (Product Evolution 15)."
 
   - id: "pt:operation/product-handover/record-receivers-ready"
     purpose: "Record a person's confirmation that the receivers are ready, which confirms the handover."
@@ -159,6 +158,16 @@ operations:
         personal_data: false
         required: always
         note: "Who confirms is open: the Continuity steward, the Portfolio steward or the receivers (contract open question 4)."
+      - fact: "The receiving members' on-call duty and production access"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: conditional
+        note: "For a transfer: one of the four conditions of precondition 3 (Product Evolution 14 and 15). No context-map row carries it yet."
+      - fact: "The approved runbooks"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: conditional
+        note: "For a transfer (Product Evolution 14)."
     outputs:
       - fact: "That the handover is confirmed"
         to: "pt:subdomain/product-succession-continuity"
@@ -179,7 +188,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 4: what shows readiness and who confirms it; no context-map row carries the confirmation to Product portfolio management."
+    open_note: "Contract open questions 2 and 4: who confirms readiness; no context-map row carries the confirmation to Product portfolio management. What shows readiness for a transfer is settled (Product Evolution 14; precondition 3); its proposed error code is not yet in errors.md."
 
   - id: "pt:operation/product-handover/read-product-handover"
     purpose: "Read whether a product has been handed over, to which kind of receiver, and whether the handover is confirmed."

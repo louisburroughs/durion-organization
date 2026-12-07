@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/obligations-register-publication]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from review; open question 8)
   - ontologies/management/domain-models/context-map.md (sections 1, 2 and 3)
   - ontologies/management/domain-models/journey-map.md

@@ -57,7 +57,7 @@ Promises a Business Support Team member that no planned work is recorded as matc
 
 ## Error behaviour
 
-All codes below are new with this contract, except where marked.
+All codes below are new with this contract, except where marked. `bss.not-ready.own-matching-not-approved` and `bss.undecided.own-planning-and-matching-order` are no longer used here (steward survey, Team Management 8).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

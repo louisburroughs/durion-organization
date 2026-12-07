@@ -16,6 +16,9 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 17)
 ---
 
 # Vendor sourcing and selection: capability contract
@@ -30,7 +33,7 @@ Promises a Management Team subdomain with a need of the corporation that a suppl
 | The requirements | What the supplier must offer | For workplace technology, the Workplace technology planner (graph, contributing role); otherwise the subdomain that has the need | no | Open: what a need must state before sourcing starts |
 | Quotes and proposals | What each supplier offers, on what terms | Suppliers (external party; context map, "Quotes, orders, renewals") | Open: a supplier's contact may be a person (entry, open question 8) | always |
 | The technical judgement on candidate suppliers | A judgement on suppliers of technology | Chief technology officer (graph, contributing role) | no | when technology is sourced. Open: whether it binds the choice |
-| The screening result | Whether a candidate supplier is cleared under the trade-compliance programme | Compliance (graph edge). Open: no context-map row carries it | no | Open (open question 2) |
+| The vendor checks | The result of the security, privacy, supplier-risk and sanctions checks made during the vendor assessment; the result only, not the underlying personal data (Shared Operations 6 and other 17) | Sanctions screening: Compliance (graph edge; no context-map row carries it). Security and privacy: Business Support's Data Management & Security (open which subdomain) | no | always, before signature (Shared Operations 6) |
 | That the need and budget are confirmed | A fact about the need | Team budget & profit-share allocation (*Buying for the corporation*, stage 1; candidate) | no | Open (entry, open question 6) |
 
 ## Outputs

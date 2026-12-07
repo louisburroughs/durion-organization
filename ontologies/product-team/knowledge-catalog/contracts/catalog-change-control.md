@@ -110,7 +110,7 @@ Edges within `pt:journey/feature-delivery` only. Proposed; not in a graph.
 
 1. *Decided* (Product Ontology 1): under the team's decision rights.
 2. *Decided* (Product Ontology 10): guarantee 7.
-6. No row carries support's unanswered questions into this subdomain, the pre-release report to Release planning, or a rollback back here (Product Ontology 11 and 14).
 3. Where the line falls between a change of meaning and an ordinary fix (entry, open question 3).
 4. No row carries planned work into this subdomain, or readiness back to Product engineering (entry, open question 4).
 5. Whether the team must use the Technical Team's validation tooling (entry, open question 5).
+6. No row carries support's unanswered questions into this subdomain, the pre-release report to Release planning, or a rollback back here (Product Ontology 11 and 14).

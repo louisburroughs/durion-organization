@@ -36,42 +36,46 @@ operations:
         to: "bss:role/tmlu-facilitator"
         personal_data: true
     preconditions: [2]
-    guarantees: [5]
+    guarantees: [5, 8]
     errors:
       - "bss.not-ready.tmlu-procedures-not-received"
       - "bss.undecided.confidential-request-record"
       - "bss.undecided.service-request-withdrawn-or-changed"
-      - "bss.undecided.tmlu-facilitation-of-own-team"
       - "bss.undecided.tmlu-facilitation-for-team-without-link"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "bss:permission/quarterly-tmlu-review-facilitation/request-review-support"
     callers:
       roles:
         - "pt:role/tmlu-steward"
+        - "bss:role/bss-tmlu-record-keeper"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How a request arrives is open (contract open question 1); requests from the Technical, Management and Business Support Teams are undecided (contract open question 4), so only the Product Team's role is a caller."
+    open_note: "What intake may record is open (contract open question 1). Requests from the Technical and Management Teams are open (contract open question 4), so no caller is defined for them; the Business Support Team's own case is settled (steward survey, Coaching & Advice 6)."
 
   - id: "bss:operation/quarterly-tmlu-review-facilitation/notify-review-due"
     purpose: "Remind a team that a member's TMLU review falls due."
     kind: event
     when_to_use: >-
-      Use it to remind a team that asked for reminders that a review falls due, once the date
-      can be known from the TMLU procedures or from the team.
-    when_not_to_use: "It opens no review and requires none: the review is the team's. It does not work out a due date that no procedure sets."
+      Use it to remind a team that asked for reminders that a review falls due, on a date the
+      team gave.
+    when_not_to_use: "It opens no review and requires none: the review is the team's. It does not work out a due date the team has not given."
     inputs:
+      - fact: "The team's review dates"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Held only when the team asks for reminders (steward survey, Coaching & Advice 7)."
       - fact: "TMLU procedures"
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Content not recorded; no interval is stated (contract open question 2)."
+        note: "Content not recorded; the interval stays Governance's (contract open question 2)."
     outputs:
       - fact: "Reminder that a review is due"
         to: "pt:role/tmlu-steward"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [5]
+    guarantees: [5, 7]
     errors:
       - "bss.not-ready.tmlu-review-facilitation-not-requested"
       - "bss.not-ready.tmlu-procedures-not-received"
@@ -82,8 +86,8 @@ operations:
         - "bss:role/tmlu-facilitator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "The interval, and whether TMLU facilitation may hold a team's review dates, are open (contract open questions 2 and 3)."
+    open: false
+    open_note: ""
 
   - id: "bss:operation/quarterly-tmlu-review-facilitation/propose-review-agenda"
     purpose: "Prepare an agenda for a review conversation, for the team to use or leave."

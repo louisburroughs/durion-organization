@@ -46,6 +46,27 @@ Feature: Vendor sourcing and selection
     Then no supplier is chosen in Procurement
     And the vendor is selected in the Technical Team's Component sourcing
 
+  Scenario: The vendor checks run during the assessment and record only their result
+    Given a supplier is being assessed for a need of the corporation
+    When its security, privacy, supplier-risk and sanctions checks are made
+    Then each check records its result
+    And no underlying personal data is kept with the result
+    And the chosen supplier can be contracted only once every check has passed
+
+  Scenario: A supplier whose check failed returns to selection
+    Given a supplier has been chosen for a need of the corporation
+    And one of its vendor checks has failed, or its contract is left unsigned
+    When the purchase is to go ahead
+    Then nothing is signed, integrated or added to the reusable set
+    And the need returns to selection
+
+  Scenario: Something more than one team uses is sourced in Procurement
+    Given a need for a shared component, an AI model account or a security test that more than one team uses
+    And the Technical Team's build-or-buy outcome recommends buying it
+    When a supplier is to be chosen
+    Then the supplier is chosen in Procurement
+    And the build-or-buy outcome is treated as a recommendation
+
   Scenario: A Product Team's own supplier is not chosen in Procurement
     Given a purchase is a Product Team's own, within its limits
     When the need is put to Procurement for a supplier to be chosen

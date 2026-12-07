@@ -4,8 +4,11 @@
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Kept visible: no operation here changes a TMLU commitment, states a staffing need, keeps a
-# TMLU record or passes the content of a TMLU on. What an AI agent may read of a member's
-# commitments is not decided, so every operation that would read them is marked open.
+# TMLU record or passes the content of a TMLU on. Decided (steward survey, Team Management 8,
+# 7 December 2026): work is planned first, then matched; matching, and an AI agent proposing a
+# match, reads commitment facts only (capacity, availability); a match stands on the member's
+# acceptance within the agreed plan, and the work coordinator only confirms that the record
+# matches that acceptance (the mode still needs a named role to confirm before effect).
 
 id: "bss:tools/operations/work-to-commitment-matching"
 status: draft
@@ -23,7 +26,7 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "bss:operation/work-to-commitment-matching/list-unmatched-work"
-    purpose: "List the planned work that no member's commitments cover or that no member has confirmed."
+    purpose: "List the planned work that no member's commitments cover or that no member has accepted."
     kind: query
     when_to_use: >-
       Use it after matching, or when the plan or a TMLU changes, to see which planned work is unmatched,

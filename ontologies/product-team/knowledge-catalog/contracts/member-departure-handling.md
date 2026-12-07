@@ -51,6 +51,7 @@ The team sends **no** signal for the removal of access: the leaver signal is not
 
 1. The person concerned is a member of the Product Team (specification, all scenarios, Given).
 2. To pass a resignation on: the member has told the team the member is resigning, and the Membership coordinator has received it ("A member's resignation is received in the team and passed on for the employment side"; `pt:journey/member-resignation`, stage 1).
+3. For a departure other than a resignation: Employment & separation has told the team of it; in a termination, not before the member is told (steward survey, Management 15).
 
 ## Guarantees
 
@@ -62,6 +63,8 @@ The team sends **no** signal for the removal of access: the leaver signal is not
 6. The capability removes no access, closes no account and recovers no device ("The member's access and devices are not removed or recovered by the team's handling of the departure"; `mgmt:catalog/contract/offboarding`, guarantee 3; `bss:catalog/contract/access-revocation`).
 7. The capability changes and closes no TMLU, and passes on nothing of a TMLU's content with the resignation (same scenario; `pt:catalog/policy/team-keeps-its-own-tmlu-records`).
 8. No resignation is passed on with no person present: a person holding the Membership coordinator role does it, with or without AI help (entry, How it is done; graph mode AI-assisted, a candidate; no scenario).
+9. Every departure is covered: for a termination, a retirement, a death or any other departure learned from Employment & separation, the TMLU steward and the Continuity steward are told as for a resignation (guarantees 3 and 4), and nothing is passed back to Employment & separation (scenario "A departure other than a resignation is learned from Employment & separation"; steward survey, Management 15).
+10. The team sends no leaver signal for the removal of access, to Identity & access management or to Workplace technology & support (scenario "The team sends no leaver signal"; steward survey, Management 15).
 
 ## Error behaviour
 
@@ -75,8 +78,10 @@ Codes with the prefix `pt` are defined in the Product Team's [`errors.md`](error
 | A team's removal of a member is offered to be passed on as a resignation | `pt.not-permitted.team-removal-not-a-resignation` | Nothing is passed on; the member remains an employee (guarantee 5) | Member removal from team for the removal; the Management Team for any employment question |
 | The capability is asked to remove the member's access, close an account or recover a device | `pt.not-permitted.access-and-devices-outside-membership-hiring` | No access is removed and nothing is recovered here (guarantee 6) | Identity & access management (Business Support Team) for access; Workplace technology & support (Management Team) for accounts and devices |
 | A member withdraws a resignation that has been passed on | `pt.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded | Open; tell Employment & separation and raise the open question (open question 5) |
-| A member leaves other than by resignation (termination, retirement, death) and the team's side is to be handled | `pt.undecided.departure-route-not-defined` | Open; nothing is passed to Employment & separation from here | Stop and raise the open question (open question 4) |
-| The team is asked to give a signal that a member is leaving, so that access is removed | `pt.undecided.team-leaver-signal-not-defined` | No fact about the member leaves the team on an unrecorded link | Stop and raise the open question (open question 2) |
+| A departure other than a resignation is to be handled and Employment & separation has not told the team of it | pt.not-ready.departure-not-notified (new; not yet in `errors.md`) | Nothing is handled; the team acts on no departure it has not been told of (precondition 3) | Wait for Employment & separation's notice |
+| The team is asked to give a signal that a member is leaving, so that access is removed | `pt.not-permitted.access-and-devices-outside-membership-hiring` | No leaver signal is sent (guarantee 10) | Identity & access management and Workplace technology & support act on Offboarding's signal |
+
+The earlier rows for `pt.undecided.departure-route-not-defined` and `pt.undecided.team-leaver-signal-not-defined` were removed by the steward survey decision Management 15 (7 December 2026).
 | The content of the member's TMLU is asked for with the resignation | `pt.not-permitted.tmlu-content-stays-in-team` (existing) | Nothing of the TMLU is passed on (guarantee 7) | Ask for a fact about it only; originals for termination cases are Governance's (Management Team) |
 
 ## Rules enforced

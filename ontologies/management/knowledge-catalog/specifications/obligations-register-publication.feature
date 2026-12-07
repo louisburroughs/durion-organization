@@ -5,7 +5,8 @@
 # sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance; Compliance),
 #          ontologies/management/domain-models/context-map.md (section 2, Risk & Compliance to all domains;
 #          section 3, External legal counsel and Compliance; Business Support Team and Compliance),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate description and mode)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate description and mode),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
 # Not covered, because undecided: how a changed obligation reaches People Enablement; what happens when
 # outside counsel cannot say whether an obligation binds; obligations of US states and Canadian provinces
@@ -45,3 +46,10 @@ Feature: Obligations register publication
     And no control that meets it is defined
     When a version of the obligations register is drafted
     Then the obligation is not published in that version
+
+  Scenario: Translation into standards starts only after publication
+    Given an obligation is in a drafted version of the obligations register
+    And the version has not been approved and published
+    When Standards is to translate the obligation into working standards
+    Then the translation does not start
+    And it starts once the version holding the obligation is published

@@ -15,6 +15,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Local innovation, innovations discovered locally, Out to the Technical Team")
   - ontologies/product-team/domain-models/journey-map.md (Retiring a product, stages 6 to 9; Sharing a local innovation with the Technical Team)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
 ---
 
 # Product Team innovation intake
@@ -52,7 +53,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 - A Product Team shares an innovation it discovered and trialled locally (`tech:journey/innovation-intake-and-experiment`, trigger; a candidate journey).
 - In `pt:journey/product-retirement`, stage 8, "Harvest of reusable knowledge and innovations": the team retiring its product hands over what is worth reusing, through Innovation sharing, after the product is switched off in stage 7 (a candidate journey).
 
-Whether an innovation must have been trialled locally before it is received is not recorded: the Technical journey's trigger says "discovered and trialled", and nothing says a retiring team's harvest has been trialled (Open questions 4).
+A local trial is not needed before an innovation is received (steward survey decision, Experimentation & Innovation 14): the Technical journey's trigger "discovered and trialled" describes the usual case, not a condition, and a retiring team's harvest is received whether or not it was trialled.
 
 ## Ends when
 
@@ -68,6 +69,7 @@ Settled by a domain map, a context map or a catalog rule:
 - **Nothing is run in production.** The Technical Team runs nothing in production; it runs only its own tools-development sandboxes (Technical domain map, purpose and scope decision "Production operations"; [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md), draft).
 - **Nothing is reused as received.** An innovation arrives in its origin team's terms and is generalized before anyone else reuses it (Technical context map, design principle 3 and section 2). Intake offers nothing to other teams; generalizing sits in Generalization & validation and packaging in Packaging & dissemination.
 - **Intake assigns no intellectual property.** Assigning Durion's intellectual property is reserved to the Management Team ([policy](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md), draft).
+- **A local trial is optional and is the Product Team's.** A trial of a local innovation is optional; when one is run, it runs in the Product Team's own sandbox, using customer data only as Business Support's privacy rules allow, and the shared write-up carries its result when there is one (steward survey decision, Experimentation & Innovation 14; needs agreement from `pt-product-evolution`). Intake receives an untrialled innovation the same way, and runs no local trial itself.
 
 Not settled; each is an open question:
 
@@ -120,7 +122,7 @@ No law is stated here. Which rules bear on moving customer data or personal data
 1. **Where intake ends and Practical experimentation begins.** The graph description gives intake both receiving and "investigating them through experiments"; the candidate journey runs and records the experiment in Practical experimentation. Both sit in one subdomain with the same accountable role. The boundary under "Ends when" is proposed.
 2. **Reply to the origin team.** "No capability covers reporting the findings back to the origin team" (gap, `tech:journey/innovation-intake-and-experiment`, stage 6). The context-map row runs one way, into the Technical Team. The Product Team's journey ends with Innovation adoption reporting, which reports adoption and not an experiment's findings. Needs agreement from `pt-product-evolution`.
 3. **What the harvest of a retiring product holds.** Stage 8 of `pt:journey/product-retirement` is named "Harvest of reusable knowledge and innovations"; this capability and the row behind it carry innovations only. Whether reusable knowledge that is not an innovation (the product's ontology, a semantic model the team built, lessons) comes through this intake, through the Shared semantic model registry (where the team that built a model governs it) or nowhere is not decided. Needs agreement from `tech-knowledge-engineering` and `pt-product-evolution`.
-4. **Trial before sharing.** Whether an innovation must have been trialled locally before it is received, and whether a retiring team's harvest is exempt, is not recorded.
+4. **Trial before sharing. Settled** (Experimentation & Innovation 14): a local trial is optional; when run, it runs in the Product Team's own sandbox and the shared write-up carries the result.
 5. **The origin team after retirement.** "What happens to the team and its members after retirement is not decided" (gap, `pt:journey/product-retirement`, stage 9). The mode reason rests intake on "conversation and trust with that team"; with whom the conversation is held once the team no longer exists is not recorded. Needs agreement from `pt-product-evolution` and `mgmt-strategy-governance`.
 6. **Data in what is shared, and timing in a retirement.** Which data may enter a sandbox "belong[s] to Business Support's security and privacy policies and [is] not yet stated" (sandbox policy, "Not settled by this rule"). In a retirement, records are kept or disposed of in stage 6 and the product is switched off in stage 7, before the harvest in stage 8; whether the harvest must be received while the product and its records still exist, and what an experiment may then use, is not recorded. Needs agreement from `bss-data-management-security`.
 7. **Withdrawal.** Nothing says whether an origin team may withdraw what it shared, or what then happens to a record or an experiment in hand.
