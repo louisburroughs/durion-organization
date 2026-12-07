@@ -52,3 +52,29 @@ Feature: Contract obligation advice
     Then no notice, termination or assignment has been prepared by the advice
     And no contract has ended or passed to anyone else
     And nothing has been signed
+
+  Scenario: Advice is given only on request and is never a fixed step
+    Given the Management Team has decided to retire, sell or spin off a product
+    And no team and no Contract support preparation has asked for advice on the affected contracts
+    When the ending goes ahead
+    Then no advice on what the contracts oblige is prepared
+    And what the contracts oblige still binds Durion and the other parties
+
+  Scenario: A question that becomes a dispute passes whole to Disputes & claims
+    Given advice on what a signed contract obliges is being prepared for a team
+    When the question becomes a dispute with the other party
+    Then the matter passes whole to the Management Team's Disputes & claims
+    And no further advice on it is given here
+    And Contract support's further work on it is dispute case support for Disputes & claims
+
+  Scenario: A team receives advice on a customer contract's renewal
+    Given a Product Team considers the renewal of a signed customer contract
+    And it has asked what the contract obliges on renewal
+    When the Contract counsel has approved the advice
+    Then the team has written advice on the renewal terms and makes its own decision with it
+    And the advice is not given by Vendor management advice, which advises on vendor renewals only
+
+  Scenario: What a vendor contract obliges on data return goes to the capability that recovers the data
+    Given a team is ending a vendor contract and has asked what it obliges
+    When the approved advice covers the return of Durion's data
+    Then what the contract obliges on data return is passed to the capability that recovers the data

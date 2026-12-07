@@ -46,6 +46,9 @@ The team has been trained and holds onboarding and feedback materials it uses it
 - Training and coaching reinforce each other (context map, section 1, "people-practice coaching", both ways). Coaching itself is a separate capability in Team & individual coaching.
 - Programmes and materials from outside training providers come through an anti-corruption layer (context map, section 3); adapting them is a separate candidate capability (`bss:capability/external-training-programme-sourcing`).
 - The capability holds no record of what members say to each other in feedback, and nothing about an individual: it trains and publishes. (Repository rule: no coaching content or personnel records.)
+- Privacy: the people-practice trainer works from Privacy & data protection's published requirements, asks the Privacy officer when unsure, and checks each release against them at approval; revision may go ahead while none is published (People Enablement 4).
+- Publication: People-practice training & materials publishes and versions each release, marks a release "under revision" when an obligation it rests on changes, and tells teams and screeners what changed; Service catalog publication only lists the service (People Enablement 5).
+- Collecting feedback on the materials from teams and screeners sits in a new People-practice training & materials capability, not here and not in Service satisfaction measurement; the Technical Team collects its own members' feedback (People Enablement 6).
 
 ## Rules it depends on
 
@@ -82,8 +85,8 @@ No rule is recorded for what onboarding must cover, how feedback is to be given,
 
 ## Open questions
 
-1. No agreed message tells People Enablement when a framework, a hiring procedure or an employment obligation changes (gap in `bss:journey/framework-or-law-change-realignment`, stage 1). The context map carries "role & pay frameworks" into this subdomain, and "obligations" only to Regulatory & compliance advisory.
-2. What the materials must say after a change in employment law (United States, federal and the states involved, which are not listed; Canada after) has no source in the RAG. The explanation comes from Legal (`bss:capability/legal-constraint-explanation`); no context-map row carries it from Regulatory & compliance advisory to this subdomain.
+1. No agreed message tells People Enablement when a framework or a hiring procedure changes (gap in `bss:journey/framework-or-law-change-realignment`, stage 1). *Decided 7 December 2026 (People Enablement 3)* for employment obligations: People-practice training & materials reads Compliance's published register directly; the context-map row for it is still to be added.
+2. What the materials must say after a change in employment law (United States, federal and the states involved, which are not listed; Canada after) has no source in the RAG. The explanation comes from Legal (`bss:capability/legal-constraint-explanation`) on request only, and revision does not wait for it (People Enablement 3); no context-map row yet carries the request and the explanation.
 3. The boundary between this training and the Technical Team's onboarding of technical talent "is not drawn in either domain map" (gap in `bss:journey/onboarding-feedback-training`, stage 2). No context-map row links this subdomain to the Technical Team.
 4. No capability covers telling teams that the materials changed, or publishing and versioning them (gaps in `bss:journey/framework-or-law-change-realignment`, stage 5, and `bss:journey/people-practice-materials-upkeep`, stage 5).
 5. Is the training required before a team onboards a member, or offered? No source makes it a condition, and a condition would be an approval gate, which the context-map rules exclude. This entry treats it as offered.

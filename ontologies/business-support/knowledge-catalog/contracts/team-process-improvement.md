@@ -18,6 +18,8 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Team process improvement: capability contract
@@ -40,7 +42,7 @@ Promises the Business Support Team that a change to how it works is made only wh
 | --- | --- | --- | --- |
 | A proposed process change | A change to one of the team's own processes, with the figures it rests on, as a matter for the team to decide | Consensus decisions & escalation (Business Support consensus steward) | no |
 | The adopted process change | A process change the team adopted, and the work needed to carry it out | Project management (Team work planning; Business Support work coordinator) | no |
-| The team's process changes | The changes the team adopted and whether each has been carried out | Project management (Cross-team improvement sharing, to show at a walk); the team's members | no |
+| The team's process changes | The changes the team adopted and whether each has been carried out. For a walk, the process only: no coaching content, and nothing that identifies a member unless that member agrees (steward survey, Team Management 14) | Project management (Cross-team improvement sharing, to show at a walk); the team's members | no |
 | The state of improvement actions for the next review | Which improvements from a review the team took up, and whether they are carried out | Open: Shared services management, Management Team (journey stage 6); no context-map row (open question 1) | no |
 
 ## Preconditions
@@ -55,6 +57,8 @@ Promises the Business Support Team that a change to how it works is made only wh
 3. A process change alters no service agreement and no published service level; those stay with Service agreement management (Management Team) and Service level definition (Service catalog & service levels) ("A process change alters no service agreement and no published service level"; domain maps).
 4. A carried-out process change is available for the team to show at a kaizen and gemba walk ("A carried-out process change is available to share at a kaizen and gemba walk"; domain map, Decisions from review; `bss:journey/kaizen-gemba-walk`, stage 1).
 5. No central quality function decides or approves the team's process changes (domain map, Decisions from review, "There is no central quality function"; no scenario).
+6. An improvement action agreed with the Management Team in a service performance review is put to the team as a proposal and is carried out only once the team has adopted it by consensus ("An improvement action agreed in a service performance review is a proposal to the team"; steward survey, Team Management 4).
+7. What is made available to show at a walk is the process only: no coaching or conflict-coaching content, and nothing that identifies a member unless that member agrees ("A walk shows only the process"; steward survey, Team Management 14).
 
 ## Error behaviour
 

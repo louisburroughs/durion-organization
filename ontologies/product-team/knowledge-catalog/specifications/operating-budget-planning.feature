@@ -17,16 +17,55 @@ Feature: Operating budget planning
   Drafting and agreeing the team's operating budget for the product, by consensus,
   with Business Support's budget advice.
 
-  # Rules: pt invariants/consensus-not-voting
+  # Rules: pt invariants/consensus-not-voting. Decisions: Finance 5, 6 and 8.
   Scenario: The team agrees its operating budget by consensus
-    Given the Team finance steward has drafted the operating budget for the product
-    And the draft includes the expected subscription revenue from the Pricing steward
-    And the draft includes the cost of planned hires from the Membership coordinator
-    And the draft includes the planned outside spend from the Team purchasing coordinator
-    And the Pricing and budget advisor of the Business Support Team has given budget advice on the draft
+    Given the Team finance steward has approved a revenue and cost forecast
+    And the forecast carries the revenue expectations, the capacity cost, the agreed roadmap as it stands and the people the work needs
+    And the Team finance steward has drafted the operating budget for the product from the forecast
+    And the Business Support Team has given budget advice and limit guidance on the draft
     When the Product Team reaches consensus on the draft
     Then the operating budget is agreed
     And the team records the decision
+    And Team budget & P&L sends the agreed budget to Accounting & financial reporting of the Management Team
+
+  # Decision: Finance 6.
+  Scenario: The draft budget is not started without an approved forecast
+    Given the team has no approved revenue and cost forecast
+    When the Team finance steward is to draft the operating budget
+    Then no draft is made
+    And the inputs reach the draft only through Revenue and cost forecasting
+
+  # Decision: Finance 5.
+  Scenario: Business Support's advice and limit guidance come on the draft, before the team's consensus
+    Given the Team finance steward has drafted the operating budget
+    When the Business Support Team gives budget advice and limit guidance on the draft
+    Then the guidance is an input to the draft
+    And the Business Support Team neither approves nor refuses the draft
+    And the team's consensus is the last step
+
+  # Decision: Finance 7.
+  Scenario: A plan that shapes spending commits no spend until the agreed budget holds it
+    Given a plan that shapes spending has been approved by its accountable role
+    And the agreed operating budget does not hold it
+    When spend is to be committed under the plan
+    Then no spend is committed
+    And the plan needs no consensus decision of its own
+
+  # Decision: Finance 11. The limits are not yet defined.
+  Scenario: An item above a limit may be planned, and the Management Team decides it
+    Given the draft budget holds an item for outside buying, a contract or a credit
+    And the one limit check against the value published in the service catalog says the item is above the limit
+    When the Product Team agrees the budget by consensus
+    Then the item stays in the plan
+    And the item is not committed until the Management Team has decided it, as for signature
+
+  # Decision: Finance 9.
+  Scenario: Extra funding is a separate request to Product portfolio management
+    Given a need does not fit the agreed budget after reprioritization
+    When the Product Team seeks funding beyond its budget
+    Then the team sends a funding request to Product portfolio management of the Management Team
+    And Product portfolio management decides it with Capital planning
+    And the agreed budget is unchanged until the team agrees a revised budget by consensus
 
   # Rules: mgmt policies/hiring-within-corporate-procedures
   # Journey: pt:journey/member-hiring, stage 2

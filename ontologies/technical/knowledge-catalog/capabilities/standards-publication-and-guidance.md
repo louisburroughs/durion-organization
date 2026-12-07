@@ -54,10 +54,11 @@ Candidate, from the graph: mode **AI-autonomous** (secondary: deterministic); pr
 - Standards has approved a standard and it is published (`tech:journey/technical-standard-proposal`, stage 6 after the decision in stage 5; `mgmt:catalog/contract/standards-publication-and-versioning`, precondition 1).
 - A team works within an approved standard and needs help to meet it (same journey, stage 8, "Help for teams working within the standard").
 - A proposed standard is to be shown to teams before Standards has decided it: it is shown only as advice (graph description; context map, section 2). When a proposal is shown to teams is not recorded (Open questions 3).
+- Standards returns a proposal that has been shown as advice: the advice is marked "returned" with Standards' reason (steward survey, Architecture & Standards 5).
 
 ## Ends when
 
-Guidance to meet the approved standard is available to the teams, and every unapproved proposal this capability shows is marked as advice (graph description). Help in stage 8 ends when the team has what it asked for; the team's own choice is recorded in its product (`pt:capability/architecture-and-framework-selection`).
+Guidance to meet the approved standard, naming its testable checks, is available to the teams; every unapproved proposal this capability shows is marked as advice; and advice for a proposal Standards returned is marked "returned" with the reason (graph description; steward survey, Architecture & Standards 5). Help in stage 8 ends when the team has what it asked for; the team's own choice is recorded in its product (`pt:capability/architecture-and-framework-selection`).
 
 ## Exceptions
 
@@ -69,10 +70,10 @@ Settled by a recorded decision, a domain or context map, or a contract:
 - **Exceptions are not decided here.** A team asks Standards for an exception, and Standards decides after the Technical Team's advice (domain maps, Decisions from review); that advice sits in `tech:capability/standards-exception-advice`.
 - **The team does the work.** Product Teams carry out the work for their own products (scope decision "Architecture & platform services").
 - **No person waits before guidance is given.** Review is afterwards (graph mode and mode reason; candidate).
+- **Standards publishes the approved text; this capability publishes guidance.** Guidance names the testable checks for the standard. Advice for a returned proposal is marked "returned" with the reason, not withdrawn, so its history stays visible (steward survey, Architecture & Standards 5).
 
 Not settled; each is an open question:
 
-- The boundary with Standards' publication (Open questions 1).
 - How a team's question reaches Technical standards (Open questions 2).
 - When a proposal is shown to teams (Open questions 3).
 - What follows a review that finds guidance wrong (Open questions 4).

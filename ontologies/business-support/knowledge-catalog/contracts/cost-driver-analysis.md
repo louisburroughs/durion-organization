@@ -18,19 +18,22 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
 ---
 
 # Cost driver analysis: capability contract
 
-Promises Pricing, budgeting & expense advisory, and whoever else in Financial Advisory relies on it, an analysis of what drives a product's costs, measured from the books and actuals the Management Team keeps and reviewed by the accountable role before anyone relies on it; and promises the Management Team that making it changes nothing in the books. Written for `bss:journey/pricing-advice`, stage 3; the capability's other journeys were not examined (capability entry, "Used by").
+Promises Pricing, budgeting & expense advisory, and whoever else in Financial Advisory relies on it, an analysis of what drives a product's costs, built on the product-level P&L view for a closed period and reviewed by the accountable role before anyone relies on it; promises the team that the analysis reaches it in the message "team P&L explained"; and promises the Management Team that making it changes nothing in the books. Written for `bss:journey/pricing-advice`, stage 3; the capability's other journeys were not examined (capability entry, "Used by").
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Team books and actuals | The team's books and actuals as the Management Team keeps them (context-map row "team books & actuals"; glossary, "Team books and actuals") | Accounting & financial reporting (Management Team) | Open: whether what is handed over shows one person's pay is not recorded (Open question 6). Treated as "no" until then | always |
-| Product-level P&L view | The product's results with costs assigned by the cost allocation method (glossary, "Product-level P&L view") | Product economics & profit participation (Product P&L reporting, same subdomain) | no | Open: the graph names only the books as the source; the journey places the two side by side (Open question 2) |
-| The product and the period analysed | Which product, and which period of its costs | Open (Open question 1) | no | always; who states the period is Open |
+| Product-level P&L view | The product's results for a closed period with costs assigned by the cost allocation method (glossary, "Product-level P&L view") | Product economics & profit participation (Product P&L reporting, same subdomain) | no | always: the standing basis of the analysis (Financial Advisory 1) |
+| The product and the closed period analysed | Which product, and which closed period of its costs (the period of the view) | Product economics & profit participation (the view) | no | always |
 
 ## Outputs
 

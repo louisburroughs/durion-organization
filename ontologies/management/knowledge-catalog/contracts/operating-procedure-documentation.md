@@ -24,9 +24,9 @@ Promises every team that an operating rule or procedure found in the organizatio
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A change need | That a rule is due for review, a law has changed, a gap was exposed or a team asks for a change; never a case about a person | Governance; Compliance (published obligations, journey stage 1); a team, as a request. Open: no row for a team's request | no | when a revision starts |
-| The decided rule or procedure | The text or decision to document | The Governance capability that set it (for example Reserved authority definition, Code of conduct stewardship, Conflict-of-interest rule setting, Disclosure policy, TMLU procedure stewardship) | no | always, for documentation |
-| That the rule is decided | A recorded decision. Open: who decides each rule | The Management Team's consensus decision (journey stage 4); Open for rules the board approves | no | before publication |
+| A change need raised here | That a rule is due for review, a law has changed, a gap was exposed or a team asks for a change; never a case about a person. Passed on, not taken in: the capability that sets the rule takes it (Strategy & Governance 3) | Governance; Compliance (published obligations, journey stage 1); a team, as a request. Open: no row for a team's request | no | when one is raised here |
+| The decided rule or procedure | The change as drafted by the capability that sets the rule (Strategy & Governance 3) | The Governance capability that set it (for example Reserved authority definition, Code of conduct stewardship, Conflict-of-interest rule setting, Disclosure policy, TMLU procedure stewardship) | no | always, for documentation |
+| That the rule is decided | That the Management Team has agreed the change (Strategy & Governance 3); for a rule defining reserved authority, the board's approval as well (Strategy & Governance 1) | The Management Team's consensus decision (journey stage 4); Board reporting for a rule in the board's reserved set | no | before publication |
 | The named owner of the rule | Which role owns the rule. Open (entry, open question 1) | Open | no | before the text is approved |
 | The owner's approval of the text | A role holder's decision | The named owner (graph, mode reason; candidate) | no | before the text is authoritative |
 
@@ -34,7 +34,7 @@ Promises every team that an operating rule or procedure found in the organizatio
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The recorded change need | Which rule it concerns | The Governance capability that sets that rule (*Proposed*; entry, open question 3) | no |
+| The passed-on change need | Which rule it concerns | The Governance capability that sets that rule (Strategy & Governance 3) | no |
 | The written text, awaiting approval | A draft; never the rule | The named owner | no |
 | The published rule or procedure, with its named owner | A catalog entry | Every team (the organization ontology); Internal corporate announcements, for the announcement (journey stage 5, same domain) | no |
 
@@ -52,6 +52,8 @@ Promises every team that an operating rule or procedure found in the organizatio
 3. A draft nobody has decided is never published as an operating rule ("A rule nobody has decided is not documented as a rule").
 4. No personal data is documented: the catalog describes kinds of fact only ("No personal data is documented").
 5. Documentation decides and changes no rule: the text states the recorded decision. No scenario; from the entry.
+6. An agreed rule comes into force when it is published here, and not before ("An agreed rule comes into force when it is published"; Strategy & Governance 3).
+7. A change need raised here is passed to the capability that sets the rule; nothing is drafted or published on the need alone ("A change need is passed to the capability that sets the rule").
 
 ## Error behaviour
 

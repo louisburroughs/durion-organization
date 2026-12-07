@@ -55,10 +55,15 @@ Feature: TMLU record keeping
     Then it is held in the team's own TMLU records as the member's current TMLU
     And it stands until it is reviewed against the procedures at its next review
 
-  Scenario: Custody of the original passes to Governance only when a termination case opens
+  Scenario: Custody of the original passes to Governance when a termination case opens
     Given a member has a current TMLU in the Technical Team's own TMLU records
-    When Governance asks for the original and no termination case has opened
-    Then nothing passes to Governance
-    But when a termination case concerning the member opens
+    When a termination case concerning the member opens
     Then custody of the original passes to Governance
     And the team keeps a copy
+
+  Scenario: No original passes to Governance without a termination case
+    Given a member has a current TMLU in the Technical Team's own TMLU records
+    And no termination case concerning the member has opened
+    When the original is asked for
+    Then nothing passes to Governance
+    And the record stays in the team's own TMLU records

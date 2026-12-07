@@ -27,6 +27,7 @@ Promises the members of a Product Team that what the team decision record shows 
 | --- | --- | --- | --- | --- |
 | The team's decision | What the team decided by consensus, and on which matter | Consensus decisions & escalation (Consensus decision-making) | depends on the decision; none for a bonus structure. Held in Consensus decisions & escalation, the team's own records | always |
 | The agreed bonus allocations | What the team agreed each member's bonus allocation to be. Open: whether the decision record holds them at all (open question 5) | Profit participation allocation (Bonus structure design). Open: no context-map row carries it | yes (pay of a named person); held in Profit participation allocation | Open; at stage 3 of the bonus journey at most |
+| A received decision that binds the team | A decision taken outside the team that binds it, such as a declared emergency's binding decision, with its sender | The deciding body, for example the Management Team through Emergency referral and response (steward survey, Management 7) | depends on the decision | when one is received |
 | The confirmation of the wording | That the drafted entry states what the members agreed. Open: who confirms (open question 3) | The team's members; Consensus facilitator (candidate) | no | always, before the entry stands |
 | The retention schedule | How long the decision record is kept. Open: no period is recorded | Records management & retention (Business Support Team, Data Management & Security). Open: no context-map row carries it | no | for disposal |
 | A legal hold | That a hold covers the decision record, or has been lifted | Records management & retention (Business Support Team) | no | when a hold is placed or lifted |
@@ -35,7 +36,7 @@ Promises the members of a Product Team that what the team decision record shows 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The decision entry | The decision, in confirmed wording. Open: whether it carries a status | The members of the team; the subdomain that raised the matter (in the bonus journey, Profit participation allocation) | depends on the decision |
+| The decision entry | The decision, in confirmed wording, with a stable id others can link to; a received decision is marked as received, with its sender (steward survey, Management 7). Open: whether it carries a status | The members of the team; the subdomain that raised the matter (in the bonus journey, Profit participation allocation) | depends on the decision |
 | That the decision record was disposed of, or is kept under a hold | The state of the record under the retention schedule | Consensus decisions & escalation. Open: whether Records management & retention is told | no |
 
 ## Preconditions

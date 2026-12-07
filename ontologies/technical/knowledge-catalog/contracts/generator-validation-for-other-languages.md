@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - guidelines/product-ontology/05-contracts-and-tools.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 4)
 ---
 
 # Generator validation for other languages: capability contract

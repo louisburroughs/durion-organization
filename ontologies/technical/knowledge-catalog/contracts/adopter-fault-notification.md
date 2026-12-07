@@ -93,9 +93,7 @@ All codes but four are new and are reported in this run's notes. Existing: `tech
 | A drafted or issued warning is asked about, approved or declined and none exists | `tech.not-found.adopter-fault-warning-not-found` | Nothing is changed | Has the warning drafted |
 | The capability is asked to fix, correct, withdraw or deploy the component, act in a product, or require a team to act on the warning | `tech.declined.outside-adopter-fault-notification` | Nothing is changed in any product or release, and nothing is required (guarantees 5 and 6) | The adopting team acts in its own product; stage 5 in Reusable frameworks & components; a requirement comes only from an approved standard or a Business Support security or privacy policy |
 | The capability is asked to track a vulnerability, rate it or respond to an incident | `tech.declined.vulnerability-handling-sits-in-security-operations` (existing) | None of it is done here (guarantee 7) | Security operations & incident response, or Security policy & risk, in Business Support |
-| A confirmed fault is security-relevant and it is needed whether, or how, it also goes to Data Management & Security | `tech.undecided.adopter-fault-security-referral` | Nothing crosses on an assumed path; the warning to adopters is not held back on an assumption either | Stops and raises the open question (entry, open question 3) |
-| The packaged innovation is also a shared component in the maintained reusable set and it is needed whether this capability or Component advisory and withdrawal warns the adopters | `tech.undecided.adopter-fault-warning-and-component-advisory-overlap` | No second warning is sent on an assumption | Stops and raises the open question (entry, open question 1) |
-| A fault report is to come from a Product Team, the adopting teams from Reusable frameworks & components, or the warning go to Product engineering, and no context-map row is shown to carry it | `tech.undecided.adopter-fault-warning-route` | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 5) |
+| A fault report is to come from a Product Team, the adopting teams from Reusable frameworks & components, the warning go to Product engineering, or a security-relevant finding go to Vulnerability tracking, and no context-map row is shown to carry it | `tech.undecided.adopter-fault-warning-route` | Nothing crosses on an assumed link; for a security-relevant finding, where it goes is decided (guarantee 8) and only the row is missing | Stops and raises the open question (entry, open questions 3 and 5) |
 | It is needed what the guidance says, or whether, or by when, an adopting team must act | `tech.undecided.adopter-action-on-fault-warning` | The warning states no duty to act | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
@@ -115,7 +113,7 @@ Edges to other capabilities of `tech:journey/adopter-fault-notification`. Report
 | Adopter fault notification | requires | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Precondition 4 holds only because the register gives the adopting teams (register contract, guarantee 3; stage 3 before stage 4) |
 | Cross-context validation (`tech:capability/cross-context-validation`) | precedes | Adopter fault notification | Order only: stage 2 before stage 4. The graph relates re-testing and confirmation to Generalization & validation, but that contract states no guarantee about confirming a fault, so not `requires` |
 | Adopter fault notification | precedes | Component maintenance and release (`tech:capability/component-maintenance-and-release`) | Order only: stage 4 before stage 5; no source says the warning starts a corrected release |
-| Adopter fault notification | precedes | Component advisory and withdrawal (`tech:capability/component-advisory-and-withdrawal`) | Order only: stage 4 before stage 5; whether both warn is open (entry, open question 1) |
+| Adopter fault notification | precedes | Component advisory and withdrawal (`tech:capability/component-advisory-and-withdrawal`) | Order only, and only for an item taken into the maintained reusable set after its warning here; by the steward survey decision (Experimentation & Innovation 3) one subdomain warns per item, so the two never warn about the same item at once |
 
 No edge is reported from Incident intake and reporting (stage 1): the journey also starts on a fault the Technical Team finds itself, and no row carries the report (entry, open question 5). Stage 6 is reached through stage 5.
 
@@ -129,9 +127,9 @@ No edge is reported from Incident intake and reporting (stage 1): the journey al
 
 ## Open questions
 
-1. Which subdomain warns adopters when the packaged innovation has become a shared component (entry, open question 1). Needs agreement from `tech-architecture-standards`.
-2. Whether faulty delivery tooling and ontology validation tooling are in scope (entry, open question 2).
-3. Whether, and how, a security-relevant fault goes to Data Management & Security (entry, open question 3).
+1. Which capability of Packaging & dissemination corrects or withdraws a faulty packaged innovation outside the maintained reusable set (entry, open question 1). Who warns is settled (Experimentation & Innovation 3). Needs agreement from `tech-architecture-standards`.
+2. Settled (Experimentation & Innovation 4): faulty tooling that is not a packaged innovation is out of scope.
+3. Settled in part (Experimentation & Innovation 5): a security-relevant finding goes once to Vulnerability tracking; the context-map row for it is missing (entry, open question 3).
 4. How teams not shown in the register are reached (entry, open question 4).
 5. The hand-overs with no context-map row: a fault report in, the adopting teams in, the warning out (entry, open question 5).
 6. What the guidance says, whether or by when a team must act, and whether a second notice follows stage 5 (entry, open question 6).

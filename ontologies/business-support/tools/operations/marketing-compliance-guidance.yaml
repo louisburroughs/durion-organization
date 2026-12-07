@@ -74,7 +74,7 @@ operations:
       moment: before_effect
       what_is_approved: "The constraints built into the method or template, before any team picks it up."
     open: true
-    open_note: "How the constraints reach this subdomain (contract open questions 1 and 6), which jurisdictions they cover (open question 7) and whether the Regulatory advisor or Privacy officer must also confirm (open question 3) are open."
+    open_note: "How the constraints reach this subdomain (contract open questions 1 and 5) and which jurisdictions they cover (open question 6) are open. Who confirms new or changed constraints is decided (Marketing & Analytics Enablement 2)."
 
   - id: "bss:operation/marketing-compliance-guidance/approve-constraints"
     purpose: "Approve the constraints built into a marketing method or template."

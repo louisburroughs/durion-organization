@@ -103,10 +103,9 @@ Edges within `bss:journey/marketing-method-lifecycle`.
 ## Open questions
 
 1. How the legal constraints and the privacy requirements reach this subdomain (entry, open question 1).
-2. Whether this stage is a condition of publication (entry, open question 2).
-3. Whether the Regulatory advisor or the Privacy officer must also confirm what was built in (entry, open question 3).
-4. The missing register linking methods and templates to obligations (entry, open question 4).
-5. How teams using an updated method or template are told (entry, open question 5).
-6. How a changed marketing obligation reaches this subdomain (entry, open question 6).
-7. Which US states, and whether Canada, the constraints must cover (entry, open question 7).
-8. Who checks a team's own campaign material (entry, open question 8; Product Team side).
+2. The confirmations from Privacy & data protection and Regulatory & compliance advisory (decided, Marketing & Analytics Enablement 2) have no context-map row back to this subdomain (entry, open question 3).
+3. The missing register linking methods and templates to obligations (entry, open question 4).
+4. By which route teams using a flagged or updated method or template are told (entry, open question 5).
+5. How a changed marketing obligation reaches this subdomain (entry, open question 6).
+6. Which US states, and whether Canada, the constraints must cover (entry, open question 7).
+7. The Product Team capability that checks a team's own material (decided, Marketing & Analytics Enablement 8) is not yet in the Product Team graph (entry, open question 8).

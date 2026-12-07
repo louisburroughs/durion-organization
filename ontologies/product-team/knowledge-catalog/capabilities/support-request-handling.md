@@ -18,6 +18,9 @@ sources:
   - bss:catalog/contract/breach-notification
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6)
 ---
 
 # Support request handling
@@ -42,7 +45,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph. Mode: AI-autonomous, with AI-assisted as secondary. Provider: in-house. Reason: "AI can triage and answer most requests within set limits; a person takes escalated, disputed or sensitive cases." The set limits, and what makes a case escalated, disputed or sensitive, are not recorded (open question 4).
+Candidate, from the graph. Mode: AI-autonomous, with AI-assisted as secondary. Provider: in-house. Reason: "AI can triage and answer most requests within set limits; a person takes escalated, disputed or sensitive cases." The set limits, and what makes a case escalated, disputed or sensitive, are set by the team's agreed support service design, which is an input to request handling; until the first design is agreed, a person handles every request (Decisions from review, steward survey, Customer Experience 6). The limits themselves are the team's to agree and are not recorded here.
 
 ## Starts when
 

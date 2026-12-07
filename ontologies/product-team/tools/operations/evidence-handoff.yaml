@@ -42,7 +42,7 @@ operations:
         from: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false
         required: conditional
-        note: "When the evidence comes from practitioner research; whether provenance may name the practitioner is open (contract open question 1)."
+        note: "When the evidence comes from practitioner research; attributed to a pseudonymous research record, never naming the practitioner (Product Ontology 4)."
       - fact: "What the evidence is for"
         from: "pt:role/domain-modeler"
         personal_data: false
@@ -60,7 +60,6 @@ operations:
     errors:
       - "pt.not-found.rag-source-not-found"
       - "pt.not-ready.evidence-provenance-missing"
-      - "pt.undecided.practitioner-attribution-in-provenance"
     permission: "pt:permission/evidence-handoff/record-evidence-package"
     callers:
       roles:

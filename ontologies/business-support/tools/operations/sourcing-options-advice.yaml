@@ -74,22 +74,26 @@ operations:
         personal_data: false
         required: open
         note: "The Procurement guidance curator's contribution in the graph; not written (contract open question 1)."
+      - fact: "Summary of a vendor incident: the outcome of a security or data incident at the team's vendor and the notification decision, without the incident record"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        required: conditional
+        note: "In bss:journey/vendor-failure-advice, when the failure was such an incident (steward survey, Procurement Advisory 10). No context-map row carries it yet."
     outputs:
-      - fact: "Sourcing options: the sourcing routes open to the team for its need, with a pointer to a vendor held for every product where one serves the need"
+      - fact: "Sourcing options: the sourcing routes open to the team for its need, with a held vendor listed where one serves the need (the team may choose it but need not), a pointer to a service request to the Technical Team for a technical component, and a pointer to the Management Team's Procurement for anything used across teams"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
       - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided)"
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "bss.not-ready.sourcing-need-not-stated"
       - "bss.declined.sourcing-decision-stays-with-team"
       - "bss.undecided.shared-vendor-pointer-source"
       - "bss.undecided.delegated-limit-values"
       - "bss.undecided.team-budget-handover-to-sourcing"
-      - "bss.undecided.build-or-buy-routing-of-buying-request"
       - "bss.undecided.advice-for-other-teams"
       - "bss.undecided.person-joining-sourcing-advice"
     permission: "bss:permission/sourcing-options-advice/issue-sourcing-options"
