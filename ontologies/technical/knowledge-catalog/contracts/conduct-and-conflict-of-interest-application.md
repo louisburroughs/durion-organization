@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7)
 ---
 
 # Conduct and conflict-of-interest application: capability contract
@@ -54,7 +55,8 @@ The content of the code and of the rule is not in a catalog. Wherever this contr
 
 1. The code and the rule applied are the ones Governance sets; the team sets none of its own ("The team applies the code and the rule that Governance sets"; Management domain map, Decisions from review).
 2. A declared interest is known to the team before it deliberates on the matter; in hiring, before it selects ("A member declares an interest in a matter the team is deciding"; "An interest in a candidate is declared when the team selects a new member").
-3. Where the rule requires a member to stand aside and the member does, the decision is completed without that member, and it is still reached by consensus, never by a vote ("A member stands aside where the rule requires it"; `pt:catalog/invariant/consensus-not-voting`). It promises nothing about when the rule requires it (open question 1).
+3. Where the rule requires a member to stand aside and the member does, the decision is completed without that member, and it is still reached by consensus, never by a vote ("A member stands aside where the rule requires it"; `pt:catalog/invariant/consensus-not-voting`). Outside a selection it promises nothing about when the rule requires it (open question 1).
+7. In a selection, until Governance's conflict-of-interest rule is recorded, a member who declares an interest stands aside and the other members select; if too few remain to reach consensus, the matter goes to Business Support's consensus facilitation, then to Governance, and returns to the team, which must then agree itself ("Until Governance's rule is recorded, a member who declares an interest in a selection stands aside"; "Too few members remain to select after standing aside"; Team Management 7).
 4. Declaring an interest and standing aside are the member's own acts: nobody, and no AI agent, declares or stands aside for a member ("No AI agent declares an interest or stands aside for a member"; graph mode, candidate).
 5. It never decides the matter, and in hiring it never selects, ranks or rejects a candidate: the decision stays with the team's consensus and the selection stays the team's own ("An interest in a candidate is declared when the team selects a new member"; entry, Ends when).
 6. It never investigates a conduct complaint and never decides its outcome: both sit in Human Resources, mainly Employment & separation (entry, Exceptions; Management domain map, Decisions from review; no scenario).

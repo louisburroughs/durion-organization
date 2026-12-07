@@ -33,7 +33,9 @@ Promises the Technical Team that an innovation it receives from a Product Team w
 | --- | --- | --- | --- | --- |
 | The innovation | An innovation discovered in the team and held in Local innovation | Local innovation (same subdomain; `pt:capability/innovation-capture`) | no, as *Proposed* (the innovation is described; no person is named; open question 3) | always |
 | The decision on the write-up | That the accountable role approves or declines handing the drafted write-up over | Innovation liaison (candidate role) | no | always, before anything is handed over |
-| That the product is being retired | A fact about the product: the Management Team's retirement decision | Product succession & continuity (same domain; `pt:capability/product-retirement-execution`) | no | when the sharing is the harvest at a retirement. Open: what it changes (open question 6) |
+| That the product is being retired | A fact about the product: the Management Team's retirement decision | Product succession & continuity (same domain; `pt:capability/product-retirement-execution`) | no | when the sharing is the harvest at a retirement, which comes before records are disposed of and the product is switched off (Product Evolution 10) |
+| The reusable knowledge | At a retirement: the product's ontology and lessons, gathered with the innovations | Local innovation (`pt:capability/innovation-capture`; Product Evolution 10) | no, as *Proposed* | when the sharing is the harvest at a retirement |
+| The outcome and credit | The Technical Team's outcome of validating and generalizing the innovation, and the credit for the discovery | Technical Team, `tech:journey/innovation-generalization-and-validation` (Product Evolution 5); no context-map row carries it back yet | no | after the hand-over; nothing here waits for it |
 
 ## Outputs
 
@@ -41,6 +43,8 @@ Promises the Technical Team that an innovation it receives from a Product Team w
 | --- | --- | --- | --- |
 | The shared innovation | The approved write-up of the innovation, in the team's own terms. Open: what it must contain (open question 3) | Technology research & experiments, Technical Team (both context maps: "innovations discovered locally"); the Technical Team's intake (`tech:capability/product-team-innovation-intake`) | no, as *Proposed* |
 | A write-up not handed over | That the accountable role declined the drafted write-up | Local innovation (stays where the innovation is held) | no |
+| The harvested ontology | At a retirement, the product's ontology for reuse | Technical Team, through its innovation intake or Shared semantic model registry (`tech:capability/semantic-model-registration`; Product Evolution 10); no context-map row names the registry for a harvest | no |
+| That the harvest is done | That the harvest at a retirement has been handed over | Product succession & continuity (`pt:capability/product-retirement-execution`, precondition 5) | no |
 
 No input or output is personal data as the sources describe them. That a write-up names no person and no customer is *Proposed* and has not been reviewed by Data Management & Security.
 

@@ -72,10 +72,12 @@ Promises Product portfolio management, and the rest of Finance & Investor Relati
 | The corporation's own capital spending is put forward for allocation | `mgmt.not-permitted.corporate-own-capital-spending` | No funding envelope is set for it (guarantee 4) | Take it to Team budget & profit-share allocation |
 | Funding envelopes are asked for or to be handed over and the allocation is not decided | `mgmt.not-ready.capital-allocation-not-decided` | Nothing is given out as a funding envelope (guarantee 5) | Wait for the decision |
 | A funding envelope is asked for a product or team that has none | `mgmt.not-found.funding-envelope-not-set` | Nothing is returned as an envelope | Ask Product portfolio management whether an investment case exists |
-| The allocation is to be approved and no rule says where approval sits | `mgmt.undecided.capital-allocation-approval-not-defined` | Open | Stops and raises the open question (entry, open question 1) |
+| The allocation is to be recorded and the board has not decided it | `mgmt.not-ready.board-decision-not-given` | No funding envelope is set (guarantee 5) | Wait for the board's decision through Board reporting |
+| The board did not approve the allocation | `mgmt.declined.board-approval-not-given` | No funding envelope is set (guarantee 5) | Open: what follows a refusal is not recorded |
+| The allocation is to be put to the board and the Management Team has not agreed it by consensus | Code to be added (see the knock-on notes for this domain) | Nothing is put to the board and no funding envelope is set (guarantee 5) | Take it to the Management Team's consensus |
 | The capital available does not cover the investment cases received | `mgmt.undecided.capital-short-of-investment-cases` | Open: no rule ranks the cases beyond "capital follows the priorities" | Stops and raises the open question (entry, open question 5) |
 | An envelope is to be changed, released or transferred between planning rounds | `mgmt.undecided.funding-envelope-change-between-rounds` | Open | Stops and raises the open question (entry, open question 6) |
-| A funding envelope is asked for from a subdomain or team that no context-map row names as receiving it | `mgmt.undecided.funding-envelope-recipient-not-agreed` | Nothing leaves the domain on an unrecorded link | Stops and raises the open question (entry, open questions 2 and 3) |
+| A funding envelope is asked for from a subdomain or team that no context-map row names as receiving it | `mgmt.undecided.funding-envelope-recipient-not-agreed` | Nothing leaves the domain on an unrecorded link (guarantee 7) | A team or Financial Advisory asks Product portfolio management; for Human Resources, stops and raises the open question (entry, open question 2) |
 
 ## Rules enforced
 
@@ -102,8 +104,8 @@ Edges to other capabilities of the journey *Setting the people strategy and work
 
 ## Open questions
 
-1. Where approval of the allocation sits (entry, open question 1). Guarantee 5 holds whichever is chosen; the error `mgmt.undecided.capital-allocation-approval-not-defined` marks it.
-2. No context-map row carries a funding envelope to Talent acquisition or to any team (entry, open questions 2 and 3). The outputs to them are Open.
+1. Approval is settled (Finance & Investor Relations 2): Management Team consensus, then the board through Board reporting. No context-map row yet carries the allocation from Capital planning to Board reporting or the consensus from Team Management; what follows a board refusal is not recorded.
+2. No context-map row carries a funding envelope to Talent acquisition (entry, open question 2). Teams receive it through Product portfolio management (Finance & Investor Relations 1).
 3. What a funding envelope contains, and whether the Business Support, Technical and Management Teams have one (entry, open question 4).
 4. The inputs from cash flow and treasury management and the outputs to the investor relations subdomains and to the books stay inside Finance & Investor Relations, which may share a model; no cross-domain contract is needed for them.
 5. Whether this capability reports financial exposure to Enterprise risk (entry, open question 10).

@@ -22,9 +22,16 @@ Feature: Member departure handover
   Background:
     Given an allocation of responsibilities among the Management Team's members exists
 
+  Scenario: The handover lists the responsibilities and Responsibility allocation decides who takes them
+    Given a Management Team member is leaving
+    When the Management Team responsibilities steward has the member's responsibilities listed
+    Then the list is passed to Responsibility allocation, where the team decides by consensus who takes each
+    And the handover records no member as taking a responsibility on its own
+
   Scenario: Every responsibility of a departing member is accounted for
     Given a Management Team member is leaving
-    When the Management Team responsibilities steward has the member's responsibilities handed over
+    And Responsibility allocation has decided who takes each of the member's responsibilities
+    When the handover carries the decision out
     Then each responsibility the member held is held by another member of the team or is reported as a gap
     And no responsibility the member held is left without one or the other
 
@@ -33,13 +40,21 @@ Feature: Member departure handover
     When the member's responsibilities are handed over
     Then the open commitments are passed to the Management Team work coordinator in Project management
     And the handover itself replans no work
+    And the open commitments are matched to members only once the new allocation is recorded
 
-  Scenario: A gap that needs a new member decides nothing
-    Given a responsibility of a departing member is reported as a gap that needs a new member
+  Scenario: A gap goes back to allocation before it goes to Membership & hiring
+    Given a responsibility of a departing member is reported as a gap
     When the handover ends
-    Then the gap is passed to the Management Team membership steward in Membership & hiring
-    And no membership need is stated by the handover
-    And no vacancy is opened by the handover
+    Then the gap goes back to Responsibility allocation
+    And only if reallocation does not close it is it passed to the Management Team membership steward in Membership & hiring
+    And no membership need is stated and no vacancy is opened by the handover
+
+  Scenario: A member who cannot hand over in person
+    Given a departing Management Team member cannot hand over in person
+    When the handover is made from what is documented
+    Then knowledge that is not documented is reported to Membership & hiring
+    And access that nobody else in the team holds is reported to Workplace technology & support
+    And no account is closed and no access is granted or revoked by the handover
 
   Scenario: Cover is planned for a long absence and the leave stays in Payroll & benefits
     Given a Management Team member is absent for a long period

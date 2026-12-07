@@ -14,6 +14,7 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/contract/migration-method-development
   - tech:catalog/contract/technology-transfer-experiments
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 4, 9 and 12)
 ---
 
 # Ontology coverage measurement
@@ -92,5 +93,5 @@ Not settled; each is an open question:
 4. Whether a Product Team's results reach the Technical Team. Decided 7 December 2026 (Knowledge Engineering 9): only when the team chooses to share them, on "ontology validation tooling" (Exceptions).
 5. Two hand-overs in the migration journey have no context-map row: the ontology of a trial transfer from Technology transfer experiments (Experimentation & Innovation) and the measurement back to Technology portability & migration methods. The only rows for this subdomain run from Ontology engineering methods ("quality criteria"), to CI/CD practices & pipeline tooling ("ontology checks") and out to Product Teams.
 6. What follows when the Ontology quality toolsmith finds an AI estimate wrong at the review afterwards is not recorded.
-7. Whether coverage tooling is listed in the one register of recommendations and adoptions (`tech:journey/ontology-quality-tool-release`, stage 6, gap; needs agreement from `tech-architecture-standards`).
+7. Whether coverage tooling is listed in the one register. Decided 7 December 2026 (Knowledge Engineering 4): yes, as a component in Reusable frameworks & components; adoption is shown by the team's own dependency record (Exceptions).
 8. Whether a product ontology's RAG may hold personal data (practitioner interview records, for example) that a measurement would read is not recorded.

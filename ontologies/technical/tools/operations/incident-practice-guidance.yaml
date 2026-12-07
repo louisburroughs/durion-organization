@@ -92,15 +92,14 @@ operations:
         required: always
     outputs:
       - fact: "An offered incident practice"
-        to: "open"
+        to: "pt:subdomain/sre"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 3, 4, 5, 6]
+    guarantees: [1, 3, 4, 5, 6, 8]
     errors:
       - "tech.not-found.incident-practice-draft-not-found"
       - "tech.not-ready.incident-practice-not-accepted"
       - "tech.declined.incident-practice-is-not-a-requirement"
-      - "tech.undecided.incident-practice-route-to-sre"
     permission: "tech:permission/incident-practice-guidance/publish-incident-practice"
     callers:
       roles:
@@ -113,7 +112,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted practice is offered to every Product Team."
     open: true
-    open_note: "Which context-map row carries incident practices to SRE, and what is checked before acceptance, are open (contract open questions 3 and 7)."
+    open_note: "What is checked before acceptance is open (contract open question 7). The practice reaches SRE and DevOps on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
 
   - id: "tech:operation/incident-practice-guidance/decline-incident-practice"
     purpose: "Decline a drafted incident practice, so that no team is offered it."
@@ -159,8 +158,9 @@ operations:
     purpose: "List the incident handling and post-incident review practices offered to Product Teams."
     kind: query
     when_to_use: >-
-      Use it when a Product Team handles a product incident, writes or keeps up its runbooks, or
-      prepares a post-incident review and looks for the practices on offer.
+      Use it when a Product Team handles a product incident or prepares a post-incident review and
+      looks for the practices on offer. For runbooks, the offered practices point to Reliability
+      practice guidance.
     when_not_to_use: >-
       It never returns a draft as an offered practice. It says nothing about how a product's
       incident is handled, how it is classified or whether a team uses a practice.
@@ -175,7 +175,7 @@ operations:
         to: "pt:subdomain/sre"
         personal_data: false
     preconditions: [3]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 8]
     errors:
       - "tech.not-found.no-incident-practice-offered"
       - "tech.declined.incidents-are-handled-by-the-product-team"

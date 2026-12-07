@@ -18,6 +18,8 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - mgmt:catalog/capability/advancement-outcome-intake
   - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 2)
 ---
 
 # Advancement criteria definition

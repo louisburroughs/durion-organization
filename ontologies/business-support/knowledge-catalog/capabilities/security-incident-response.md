@@ -15,6 +15,8 @@ sources:
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/policy/emergency-access-not-held-in-identity-access-management
   - bss:catalog/policy/procurement-advice-is-advisory
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
 ---
 
 # Security incident response
@@ -46,7 +48,7 @@ Candidate, from the graph. Mode: AI-assisted. Provider: in-house. Reason: "Conta
 
 ## Starts when
 
-- In general: "A security alert is raised by monitoring, or a person, team, customer or vendor reports a suspected security incident" (trigger of `bss:journey/security-incident-response`, candidate).
+- In general: "A security alert is raised by monitoring, or a person, team, customer or vendor reports a suspected security incident" (trigger of `bss:journey/security-incident-response`, candidate). Decided 7 December 2026 (Data Management & Security 5): any alert, customer report or vulnerability found exploited starts **triage** in Security operations & incident response; incident response itself starts only once triage confirms an incident. A customer report comes through the team's SRE in working hours, and straight to Out-of-hours security response otherwise.
 - In this journey: a team has reported that its vendor has failed (stage 1), and the failure is, or may be, a security or data incident at the vendor that affects the product (journey trigger: "suffered an incident affecting the product"; stage 2 gap).
 
 ## Ends when

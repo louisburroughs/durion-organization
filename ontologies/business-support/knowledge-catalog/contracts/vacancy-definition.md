@@ -20,11 +20,12 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
 ---
 
 # Vacancy definition: capability contract
 
-Promises the Business Support Team that a vacancy is opened for it only on its own consensus decision, a result of "fits" from its own budget check and an approved role description, and promises the Management Team that a Business Support vacancy is for a published role, at the published base pay, within the corporate hiring procedures. It sits in **Membership & hiring** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
+Promises the Business Support Team that a vacancy is opened for it only on its own consensus decision, a result of "fits" from its own budget check and a role description the team has agreed by consensus, and promises the Management Team that a Business Support vacancy is for a published role, at the published base pay, within the corporate hiring procedures. It sits in **Membership & hiring** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 

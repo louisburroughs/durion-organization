@@ -54,9 +54,9 @@ No input or output is personal data.
 ## Preconditions
 
 1. The capability has an approved contract (`pt:capability/contract-definition`; `pt:catalog/contract/contract-definition`, guarantee 2). Specification, "A capability without an approved contract is not exposed".
-2. The exposure has been checked against the approved AI standards and falls within them, or Standards has granted an exception (`pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, point 2; domain map, Decisions from review, exceptions). Specifications, "A capability exposed within the approved AI standards goes to tool generation with its permissions" and "An exposure outside the approved AI standards is not made without an exception". Not yet true: no AI agent standard is written (open question 1).
-3. The permissions the tool would require are defined (`pt:capability/permissions-catalog-maintenance`; guide 5). Specification, first scenario.
-4. People have decided the exposure (graph, mode reason). Specification, "An AI-listed candidate is not an exposure, and a declined request keeps its reasons". Open: who decides (open question 2).
+2. The exposure has been checked against the approved AI standards and falls within them, or Standards has granted an exception (`pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, point 2; domain map, Decisions from review, exceptions). Specifications, "A capability exposed within the approved AI standards goes to tool generation with its permissions" and "An exposure outside the approved AI standards is not made without an exception". While no AI agent standard is approved, the exposure has instead been checked against Business Support's security and privacy policies and meets them (Product Ontology 9; "Before any AI agent standard is approved, an exposure is provisional" and "A provisional exposure that does not meet the security and privacy policies is not made").
+3. The permissions the tool would require are defined before the exposure; the exposure selects from documented operations whose permissions are defined (`pt:capability/permissions-catalog-maintenance`; guide 5; Product Ontology 7). Specifications, first scenario and "An exposure selects from operations whose permissions are already defined".
+4. The team has decided the exposure by consensus (graph, mode reason; Product Ontology 1). Specifications, "An AI-listed candidate is not an exposure, and a declined request keeps its reasons" and "An exposure is decided by the team's consensus".
 
 ## Guarantees
 
@@ -66,6 +66,8 @@ No input or output is personal data.
 4. Nothing outside the approved AI standards is exposed unless Standards has granted an exception ("An exposure outside the approved AI standards is not made without an exception").
 5. Every exposed tool names the permissions it requires, and the tool's absence from a list is never offered as access control; authorization is enforced when the tool runs, in Product engineering ("Leaving a tool out of the list is not access control").
 6. The capability generates no tool, keeps no `permissions.yaml` and halts or restricts no agent in production (entry, "Ends when"; no scenario).
+7. An exposure made while no AI agent standard is approved is recorded as provisional, and is rechecked once a standard is approved; it stays only if it falls within the standard or Standards grants an exception ("A provisional exposure is rechecked once a standard is approved"; Product Ontology 9).
+8. Nothing is exposed without the team's consensus; no single member or vote decides it ("An exposure is decided by the team's consensus"; Product Ontology 1).
 
 ## Error behaviour
 

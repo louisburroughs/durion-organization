@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
 ---
 
 # Member departure handover: capability contract
@@ -34,7 +35,8 @@ Promises the Management Team that when a member leaves or is absent for a long p
 | That a member is or will be absent for a long period | The fact of the long absence and, where known, its expected length. Open: what makes an absence long; no context-map row carries it (entry, open questions 2 and 5) | Open (Payroll & benefits, Leave administration) | yes | when cover is planned for a long absence |
 | The allocation of responsibilities | Which responsibilities the member holds | Responsibilities & TMLUs (Responsibility allocation) | yes; held in Responsibilities & TMLUs | always |
 | The member's open commitments | What the member has under way or has promised | Project management (the work plan); Management Team work coordinator. Open: the member's TMLU, not ratified (entry, open question 8) | yes; held in Project management | always |
-| The member's knowledge | What the member knows that the responsibilities need, documented or passed on in person | The departing or absent member. Open: a member who cannot hand over in person (entry, open question 7) | yes | when the member can give it |
+| The member's knowledge | What the member knows that the responsibilities need, documented or passed on in person | The departing or absent member; where the member cannot hand over in person, what is documented (steward survey decision, Team Management 5) | yes | when the member can give it |
+| Who takes each responsibility | The allocation the team decided by consensus | Responsibilities & TMLUs (`mgmt:capability/responsibility-allocation`), same subdomain (steward survey decision, Team Management 5) | yes | before the handover is carried out |
 | The confirmation of the handover | That a person has confirmed the handover is done | Management Team responsibilities steward (candidate owner) | yes | always, before the handover is recorded as done (rests on the candidate mode) |
 
 ## Outputs

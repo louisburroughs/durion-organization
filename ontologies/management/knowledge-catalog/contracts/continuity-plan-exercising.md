@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
 ---
 
 # Continuity plan exercising: capability contract
@@ -46,7 +48,7 @@ Promises Corporate continuity planning and the Enterprise risk officer that what
 ## Preconditions
 
 1. A corporate continuity plan has been approved and stands (`mgmt:catalog/contract/corporate-continuity-planning`, guarantee 1; scenario "No exercise of the corporate plan is held when no plan has been approved").
-2. For what a declared emergency showed: the emergency has been declared and recorded in Enterprise risk with its binding decisions (`mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantees 2 and 6; scenario "What a declared emergency showed reaches the continuity plan and the teams keep their reviews", Given). Whether it must also have been closed is open (entry, open question 2).
+2. For what a declared emergency showed: the emergency has been declared and recorded in Enterprise risk with its binding decisions (`mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantees 2 and 6; scenario "What a declared emergency showed reaches the continuity plan and the teams keep their reviews", Given). It must also have been closed: the binding decisions are reviewed afterwards (steward survey Risk & Compliance 1; `mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 9).
 3. For reading findings: findings have been recorded.
 
 ## Guarantees

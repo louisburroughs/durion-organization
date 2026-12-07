@@ -39,7 +39,7 @@ Promises every team that a delegated limit in force is one the Management Team d
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The delegated limits in force | The limits for outside buying, delegated contract signature (with credits and refunds under pricing) and team pricing, as set, with the one limit-check rule each team's routing applies | Service catalog & service levels, Business Support, the only publication (context-map row; [cross-domain contract](governance-to-service-catalog-service-levels-delegated-limits.md); Strategy & Governance 5) | no |
+| The delegated limits in force | The limits for outside buying, delegated contract signature and team pricing (with credits and refunds under pricing), as set, with the one limit-check rule each team's routing applies | Service catalog & service levels, Business Support, the only publication (context-map row; [cross-domain contract](governance-to-service-catalog-service-levels-delegated-limits.md); Strategy & Governance 5) | no |
 | The decided limits, for documentation | The text to document as an operating rule | Operating procedure documentation (Governance; journey stage 6) | no |
 
 ## Preconditions
@@ -55,11 +55,14 @@ Promises every team that a delegated limit in force is one the Management Team d
 3. A draft is never given as the limit, and nothing undecided is passed on for publication ("A drafted limit that is not decided is not a limit").
 4. No separate limit is set for service credits and refunds; they fall under the team pricing limit ("No separate limit is set for service credits and refunds").
 5. Setting a limit approves no price, purchase or contract: what a team decides within a limit is the team's own decision ("Setting a limit decides nothing a team decides within it").
-6. Setting a limit publishes nothing: publication sits in Business Support's service catalog (Business Support policy, point 2). No scenario.
+6. Setting a limit publishes nothing: publication sits in Business Support's service catalog, once (Business Support policy, point 2; Strategy & Governance 5). No scenario.
+7. Only three limits are set: outside buying, delegated contract signature and team pricing ("Only three delegated limits exist").
+8. No limit is drafted before the board has approved the risk appetite ("Drafting waits for the board-approved risk appetite").
+9. Where the published limit differs from Governance's record, Governance's record governs ("Governance's record governs the published limits").
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md); all are new with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md); all were new with this contract except `mgmt.not-ready.delegated-limit-risk-appetite-not-approved`, new with the decisions of 7 December 2026. `mgmt.undecided.delegated-limit-decision-authority` and `mgmt.undecided.delegated-limit-kind-not-named` are no longer used (Strategy & Governance 1 and 5).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

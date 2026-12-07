@@ -47,8 +47,9 @@ Promises Pricing, budgeting & expense advisory, and whoever else in Financial Ad
 ## Preconditions
 
 1. Team books and actuals for the team have been received from Accounting & financial reporting (specification, Background; context maps, row "team books & actuals"). No capability of this journey makes it true; see Related capabilities.
-2. The report definitions exist (graph, reason for the mode; entry, "Roles"). Their content is Open.
-3. The cost allocation method exists and is the same for every product (specification, scenario "Costs are assigned to products in one consistent way"; domain map). Made true by Cost allocation (`bss:capability/cost-allocation`), which has no catalog entry.
+2. The report definitions exist, or, until they are agreed, the interim method is stated (Financial Advisory 2; graph, reason for the mode). Their agreed content is Open.
+3. The cost allocation method, or until it is agreed the interim method, is the same for every product (specification, scenario "Costs are assigned to products in one consistent way"; domain map; Financial Advisory 2). Made true by Cost allocation (`bss:capability/cost-allocation`).
+4. The period the view covers has been closed in the Management Team's books (Financial Advisory 1; specification, scenario "The view is built once for each closed period").
 
 ## Guarantees
 
@@ -57,8 +58,9 @@ Promises Pricing, budgeting & expense advisory, and whoever else in Financial Ad
 3. Shared and direct costs are assigned by the same cost allocation method for every product, so results compare like with like. Scenario: "Costs are assigned to products in one consistent way".
 4. The team books and actuals stay as the Management Team keeps them; no finance transaction is recorded by the Business Support Team. Scenario: "Building the view changes nothing in the books".
 5. The view decides nothing: it is never an approval or a refusal, and the decision on the team's budget, prices and spending stays with the team. Scenario: "The view informs and decides nothing".
-
-It does not guarantee that the figures are final: whether a view may rest on a period that is not closed is Open (Open question 1).
+6. The view is built once for each closed period and never from a period that is not closed. Scenarios: "The view is built once for each closed period"; "No view is built from a period that is not closed" (Financial Advisory 1).
+7. A planned cost is never put into the view; questions on it go to Pricing, budgeting & expense advisory. Scenario: "A planned cost is not put into the view" (Financial Advisory 1).
+8. Until the cost allocation method, the report definitions and the reporting standards are agreed, the view states the interim method it was built on and is labelled provisional. Scenario: "Until the method and definitions are agreed, the view is built on a provisional method" (Financial Advisory 2).
 
 ## Error behaviour
 

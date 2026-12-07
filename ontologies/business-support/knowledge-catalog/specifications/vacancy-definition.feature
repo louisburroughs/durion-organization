@@ -9,7 +9,8 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml (the capability, its mode reason and its role edges);
 #          mgmt:catalog/contract/hiring-procedures (guarantee 1);
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
-#          mgmt:catalog/specification/common-vacancy-definition (the common version)
+#          mgmt:catalog/specification/common-vacancy-definition (the common version);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
 # Not specified because undecided: whether opening a vacancy needs a Management Team step beyond following the procedures;
 #          a vacancy that does not fit corporate personnel and budget procedures
 #          (not yet defined); what follows when the role is not published (whether a team may request a new role);
@@ -61,12 +62,15 @@ Feature: Vacancy definition
     And no vacancy is opened
     And the vacancy can be opened only when the team itself has agreed by consensus to open it
 
-  Scenario: A role description is not put forward until it is approved
+  # Steward survey, Team Management 4 (7 December 2026): the role description binds the team and is agreed by consensus;
+  # the membership coordinator drafts it and confirms the record's wording.
+  Scenario: A role description is not put forward until the team has agreed it
     Given the Business Support Team has agreed by consensus to open a vacancy
-    And a role description has been drafted from the staffing need
-    And the role description has not been approved
+    And the Business Support membership coordinator has drafted a role description from the staffing need
+    And the Business Support Team has not agreed the role description by consensus
     When the vacancy is to be opened
     Then the vacancy is not asked to be opened on the drafted role description
+    And the membership coordinator's confirmation alone does not make the role description stand
 
   Scenario: No vacancy is opened for a role that is not published
     Given the Business Support Team has agreed by consensus to open a vacancy
