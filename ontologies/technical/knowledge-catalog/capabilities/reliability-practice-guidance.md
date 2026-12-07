@@ -18,6 +18,9 @@ sources:
   - pt:catalog/contract/on-call-and-operating-procedures
   - pt:catalog/contract/reliability-monitoring
   - pt:catalog/contract/post-incident-review
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
 ---
 
 # Reliability practice guidance
@@ -30,7 +33,9 @@ This is a candidate capability (`props.status: candidate`, `basis: map` in the g
 
 Subdomain **Reliability & observability practices** (`tech:subdomain/reliability-observability-practices`), in the Technical Team's **Delivery Practices & Tooling** domain. The domain map gives the subdomain "Reliability practices and monitoring tooling that teams operate themselves". The subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to **SRE** (Product Team, `pt:subdomain/sre`), "application of the practices to the team's product". The only context-map row from this subdomain to SRE carries "observability practices & tooling" (Technical context map, section 4; Product Team context map, Technical Team). Whether that row also carries service-level target and runbook practices is not recorded (open question 2).
+The graph relates the capability to **SRE** (Product Team, `pt:subdomain/sre`), "application of the practices to the team's product". The row from this subdomain to SRE and DevOps becomes "reliability and observability practices & tooling" and carries the subdomain's reliability practice (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`); the two context maps still word it "observability practices & tooling" until they are updated.
+
+The runbook practice sits here. Incident practice guidance points to it, and stage 2 of `pt:journey/on-call-arrangement` (runbooks) uses this capability (decision, Delivery Practices & Tooling 2).
 
 The interface to Product Teams is an **open host service**: "Tooling the teams run themselves" (Technical context map, domain coupling).
 

@@ -6,7 +6,8 @@
 #          ontologies/business-support/domain-models/journey-map.md (Setting and maintaining privacy requirements, stage 5),
 #          ontologies/technical/domain-models/journey-map.md (Updating practitioner research safeguards after an outside change),
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2; row "practitioner research methods"),
-#          guidelines/product-ontology/04-practitioner-research.md (Safeguards, Proposed)
+#          guidelines/product-ontology/04-practitioner-research.md (Safeguards, Proposed),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
 # rules: tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention (points 1 to 7; Proposed safeguards);
 #        bss:catalog/policy/privacy-requirements-published-once-for-every-team;
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything (points 1 and 2)
@@ -49,3 +50,10 @@ Feature: Practitioner research safeguards
     When the research ends
     Then the Technical Team has approved or stopped nothing of the team's research
     And the team holds the research records and carries out the retention rule for them
+
+  Scenario: The safeguards are offered for adoption and bind only where approved or carrying privacy policy
+    Given the Practitioner research methodologist has set safeguards
+    And Standards has approved none of them as a standard
+    When a Product Team decides how to run its practitioner research
+    Then the team may adopt the safeguards or not
+    And only the safeguards that carry Business Support's privacy policy bind the team

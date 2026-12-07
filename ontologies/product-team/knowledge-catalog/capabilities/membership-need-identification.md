@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/capability/common-need-identification
   - mgmt:catalog/specification/common-need-identification
   - mgmt:catalog/contract/common-need-identification
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 1)
 ---
 
 # Membership need identification
@@ -38,7 +39,7 @@ Candidates from the graph; none is agreed.
 
 Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI can derive skill gaps from work and commitment data; the team states the need. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
 
-The mode is the filler's, not the slot's: a slot has no mode. The slot's specification has no approval step of the drafted need (slot entry, Differences, 3), so what "human-approved" covers here is open (open question 1).
+The mode is the filler's, not the slot's: a slot has no mode. In the Product Team, "human-approved" means the Membership coordinator approves the drafted need before it goes to the budget check (steward survey, Management 1, 7 December 2026); the slot's specification has no such step yet (slot entry, Differences, 3; open question 1).
 
 ## Fills the slot
 
@@ -87,7 +88,7 @@ As the slot's entry says: a stated membership need names skills, roles and respo
 
 The slot's open questions apply and are not repeated. The Product Team's own:
 
-1. **What a person approves.** The filler's candidate mode is AI-led and human-approved, mirrored from Business Support's filler and not yet reviewed. The slot's specification has no approval of the drafted need, and the need is not agreed by a consensus decision of its own (decision of 5 December 2026). Whether a role approves the draft before it goes to the budget check, and which, is not recorded (slot entry, open question 3).
+1. Settled; no longer open: **what a person approves.** The membership role in Membership & hiring (here the Membership coordinator, a candidate role) approves the drafted need; the need still has no consensus decision of its own (steward survey, Management 1, 7 December 2026; decision of 5 December 2026). Still open: the slot's specification has no approval step, so the Product Team's approval is a binding of this team until the slot's files are brought into line (slot entry, open question 3).
 2. **The contributing role.** Which Product Team role holds the view of work against members' commitments for this capability is not in the graph. The stage lists the TMLU steward; no `relates_to` edge binds it here.
 3. **How this capability meets Responsibility allocation in stage 1.** The slot's entry notes that a Product Team works the need out from "a responsibility no present member takes"; the graph has no typed edge between the two capabilities, so which comes first, or whether one needs the other, is not recorded.
 4. **This review.** The graph marks the filler as "not yet reviewed by the team's domain agent". This entry binds it as the graph has it; the description, the mode and the owner role are unchanged and stay candidates.

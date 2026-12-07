@@ -22,6 +22,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/04-practitioner-research.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
 ---
 
 # Practitioner research safeguards: capability contract
@@ -61,6 +62,7 @@ Promises every Product Team that runs practitioner research a set of safeguards,
 4. The safeguards add no privacy requirement and set no retention period of their own, and choose no US state or Canadian province ("The safeguards set no retention period of their own"; policy, point 6; Business Support policies).
 5. The Technical Team approves or stops nothing of a team's research, obtains no consent from practitioners and holds no team's research records; the team holds them and carries out the retention rule ("The safeguards approve no team's research and hold no research records"; policy, point 7; retention policy, point 2; Technical context map, design principles 1 and 2).
 6. The safeguards hold no personal data (entry, Personal data).
+7. The safeguards are offered for adoption; they bind a Product Team only where Standards approves them or where they carry Business Support's privacy policy ("The safeguards are offered for adoption and bind only where approved or carrying privacy policy"; decided 7 December 2026, Knowledge Engineering 1).
 
 Not promised, because nothing recorded supports it: how consent is obtained or recorded (entry, open question 1); which jurisdictions' law the safeguards meet (open question 2); that teams are told when a safeguard changes (open question 5); that the safeguards meet any law.
 

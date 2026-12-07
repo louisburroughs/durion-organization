@@ -16,6 +16,7 @@ sources:
   - pt:catalog/contract/incident-response
   - pt:catalog/contract/architecture-and-framework-selection
   - bss:catalog/contract/security-testing
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
 ---
 
 # Secure coding
@@ -58,7 +59,8 @@ Candidate, from the graph: **mode** AI-led and human-approved, with deterministi
 ## Ends when
 
 - A drafted security change has been approved by the Product engineer and passed to DevOps as a release, or declined.
-- What makes the product "hardened" (the journey's outcome, "The product is contained, restored and hardened") is not defined, and whether Security operations & incident response must agree that the hardening closes the cause is not recorded (open question 1).
+- While the security incident is open, a hardening change is released only once Security operations & incident response has confirmed that it closes the incident's cause (decided 7 December 2026, Product Development 2). What makes the product "hardened" (the journey's outcome, "The product is contained, restored and hardened") is not defined.
+- Fixes that come out of the joint post-incident review are built here too, in a stage of their own after the review (same decision).
 
 ## Exceptions
 
@@ -85,7 +87,7 @@ Not settled; each is an open question:
 
 | Journey | Stage |
 | --- | --- |
-| `pt:journey/security-incident-product-side` | 5, Recovery and hardening of the product |
+| `pt:journey/security-incident-product-side` | 5, Recovery and hardening of the product; a new stage after the joint review for the review's fixes (decided, not yet in the graph) |
 | `pt:journey/feature-delivery` | 5, Building of the feature |
 | `pt:journey/vulnerability-remediation` | 3, Fix, patch or upgrade |
 
@@ -101,7 +103,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 
 ## Open questions
 
-1. **Confirmation of the hardening.** Whether Security operations & incident response must agree that a hardening change closes the incident's cause before it is released, or only learns of it in the joint review (stage 7). No source says. For the steward.
+1. **Confirmation of the hardening.** Settled on 7 December 2026 (Product Development 2): while the incident is open, Security operations & incident response confirms that a hardening change closes the cause before it is released, and fixes from the joint review are built in a new stage through this capability. Needs agreement from `bss-data-management-security`.
 2. **No security policy content and no approved standard is written,** so nothing yet says what a change is checked against.
 3. **Security standards and approved standards.** Whether a security standard written in Security policy & risk binds as a security policy, or only once the Management Team's Standards approves it (`bss:catalog/policy/security-policies-published-once-for-every-team`, open question 2; Management domain map, "Only approved standards bind teams").
 4. **Interim exception to a security policy:** whether one can be asked for, and who grants it.

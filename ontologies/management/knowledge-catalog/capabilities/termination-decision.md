@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/invariant/only-management-ends-employment
   - mgmt:catalog/contract/collective-separation-measures
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1)
 ---
 
 # Termination decision
@@ -30,7 +31,7 @@ From the graph's `relates_to` edge and the context map: a termination case draws
 
 Candidates from the graph; none is agreed.
 
-- Accountable: **none named.** The graph gives this capability no accountable role. The journey map records the gap: "The decision is reserved to the Management Team, but which role or group decides is not named" (`mgmt:journey/termination`, stage 4). See Open questions, 1.
+- Deciding: **the Chief executive officer and the Chief technology officer together, by consensus** (`mgmt:role/chief-executive-officer`, `mgmt:role/chief-technology-officer`). If they cannot agree they seek advice, and neither breaks the tie. A C-level executive's termination goes to the board (`mgmt:role/board-member`). Decided 7 December 2026 (steward survey Human Resources 1; Management domain map, Decisions from review, "Who decides a termination?"; founder intention I-12). The graph does not yet give the capability an accountable role.
 - Contributing: Employment and separation officer (`mgmt:role/employment-and-separation-officer`; preparation of the termination case from the original TMLU held by Governance); Employee relations investigator (`mgmt:role/employee-relations-investigator`; investigation findings behind a conduct-based case).
 - In `mgmt:journey/management-member-complaint`, stage 5, the Chief executive officer, the Chief technology officer and the Board member are the roles at the decision on the outcome, where this capability is used.
 
@@ -54,10 +55,10 @@ Settled by recorded decisions:
 - A collective separation measure ends nobody's employment itself: each termination is a termination decision ([Collective separation measures](collective-separation-measures.md), contract guarantee 5).
 - A resignation is the member's own act, not a termination decision: it starts in the member's team and passes to Employment & separation for the employment side (Management domain map, Decisions from review, "Where is a team member's resignation handled?").
 - The outcome of a complaint about a Management Team member is decided by the C-level executives for a member below C-level and by the board for a C-level executive (Decisions from review). Whether that outcome, when it is the end of the person's employment, is this termination decision or comes before it is not recorded.
+- The CEO and the CTO decide together, by consensus, with advice and no tie-breaker if they cannot agree; Employment & separation prepares and carries out the case; a C-level executive's termination goes to the board (steward survey Human Resources 1).
 
 Not settled; each is an open question:
 
-- Who decides, within the Management Team.
 - The grounds on which employment may be ended, and the steps that must come first.
 - Whether a case that does not rest on the member's conduct or TMLU (a collective separation) draws on the original TMLU at all.
 - What happens to a person a team has removed when no termination is decided (invariant, open question).
@@ -89,7 +90,7 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. **Who decides.** The decision is reserved to the Management Team, and no role or group is named: whether it is a consensus decision of the team, a decision on Governance's list of those belonging to the CEO or the CTO (Management domain map, open question 6), or a named role's. The capability has no accountable role. This is a question for the steward; it also needs agreement from `mgmt-strategy-governance` (the list) and `mgmt-team-management` (consensus).
+1. **Who decides: closed** (7 December 2026, steward survey Human Resources 1): the CEO and the CTO together, by consensus, with advice and no tie-breaker; the board for a C-level executive. Who gives the advice when they cannot agree is not recorded.
 2. In a collective separation, whether a decision is made person by person or once for the people affected. The collective-measures contract says "each termination is a termination decision"; whether each can be decided together is not recorded.
 3. The grounds and the process: no source records them. The law that bears on them (US federal and each state where a person works; Canada federal and provincial) is not in the RAG and is listed as evidence needed in the run notes.
 4. Whether every case draws on the original TMLU, or only a case that rests on the member's TMLU or conduct.

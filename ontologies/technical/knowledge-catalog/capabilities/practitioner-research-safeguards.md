@@ -21,6 +21,7 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/capability/privacy-requirements-publication
   - pt:catalog/capability/research-privacy-safeguards
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
 ---
 
 # Practitioner research safeguards
@@ -65,7 +66,7 @@ Settled by a domain map, a context map, the guidelines or a catalog rule:
 - **They follow Business Support; they add no requirement of their own.** Privacy requirements sit in Privacy & data protection and are accepted as they are; the retention period is set in Records management & retention ([Business Support privacy policy](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md); [retention policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), point 1). The safeguards set no privacy requirement and no retention period, and choose no US state or Canadian province (policy, point 6).
 - **A draft is not a safeguard.** A safeguard drafted with AI help stands only once the Practitioner research methodologist has set it (graph mode reason; candidate).
 - **The Product Team runs the research and holds its records.** "The Technical Team owns the research methods and the interview-agent tooling. The Product Team runs the research" (guide 4); whoever holds a record carries out the retention rule (retention policy, point 2). The Technical Team approves or stops no team's research, obtains no consent and holds no team's research records (Technical context map, design principles 1 and 2; open host service).
-- **How far they bind.** Only Business Support's security and privacy policies and Standards-approved standards bind a team (Technical context map, design principle 2). A safeguard binds a team as far as it carries out a published privacy requirement or retention rule; the rest is method, adopted because it helps, until Standards approves it as part of the product-ontology guidelines (rule 13 is *Proposed*).
+- **How far they bind.** The safeguards are offered for adoption; they bind a Product Team only where Standards approves them or where they carry Business Support's privacy policy (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 1). The rest is method, adopted because it helps; rule 13 of the product-ontology guidelines is still *Proposed*.
 
 Not settled; each is an open question:
 
@@ -109,5 +110,5 @@ None in the safeguards: they describe how research treats practitioners' data, b
 4. **Notice of a changed rule.** `tech:journey/practitioner-safeguard-update` starts when Business Support changes a privacy or retention rule; no context-map row carries privacy requirements, the retention schedule or a change to them to the Technical Team (`tech.undecided.privacy-rule-change-route-not-agreed`). Needs agreement from `bss-data-management-security`.
 5. **Notice of a changed safeguard.** "No capability covers notifying teams of a safeguard change, and there is no record of which teams use which research method" (gap, `tech:journey/practitioner-safeguard-update`, stage 4); `tech.undecided.safeguard-change-notice-not-defined`.
 6. **A named accountable person.** The mode reason says a named person "may be required by law (jurisdiction to check)". No source in the RAG; evidence needed.
-7. **How far a safeguard binds.** Read here from design principle 2 (Exceptions); the Product Team's entry asks the same (`pt:catalog/capability/research-privacy-safeguards`, open question 4). Needs agreement from `pt-product-ontology` and, for the standards path, `mgmt-shared-operations`.
+7. **How far a safeguard binds.** Decided 7 December 2026 (Knowledge Engineering 1): offered for adoption, binding only where Standards approves them or where they carry Business Support's privacy policy (Exceptions). The Product Team's entry still lists it as open (`pt:catalog/capability/research-privacy-safeguards`, open question 4).
 8. **Role question, parked:** who holds the Practitioner research methodologist role belongs in the Management domain map's open questions.

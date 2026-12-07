@@ -12,6 +12,8 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - tech:catalog/capability/responsibility-allocation
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 5)
 ---
 
 # Commitment matching
@@ -32,7 +34,7 @@ All candidates from the graph; none is agreed.
 - **Contributing:** TMLU steward (`tech:role/tmlu-steward`): "Source of members' current TMLU commitments".
 - **In `tech:journey/graduate-and-developing-employee-placement`, stage 4:** the stage's roles are the TMLU steward and the Work coordinator.
 
-The member whose commitment is matched confirms the match (graph mode reason). No role in the graph stands for "a member", so none is named.
+The member whose commitment is matched confirms the match (graph mode reason), and that agreement is the approval: no role holder approves it as well (Technical decisions from the steward survey, Team Management 4). The match is recorded in Project management; which role records it stays parked (Management open question 7). No role in the graph stands for "a member", so none is named.
 
 ## How it is done
 
@@ -40,7 +42,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 ## Starts when
 
-Planned work is to be set against members' commitments: a work plan has been drafted (`tech:journey/team-work-planning-cycle`, stage 3, after stage 2), a member's TMLU has been recorded or revised (`tech:journey/first-tmlu-agreement`, stage 5; `tech:journey/tmlu-review-cycle`, stage 5), or the team's work is replanned (`tech:journey/long-absence-cover`, stage 5; `tech:journey/mandatory-change-work-planning`, stage 3). In `tech:journey/graduate-and-developing-employee-placement` (stage 4, "Allocation of initial responsibilities") it is used alongside Responsibility allocation, once the placed person has been admitted to membership (stage 3).
+Planned work is to be set against members' commitments: a work plan has been drafted (`tech:journey/team-work-planning-cycle`, stage 3, after stage 2), a member's TMLU has been recorded or revised (`tech:journey/first-tmlu-agreement`, stage 5; `tech:journey/tmlu-review-cycle`, stage 5), or the team's work is replanned (`tech:journey/long-absence-cover`, stage 5; `tech:journey/mandatory-change-work-planning`, stage 3). It runs against the current plan after every replanning, including after a member leaves (Team Management 5). In `tech:journey/graduate-and-developing-employee-placement` (stage 4, "Allocation of initial responsibilities") it is used alongside Responsibility allocation, once the placed person has been admitted to membership (stage 3); there only the placed person's first responsibilities are matched, and the full match follows the first TMLU (Team Management 5).
 
 ## Ends when
 

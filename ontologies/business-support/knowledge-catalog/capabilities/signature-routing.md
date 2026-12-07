@@ -5,6 +5,9 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/signature-routing]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, mgmt:catalog/contract/above-limit-contract-signature]
+# Decisions applied (survey knock-on, 7 December 2026):
+#   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)
+#   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)
 ---
 
 # Signature routing

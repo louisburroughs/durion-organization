@@ -14,6 +14,8 @@ sources:
   - pt:catalog/capability/member-selection-and-hiring
   - bss:rag/research-note-selection-and-applicant-records
   - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
 ---
 
 # Member selection
@@ -42,7 +44,9 @@ Candidate, from the graph: mode **human-only**; provider **in-house**. Reason gi
 
 ## Starts when
 
-The team has a vacancy opened within corporate hiring procedures and candidates for it (`bss:journey/member-hiring`, stages 3 to 5), and is to choose its new member (stage 6, "Selection of the new member by the team").
+The team has a vacancy opened within corporate hiring procedures and candidates for it (`bss:journey/member-hiring`, stages 3 to 5), and is to choose its new member (stage 6, "Selection of the new member by the team"). Candidates reach the team through application intake, and the applicant record starts at the first application, for every open role of the team; screening is added only when the team asks (steward survey, Team Management 1, 7 December 2026).
+
+The team interviews the candidates and selects by consensus. A member who screened the candidates takes part in the interviews and the selection as an ordinary member (steward survey, Team Management 3, 7 December 2026).
 
 ## Ends when
 
@@ -53,6 +57,8 @@ The candidate the team reached consensus on is recorded as the team's selection 
 Settled by a recorded decision:
 
 - **Preliminary screening never decides, and never includes a background check.** Screening is "at a team's request; the team makes the hiring decision" (domain map, Candidate screening support). A background check is carried out only in the Management Team's Human Resources domain, after the team has selected (domain map, Decisions from review, 4 December 2026).
+- **The member who screened takes part as an ordinary member.** Where a member of the team screened the candidates in Candidate screening support, that member interviews and takes part in the selection like any other member; the screening stays advisory and the choice is the whole team's (steward survey, Team Management 3).
+- **Only the team hands its selected hire over.** The selection passes to Hiring under corporate procedures, in which the team alone hands the selected person over; Candidate screening support does not hand over from the applicant record (steward survey, Team Management 3).
 - **Selection does not offer or employ.** The Management Team makes the offer, in Talent acquisition, on the team's selection, and approves the hire against published conditions of employment only (Management domain map, Decisions from review, 4 December 2026).
 
 - **The team does not reach consensus on any candidate.** Nobody is selected. The matter goes first to Business Support's consensus facilitation, then, if still unresolved, by escalation to the Management Team (Governance), the same route as a Product Team's. The outcome is not the team's selection: it only returns the matter to the team, as direction, and the team must then reach consensus on a candidate itself before anything passes to the hand-over (decisions of 5 December 2026, Management domain map, Decisions from review; [Consensus decision-making](consensus-decision-making.md), Exceptions). Parked, not decided: that Business Support would be facilitating its own disagreement on a candidate.
@@ -60,7 +66,6 @@ Settled by a recorded decision:
 Not settled; each is an open question:
 
 - A member of the team has a personal stake in a candidate.
-- The candidates were screened by a member of the same team (see Open questions, 2).
 - The member comes by transfer from the Technical Team (`tech:journey/transfer-to-business-support`), which does not use this capability.
 
 ## Rules it depends on

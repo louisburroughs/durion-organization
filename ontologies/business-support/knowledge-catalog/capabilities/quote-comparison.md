@@ -14,6 +14,9 @@ sources:
   - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   - bss:catalog/contract/purchase-requirements-definition
   - bss:catalog/contract/vendor-selection-guidance
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
 ---
 
 # Quote comparison
@@ -60,14 +63,17 @@ Settled by a recorded source:
 - **The capability is asked to obtain quotes from vendors.** It does not: the request to vendors is sent only by the team (Purchase requirements definition contract; error `bss.declined.vendor-request-stays-with-team`).
 - **The capability is asked to choose the vendor or the quote.** It does not: "Product Teams place their own orders and manage their own vendors within their limits" (domain map, Scope decisions, "Procurement").
 - **The team sets the comparison aside, or chooses on a ground the comparison does not show.** The choice is the team's and stands as the team decides (rule below).
+- **What "like-for-like" rests on.** The comparison is built on the team's purchase requirements and a short fixed set of elements (decisions-steward-survey.md, Procurement Advisory 1). Which elements make up the fixed set is not yet listed (Open questions, 1).
+- **No quote-comparison template is published.** The comparison is issued anyway: a published template is not a precondition (Procurement Advisory 1).
+- **A quote does not fit.** A quote that cannot be put on the same basis as the others, or that leaves out what the others state, is shown as it is, with its gaps flagged, and the team is advised to query the vendor. It is not left out and no figure is assumed for it (Procurement Advisory 1).
+- **Budget and limits.** The comparison does not show the quotes against the team's budget or the outside-buying limits; that guidance is its own stage, Budget and limit guidance, which comes after the comparison (Procurement Advisory 2).
+- **A comparison already handed over is found wrong.** It is corrected and the team is notified, even after the team has ordered (Procurement Advisory 3). The team's choice stays its own.
 
 Not settled; each is an open question:
 
-- What "like-for-like" rests on: the quote-comparison template is not written, and no source says which elements of a quote are compared (Open questions, 1).
-- A quote that cannot be put on the same basis as the others, or that leaves out something the others state (Open questions, 2).
-- Whether the comparison also shows how each quote stands against the team's budget and the outside-buying limits, or leaves that to Budget and limit guidance (Open questions, 4).
+- Which elements make up the short fixed set compared (Open questions, 1).
 - A request from a team that is not a Product Team (Open questions, 6).
-- What the Sourcing advisor samples afterwards, and what follows when a comparison already handed over is found wrong (Open questions, 5).
+- What the Sourcing advisor samples afterwards, and how often (Open questions, 5).
 - Whether what a vendor's quote contains may be shared beyond the team that received it (Open questions, 7).
 
 ## Rules it depends on

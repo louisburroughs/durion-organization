@@ -5,9 +5,10 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation;
 #          Decisions from review, "Who owns employment termination?"),
 #          ontologies/management/domain-models/context-map.md (Governance to Employment & separation,
-#          original TMLUs for termination cases), mgmt:catalog/contract/collective-separation-measures
+#          original TMLUs for termination cases), mgmt:catalog/contract/collective-separation-measures,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: who within the Management Team decides; the grounds and the steps
+# Not covered, because undecided: who advises when the CEO and the CTO cannot agree; the grounds and the steps
 # that come first; whether a collective case draws on the original TMLU; review or reversal of a
 # decision. No law is stated: the RAG holds no source on ending a person's employment.
 # See Open questions in capabilities/termination-decision.md.
@@ -18,6 +19,25 @@ Feature: Termination decision
     When the Management Team decides that the employment is to be terminated
     Then the decision is recorded as a decision of the Management Team
     And the decision is passed on to be carried out
+
+  Scenario: The CEO and the CTO decide a termination together by consensus
+    Given a termination case about an employee below C-level has been prepared in Employment & separation
+    When the Chief executive officer and the Chief technology officer agree that the employment is to be terminated
+    Then the decision is recorded as the decision of both
+    And the decision is passed on to be carried out
+
+  Scenario: Without agreement between the CEO and the CTO no termination is decided
+    Given a termination case has been put to the Chief executive officer and the Chief technology officer
+    When they cannot agree
+    Then they seek advice
+    And neither of them decides alone
+    And no termination decision is recorded until they agree
+
+  Scenario: A C-level executive's termination goes to the board
+    Given a termination case is about a C-level executive
+    When the case is put for decision
+    Then it goes to the board
+    And Employment & separation carries out what the board decides for its employment effects
 
   Scenario: A team's removal of a member is not a termination decision
     Given a team has removed a member from the team
