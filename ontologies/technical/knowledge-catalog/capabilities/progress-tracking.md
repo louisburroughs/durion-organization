@@ -99,11 +99,11 @@ The evidence of what a member has delivered against the work matched to the memb
 ## Open questions
 
 1. **From which work systems may status be gathered, and what may an AI agent read there?** The graph says "work systems"; none is named, and no source says what may be read about a member's work.
-2. **May tracking point the TMLU steward to matched work that is not delivered**, or does it only give evidence when asked? The journey's trigger says a member or the team finds the shortfall; whether an unattended agent may draw attention to a possible one is not recorded. The same gap is in TMLU review (its open question 6: "no rule says when a review becomes a shortfall").
-3. **What follows when the Work coordinator's review afterwards finds recorded status wrong**, and whether evidence already given to a TMLU review is corrected.
+2. *Closed (Team Management 12, 7 December 2026):* evidence only on request, after a member or the team raises a shortfall.
+3. **What follows when the Work coordinator's review afterwards finds recorded status wrong.** For evidence already given to a TMLU review, settled: the TMLU review is reopened and the member told (Team Management 12). How the progress record itself is corrected, and whether the members are told, is not recorded.
 4. **Do the members see who delivered what?** "Making it visible to its members" (graph) does not say whether the progress names members. The Team risk reporting contract takes the progress of the team's work as not personal data; the shortfall journey needs it per member.
 5. **What counts as delivered**, and against what period, is not recorded; the TMLU review interval is set by Management's TMLU procedures and is not stated.
 6. **Whether any law on monitoring employees' work applies** to gathering status from work systems: US federal and the states involved (not listed), then Canada by province. The RAG holds no source.
 7. **Whether "the team tracks its own work's progress" becomes a catalog rule**, and in which team's catalog.
 8. **Where the progress and the evidence are recorded, and for how long.**
-9. **Role question, parked:** who holds the Work coordinator role, and whether the TMLU steward may read a member's evidence, are role questions for the Management domain map's open questions.
+9. **Role question, parked:** who holds the Work coordinator role, which role supplies the evidence (Team Management 12 leaves it parked), and whether the TMLU steward may read a member's evidence, are role questions for the Management domain map's open questions (open question 7).

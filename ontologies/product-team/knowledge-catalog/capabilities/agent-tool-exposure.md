@@ -16,6 +16,9 @@ sources:
   - pt:catalog/contract/contract-definition
   - pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
   - pt:catalog/contract/production-ai-agent-oversight
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 9)
 ---
 
 # Agent tool exposure

@@ -52,7 +52,7 @@ No input or output is personal data. Whether a sandbox holds personal data at al
 2. For keeping a sandbox up: the sandbox is in use (`tech:journey/sandbox-lifecycle`, stage 5; scenario "A sandbox in use is kept usable and current, and the Sandbox steward reviews it afterwards", Given).
 3. For retiring a sandbox: the sandbox is no longer needed; in this journey, the Technical Team has agreed to retire the tooling and it has been withdrawn from the register (stages 2 and 3; scenario "The sandboxes kept for retired agent tooling are retired", Given). Open: how the notice arrives (entry, open question 3).
 4. For disposing of a record the sandbox holds: the retention schedule publishes a period for its kind, the period has passed, and no legal hold covers the record (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, point 2; scenarios "A record under a legal hold is not disposed of when its sandbox is retired" and "A record is kept until the published retention period for its kind has passed"). Not yet true: no period is published.
-5. The limits of unattended upkeep are set (graph mode reason, "within set limits"). Not yet true (entry, open question 2).
+5. The limits of unattended upkeep have been agreed by the Technical Team's consensus on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite (graph mode reason, "within set limits"; steward survey decision, Experimentation & Innovation 1). Not yet true: the limits are not yet agreed (entry, open question 2).
 
 ## Guarantees
 
@@ -62,8 +62,10 @@ No input or output is personal data. Whether a sandbox holds personal data at al
 4. A record covered by a legal hold is not disposed of while the hold applies ("A record under a legal hold is not disposed of when its sandbox is retired").
 5. A record is not disposed of before the published retention period for its kind has passed ("A record is kept until the published retention period for its kind has passed").
 6. Where no period is published for a kind of record a sandbox holds, nothing is disposed of on an assumed period (`bss:catalog/contract/retention-schedule-management`, Error behaviour, "the holder disposes of nothing on an assumed period"; no scenario of this specification states it).
+7. When a sandbox is retired, records still to be kept are moved to a Technical Team record store under Records management & retention's rules before the sandbox is reported as retired; nothing still to be kept is lost with the sandbox ("Records still to be kept move to a Technical Team record store when their sandbox is retired"; steward survey decision, Experimentation & Innovation 1).
+8. Nothing is updated or retired with no person present outside the limits the Technical Team has agreed, and a person reviews the unattended work afterwards ("Unattended upkeep stays inside the limits the Technical Team agreed"; same decision).
 
-Not promised, because nothing recorded supports it: that a sandbox holding records still to be kept is fully retired (entry, open question 1); how often a sandbox is updated or what "current" means (entry, open question 7); that retirement waits for migration help to adopters to end (entry, open question 6); that Records management & retention learns what was disposed of.
+Not promised, because nothing recorded supports it: which Technical Team subdomain keeps the record store (entry, open question 1); how often a sandbox is updated or what "current" means (entry, open question 7); that retirement waits for migration help to adopters to end (entry, open question 6); that Records management & retention learns what was disposed of.
 
 ## Error behaviour
 
@@ -79,8 +81,8 @@ Codes marked new are reported in the run notes for `errors.md`.
 | A record the sandbox holds is covered by a legal hold | `bss.declined.records-under-legal-hold` (existing) | The record is not disposed of (guarantee 4) | Waits for Records management & retention to lift the hold |
 | The published period for a record has not yet passed | `bss.not-ready.retention-period-not-passed` (existing) | The record is not disposed of (guarantee 5) | Waits |
 | No period is published for a kind of record the sandbox holds | `tech.undecided.sandbox-record-retention-period` (new) | The record is kept; nothing is disposed of on an assumed period (guarantee 6) | Stops and raises the open question with Records management & retention (entry, open questions 4 and 5) |
-| A sandbox to be retired still holds records that must be kept, and no rule says where they are kept | `tech.undecided.sandbox-records-on-retirement` (new) | The records are kept; the sandbox is not reported as fully retired | Stops and raises the open question (entry, open question 1) |
-| Upkeep is to run unattended and no limits are set for it | `tech.undecided.sandbox-upkeep-limits-not-set` (new) | Nothing is updated or retired with no person present | Stops and raises the open question (entry, open question 2) |
+| A sandbox to be retired still holds records that must be kept, and the Technical Team record store they move to is not named | `tech.undecided.sandbox-records-on-retirement` | The records are kept; the sandbox is not reported as retired until they have moved (guarantee 7) | Raises the open question of which subdomain keeps the store (entry, open question 1). Where the records go is decided; only the store is open |
+| Upkeep is to run unattended and the Technical Team has not yet agreed the limits | `tech.undecided.sandbox-upkeep-limits-not-set` | Nothing is updated or retired with no person present (guarantee 8) | Tools-development sandboxes proposes the limits and the team agrees them by consensus (entry, open question 2) |
 
 ## Rules enforced
 

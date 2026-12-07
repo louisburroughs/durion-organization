@@ -81,9 +81,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether a screening result is a condition of agreeing terms, of signing, or of activating a subscription. The graph says "before terms are agreed" and its mode reason says terms are blocked until cleared; no domain map or decision says so (the same question as Customer terms negotiation's open question 3).
-2. What the team does on an adverse result, who decides, and what the prospect is told.
-3. The link that carries the referral: the Management context map has "Product Teams | Compliance | Trade-compliance programme and screening out; each product's classification back"; the Product Team context map lands that row in Product engineering, not in Sales & customer contracts. No row carries a prospect's details from Sales & customer contracts to Compliance or a result back.
-4. Whether self-service sign-ups are screened inside the sign-up or billing flow (journey gap, *Self-service sign-up*, stage 2), and whether existing customers are screened again.
+1. Settled (steward survey, Go-to-Market 2): a screening result is a condition of signing and of activating a subscription, not of agreeing terms. The graph's description ("before terms are agreed") and mode reason still state the old reading.
+2. Settled in part (steward survey, Go-to-Market 2): a blocked result binds and the opportunity is closed. What the prospect is told is not recorded.
+3. The link that carries the referral: by decision Sales & customer contracts receives the result, so the trade-compliance row moves to Sales & customer contracts; the Product Team context map still lands it in Product engineering.
+4. Settled in part (steward survey, Go-to-Market 2): self-service sign-ups are screened and are not billed until the result is clear. Whether the screening runs inside the sign-up or billing flow, and whether existing customers are screened again, are not recorded.
 5. Which details of a prospect are passed, and what US federal law (and the law of the states involved, which are not listed), then Canadian law, requires. Not in the Product Team's sources; no rule is stated.
 6. A prospect's details can name a person. No privacy requirement for sales is published to this subdomain.

@@ -40,6 +40,7 @@ Promises the rest of Local innovation that a discovery made in the team is held 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The innovation | An innovation discovered in the team, in the team's own terms, held in Local innovation (glossary, "Innovation") | Local innovation (same subdomain): Local innovation trials, Innovation sharing, New product idea referral | no, as *Proposed* (open question 2) |
+| The harvest | At a retirement: the innovations held and the reusable knowledge (the ontology, lessons), gathered for Innovation sharing before records are disposed of and the product is switched off | Local innovation (same subdomain): Innovation sharing (Product Evolution 10) | no, as *Proposed* |
 
 No input or output is personal data as the sources describe them. That a record names no person and no customer is *Proposed* and has not been reviewed by Data Management & Security.
 
@@ -53,6 +54,7 @@ No input or output is personal data as the sources describe them. That a record 
 2. Recording does not wait for a person; the Innovation liaison can review each record afterwards ("Recording does not wait for the Innovation liaison's review"; graph mode, AI-autonomous, and its reason).
 3. Capture hands nothing to the Technical Team and passes nothing on as a new product idea ("Capturing an innovation shares and passes on nothing"; `pt:catalog/contract/innovation-sharing`, guarantee 2; `pt:catalog/contract/new-product-idea-referral`, guarantee 2).
 4. Capture records and assigns no intellectual property ("Capturing an innovation assigns no intellectual property"; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, points 3 and 4).
+5. At a retirement, capture gathers the innovations held and the product's reusable knowledge (its ontology, lessons) for Innovation sharing, before records are disposed of and the product is switched off ("At a retirement, capture gathers innovations and reusable knowledge"; Product Evolution 10).
 
 It promises nothing about whether the innovation is trialled, shared or referred, nor about telling Intellectual property support (open question 3).
 

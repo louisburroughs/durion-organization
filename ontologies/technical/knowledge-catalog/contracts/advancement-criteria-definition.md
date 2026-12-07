@@ -35,7 +35,8 @@ Promises members, the Readiness review and the teams that select Technical Team 
 | The technical skills framework | The technical skills and levels, as approved | Onboarding & capability assessment (Technical skills framework; Capability assessor role) | no | always, to draft (precondition 1) |
 | Alignment with the skills framework | How the criteria bear on the skill levels | Capability assessor (role) | no | when a draft is made or checked |
 | Why criteria are needed or must change | The first need for criteria, or a change in the skills framework, the role frameworks or reporting | Talent pathway steward (role); Onboarding & capability assessment; Talent retention and Talent acquisition (Management Team). Open: no context-map row carries a change in the role frameworks or reporting back into this subdomain (entry, open question 2) | no | when a draft is started |
-| What selecting teams look for | Views of Product Teams and Business Support on what they look for in a member | Membership & hiring (Product Team; Business Support). Open: no capability or context-map row carries it (entry, open question 4) | no | open |
+| What selecting teams look for | Views of Product Teams and Business Support on what they look for in a member, invited inside this capability (Talent Development 1) | Membership & hiring (Product Team; Business Support). Open: no context-map row carries the invitation or the views yet | no | the invitation always, before the team's agreement (precondition 5); the views when given |
+| The published role and pay framework | The roles and base pay the Management Team has published, read before publication; a check, not an approval (Talent Development 2) | Talent acquisition (Management Team; `mgmt:capability/role-and-pay-frameworks`). Open: no context-map row carries it into this subdomain | no | always, to publish (precondition 6) |
 | The team's agreement on the draft | The Technical Team's consensus decision on the drafted criteria, as recorded | Consensus decisions & escalation (Consensus decision-making; Team decision record keeping) | no | always, to publish (precondition 3) |
 | What is asked about | Which criteria or paths are to be read | Whoever reads the criteria. Open: who may read them (entry, open question 2) | no | when the criteria are read |
 
@@ -55,8 +56,10 @@ No output is about a person.
 
 1. To draft or check: a technical skills framework has been approved (Technical skills framework, guarantee 1; journey stage 1; specification, "Criteria agreed by the team are published").
 2. To publish: criteria and paths have been drafted (specification, "Criteria agreed by the team are published").
-3. To publish: the Technical Team has agreed the drafted criteria by consensus (journey stage 4, candidate; Consensus decision-making; `pt:catalog/invariant/consensus-not-voting`, point 1; specification, "A draft the team has not agreed is not published"). Open: whether the Management Team must also approve them (entry, open question 1).
+3. To publish: the Technical Team has agreed the drafted criteria by consensus (journey stage 4, candidate; Consensus decision-making; `pt:catalog/invariant/consensus-not-voting`, point 1; specification, "A draft the team has not agreed is not published"). The Management Team does not approve them (Technical steward survey, Talent Development 1).
 4. To read: criteria have been published (guarantee 1 makes it true).
+5. To publish: the views of Product Teams and the Business Support Team were invited before the team's agreement (Talent Development 1; specification, "Views of selecting teams are invited before the team agrees").
+6. To publish: the Management Team's role and pay framework has been published and read (Talent Development 2; specification, "Criteria are not published before the role and pay framework is published"). Drafting does not wait for it.
 
 ## Guarantees
 
@@ -64,6 +67,7 @@ No output is about a person.
 2. The published criteria are the criteria a readiness review is judged against ("Criteria agreed by the team are published"; Readiness review contract, precondition 1).
 3. The criteria name no person, judge nobody's readiness, decide no advancement and no transfer, and require no Product Team or Business Support Team to select a member ("Criteria decide no transfer"; `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`, points 1 and 2).
 4. The criteria determine no role and no base pay rate: the Management Team determines both ("Criteria set no role and no base pay"; `mgmt:catalog/policy/published-roles-and-base-pay`, point 1).
+5. The published criteria are the Technical Team's own, agreed by consensus after the selecting teams' views were invited; no Management Team approval is sought, and the views given decide nothing ("Criteria agreed by the team are published"; "Views of selecting teams are invited before the team agrees"; Talent Development 1).
 
 ## Error behaviour
 

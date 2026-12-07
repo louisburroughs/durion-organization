@@ -47,10 +47,11 @@ Promises the Management Team that, when many people leave at once, the measure i
 
 ## Preconditions
 
-1. A cause is recorded: a workforce plan the Management Team has agreed that calls for the measure (`mgmt:capability/workforce-planning`), or a signal from Product portfolio management or Strategy ("A collective measure is planned from a recorded cause").
+1. A cause is recorded and sized in aggregate by workforce planning: a workforce plan the Management Team has agreed that calls for the measure (`mgmt:capability/workforce-planning`), or a signal from Product portfolio management or Strategy, which goes to workforce planning first ("A collective measure is planned from a recorded cause"; "The signal of a measure is sized in aggregate in workforce planning first"; steward survey Human Resources 3).
 2. For the notices and consultation to be determined: the employment record states where each affected person works (`mgmt:capability/employee-record-keeping`, guarantee 1; "Notice and consultation obligations are taken for each place an affected person works").
 3. For the notices and consultation to be determined: Compliance has published the notice and reporting obligations for each of those places (same scenario).
-4. For the people affected to be passed on for the termination decision: the notices and consultation that apply are done (same scenario; rests on the order of `mgmt:journey/collective-separation`, a candidate journey).
+4. For the people affected to be passed on for the termination decision: the advance notice, and the other notices and consultation that apply, are done (same scenario; "Advance notice is a condition of the separations"; steward survey Human Resources 3).
+5. For the people affected to be named: teams have had the chance to offer them other places ("The people affected are named only after teams may offer them other places"; steward survey Human Resources 3).
 
 ## Guarantees
 
@@ -59,8 +60,10 @@ Promises the Management Team that, when many people leave at once, the measure i
 3. No place of work is assumed for anyone, and the pay benchmark is never used as the place of work ("A place of work is never assumed").
 4. The notices and consultation that apply are done before the people affected are passed on to be separated ("Notice and consultation obligations are taken for each place an affected person works").
 5. The measure itself ends nobody's employment: each termination is a termination decision of the Management Team, and no team decides that a member's employment ends ("A collective measure does not itself end anyone's employment").
-6. The settlement of final pay and benefits is passed to Payroll & benefits; the measure itself pays nothing ("Final pay and benefits for the people affected are settled in Payroll & benefits").
+6. The measure pays nothing and hands nobody to Payroll & benefits: offboarding hands over each person's final pay ("The measure hands nobody to Payroll & benefits"; steward survey Human Resources 2).
 7. Who is affected stays inside Human Resources; the plan of the measure and what the company is told name no person (entry, Rules it depends on; no scenario).
+8. Nobody is named as affected before teams have had the chance to offer places; the measure decides no team's membership ("The people affected are named only after teams may offer them other places").
+9. Everyone the measure separates is offered outplacement ("Everyone the measure separates is offered outplacement"; steward survey Human Resources 4).
 
 ## Error behaviour
 
@@ -73,7 +76,7 @@ Promises the Management Team that, when many people leave at once, the measure i
 | A termination is asked of the measure itself, or of a team | `mgmt.not-permitted.termination-not-decided-in-measure` | Nobody's employment is ended by the measure (guarantee 5) | Takes each case to the termination decision |
 | Whether the number of people leaving counts as "many at once" is asked | `mgmt.undecided.collective-measure-threshold` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
 | How who is affected is determined, or by which criteria, is asked | `mgmt.undecided.affected-people-criteria` | Nobody is recorded as affected on an assumed criterion | Stops and raises the open question (entry, open question 3) |
-| Redeployment into other teams is asked for before separation, or a transfer of people to a buyer | `mgmt.undecided.redeployment-before-separation` | No team's membership is decided by the measure | Stops and raises the open question (entry, open question 4) |
+| A transfer of people to a buyer is asked for, or how long teams have to offer places | `mgmt.undecided.redeployment-before-separation` | No team's membership is decided by the measure (guarantee 8) | Stops and raises the open question (entry, Exceptions) |
 | With whom consultation is held, or who gives a notice outside the company, is asked | `mgmt.undecided.consultation-and-notice-parties` | Nothing is assumed | Stops and raises the open question (entry, open questions 6 and 8) |
 
 ## Rules enforced

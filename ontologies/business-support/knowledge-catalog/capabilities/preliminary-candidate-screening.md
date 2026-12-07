@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/preliminary-candidate-screening]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, mgmt:rag/research-note-background-checks]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, mgmt:rag/research-note-background-checks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1 and 2)]
 ---
 
 # Preliminary candidate screening
@@ -34,11 +34,11 @@ For the hand-over, also from the graph: "AI writes the reasons each candidate pa
 
 ## Starts when
 
-A team with an open role asks Business Support to screen candidates for it. Applications from candidates and shortlists from recruiting partners come into Candidate screening support (context map, section 3).
+A team with an open role asks Business Support to screen candidates for it. The request goes straight to Candidate screening support, not through Service request intake (decided 7 December 2026, steward survey People Enablement 1). Applications from candidates and shortlists from recruiting partners come into Candidate screening support (context map, section 3).
 
 ## Ends when
 
-The result of the filtering has been handed back to the requesting team: the team holds the screened candidates, each with the reasons it passed the filter. What the team then decides is outside this capability.
+The result of the filtering has been handed back to the requesting team: the team holds the screened candidates, each with the reasons it passed the filter. What the team then decides is outside this capability. After delivery, Service usage recording records the screening as usage; the service desk holds no candidate data (People Enablement 1). Candidate screening support holds the applicant record during screening and carries out Records management & retention's rules on it (People Enablement 2; [applicant record keeping](applicant-record-keeping.md)).
 
 ## Exceptions
 

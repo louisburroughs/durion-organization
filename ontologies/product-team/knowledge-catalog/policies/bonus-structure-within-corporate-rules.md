@@ -11,6 +11,8 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
 ---
 
 # The team sets its own bonus structure, within corporate rules

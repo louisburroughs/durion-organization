@@ -15,6 +15,9 @@ sources:
   - pt:catalog/capability/innovation-sharing
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 13)
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -60,7 +63,7 @@ Promises the Product Team's members that, at the kaizen and gemba walks Business
 
 ## Error behaviour
 
-Codes with the prefix `pt` are in the Product Team's [`errors.md`](errors.md). All codes below are new with this contract.
+Codes with the prefix `pt` are in the Product Team's [`errors.md`](errors.md). All codes below are new with this contract. The earlier row for `pt.undecided.what-team-shows-at-walk` was removed by the steward survey decision Management 6 (7 December 2026): offering to show an agreed change needs no consensus of its own.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -75,6 +78,8 @@ Codes with the prefix `pt` are in the Product Team's [`errors.md`](errors.md). A
 
 - `pt:catalog/invariant/consensus-not-voting`: precondition 1, guarantees 1 and 3.
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: reaches what the team keeps of the walks; no period is set.
+- `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 7 (steward survey, Management 13).
+- Guarantee 6 rests on the steward survey decision Management 6; no policy states it yet.
 - Domain map, Decisions from review ("Each team improves its own processes ... There is no central quality function"; walks organized in Team & individual coaching): guarantees 2 and 4; no catalog rule entry.
 
 ## Related capabilities
@@ -101,8 +106,8 @@ Edges to capabilities of `bss:journey/kaizen-gemba-walk` only.
 
 ## Open questions
 
-1. Whether the team decides by consensus which agreed changes it shows, or any agreed change may be shown.
-2. What may be shown at a walk when the real work touches customer data, personal data or confidential product material, and which Business Support policy governs it.
+1. Settled; no longer open: any agreed change may be offered to show without a further consensus (guarantee 6; steward survey, Management 6).
+2. What may be shown at a walk when the real work touches customer data, personal data or confidential product material, and which Business Support security or privacy policy governs it. Settled for coaching content: never shown (guarantee 7; steward survey, Management 13).
 3. No cross-domain contract for the walk row; which side writes it.
 4. Whether taking part in a walk is expected of every team or is the team's choice.
 5. Where what the team brings back is kept, and for how long.

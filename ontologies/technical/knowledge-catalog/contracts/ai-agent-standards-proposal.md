@@ -49,7 +49,7 @@ Promises the Management Team's Standards subdomain that every set of proposed AI
 1. For drafted requirements to be approved, declined or read: they exist, awaiting the Standards proposer (scenarios "Requirements the Standards proposer has not approved are not submitted", "Declined requirements are not submitted").
 2. For a submission: the Standards proposer has approved the draft (scenario "Approved AI agent requirements are submitted to Standards"; graph mode reason).
 3. For a revision: the AI standards concerned are approved and published (`mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
-4. For a draft that starts from Agent requirements drafting or from AI & Agent Engineering's knowledge: Open (entry, open questions 1 and 2).
+4. For anything to be proposed: Agent requirements drafting has handed over a finished draft; nothing is drafted here (scenario "AI agent requirements are not drafted here"; steward survey, Architecture & Standards 4 and AI & Agent Engineering 5).
 5. For a submitted proposal to be read: it has been submitted (guarantee 1).
 
 ## Guarantees
@@ -59,6 +59,7 @@ Promises the Management Team's Standards subdomain that every set of proposed AI
 3. Declined requirements are not submitted, and the approved AI standards in force are unchanged ("Declined requirements are not submitted").
 4. Proposed requirements bind no team and stay advice until Standards approves them ("Proposed requirements bind no team and oversee no agent"; Technical domain map, Decisions from review "Who approves technical standards?").
 5. This capability oversees, approves, halts or changes no product's agent; each Product Team owns and oversees its own ("Proposed requirements bind no team and oversee no agent"; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, points 1 and 2).
+6. AI agent requirements reach Standards only through this capability in Technical standards, from a draft finished in Agent requirements drafting, and are decided in Standards' one approval capability ("AI agent requirements reach Standards only through Technical standards"; steward survey, Architecture & Standards 4).
 
 Not promised, because nothing recorded supports it: what the requirements hold (entry, open question 3); that the teams are consulted first (open question 4); that returned requirements are redrafted (open question 6).
 
@@ -75,7 +76,7 @@ New codes are reported in the run notes; the others exist in `contracts/errors.m
 | Proposed requirements are treated as binding or published before Standards approves them | `tech.declined.standard-proposal-binds-no-team` | Nothing binds (guarantee 4) | Waits for Standards' decision |
 | The proposal is asked to oversee, approve, halt or change a product's agent | `tech.declined.agent-oversight-stays-with-product-team` | Nothing changes in any product (guarantee 5) | Takes it to the Product Team that owns the agent |
 | A submitted proposal is asked for and none exists | `tech.not-found.standard-proposal-not-found` | Nothing is returned | Checks which proposal is meant |
-| A draft is to come from Agent requirements drafting or AI & Agent Engineering and the hand-off is not decided | `tech.undecided.agent-requirements-drafting-handoff` | Nothing is drafted or submitted on an assumed route | Stops and raises the open question (entry, open questions 1 and 2) |
+| Requirements are to be proposed and no finished draft has come from Agent requirements drafting | `tech.not-found.standard-proposal-draft-not-found` | Nothing is drafted here and nothing is submitted (precondition 4) | Has the draft finished in Agent requirements drafting |
 | It is needed what the requirements must hold | `tech.undecided.standard-proposal-content-not-defined` | Nothing is submitted on an assumed content | Stops and raises the open question (entry, open question 3) |
 | Requirements are to be submitted and it is needed whether the teams must be consulted first | `tech.undecided.standards-consultation-before-submission` | Nothing is submitted on an assumed rule | Stops and raises the open question (entry, open question 4) |
 | Returned requirements are to be submitted again | `tech.undecided.standard-proposal-resubmission-after-decline` | The returned proposal stays as returned | Stops and raises the open question (entry, open question 6) |

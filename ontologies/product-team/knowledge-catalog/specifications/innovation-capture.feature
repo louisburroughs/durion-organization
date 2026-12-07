@@ -8,7 +8,8 @@
 #          stage 1; "Delivering a product feature", stage 8);
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode, secondary mode and mode reason);
 #          pt:catalog/contract/innovation-sharing (guarantee 2); pt:catalog/contract/new-product-idea-referral (guarantee 2);
-#          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+#          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
 # Not specified because undecided: what follows when the review afterwards finds a record wrong; whether a record may
 #          name the member who made the discovery or hold customer information; whether Intellectual property support
 #          must be told; discoveries made while running the product, or models the team originated, which no

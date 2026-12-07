@@ -125,13 +125,13 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Who may read the view outside Financial Advisory, a team included, is not decided (contract open question 6). Unattended reading is listed because Expense advice (ai-autonomous, candidate) rests on the product results."
+    open_note: "A team receives the view in the message 'team P&L explained', sent by Product results explanation (survey decision, Financial Advisory 3); who else outside Financial Advisory may read it is not decided. Unattended reading is listed because Expense advice (ai-autonomous in the graph, candidate) rests on the product results."
 
 events: []
 
 open_questions:
   - "No event is written: the product results pass inside the Financial Advisory domain, and no cross-domain contract exists for the row 'team books & actuals', which the Management Team would own (contract open question 7)."
-  - "The view cannot be configured until the report definitions, the cost allocation method and the reporting standards have content (contract open questions 2 to 4)."
-  - "Whether the view is built once for each closed period or on each request is not decided (contract open question 1); a builder cannot tell whether the record operation is scheduled or called."
-  - "No operation hands the view to a team: in the graph that is Product results explanation's hand-over, and the Product Team subdomain it arrives in is disputed between the graph and the Product Team context map (contract open question 6)."
+  - "Until the report definitions, the cost allocation method and the reporting standards have content, the view runs on an interim method stated in it and is labelled provisional (survey decision, Financial Advisory 2); what the interim method is has not been written down."
+  - "The record operation is scheduled once for each closed period, not called on request (survey decision, Financial Advisory 1)."
+  - "No operation hands the view to a team: it reaches the team in Product results explanation's message 'team P&L explained', landing in Team budget & P&L (survey decision, Financial Advisory 3)."
   - "Other journeys use this capability (period close, profit participation, pricing advice, portfolio review); those uses are outside this design."

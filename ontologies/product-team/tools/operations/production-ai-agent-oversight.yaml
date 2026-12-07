@@ -75,8 +75,9 @@ operations:
       Use it when the Site reliability engineer has read the draft and
       accepts it.
     when_not_to_use: >-
-      Never called by an AI agent. For a return to service after a halt the
-      approver is not decided.
+      Never called by an AI agent. A halted agent is not restored to full
+      service before its rule is corrected and the corrected tools are
+      released; it may run restricted meanwhile (Product Development 5).
     inputs:
       - fact: "The draft awaiting approval"
         from: "pt:subdomain/sre"
@@ -88,14 +89,20 @@ operations:
         personal_data: false
         required: always
         note: ""
+      - fact: "The corrected rule and the released tools"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: conditional
+        note: "Before a halted agent returns to full service; the correction comes from Catalog stewardship & change control, the release from Release deployment."
     outputs:
       - fact: "The agent's state"
         to: "pt:subdomain/sre"
         personal_data: false
-    preconditions: [1, 4]
-    guarantees: [2, 3, 6]
+    preconditions: [1, 4, 5]
+    guarantees: [2, 3, 6, 8]
     errors:
       - "pt.not-found.agent-control-change-not-found"
+      - "pt.not-ready.agent-correction-not-released"
       - "pt.undecided.agent-return-to-service-approver"
     permission: "pt:permission/production-ai-agent-oversight/approve-agent-control-change"
     callers:
@@ -109,7 +116,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted restriction, restoration, disposal or report."
     open: true
-    open_note: "Contract open question 1: who agrees the agent's return to service after a halt."
+    open_note: "Contract open question 1: which role besides the Site reliability engineer agrees the agent's return to service after a halt. What must be in place first is settled (Product Development 5)."
 
   - id: "pt:operation/production-ai-agent-oversight/decline-agent-control-change"
     purpose: "Decline a drafted restriction, restoration, disposal or report, so that it does not stand."

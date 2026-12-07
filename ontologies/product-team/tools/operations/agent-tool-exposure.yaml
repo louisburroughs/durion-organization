@@ -168,15 +168,14 @@ operations:
     guarantees: [2]
     errors:
       - "pt.declined.exposure-request-not-accepted"
-      - "pt.undecided.exposure-decision-holder"
     permission: "pt:permission/agent-tool-exposure/decline-exposure-request"
     callers:
       roles:
         - "pt:role/contract-and-tool-curator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 2: who decides is open; the member who asked is not a role in a graph."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 1): the team decides by consensus. The member who asked is not a role in a graph, so the output goes to 'open'."
 
   - id: "pt:operation/agent-tool-exposure/request-standards-exception"
     purpose: "Asks Standards for an exception when a wanted exposure falls outside the approved AI standards."
@@ -200,7 +199,6 @@ operations:
     guarantees: [4]
     errors:
       - "pt.not-ready.contract-not-approved"
-      - "pt.undecided.approved-standards-not-written"
     permission: "pt:permission/agent-tool-exposure/request-standards-exception"
     callers:
       roles:
@@ -246,6 +244,6 @@ operations:
     open_note: "Contract open question 6: the Site reliability engineer reads it across a domain boundary no context-map row carries."
 
 open_questions:
-  - "No AI agent standard is approved or written; until one is, every exposure is undecided (contract open question 1)."
-  - "Who decides an exposure (contract open question 2); no approval block is set because the mode is AI-assisted and the decision holder is open."
+  - "No AI agent standard is approved or written; until one is, exposures are provisional after a check against Business Support's security and privacy policies (Product Ontology 9)."
+  - "The team decides an exposure by consensus (Product Ontology 1); no approval block is set because the mode is AI-assisted."
   - "No event is declared: the cross-domain contract to Product engineering does not list the exposure decision among what it exposes (contract open question 5)."

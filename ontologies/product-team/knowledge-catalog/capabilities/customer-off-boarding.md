@@ -61,6 +61,8 @@ Settled by a recorded rule or decision:
 - Every customer of a product is off-boarded for a retirement only once the Management Team has decided the retirement ([retirement rule](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md)).
 - What the signed contract obliges at its end is read from the customer contract register ([register rule](../policies/team-keeps-its-customer-contract-register.md)).
 - Stopping service for non-payment is not off-boarding and is not done by the team: Revenue collection & billing operations stops and resumes service (domain map, Decisions from review, "Who stops and resumes service on non-payment, and who tells the customer?").
+- **Off-boarding is governed directly by Business Support's privacy policy**, not only through the data rules. Leaving reasons that name a contact stay in the off-boarding record; they are passed to Customer feedback & discovery with the contact removed, and the Customer success partner is told that they were held back (Decisions from review, steward survey, Customer Experience 8; needs agreement from `bss-data-management-security`).
+- **A product retirement opens one off-boarding case per customer** here, in Customer success & accounts. Each customer's environment closure is called for and approved per customer, as for a single departure; no approval covers the set (Customer Experience 9; needs agreement from `pt-product-development` and `pt-product-evolution`).
 
 Not settled; each is an open question:
 
@@ -77,7 +79,8 @@ Not settled; each is an open question:
 - [The succession, transfer and retirement of a product are reserved to the Management Team](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md) (Management Team, draft).
 - [The team keeps its own customer contract register, with the service levels promised to each customer](../policies/team-keeps-its-customer-contract-register.md) (draft).
 - [Subscription fees are paid by card on file or prepayment; non-payment stops service, and central billing does the stopping](../policies/subscription-fees-by-card-on-file-or-prepayment.md) (draft).
-- That a person approves each case rests on the graph's candidate mode only; no rule in a catalog states it.
+- [Privacy requirements are published once, for every team, with help to meet them](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): governs off-boarding directly (steward survey, Customer Experience 8). The graph has no `governed_by` edge for it yet.
+- That a person approves each case rests on the graph's candidate mode only; no rule in a catalog states it. For a retirement, the per-customer approval rests on the steward survey (Customer Experience 9).
 
 ## Used by
 
@@ -105,7 +108,7 @@ Not settled; each is an open question:
 4. What is returned to the customer, in what form and by when, what is kept and what is deleted, with what evidence; and what notice or period of access a departing customer is owed. Any law on it (US federal and the customers' states, which are not listed; then Canada, federal and provincial) is not in the RAG, and no legal point is stated here.
 5. Whether customer user accounts inside a product fall under Identity & access management (Business Support Team) or the Product Team alone (gap in `bss:journey/subscription-end-data-disposition`, stage 5).
 6. How deletion reaches backups (gap in *Closing a departing customer's environment*, stage 5).
-7. Which steps of a retirement are done here and which in Product retirement execution, whose description also names notice, data return or deletion and the ending of contracts (that contract's open question 2).
+7. Which steps of a retirement are done here and which in Product retirement execution, whose description also names notice, data return or deletion and the ending of contracts (that contract's open question 2). Partly settled (steward survey, Customer Experience 9): the retirement opens one off-boarding case per customer here, and each environment closure is called for and approved per customer; what else Product retirement execution does for customers is still open.
 8. Whether the customer's contract needs a prepared notice or termination outside a retirement: Contract ending and transfer support (Business Support Team) is described for a retirement, sale or spin-off only, yet *Off-boarding a customer*, stage 1, uses it for every ending.
 9. What follows when a customer withdraws its cancellation, does not answer on data return, or is due a service credit or refund at the ending.
-10. Whether the approval of a case is one approval or one for each irreversible step, and who approves the cases of a retirement (the Customer success partner for each, or the Retirement coordinator for all).
+10. Whether the approval of a case is one approval or one for each irreversible step. Who approves the cases of a retirement is settled (Customer Experience 9): each case is approved per customer, as for a single departure, not by one approval for all.

@@ -16,6 +16,10 @@ sources:
   - guidelines/product-ontology/05-contracts-and-tools.md (Generate the human and machine interfaces; Keep the MCP catalog in sync; Established. Language independence; Proposed)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/mcp-specification-tracking
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
 ---
 
 # MCP tool catalog generation
@@ -52,7 +56,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, with **determinis
 
 ## Ends when
 
-The MCP generator maintainer has approved a generator version's release and it is available to Product Teams on the "MCP generators" link; or has declined it, and it is not released. In this journey the capability's part ends when the team has a released version to run; generating, owning and exposing its catalog are the team's (stage 20).
+The generator version has passed the test of its permission mapping against the approved standard's rules, the MCP generator maintainer has approved its release, it is entered in the one register in Reusable frameworks & components, and it is available to Product Teams on the "MCP generators" link; or the test failed or the maintainer declined it, and it is not released (decisions-steward-survey, AI & Agent Engineering 1, 3 and 8). In this journey the capability's part ends when the team has a released version to run; generating, owning and exposing its catalog are the team's (stage 20).
 
 ## Exceptions
 

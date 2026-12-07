@@ -28,11 +28,12 @@ Candidates from the graph; none is agreed.
 
 Candidate, from the graph: **AI-autonomous**, with a secondary mode **AI-assisted**; **in-house**. "Checking remaining steps against the published escalation path suits AI; a deadlocked team may still want a person to talk it through."
 
-No escalation path is published. The operating model lists the "escalation procedure" and the "criteria for persistent deadlock" under "To define" (open question 1). Until one exists, the only steps the guidance can check are those the sources name:
+The route is decided for every matter: a matter a team cannot settle by consensus goes first to consensus facilitation (Consensus facilitation & escalation support), then to escalation to Governance (steward survey, Coaching & Advice 1, which extends the hiring route of 5 December 2026 to every matter). Other earlier steps are information only:
 
-- direct discussion, renegotiation and conflict coaching (domain map, Consensus facilitation & escalation support; Decisions from review, "What is shared on escalation?");
-- consensus facilitation before escalation, for a collective issue that conflict coaching could not settle (context map, section 1, "Conflict coaching & advice | Consensus facilitation & escalation support | unresolved collective issues");
-- for a hiring decision, consensus facilitation first, then escalation to the Management Team (Governance) (domain map, Decisions from review, 5 December 2026).
+- direct discussion, renegotiation and conflict coaching (domain map, Consensus facilitation & escalation support; Decisions from review, "What is shared on escalation?"); information only;
+- consensus facilitation before escalation, for every matter (steward survey, Coaching & Advice 1).
+
+The escalation procedure itself and the "criteria for persistent deadlock" are still "To define" in the operating model (open question 1).
 
 ## Starts when
 
@@ -48,8 +49,8 @@ The team knows which of the named steps remain (journey outcome: "knows it is de
 
 - The team does not ask: no guidance is given, and nothing waits for it. Guidance is a service, never a condition of an escalation (context map, design principle 2).
 - The guidance is asked to decide whether the team escalates, or to escalate for it: declined. Escalating is the team's own act (`pt:capability/deadlock-escalation` and its counterparts in the other teams; not written yet).
-- The matter is a hiring decision and no facilitated discussion has taken place: consensus facilitation is named as a remaining step, because that order is decided (Decisions from review, 5 December 2026). Naming it is information; the guidance blocks nothing.
-- The sources name no step for the kind of matter: the guidance says so and invents none (open question 1).
+- No facilitated discussion of the matter has taken place: consensus facilitation is named as the step that remains before escalation to Governance, for any matter, because that route is decided (steward survey, Coaching & Advice 1). Naming it is information; the guidance blocks nothing and is never itself a condition.
+- Direct discussion, renegotiation or conflict coaching has not taken place: the guidance may name it, as information only; none is required (same decision).
 - The team wants a person to talk it through: the Consensus facilitator takes it up (graph, secondary mode). What the person then does beyond the same check is not recorded (open question 5).
 - Somebody asks what was said in conflict coaching or in a facilitated discussion: not permitted (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`). The guidance deals in which steps, never in what was said.
 - Whether a step was taken is known only from an engagement of some of the team's members (for example conflict coaching between two of them): whether that fact may be told to the whole team before any escalation is Open (open question 2).

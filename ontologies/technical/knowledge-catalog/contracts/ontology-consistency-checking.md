@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/06-quality.md
   - guidelines/product-ontology/README.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 9 and 12)
 ---
 
 # Ontology consistency checking: capability contract
@@ -45,7 +46,7 @@ Promises every Product Team tooling it runs itself to check its own ontology for
 | A release of the consistency checks | The checks, with what each tests, for a team to run itself | Catalog stewardship & change control, Product Team (cross-domain contract); Pipeline ontology checks, same subdomain, for pipelines | no |
 | The consistency report | The findings made by rule (broken references, schema faults) and the contradiction flags an AI agent raised, each with where it is | Catalog steward (`pt:role/catalog-steward`); held by the Product Team that ran the check | no |
 
-No output goes to the Technical Team: whether a team's results reach it is open (entry, open question 3).
+No output goes to the Technical Team unless the team chooses to share its report, on "ontology validation tooling" (Knowledge Engineering 9; guarantee 7).
 
 ## Preconditions
 
@@ -54,6 +55,7 @@ No output goes to the Technical Team: whether a team's results reach it is open 
 3. For a release to be made available: the checks test the quality criteria from Ontology engineering methods (Technical context map, section 1, "Quality checks test what the method requires"). Open: no criteria are written; until they are, a check of something no criterion covers stops on `tech.undecided.consistency-criteria-not-defined` (entry, open question 1).
 4. For a schema fault in a product graph to be found: the node and edge types of product graphs are agreed. Open (entry, open question 5).
 5. For a release to be made available: the checks have been validated on more than one ontology (`tech:journey/ontology-quality-tool-release`, stage 3, "Validation on more than one ontology", candidate; as for coverage tooling, `tech:catalog/contract/ontology-coverage-measurement`, precondition 4).
+6. For the check after a product's technology transfer: the transfer has been released (Knowledge Engineering 12).
 
 ## Guarantees
 
@@ -63,8 +65,10 @@ No output goes to the Technical Team: whether a team's results reach it is open 
 4. The report approves, stops and requires nothing of the team; what is corrected, and when, is decided in the team's own catalog change control ("A consistency report approves, stops and requires nothing of the team"; context-map design rules; Technical context map, section 2, open host service).
 5. The checks are tooling the Product Team runs on its own ontology, by its own choice; the Technical Team runs nothing in production and holds no copy of a team's ontology ("The consistency checks are tooling the Product Team runs itself"; guide 6; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 to 3; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 6. No rule is shown as right because the report holds no finding or flag for it ("A consistent rule is not shown as a right rule"; Technical domain map, Decisions from review on the rule correctness method).
+7. A team's report reaches the Technical Team only when the team chooses to share it, on "ontology validation tooling" ("Results reach the Technical Team only when the team shares them"; Knowledge Engineering 9). A failed check is a finding the team weighs, and a non-conformance only where an approved standard requires the check (Knowledge Engineering 2).
+8. After a product's technology transfer, the check runs together with coverage measurement, once the transfer has been released ("After a transfer the check runs with coverage once the transfer is released"; Knowledge Engineering 12).
 
-Not promised, because nothing recorded supports it: that a consistent ontology after a transfer is the ontology "intact" (entry, open question 2); that any result reaches the Technical Team (open question 3); any order or severity of findings; that an AI agent flags every contradiction.
+Not promised, because nothing recorded supports it: that a consistent ontology after a transfer is the ontology "intact" (entry, open question 2); that any result reaches Technology portability & migration methods (open question 3); any order or severity of findings; that an AI agent flags every contradiction.
 
 ## Error behaviour
 

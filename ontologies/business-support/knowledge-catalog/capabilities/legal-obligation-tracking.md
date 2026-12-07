@@ -92,4 +92,4 @@ The repository does not record which laws bind Durion. The RAG's research notes 
 5. Whether "Obligations arising from signed contracts" (the Contract counsel's contribution) belong in the same view as obligations from law, and whether the register holds them.
 6. What the Regulatory advisor's approval of a change covers, what happens when the service cannot deliver, and whether any time limit applies.
 7. How this capability relates to the Management Team's `mgmt:capability/obligations-register-publication`, which "identifies" obligations: two capabilities claim identification (raised by `mgmt-risk-compliance`; see the review notes of `bss:journey/framework-or-law-change-realignment`).
-8. Whether the view is kept, where, and in what form (the form of the published language for an obligation is itself open in the Management context map).
+8. *Closed by Legal 14:* no view is kept here. What record of the assessments passed to Compliance is kept stays open.

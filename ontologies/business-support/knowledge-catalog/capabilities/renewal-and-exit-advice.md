@@ -15,6 +15,8 @@ sources:
   - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   - bss:catalog/contract/contract-obligation-advice
   - pt:catalog/contract/team-vendor-management
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)
 ---
 
 # Renewal and exit advice

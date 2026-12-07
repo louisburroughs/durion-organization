@@ -61,6 +61,7 @@ Promises a team that asks for it advice on whether and how to renew, renegotiate
 4. It gives no notice, drafts and negotiates no terms, signs and ends no contract, and charges the team nothing for the advice. Same scenario; domain map, Legal (Contract support) and scope decisions "Procurement" and "Funding".
 5. Where the team decides otherwise than the advice suggests, the relationship is renewed, renegotiated or ended as the team decided. Scenario: "The team decides otherwise than the advice suggests and its decision stands".
 6. It gives no reading of what the signed contract obliges; that is contract obligation advice, in Contract support. Scenario: "The advice gives no reading of what the signed contract obliges".
+7. Where the team has stated a notice date and the advice is not approved before it, the team is warned, before the date passes, that the advice is not ready; unapproved advice is not released, and the decision and any notice stay the team's. Scenario: "The team is warned before its notice date that the advice is not ready"; decisions-steward-survey.md, Procurement Advisory 3. How long before the date the warning goes is not recorded.
 
 ## Error behaviour
 
@@ -69,7 +70,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team has not stated which vendor relationship it is or what brings it up for decision (precondition 2) | `bss.not-ready.vendor-relationship-up-for-decision-not-stated` | Nothing is prepared; nothing is decided for the team | States both, then asks again |
-| Advice is looked for and the Vendor relationship advisor has approved none (precondition 3) | `bss.not-ready.renewal-and-exit-advice-not-approved` | Nothing has been given to the team (guarantee 2) | Waits; asks the Vendor relationship advisor |
+| Advice is looked for and the Vendor relationship advisor has approved none (precondition 3) | `bss.not-ready.renewal-and-exit-advice-not-approved` | Nothing has been given to the team (guarantee 2); before a stated notice date the team is warned that the advice is not ready (guarantee 7) | Waits, or decides without the advice before its notice date; asks the Vendor relationship advisor |
 | The Vendor relationship advisor does not accept the prepared advice | `bss.declined.renewal-and-exit-advice-not-accepted` | The advice does not stand and is not given. Open: what happens beyond preparing it again (Open question 7) | The advice is prepared again |
 | The capability is asked to decide, or to approve or refuse the team's decision | `bss.declined.renewal-decision-stays-with-team` | Nothing is decided, approved or refused (guarantees 3 and 5) | The team decides, within its limits |
 | The capability is asked to give notice, or to draft, negotiate or sign renewal or termination terms | `bss.not-permitted.renewal-terms-and-notice-handled-elsewhere` | No notice is given and nothing is drafted, negotiated or signed (guarantee 4) | The team takes its decision to Contract support with its own contract request |
@@ -121,3 +122,4 @@ Questions 1, 5 and 6 are for the steward (the answer would change a stage or a s
 8. Which teams may ask, including the Management Team for the vendors it holds (entry, open question 6).
 9. Whether a vendor can be an individual; if so, inputs and outputs are personal data (entry, open question 11).
 10. The record of the advice and the service level (entry, open question 10).
+11. How long before a notice date the not-ready warning is given (guarantee 7; Procurement Advisory 3 does not say).

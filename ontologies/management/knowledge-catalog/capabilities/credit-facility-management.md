@@ -10,11 +10,12 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/capability/cash-flow-and-treasury-management
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
 ---
 
 # Credit facility management
 
-Arranges and maintains credit facilities with banks and lenders, including covenant reporting. In the journey *Allocating capital and funding envelopes across the product portfolio* it supplies one thing: the credit facilities in place and the borrowing capacity available under them, as a funding source for the forecast (stage 2). This entry also records what the maps settle about arranging a facility and reporting on its covenants; approval to borrow is not settled.
+Arranges and maintains credit facilities with banks and lenders, including covenant reporting. In the journey *Allocating capital and funding envelopes across the product portfolio* it supplies one thing: the credit facilities in place and the borrowing capacity available under them, as a funding source for the forecast (stage 2). This entry also records what the maps settle about arranging a facility and reporting on its covenants. Borrowing is agreed by the Management Team's consensus and then approved by the board through Board reporting; a signatory on Governance's list signs and outside legal counsel supports the documents (Finance & Investor Relations 2, 7 December 2026).
 
 ## Where it sits
 
@@ -49,10 +50,11 @@ Settled by a recorded decision or a map:
 - A covenant report has been drafted and no role holder has approved it: it does not go to the lender (graph, mode reason; a candidate).
 - A covenant report is to leave the company: it passes the disclosure gate in Governance and Compliance like anything else that leaves (Management context map, section 3). How that gate works for a lender is not recorded; see Open questions.
 - There is no facility in place: the borrowing capacity available is none, and that is the answer the forecast gets.
+- Borrowing the Management Team has not agreed by consensus, or the board has not approved through Board reporting: the facility is not recorded as in place (Finance & Investor Relations 2).
 
 Not settled; each is an open question:
 
-- Borrowing is to be approved. Who may approve borrowing is not recorded (gap in `mgmt:journey/credit-facility-lifecycle`, stage 2).
+- The board refuses borrowing: what follows is not recorded.
 - A covenant is at risk or is not met.
 - The financial figures for a covenant report are from a period that is not closed.
 - A facility's covenants limit what the capital allocation may do (capital allocation entry, open question 9).
@@ -88,7 +90,7 @@ No outside evidence is in the RAG for this capability, and no facility agreement
 
 ## Open questions
 
-1. **Who may approve borrowing.** The journey map leaves it open between Management Team consensus, the CEO and the board (gap in `mgmt:journey/credit-facility-lifecycle`, stage 2). No scenario arranges a facility; the specification says only what makes a facility count as in place.
+1. **Who may approve borrowing: settled.** Management Team consensus, then the board through Board reporting (Finance & Investor Relations 2). Stage 2 of `mgmt:journey/credit-facility-lifecycle` still needs the consensus and board stages.
 2. How the borrowing capacity of a facility enters the forecast of available cash and funding sources (cash flow and treasury management entry, open question 3).
 3. How the disclosure gate in Governance and Compliance applies to a covenant report: who passes it, and whether each report is passed or a standing arrangement covers reports a facility agreement requires. No context-map row runs from Capital planning to Governance or Compliance for it.
 4. What happens when a covenant is at risk or is not met, and whether that is reported to Enterprise risk as financial exposure.

@@ -5,11 +5,12 @@
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Project management),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason and role edges of the
 #          capability; graph edge of tech:role/work-coordinator to TMLU review), ontologies/technical/domain-models/journey-map.md
-#          (tmlu-commitment-shortfall trigger and stage 1), tech:catalog/contract/commitment-matching (guarantee 2)
+#          (tmlu-commitment-shortfall trigger and stage 1), tech:catalog/contract/commitment-matching (guarantee 2),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 12)
 # rules: none in the Technical Team's catalog; pt:catalog/policy/team-keeps-its-own-tmlu-records
-# Not specified because undecided: from which work systems status is gathered; whether tracking may point
-# the TMLU steward to matched work not delivered; what follows when the review afterwards finds status wrong;
-# whether the progress members see names who delivered what; what counts as delivered.
+# Not specified because undecided: from which work systems status is gathered; how a status found wrong is
+# corrected in the progress record itself; whether the progress members see names who delivered what; what
+# counts as delivered.
 # See Open questions in capabilities/progress-tracking.md.
 Feature: Progress tracking
   Tracking the progress of the team's work and making it visible to its members.

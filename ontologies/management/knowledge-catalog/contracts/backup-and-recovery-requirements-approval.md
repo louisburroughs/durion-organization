@@ -17,11 +17,13 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
 ---
 
 # Backup and recovery requirements approval: capability contract
 
-Promises the Technical Team, Standards publication and versioning and every Product Team that proposed product backup and recovery requirements are approved by a person in Standards and passed to publication, or returned with reasons; that an AI-drafted assessment approves nothing; and that approving them leaves the corporate continuity plan to Enterprise risk.
+Promises the Technical Team, Technical standards approval and every Product Team that proposed product backup and recovery requirements are assessed, with the check against security policies and obligations, and passed to Technical standards approval, where the Management Team decides them by consensus with the CTO's agreement (decisions-steward-survey.md, Shared Operations 1 and 2); that an AI-drafted assessment approves nothing; and that approving them leaves the corporate continuity plan to Enterprise risk.
 
 ## Inputs
 

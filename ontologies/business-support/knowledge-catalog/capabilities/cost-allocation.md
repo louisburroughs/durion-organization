@@ -14,6 +14,8 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
 ---
 
 # Cost allocation

@@ -26,13 +26,14 @@ Feature: Staffing needs identification
 
   Scenario: A staffing need is stated from demand and commitments
     When the skills and roles the team lacks are worked out from the two views
-    And the Business Support membership coordinator approves the staffing need as drafted
+    And the Business Support membership coordinator confirms the wording of the staffing need as drafted
     Then the staffing need states the skills and roles the team lacks
     And the staffing need goes to the check of the planned hire against the team budget
+    And no separate approval or consensus on the need is asked for
 
-  Scenario: A drafted staffing need is not passed on until a person approves it
+  Scenario: A drafted staffing need is not passed on until a person confirms its wording
     Given a staffing need has been drafted from the two views
-    When the Business Support membership coordinator has not approved it
+    When the Business Support membership coordinator has not confirmed its wording
     Then the staffing need is not passed on to the budget check
     And nothing else changes
 

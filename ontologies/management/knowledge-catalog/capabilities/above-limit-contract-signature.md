@@ -39,7 +39,7 @@ Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in 
 
 ## Starts when
 
-A contract that exceeds a team's delegated signature limit is passed on for signature (context map: "Contracts above delegated limits, for signature"). In `mgmt:journey/product-sale-or-spin-off`, stage 4: the transaction contracts of the sale or spin-off of a product have been drafted and negotiated (stage 3).
+A contract that exceeds a team's delegated signature limit, or a corporate contract with no team limit, is passed on for signature (context map: "Contracts above delegated limits, for signature"; Strategy & Governance 5). In `mgmt:journey/product-sale-or-spin-off`, stage 4: the transaction contracts of the sale or spin-off of a product have been drafted by outside counsel and negotiated (stage 3), and the board has resolved on it, with any required vote certified (Strategy & Governance 9).
 
 ## Ends when
 
@@ -52,12 +52,14 @@ Settled by the sources:
 - A contract within the team's delegated signature limit is not signed here: the team signs it under its delegation ([policy](../policies/contracts-above-delegated-limits-signed-in-governance.md), point 1).
 - Nobody signs who is not on the list of who may sign for or bind the company (same policy, point 4).
 - The AI review signs nothing and decides nothing: a person decides and signs each contract (graph, mode reason; candidate).
+- A corporate contract the Management Team makes (a corporate purchase, a settlement) is signed here too, though it has no team limit to exceed (Strategy & Governance 5).
+- A company-level transaction or a product sale or spin-off is signed only on the board's resolution and any required vote, certified (Strategy & Governance 9; the board's reserved set, Strategy & Governance 1). A failed vote or signature ends the transaction as abandoned, with reasons in the corporate records.
+- Security, privacy and sanctions checks on a vendor are conditions of the vendor choice, made before the contract reaches signature; other risk findings are advice (Strategy & Governance other 16).
 
 Not settled; each is an open question:
 
 - The limits have no values, so whether a contract exceeds one cannot be tested.
 - The signatory declines: the contract goes back with reasons; what the team may then do (change and bring it again, or drop it) is not recorded.
-- Whether the sale or spin-off of a product needs the board's approval before signature (journey gap, stage 4).
 - Whether the review needs risk input above a further threshold (gap in `mgmt:journey/above-limit-contract-signature`, stage 4).
 - The other party withdraws before signature.
 

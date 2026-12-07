@@ -51,6 +51,10 @@ Promises Product Teams and the Management Team that the shared marketing methods
 3. At a scheduled review, once the Marketing methods steward approves it, each published method is marked to keep, to revise or to retire; a method marked to revise stays published as last approved until a revised method is approved; Service catalog & service levels receives all three marks (scenario "At the scheduled review each method is marked to keep, revise or retire").
 4. Business Support runs no team's marketing; the marketing stays the team's own work (scenario "The team runs its own marketing, Business Support does not").
 5. The Management Team prepares its own corporate communications with the published methods; the corporate brand and corporate communications stay with it (scenario "The Management Team runs its own corporate communications with the methods").
+6. A method marked to retire stays readable, marked retired, for a notice period (scenario "A retired method stays readable for a notice period").
+7. When a rule built into a published method changes, the method stays available, flagged as carrying a superseded constraint, until a revised release is approved; teams are told and each re-checks its own material (scenario "A method whose built-in rule has changed is flagged, not withdrawn").
+8. A method carries the corporate brand's usage rules only as advice unless they are approved as a standard; no team's use of a method is conditioned on them (scenario "The corporate brand's usage rules are advice in a method").
+9. A legal question raised in method help is referred by the Marketing methods steward to Regulatory & compliance advisory; the alternatives go to the team subdomain that asked; with no compliant path found, the team decides with Legal's advice on record and legal obligations still bind (scenario "A legal question raised in method help is referred to Legal").
 
 ## Error behaviour
 
