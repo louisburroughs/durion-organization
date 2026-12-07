@@ -63,9 +63,7 @@ Promises Pay and reward decisions that every agreed move between teams (a Techni
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | An outcome is to be passed on and none has been reported by the Technical Team | `mgmt.not-ready.advancement-or-transfer-outcome-not-reported` | Nothing is passed into pay and reward decisions (precondition 1) | Waits for, or asks for, the Technical Team's report |
-| A move between teams that is not a Technical Team advancement or transfer (a member exchange, another move) is put to intake | `mgmt.undecided.move-between-teams-not-a-technical-team-outcome` | Nothing is received or passed on under this contract | Stops and raises the open question (entry, open question 1) |
-| The outcome does not say which published role the employee holds after it | `mgmt.undecided.outcome-effect-on-role-and-pay` | The outcome is not changed or completed at intake (guarantee 2). Open: whether it is passed on as it is | Stops and raises the open question (entry, open question 2) |
-| Only an aggregate report has been received and an outcome about an employee is asked for | `mgmt.undecided.individual-or-aggregate-outcome` | No employee is identified from an aggregate | Stops and raises the open question (entry, open question 3) |
+| The move does not say which published role the employee holds after it, and how a Technical Team skills level maps to a published role is asked | `mgmt.undecided.outcome-effect-on-role-and-pay` | The move is not changed or completed at intake (guarantee 2); no pay change is passed on (guarantee 6) | Asks the source for the role; the mapping question is raised (entry, open question 2) |
 | The published role named in the outcome is not a published role | `mgmt.not-found.role-not-published` | Raised in Pay and reward decisions, not here; intake passes the outcome on as reported (guarantee 2) | See the pay and reward decisions contract |
 
 ## Rules enforced
@@ -92,9 +90,10 @@ Also shown by the sources, and reported in the run notes: Member transfer handov
 
 ## Open questions
 
-1. What receives a move between teams that is not a Technical Team outcome (entry, open question 1). The second error stops rather than assume.
-2. Whether an outcome names a published role, and whether a transfer or an advancement changes role and pay (entry, open question 2): the first input and the third error rest on it.
-3. Individual or aggregate (entry, open question 3): the "Personal data" column and guarantee 4 are written for an outcome about an employee.
+1. Settled (guarantee 5; steward survey Human Resources 10). No context-map row carries a move from a team's Membership & hiring to Talent retention; the error code `mgmt.undecided.move-between-teams-not-a-technical-team-outcome` is no longer used here.
+2. How a Technical Team skills level maps to a published role (entry, open question 2).
+3. Settled (steward survey Human Resources 9): role-changing outcomes cross by name. `mgmt.undecided.individual-or-aggregate-outcome` is no longer used here.
+7. No error code covers a move the member has not agreed to (precondition 3) or a move withdrawn before it takes effect (guarantee 7); both are reported in the knock-on notes.
 4. Whether the outcome is also passed to Employment & separation, for the agreement and the record of the change of team (entry, open question 4). No output is written for it.
 5. The second output rests only on the contributing role's edge in the graph (entry, open question 6).
 6. Outside evidence is missing (entry, open question 8); see the run notes.

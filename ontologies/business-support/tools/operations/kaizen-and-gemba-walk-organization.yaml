@@ -85,11 +85,10 @@ operations:
         to: "bss:role/improvement-walk-host"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [3, 5]
+    guarantees: [3, 5, 7]
     errors:
       - "bss.not-ready.no-walk-due-or-improvement-offered"
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
-      - "bss.undecided.walk-cadence"
       - "bss.undecided.walk-form-for-remote-teams"
       - "bss.undecided.walk-shows-member-work"
     permission: "bss:permission/kaizen-and-gemba-walk-organization/propose-walk-plan"
@@ -99,7 +98,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Cadence, the form of a walk for a remote workforce and whether an improvement may show a member's work are open (contract open questions 2, 4 and 6)."
+    open_note: "The form of a walk for a remote workforce is open (contract open question 4); Business Support's rule on what may be shown is not yet written (contract open question 6)."
 
   - id: "bss:operation/kaizen-and-gemba-walk-organization/issue-walk-invitation"
     purpose: "Invite the teams to a planned walk, with its plan, so each can take part as a peer team."
@@ -108,8 +107,8 @@ operations:
       Use it when the Improvement walk host has settled a walk plan and the teams are to be told
       so they can take part.
     when_not_to_use: >-
-      An invitation is not a demand: whether a team must take part is open, and a team's absence
-      is never treated as a failure. It never makes a team's process change wait for a walk.
+      An invitation is not a demand: a walk is optional, and a team's absence is never treated
+      as a failure. It never makes a team's process change wait for a walk.
     inputs:
       - fact: "Walk plan"
         from: "bss:role/improvement-walk-host"

@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)
 ---
 
 # Service performance review: capability contract
@@ -36,6 +38,7 @@ Promises the Management Team and the team that provides a service that a service
 | The satisfaction result | What the teams that used the service said, summarised | Service usage & demand reporting (Business Support). Open: no row | no, as Business Support writes it; open, pending Privacy & data protection's review (`bss:catalog/contract/service-satisfaction-measurement`) | Open (entry, open question 6) |
 | The improvements agreed at the previous review | What was agreed at stage 4 of the previous review | Shared services management (Service agreement management) and Business Support's Team Management. Open: no row for the Team Management side (entry, open question 5) | no | at stage 6 |
 | The agreement owner's decision | That the Shared services agreement owner approves or declines the drafted review | Shared services agreement owner (`mgmt:role/shared-services-agreement-owner`) | no | always |
+| The providing team's answer to a proposed improvement | That the providing team adopted or declined the improvement by its own consensus (Shared Operations 11) | The providing team (Business Support or Technical Team). Open: no context-map row carries it | no | at stage 6 |
 
 No fact about a person is an input or an output.
 

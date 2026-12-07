@@ -81,8 +81,11 @@ operations:
     purpose: "Put a change to the team's operating budget to the team for its consensus decision."
     kind: command
     when_to_use: >-
-      Use it when the Business Support budget steward proposes a change to the team's operating budget.
+      Use it when the Business Support budget steward proposes a change to the team's operating budget,
+      including when spending diverges from it and the team wants the budget itself changed (steward survey,
+      Team Management 10).
     when_not_to_use: >-
+      Do not use it to adjust the work plan when spending diverges: that is Project management's, under the team's usual planning agreement.
       Do not use it to set a budget from scratch; that belongs to the operating budget cycle.
       Do not use it to open a vacancy for a hire that does not fit: changing the budget first so that the hire fits was not chosen (decision of 5 December 2026).
       A proposal changes nothing: the budget stays as it was until the team agrees the change by consensus.

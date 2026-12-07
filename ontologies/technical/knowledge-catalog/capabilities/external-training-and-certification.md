@@ -110,7 +110,7 @@ Not settled; each is an open question:
 
 ## Personal data
 
-A training arrangement for a member, the member's uncovered skill, and the member's completion or certification are facts about an identifiable employee. They are held where the work sits (Mentoring & skill growth) until it is decided where a certification is recorded, and never in this repository. What, if anything, passes to a training provider about the member is not recorded.
+A training arrangement for a member, the member's uncovered skill, and the member's completion or certification are facts about an identifiable employee. They are held in the Technical Team's own record, in Mentoring & skill growth (Talent Development 5), and never in this repository. What, if anything, passes to a training provider about the member is not recorded.
 
 ## Evidence
 
@@ -118,10 +118,10 @@ Nothing in the RAG covers employer-arranged training or certification in any jur
 
 ## Open questions
 
-1. **Who commits the team's budget.** The mode reason says a role approves each arrangement "because it spends budget and the member's time"; the graph makes the Mentor accountable. The Technical Team's budget, and any change to it, is agreed by the team's consensus (Management domain map, Decisions from review, 5 December 2026), and stage 4 names the Team budget steward with Budget tracking, which approves no spending ([Budget tracking](budget-tracking.md)). Whether the Mentor's approval commits the spend, or the Team budget steward or the team by consensus must, is not recorded.
+1. *Closed (Talent Development 8, as amended):* paid training is checked against the team's agreed budget in Team budget & profit-share allocation ([Budget tracking](budget-tracking.md)); within an agreed line no new decision is needed, and a budget change goes to the team's consensus. The edge "requires Budget tracking" is proposed and needs agreement from `tech-team-management`.
 2. **The purchase route and limit.** Whether a training purchase by the Technical Team goes through Procurement (Management Team) or the team buys for itself within a limit, and what limit (journey gap, stage 3; the values of the limits for outside buying are not yet defined).
 3. **Hand-overs with no context-map row:** to Team budget & profit-share allocation (another domain of the same team), to Payables, to People-practice training & materials (stage 2) and to Vendor management advice (stage 3). Payables' own entry pays purchases of Product Teams only (`mgmt:catalog/capability/team-purchase-payment`, open question 1).
-4. **Where a completion or certification is recorded**: a team record in Mentoring & skill growth, or the Management Team's employee record (journey gap, stage 5).
+4. *Closed (Talent Development 5):* a completion or certification is recorded in the Technical Team's own record, in Mentoring & skill growth. The journey's stage 5 gap is to be removed from the graph.
 5. What follows when the member does not complete the course or obtain the certification, or when the training provider cannot deliver.
 6. What happens when the member leaves or transfers while an arrangement is open (`tech:journey/departure-during-development`).
 7. Whether evidence from the training reaches Learning effectiveness review (its open question 8) and Readiness review.

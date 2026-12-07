@@ -34,17 +34,22 @@ operations:
         personal_data: true
         required: conditional
         note: "When supplied. Open: whether the third-party service's analysis may go to counsel (contract open question 6)."
-      - fact: "The insurer's position"
+      - fact: "The consent check for an insured claim"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
-        required: open
-        note: "Open: whether the insurer has a say in counsel (contract open question 3)."
+        required: conditional
+        note: "When the claim is insured: the policy's consent terms, checked through Insurance programme management (steward survey Risk & Compliance 14)."
+      - fact: "A request for counsel in a government inquiry"
+        from: "mgmt:subdomain/compliance"
+        personal_data: true
+        required: conditional
+        note: "For an inquiry Compliance leads (steward survey Risk & Compliance 14)."
     outputs:
       - fact: "The comparison of firms and the draft instruction"
         to: "mgmt:role/disputes-and-claims-coordinator"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 4, 6]
+    guarantees: [2, 4, 6, 7, 8, 9]
     errors:
       - "mgmt.not-found.claim-not-found"
       - "mgmt.not-permitted.dispute-counsel-instructed-outside-disputes-claims"
@@ -57,7 +62,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What choosing a firm tests and the insurer's say are open (contract open questions 3 and 4)."
+    open_note: "What choosing a firm tests and the policy's consent terms are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/outside-counsel-instruction/issue-counsel-instruction"
     purpose: "Instruct the firm the Disputes and claims coordinator has chosen to act for the corporation in a claim, record the engagement and make it known to Defence direction."
@@ -68,7 +73,7 @@ operations:
     when_not_to_use: >-
       Never on a comparison or a draft alone, and never from outside Disputes & claims. It
       directs no case: that is Defence direction. It signs no engagement and places no order;
-      whether counsel is bought through Procurement is open and it stops there.
+      the engagement is bought through Corporate purchasing in Procurement.
     inputs:
       - fact: "The claim record"
         from: "mgmt:subdomain/disputes-claims"

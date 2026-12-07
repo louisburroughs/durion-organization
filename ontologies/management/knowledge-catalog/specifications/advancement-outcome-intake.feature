@@ -4,11 +4,11 @@
 # capability: mgmt:capability/advancement-outcome-intake
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent retention),
 #          ontologies/management/domain-models/context-map.md (Technical Team and Talent retention,
-#          advancement and transfer outcomes), ontologies/management/knowledge-graph/graph.yaml
+#          advancement and transfer outcomes), ontologies/management/knowledge-graph/graph.yaml,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9, Human Resources 10)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay, tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
-# Not covered, because undecided: a member exchange or another move between teams that is not a
-# Technical Team outcome; an outcome that does not say which published role the employee holds after it;
-# an outcome that arrives only as an aggregate report; the date an outcome takes effect.
+# Not covered, because undecided: how a Technical Team skills level maps to a published role; the date
+# a move takes effect; where the member's agreement is recorded.
 # See Open questions in capabilities/advancement-outcome-intake.md.
 Feature: Advancement outcome intake
 

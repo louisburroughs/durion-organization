@@ -32,6 +32,8 @@ Promises everyone who plans or reports from the books that a period counts as cl
 | That the period has ended | Which financial period is to be closed. Open: what a period is (entry, open question 1) | Accounting & financial reporting | no | always |
 | The period's books | The per-team and consolidated books for the period (bookkeeping contract) | Accounting & financial reporting | no for the close; the entries follow the bookkeeping contract | always |
 | The cut-offs and reconciliations for the period | That billing and collection data, payables, expenses and card spend are cut off, and bank and cash are reconciled (graph, contributing roles) | Billing operations specialist; Payables specialist; Treasurer (same domain). Open: whether each is confirmed, and what else must be complete (entry, open question 2) | no | Open |
+| The state of the fraud alerts for the period | That every alert of the financial fraud controls is cleared, or carried forward with a reason (Finance & Investor Relations 9) | Accounting & financial reporting (financial fraud controls; same subdomain) | no: alerts are passed by state, not by name | always, before a period is closed |
+| The end date of a product that has ended | The date to which its team's profit participation is settled (Finance & Investor Relations 7) | Product portfolio management (Strategy & Governance), through the retirement decision | no | in a wind-down |
 | The approval or the decline of a proposed close | A role holder's decision on the close | Financial controller (candidate role). Open: who may approve (entry, open question 7) | no | always, before a period is closed |
 
 ## Outputs
