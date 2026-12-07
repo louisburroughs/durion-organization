@@ -27,22 +27,32 @@ operations:
     purpose: "Take in a customer's support request from a support channel and triage it."
     kind: command
     when_to_use: >-
-      Use it whenever a customer raises a support request through a support channel.
+      Use it whenever a customer raises a support request through a support channel, or Customer success & accounts opens a case for the customer with its agreement.
+      A complaint is recorded here as a request marked as a complaint.
     when_not_to_use: >-
       It answers nothing and decides nothing about a breach.
       A request about an individual's personal data is not triaged as an ordinary request while its routing is open.
+      Never record a case raised by Customer success & accounts without the customer's agreement.
     inputs:
       - fact: "The support request"
         from: "external party: customers"
         personal_data: true
         required: always
         note: "Through an anti-corruption layer (context map, section 3, support requests)."
+      - fact: "A support case raised for the customer"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+        note: "With the customer's agreement, marked as raised by Customer success & accounts (steward survey, Customer Experience 4)."
     outputs:
       - fact: "The recorded resolution"
         to: "pt:subdomain/customer-support"
         personal_data: true
+      - fact: "The complaint mark"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 7, 8]
     errors:
       - "pt.undecided.privacy-request-routing-from-support"
     permission: "pt:permission/support-request-handling/record-request"

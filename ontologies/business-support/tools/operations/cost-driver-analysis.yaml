@@ -122,7 +122,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the proposed cost driver analysis may be relied on to ground advice."
     open: true
-    open_note: "Whether the analysis also reaches the team, and its record, are open (contract open questions 3 and 7)."
+    open_note: "Only the record of the analysis is open (contract open question 7). The analysis reaches the team in 'team P&L explained' (survey decision, Financial Advisory 3)."
 
   - id: "bss:operation/cost-driver-analysis/read-cost-driver-analysis"
     purpose: "Reads the reviewed cost driver analysis of a product, to ground pricing, expense or budget advice."
@@ -134,7 +134,7 @@ operations:
     when_not_to_use: >-
       It changes nothing and returns no proposal that is still awaiting review. It is not the
       product-level P&L view; for the product's results use Product P&L reporting. It is not
-      designed for a team's own roles: no recorded link carries the analysis to a team.
+      for a team's own roles: the team receives the analysis in "team P&L explained".
     inputs:
       - fact: "The product and the period analysed"
         from: "open"
@@ -157,12 +157,12 @@ operations:
         - "bss:role/product-economics-analyst"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Whether a team's own role may read the analysis is open (contract open question 3)."
+    open: false
+    open_note: ""
 
 open_questions:
-  - "No event: the analysis is used inside the Financial Advisory domain (a shared model), and no context-map row or cross-domain contract carries it to a team (contract open question 3)."
+  - "No event of its own: the analysis is used inside the Financial Advisory domain (a shared model) and reaches the team in Product results explanation's event 'team P&L explained' (survey decision, Financial Advisory 3)."
   - "The team books and actuals arrive over the row 'team books & actuals', which has no cross-domain contract; they are named as an input fact (contract open question 8)."
   - "No operation for a request: in this journey the analysis follows from the team's request for pricing advice, taken in at Service request intake."
-  - "What a cost driver is and how it is measured is not defined (contract open question 4), so the proposal cannot be checked against an agreed method."
+  - "What a cost driver is and how it is measured is not defined (contract open question 4); until it is, the proposal states the interim method and is labelled provisional (survey decision, Financial Advisory 2)."
   - "If the books can show one person's pay, the inputs and outputs carry personal data and the flags here change (contract open question 6)."

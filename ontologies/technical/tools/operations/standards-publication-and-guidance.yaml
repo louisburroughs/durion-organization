@@ -60,12 +60,11 @@ operations:
         to: "pt:subdomain/product-engineering"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 4, 5, 6]
+    guarantees: [1, 2, 4, 5, 6, 7]
     errors:
       - "mgmt.not-ready.standard-not-approved"
       - "mgmt.not-found.standard-not-published"
       - "tech.declined.standard-guidance-adds-no-requirement"
-      - "mgmt.undecided.standards-publication-boundary-with-technical-team"
       - "mgmt.undecided.standard-version-and-transition-rules"
     permission: "tech:permission/standards-publication-and-guidance/publish-standard-guidance"
     callers:
@@ -81,7 +80,7 @@ operations:
       moment: after_effect
       what_is_approved: "That each guidance published since the last review helps meet an approved standard and adds no requirement."
     open: true
-    open_note: "Contract open questions 1, 4 and 5: the boundary with Standards' publication, a review that finds guidance wrong, new versions."
+    open_note: "Contract open questions 4 and 5: a review that finds guidance wrong, new versions. The boundary with Standards' publication is decided (Architecture & Standards 5)."
 
   - id: "tech:operation/standards-publication-and-guidance/publish-proposal-as-advice"
     purpose: "Show a proposed standard to the teams, marked as advice that binds nobody."

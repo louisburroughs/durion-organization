@@ -19,6 +19,8 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
 ---
 
 # Renewal and exit advice: capability contract

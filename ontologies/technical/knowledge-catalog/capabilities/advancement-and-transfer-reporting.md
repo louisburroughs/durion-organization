@@ -53,15 +53,15 @@ Candidate, from the graph: mode **AI-led and human-approved**, secondary mode de
 
 ## Starts when
 
-- A member's advancement has been recognised (`tech:journey/member-advancement`, stage 3).
-- A receiving team has selected a member and the member has moved with a handover (`tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`, stage 7, "Report of the transfer outcome").
+- The Technical Team has decided a member's advancement by consensus (`tech:journey/member-advancement`, stages 2 and 3; Talent Development 1).
+- A receiving team has selected a member, the member has moved with a handover, and the member's Technical Team TMLU has been closed in Responsibilities & TMLUs (`tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`, stage 7, "Report of the transfer outcome"; Talent Development 4).
 - A member found ready has remained unselected for a long time (`tech:journey/unselected-ready-member`, stages 1 and 5).
 - A reporting point agreed with the Management Team is reached (`tech:journey/advancement-and-transfer-reporting`, trigger). When that is, is not decided (gap, stage 1).
-- In `tech:journey/mentor-capacity`, stage 5: a mentor shortfall persists. Whether a mentor shortfall is something this capability reports is not recorded (Open questions 4).
+- Mentor capacity monitoring has stated that a mentor shortfall persists against the measure the team sets (`tech:journey/mentor-capacity`, stage 5; Talent Development 6).
 
 ## Ends when
 
-The Talent pathway steward has approved the report and the Management Team has it (graph description and mode reason; `tech:journey/advancement-and-transfer-reporting`, outcome). What the Management Team does with it is its own work: intake, pay and reward decisions, people-risk reporting.
+The Talent pathway steward has approved the report and it has been sent to the Management Team (graph description and mode reason; `tech:journey/advancement-and-transfer-reporting`, outcome). The journey ends when the report is sent (Talent Development 5); what the Management Team does with it is its own work: intake, pay and reward decisions, people-risk reporting.
 
 ## Exceptions
 

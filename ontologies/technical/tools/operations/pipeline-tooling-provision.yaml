@@ -76,7 +76,7 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "The drafted release, before any team receives it."
+      what_is_approved: "The drafted release, before any team receives it, by a Pipeline tooling engineer other than its builder."
     open: true
     open_note: "How the need and the sandbox reach this subdomain is open (contract open question 2)."
 

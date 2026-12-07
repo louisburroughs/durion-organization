@@ -53,6 +53,7 @@ Promises a Product Team's members that the progress of the team's planned work i
 3. The picture is reviewed afterwards for accuracy; the progress does not wait for that review ("The members review the picture afterwards"; graph mode reason, "members review the picture afterwards").
 4. The progress of the planned work is available to Trade-off reporting when a trade-off touches work under way, and tracking chooses no option ("Progress informs the team's trade-off decision and decides nothing"; context map, "Progress and trade-offs inform collective decisions"; `pt:catalog/invariant/consensus-not-voting`).
 5. Tracking changes no planned work, no match, no allocation of responsibilities and no TMLU, and the progress holds nothing of the content of a TMLU ("Tracking changes nothing it tracks"; `pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 4).
+6. Status the review afterwards finds wrong is corrected on record, the earlier status stays visible as corrected, and the members are told; a team decision that used it is reopened only by the team's consensus, never by the correction itself ("Status found wrong at the review is corrected on record"; steward survey, Management 7).
 
 ## Error behaviour
 

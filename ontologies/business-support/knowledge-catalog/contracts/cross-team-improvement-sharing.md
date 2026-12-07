@@ -66,15 +66,14 @@ All codes below are new with this contract, except where marked (exists).
 | An improvement brought back is to be put into effect without the team's consensus | `bss.declined.own-process-change-not-adopted-by-team` (exists) | Nothing changes (guarantee 2) | Put a proposal to the team through Team process improvement |
 | Another team, the walk host or anyone outside the team directs the team to adopt an improvement | `bss.not-permitted.own-improvement-adoption-directed-from-outside` | The direction adopts nothing (guarantee 3) | Offer it to the team as an improvement brought back |
 | An AI agent is asked to show an improvement or choose what to bring back for the team | `bss.not-permitted.own-walk-participation-by-ai-agent` | Nothing is shown or brought back on its output (guarantee 4) | A member does it in person |
-| An improvement is to be shown and the team has not agreed whether showing needs its consensus | `bss.undecided.own-improvement-showing-consent` | Open; nothing is shown on an assumed rule | Stop and raise the open question (open question 2) |
-| An improvement to show touches confidential coaching or conflict-coaching work, or shows a member's work | `bss.undecided.own-improvement-showable-content` | Open; it is not shown on an assumption | Stop and raise the open question (open question 3) |
+| An improvement to show would show coaching or conflict-coaching content, or identify a member who has not agreed | Open: no code is defined yet (listed for the error vocabulary) | Only the process is shown; the content or the member's identity is left out (guarantee 5) | Offer the process alone, or ask the member's agreement |
 | An improvement is to pass from Project management to Team & individual coaching, or back | `bss.undecided.own-walk-handover-route` | Open; nothing crosses on an assumed message | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting`: an improvement brought back becomes the team's only by consensus (guarantee 2; the code `bss.declined.own-process-change-not-adopted-by-team`).
 
-Guarantee 3 rests on the domain maps' Decisions from review, not on a catalog entry (`bss:catalog/capability/team-process-improvement`, open question 6).
+Guarantee 3 rests on the domain maps' Decisions from review, not on a catalog entry (`bss:catalog/capability/team-process-improvement`, open question 6). Guarantees 5 and 6 rest on the steward survey, Team Management 14 and 4.
 
 ## Related capabilities
 
@@ -98,7 +97,7 @@ Not reported: the return of an improvement brought back to Team process improvem
 ## Open questions
 
 1. No context-map row carries improvements between Project management and Team & individual coaching (both directions).
-2. Whether the team must agree by consensus which of its process changes are shown.
-3. Whether a change touching confidential coaching or conflict-coaching work, or showing a member's work, may be shown.
+2. Settled; no longer open: showing needs no consensus of its own (guarantee 6; steward survey, Team Management 4).
+3. Settled; no longer open: only the process is shown (guarantee 5; steward survey, Team Management 14). Still open: how a member's agreement to be identified is asked for and recorded, and no error code is defined for a showing that would break guarantee 5.
 4. Whether an AI agent may prepare the team's material or record what was brought back (graph mode reason against mode human-only).
 5. How often walks are held and their form for a remote workforce (Team & individual coaching's question).

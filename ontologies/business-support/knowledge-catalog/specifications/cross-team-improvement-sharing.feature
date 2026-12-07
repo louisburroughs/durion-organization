@@ -6,10 +6,13 @@
 #          "Who measures and improves the company's own processes", "Who organizes the kaizen and gemba walks"),
 #          ontologies/business-support/knowledge-graph/graph.yaml (description, mode and edges of the capability;
 #          bss:journey/team-process-improvement stage 4; bss:journey/kaizen-gemba-walk), bss:catalog/contract/team-process-improvement
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4, Team Management 14)
 # rules: pt:catalog/invariant/consensus-not-voting
-# Not covered, because undecided: whether the team must agree by consensus which changes it shows; whether a change
-# touching confidential coaching work or a member's work may be shown; how often walks are held and in what form;
-# whether an AI agent may prepare or record for the team.
+# Decided 7 December 2026 (steward survey): showing a change needs no consensus of its own (Team Management 4);
+# a walk shows only the process, with no coaching content and nothing that identifies a member unless that member
+# agrees (Team Management 14).
+# Not covered, because undecided: how often walks are held and in what form; whether an AI agent may prepare or
+# record for the team.
 Feature: Cross-team improvement sharing
 
   Scenario: A carried-out process change is shown at a kaizen and gemba walk

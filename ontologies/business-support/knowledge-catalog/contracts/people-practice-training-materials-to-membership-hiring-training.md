@@ -11,7 +11,7 @@ context_map_link:
   carries: people-practice training
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/people-practice-training-materials, pt:subdomain/membership-hiring]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/capability/role-and-pay-framework-alignment, bss:catalog/policy/people-practice-materials-follow-management-frameworks, pt:catalog/capability/member-selection-and-hiring]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/capability/role-and-pay-framework-alignment, bss:catalog/policy/people-practice-materials-follow-management-frameworks, pt:catalog/capability/member-selection-and-hiring, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5)]
 ---
 
 # People-practice training & materials to Membership & hiring, people-practice training: cross-domain contract
@@ -35,6 +35,8 @@ People-practice training & materials (Business Support Team, People Enablement) 
 | --- | --- | --- | --- |
 | Hiring and interviewing training | Training of the team's members in how to hire and interview | no | When a team asks |
 | Hiring and interviewing materials | The current released materials, whose role and pay wording matches the published frameworks | no | Published; a team may pick them up when it opens a vacancy (stage 3) or interviews (stage 5) |
+| Release version and "under revision" mark | Which release is current, and that it is under revision because an obligation it rests on changed (People Enablement 5) | no | With every release; the mark from the moment the obligation changes until the revised release is approved |
+| Notice of what changed | What changed in a new release (People Enablement 5) | no | When a revised release is approved |
 
 ## Required
 
@@ -84,5 +86,5 @@ This is a **service the team requests**, with materials published for any team t
 
 1. Whether the people-practice trainer's place at stage 5 means more than equipping the team beforehand (capability entry, open question 1).
 2. Whether the aligned materials reach the team at stage 3 through this link, or the team simply relies on materials already aligned (alignment entry, open question 2).
-3. How teams are told that materials changed: no capability covers it (capability entry, open question 5).
+3. *Decided 7 December 2026 (People Enablement 5):* People-practice training & materials publishes and versions its releases, marks a release "under revision" when its obligation changes, and tells teams what changed; the service catalog only lists the service.
 4. The same link carries onboarding and feedback training; a contract for those waits for their journeys.

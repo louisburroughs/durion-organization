@@ -59,6 +59,7 @@ Promises a Product Team that wants a recommended or packaged item that it can se
 2. Help asks the team for no approval and gives it none, and the team remains free not to adopt ("Help is not an approval gate"; context-map design rules; Technical domain map, "Demonstrate, don't police").
 3. Help during implementation is recorded with the item and the team; the team implements the item in its own product and nothing of the Technical Team runs in production ("Help during implementation follows the team's own decision and leaves the work to the team"; sandbox policy, point 1).
 4. Adoption support records nothing in the recommendation and adoption register ("Help is not the record of an adoption"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
+5. No demonstration is shown to a team before Packaging & dissemination has confirmed that it honestly shows the value of the item, and no architecture is demonstrated here (steward survey decision, Experimentation & Innovation 6).
 
 Not promised, because nothing recorded supports it: that teams are told help is available (entry, open question 2); unattended answers to routine questions (entry, open question 3); help for a team that is not a Product Team (entry, open question 4); publishing the reasons for not recommending (entry, open question 6).
 
@@ -71,6 +72,8 @@ Not promised, because nothing recorded supports it: that teams are told help is 
 | Help or a demonstration is asked for an item the register does not show as recommended, and that is not a packaged innovation | `tech.not-found.recommendation-not-in-register` (existing) | No help is recorded | Asks about a recommended item, or waits for the recommendation |
 | Help during implementation is asked before the team has decided to adopt | `tech.not-ready.team-has-not-chosen-to-adopt` | No implementation help is recorded; a demonstration is still available (guarantee 1) | The team decides by its own consensus, then asks again |
 | Help or a demonstration is asked for and none is recorded | `tech.not-found.adoption-help-not-found` | Nothing changes | Checks which item and team are meant |
+| A demonstration is to be shown and Packaging & dissemination has not confirmed that it honestly shows the value | Code to be defined (proposed in the survey knock-on notes) | Nothing is shown to the team (guarantee 5) | Has the demonstration confirmed, or changes it |
+| A demonstration of an architecture is asked for | Code to be defined (proposed in the survey knock-on notes) | Nothing is demonstrated here (guarantee 5) | Architecture demonstration, in Reference architectures & patterns |
 | Adoption support is asked to approve, require or stop a team's adoption, to do work in a team's product, to run something in production, or to record an adoption in the register | `tech.declined.outside-adoption-support` | Nothing is approved, required, stopped, done, run or recorded (guarantees 2 to 4) | The team decides and implements; Innovation adoption reporting passes adoptions to the register; a requirement on every team goes to the standards path |
 | A question is to be answered with no person present and no rule says which questions are routine | `tech.undecided.routine-adoption-questions-not-defined` | No unattended answer is given | A person answers; the open question is raised (entry, open question 3) |
 | Help is asked by a team that is not a Product Team, for which no context-map row carries it | `tech.undecided.adoption-support-for-a-team-without-a-row` | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 4) |
@@ -104,4 +107,5 @@ Edges to other capabilities of `tech:journey/agent-framework-recommendation` onl
 2. How teams learn that help is offered (entry, open question 2).
 3. Which questions AI may answer unattended (entry, open question 3): the third output is open.
 4. Help for teams other than Product Teams (entry, open question 4): precondition 2 is open for them.
-5. Guarantees 1 and 3 rest on candidate journeys and the draft context maps, not on a recorded decision.
+5. Guarantees 1 and 3 rest on candidate journeys and the draft context maps, not on a recorded decision; guarantee 5 and precondition 5 rest on the steward survey decision (Experimentation & Innovation 6).
+6. Which role confirms that a demonstration is honest (entry, open question 8), and the two error codes the decision needs, which `errors.md` does not yet define.

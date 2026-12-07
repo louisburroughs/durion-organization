@@ -2,11 +2,12 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/revenue-and-cost-forecasting
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/financial-advice-is-advisory
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/financial-advice-is-advisory; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
 # Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
-# The approval by the Team finance steward rests on the graph's candidate mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: whether a forecast needs the team's consensus as well as the role's approval;
-#          which periods a forecast covers; what a forecast must contain; what happens to an earlier forecast
+# The approval by the Team finance steward rests on the graph's candidate mode (AI-led and human-approved) and its reason,
+#          and on the steward survey decision Finance 7: the forecast stands on the role's approval, with no consensus.
+# Decided (Finance 6): cost, roadmap and people inputs reach the draft budget through the forecast.
+# Not specified because undecided: which periods a forecast covers; what else a forecast must contain; what happens to an earlier forecast
 #          when a new one is approved; how the forecast is passed to the Management Team or back to Pricing & subscriptions.
 Feature: Revenue and cost forecasting
   Projecting the product's revenue and costs, including the cost of running it in

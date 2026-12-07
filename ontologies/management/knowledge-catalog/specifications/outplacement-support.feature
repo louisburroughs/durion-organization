@@ -26,10 +26,17 @@ Feature: Outplacement support
     When the arrangement has not been approved
     Then the departing employee is not handed over to the outplacement provider
 
-  Scenario: The outplacement provider is contracted in Procurement
-    Given no outplacement provider has been contracted
-    When help is to be arranged for a departing employee
-    Then the contracting of a provider is asked of Procurement
+  Scenario: Outplacement is offered to anyone Durion separates
+    Given Durion separates an employee, in a collective measure or otherwise
+    When the separation is established
+    Then the employee is offered outplacement support
+
+  Scenario: The outplacement provider is chosen and engaged in advance
+    Given no departure has yet been established
+    When outplacement providers are arranged
+    Then the provider is chosen in Organizational well-being
+    And Procurement sources the provider, contracts it and holds the contract
+    And the provider is engaged before any departure needs it
     And no provider is contracted in Employment & separation
 
   Scenario: Arranging help decides nothing about the separation

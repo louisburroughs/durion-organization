@@ -9,7 +9,8 @@
 #          section 2, open host service),
 #          ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation
 #          tool, stages 5 and 6; Adopting a packaged innovation, stages 1 to 5),
-#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate)
+#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 6)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions;
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # Not covered, because undecided: whether the capability covers recommended frameworks and components not

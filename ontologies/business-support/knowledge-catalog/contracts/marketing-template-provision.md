@@ -7,12 +7,12 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/marketing-template-provision
 graph_nodes: [bss:capability/marketing-template-provision]
-sources: [bss:catalog/capability/marketing-template-provision, bss:catalog/specification/marketing-template-provision, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md]
+sources: [bss:catalog/capability/marketing-template-provision, bss:catalog/specification/marketing-template-provision, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)]
 ---
 
 # Marketing template provision: capability contract
 
-Promises Product Teams that reusable marketing templates are approved before they are published, published once, and free to adapt for their own products. It sits in Marketing methods & training. Business Support adapts no team's template and produces no team's marketing.
+Promises Product Teams and the Management Team that reusable marketing templates are checked and approved before they are published, published once by this capability, reviewed at the library's scheduled review (keep, revise or retire), and free to adapt for their own products. It sits in Marketing methods & training. Business Support adapts no team's template and produces no team's marketing.
 
 ## Inputs
 

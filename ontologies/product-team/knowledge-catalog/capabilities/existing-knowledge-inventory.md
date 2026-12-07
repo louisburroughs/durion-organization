@@ -14,6 +14,9 @@ sources:
   - guidelines/product-ontology/08-how-to-build.md
   - guidelines/product-ontology/README.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
 ---
 
 # Existing knowledge inventory

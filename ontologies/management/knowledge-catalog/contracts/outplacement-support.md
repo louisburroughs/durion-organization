@@ -14,18 +14,20 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
 ---
 
 # Outplacement support: capability contract
 
-Promises a departing employee that help to find the next work is arranged with an outside provider only under an arrangement a role holder has approved for that departure, and promises the Management Team that the arrangement contracts nobody and decides nothing about the separation. Who is offered the help is not recorded.
+Promises anyone Durion separates that help to find the next work is offered, with an outside provider engaged in advance, under an arrangement a role holder has approved for that departure, and promises the Management Team that the arrangement contracts nobody and decides nothing about the separation (steward survey Human Resources 4 and 18).
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The departing employee | The person's identity and that the departure is established | Employment & separation (in a collective separation: termination decision and execution); held there | yes | always |
-| The contracted outplacement provider | That a provider is under contract, and what the contract covers | Procurement. Open: no context-map row links Procurement and Employment & separation | no | always |
+| The contracted outplacement provider | That a provider, chosen in Organizational well-being, is under contract, engaged in advance, and what the contract covers (steward survey Human Resources 18) | Procurement, which holds the contract. Open: no context-map row links Procurement and Employment & separation | no | always |
 | Whether the person takes up the help | The departing employee's own choice | The departing employee. Open: how it is asked (entry, open question 3) | yes | Open |
 
 ## Outputs
@@ -36,12 +38,11 @@ Promises a departing employee that help to find the next work is arranged with a
 | The departing employee, handed over to the provider | The person's identity. Open: which further facts (entry, open question 3) | External party: outplacement provider. Open: not in the context map | yes |
 | What comes back from the provider | That the help has started, or could not be given. Open: anything further (entry, open question 4) | Employment & separation | yes |
 | That a person is in transition support | A fact about the departure | Organizational well-being (graph edge) | yes |
-| The request to contract a provider | That a provider is needed | Procurement. Open: no context-map row | no |
 
 ## Preconditions
 
 1. The person's departure is established; in a collective separation, a decision to terminate is recorded for the person (`mgmt:capability/termination-decision`, contract guarantee 4; "Help to find the next work is arranged for a departing employee").
-2. An outplacement provider has been contracted through Procurement (graph edge to Procurement; "The outplacement provider is contracted in Procurement").
+2. An outplacement provider, chosen in Organizational well-being, has been contracted through Procurement in advance (graph edge to Procurement; "The outplacement provider is chosen and engaged in advance"; steward survey Human Resources 18).
 
 ## Guarantees
 

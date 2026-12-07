@@ -49,6 +49,7 @@ Promises the Management Team's Disputes & claims, for a dispute or claim it runs
 5. Earlier advice is supplied as found; nothing is stated as complete and nothing is reconstructed (entry, open question 2; *Proposed* shape, no scenario covers it).
 6. Nothing goes to the outside service or to Disputes & claims except through a person holding the Regulatory advisor or Contract counsel role (graph, mode reason; *Proposed* shape for the unattended case; no scenario covers it).
 7. What was supplied for a case can be read afterwards by the roles that supplied it and by Disputes & claims (Outputs; *Proposed* shape, no scenario covers it).
+8. When a team's question about what a contract obliges becomes a dispute and passes whole to Disputes & claims, Contract support's further work on it is given here, as case support, and contract obligation advice on it ends (Legal 7; scenario "A contract-obligation question that became a dispute continues here as case support").
 
 ## Error behaviour
 

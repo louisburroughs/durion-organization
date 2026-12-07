@@ -18,6 +18,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
 ---
 
 # Agent requirements drafting: capability contract
@@ -39,7 +41,7 @@ Promises the Technical Team's Technical standards and Agent evaluation tooling t
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A draft awaiting confirmation | Requirements drafted with AI help, available to no one | Agent tooling engineer | no |
-| The confirmed draft of the AI agent requirements | Requirements for agent behaviour, autonomy and checks, confirmed by a person, not yet approved | Technical standards, to be put forward (graph relation). Open: no context-map row (entry, open question 1). Agent evaluation tooling, same subdomain, as requirements to evaluate against. Open: whether a draft may serve (entry, open question 3) | no |
+| The confirmed draft of the AI agent requirements | Requirements for agent behaviour, autonomy and checks, confirmed by a person, not yet approved | AI agent standards proposal, in Technical standards, which hands the finished draft to Technical standards for submission (decisions-steward-survey, AI & Agent Engineering 5 and Architecture & Standards 4). Open: no context-map row yet (entry, open question 1). Not to Agent evaluation tooling as criteria (decisions-steward-survey, AI & Agent Engineering 5) | no |
 
 ## Preconditions
 

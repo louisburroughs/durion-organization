@@ -85,4 +85,4 @@ Not settled; each is an open question:
 4. Whether evidence of customer needs may identify a customer or a person. *Proposed:* the assessment states needs by kind and names no person; the evidence stays where it is held, under the Research privacy safeguards widened by Product Evolution 9.
 5. Whether the Product marketer contributes (named in the journey stage, not in the graph's edges to this capability).
 6. What happens to an idea found to be within the existing scope, or within another team's product.
-7. Whether the team must agree the assessment by consensus, or only the proposal it supports (context map: "The roadmap and proposals are collective decisions").
+7. *Settled (Product Evolution 1):* the team's consensus is needed for the proposal it supports, not for the assessment.

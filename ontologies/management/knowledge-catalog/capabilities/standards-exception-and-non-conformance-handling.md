@@ -12,6 +12,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - mgmt:catalog/contract/certification-and-external-audits
   - mgmt:catalog/contract/control-remediation-follow-up
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
 ---
 
 # Standards exception and non-conformance handling
@@ -39,7 +40,7 @@ Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-
 ## Starts when
 
 - A team asks Standards for an exception to an approved standard (context map: Product Teams to Standards, "Requests for an exception to an approved standard; the decision back").
-- A report shows that a product or shared service does not meet an approved standard: from a pipeline check, an audit, a review or a team (Management journey, *Handling a shortfall against an approved standard*, trigger). In `mgmt:journey/certification-and-external-audit` this includes findings of a certification audit, which [Certification and external audits](certification-and-external-audits.md) records in Standards (stage 5).
+- A report shows that a product or shared service does not meet an approved standard: from a check, an audit, a review or a team (Management journey, *Handling a shortfall against an approved standard*, trigger). Checks are offered to teams, not forced into their pipelines (decisions-steward-survey.md, Shared Operations 3). Certification findings go to Compliance, not here (Shared Operations 3).
 
 ## Ends when
 
@@ -48,10 +49,15 @@ Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-
 
 ## Exceptions
 
-None is settled by a recorded decision. Open:
+Settled by Shared Operations 3 (decisions-steward-survey.md):
 
-- The standard embeds a Business Support security policy or a legal obligation: Standards cannot except it alone and the hand-off is not modelled (Management journey, exception request, stage 3 gap).
-- A team does not correct a shortfall: what follows is not set, and it must stay a service with help, not a routine gate (Management journey, shortfall, stage 4 gap).
+- A team cannot meet an approved standard: it asks Standards for an exception, decided after the Technical Team's advice; the risk is entered in the enterprise risk register; the standard applies meanwhile. Nothing is imposed as a gate.
+- The shortfall is against a Business Support security policy: it is an exception request to Business Support's Security policy & risk, not to Standards.
+- The shortfall is against a legal obligation: no exception can be granted.
+- A certification finding: it goes to Compliance.
+
+Open:
+
 - The request comes from the Business Support or Technical Team: the domain map says "a team"; the context map carries requests from Product Teams only.
 
 ## Rules it depends on

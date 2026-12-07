@@ -103,7 +103,7 @@ Edges within `tech:journey/mandatory-change-tooling-supply`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/delivery-pipeline-operation` | requires | `pt:capability/mandatory-change-planning` | Precondition 3: a mandatory change is run only once it is the team's approved planned work (its guarantee 1); stage 4 before stage 5 |
-| `tech:capability/mandatory-change-tooling` | precedes | `pt:capability/delivery-pipeline-operation` | Stage 3 before stage 5. Mere order: whether the team must use the tooling is undecided |
+| `tech:capability/mandatory-change-tooling` | precedes | `pt:capability/delivery-pipeline-operation` | Stage 3 before stage 5. Mere order: the tooling is an optional input (Product Development 3) |
 | `pt:capability/feature-implementation` | precedes | `pt:capability/delivery-pipeline-operation` | Both on stage 5; the pipeline runs on the change the team has built (row "releases"; precondition 1) |
 | `pt:capability/delivery-pipeline-operation` | precedes | `mgmt:capability/mandatory-cross-team-change-coordination` | Stage 5 before stage 7 (tracking to the fixed date). Mere order: how evidence reaches Shared services management is undecided |
 
@@ -119,7 +119,7 @@ Not reported: an edge with `tech:capability/adoption-support` or `tech:capabilit
 
 ## Open questions
 
-1. Whether the team must use the tooling for a mandatory change.
+1. Settled on 7 December 2026 (Product Development 3): the tooling is an optional input. Needs agreement from `tech-delivery-practices-tooling`.
 2. What the pipeline must show as evidence that the change is done, and how it reaches Shared services management.
 3. Whether the tooling for a mandatory change travels on the row "pipeline tooling, CI checks" or through Shared services management.
 4. Who approves a pipeline change beyond the accountable role.

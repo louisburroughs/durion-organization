@@ -189,6 +189,6 @@ open_questions:
   - "The mode's rule puts a review after the effect on each command. It must not be built as a step the team waits on."
   - "The cross-domain contract for 'sourcing and vendor advice' does not yet list the drafts in its Exposed table; the first event refers to it all the same."
   - "The hand-over to Contract support is wholly open; it is designed so that a builder sees the gap, not so that it is built as written."
-  - "No operation routes a technical component to the Technical Team's build-or-buy decision: no source records the route."
+  - "No operation routes a technical component to the Technical Team: the team makes its own service request for the build-or-buy evaluation and vendor and licence assessment (Procurement Advisory 4); the drafts only point to it."
   - "No operation corrects a draft the review finds wrong, and none keeps the self-service templates: the first is not recorded and the second is the Procurement guidance curator's contribution, with no contract line behind it."
   - "Other journeys use this capability (purchase advice, the Technical Team's build-or-buy decision); those uses are outside this design."

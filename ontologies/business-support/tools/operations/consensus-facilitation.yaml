@@ -115,20 +115,15 @@ operations:
       Use it when the Consensus facilitator has facilitated the discussion of the team that
       asked. The fact is what an escalation later shows as a step already taken.
     when_not_to_use: >-
-      Do not use it to record anything that was said, a member's position, or the team's
-      decision: the decision is recorded in the team. Do not use it to say that the matter
-      is deadlocked or that the facilitation has ended; both are open.
+      Do not use it to record anything that was said, a member's position, whether the team
+      reached consensus, or the team's decision: the decision is recorded in the team. Do not
+      use it to say that the matter is deadlocked.
     inputs:
       - fact: "Request for consensus facilitation"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
         note: ""
-      - fact: "That the matter is a hiring decision"
-        from: "pt:subdomain/consensus-decisions-escalation"
-        personal_data: false
-        required: conditional
-        note: "So that the order before escalation can be shown (contract guarantee 4)."
     outputs:
       - fact: "That a facilitated discussion took place"
         to: "bss:subdomain/consensus-facilitation-escalation-support"
@@ -149,7 +144,40 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "When a facilitation ends and whether its outcome may be noted are open (contract open question 4); the criteria for persistent deadlock are not defined (contract open question 7)."
+    open_note: "No outcome is noted (steward survey, Coaching & Advice 2); what else may be kept is open (contract open question 4); the criteria for persistent deadlock are not defined (contract open question 7)."
+
+  - id: "bss:operation/consensus-facilitation/record-help-ended"
+    purpose: "Report to the team that Business Support's help with its request has ended, so that the team's record of the request closes."
+    kind: command
+    when_to_use: >-
+      Use it when the Consensus facilitator's help with a team's request has ended, whether or
+      not the team reached consensus.
+    when_not_to_use: >-
+      Do not use it to say whether the team reached consensus, what it decided or anything
+      that was said. It is not an escalation and starts none.
+    inputs:
+      - fact: "Request for consensus facilitation"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the help has ended"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [5, 8]
+    errors:
+      - "bss.not-ready.consensus-facilitation-not-requested"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "bss:permission/consensus-facilitation/record-help-ended"
+    callers:
+      roles:
+        - "bss:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
 
   - id: "bss:operation/consensus-facilitation/read-facilitation-status"
     purpose: "See whether a facilitation a team asked for has been received or has taken place."

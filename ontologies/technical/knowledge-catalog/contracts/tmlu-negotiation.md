@@ -73,7 +73,7 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | A first TMLU is to be negotiated and the member's first responsibilities have not been allocated | `tech.not-ready.first-responsibilities-not-allocated` | No negotiation is opened | Have the first responsibilities allocated (Responsibility allocation), then start again |
 | An AI agent is to propose, negotiate or accept a commitment, or to open or conclude a negotiation | `tech.not-permitted.tmlu-negotiation-by-ai-agent` | Nothing is proposed, negotiated, accepted or recorded | The member and the team's members act themselves |
 | The development plan is to become, or to limit, the commitments of the first TMLU, and no rule says how the two relate | `tech.undecided.development-plan-and-first-tmlu-relation` | Open | Stop and raise the open question (open question 2) |
-| The member and the team do not reach negotiated commitments | `tech.undecided.tmlu-negotiation-not-concluded` | Open; nothing stands as the member's TMLU | Stop and raise the open question (open question 5) |
+| The member and the team do not reach negotiated commitments | `tech.undecided.tmlu-negotiation-not-concluded` | Open; nothing stands as the member's TMLU | Take the dispute to the team's consensus (Team Management 1); if that fails, raise the open question (open question 5) |
 
 Facilitation that is not asked for, or not available, is not an error: the negotiation is the member's and the team's.
 
@@ -110,9 +110,9 @@ Edges to capabilities of `tech:journey/new-hire-onboarding-and-assessment` only.
 
 1. Whether a new hire placed by the Management Team is a member on placement alone (journey stage 1, gap). Precondition 1 cannot be checked fully until it is decided. No context-map row carries the new member from Onboarding & capability assessment (Talent Development) into Responsibilities & TMLUs.
 2. How the development plan and the first TMLU relate (journey stage 7, gap; entry, open question 2).
-3. No context-map row carries Business Support's TMLU facilitation to the Technical Team; the Business Support map's row "TMLU negotiation & reviews" is with Product Teams only. How the team asks for facilitation is therefore not in this contract.
-4. The TMLU procedures are not in a catalog and no row brings them to the team; what they require of a negotiation (who takes part, how commitments are accepted) is Open.
-5. What happens when the member and the team do not reach negotiated commitments.
-6. Whether the team's agreement of a TMLU is always a consensus decision of the whole team, or of the affected colleagues (entry, open question 4). Guarantee 2 follows the candidate journey.
+3. No context-map row yet carries Business Support's TMLU facilitation to the Technical Team; the Business Support map's row "TMLU negotiation & reviews" is with Product Teams only. The row is decided (Team Management 9) and waits for the maps; how the team asks for facilitation is not in this contract until then.
+4. The TMLU procedures are not in a catalog yet; Governance will tell the team directly (Team Management 10). What they require of a negotiation (who takes part, how commitments are accepted) is Open.
+5. What happens when the member and the team do not reach negotiated commitments. A dispute goes to the team's consensus (Team Management 1); beyond that, Open.
+6. *Closed (Team Management 1, 7 December 2026):* a TMLU needs the agreement of those affected (the member and affected colleagues); whole-team consensus is kept for a dispute.
 7. Guarantee 5 has no scenario of its own in the specification.
 8. Employment-record and employment-agreement law for a TMLU: none is stated (US federal and the states involved, not listed; Canada by province). The RAG holds no source.

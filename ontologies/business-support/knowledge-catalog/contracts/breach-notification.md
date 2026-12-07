@@ -19,11 +19,12 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/domain-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
 ---
 
 # Breach notification: capability contract
 
-Promises Security operations & incident response, and through it the affected team, that the facts of a security incident involving personal data are assessed for notification duties with outside legal expertise, that the Privacy officer decides and the decision is recorded with its reasons, and that in a declared emergency no outside notice leaves without Brand & corporate communications' approval. Written for one journey: *Advising a team when a vendor fails to deliver* (`bss:journey/vendor-failure-advice`, stage 2). It states no law.
+Promises Security operations & incident response, and through it the affected team, that the facts of a security incident involving personal data are assessed for notification duties with outside legal expertise; that the Privacy officer decides on the scope known and revisits the decision as the scope fills, and records it with its reasons; that notices are approved in Privacy & data protection and go to authorities on the Data protection authorities row; that the affected team's Customer success & accounts receives the decision and tells its customers; and that in a declared emergency no public message leaves without Brand & corporate communications' approval. Written for one journey: *Advising a team when a vendor fails to deliver* (`bss:journey/vendor-failure-advice`, stage 2), with the decision of 7 December 2026 (Data Management & Security 7). It states no law.
 
 ## Inputs
 

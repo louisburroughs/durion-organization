@@ -49,3 +49,10 @@ Feature: Dispute case support
     When the Legal hold requester asks Records management & retention directly for a legal hold
     Then the hold is handled in Records management & retention
     And case support has placed no hold and preserved no record itself
+
+  Scenario: A contract-obligation question that became a dispute continues here as case support
+    Given a team's question about what a contract obliges has become a dispute
+    And the matter has passed whole to Disputes & claims
+    When Disputes & claims needs Contract support's work on it
+    Then that work is given as dispute case support for Disputes & claims
+    And contract obligation advice on that question has ended

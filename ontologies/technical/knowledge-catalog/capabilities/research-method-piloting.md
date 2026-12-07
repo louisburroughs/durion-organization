@@ -50,7 +50,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 ## Ends when
 
-*Proposed* boundary, drawn from the journey and not from a decision: the Practitioner research methodologist has recorded a pilot result, a judgement of how the method worked with domain practitioners, which the documentation and offer of the method (stage 5) can draw on. Documenting and offering the method is not this capability (Adoption documentation, Ontology method coaching, stage 5); neither is running a Product Team's research (stage 6, Product Team).
+*Proposed* boundary, drawn from the journey and not from a decision: the Practitioner research methodologist has recorded a pilot result, a judgement of how the method worked with domain practitioners against the success criteria written before the pilot started (Knowledge Engineering 8), held in Practitioner research methods as de-identified findings about the method (Knowledge Engineering 7), which the documentation and offer of the method (stage 5) can draw on. Documenting and offering the method is not this capability (Adoption documentation, Ontology method coaching, stage 5); neither is running a Product Team's research (stage 6, Product Team).
 
 ## Exceptions
 
@@ -61,11 +61,11 @@ Settled by a domain map, a context map, the guidelines or a catalog rule:
 - **Knowledge, not people's data.** What the pilot says about the method holds no practitioner's personal details (policy, point 5; guide 4).
 - **Piloting adds no rule.** It sets no privacy requirement or retention period and chooses no US state or Canadian province (policy, point 6; Business Support policies).
 - **Piloting offers nothing and approves nothing.** The method is offered at stage 5, as a method teams adopt because it helps (Technical context map, design principle 2; open host service). Piloting runs, approves or stops no Product Team's research ("The Product Team runs the research", guide 4).
+- **A pilot runs inside a willing Product Team's research, and that team holds the records.** The piloting team holds the recordings, transcripts and consent, and carries out the retention rule for them; Practitioner research methods keeps only de-identified findings about the method (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 7).
+- **No offer without a pilot, and no pilot without criteria.** A new interview or observation method is piloted before it is offered. It is judged against success criteria written before the pilot starts, and the judgement is recorded in Practitioner research methods (Knowledge Engineering 8).
 
 Not settled; each is an open question:
 
-- Who holds the pilot's research records (open question 1).
-- What makes a pilot good enough to offer the method (open question 2).
 - How practitioners are found for a pilot, and what follows if too few take part or one withdraws (open question 3).
 - How the pilot result reaches stage 5 (open question 5).
 
@@ -94,7 +94,7 @@ No law is stated here. A pilot records interviews or observation of practitioner
 
 ## Personal data
 
-The pilot result and the observations on how the method worked hold none. The pilot's research records (recordings, transcripts, consent of the practitioners who took part) are personal data. The Technical glossary says research records are "held by the Product Team that runs the research ... Not held by the Technical Team"; where a pilot's records are held is not decided (open question 1).
+The pilot result and the observations on how the method worked hold none. The pilot's research records (recordings, transcripts, consent of the practitioners who took part) are personal data. The Technical glossary says research records are "held by the Product Team that runs the research ... Not held by the Technical Team"; a pilot's records are held by the Product Team whose research ran the pilot (Knowledge Engineering 7).
 
 ## Open questions
 
