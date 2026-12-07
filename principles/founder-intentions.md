@@ -98,3 +98,11 @@ An intention is not a decision. A decision is made only when it is recorded in a
 - **Refines:** principles 9 (freedom inside clear guardrails) and 11 (enable, don't gate); with I-8, a team's acceptance is bounded by both the policy and the appetite.
 - **Settles:** steward survey Data Management & Security 11 (who may accept a security risk instead of fixing it), and how a security shortfall is handled beside a standards shortfall in Shared Operations 3.
 
+### I-11. A Management Team deadlock ends by subject
+
+- **Recorded:** 7 December 2026, from The Board's answer to steward survey Team Management 2, after escalation to the founder agents (`ontologies/management/domain-models/reviews/survey-responses/`).
+- **Question:** When the Management Team cannot reach consensus and coaching has not settled it, does the CEO's or the CTO's decision settle it? (A: it settles every matter; B: it is direction only on every matter, then the board; C: by subject, as the founders questionnaire divides it; D: it settles it only when the matter cannot wait.)
+- **The Board's words:** "C"
+- **Intent (paraphrase of option C):** strategy and product direction: the CEO's answer settles it; technical matters: the CTO's answer settles it; people and hiring, finance and sales: direction only, and the team must still agree; reserved matters (such as debt, equity, a sale of the company) need both the CEO and the CTO.
+- **Refines:** I-4 (tie-breakers for the C-suite) and principle 10 (an escalation gives a new perspective, not a forced decision): the tie-breaker applies only in a founder's own areas.
+- **Settles:** steward survey Team Management 2 and the objection to it; the Management domain map row on the Management Team's own deadlocks ("which matters count as weighty enough"). It bears on Human Resources 1 (termination is a people matter) and Risk & Compliance 1 (emergencies follow their own rows).
