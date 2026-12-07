@@ -43,6 +43,23 @@ Feature: Operating budget planning
     And the Business Support Team neither approves nor refuses the draft
     And the team's consensus is the last step
 
+  # Decisions: Procurement Advisory 2; Financial Advisory 5 and 7 (Business Support).
+  Scenario: Limit guidance with values missing does not hold up the budget
+    Given the Team finance steward has drafted the operating budget
+    And the team has shared its product results, forecast and recorded spend with its request for advice
+    And the published limits or the budget have no values yet
+    When the Business Support Team gives limit guidance on the draft
+    Then the guidance is recorded as "not given, values missing"
+    And the stage is not skipped
+    And the Product Team goes on to its consensus on the draft without waiting
+
+  # Decision: Marketing & Analytics Enablement other 18 (Business Support).
+  Scenario: Sales targets never reach the budget
+    Given the Product Team has agreed sales targets in Go-to-Market
+    When the Team finance steward drafts the operating budget
+    Then the draft takes the revenue expectation carried in the approved forecast
+    And the sales targets themselves are not an input to the draft
+
   # Decision: Finance 7.
   Scenario: A plan that shapes spending commits no spend until the agreed budget holds it
     Given a plan that shapes spending has been approved by its accountable role

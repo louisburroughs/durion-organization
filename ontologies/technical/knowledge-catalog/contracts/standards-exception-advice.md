@@ -103,7 +103,7 @@ Not reported: the request reaches Standards before the advice (precondition 1), 
 
 1. What an exception means in `pt:journey/external-change-into-roadmap` when the imposed change is not an approved standard (entry, open question 1).
 2. Advice to a team before it asks Standards, as `pt:journey/standards-exception` stages it (entry, open question 2).
-3. Advice on a shortfall (entry, open question 3).
+3. Advice on a shortfall (entry, open question 3). Settled in part: a team that cannot meet a standard asks Standards for an exception, decided after this advice, and certification findings go to Compliance (Shared Operations 3). Advice on a shortfall not brought as a request stays open.
 4. Settled: a security-policy shortfall is an exception request to Business Support's Security policy & risk, and a legal obligation cannot be excepted (Shared Operations 3; guarantee 7). Where an approved standard only embeds such a policy or obligation, which part is excepted in Standards is not stated (entry, open question 4).
 5. Requests from teams other than Product Teams, including the Technical Team's own (entry, open question 5).
 6. Whether the requesting team receives the advice, and how the talk with the team happens with no context-map row (entry, open question 6); the fifth input rests on it.

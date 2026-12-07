@@ -26,6 +26,7 @@ sources:
   - mgmt:catalog/capability/sanctions-and-export-screening
   - mgmt:catalog/specification/sanctions-and-export-screening
   - mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
 ---
 
 # Trade screening for a Product Team: cross-domain contract
@@ -98,7 +99,7 @@ Codes are raised by the capability contract; those marked *new* are proposed in 
 ## Open questions
 
 1. Which Product Team subdomain is the other end of the row for screening a customer: Product engineering (Product Team context map) or Sales & customer contracts (both graphs). The front matter copies the Product Team map. Needs agreement from `pt-go-to-market` and `pt-product-development`.
-2. Whether a result of "blocked" binds the team as a legal obligation, and what the team may do while a match awaits a decision.
+2. *Decided 7 December 2026 (steward survey, Product Team, Go-to-Market 2):* a blocked result binds and closes the opportunity; negotiation may go on while a match awaits a decision; signing and activation wait for the result. What the prospect is told on a blocked result is not decided.
 3. The programme and the classification half of the row have no contract; they are for the trade-compliance programme's own run.
 4. Which facts about a prospective customer are handed over, where the screening record is held and which privacy rules cover it. Needs agreement from `bss-data-management-security`.
 5. Self-service sign-ups have no referral by a person; whether this contract covers them is open.

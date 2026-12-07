@@ -25,6 +25,8 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
 ---
 
 # Profit-share allocation: capability contract
@@ -41,6 +43,7 @@ Promises the Technical Team's members that the team's share of total company pro
 | The allocation proposal | How the share would be allocated among the members | Team budget steward, who prepares it | yes; a member's proposed share. *Proposed:* held in Team budget & profit-share allocation, the team's own records | always |
 | That the team has reached consensus on the allocation | A fact about the team's decision | Consensus decisions & escalation (Technical Team), Consensus decision-making; Consensus facilitator | no | always |
 | The basis for allocating among members | Open: none is decided (open question 1) | Open | Open | Open |
+| The effect of a profit-rule change | How a change to the profit participation rules affects the team, explained before the effective date on a modelled figure that states the date, with a calculated participation | Financial Advisory, Business Support Team (Financial Advisory 11). No row in the Technical Team's map carries it | no | when a profit rule changes |
 
 ## Outputs
 

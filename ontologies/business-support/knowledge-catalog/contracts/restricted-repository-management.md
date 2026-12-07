@@ -29,7 +29,7 @@ Promises whoever has a sensitive company record to keep with restricted access t
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The repository rules | For a kind of record: that a restricted repository is provided for it, and how records in it are organised and controlled | Records manager (graph mode reason: "a role owns the rules") | no | always. None is written yet |
-| The record put forward | That a record of a named kind is to be kept with restricted access, and the record itself | Open. For this journey, Candidate screening support (Candidate screener); no context-map row carries it (open question 2) | yes for an applicant record; held in Candidate screening support (`bss:catalog/contract/applicant-record-keeping`, guarantee 2). Open: who holds it once placed (open question 1) | to place a record |
+| The record put forward | That a record of a named kind is to be kept with restricted access, and the record itself | Open; no context-map row carries it (open question 2). Never an applicant record, which Candidate screening support holds (People Enablement 2) | yes where the record is about a person | to place a record |
 | The Records manager's decision on a case the rules do not cover | That the Records manager decided how the case is handled. Open: what may be decided (open question 3) | Records manager | Open | when the rules do not cover the record |
 | The access held on the repository | Who holds access to the records in a restricted repository | Identity & access management (context map: "access to restricted records") | yes; held in Identity & access management | to keep the repository controlled |
 
@@ -58,6 +58,7 @@ No record is ever placed in the organization ontology. This file names kinds of 
 4. Nothing is disposed of by this capability; disposal at the end of a period sits in Records disposal, or with the record's holder (same scenario; `bss:catalog/contract/records-disposal`).
 5. A record the rules do not cover is not placed by rule; the case goes to the Records manager ("A case the repository rules do not cover goes to the Records manager").
 6. Whether a restricted repository is provided for a kind of record, and the record of a deposit, can be read afterwards; reading them shows no record's content (Outputs; *Proposed* shape, no scenario covers it).
+7. No applicant record is placed in a restricted repository provided here; Candidate screening support holds it during screening and carries out Records management & retention's rules on it, disposal of a non-hire record included ("An applicant record stays with Candidate screening support"; Business Support steward survey, People Enablement 2).
 
 ## Error behaviour
 
@@ -69,7 +70,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | It is asked which restricted repository holds a kind of record and none is provided for it | `bss.not-found.no-restricted-repository-for-record-kind` (*new*) | Nothing is stated as provided | Asks the Records manager; keeps the record where it is held |
 | A record is put forward that the rules do not cover | `bss.not-ready.repository-case-awaits-records-manager` (*new*) | The record is not placed by rule; the case is with the Records manager (guarantee 5) | Waits for the Records manager. Open: what may be decided |
 | It must be told whether a kind of record is sensitive enough for a restricted repository | `bss.undecided.sensitive-record-kinds-not-defined` (*new*) | No kind is assumed in or out | Stops and raises the open question (entry, open question 2) |
-| An applicant record is to be placed in, or is asked for from, a restricted repository | `bss.undecided.applicant-record-in-restricted-repository` (*new*) | The applicant record stays held in Candidate screening support; nothing is moved on an assumption | Stops and raises the open question (open question 1) |
+| An applicant record is to be placed in, or is asked for from, a restricted repository | `bss.declined.applicant-record-held-in-screening` (*new*, replaces `bss.undecided.applicant-record-in-restricted-repository`) | The applicant record stays held in Candidate screening support (guarantee 7) | Keeps the record in Candidate screening support, which carries out the retention rules and disposal |
 | Access to a restricted record is asked of this capability | `bss.declined.access-not-granted-by-repository-management` (*new*) | No access is granted (guarantee 2) | Asks Identity & access management (Access provisioning) |
 | No access policy sets who may see the restricted records | `bss.undecided.access-policy-not-defined` | Nothing is granted by rule | Stops and raises the open question |
 | Disposal of a record in a restricted repository is asked of this capability | `bss.declined.repository-management-disposes-of-nothing` (*new*) | Nothing is disposed of (guarantee 4) | Uses Records disposal, or Non-hire record disposal for an applicant record its holder keeps |

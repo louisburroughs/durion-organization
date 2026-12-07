@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/capability/strategic-theme-setting
   - mgmt:catalog/capability/disclosure-policy
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 ---
 
 # Investor feedback intake
@@ -79,9 +80,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What "without letting them bypass the disclosure policy" covers. This entry reads it from the maps: nothing is said back to investors except as the policy allows, and internal plans are not exposed in the exchange. Whether it also means feedback must come through Existing investor relations only is not recorded.
-2. Whether an investor's expectation can bind the strategy (through an investor agreement, a board seat or a vote) and not only inform it. The corporate documents and investor agreements are not in the RAG. For the steward: it changes the specification's outcome.
-3. Feedback given directly to a person in Strategy, or by an investor acting as a board member: where it is recorded and whether it counts as investor feedback or as board oversight.
+1. What "without letting them bypass the disclosure policy" covers. This entry reads it from the maps: nothing is said back to investors except as the policy allows, and internal plans are not exposed in the exchange. Feedback comes through Existing investor relations only (Strategy & Governance 2).
+2. *Settled* (Strategy & Governance 2): an expectation binds only through an agreement, a board seat or a vote. Which agreements exist is not in the RAG.
+3. *Partly settled* (Strategy & Governance 2): feedback given directly is passed to Existing investor relations. Whether a board member's view counts as investor feedback or board oversight is still open.
 4. Whether the feedback can name an investor or a person, and where that record is held ("one investor record" sits in Finance & Investor Relations).
 5. No context-map row carries anything from Strategy back to Existing investor relations (that the feedback was taken in, or a reply). Reported as a hand-over with no row.
 6. Where this capability ends and Investor feedback handling (Existing investor relations) begins; that capability is being written by `mgmt-finance-investor-relations`.

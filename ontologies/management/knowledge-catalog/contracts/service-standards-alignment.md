@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
 ---
 
 # Service standards alignment: capability contract
@@ -58,6 +59,7 @@ No fact about a person is an input or an output.
 5. An approved alignment amendment is not part of the service agreement in force until both sides have agreed it in Service agreement management ("A new service's agreement is brought in step with the service standards"; `mgmt:catalog/contract/service-agreement-management`, guarantee 4).
 6. No agreement is checked or amended for a service Business Support has not decided to offer ("Alignment waits for Business Support's decision to offer the service").
 7. The capability approves, changes or retires no standard, decides no exception, sets no service level and publishes no catalog entry (entry, Where it sits; domain map, Standards row).
+8. For a new Business Support service, the check is finished before the service agreement is made: no first agreement is made while the check is unfinished (Service Management 5; "The check is finished before a new service's agreement is made").
 
 ## Error behaviour
 

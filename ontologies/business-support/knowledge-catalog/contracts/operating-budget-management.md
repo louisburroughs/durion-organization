@@ -22,6 +22,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1)
 ---
 
 # Operating budget management: capability contract
@@ -68,6 +70,8 @@ The result is the only output of the check. There is no budget confirmation: no 
 8. When spending diverges from the budget, the operating budget itself changes only by the team's consensus here; adjusting the work plan is Project management's, under the team's usual planning agreement, and changes no budget ("Spending that diverges changes the budget only by consensus"; steward survey, Team Management 10).
 9. The agreed operating budget is passed to the Management Team's books as a fact the team owns, and the books do not approve it; profit share stays outside the operating budget, in its own allocation (steward survey, Team Management 11; no scenario).
 10. The team's own orders, expense claims and card spend are confirmed by the team against this budget, as a Product Team's are; Payables, Management Team, pays (steward survey, Team Management 12; no scenario; no Business Support capability for the confirmation exists yet, Open questions, 11).
+11. A role that owns a Business Support service buys within the agreed operating budget and the Management Team's limits without a consensus decision for each purchase: the people-practice trainer buys an outside training programme it judges fit from the agreed budget, and Payables pays ("A purchase within the agreed budget needs no consensus of its own"; steward survey, People Enablement 9).
+12. When the team lacks coaching or legal capacity, it buys outside help itself, from its own operating budget and within its limits, after its own budget check (guarantee 7) and through a purchase stage (sourcing advice, contract, signature routing) before the engagement ("Outside help in a shortfall is bought from the team's own budget"; steward survey, Service Management 1).
 
 ## Error behaviour
 
@@ -124,3 +128,4 @@ Removed by the decisions of 5 December 2026: the row in which this capability `r
 10. Whether the Business Support Team takes budget advice from its own Financial Advisory domain for its own budget, as a Product Team may, is not recorded (entry, Rules).
 11. Where the team's confirmation of its own orders, claims and card spend sits as a capability (steward survey, Team Management 12): no Business Support capability names it; the graph needs one, or this capability takes it.
 12. Guarantees 9 and 10 have no scenario; guarantee 7 has no error code.
+13. Guarantees 11 and 12 (steward survey, People Enablement 9 and Service Management 1) are written as promises only: no operation of this capability records a purchase, for the same reason as open question 11. What the Management Team's limits on outside buying are is not defined.

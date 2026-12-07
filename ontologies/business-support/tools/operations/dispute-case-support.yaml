@@ -166,7 +166,7 @@ operations:
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: true
         required: conditional
-        note: "When legal analysis was asked for."
+        note: "When legal analysis was asked for, and only before Disputes & claims has instructed outside counsel (Risk & Compliance 15)."
       - fact: "The contract and its negotiation history"
         from: "bss:subdomain/contract-support"
         personal_data: true
@@ -185,7 +185,7 @@ operations:
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
     preconditions: [1, 2, 4, 5]
-    guarantees: [1, 2, 3, 5, 6]
+    guarantees: [1, 2, 3, 5, 6, 9]
     errors:
       - "bss.not-ready.no-dispute-or-claim-run"
       - "bss.not-ready.case-analysis-not-returned"

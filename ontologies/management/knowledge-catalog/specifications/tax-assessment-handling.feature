@@ -8,11 +8,19 @@
 #          ontologies/management/domain-models/context-map.md (Tax & statutory filings to Compliance, both rows),
 #          ontologies/management/domain-models/journey-map.md (Responding to a government inquiry or audit;
 #          Responding to a tax assessment, enquiry or audit),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
 # Not covered, because undecided: what passes directly between a tax authority and Tax & statutory filings;
-# the line between a routine exchange and an assessment; a contested assessment; an outside tax adviser;
-# the release of the hold. See Open questions in capabilities/tax-assessment-handling.md.
+# exchanges that are neither a question on a filed return nor an assessment; a contested assessment; an
+# outside tax adviser; the release of the hold. See Open questions in capabilities/tax-assessment-handling.md.
 Feature: Tax assessment handling
+
+  Scenario: A routine question on a filed return stays in Tax & statutory filings
+    Given a tax authority asks a question about a return Durion has filed
+    And it has raised no assessment, enquiry or audit
+    When the question reaches Tax & statutory filings
+    Then it is handled in Tax & statutory filings
+    And the inquiry journey is not started
 
   Scenario: Facts and records for a tax assessment are supplied to Compliance once the Financial controller has approved them
     Given a tax authority has raised an assessment, enquiry or audit

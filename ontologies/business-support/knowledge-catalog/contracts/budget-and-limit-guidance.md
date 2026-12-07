@@ -59,6 +59,7 @@ The team's budget and the published outside-buying limits are not preconditions:
 5. Planned buying that does not fit the budget is stated as such and comes with a pointer to the funding, phasing or cost alternatives Financial Advisory sets out; the choice among them stays with the team. Scenario: "Planned buying that does not fit the budget leads to alternatives, not a refusal".
 6. When the outside-buying limits have no values, the guidance on the limits is recorded as "not given, values missing", no purchase is presented as within or above a limit, and the journey goes on. Scenario: "Limits with no values are recorded as not given and the journey goes on"; Procurement Advisory 2.
 7. When no budget exists to guide within, the guidance on the budget is recorded as "not given, values missing", no fit within a budget is stated, and the journey goes on. Scenario: "No budget to guide within is recorded as not given and the journey goes on"; Procurement Advisory 2.
+8. While the operating budget is being set, the guidance is given on the team's draft budget (drafted in Team budget & P&L) and before the team agrees the budget by consensus. Product Team decisions-steward-survey.md, Finance 5. No scenario yet.
 
 "Does not fit the budget" (guarantee 5) and "not given, values missing" (guarantees 6 and 7) are outputs, not errors.
 
@@ -70,13 +71,12 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | --- | --- | --- | --- |
 | The team has not stated what it plans to buy (precondition 2) | `bss.not-ready.planned-buying-not-stated` | No guidance is given; nothing is decided for the team | States the planned buying, then asks again |
 | The team's budget has not reached Sourcing & purchasing advice over the row "team budgets" | `bss.undecided.team-budget-handover-to-sourcing` (existing) | Nothing is passed on by an unrecorded rule; if the team does not state its budget, the budget part is "not given, values missing" (guarantee 7) | States its budget itself; the open question stays raised |
-| Guidance is asked for while the next budget is being set and only the current period's budget exists | `bss.undecided.budget-to-guide-within` | No fit is stated against a budget chosen by an unrecorded rule; the journey goes on | Open: Open question 1 |
-
-Limits with no values and a missing budget are no longer errors: they give the output "not given, values missing" (guarantees 6 and 7).
 | The planned buying is above a published outside-buying limit | `bss.undecided.purchase-above-outside-buying-limit` | The guidance states that the buying is above the limit and nothing more; no route is invented and no limit is waived | Open: Open question 2 |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 9 |
 | The review afterwards finds guidance already given to be wrong | `bss.undecided.guidance-found-wrong-at-review` | Open; the team's decision stays its own | Open: Open question 4 |
 | Guidance is looked for and none has been given | `bss.not-found.no-budget-and-limit-guidance-given` | Nothing is returned as guidance | Asks for the guidance |
+
+Limits with no values and a missing budget are no longer errors: they give the output "not given, values missing" (guarantees 6 and 7). Which budget to guide within while the budget is being set is no longer an error either: it is the team's draft (guarantee 8; Finance 5).
 
 ## Rules enforced
 

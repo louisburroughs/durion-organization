@@ -2,11 +2,12 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/revenue-expectation-forecasting
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/financial-advice-is-advisory
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/financial-advice-is-advisory;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6 and 7)
 # Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
 # The approval by the Pricing steward rests on the graph's candidate mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: whether revenue expectations need the team's consensus as well as the role's approval;
-#          which periods they cover; what they must contain; what happens to earlier revenue expectations when new
+# Settled (Finance 7): revenue expectations stand on the Pricing steward's approval; only the budget needs consensus.
+# Not specified because undecided: which periods they cover; what they must contain; what happens to earlier revenue expectations when new
 #          ones are approved; whether a calculation on prices the team has not agreed is revenue expectations.
 Feature: Revenue expectation forecasting
   Turning prices, plans and subscription numbers into revenue expectations for the
@@ -18,8 +19,15 @@ Feature: Revenue expectation forecasting
     And the Business analyst has supplied the subscription numbers and trends
     And revenue expectations have been drafted from them with the assumptions they rest on
     When the Pricing steward approves the draft and its assumptions
-    Then the revenue expectations are available to Team budget & P&L for the budget and the forecast
+    Then the revenue expectations are available to Team budget & P&L for the forecast
     And the revenue expectations state the assumptions they rest on
+
+  # Steward survey, Finance 6
+  Scenario: Revenue expectations reach the budget only through the forecast
+    Given the Pricing steward has approved revenue expectations
+    When the operating budget is drafted
+    Then the revenue expectations reach it only through Revenue and cost forecasting
+    And they are not taken into the draft budget directly
 
   Scenario: Drafted revenue expectations do not enter the budget until the Pricing steward has approved them
     Given revenue expectations have been drafted

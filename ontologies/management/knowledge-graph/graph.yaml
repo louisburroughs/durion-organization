@@ -4329,11 +4329,11 @@ nodes:
           roles: ["bss:role/regulatory-advisor", "bss:role/privacy-officer", "mgmt:role/compliance-officer"]
         - name: "Definition of the required controls and their owners"
           roles: ["mgmt:role/compliance-officer"]
-        - name: "Translation into working standards"
-          roles: ["mgmt:role/standards-steward"]
         - name: "Publication of the obligation in versioned form"
           roles: ["mgmt:role/compliance-officer"]
           gap: "The published-language format for obligations is not yet a knowledge-catalog entry (context-map.md next steps)."
+        - name: "Translation into working standards"
+          roles: ["mgmt:role/standards-steward"]
         - name: "Planning of a mandatory change by every team where one is needed"
           roles: ["mgmt:role/shared-services-agreement-owner"]
         - name: "Advice to teams on meeting the obligation"
@@ -4435,13 +4435,12 @@ nodes:
         - name: "Gathering of facts and records from the subject's owner"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/financial-controller", "mgmt:role/employment-and-separation-officer", "mgmt:role/payroll-and-benefits-administrator", "bss:role/privacy-officer", "bss:role/records-manager"]
         - name: "Legal advice on the position"
-          roles: ["bss:role/regulatory-advisor"]
-          gap: "Whether outside counsel for an inquiry is instructed from Compliance or Disputes & claims is not recorded."
+          roles: ["bss:role/regulatory-advisor", "mgmt:role/disputes-and-claims-coordinator"]
         - name: "Responses to the agency"
           roles: ["mgmt:role/compliance-officer"]
         - name: "Carrying out of the outcome"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/financial-controller"]
-          gap: "Who agrees a penalty or settlement with an agency is not recorded."
+          gap: "An agency penalty is agreed in Disputes & claims within delegated limits and by the CEO above a limit, once Governance lists it (Risk & Compliance 13); the role that decides within limits (a Disputes and claims lead) is a parked role question."
         - name: "Report of the outcome and release of the hold"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/compliance-officer", "mgmt:role/enterprise-risk-officer"]
           gap: "No capability names the release of a legal hold."
@@ -4582,6 +4581,7 @@ nodes:
           gap: "Who in the Management Team decides to settle, and at what level the board is involved, is not recorded."
         - name: "Settlement, judgment or withdrawal"
           roles: ["mgmt:role/disputes-and-claims-coordinator", "mgmt:role/chief-executive-officer"]
+          gap: "The board decides material matters (Risk & Compliance 13); no stage or capability carries that decision yet."
         - name: "Payment, recording and reporting"
           roles: ["mgmt:role/payables-specialist", "mgmt:role/financial-controller", "mgmt:role/corporate-secretary", "mgmt:role/enterprise-risk-officer"]
           gap: "No capability names paying a settlement or judgment; supplier payment is the nearest fit."
@@ -4610,7 +4610,6 @@ nodes:
           roles: ["mgmt:role/disputes-and-claims-coordinator"]
         - name: "Resolution and return to the team"
           roles: ["mgmt:role/disputes-and-claims-coordinator", "pt:role/customer-success-partner", "mgmt:role/billing-operations-specialist"]
-          gap: "Whether a settlement credit to a customer falls under the team pricing limit or is a Management decision is not recorded."
         - name: "Recording in the books and register"
           roles: ["mgmt:role/financial-controller", "mgmt:role/enterprise-risk-officer"]
   - id: mgmt:journey/escalated-chargeback
@@ -23301,17 +23300,17 @@ edges:
     to: mgmt:capability/regulatory-requirements-translation
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/obligation-adoption
     to: mgmt:capability/standards-publication-and-versioning
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/obligation-adoption
     to: mgmt:capability/obligations-register-publication
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: mgmt:journey/obligation-adoption
     to: mgmt:capability/mandatory-cross-team-change-coordination
     type: uses
@@ -34114,12 +34113,6 @@ edges:
     props:
       basis: "graph relates_to edges (Enterprise risk officer on defence-direction); mgmt:catalog/contract/insurance-programme-management guarantee 3"
       note: "The insurance claim runs alongside the defence."
-  - from: mgmt:capability/insurance-programme-management
-    to: mgmt:capability/outside-counsel-instruction
-    type: precedes
-    props:
-      basis: "mgmt:journey/lawsuit-defence stages 4 and 5"
-      note: "Order only: stage 4 before stage 5; whether the insurer has a say in counsel is open."
   - from: mgmt:capability/defence-direction
     to: mgmt:capability/lawsuit-and-claim-intake
     type: requires
@@ -34186,12 +34179,6 @@ edges:
     props:
       basis: "mgmt:catalog/contract/outside-counsel-instruction precondition 1"
       note: "Precondition 1 (the claim is recorded) holds only because intake recorded it."
-  - from: mgmt:capability/outside-counsel-instruction
-    to: mgmt:capability/corporate-purchasing
-    type: parallel_with
-    props:
-      basis: "mgmt:journey/lawsuit-defence stage 5; graph relates_to edge to mgmt:subdomain/procurement"
-      note: "Both are used at stage 5 and the graph names the engagement as handled as a corporate purchase; whether it is, and in which order, is open."
   - from: mgmt:capability/outside-counsel-instruction
     to: mgmt:capability/supplier-invoice-processing
     type: precedes
@@ -36535,3 +36522,60 @@ edges:
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)"
       note: "Risk assessment and treatment supplies the conditions the risk position requires."
+  - from: mgmt:journey/product-sale-or-spin-off
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/government-inquiry-response
+    to: mgmt:capability/outside-counsel-instruction
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/government-inquiry-response
+    to: mgmt:capability/dispute-settlement-and-resolution
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:capability/above-limit-contract-signature
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)"
+      note: "A settlement above a delegated limit is signed in Governance."
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:capability/corporate-purchasing
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)"
+      note: "Counsel is engaged through Corporate purchasing in Procurement."
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:capability/insurance-programme-management
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)"
+      note: "Where a claim is insured, counsel follows the policy's consent terms, checked through Insurance programme management."
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:capability/insurance-programme-management
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)"
+      note: "Where a claim is insured, settlement follows the policy's consent terms, checked through Insurance programme management."
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "source of matters referred straight to Disputes & claims from Employment & separation"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)"
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "source of matters referred straight to Disputes & claims from Accounting & financial reporting"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)"
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "source of matters referred straight to Disputes & claims from a Product Team's Customer success & accounts"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)"

@@ -8,13 +8,13 @@
 #          review: the Legal domain does not run disputes and litigation; Disputes & claims; legal advice by a
 #          third-party expert service; who may request a legal hold),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: who owns disputes and litigation),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 # rules: bss:catalog/policy/legal-supports-disputes-run-by-the-management-team,
 #        bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/who-may-request-a-legal-hold
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: whose legal analysis a case rests on when Disputes & claims has instructed
-# outside counsel; earlier advice that cannot be found (no record of advice is kept); the outside service cannot
+# Not covered, because undecided: earlier advice that cannot be found (no record of advice is kept); the outside service cannot
 # deliver; a case that identifies a person; protection of what is supplied from disclosure; a hand-over straight
 # to outside counsel. See Open questions in capabilities/dispute-case-support.md.
 Feature: Dispute case support

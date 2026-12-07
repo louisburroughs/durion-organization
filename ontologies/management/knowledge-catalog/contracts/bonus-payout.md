@@ -43,6 +43,7 @@ Promises every team that the bonuses it has allocated from its profit participat
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The bonuses to be paid | Bonus amounts per person and the allocating team; the data stays in Payroll & benefits | Payroll processing (Payroll & benefits) | yes |
+| A failing item, with its reasons | Only the allocation that fails a fact check, and why; nothing else is returned (Product Team Finance 3) | The allocating team's Profit participation allocation. No context-map row carries it back | yes |
 | That the team's bonuses have been paid | A fact about the team's allocations as a whole | Open: the journey's outcome is that they are paid, and no context-map row carries anything back to the team (entry, open question 6) | no |
 | The cost of the bonuses, by team | Payroll cost per team (context map: "Payroll costs") | Accounting & financial reporting, with the pay run's payroll costs | no |
 
@@ -60,7 +61,9 @@ Promises every team that the bonuses it has allocated from its profit participat
 3. A bonus changes no base pay: base pay stays the published rate for the role ("A bonus leaves base pay unchanged").
 4. The payout states which team allocated the bonuses, so that their cost can be recorded in that team's books ("The cost of a team's bonuses can be recorded in that team's books").
 5. Every team's allocation is paid by the same route and on the same terms, as each allocation arrives ("Every team's allocation is paid by one route"; steward survey Human Resources 13).
-6. Before money moves, payroll checks only that the decision is recorded, the payroll status of each person named and the total; it weighs nothing else in the team's decision ("Payroll checks the recorded decision, payroll status and total"; steward survey Human Resources 13).
+6. Before money moves, payroll checks only facts: that the decision is recorded, that each person named is a current employee on payroll and a member of the allocating team, and that the total is within the team's bonus portion. It weighs nothing else in the team's decision, does not test the allocation against the corporate bonus rules Governance sets, and no role approves the team's choice ("Payroll checks the recorded decision, payroll status and total"; steward survey Human Resources 13; Product Team Finance 3).
+7. An allocation that fails a check is returned to the team as a failing item, with its reasons; the allocations that pass are paid ("Only a failing item is returned, with reasons"; Product Team Finance 3).
+8. "Nothing allocated" is accepted as the team's allocation: nothing is paid and the share is held. A correction sent before payment replaces the allocation it corrects; whether it returns to the team's consensus is the team's own matter (Product Team Finance 4).
 
 ## Error behaviour
 

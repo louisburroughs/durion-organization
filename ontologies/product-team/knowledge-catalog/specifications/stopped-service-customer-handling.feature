@@ -46,3 +46,16 @@ Feature: Stopped-service customer handling
     When the customer asks whether the service is back
     Then the customer is told, from the stopped-service status, that the service has resumed
     And the team itself has resumed nothing
+
+  Scenario: A paid customer whose service is not yet resumed is told that resumption is pending
+    Given a customer has paid after a stop for non-payment
+    And the stopped-service status shows "paid, resumption pending"
+    When the customer asks whether the service is back
+    Then the customer is told, from the status and without a person approving it first, that payment is received and resumption is pending
+    And the team itself resumes nothing
+
+  Scenario: A customer is told what happens to a long-stopped subscription
+    Given a customer's service is stopped for non-payment
+    When the customer asks whether the subscription will end because of the stop
+    Then the customer is told that a subscription stopped past a set period is ended by Revenue collection & billing operations and then off-boarded
+    And no end date is stated while the period is not set
