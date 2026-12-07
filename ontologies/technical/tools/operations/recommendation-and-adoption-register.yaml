@@ -26,8 +26,9 @@ operations:
     purpose: "Enter in the one register that the Technical Team recommends a component, a framework or a packaged innovation, or that a recommendation is confirmed, changed or withdrawn."
     kind: command
     when_to_use: >-
-      Use it when the Technical Team recommends an item, and again when a review confirms, changes
-      or withdraws the recommendation, so that the register shows the item and its standing.
+      Use it when the Technical Team recommends an item, when a version is released (every released
+      version of an AI & Agent Engineering item is entered), and when a review confirms, changes or
+      withdraws a recommendation. Enter the standard billing integration marked "required by policy".
     when_not_to_use: >-
       Never for a shared semantic model: those stay in the Shared semantic model registry. Never to
       make an item binding on a team: a recommendation is not a requirement. It warns no adopting
@@ -43,12 +44,17 @@ operations:
         personal_data: false
         required: conditional
         note: "When a recommendation is confirmed, changed or withdrawn."
+      - fact: "A released version"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: conditional
+        note: "When a version is released here or by the domain that builds it (steward survey, Architecture & Standards 10)."
     outputs:
       - fact: "The register entry"
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 4, 7, 8]
+    guarantees: [1, 4, 7, 8, 10, 11, 12]
     errors:
       - "tech.not-ready.recommendation-not-stated"
       - "tech.not-found.recommendation-not-in-register"

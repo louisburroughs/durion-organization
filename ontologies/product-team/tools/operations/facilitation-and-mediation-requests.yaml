@@ -81,7 +81,7 @@ operations:
         from: "pt:role/consensus-facilitator"
         personal_data: false
         required: always
-        note: "Whether the team must have agreed the request is open (contract open question 1)."
+        note: "Any member may ask alone; the team's agreement is not needed. The Consensus facilitator may offer a check of remaining steps after a failed facilitation (steward survey, Management 11)."
       - fact: "That the decision is one to open a vacancy or to select a candidate"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -94,15 +94,17 @@ operations:
       - fact: "That people in a disagreement want coaching and advice"
         to: "bss:subdomain/mediation-conflict-resolution"
         personal_data: true
+      - fact: "That the team or a member wants guidance on which resolution steps remain before an escalation"
+        to: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: true
       - fact: "A fact about the request: which service was asked for and that it is open; never anything said"
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 8]
     errors:
       - "pt.not-ready.no-matter-to-ask-help-for"
       - "pt.not-permitted.business-support-not-asked-to-settle"
-      - "pt.undecided.who-may-ask-for-help"
       - "pt.undecided.facilitation-request-route-not-agreed"
       - "pt.undecided.help-request-content"
       - "pt.undecided.persistent-deadlock-criteria"

@@ -16,6 +16,14 @@ Feature: Market and competitor research methods
     And the team analyses its own competitors and substitute products with it
     And no team needs an approval to use the method
 
+  Scenario: The Management Team gathers its own corporate market intelligence with the methods
+    Given the marketing methods steward has approved a market and competitor research method
+    And the corporate strategy is due for renewal
+    When the Management Team gathers market intelligence
+    Then the Management Team uses the approved method itself
+    And no approval is needed to use it
+    And Business Support makes no study for it
+
   Scenario: Business Support supplies methods, not research
     Given a team holds the market and competitor research methods
     When Business Support is asked to make the team's market or competitor study

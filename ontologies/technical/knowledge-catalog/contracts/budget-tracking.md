@@ -45,6 +45,8 @@ Promises the Technical Team's members that the team's reported spending is compa
 | The budget position | The team's spending for the period compared with its operating budget, and what is left | Team budget & profit-share allocation; Team budget steward; Work coordinator | no |
 | The variance | That spending departs from the budget, and by how much | Team budget steward; Work coordinator; Project management, same domain | no |
 | A proposed adjustment of plans | An adjustment of the team's plans for the team to weigh; never in effect until agreed | Consensus decisions & escalation (`tech:capability/consensus-decision-making`), same domain; Consensus facilitator | no |
+| A spend checked against the budget | That a proposed spend (for example a member's external training) falls within an agreed budget line, or does not; a check, not a confirmation | Whoever asked (in `tech:journey/external-training-and-certification`, stage 4, the Team budget steward) (Team Management 2) | no |
+| An overspend the team cannot cover | That spending exceeds the budget and the team has not settled it by consensus | Consensus decisions & escalation (`tech:capability/escalation-to-management`), after Business Support's consensus facilitation (Team Management 3) | no |
 | The matter, returned as not for this capability | That the spend is another team's, or that a budget, plan or book change was asked of the tracking | The requester | no |
 
 ## Preconditions
@@ -61,6 +63,8 @@ Promises the Technical Team's members that the team's reported spending is compa
 4. The tracking changes neither the operating budget nor the books; a change to the budget remains the team's consensus decision ("Tracking changes neither the budget nor the books"; Management domain map, Decisions from review, 5 December 2026).
 5. The comparison approves or refuses none of the team's spending; what to do about the spend remains the team's decision ("The spend report and the comparison decide nothing for the team"; `mgmt:catalog/policy/spend-reported-back-to-each-team`, point 4).
 6. Another team's spend is never tracked here ("Another team's spend is not tracked here"; graph description).
+7. Spending within an agreed budget line needs no new decision: checking a proposed spend against the budget is a check, not a confirmation or an approval ("Spending within an agreed budget line is checked, not confirmed"; Team Management 2).
+8. An overspend the team cannot cover by its own consensus goes to Business Support's consensus facilitation, then to Governance, and the outcome returns the matter to the team, which must then agree itself ("An overspend the team cannot cover goes to facilitation, then Governance"; Team Management 3).
 
 ## Error behaviour
 

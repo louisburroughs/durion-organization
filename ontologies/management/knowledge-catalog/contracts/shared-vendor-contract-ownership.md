@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 ---
 

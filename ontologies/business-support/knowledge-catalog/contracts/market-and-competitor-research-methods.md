@@ -7,18 +7,18 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/market-and-competitor-research-methods
 graph_nodes: [bss:capability/market-and-competitor-research-methods]
-sources: [bss:catalog/capability/market-and-competitor-research-methods, bss:catalog/specification/market-and-competitor-research-methods, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md]
+sources: [bss:catalog/capability/market-and-competitor-research-methods, bss:catalog/specification/market-and-competitor-research-methods, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 12)]
 ---
 
 # Market and competitor research methods: capability contract
 
-Promises a team approved methods for sizing a market and analysing competitors and substitute products for its own product. It sits in Marketing methods & training. Business Support supplies methods, not research: it makes no team's study.
+Promises a team approved methods for sizing a market and analysing competitors and substitute products for its own product, and the Management Team the same methods for its corporate market intelligence (Marketing & Analytics Enablement 12). It sits in Marketing methods & training. Business Support supplies methods, not research: it makes no team's study.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Method need | That a team lacks a research method, or that one no longer fits | Marketing, Business analytics (Product Team). For the Management Team's Strategy: Open, no context-map row (entry, open questions 1 and 2) | no | when a method is drafted or revised on a team's need; picking a method up needs no request |
+| Method need | That a team lacks a research method, or that one no longer fits | Marketing, Business analytics (Product Team); Strategy (Management Team; decided, Marketing & Analytics Enablement 12; the context-map row is not yet added, entry, open question 2) | no | when a method is drafted or revised on a team's need; picking a method up needs no request |
 | Analysis methods for what the research produces | Which analytics methods fit the market and customer data a study produces | Business analytics methods & training (candidate role `bss:role/analytics-methods-steward`, same domain) | no | when a method is drafted or revised |
 
 ## Outputs

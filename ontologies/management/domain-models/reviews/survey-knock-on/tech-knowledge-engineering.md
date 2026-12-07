@@ -1,0 +1,128 @@
+---
+id: mgmt:domain-model/review/survey-knock-on/tech-knowledge-engineering
+status: draft
+owner: Management Team (Governance)
+---
+
+# Survey knock-on, pass 1: Knowledge Engineering (Technical Team)
+
+Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, rows Knowledge Engineering 1 to 12 (rows 13 to 16 are "Same as" and were skipped). All edited files keep `status: draft`. Paths below are relative to `ontologies/technical/`.
+
+## Changed
+
+| Decision | File | What changed |
+| --- | --- | --- |
+| KE1 | knowledge-catalog/capabilities/practitioner-research-safeguards.md | Safeguards offered for adoption; binding only where Standards approves or where they carry Business Support's privacy policy; open question settled |
+| KE1 | knowledge-catalog/specifications/practitioner-research-safeguards.feature | Scenario for offered, not binding, safeguards; header decisions line |
+| KE1 | knowledge-catalog/contracts/practitioner-research-safeguards.md | Guarantee on how far a safeguard binds; undecided code replaced; open question settled |
+| KE1 | tools/operations/practitioner-research-safeguards.yaml | Undecided code removed; notes and open questions updated |
+| KE1, KE7 | knowledge-catalog/policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md | Point 7 extended (pilot inside a willing Product Team, de-identified findings only), new point 8 (how far they bind), open question 4 settled, footnotes 6 and 7 |
+| KE1 | knowledge-catalog/contracts/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods.md | Permitted interactions state binding scope; open question 2 settled |
+| KE2, KE3, KE9 | knowledge-catalog/capabilities/pipeline-ontology-checks.md | Failed check is a finding, team sets blocking; both routes; sharing by choice |
+| KE2, KE3, KE9 | knowledge-catalog/specifications/pipeline-ontology-checks.feature | Scenarios for finding not non-conformance, team-set blocking, both routes, optional sharing |
+| KE2, KE3, KE9 | knowledge-catalog/contracts/pipeline-ontology-checks.md | Guarantees and error rows rewritten; undecided codes replaced by the declined code |
+| KE2, KE3 | tools/operations/pipeline-ontology-checks.yaml | check-ontology closed; input from CI/CD practices & pipeline tooling; guarantees updated; undecided codes removed |
+| KE2, KE4, KE9 | knowledge-catalog/capabilities/ontology-freshness-measurement.md | Stale entry is a finding; component in one register; results shared by choice |
+| KE2, KE4, KE9 | knowledge-catalog/specifications/ontology-freshness-measurement.feature | Scenarios added for the three decisions |
+| KE2, KE4, KE9 | knowledge-catalog/contracts/ontology-freshness-measurement.md | Guarantees, error rows and open questions updated |
+| KE2, KE4, KE9 | tools/operations/ontology-freshness-measurement.yaml | Undecided codes removed; guarantees and notes updated |
+| KE4, KE9, KE12 | knowledge-catalog/capabilities/ontology-coverage-measurement.md | Register and dependency record; sharing by choice; coverage after release and transfer check waits for release |
+| KE4, KE9, KE12 | knowledge-catalog/specifications/ontology-coverage-measurement.feature | Scenarios added |
+| KE4, KE9, KE12 | knowledge-catalog/contracts/ontology-coverage-measurement.md | Guarantees, error rows, related capabilities and open questions updated |
+| KE4, KE9 | tools/operations/ontology-coverage-measurement.yaml | Undecided codes removed; guarantees and notes updated |
+| KE2, KE4, KE9, KE12 | knowledge-catalog/capabilities/ontology-consistency-checking.md | Finding, register, sharing by choice; consistency with coverage after release |
+| KE2, KE4, KE9, KE12 | knowledge-catalog/specifications/ontology-consistency-checking.feature | Scenarios added |
+| KE2, KE4, KE9, KE12 | knowledge-catalog/contracts/ontology-consistency-checking.md | Preconditions, guarantees and error rows updated |
+| KE2, KE4, KE9, KE12 | tools/operations/ontology-consistency-checking.yaml | Preconditions [1,2,4,6], guarantees [1,3,4,6,7,8]; undecided codes removed |
+| KE5 | knowledge-catalog/capabilities/registry-and-data-catalog-alignment.md | Neither side changes automatically; comparison lists differences; retirement triggers it; governing team told |
+| KE5 | knowledge-catalog/specifications/registry-and-data-catalog-alignment.feature | Scenarios added |
+| KE5 | knowledge-catalog/contracts/registry-and-data-catalog-alignment.md | Inputs, outputs, guarantees and error rows updated |
+| KE5 | tools/operations/registry-and-data-catalog-alignment.yaml | Retired-asset input; difference output to Domain modeling & context mapping; undecided code removed |
+| KE6 | knowledge-catalog/capabilities/model-adoption-record.md | Non-adoption recorded only if the team shares it, with its reason |
+| KE6 | knowledge-catalog/specifications/model-adoption-record.feature | Scenarios added |
+| KE6 | knowledge-catalog/contracts/model-adoption-record.md | Guarantee and error rows updated |
+| KE6 | tools/operations/model-adoption-record.yaml | Undecided code removed; open question on a new operation |
+| KE7, KE8 | knowledge-catalog/capabilities/research-method-piloting.md | Pilot inside willing Product Team research; criteria written beforehand; judgement recorded |
+| KE7, KE8 | knowledge-catalog/specifications/research-method-piloting.feature | Scenarios added |
+| KE7, KE8 | knowledge-catalog/contracts/research-method-piloting.md | Inputs, guarantees and error rows updated; new code used |
+| KE7, KE8 | tools/operations/research-method-piloting.yaml | Input from Knowledge acquisition & practitioner research; new not-ready code; undecided codes removed |
+| KE9 | knowledge-catalog/capabilities/ontology-practice-assessment.md | Product Team results and method experience feed it only by the team's choice |
+| KE9 | knowledge-catalog/specifications/ontology-practice-assessment.feature | Scenarios added |
+| KE9 | knowledge-catalog/contracts/ontology-practice-assessment.md | Inputs and guarantees updated |
+| KE9 | tools/operations/ontology-practice-assessment.yaml | Inputs and notes updated |
+| KE2, KE3, KE9 | knowledge-catalog/contracts/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling.md | Finding not non-conformance; both routes; Required lists optional shared results |
+| KE2, KE3 | knowledge-catalog/contracts/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks.md | Route and effect of a failed check settled |
+| KE10 | knowledge-catalog/capabilities/adr-and-ddr-practice.md | ADR practice sits in Architecture decision practice; DDR practice here; agreed link |
+| KE10 | knowledge-catalog/specifications/adr-and-ddr-practice.feature | Scenarios added |
+| KE10 | knowledge-catalog/contracts/adr-and-ddr-practice.md | Inputs, guarantees and error rows updated |
+| KE10 | tools/operations/adr-and-ddr-practice.yaml | Propose operation closed, ADR input from Architecture decision practice, open question updated |
+| KE11, KE12 | knowledge-catalog/capabilities/domain-modeling-and-context-mapping-method.md | "Method revised" message; stage 8 uses the method |
+| KE11, KE12 | knowledge-catalog/specifications/domain-modeling-and-context-mapping-method.feature | Three scenarios added; header updated |
+| KE11, KE12 | knowledge-catalog/contracts/domain-modeling-and-context-mapping-method.md | Precondition 3, guarantees 7 and 8, output "Method revised", error row replaced |
+| KE11, KE12 | tools/operations/domain-modeling-and-context-mapping-method.yaml | Hand-off undecided code removed; propose closed; guarantees 7 and 8 added |
+
+## Graph changes needed
+
+| Decision | Team graph | Change (add/remove edge or node, exact ids) |
+| --- | --- | --- |
+| KE12 | Product Team | Add `uses` pt:journey/existing-product-ontology-build → tech:capability/domain-modeling-and-context-mapping-method at stage 8 |
+| KE12 | Product Team | Add `parallel_with` tech:capability/domain-modeling-and-context-mapping-method ↔ pt:capability/bounded-context-mapping |
+| KE12 | Technical | Add `uses` tech:journey/product-technology-transfer-support → tech:capability/ontology-coverage-measurement at stage 5; stage 5 to state that it follows the transfer's release |
+| KE12 | Technical | Add `parallel_with` tech:capability/ontology-consistency-checking ↔ tech:capability/ontology-coverage-measurement |
+| KE4 | Technical | Remove gap at tech:journey/ontology-quality-tool-release, stage 6 |
+| KE5 | Technical | Remove gap at tech:journey/registry-data-catalog-alignment, stage 3 |
+| KE9 | Technical | Remove gap at tech:journey/ontology-practice-assessment, stage 1; add `relates_to` tech:capability/ontology-practice-assessment → pt:subdomain/catalog-stewardship-change-control |
+| KE11 | Technical | Remove gap at tech:journey/ontology-method-development, stage 4 ("Alignment with domain agent methods") |
+| KE10 | Technical | Remove gap at tech:journey/architecture-decision-recording, stage 1; add `relates_to` tech:capability/adr-and-ddr-practice ↔ tech:capability/adr-method-and-templates; consider relabelling tech:capability/adr-and-ddr-practice to "DDR practice" (id unchanged) |
+| KE7 | Technical | Add pt:role/practitioner-researcher to stage 4 of tech:journey/practitioner-research-method-release |
+| KE5 | Business Support | Add `uses` bss:journey/business-data-asset-onboarding → tech:capability/registry-and-data-catalog-alignment at stage 7 |
+
+## Error codes needed
+
+| Decision | Team | Code | Meaning |
+| --- | --- | --- | --- |
+| KE8 | Technical | tech.not-ready.pilot-success-criteria-not-written | A pilot is to start and no success criteria were written for it beforehand; no pilot starts |
+| KE2–KE12 | Technical | (retire, if no other domain still uses them) tech.undecided.pipeline-ontology-checks-route-to-teams, tech.undecided.ontology-check-failure-effect-not-defined, tech.undecided.ontology-check-findings-sharing-not-defined, tech.undecided.stale-entry-release-effect-not-decided, tech.undecided.freshness-results-sharing-not-defined, tech.undecided.coverage-results-sharing-not-defined, tech.undecided.consistency-results-sharing-not-defined, tech.undecided.registry-catalog-difference-resolution, tech.undecided.decision-not-to-adopt-recording-not-defined, tech.undecided.pilot-records-holder-not-defined, tech.undecided.pilot-success-criteria-not-defined, tech.undecided.adr-practice-overlap-not-settled, tech.undecided.ontology-method-to-agent-methods-handoff-not-defined | No longer used in Knowledge Engineering files |
+
+## Context-map links implied
+
+| Decision | From (team, subdomain) | To (team, subdomain or external party) | Message or service | Pattern |
+| --- | --- | --- | --- | --- |
+| KE9 | Product Team, Catalog stewardship & change control | Technical, Ontology quality & validation tooling | Shared ontology quality results and method experience (by the team's choice), return on the existing "ontology validation tooling" row | Open host service (both maps) |
+| KE11 | Technical, Ontology engineering methods | Technical, Domain agent methods | "Method revised" on the existing "knowledge-engineering method" row | Shared within team (existing row) |
+| KE10 | Technical, Specification & contract methods | Technical, Architecture decision practice (ADRs) | Decision-record link (DDR to ADR), new row | Partnership (proposed) |
+| KE5 | Business Support, Data governance & stewardship | Technical, Shared semantic model registry | "Data asset retired" on the "data catalog, stewardship" row | Published language (both maps) |
+| KE5 | Technical, Shared semantic model registry | Product Team, Domain modeling & context mapping | Registry and data catalog difference notice to the governing team (check the existing "shared model registry" row) | Open host service (both maps) |
+| KE7 | Product Team, Knowledge acquisition & practitioner research | Technical, Practitioner research methods | Method pilot run in the team's research; de-identified findings | Open host service (both maps) |
+
+## Domain map
+
+| Decision | Team | Open question closed, or text that now states an old position |
+| --- | --- | --- |
+| KE10 | Technical | Specification & contract methods description says "ADR and DDR practice"; ADR practice now sits in Architecture decision practice (ADRs) |
+| KE4, KE5, KE9, KE10, KE11 | Technical | Journey gaps listed in Graph changes needed are closed |
+
+## Other domains' files
+
+| Decision | Agent | File | What it needs |
+| --- | --- | --- | --- |
+| KE2, KE3 | tech-delivery-practices-tooling | technical knowledge-catalog/contracts and tools/operations for ontology-check-integration | Replace undecided route and failure-effect codes; team sets blocking |
+| KE4, KE10 | tech-architecture-standards | adr-method-and-templates, business-decision-traceability, decision-input-to-standards, recommendation-and-adoption-register (entries, contracts, yaml) | ADR side of the agreed link; quality tooling as a component in the one register |
+| KE8, KE11 | tech-ai-agent-engineering | agent-conducted-practitioner-interviews, agent-led-domain-research (contracts, yaml) | Pilot before offer; "method revised" message replaces the hand-off code |
+| KE1, KE6, KE9 | pt-product-ontology | pt research-privacy-safeguards (open question 4), bundle-indexing-and-competency-testing, shared-model-registration, Catalog stewardship side | Binding scope; optional sharing of results; non-adoption shared only by choice |
+| KE5 | bss-data-management-security | data catalog entries for retirement | Retirement notice to the Shared semantic model registry |
+| KE2 | mgmt-shared-operations, mgmt-strategy-governance | standard-non-conformance entries | Non-conformance only where an approved standard requires the check |
+| KE4, KE8, KE12 | tech-experimentation-innovation | technology-transfer-support, portability-pattern-capture, adoption-documentation, innovation-adoption-register | Transfer check waits for release; pilot criteria beforehand; one register |
+
+## Open points
+
+| Decision | Why it could not be carried through |
+| --- | --- |
+| KE7 | How a willing Product Team is asked and agrees to host a pilot is not defined |
+| KE5 | No cross-domain contract for the "data catalog, stewardship" row; route for the governing-team notice and the retirement notice not written |
+| KE6 | A shared non-adoption needs a new operation; not added because permissions.yaml must be regenerated first |
+| KE3 | No operation for the direct tools route to Catalog stewardship; same reason |
+| KE12 | The measure of what a transfer must preserve is still undefined |
+| KE10 | What the ADR–DDR link carries is not defined |
+| KE8 | New code tech.not-ready.pilot-success-criteria-not-written fails validate_catalog.py and validate_tools.py until added to errors.md in pass 2 |
+| All | Validators could not be run (no shell in this session); permissions.yaml and access-capabilities.yaml need regenerating for changed inputs and outputs |

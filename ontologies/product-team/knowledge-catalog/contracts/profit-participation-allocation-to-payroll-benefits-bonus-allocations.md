@@ -11,12 +11,12 @@ context_map_link:
   carries: bonus allocations
   maps: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [pt:subdomain/profit-participation-allocation, mgmt:subdomain/payroll-benefits]
-sources: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, pt:catalog/capability/bonus-structure-design, pt:catalog/specification/bonus-structure-design, pt:catalog/policy/bonus-structure-within-corporate-rules]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, pt:catalog/capability/bonus-structure-design, pt:catalog/specification/bonus-structure-design, pt:catalog/policy/bonus-structure-within-corporate-rules, "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)"]
 ---
 
 # Profit participation allocation to Payroll & benefits, bonus allocations: cross-domain contract
 
-Promises Payroll & benefits that the bonus allocations a Product Team sends are the ones the team agreed, so that they can be paid; and promises the team that what it sends is paid as sent or returned, not redecided.
+Promises Payroll & benefits that the bonus allocations a Product Team sends follow by rule from the standing bonus structure the team agreed, so that they can be paid; and promises the team that what it sends is paid as sent, or that only a failing item is returned with reasons, never redecided (steward survey, Finance 1, 3 and 4).
 
 ## Context-map link realized
 

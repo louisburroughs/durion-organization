@@ -91,8 +91,9 @@ Edges inside `mgmt:journey/new-venture-to-running-team` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | New venture authorization (`mgmt:capability/new-venture-authorization`) | precedes | IP ownership and assignment approval | Order only: journey stage 3 before stage 6. No source makes the authorization a condition of approving an assignment |
+| Authorized venture handover (`pt:capability/authorized-venture-handover`) | requires | IP ownership and assignment approval | Guarantee 9: the hand-over waits for the assignment of IP from outside Durion (Strategy & Governance 13) |
 
-Not reported: an edge to Authorized venture handover (`pt:capability/authorized-venture-handover`), used in the same stage. The Product Team's journey puts "Recording and assignment of IP" after "Transfer of the proposal and draft ontology", but whether the hand-over waits on the approval, or the approval on the hand-over, is not recorded (entry, open question 2). The preparing capability, `bss:capability/ip-assignment-preparation`, which precondition 1 rests on, is not used by this journey.
+Edges in other journeys implied by Strategy & Governance 13, reported in the survey knock-on notes: in `mgmt:journey/product-sale-or-spin-off`, this capability `requires` Product sale and spin-off (the decision to sell); in `bss:journey/ip-registration`, the filing `requires` this capability. The preparing capability, `bss:capability/ip-assignment-preparation`, which precondition 1 rests on, is not used by this journey.
 
 ## Links
 
@@ -105,8 +106,8 @@ Not reported: an edge to Authorized venture handover (`pt:capability/authorized-
 ## Open questions
 
 1. No context-map row carries the decision back to Intellectual property support: the row is one-way, "Into the Management Team". The decision is held here and no hand-over is written.
-2. Which role signs, and whether signing belongs to this capability or to Governance (entry, open question 1).
-3. Where Durion's IP record is kept and whether this capability keeps a register of its own (entry, open question 3). The Business Support graph and this capability's mode reason disagree on it.
-4. Whether registrations are approved here (entry, open question 4).
-5. No source says the journey's stage 6 needs an assignment at all, or which (entry, open question 2).
+2. Settled on 7 December 2026 (Strategy & Governance 13): signing sits with a listed signatory in Governance, after approval. Which signatory is open.
+3. Settled on 7 December 2026 (Strategy & Governance 13): the IP register is kept here. Business Support's IP record (`bss:capability/ip-recording`) still describes a record of its own; needs agreement from `bss-legal`.
+4. Settled on 7 December 2026 (Strategy & Governance 13): registrations are approved here.
+5. Partly settled (Strategy & Governance 13): stage 6 waits for the assignment of IP from outside Durion; whether it needs any other assignment is not recorded.
 6. The law on assignments, US and Canada, is not in the RAG (entry, open question 8).

@@ -28,17 +28,17 @@ Promises a Business Support Team member that no planned work is recorded as matc
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The planned work | Which work the team plans, and which member is planned to do it | Project management (`bss:capability/team-work-planning`, the draft or the current plan; which of the two is Open, open question 5) | yes; held in Project management | always |
-| The members' recorded commitments | What members have committed to in their TMLUs. What of it matching may read is Open (open question 1) | Responsibilities & TMLUs (`bss:capability/tmlu-record-keeping`; graph, "source of members' commitments"; Business Support TMLU record keeper) | yes; held in the team's own TMLU records | always |
-| The member's confirmation | That the member confirms the work assigned against the member's TMLU | The member concerned, in person (no role in the graph stands for a member) | yes | always, before a match is recorded |
-| The approval | That the proposed match is approved | Business Support work coordinator (*Proposed*; open question 2) | no | always, before a match is recorded |
+| The planned work | Which work the team plans, and which member is planned to do it | Project management (`bss:capability/team-work-planning`, the plan the team agreed by consensus; steward survey, Team Management 8) | yes; held in Project management | always |
+| The members' commitment facts | Facts about members' commitments only, such as capacity and availability; never the content of a TMLU (steward survey, Team Management 8) | Responsibilities & TMLUs (`bss:capability/tmlu-record-keeping`; graph, "source of members' commitments"; Business Support TMLU record keeper) | yes; held in the team's own TMLU records | always |
+| The member's acceptance | That the member accepts the work assigned within the agreed plan | The member concerned, in person (no role in the graph stands for a member) | yes | always, before a match is recorded |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The matched work | Which planned work is matched to which member, who confirmed it | Project management (Team work planning; Progress tracking; Business Support work coordinator) | yes; held in Project management |
-| The unmatched work | Which planned work no member's commitments cover, or no member has confirmed; never a commitment's content | Business Support work coordinator; Business Support TMLU record keeper (for TMLU review); Membership & hiring (graph, the work coordinator's "View of where the team's work exceeds members' commitments", to Staffing needs identification) | no |
+| The matched work | Which planned work is matched to which member, who accepted it | Project management (Team work planning; Progress tracking; Business Support work coordinator) | yes; held in Project management |
+| Evidence of delivered work | Which matched work a member delivered, as evidence for the member's TMLU review | Business Support TMLU record keeper, in Responsibilities & TMLUs (steward survey, Team Management 8) | yes |
+| The unmatched work | Which planned work no member's commitments cover, or no member has accepted; never a commitment's content | Business Support work coordinator; Business Support TMLU record keeper (for TMLU review); Membership & hiring (graph, the work coordinator's "View of where the team's work exceeds members' commitments", to Staffing needs identification) | no |
 
 ## Preconditions
 
