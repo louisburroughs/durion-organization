@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/capability/tax-return-preparation
   - mgmt:catalog/capability/sales-tax-oversight
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; candidate roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 11)
 ---
 
 # Tax planning
@@ -40,7 +41,7 @@ Candidates from the graph; none is agreed.
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Treasurer (`mgmt:role/treasurer`; expected tax payments in the cash plan); Billing operations specialist (`mgmt:role/billing-operations-specialist`; where customers are billed, from the billing service).
 - In the journeys: the Compliance officer (`mgmt:role/compliance-officer`) at stage 1 of the filing cycle and stage 2 of the new-jurisdiction journey; the Employment and separation officer (`mgmt:role/employment-and-separation-officer`) at stage 1 of the new-jurisdiction journey.
-- The outside expertise (the graph's "adviser") is a third-party expert service, not a Durion role. Whether it is the same as the outside tax firm of [Tax return preparation](tax-return-preparation.md) is not stated (Open questions 2).
+- The outside expertise (the graph's "adviser") is a third-party expert service, not a Durion role. It is the same one outside tax firm as in [Tax return preparation](tax-return-preparation.md) (Finance & Investor Relations 11).
 
 ## How it is done
 

@@ -83,8 +83,7 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | Leave is requested that the person is not entitled to | `mgmt.undecided.leave-outside-entitlement` | The request is recorded as requested; nothing is granted or refused on this contract | Stops and raises the open question (entry, open question 5) |
 | Whether anyone must agree the timing of a leave is asked | `mgmt.undecided.leave-timing-agreement` | The request is recorded as requested | Stops and raises the open question (journey gap) |
 | Whether an absence is a long absence is asked | `mgmt.undecided.long-absence-not-defined` | No length is assumed | Stops and raises the open question (entry, open question 7) |
-| What the member's team is told of a leave or a long absence, by whom or when, is asked | `mgmt.undecided.absence-notice-to-team` | Nothing about the person's leave is passed to the team (guarantee 5) | Stops and raises the open question (entry, open question 6) |
-| The person does not return from a long absence | `mgmt.undecided.no-return-from-long-absence` | The employment is not ended by leave administration | Stops and raises the open question; a resignation starts in the member's team, and only the Management Team ends employment |
+| What the member's team is told of ordinary leave is asked | `mgmt.undecided.absence-notice-to-team` | Nothing about the person's leave is passed to the team beyond guarantee 7 | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
 
@@ -103,7 +102,7 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | Leave administration | requires | Offboarding (`mgmt:capability/offboarding`) | Precondition 3: the balance is stated for settlement only once offboarding has passed on the ending of pay and benefits (offboarding contract, guarantee 2; journey stages 2 and 4) |
 | Leave administration | precedes | Payroll processing (`mgmt:capability/payroll-processing`) | The balance is stated before final pay is settled (graph description, "applies it to pay"; in `mgmt:journey/payroll-run` the collection of leave is stage 1 and the calculation of pay stage 3). Both are in stage 4 of this journey |
 | Leave administration | parallel_with | Benefits administration (`mgmt:capability/benefits-administration`) | Both are in stage 4 of `mgmt:journey/voluntary-separation`; no source orders them |
-| Leave administration | parallel_with | Termination execution (`mgmt:capability/termination-execution`) | Same stage; no source orders them, and what termination execution does after a resignation is itself open |
+| Leave administration | parallel_with | Termination execution (`mgmt:capability/termination-execution`) | Same stage in the graph. To be removed: termination execution does nothing after a resignation (steward survey Human Resources 2) |
 
 ## Links
 
@@ -116,7 +115,7 @@ Promises an employee that their leave requested, taken and remaining is recorded
 ## Open questions
 
 1. Guarantee 3 stops at stating the balance. What is owed for unused leave, and by when, is entry open question 1; the existing code `mgmt.undecided.separation-obligations-by-work-location` is reused for it.
-2. The input "That the person is leaving" has two possible sources (offboarding, termination execution); the `requires` edge follows offboarding's guarantee 2. See entry open question 2.
+2. Settled (steward survey Human Resources 2): the departure comes from offboarding for every leaver. `mgmt.undecided.no-return-from-long-absence` is no longer used here; no code covers a non-return passed to Employment & separation.
 3. Whether the row "Payroll tax and employment rules" carries leave rules (entry, open question 4). Precondition 2 names the obligations register, as the journeys do.
 4. Five hand-overs cross a team boundary with no context-map row: the notice of a long absence to Responsibilities & TMLUs in each of the four teams, and the notice of leave for planning to each team's work coordination (`mgmt:journey/leave-request`, stage 3). Reported, not invented.
 5. Payroll processing's contract covers only the set-up of a new employee, so it has no input for leave taken or for the balance at separation; the `precedes` edge is reported from this side only.

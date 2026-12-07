@@ -167,7 +167,7 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 | Decision | Why it could not be carried through |
 | --- | --- |
 | All | `validate_catalog.py` and `validate_tools.py` could not be run: this session had no shell. The validators' rules were followed by reading them |
-| CA 4, 9, 2 | Seven operations were added or renamed and two removed (consensus facilitation, disagreement mediation, individual and team coaching, walks, suitability check). `permissions.yaml` and `access-capabilities.yaml` need `generate_tools.py`, a shared step |
+| CA 4, 9, 2 | Seven operations were added (two of them replacing renamed operations) and three removed (consensus facilitation, disagreement mediation, individual and team coaching, walks, suitability check). `permissions.yaml` and `access-capabilities.yaml` need `generate_tools.py`, a shared step |
 | CA 8 | The `tmlu-commitment-mediation` entry, specification, contract and tool design are left in place. They must be deleted together with the graph node in Pass 2, or references and generated files break |
 | CA 9 | AI may send walk invitations unattended, but the capability's AI-assisted mode forbids unattended commands. The tool design keeps a person present until the graph mode is reviewed |
 | CA 4 | The "help has ended" report was added to consensus facilitation, conflict coaching, and individual and team coaching. The TMLU capabilities already record support ended. Other capabilities were not changed |

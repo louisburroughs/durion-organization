@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/joiner-and-leaver-setup
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
 ---
 
 # Company software administration

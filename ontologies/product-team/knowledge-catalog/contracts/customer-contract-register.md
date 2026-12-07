@@ -45,6 +45,7 @@ Promises the Product Team, and those who read from it, that the register holds t
 | The register entry | The signed contract, what it obliges the team to do and the service levels promised | Sales & customer contracts (held there) | yes, as the contract |
 | The service levels promised to each customer | The promised service levels, by customer | SRE and Pricing & subscriptions (context-map rows "Service levels promised to each customer") | Open: no where the customer is an organization |
 | What a contract obliges | The obligations in an entry | Customer success & accounts (graph: renewals and account reviews). Open: no context-map row names it | Open, as the contract |
+| Chargeback evidence | What the confirmed entry shows of the customer's agreement to the terms and charges in question | Revenue collection & billing operations, Management Team (stage 2 of `mgmt:journey/card-chargeback`; Go-to-Market 16). Open: no context-map row | Open, kept to the minimum the chargeback needs |
 
 ## Preconditions
 
@@ -60,10 +61,11 @@ Promises the Product Team, and those who read from it, that the register holds t
 4. SRE and Pricing & subscriptions read the service levels promised to each customer from the register ("SRE and Pricing & subscriptions read the promised service levels from the register").
 5. A contract record under a legal hold is kept ("A legal hold suspends the disposal of a contract record").
 6. Entering a contract moves no ownership of it: what Durion owes the customer stays with the Product Team, whoever signed (Management policy, point 5; Product Team policy, point 1). No scenario.
+7. When a card chargeback is raised, chargeback evidence is supplied from confirmed entries only; supplying it refers nothing to Disputes & claims and decides nothing about the chargeback ("Chargeback evidence is supplied from the register"; steward survey, Go-to-Market 16).
 
 ## Error behaviour
 
-`pt.declined.records-under-legal-hold` exists; the other codes are new with this contract.
+`pt.declined.records-under-legal-hold` exists; the other codes are new with this contract. `pt.undecided.chargeback-evidence-handover-not-agreed` is new with the steward-survey decisions and is to be added to `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -76,6 +78,7 @@ Promises the Product Team, and those who read from it, that the register holds t
 | It must be known what an entry or a promised service level must hold | `pt.undecided.register-entry-content` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
 | A self-service customer's accepted standard terms are to be entered with no signed contract | `pt.undecided.self-service-terms-in-register` | No entry is made on an assumption | Stops and raises the open question (entry, open question 3) |
 | A signed contract that is not a customer contract (a partner contract) is to be entered | `pt.undecided.register-for-partner-contracts` | No entry is made on an assumption | Stops and raises the open question (entry, open question 4) |
+| Chargeback evidence is to be sent to Revenue collection & billing operations and no context-map row carries it | `pt.undecided.chargeback-evidence-handover-not-agreed` | The evidence is prepared from confirmed entries; nothing that names a person leaves the team on an unrecorded link | Stops and raises the open question (open question 7) |
 | The register is asked for by a subdomain no context-map row links to it for that | `pt.undecided.register-reading-not-agreed` | Nothing that names a person leaves the team on an unrecorded link | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
