@@ -161,7 +161,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No register links methods and templates to the obligations they carry (contract open question 4)."
+    open_note: "No register links methods and templates to the obligations they carry (contract open question 3). An affected method or template is flagged as carrying a superseded constraint until its update is approved (Marketing & Analytics Enablement 3)."
 
   - id: "bss:operation/marketing-compliance-guidance/read-built-in-constraints"
     purpose: "See which approved constraints a published marketing method or template carries, and what each rests on."
@@ -203,5 +203,5 @@ operations:
 
 open_questions:
   - "No event is written: no context-map row carries the constraints into Marketing methods & training, and what crosses to teams goes with the methods and templates (contract open question 1)."
-  - "No operation tells teams using an updated method or template: how they are reached is not set out (contract open question 5)."
-  - "No operation checks a team's campaign material: who checks it is the Product Team's open question (contract open question 8)."
+  - "No operation tells teams using a flagged or updated method or template: the route is not set out (contract open question 4)."
+  - "No operation checks a team's campaign material: a new Product Team capability in Go-to-Market does, using this guidance (Marketing & Analytics Enablement 8; contract open question 7)."

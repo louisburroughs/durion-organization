@@ -45,8 +45,9 @@ Promises whoever prepares a venture proposal that an opportunity assessment it r
 
 ## Preconditions
 
-1. A new product idea has been referred to New product & ontology proposals (scenario "An approved opportunity assessment supports a proposal", Given; context-map row from Local innovation).
-2. Before the assessment supports a proposal: the accountable role has approved it, including the claims about who the product would serve (same scenario; rests on the candidate mode).
+1. A new product idea has been taken up in New product & ontology proposals, whether referred from Local innovation or brought straight from a customer need or a scope review (scenario "An approved opportunity assessment supports a proposal", Given; Product Evolution 7).
+2. Before the assessment supports a proposal: the accountable role has approved it, including the claims about who the product would serve (same scenario; rests on the candidate mode). The Venture proposer approves alone; the team's consensus is needed only to submit the proposal (Product Evolution 1).
+3. Before the assessment is approved: it carries evidence of customer needs, from discovery research or from feedback already held, with its basis stated (scenario "An assessment without evidence of customer needs is not approved"; Product Evolution 8).
 
 ## Guarantees
 
@@ -55,13 +56,16 @@ Promises whoever prepares a venture proposal that an opportunity assessment it r
 3. No assessment for a venture proposal is approved for an idea found to be within the existing product's scope ("An idea within the existing product's scope is not assessed as a new product").
 4. The assessment authorizes nothing: it starts no venture and commits no funding or people ("An opportunity assessment authorizes nothing"; domain map, "The Management Team decides whether to authorize a new venture").
 
+5. An approved assessment carries evidence of customer needs with its basis stated; a market study is used where one exists, and its absence does not hold the assessment back ("An assessment without evidence of customer needs is not approved"; "A market study is used where one exists but is not a condition"; Product Evolution 8).
+
 It promises nothing about whether the idea meets incubation criteria, which are not defined (domain map, open question 5).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| An assessment is asked for and no new product idea has been referred | `pt.not-ready.new-product-idea-not-referred` | Nothing is assessed | Have the idea referred to New product & ontology proposals |
+| An assessment is asked for and no new product idea has been taken up | `pt.not-ready.new-product-idea-not-taken-up` (replaces `pt.not-ready.new-product-idea-not-referred`: take-up is the one end point, Product Evolution 7) | Nothing is assessed | Have the idea taken up in New product & ontology proposals |
+| The assessment is to be approved and carries no evidence of customer needs, or none with its basis stated | Proposed code pt.not-ready.opportunity-customer-evidence-missing (not yet in errors.md; Product Evolution 8) | It is not approved and supports no proposal (precondition 3) | Gather the evidence from Customer feedback & discovery, from discovery research or feedback already held, and state its basis |
 | The assessment is asked for to support a proposal and has not been approved | `pt.not-ready.opportunity-assessment-not-approved` | It supports no proposal (guarantee 2) | Take the assembled case to approval |
 | The assembled case is declined at approval | `pt.declined.opportunity-assessment-not-accepted` | The draft does not stand | Change the case and propose it again |
 | The idea falls within the existing product's scope | `pt.declined.idea-within-existing-product-scope` | No assessment for a proposal is approved (guarantee 3) | Treat the idea as an improvement of the existing product (Product roadmap & improvement). Open: how it gets there |

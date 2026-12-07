@@ -31,7 +31,7 @@ Promises Standards publication and versioning, and through it every team, that a
 | --- | --- | --- | --- | --- |
 | The regulatory requirement | An obligation with its required controls, as Compliance published or handed it over ("Regulatory requirements") | Compliance (Compliance officer); context map, Compliance to Standards | no | always |
 | The approved standards in force | Which approved standards and versions are published | Standards publication and versioning (same subdomain) | no | always |
-| Technical judgement | The CTO's view of the draft working standard | Chief technology officer (contributing role) | no | Open: whether it is needed for approval (entry, open question 3) |
+| The CTO's agreement | That the CTO agrees with the draft working standard or coverage finding | Chief technology officer | no | always, for an approval (Shared Operations 1) |
 | A requirement from Business Support | A privacy, legal or marketing requirement | Open: no context-map row from Business Support to Standards (entry, open question 4) | no | open |
 | Where the corporation's people and customers are | Which US states, and Canadian provinces, are involved | Open: not listed anywhere (entry, open question 6) | no | when the requirement depends on the place |
 
@@ -49,11 +49,12 @@ No fact about a person is an input or an output.
 
 1. Compliance has handed Standards the regulatory requirement, with its required controls (context map, Compliance to Standards; `mgmt:capability/obligations-register-publication`; scenario "Only a requirement Compliance has published is translated").
 2. For approval: a draft (a working standard or a coverage finding) exists for that requirement (scenarios "A regulatory requirement becomes an approved working standard", "Existing standards already meet the requirement").
+3. For approval: the Management Team has reached consensus and the CTO has agreed (Shared Operations 1; scenario "Without the CTO's agreement a draft is not approved").
 
 ## Guarantees
 
 1. An approved working standard meets the requirement it was drafted from, and passes to Standards publication and versioning with that requirement recorded ("A regulatory requirement becomes an approved working standard").
-2. Nothing passes to publication as a working standard until the Standards steward has approved it; an unapproved or declined draft binds no team ("A draft working standard binds no team until it is approved"; "A declined draft is not used"; domain map, "Only approved standards bind teams").
+2. Nothing passes to publication as a working standard until the Management Team has approved it by consensus with the CTO's agreement; an unapproved or declined draft binds no team ("A draft working standard binds no team until it is approved"; "Without the CTO's agreement a draft is not approved"; "A declined draft is not used"; domain map, "Only approved standards bind teams"; Shared Operations 1).
 3. Where existing approved standards already meet the requirement, an approved finding records which, and no new working standard is drafted ("Existing standards already meet the requirement"; `mgmt:journey/regulatory-requirement-to-standard`, outcome).
 4. Only a requirement from Compliance is translated as a regulatory requirement; any other is referred to Compliance ("Only a requirement Compliance has published is translated"; policy, point 1).
 5. The translation does not restate, change or replace the obligation: the obligation and its required controls stay as Compliance published them (policy, point 2).

@@ -15,6 +15,11 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
   - bss:catalog/capability/marketing-method-library
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
 ---
 
 # Marketing template provision

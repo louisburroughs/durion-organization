@@ -31,8 +31,8 @@ operations:
       generalizer and the register has given the adopting teams. An AI agent may draft the warning.
       Nothing reaches a team until the Innovation disseminator approves it.
     when_not_to_use: >-
-      Never for a shared component, recommended agent tooling, a shared semantic model or a product's own
-      component. It corrects or withdraws nothing, and it never states a duty to act.
+      Never for an item in the maintained reusable set, other Technical Team tooling, a shared semantic
+      model or a product's own component. It corrects or withdraws nothing, and it never states a duty to act.
     inputs:
       - fact: "The faulty packaged innovation"
         from: "tech:subdomain/packaging-dissemination"
@@ -57,14 +57,13 @@ operations:
         to: "tech:role/innovation-disseminator"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 6, 9]
     errors:
       - "tech.declined.fault-warning-only-for-packaged-innovations"
       - "tech.not-found.packaged-innovation-not-found"
       - "tech.not-ready.innovation-fault-not-stated"
       - "tech.not-ready.innovation-fault-not-confirmed"
       - "tech.undecided.adopter-action-on-fault-warning"
-      - "tech.undecided.adopter-fault-warning-and-component-advisory-overlap"
       - "tech.declined.outside-adopter-fault-notification"
       - "tech.declined.vulnerability-handling-sits-in-security-operations"
     permission: "tech:permission/adopter-fault-notification/propose-adopter-fault-warning"
@@ -80,7 +79,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted warning and its guidance may go to the adopting teams."
     open: true
-    open_note: "Contract open questions 1, 2, 5 and 6: overlap with Component advisory and withdrawal, scope beyond packaged innovations, the route of a fault report, and what the guidance says."
+    open_note: "Scope and the overlap with Component advisory and withdrawal are settled (Experimentation & Innovation 3 and 4); the route of a fault report and what the guidance says are open (contract open questions 5 and 6)."
 
   - id: "tech:operation/adopter-fault-notification/approve-adopter-fault-warning"
     purpose: "Approve the drafted warning, so that it is sent to every adopting team the register shows."

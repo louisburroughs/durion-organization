@@ -72,8 +72,9 @@ No input or output is a fact about a person. The finance system's other data may
 | What is asked for is platform work | `mgmt.not-permitted.finance-platform-work-not-configuration` | Nothing is changed here (guarantee 5) | Takes it to Workplace technology & support |
 | A change needs platform work that is not done | `mgmt.not-ready.finance-platform-work-not-done` | The change does not take effect. Open: how the need reaches Workplace technology & support | Waits for the platform work |
 | What is to be configured for an envelope is needed and what a funding envelope contains is not defined | `mgmt.undecided.funding-envelope-content-not-defined` (existing) | Nothing is assumed about an envelope's content | Stops and raises the open question (entry, open question 3) |
-| A change is to be tested before it is in use | `mgmt.undecided.finance-system-change-testing` | Open | Stops and raises the open question (entry, open question 1) |
-| The approver of a change is also the one who posts entries, and segregation is asked for | `mgmt.undecided.configuration-and-posting-segregation` | Open | Stops and raises the open question (entry, open question 2) |
+| A change is put forward for an allocation that is not approved | `mgmt.not-ready.capital-allocation-not-decided` | No change is made (guarantee 6) | Waits for the approved allocation |
+| A change is to take effect and has not been tested | Code to be added (see the knock-on notes for this domain) | The change does not take effect | Tests it, then proposes it again |
+| The role holder who configures is to post an entry | Code to be added (see the knock-on notes for this domain) | The entry is not posted by that role holder (guarantee 8) | Another role holder posts it |
 
 ## Rules enforced
 
@@ -88,7 +89,7 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Finance system configuration | parallel_with | Funding envelope accounting (`mgmt:capability/funding-envelope-accounting`) | Both are used in stage 6. Whether recording an envelope always needs a configuration change first is open (entry, open question 4), so no `requires` is claimed |
-| Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Finance system configuration | Order only: stage 4 comes before stage 6 in the journey map. Configuration takes no envelope and sets none (guarantee 3) |
+| Finance system configuration | requires | Capital allocation (`mgmt:capability/capital-allocation`) | Precondition 4: a change is made only after the allocation is approved (Finance & Investor Relations 3). Replaces the earlier `precedes`; not yet in the graph. Configuration takes no envelope and sets none (guarantee 3) |
 
 ## Links
 
@@ -100,9 +101,9 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 
 ## Open questions
 
-1. Testing before a change is in use (entry, open question 1): guarantee 2 covers approval, not testing.
-2. Who may approve a change, and segregation from posting entries (entry, open question 2).
-3. What is configured for an envelope (entry, open question 3), and whether a change is needed in every planning round (entry, open question 4).
+1. Testing, reversal and segregation are settled (Finance & Investor Relations 3); how a test is run and recorded, and the error codes for an untested change and for a configurer posting, are not yet defined. `mgmt.undecided.finance-system-change-testing` and `mgmt.undecided.configuration-and-posting-segregation` are no longer raised here.
+2. Who may approve a change is a role question (entry, open question 2).
+3. What is configured for an envelope (entry, open question 3). A change is needed only when an approved envelope needs new accounts or forms, not in every round (Finance & Investor Relations 3).
 4. How a need for platform work reaches Workplace technology & support: the context-map row runs one way (entry, open question 5).
 5. The change needed and the result pass inside Accounting & financial reporting, one subdomain; no cross-domain contract is needed for them.
 6. Whether the same contract holds for the capability's other uses (a new team's accounts, an accounting policy, a profit participation rule, billing set-up, a system brought into use): not written here. The funding envelope accounting contract (open question 6) expects this contract to take over the question of a product and team's accounts in the books; it does not yet.

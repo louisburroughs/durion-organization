@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
 ---
 
 # Standards publication and guidance: capability contract
@@ -30,7 +31,9 @@ Promises the Product Teams help to meet every approved standard, and promises ev
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The approved standard | The standard and version in force, as Standards published it | Standards (`mgmt:capability/standards-publication-and-versioning`; row "proposed ⇄ approved standards (Standards)") | no | always, for guidance |
+| The testable checks for the standard | The checks teams can run against the approved standard | Technical standards, same subdomain (`tech:capability/standards-check-definition`) | no | always, for guidance (steward survey, Architecture & Standards 5) |
 | A proposed standard | The Technical Team's proposal, not yet decided in Standards | Technical standards, same subdomain (`tech:capability/standards-proposal-drafting`) | no | when a proposal is shown to teams. Open: when (entry, open question 3) |
+| Standards' return of a proposal | That Standards returned a proposal, with its reasons | Standards (`mgmt:role/standards-steward`), on the row "proposed ⇄ approved standards (Standards)" | no | when a proposal shown as advice is returned |
 | Reference architectures and patterns as help | Proven patterns that help meet the standard | Reference architectures & patterns, same domain; Reference architect | no | when they help |
 | Guidance on approved accessibility and design standards | Help to meet an approved design or accessibility standard | Design systems & UX practices, same domain; Design system steward | no | when the standard is one |
 | A team's question on meeting an approved standard | What the team wants to know | Product engineering (Product Team). Open: no row carries it in (entry, open question 2) | no | Open |
@@ -40,8 +43,8 @@ Promises the Product Teams help to meet every approved standard, and promises ev
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Guidance to meet an approved standard | Help to meet the standard, naming the approved standard and version it helps with | Product Teams (Product engineering), on the row "technical standards"; Technical Team | no |
-| A proposal marked as advice | A proposed standard, shown with the marking that it is advice and binds nobody | Product Teams (Product engineering), on the row "technical standards" | no |
+| Guidance to meet an approved standard | Help to meet the standard, naming the approved standard and version it helps with and its testable checks | Product Teams (Product engineering), on the row "technical standards"; Technical Team | no |
+| A proposal marked as advice | A proposed standard, shown with the marking that it is advice and binds nobody; marked "returned" with the reason once Standards returns it | Product Teams (Product engineering), on the row "technical standards" | no |
 | An answer to a team's question | Help on meeting an approved standard | The team that asked (Product engineer). Open: route (entry, open question 2) | no |
 | The standards guidance in force | Which approved standards have guidance, and which proposals are shown as advice | Anyone who asks | no |
 

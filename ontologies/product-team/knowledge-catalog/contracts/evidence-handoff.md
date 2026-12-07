@@ -52,6 +52,8 @@ Promises Catalog stewardship & change control that the evidence it receives from
 3. The handoff approves no meaning and makes no rule; what is handed over is evidence only (scenario "Handing evidence over approves no meaning"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`).
 4. The research records the evidence was drawn from are not handed over; they stay in Knowledge acquisition & practitioner research (scenario "What is handed over is the evidence, not the research records"; glossary "Research records").
 5. Each handoff is reviewed by the Catalog steward after it is made, and the review is recorded with it; the review never approves meaning (scenario "Each handoff is reviewed by the Catalog steward after it is made"; graph mode reason).
+6. Evidence may be handed over before the team has agreed the model or approved first meaning, and is handed over as evidence (scenario "Evidence is handed over before the team has agreed the model"; Product Ontology 2).
+7. The provenance of practitioner evidence names a pseudonymous research record in the RAG, never the practitioner; the name stays in the restricted research store (scenario "Practitioner evidence is attributed to a pseudonymous research record"; Product Ontology 4).
 
 ## Error behaviour
 
@@ -63,7 +65,7 @@ All codes are *new* except `pt.not-found.rag-source-not-found` and `pt.undecided
 | A piece of evidence has no known provenance | `pt.not-ready.evidence-provenance-missing` | It is not handed over (guarantee 2) | Find where it came from, then prepare it again |
 | An evidence package is looked for and none was handed over | `pt.not-found.evidence-package-not-found` | Nothing is changed | Check which package or which rule is meant |
 | The handoff is asked to approve the meaning the evidence supports | `pt.not-permitted.evidence-handoff-approves-no-meaning` | Nothing is approved (guarantee 3) | Take the meaning to Meaning approval |
-| The provenance of practitioner evidence would name a practitioner and no rule says whether it may | `pt.undecided.practitioner-attribution-in-provenance` | The practitioner is not named in what is handed over | Stop and raise the open question (open question 1) |
+| The provenance of practitioner evidence would name a practitioner | pt.not-permitted.practitioner-named-in-provenance (*to be defined*, survey knock-on) | The practitioner is not named in what is handed over (guarantee 7) | Replace the name with the pseudonymous research record |
 | Evidence already handed over rests on a source later withdrawn | `pt.undecided.catalog-entries-on-withdrawn-source` | The package is unchanged here | Stop and raise the open question with the Catalog steward (open question 2) |
 
 ## Rules enforced
@@ -86,7 +88,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 - Capability entry: [`../capabilities/evidence-handoff.md`](../capabilities/evidence-handoff.md)
 - Specification: [`../specifications/evidence-handoff.feature`](../specifications/evidence-handoff.feature)
 - Rules: [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)
-- Decisions: none recorded.
+- Decisions: steward survey, Product Ontology 2 and 4 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: none. The row "evidence" runs between two subdomains of the Product Ontology domain (shared kernel), so no cross-domain contract is written.
 
 ## Open questions

@@ -47,7 +47,8 @@ Promises the Management Team a drafted people strategy for the company as a whol
 2. The people strategy stands as agreed only once the Management Team has agreed it by consensus; a draft is never passed on as the agreed strategy ("The people strategy stands only once the Management Team has agreed it").
 3. Nothing is carried from the strategy into pay, benefits or well-being programmes until it is agreed; once agreed it is available to pay and reward decisions in Talent retention and to benefits and well-being programmes in Organizational well-being ("The agreed people strategy is carried into pay, benefits and well-being programmes").
 4. The strategy holds no personal data and names no person ("The people strategy names no person and decides no team's hiring").
-5. The strategy decides no team's hiring: each team's hiring decisions remain that team's own (same scenario).
+5. The strategy decides no team's hiring: it informs the teams and binds none, and each team's hiring decisions remain that team's own (same scenario; steward survey Human Resources 15).
+6. The Management Team's consensus is the only approval of the strategy (steward survey Human Resources 15; "The people strategy stands only once the Management Team has agreed it").
 
 ## Error behaviour
 
@@ -58,7 +59,7 @@ Promises the Management Team a drafted people strategy for the company as a whol
 | The people strategy is asked for and none has been drafted or agreed | `mgmt.not-found.people-strategy-not-set` | Nothing is returned as a people strategy | Has the strategy drafted |
 | The Management Team does not reach consensus on the drafted strategy | `mgmt.declined.consensus-not-reached` (raised by consensus decision-making, passed on) | The strategy does not stand as agreed (guarantee 2) | Follows the route for the Management Team's own deadlocks; Open: whether the people strategy is weighty enough for the CEO or the CTO to decide (entry, Exceptions) |
 | What the strategy must hold is asked for | `mgmt.undecided.people-strategy-content-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
-| The drafted strategy would bear on a team's own hiring decision, or is to be published to the teams as something they must follow | `mgmt.undecided.people-strategy-reach-over-teams` | No team's hiring decision is decided by the strategy (guarantee 5) | Stops and raises the open question (entry, open question 3) |
+| Whether or as what the strategy is published to the teams is asked | `mgmt.undecided.people-strategy-reach-over-teams` | No team's hiring decision is decided by the strategy, and nothing in it binds a team (guarantee 5) | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -91,7 +92,7 @@ No catalog policy or invariant covers the people strategy. Recorded statements t
 ## Open questions
 
 1. Two hand-overs cross a domain boundary with no context-map row: the corporate themes and goals from Strategy to Talent acquisition, and the drafted strategy from Talent acquisition to Consensus decisions & escalation with the decision back. Reported, not invented.
-2. Precondition 2 and guarantee 2 rest on the candidate journey's stage 5; no recorded decision says the people strategy is a consensus decision of the Management Team (entry, open question 2).
+2. Settled by steward survey Human Resources 15: precondition 2 and guarantees 2 and 6 rest on that decision.
 3. What the strategy holds (entry, open question 1): the Outputs table names it by kind only.
-4. Whether the portfolio plans, the funding envelopes and the teams' staffing intentions are inputs to the strategy or only to the workforce plan; the journey takes them in before both (stages 1 and 2).
+4. Whether the portfolio's team capacity needs and the teams' staffing intentions are inputs to the strategy or only to the workforce plan; the journey takes them in before both (stages 1 and 2). Funding envelopes are an input to neither (steward survey Human Resources 15).
 5. Whether the agreed strategy leaves Human Resources at all (to the teams, to Business Support), and as what (entry, open questions 3 and 8).

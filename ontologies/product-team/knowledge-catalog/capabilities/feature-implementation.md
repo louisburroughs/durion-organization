@@ -68,11 +68,12 @@ Settled by a recorded decision, a catalog rule or an established guideline:
 - **Behaviour comes from the approved catalog and contracts.** The product is built "to the approved catalog and contracts" (domain map), and "Update the catalog before changing business behavior" is an established product-ontology rule (guidelines, rule 3, *Established*). A change that would make the product behave in a way the approved catalog and contracts do not describe is taken to catalog change first (journey *Changing product behavior through the catalog first*).
 - **Choices stay within approved standards.** A departure from an approved standard needs an exception that Standards decides after the Technical Team's advice (Product Team domain map, Decisions from review, "Who proposes retiring an approved standard, and who decides an exception to one?"). No approved standard is written yet.
 - **A mandatory change is done by the team in its own product.** The Technical Team supplies the method and the tooling and does not run the change or do its work; Shared services management declares and tracks it ([mandatory cross-team change policy](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), points 1 to 3; Technical domain map, Decisions from review).
-- **Deployment is not done here.** Built changes go to DevOps as releases (row "Product engineering | DevOps | releases").
+- **Deployment is not done here.** Built changes go to DevOps as releases (row "Product engineering | DevOps | releases"), only after the Product engineer approves them and their automated tests pass (decided 7 December 2026, Product Development 7). Every change bound for production, a mandatory change included, counts as done only once deployed through Release deployment (Product Development 9).
+- **The Technical Team's method and tooling are optional inputs** the team fits to its own choices; only Management-approved standards bind (Product Development 3).
+- **Designs.** A design held for a known accessibility barrier is not built unless the team records an exception by consensus where no legal accessibility obligation applies; a design revised during building is followed in its new version (Product Development 14).
 
 Not settled; each is an open question:
 
-- Whether a team must follow the Technical Team's method and use its tooling for a mandatory change, or only make the change by the date (`tech.undecided.migration-method-binding-on-teams`, `tech.undecided.mandatory-change-tooling-use-binding`).
 - How the method and the tooling reach Product engineering: the tooling row lands in DevOps ("DevOps | pipeline tooling, CI checks"), and no row carries the method for a mandatory change to any Product Team subdomain (`mgmt.undecided.mandatory-change-method-and-tooling-route`).
 - How the progress of the work goes back from Product engineering to Project management, which reports it to Shared services management: the planned-work row runs one way (its contract, open question 1).
 - What follows when the team will miss the fixed date (`mgmt.undecided.missed-fixed-date-handling`).
@@ -109,7 +110,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `mgmt:jo
 
 ## Open questions
 
-1. **Whether the method and the tooling bind the team.** The Technical Team's contracts leave open whether a team must follow the method or use the tooling for a mandatory change. Would change what this capability must show at stage 6. Needs agreement from `tech-experimentation-innovation` and `tech-delivery-practices-tooling`.
+1. **Whether the method and the tooling bind the team.** Settled on 7 December 2026 (Product Development 3): they are optional inputs. Needs agreement from `tech-experimentation-innovation` and `tech-delivery-practices-tooling`.
 2. **How the method and the tooling reach Product engineering.** No context-map row carries the method for a mandatory change into a Product Team; the tooling row lands in DevOps. Needs agreement from `mgmt-shared-operations`.
 3. **Progress back to Project management.** The planned-work row runs one way; how far a change has come reaches Project management (and through it Shared services management) by no recorded link.
 4. **A missed fixed date.** What follows is not set (Management policy, open questions).

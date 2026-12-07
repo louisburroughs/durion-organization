@@ -57,8 +57,10 @@ Promises Pricing, budgeting & expense advisory, and whoever else in Financial Ad
 3. Nothing is made available as the analysis until the accountable role has reviewed and accepted it. Scenario: "The analysis is reviewed before anyone relies on it". This follows the capability's candidate mode in the graph, not a rule.
 4. The team books and actuals stay as the Management Team keeps them; no finance transaction is recorded by the Business Support Team. Scenario: "Analysing the costs changes nothing in the books".
 5. The analysis decides nothing: it is never an approval or a refusal, and the decision on the team's prices, budget and spending stays with the team. Scenario: "The analysis informs and decides nothing".
+6. Until the cost allocation method, the report definitions and the definition of a cost driver are agreed, the analysis states the interim method it was made on and is labelled provisional. Scenario: "Until a method is agreed, the analysis is labelled provisional" (Financial Advisory 2).
+7. Once reviewed, the analysis reaches the team in the message "team P&L explained", landing in Team budget & P&L. Scenario: "The analysis reaches the team in the explained P&L" (Financial Advisory 3).
 
-It does not guarantee that the figures are final, that the costs analysed are comparable like with like across products (no cost allocation method is agreed), or that the analysis reaches the team (Open questions 1 to 3).
+It does not guarantee that costs analysed on the interim method compare like with like with the agreed method's.
 
 ## Error behaviour
 
@@ -68,14 +70,13 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 | --- | --- | --- | --- |
 | No team books and actuals have been received for the team (precondition 1) | `bss.not-ready.team-books-and-actuals-not-received` (existing) | No analysis is prepared | Waits for the books and actuals from Accounting & financial reporting |
 | The product has no actual figures yet, for example a proposed product | `bss.undecided.no-product-results-baseline` (existing) | No driver is given as if a baseline of actual figures existed | Open: waits on the Pricing advice contract's open question 2 |
-| The analysis is asked for a period that is not closed, or nothing says which period it covers (precondition 2) | `bss.undecided.cost-driver-analysis-period` | No analysis is given as if the figures were final | Open: waits on Open question 1 |
-| The analysis would rest on allocated costs and the cost allocation method is not defined | `bss.undecided.cost-allocation-method-not-defined` (existing) | No driver is presented as comparable like with like | Open: waits on Open question 2 |
-| Nothing defines what counts as a cost driver or how one is measured | `bss.undecided.cost-driver-definition` | No analysis is presented as following an agreed method | Open: waits on Open question 4 |
+| No product-level P&L view has been built for the product (precondition 3), for example because the period is not closed | `bss.not-found.no-p-l-view-built` (existing) | No analysis is prepared | Waits for the view for the closed period (Financial Advisory 1) |
 | The accountable role does not accept the proposed analysis | `bss.declined.cost-driver-analysis-not-accepted` | Nothing is made available as the analysis (guarantee 3) | The analysis is prepared again |
 | The analysis is asked for and it has been proposed and not yet reviewed | `bss.not-ready.cost-driver-analysis-not-approved` | Nothing is returned as the analysis (guarantee 3) | Waits for the review |
 | The analysis is asked for and none has been made | `bss.not-found.no-cost-driver-analysis-made` | Nothing is returned | Asks for the analysis to be made, or waits for the books |
-| The analysis is to be handed to the team itself | `bss.undecided.cost-driver-analysis-handover-to-team` | The analysis is not handed over on a link no context map records | Open: waits on Open question 3 |
 | The analysis is asked for a team that has no product, or that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 5 |
+
+An undefined cost allocation method or cost driver is no longer an error: the analysis is made on the stated interim method and labelled provisional (guarantee 6; Financial Advisory 2). The period is that of the view (Financial Advisory 1), and the hand-over to the team is settled (Financial Advisory 3). `bss.undecided.cost-driver-analysis-period`, `bss.undecided.cost-driver-definition` and `bss.undecided.cost-driver-analysis-handover-to-team` are no longer raised here.
 
 ## Rules enforced
 

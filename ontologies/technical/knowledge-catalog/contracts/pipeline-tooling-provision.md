@@ -62,8 +62,9 @@ Promises the Product Teams that a release of pipeline tooling and its practice i
 4. The Technical Team runs no team's pipeline and deploys nothing for a team; DevOps runs the tooling ("The Technical Team provides the tooling and each team runs it"; Technical domain map, Scope decisions, "DevOps, CI/CD & reliability" and "Production operations").
 5. A release binds no team; taking it up is the team's own choice ("The Technical Team provides the tooling and each team runs it", last Then; Technical domain map, purpose, "Demonstrate, don't police"; context map, open host service).
 6. Making a release available records no recommendation and no adoption; both are recorded only in the one register ("Making a release available records no recommendation"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
+7. A release is made available directly by this subdomain on the row "pipeline tooling, CI checks", carries a Semantic Versioning version number, and is approved by a Pipeline tooling engineer other than its builder; it does not wait for validation beyond the originating team or for packaging (scenarios "A release is approved by a Pipeline tooling engineer other than its builder" and "A release reaches the teams directly, versioned, without waiting for validation or packaging"; decision, Delivery Practices & Tooling 4).
 
-Not promised, because nothing recorded supports it: a versioning or release practice; that a release waits for validation or packaging (entry, open question 1); any route for needs, results or the release inside the Technical Team (open question 2); that a check for an approved standard is mandatory in team pipelines (open question 4).
+Not promised, because nothing recorded supports it: any route for needs, results or sandboxes into this subdomain from other Technical domains (open question 2); that a check for an approved standard is mandatory in team pipelines (open question 4).
 
 ## Error behaviour
 
@@ -76,9 +77,10 @@ Codes marked (existing) are in the Technical `contracts/errors.md`; the others a
 | A release is to be made available and no person has approved it | `tech.not-ready.pipeline-tooling-release-not-approved` | The release is available to no team (guarantee 2) | Puts the drafted release to the Pipeline tooling engineer |
 | A drafted release to approve or decline, or a release asked for, is not recorded | `tech.not-found.pipeline-tooling-release-not-found` | Nothing is approved, declined or returned; no draft is returned as a release | Checks which release is meant |
 | The Pipeline tooling engineer declines the drafted release | `tech.declined.pipeline-tooling-release-not-accepted` | The draft is available to no team (guarantee 2) | Reworks the draft and proposes it again, or raises why it cannot be built |
+| The engineer who built the release is the one asked to approve it | `tech.declined.pipeline-tooling-release-approved-by-builder` | The release is available to no team (guarantee 7) | Puts the release to another Pipeline tooling engineer |
+| A release is to be made available without a Semantic Versioning version number | `tech.not-ready.pipeline-tooling-release-not-versioned` | The release is available to no team (guarantee 7) | Gives the release its version number and proposes it again |
 | The Technical Team is asked to run a team's pipeline, deploy for a team, build or test in production, or make a team take up a release | `tech.declined.pipeline-tooling-is-provided-not-run` | Nothing runs in any product or production; no team is bound (guarantees 1, 4 and 5) | The team runs the tooling in its own pipeline by its own choice; a requirement on every team comes only from a standard approved in Standards |
 | A need, a result, a sandbox or the built release is to cross between this subdomain and another Technical domain, and no agreed link carries it | `tech.undecided.pipeline-tooling-route-not-agreed` | Nothing is taken in or passed on over an assumed link | Stops and raises the open question (entry, open question 2) |
-| It is needed how a release is versioned, whether it goes to teams directly or only once packaged, or whether it waits for validation | `tech.undecided.pipeline-tooling-release-practice-not-defined` | No release is made available on an assumed practice | Stops and raises the open question (entry, open question 1) |
 
 ## Rules enforced
 

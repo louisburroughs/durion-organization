@@ -89,11 +89,10 @@ operations:
         to: "bss:role/bss-consensus-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 6]
     errors:
       - "bss.not-ready.own-process-measures-not-available"
       - "bss.declined.own-process-change-alters-no-service-level"
-      - "bss.undecided.own-review-improvement-action-binding"
       - "bss.undecided.own-service-review-handover"
     permission: "bss:permission/team-process-improvement/propose-process-change"
     callers:
@@ -102,7 +101,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The review result's route and whether an improvement action agreed with the Management Team binds the team are open (contract open questions 1 and 2)."
+    open_note: "The review result's route is open (contract open question 1). Whether an improvement action agreed with the Management Team binds the team is settled: it does not without the team's consensus (steward survey, Team Management 4)."
 
   - id: "bss:operation/team-process-improvement/record-process-change"
     purpose: "Record a process change the team adopted by consensus and pass the work to carry it out to team work planning."
@@ -127,7 +126,7 @@ operations:
         to: "bss:subdomain/project-management"
         personal_data: false
     preconditions: [2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 6]
     errors:
       - "bss.not-ready.own-process-change-not-adopted"
       - "bss.declined.own-consensus-not-reached"
@@ -151,7 +150,8 @@ operations:
       has taken up from a review.
     when_not_to_use: >-
       It changes nothing. It is not how the state of improvement actions reaches the Management Team; that
-      route is open.
+      route is open. For a walk it returns the process only: no coaching content, and nothing that identifies
+      a member unless that member agrees (steward survey, Team Management 14).
     inputs:
       - fact: "The changes the team adopted and whether each has been carried out"
         from: "bss:subdomain/project-management"
@@ -163,7 +163,7 @@ operations:
         to: "bss:role/bss-work-coordinator"
         personal_data: false
     preconditions: []
-    guarantees: [4]
+    guarantees: [4, 7]
     errors:
       - "bss.not-found.own-process-change-not-found"
       - "bss.undecided.own-service-review-handover"
@@ -181,5 +181,4 @@ events: []
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract links Project management with Service usage & demand reporting or with the Management Team's Shared services management (contract open question 1)."
-  - "Whether an improvement action agreed with the Management Team at stage 4 of the service performance review binds the team without its own consensus (contract open question 2)."
   - "No approval block: the mode is ai-assisted and adoption is the team's consensus, made in Consensus decision-making, not an approval in this capability."

@@ -37,6 +37,9 @@ Promises a Product Team that the cost of a planned hire is set against its opera
 | The cost of the planned hire | A cost for a planned position, not for a person; how it is made up is Open (question 3) | Membership & hiring; Membership coordinator | no | always (spec scenario 2, second Given) |
 | The team's operating budget | The budget the cost is set against | Team budget & P&L; Team finance steward | no | always (spec scenario 2, When) |
 | Budget advice | Advice on the draft, or alternatives when the hire does not fit; defined by `bss:catalog/contract/budget-planning-advice` (expected id) | Pricing, budgeting & expense advisory (Business Support Team) | no | when the team asks for it; whether asking is required is Open there (Business Support entry, open question 2) |
+| The revenue and cost forecast | The approved forecast, carrying revenue expectations, capacity cost, the agreed roadmap as it stands and the people the work needs (Finance 6) | Team budget & P&L (`pt:capability/revenue-and-cost-forecasting`, same subdomain) | no | always, to draft the operating budget (not for the hiring check) |
+| Limit guidance on the draft | Business Support's guidance on the draft against the published limits (Finance 5) | Pricing, budgeting & expense advisory (`bss:capability/budget-and-limit-guidance`) | no | when the draft is reviewed, before the team's consensus |
+| The result of the limit check | Whether an item is above a limit, from the one check against the value in the service catalog (Finance 11) | Open: which capability holds the one check is not recorded | no | when the draft holds outside buying, a contract or a credit |
 
 ## Outputs
 
@@ -45,6 +48,8 @@ Promises a Product Team that the cost of a planned hire is set against its opera
 | The result of the check | Whether the planned hire fits the team's operating budget (fits / does not fit). The team's own check, not an approval; its result binds (guarantee 6) | The Product Team, for its consensus decision on opening the vacancy (stage 3), which can be taken only on a result of "fits"; Membership & hiring, where the vacancy is opened only on that result | no |
 | The team's decision on an alternative | Which funding, phasing, pricing or cost alternative the team takes, if any. It does not by itself open the vacancy (guarantee 6) | The Product Team | no |
 | A revised agreed budget, recorded by the team | The team's consensus decision | Team budget & P&L | no (when the team changes its budget. Not a way to open a vacancy for a hire that does not fit: changing the budget first so that the hire fits was not chosen, decision of 5 December 2026; guarantee 6; question 2) |
+| The agreed budget, for the books | The operating budget, or a change to it, the team agreed by consensus (Finance 8) | Accounting & financial reporting (Management Team), as an agreed message. Open: no context-map row or cross-domain contract yet | no |
+| A funding request | A request for funding beyond the agreed budget (Finance 9) | Product portfolio management (Management Team), which decides with Capital planning. Open: no context-map row from Team budget & P&L yet | no |
 
 The result is the only output of the check. No role, no other team and not the Management Team confirms or approves the budget for a hire; the team weighs the result in its consensus decision to open the vacancy (decision of 5 December 2026, Management domain map, Decisions from review). The result binds all the same: a result of "does not fit" stops the vacancy, and the consensus to open it can only be taken on a result of "fits" (later decision of 5 December 2026, same table). What is passed on is the result of the team's own check, never a confirmation.
 
@@ -53,6 +58,7 @@ The result is the only output of the check. No role, no other team and not the M
 1. A membership need has been stated (spec scenario "The cost of a planned hire is set against the team's operating budget"; made true by `pt:capability/membership-need-identification`, stage 1). No consensus decision on the need is required: the only consensus before selection is the consensus to open the vacancy, at stage 3, after this check (decision of 5 December 2026, Management domain map, Decisions from review).
 2. The cost of the planned hire has been supplied (spec scenario "The cost of a planned hire is set against the team's operating budget"; capability entry, Roles).
 3. The team has an operating budget to set the cost against (same scenario; made true by this capability in `pt:journey/operating-budget-setting`). Whether it must be the agreed budget for the current period is Open (the budget period is not recorded; entry, open question 7).
+4. To draft the operating budget: the Team finance steward has approved a revenue and cost forecast (scenarios "The team agrees its operating budget by consensus" and "The draft budget is not started without an approved forecast"; made true by `pt:capability/revenue-and-cost-forecasting`; Finance 6).
 
 ## Guarantees
 

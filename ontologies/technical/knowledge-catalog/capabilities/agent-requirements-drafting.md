@@ -13,6 +13,8 @@ sources:
   - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
   - tech:catalog/capability/agent-evaluation-tooling
   - tech:catalog/capability/standards-check-definition
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
 ---
 
 # Agent requirements drafting

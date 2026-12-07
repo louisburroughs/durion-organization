@@ -14,6 +14,8 @@ sources:
   - bss:catalog/policy/procurement-advice-is-advisory
   - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   - bss:catalog/contract/contract-drafting
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
 ---
 
 # Purchase requirements definition
@@ -57,7 +59,8 @@ The team holds draft requirements and a draft request it can send to vendors, an
 - **The need is not stated.** Nothing is drafted; the team states the need and asks again.
 - **The team changes or sets aside the drafts.** The requirements and the request are the team's; what it requires and whether it sends a request stand as the team decides (rule below).
 - **The request must carry the security requirements vendors must meet.** The graph has the Vendor security liaison contribute them. They are defined in Security policy & risk (`bss:capability/vendor-security-requirements`, entry being written in the same run) and are a published constraint the team accepts as it is (context map, design principle 2). What happens when a request is drafted and none is published is not recorded (Open questions, 4).
-- **The need is a technical component.** `bss:journey/purchase-advice` stage 3 records the gap: "the domain map does not say how a buying request is routed to the Technical Team's build-or-buy decision". Build or buy is the Technical Team's to decide (Open questions, 5).
+- **The need is a technical component.** The team reaches the Technical Team's build-or-buy evaluation and vendor and licence assessment by a service request (decisions-steward-survey.md, Procurement Advisory 4); the drafts point the team to that request. Build or buy is the Technical Team's to decide.
+- **The requirements are used to compare quotes.** The team's purchase requirements are the basis of Quote comparison (Procurement Advisory 1), whether the team drafted them with this help or on its own.
 - **The request comes from a team that is not a Product Team.** The journey's trigger names the Management Team's Procurement, and `tech:journey/build-or-buy-decision` uses this capability at stage 1; the domain map scopes Procurement Advisory to Product Teams (Open questions, 7).
 - **The review afterwards finds a draft wrong.** What follows is not recorded (Open questions, 6).
 
@@ -91,7 +94,7 @@ The first was examined for this draft; the second was read for where the capabil
 2. **Who takes part at stage 4.** The stage names the Vendor relationship advisor (Vendor management advice), not the Sourcing advisor who is accountable for this capability, and names the Vendor security liaison at stage 3 only.
 3. **What passes to Contract support for a vendor contract, and when.** The row "vendor contracts" runs both ways and states no content; the Contract drafting contract names an input "The vendor contract facts" from Sourcing & purchasing advice. Whether the requirements pass directly, or only through the team with its contract request, and whether the team must agree, is not recorded. Needs agreement from `bss-legal` and `pt-finance`.
 4. **A request drafted when no vendor security requirements are published,** and which purchases must carry them. Needs agreement from `bss-data-management-security`. No context-map row runs from Vendor management advice or Security policy & risk to Sourcing & purchasing advice for them; inside Procurement Advisory the two subdomains share a model (shared kernel), so whether a row is needed is not recorded.
-5. **A need that is a technical component.** How a buying request reaches the Technical Team's build-or-buy decision is not recorded. Needs agreement from `tech-architecture-standards`.
+5. **Settled: a need that is a technical component.** The team makes a service request to the Technical Team (Procurement Advisory 4). Which Technical Team subdomain takes it is for `tech-architecture-standards`.
 6. **The review afterwards.** What a role reviews after the drafts have reached the team, and what follows when it finds a draft wrong, is not recorded.
 7. **Which teams may use it.** The Management Team's Procurement (this journey's trigger) and the Technical Team (`tech:journey/build-or-buy-decision`) appear as users; the domain map scopes the advice to Product Teams, and "Activities for the corporation belong to the Management Team". Needs agreement from `mgmt-shared-operations` and `tech-architecture-standards`.
 8. **Whether the team's request and need reach this subdomain over a recorded link.** The row "sourcing and vendor advice" is one-way, out to the team (that cross-domain contract, open question 1).

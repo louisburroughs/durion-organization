@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/risk-insight-sharing]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Organizational well-being)
   - ontologies/management/domain-models/context-map.md (rows into Enterprise risk; All domains to Risk & Compliance; design rules)
   - ontologies/management/domain-models/journey-map.md
@@ -77,7 +78,7 @@ No catalog rule governs this capability yet. It rests on:
 
 ## Open questions
 
-1. No context-map row carries risk insight from Enterprise risk to a reporting domain or team: not to Product portfolio management or Security policy & risk (graph edges only), nor to Product Teams, the Technical Team, Business Support or the other Management domains. "Between domains, only agreed messages cross", so nothing can be shared on an agreed link today. Needs agreement from `mgmt-strategy-governance`, `bss-data-management-security` and each reporting side.
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 6; Management domain map, Decisions from review):* risk insight goes back to every reporter, Product Teams included, over agreed context-map rows. The Management context map now carries "risk insight back" on the rows with Organizational well-being, Product portfolio management, Capital planning, the Product Teams, the Business Support Team and the Technical Team. Still missing: rows for the teams' own approved reports (steward survey Risk & Compliance 5), Procurement, Accounting & financial reporting and any other reporter, and the matching rows in the other teams' context maps.
 2. The limits the AI works within ("within set limits", graph mode reason): none is set.
 3. Whether a risk reported by one domain or team may be shown to another, and how far it is generalised first; whether a named customer or supplier may appear (the register entry's open question 7).
 4. Which role in each domain or team receives the insight; for a Product Team this is an open role question.

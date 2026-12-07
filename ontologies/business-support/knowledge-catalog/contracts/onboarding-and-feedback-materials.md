@@ -33,6 +33,8 @@ Promises a team training in onboarding new members and in giving each other feed
 | Training delivered | That the team has been trained; nothing about an individual | Membership & hiring (Product Team) | no |
 | Current onboarding and feedback materials | The released materials, each release approved by the candidate role `bss:role/people-practice-trainer` | Membership & hiring (Product Team); other teams: Open (entry, open question 9) | no |
 | Practices for coaching to reinforce | The practices the training teaches | Team & individual coaching (context map, section 1, "people-practice coaching") | no |
+| Release version and "under revision" mark | Which release is current, and that it is under revision because an obligation it rests on changed | Teams that use the materials | no |
+| Notice of what changed | What changed in a new release | Teams and screeners (Candidate screening support) | no |
 
 ## Preconditions
 
@@ -47,6 +49,10 @@ Promises a team training in onboarding new members and in giving each other feed
 3. What the materials say about roles and pay matches the frameworks, and each release is approved by the people-practice trainer (scenario "The materials agree with the Management Team's frameworks").
 4. After a framework change, the current materials reflect the changed framework once the revised release is approved (scenario "A changed framework is carried into the materials").
 5. A release that is not approved is never the current materials; a team that picks the materials up receives the last approved release (scenario "A release that is not approved is not the current materials").
+6. People-practice training & materials publishes and versions each release itself; Service catalog publication lists the service and changes only if the service changes (People Enablement 5; no scenario of its own here, see the hiring and interviewing specification).
+7. When an employment obligation a current release rests on changes in Compliance's published register, the release is marked "under revision" and stays available until the revised release is approved; revision starts from the register and does not wait for Legal's explanation (scenario "A changed obligation is read from the register and revision does not wait"; People Enablement 3 and 5).
+8. Teams and screeners are told what changed when a revised release is approved (scenario "Teams and screeners are told what changed"; People Enablement 5).
+9. Each release is checked against Privacy & data protection's published requirements at approval; while none is published, revision goes ahead (scenario "A release is checked against the published privacy requirements at approval"; People Enablement 4).
 
 ## Error behaviour
 
@@ -56,7 +62,7 @@ Promises a team training in onboarding new members and in giving each other feed
 | Business Support is asked to onboard a team's new member or to give feedback on the team's behalf | `bss.declined.onboarding-and-feedback-stay-with-team` | The team is still trained and holds the materials | Onboards the member and gives the feedback itself; may ask for coaching (Team & individual coaching) |
 | A drafted release is to be relied on and the people-practice trainer has not approved it | `bss.not-ready.materials-release-not-approved` | The last approved release stays current | Takes the draft to approval |
 | The people-practice trainer declines a drafted release | `bss.declined.materials-release-not-accepted` | The draft does not stand; the last approved release stays current | Changes the draft and proposes it again |
-| A changed employment obligation is to be carried into the materials and no source says what the materials must then state | `bss.undecided.changed-obligation-content-for-materials` | The materials are not changed on a guess | Stops and raises the open question (entry, open question 2) |
+| A changed employment obligation is to be carried into the materials and neither the register nor an explanation asked of Regulatory & compliance advisory says what the materials must then state | `bss.undecided.changed-obligation-content-for-materials` | The materials are not changed on a guess; the current release stays marked "under revision" | Asks Regulatory & compliance advisory; raises the open question if the content is still not known (entry, open question 2) |
 | The request concerns onboarding of technical talent, where the boundary with the Technical Team's own onboarding is not drawn | `bss.undecided.technical-onboarding-boundary` | Nothing is changed in the Technical Team's onboarding | Stops and raises the open question (entry, open question 3) |
 | The materials are revised while a team is being trained or is onboarding a member with the earlier release | `bss.undecided.materials-revised-during-use` | The revised release is current once approved; which release applies to the team is not decided | Raises the open question (entry, open question 7) |
 | An outside training provider cannot deliver a programme | `bss.undecided.outside-training-programme-not-delivered` | Open: no source covers it | Raises the open question (entry, open question 10) |
