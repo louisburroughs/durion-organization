@@ -65,7 +65,7 @@ operations:
         to: "pt:role/venture-proposer"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 5, 6]
+    guarantees: [2, 5, 6, 7]
     errors:
       - "pt.not-ready.new-product-idea-not-taken-up"
       - "pt.undecided.proposal-model-agreement"
@@ -77,7 +77,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2 and 4: whether this capability or Scope change modeling models a proposed ontology, whether a draft division for a new product idea needs the team's consensus, and that no context-map row carries the draft to New product & ontology proposals."
+    open_note: "Decided 7 December 2026 (Product Evolution 2): this capability drafts a proposed ontology's outline, kept as a draft in the proposing team's repository (contract guarantee 7). Still open (contract open questions 2 and 4): whether a draft division for a new product idea needs the team's consensus, and that no context-map row carries the draft to New product & ontology proposals."
 
   - id: "pt:operation/strategic-domain-modeling/record-domain-model-agreed"
     purpose: "Records that the team has agreed a division of the domain by consensus, which makes it the agreed model and makes it available to Catalog stewardship & change control."
@@ -168,7 +168,7 @@ operations:
     open_note: "Contract open question 4: the Venture proposer reads a draft division across a domain boundary that no context-map row carries. Whether roles of the Technical Team read the model while coaching is not recorded."
 
 open_questions:
-  - "Whether stage 3 of pt:journey/new-product-proposal uses this capability or Scope change modeling (contract open question 1); if the latter, the new-product-idea parts of these operations move there."
+  - "Decided 7 December 2026 (Product Evolution 2): stage 3 of pt:journey/new-product-proposal uses this capability; Scope change modeling stays for changes to an existing product."
   - "Whether a draft division for a new product idea needs the team's consensus before it supports the outline (contract open question 2)."
   - "The team's consensus is not a role's approval, so record-domain-model-agreed carries no approval block: it records a decision made in Consensus decision-making."
   - "No event is declared: the hand-over of the agreed model stays inside the Product Ontology domain, and no cross-domain contract exists for which this capability is the emitting side."

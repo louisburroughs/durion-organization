@@ -11,11 +11,11 @@
 #          mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages,
 #          bss:catalog/contract/breach-notification (guarantee 2)
 # rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name (points 3 and 4)
-# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4, 5 and 6)
-# Not covered, because undecided: which Product Team role and route tell customers of a breach; who notifies
-# the individuals when Durion serves a business customer; who approves a breach notice outside a declared
-# emergency; the content of the limits a team's support service design sets; routing of requests about an
-# individual's personal data; what is kept about a request; adapting an approved emergency message.
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4, 5 and 6;
+#            Product Ontology 13); ontologies/business-support/domain-models/decisions-steward-survey.md
+#            (Data Management & Security 5 and 7)
+# Not covered, because undecided: the content of the limits a team's support service design sets; routing of
+# requests about an individual's personal data; what is kept about a request; adapting an approved emergency message.
 # See Open questions in capabilities/support-request-handling.md.
 Feature: Support request handling
 
@@ -36,7 +36,7 @@ Feature: Support request handling
     And the Privacy officer has recorded no decision on notification
     When Customer support handles the request
     Then it does not decide whether Durion notifies anyone of a breach
-    And it gives no breach notice to the customer
+    And it gives no breach notice to the customer, which reaches customers through Customer success & accounts
 
   Scenario: In a declared emergency the team delivers the approved outside message to its own customers
     Given the Management Team has declared an emergency
@@ -73,3 +73,15 @@ Feature: Support request handling
     When the Customer success partner opens the case
     Then the case is recorded as a support request of the customer, marked as raised by Customer success & accounts
     And it is handled as any other support request
+
+  Scenario: A customer's security report out of hours goes straight to Security operations & incident response
+    Given a customer reports a possible security incident
+    When the report arrives outside support hours
+    Then it goes straight to Security operations & incident response
+    And a report that arrives in hours goes to SRE as a reported incident
+
+  Scenario: Customers given a wrong answer are told from the correction notice
+    Given Catalog stewardship & change control has corrected a catalog entry
+    And it has sent the correction notice on grounded answers, naming the answers given from the entry
+    When Customer support receives the notice
+    Then the customers given those answers are told that the answer was wrong and what the corrected answer is

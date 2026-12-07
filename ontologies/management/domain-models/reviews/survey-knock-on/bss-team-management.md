@@ -88,7 +88,7 @@ Decisions: the Team Management rows of `ontologies/business-support/domain-model
 | TM3 | Membership & hiring (Team Management) | Talent acquisition (Management Team) | The team's selected hire, handed over by the team only | Customer-supplier (if not already a row) |
 | TM6 | Responsibilities & TMLUs (Team Management) | Consensus facilitation & escalation support (Coaching & Advice) | A first TMLU not agreed, for mediation by a member outside the debate | Customer-supplier, inside Business Support |
 | TM6 | Consensus decisions & escalation (Team Management) | Governance (Management Team) | A first TMLU still not agreed after mediation; the outcome returns to the team | Escalation, published route |
-| TM6 | Responsibilities & TMLUs (Team Management) | Technical Team (transfer pathway) | Transfer reported with the first TMLU marked pending | Published fact |
+| TM6 | Responsibilities & TMLUs (Team Management) | Technical Team (transfer pathway) | Transfer reported with the first TMLU marked pending | Published fact (applied: technical) |
 | TM16 | TMLU facilitation (Coaching & Advice) | Responsibilities & TMLUs (Team Management) | Facilitation of the team's own TMLUs by a member not party | Customer-supplier, inside Business Support |
 | TM7, TM16 | Responsibilities & TMLUs (Team Management) | Conflict coaching & advice (Coaching & Advice) | An unmet commitment of the team's own member, for coaching by a member not party | Customer-supplier, inside Business Support |
 | TM16 | Team & individual coaching (Coaching & Advice) | Membership & hiring (Team Management) | Coaching for a new member, on request | Customer-supplier, inside Business Support |

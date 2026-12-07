@@ -125,19 +125,19 @@ Decisions: the Talent Development rows of `ontologies/technical/domain-models/de
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| TD1 | Membership & hiring (Product Team; Business Support Team) | Advancement & transfer pathways (Technical) | views on advancement and transfer criteria | Customer/supplier; mirror in both teams' maps |
-| TD2 | Talent acquisition (Management) | Advancement & transfer pathways (Technical) | published role and pay framework | Published constraint; mirror in the Management map |
-| TD1 | Advancement & transfer pathways | Consensus decisions & escalation (Technical) | readiness finding for advancement | Inside the team, between domains: agreed message |
-| TD1 | Consensus decisions & escalation | Advancement & transfer pathways (Technical) | advancement decision by consensus | Inside the team, between domains: agreed message |
-| TD4 | Responsibilities & TMLUs | Advancement & transfer pathways (Technical) | TMLU closed on transfer | Inside the team, between domains: agreed message |
-| TD6 | Advancement & transfer pathways | Talent retention (Management) | add "persistent mentor shortfall" to the existing "advancement & transfer outcomes" row | Existing row widened; mirror in the Management map |
-| TD8, TD9 | Onboarding & capability assessment; Mentoring & skill growth | Responsibilities & TMLUs (Technical) | development plan and mentor match for the first TMLU | Inside the team, between domains: agreed message |
-| TD8 | Onboarding & capability assessment ↔ Mentoring & skill growth | (same domain) | widen "development plans" to "assessments, pairings and development plans" (match from the assessment, plan with the matched mentor) | Shared model inside Talent Development |
-| TD10 | Membership & hiring (Product Team) | Mentoring & skill growth (Technical) | request for a mentor for a directly hired member, and the mentoring service | Service on request; mirror in the Product Team map |
-| TD8 | Mentoring & skill growth | Team budget & profit-share allocation (Technical) | training cost checked against the agreed budget | Inside the team, between domains: agreed message |
-| TD7 | Membership & hiring (Technical) | Onboarding & capability assessment | admission by consensus | Inside the team, between domains: agreed message |
-| other 14 | Identity & access management (Business Support) | Onboarding & capability assessment (Technical) | lab access granted to an existing sandbox | Service; mirror in the Business Support map |
-| TD11, E&I11 | Universities & research community | Onboarding & capability assessment | change the existing "graduate hires" row's direction to Two-way (graduate feedback), through the anti-corruption layer | External party, anti-corruption layer |
+| TD1 | Membership & hiring (Product Team; Business Support Team) | Advancement & transfer pathways (Technical) | views on advancement and transfer criteria | Customer/supplier; mirror in both teams' maps (applied: technical) |
+| TD2 | Talent acquisition (Management) | Advancement & transfer pathways (Technical) | published role and pay framework | Published constraint; mirror in the Management map (applied: technical) |
+| TD1 | Advancement & transfer pathways | Consensus decisions & escalation (Technical) | readiness finding for advancement | Inside the team, between domains: agreed message (applied) |
+| TD1 | Consensus decisions & escalation | Advancement & transfer pathways (Technical) | advancement decision by consensus | Inside the team, between domains: agreed message (applied) |
+| TD4 | Responsibilities & TMLUs | Advancement & transfer pathways (Technical) | TMLU closed on transfer | Inside the team, between domains: agreed message (applied) |
+| TD6 | Advancement & transfer pathways | Talent retention (Management) | add "persistent mentor shortfall" to the existing "advancement & transfer outcomes" row | Existing row widened; mirror in the Management map (applied: technical) |
+| TD8, TD9 | Onboarding & capability assessment; Mentoring & skill growth | Responsibilities & TMLUs (Technical) | development plan and mentor match for the first TMLU | Inside the team, between domains: agreed message (applied) |
+| TD8 | Onboarding & capability assessment ↔ Mentoring & skill growth | (same domain) | widen "development plans" to "assessments, pairings and development plans" (match from the assessment, plan with the matched mentor) | Shared model inside Talent Development (applied) |
+| TD10 | Membership & hiring (Product Team) | Mentoring & skill growth (Technical) | request for a mentor for a directly hired member, and the mentoring service | Service on request; mirror in the Product Team map (applied: technical) |
+| TD8 | Mentoring & skill growth | Team budget & profit-share allocation (Technical) | training cost checked against the agreed budget | Inside the team, between domains: agreed message (applied) |
+| TD7 | Membership & hiring (Technical) | Onboarding & capability assessment | admission by consensus | Inside the team, between domains: agreed message (applied) |
+| other 14 | Identity & access management (Business Support) | Onboarding & capability assessment (Technical) | lab access granted to an existing sandbox | Service; mirror in the Business Support map (applied: technical) |
+| TD11, E&I11 | Universities & research community | Onboarding & capability assessment | change the existing "graduate hires" row's direction to Two-way (graduate feedback), through the anti-corruption layer | External party, anti-corruption layer (applied) |
 
 ## Domain map
 

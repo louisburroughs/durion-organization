@@ -118,7 +118,7 @@ Where a new error code is needed, a contract says "Code to be added (see the kno
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
 | 1 | Payables (Mgmt) | Pricing, budgeting & expense advisory (BSS) | The team's spend report (supplier, expense and card spend) | Published language |
-| 1 | Payables (Mgmt) | Product Teams, Technical Team, BSS (team budget) | Existing rows "Expense and company-card spend" widen to include supplier spend | Published language |
+| 1 | Payables (Mgmt) | Product Teams, Technical Team, BSS (team budget) | Existing rows "Expense and company-card spend" widen to include supplier spend | Published language (applied: technical) |
 | 2 | Capital planning; New investor relations (Mgmt) | Governance (Mgmt) | Allocation, borrowing and raise terms for board approval, after consensus | Customer/supplier |
 | 2, 14 | New investor relations (Mgmt) | External legal counsel | Financing documents and offering filings prepared by counsel | ACL |
 | 5 | Revenue collection & billing operations (Mgmt) | DevOps (PT) | The stop or resumption to apply, with the integration's report back | Customer/supplier (two-way) |

@@ -100,7 +100,7 @@ These codes are no longer used by any contract or tool design and may be retired
 | Product Development 10 | Product Team, Product engineering | External party: customers' systems | Integration with a new customer's systems | Anti-corruption layer |
 | Product Development 11 | Product Team, SRE | Product Team, Purchasing & outside services | Vendor services the product depends on; vendor failure notice | Customer/supplier (between domains) |
 | Product Development 11 | Product Team, SRE | Product Team, Product succession & continuity | Vendor services the product depends on; vendor failure notice | Customer/supplier (between domains) |
-| Product Development 5 | Technical Team, Automation & agent tooling | Product Team, SRE and Product engineering | Agent evaluation tooling ("on its own context-map row") | Into the Product Team, service with help on request |
+| Product Development 5 | Technical Team, Automation & agent tooling | Product Team, SRE and Product engineering | Agent evaluation tooling ("on its own context-map row") | Into the Product Team, service with help on request (applied: technical) |
 | Product Development 2 | Business Support, Security operations & incident response | Product Team, Product engineering | Confirmation that a hardening closes the cause, while the incident is open | Published constraint (security policy) |
 | Product Development 8 | Product Team, DevOps | Product Team, Catalog stewardship & change control | Ontology check results from the pipeline | Customer/supplier (between domains) |
 | Product Development 13 | Product Team, Product design & UX | Product Team, Project management | Checked design-system change, as work to plan | Customer/supplier (between domains) |

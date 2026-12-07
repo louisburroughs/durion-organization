@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/tmlu-commitment-negotiation-support
 graph_nodes: [bss:capability/tmlu-commitment-negotiation-support]
-sources: [bss:catalog/capability/tmlu-commitment-negotiation-support, bss:catalog/specification/tmlu-commitment-negotiation-support, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, pt:catalog/policy/team-keeps-its-own-tmlu-records, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13)]
+sources: [bss:catalog/capability/tmlu-commitment-negotiation-support, bss:catalog/specification/tmlu-commitment-negotiation-support, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, pt:catalog/policy/team-keeps-its-own-tmlu-records, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 9), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)]
 ---
 
 # TMLU commitment negotiation support: capability contract
@@ -22,6 +22,7 @@ Promises a team that asks for it a facilitator for the negotiation of TMLU commi
 | The member whose TMLU is negotiated | Which member's commitments are to be negotiated | Responsibilities & TMLUs (Product Team), which holds it | yes | always |
 | What the member and the team say in the negotiation | The proposals and expectations put forward in the negotiation | The member and the team; it stays in the negotiation and in Responsibilities & TMLUs (Product Team). What TMLU facilitation may note of it is open (open question 4) | yes | always |
 | TMLU procedures | The procedures a TMLU negotiation follows; content not recorded | Governance (Management Team) | no | always |
+| That a facilitated first TMLU was recorded | A fact-only event that the team has recorded a first TMLU whose negotiation was facilitated; never its content (Product Team steward survey, Management 9) | The team's TMLU record keeping, in Responsibilities & TMLUs (`pt:capability/tmlu-record-keeping` for a Product Team) | yes: it is about a named member | conditional: after a facilitated first TMLU |
 
 ## Outputs
 
@@ -47,7 +48,8 @@ The agreed commitments and the TMLU are **not** outputs of this capability. They
 4. What was said in the negotiation stays behind the confidentiality wall (scenario "Business Support holds no TMLU record").
 5. Facilitation is never a condition of a TMLU: a team that does not ask negotiates in the team, and no approval from Business Support is needed (scenario "A team negotiates a TMLU without asking for facilitation").
 6. A TMLU is agreed by consensus before it is recorded; where the member and the team do not reach agreement, nothing is recorded, and the matter goes to consensus facilitation and then to escalation to Governance (scenario "A negotiation without agreement records nothing and goes to consensus facilitation"; steward survey, Coaching & Advice 1 and 12).
-7. The Business Support Team's own negotiations are facilitated when it asks, by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits (steward survey, Coaching & Advice 6).
+7. The Business Support Team's own negotiations are facilitated when it asks, by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits (steward survey, Coaching & Advice 6 and Team Management 16).
+8. TMLU facilitation learns that a facilitated first TMLU was recorded only as a fact-only event from the team's TMLU record keeping, and receives and keeps nothing of its content (Product Team steward survey, Management 9; `bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`). No scenario.
 
 ## Error behaviour
 

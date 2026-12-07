@@ -9,17 +9,20 @@
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode reason and its edge to Records management & retention)
 # Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management 7): the record
 #          holds every decision that binds the team, including received ones, each with a stable id; a decision is
-#          reopened only by consensus.
+#          reopened only by consensus. (Finance 4): the record holds only the bonus structure and the split, never
+#          a member's allocation. (Go-to-Market 10, 12): the team's consensus on a launch and on a product brand is
+#          held here and readable by Marketing. (Go-to-Market 20): it is the business-decision record an
+#          architecture decision record links to.
 # Not specified because undecided: how a replaced decision points to its successor and whether it has a status;
-#          who confirms the wording; how long the decision record is kept; what an entry holds about a named
-#          member's bonus allocation; whether a declared personal stake is shown; whether an undecided or
+#          who confirms the wording; how long the decision record is kept; whether a declared personal stake is
+#          shown; whether an undecided or
 #          escalated matter is shown. See Open questions in capabilities/team-decision-record.md.
 Feature: Team decision record
   Keeping a record of the team's decisions, including those taken within limits set by the
   Management Team, so members can find and revisit them.
 
   Scenario: A decision the team reached by consensus is recorded
-    Given the Product Team has agreed by consensus its bonus structure and the resulting allocations
+    Given the Product Team has agreed by consensus its bonus structure and the split
     And the wording of the decision entry has been confirmed as stating what the members agreed
     When the decision is recorded in the team decision record
     Then the team decision record holds the decision
@@ -62,3 +65,18 @@ Feature: Team decision record
     And the decision is found to have rested on wrong information
     When a member asks to reopen it
     Then the recorded decision stands until the team reaches consensus to reopen it
+
+  # Steward survey, Finance 4 (7 December 2026).
+  Scenario: The record holds the bonus structure and the split, never a member's allocation
+    Given the Product Team has agreed by consensus its bonus structure and the split
+    When a drafted entry would state the bonus allocation of a named member
+    Then the allocation is not recorded in the team decision record
+    And the allocation stays in Profit participation allocation's own record
+    And the structure and the split are recorded
+
+  # Steward survey, Go-to-Market 10 and 12 (7 December 2026).
+  Scenario: A launch or product brand decision is readable by Marketing
+    Given the Product Team has reached consensus on a launch or on a product brand
+    When the decision is recorded in the team decision record
+    Then Marketing can read the decision
+    And a product brand stands as the team's from the moment its consensus is recorded

@@ -117,7 +117,7 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 | SO3 | Management, Standards | Management, Enterprise risk | Risk of an accepted exception or an open shortfall | Agreed message |
 | SO3 | Management, Standards | Management, Compliance | Certification findings | Agreed message |
 | SO3 | Product Teams, Product engineering | Business Support, Security policy & risk | Request for an exception to a security policy; decision back | Service |
-| SO4 | Management, Shared services management | Technical, Technology portability & migration methods | Declared mandatory change that starts the method | Agreed message |
+| SO4 | Management, Shared services management | Technical, Technology portability & migration methods | Declared mandatory change that starts the method | Agreed message (applied: technical) |
 | SO5 | Management, Enterprise risk | Management, Procurement | Risk appetite; continuity-plan check before an exit | Agreed message |
 | SO5, SO8 | Management, Procurement | Management, Enterprise risk | Accepted supplier risk assessment; a team vendor's risk | Agreed message |
 | SO6 | Management, Procurement | Management, Compliance | Proposed supplier for sanctions screening; result back | Agreed message, two-way |
@@ -128,7 +128,7 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 | SO9 | Management, Board reporting (Strategy & Governance) | Management, Procurement | Board's capital decision for larger items | Agreed message |
 | SO9 | Management, the requesting subdomain (e.g. Workplace technology & support) | Management, Payables | Requester's confirmation of receipt | Agreed message |
 | SO10 | Management, Shared services management | Business Support, Service catalog & service levels | Technical Team services for the service catalog | Open host service |
-| SO11 | Management, Shared services management | Business Support or Technical Team (providing team) | Service review reports and proposed improvements; adoption or decline back | Two-way, own row |
+| SO11 | Management, Shared services management | Business Support or Technical Team (providing team) | Service review reports and proposed improvements; adoption or decline back | Two-way, own row (not applied: technical: no Technical Team subdomain is named) |
 | SO12 | Management, Payroll & benefits; Accounting & financial reporting | Management, Workplace technology & support | System requirements needs and acceptance; access confirmation | Agreed message |
 | SO12 | Business Support, Security policy & risk | Management, Workplace technology & support | Security and access policies | Published constraint, own row |
 | SO14 | Business Support, Records management & retention | Management, Workplace technology & support | Legal hold check cleared for a leaver | Agreed message |

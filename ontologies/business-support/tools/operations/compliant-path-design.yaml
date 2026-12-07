@@ -130,12 +130,11 @@ operations:
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "bss.not-permitted.compliant-path-without-role-holder"
       - "bss.declined.path-choice-stays-with-team"
       - "bss.declined.compliant-path-carried-out-by-team"
-      - "bss.undecided.no-compliant-path-found"
       - "bss.undecided.compliant-path-handover-message"
     permission: "bss:permission/compliant-path-design/propose-compliant-alternatives"
     callers:
@@ -145,7 +144,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The output names the context-map row's subdomain; in this journey the alternatives go to the team's Marketing or Business analytics, or the Management Team, which no row connects (contract open question 1)."
+    open_note: "The alternatives go to the team subdomain that asked, not to the method steward (Marketing & Analytics Enablement 15). The output names the context-map row's subdomain; in this journey the asker may be the team's Marketing or Business analytics, or the Management Team, which no row connects yet (contract open question 1)."
 
   - id: "bss:operation/compliant-path-design/read-compliant-alternatives"
     purpose: "Read the compliant alternatives given to a team."

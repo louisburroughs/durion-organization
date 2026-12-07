@@ -96,7 +96,7 @@ Carried by `pt-customer-experience`. All files under `ontologies/product-team/`.
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
 | CE 6 | Sales & customer contracts | Customer support | Service levels promised to each customer (read) | Between domains inside the team; agreed message (needs agreement from `pt-go-to-market`) |
-| CE 11 | Technical Team, Design systems & UX practices | Customer onboarding & education | Accessibility practice guidance for help content and training | Open host service; both teams' maps |
+| CE 11 | Technical Team, Design systems & UX practices | Customer onboarding & education | Accessibility practice guidance for help content and training | Open host service; both teams' maps (applied: technical) |
 | Shared Ops other 19 | Customer onboarding & education | Customers | Help content, one source to help centre and in-product help | External party through an anti-corruption layer |
 | CE 8 | Business Support, Privacy & data protection | Customer success & accounts | Privacy policy governing customer off-boarding | Published constraint; both teams' maps |
 | CE 9 | Product succession & continuity | Customer success & accounts | One off-boarding case per customer on a retirement | Between domains inside the team |

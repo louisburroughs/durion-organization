@@ -14,6 +14,7 @@ sources:
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
 ---
 
 # Commitment matching
@@ -61,7 +62,6 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- Whether a placed person is a member on placement alone (journey stage 2, gap).
 
 ## Rules it depends on
 

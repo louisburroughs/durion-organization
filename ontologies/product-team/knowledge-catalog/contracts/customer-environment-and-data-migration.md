@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
 ---
 
 # Customer environment and data migration: capability contract
@@ -36,6 +37,7 @@ Promises Customer onboarding & education that, on a stated setup, a new customer
 | The approval | That the accountable role approves or declines the migration result | Delivery engineer | no | always, before the hand-back |
 | The data handling rules for migrated customer data | How the data is classified and what privacy requires of it | Open: not linked to the capability (journey gap; open question 2) | no | Open |
 | Data returned from a leaving vendor | Open (open question 1) | Open | Open | Open |
+| The defect list | What the customer did not accept in the setup, against the criteria agreed when setup started | Customer onboarding & education; Onboarding specialist (Customer Experience 1) | Open, as the setup request | when the customer does not accept the setup |
 
 ## Outputs
 
@@ -57,6 +59,7 @@ Promises Customer onboarding & education that, on a stated setup, a new customer
 3. It leads no setup, records no acceptance by the customer and builds no integration ("The setup is led, and accepted by the customer, in Customer onboarding and not here").
 4. It grants no access to the environment ("Access to a customer's environment is not granted here"; `bss:catalog/policy/access-follows-access-policy`).
 5. It sets up no billing for the customer, buys nothing from a provider and signs or ends no contract with a vendor (capability entry, Where it sits and Exceptions; `pt:journey/customer-environment-setup`, stage 5 is Billing integration operation; no scenario).
+6. When the customer does not accept the setup, the setup returns here with a defect list; the defects are corrected and the result, approved again by the Delivery engineer, is handed back for acceptance. A second refusal goes to Customer success & accounts for a remedy and is not handled here (scenario "A setup the customer does not accept returns with a defect list"; Customer Experience 1).
 
 It promises nothing about how long a migration takes, what happens to a failed or partial migration, how migrated data is classified, or what it does at a vendor exit (open questions 1, 2 and 5).
 
@@ -75,7 +78,7 @@ It promises nothing about how long a migration takes, what happens to a failed o
 | The cloud or technology provider the environment runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` | No environment or migration is recorded as complete | Tries again; a failing product is handled as a product incident |
 | It must be said how migrated customer data is classified or what privacy requires of it | `pt.undecided.migrated-customer-data-handling-rules` | Open: no rule is linked | Stops and raises the open question (open question 2) |
 | It must be said whether the customer's users' access falls under Identity & access management | `pt.undecided.customer-access-on-environment-setup` | Open | Stops and raises the open question (open question 3) |
-| A migration fails part-way, or the customer does not accept the setup | `pt.undecided.failed-migration-or-unaccepted-setup` | Open: nothing is removed on an assumed rule | Stops and raises the open question (open question 5) |
+| A migration fails part-way | `pt.undecided.failed-migration-or-unaccepted-setup` | Open: nothing is removed on an assumed rule. The unaccepted-setup half of the code is settled (guarantee 6; Customer Experience 1) | Stops and raises the open question (open question 5) |
 | The capability is called at a vendor exit, to return or move data held with a leaving vendor | `pt.undecided.data-migration-at-vendor-exit` | Nothing is moved, returned or deleted under this contract | Stops and raises the open question (open question 1) |
 
 ## Rules enforced
@@ -110,7 +113,7 @@ Question 1 is for the steward; the rest are parked.
 2. **Data handling rules for migrated customer data** (classification, privacy): not linked. No law is stated.
 3. **Customer user accounts:** Identity & access management or the Product Team alone.
 4. **What the Delivery engineer approves**, and whether the Onboarding specialist's view is a condition.
-5. **A failed or partial migration, and a customer that does not accept.**
+5. **A failed or partial migration.** A customer that does not accept is settled (guarantee 6; Customer Experience 1).
 6. **What the setup request must hold, and which side owns what the context-map row carries.**
 7. **The line with Production infrastructure operation**, which also provides a customer's environment.
 8. **Guarantee 5 has no scenario.**

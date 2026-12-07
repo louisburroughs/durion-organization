@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/legal-constraint-explanation
 graph_nodes: [bss:capability/legal-constraint-explanation]
-sources: [bss:catalog/capability/legal-constraint-explanation, bss:catalog/specification/legal-constraint-explanation, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+sources: [bss:catalog/capability/legal-constraint-explanation, bss:catalog/specification/legal-constraint-explanation, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)"]
 ---
 
 # Legal constraint explanation: capability contract
@@ -19,7 +19,8 @@ Promises a team that asks which legal constraints apply to something it wants to
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's question | What the team wants to do, and what it asks about it | The team that asks; in `bss:journey/framework-or-law-change-realignment`, the People-practice trainer (People-practice training & materials) | no in that journey. Open elsewhere (entry, open question 7) | always |
-| The changed obligation | Which published obligation changed (Management Team's obligations register) | Compliance (Management Team); context-map link "obligations", two-way. Open: no agreed message (entry, open question 3) | no | when the question arises from a changed obligation |
+| The changed obligation | Which published obligation changed (Management Team's obligations register) | The team that asks names it, having read Compliance's published register itself (People Enablement 3); the register is Compliance's (Management Team) | no | when the question arises from a changed obligation |
+| A method's advertising and consent constraints | The advertising and consent constraints built into a new or changed marketing or analytics method, template or data-use guidance | The method steward in Marketing methods & training or Business analytics methods & training (Marketing & Analytics Enablement 2) | no | when a method, template or guidance carrying such constraints is new or changed |
 | The jurisdictions involved | Which US states, and whether Canada, the question touches | The team that asks | no | when known; where it is not, see guarantee 2 |
 | The outside service's advice | Which legal constraints apply and why, in the service's own terms | External party: the third-party expert service. Open: whether this is the context map's "External law firms" (entry, open question 1) | no in that journey. Open elsewhere | always |
 
@@ -29,6 +30,7 @@ Promises a team that asks which legal constraints apply to something it wants to
 | --- | --- | --- | --- |
 | The question as put to the outside service | The team's question, as needed for the advice | External party: the third-party expert service | no in that journey. Open elsewhere |
 | The approved explanation | Which legal constraints apply to what the team wants to do, why, the jurisdiction of each, and any point left open | The team that asked; in that journey, the People-practice trainer and the Candidate screener. Open: no context-map row carries it to People Enablement (open question 2) | no |
+| The confirmation of a method's constraints | That the advertising and consent constraints built into a new or changed method, template or guidance are confirmed, or what is wrong with them | The method steward who asked (Marketing & Analytics Enablement 2) | no |
 | The offer of compliant-path design | That help to design a compliant alternative is available where the preferred path is blocked | The team that asked | no |
 | The record of the approval | That the Regulatory advisor approved the explanation before it was passed on | Regulatory & compliance advisory | no |
 
@@ -36,7 +38,7 @@ Promises a team that asks which legal constraints apply to something it wants to
 
 1. A team has asked which legal constraints apply to something it wants to do, and has said what that is (entry, "Starts when"; scenario "A team is told which legal constraints apply, and why"). The request is the team's; nothing obliges a team to ask.
 2. The third-party expert service can be instructed (`bss:catalog/policy/legal-advice-from-third-party-expert-service`). Open: which capability puts the service in place (entry, open question 1).
-3. Where the question arises from a changed obligation, the change has been reported (journey trigger, "Compliance reports a changed employment obligation"; `mgmt:capability/obligations-register-publication`, journey stage 1; scenario "A changed employment obligation is explained so the affected materials can be assessed"). It does not apply to a question that arises any other way.
+3. Where the question arises from a changed obligation, the change is published in Compliance's obligations register and the asking team names it (`mgmt:capability/obligations-register-publication`; People Enablement 3; scenario "A changed employment obligation is explained only when the trainer asks"). It does not apply to a question that arises any other way.
 
 ## Guarantees
 

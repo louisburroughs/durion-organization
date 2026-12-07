@@ -74,8 +74,8 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
 | PE 3 | Product engineering | Product roadmap & improvement | Assessment of an imposed change | Inside the Product Team, between domains |
-| PE 5 | Technical generalization & validation (Technical Team) | Local innovation | Outcome and credit of a shared innovation | Into the Product Team |
-| PE 10 | Local innovation | Shared semantic model registry (Technical Team) | Harvested ontology of a retired product | Out to the Technical Team |
+| PE 5 | Technical generalization & validation (Technical Team) | Local innovation | Outcome and credit of a shared innovation | Into the Product Team (applied: technical) |
+| PE 10 | Local innovation | Shared semantic model registry (Technical Team) | Harvested ontology of a retired product | Out to the Technical Team (applied: technical) |
 | PE 13 | Product succession & continuity | DevOps | Order to switch off a retired product | Inside the Product Team, between domains |
 | PE 12 | Contract support (Business Support, Legal) | Product succession & continuity | Signed contract-ending notices | Into the Product Team (service) |
 | PE 12 | Records management / Data management & security (Business Support) | Product succession & continuity | Approved data rules for a retirement | Into the Product Team (published constraint) |

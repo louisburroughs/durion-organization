@@ -19,7 +19,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
-  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9; Experimentation & Innovation 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3 and 8)
 ---
 
 # Pipeline ontology checks: capability contract
@@ -57,6 +58,8 @@ Promises CI/CD practices & pipeline tooling a release of ontology checks built o
 5. The same release gives the same findings on an unchanged ontology ("The same checks give the same findings on the same ontology"). Rests on the graph's candidate mode.
 6. A failed check is a finding the team weighs; the team sets whether it blocks its own pipeline, and it is a non-conformance only where an approved standard requires the check ("A failed check is a finding the team weighs"; Knowledge Engineering 2).
 7. A team's findings reach the Technical Team only when the team chooses to share them, on "ontology validation tooling" ("Findings reach the Technical Team only when the team shares them"; Knowledge Engineering 9).
+8. The checks are an optional input the team fits to its own choices, with help on request; a check the team adopts into its pipeline is enforced by the team's pipeline as one of Delivery pipeline operation's checks, and the Technical Team enforces nothing ("An adopted check is enforced by the team's own pipeline"; Product Development 3 and 8).
+9. A fault in the checks is handled in Ontology quality & validation tooling, which warns its adopters using the one register (entry, Exceptions; Experimentation & Innovation 4). No operation carries the warning yet (open question 5).
 
 Not promised, because nothing recorded supports it: that teams running a faulty check are warned (entry, open question 5).
 
@@ -103,5 +106,5 @@ Edges to other capabilities of `pt:journey/feature-delivery` only. Report only; 
 2. Settled 7 December 2026: the effect of a failed check on the release (Knowledge Engineering 2; guarantee 6).
 3. The line with Ontology check integration (entry, open question 3).
 4. Whether Automated testing includes the checks (entry, open question 4).
-5. Fault warnings (entry, open question 5). Findings shared back are settled (Knowledge Engineering 9; guarantee 7).
+5. Fault warnings (entry, open question 5): who warns is settled (Experimentation & Innovation 4; guarantee 9); which capability carries it is not. Findings shared back are settled (Knowledge Engineering 9; guarantee 7).
 6. Guarantee 5 rests on the graph's candidate mode; precondition 1 on a candidate journey.

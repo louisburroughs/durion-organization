@@ -115,7 +115,7 @@ Checked against `ontologies/product-team/domain-models/context-map.md`; none of 
 | PO 9 | Security policy & risk (Business Support) | Contracts & MCP tool catalog | Security and privacy policies a provisional exposure is checked against | Published constraint with help to meet it (into the Product Team) |
 | PO 15 | Catalog stewardship & change control | Intellectual property support (Business Support) | The approved inventory, for recording the bundle as Durion IP by notice | Service the team requests (two-way) |
 | PO 15 | Domain modeling & context mapping | Intellectual property support (Business Support) | Advice on authorizing reuse of a registered model | Service the team requests (two-way) |
-| PO 17 | Ontology engineering methods (Technical) | Knowledge acquisition & practitioner research | Labelled draft proposals from a running product's code and stories, at the team's request | Service the team requests (into the Product Team) |
+| PO 17 | Ontology engineering methods (Technical) | Knowledge acquisition & practitioner research | Labelled draft proposals from a running product's code and stories, at the team's request | Service the team requests (into the Product Team) (applied: technical) |
 | PO 11 | Catalog stewardship & change control | DevOps (Product Team) | The pre-release report | Agreed message between domains |
 | PO 11 | Customer support (Product Team) | Catalog stewardship & change control | Recurring questions the approved catalog does not answer | Agreed message between domains |
 | PO 13 | Data governance & stewardship (Business Support) | Catalog stewardship & change control | The approved assessment of a wrong entry | Service the team requests (into the Product Team) |

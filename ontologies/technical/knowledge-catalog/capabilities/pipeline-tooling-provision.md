@@ -81,6 +81,7 @@ Not settled; each is an open question:
 
 - How a stated need or an experiment's result reaches this subdomain, and how a release reaches the register (Open questions 2).
 - Whether a check that tests an approved standard may be made mandatory in Product Team pipelines (Open questions 4).
+- How a corrected version reaches the adopters after a fault (the journey *Responding to a fault in delivery tooling*, stage 4).
 
 ## Rules it depends on
 
@@ -111,7 +112,7 @@ None. A release of pipeline tooling and its practice names no member and holds n
 1. *Closed* (Delivery Practices & Tooling 4): released directly on the row "pipeline tooling, CI checks", with Semantic Versioning; no validation or packaging gate.
 2. **Hand-overs inside the Technical Team with no context-map row.** A stated tooling need from Packaging & dissemination, an experiment's result from Technology research & experiments, a sandbox from Tools-development sandboxes, and the release to Reusable frameworks & components (the register) cross from or to another domain, and no row carries them (`tech.undecided.pipeline-tooling-route-not-agreed`). With decision 4, the release no longer goes to Generalization & validation or Packaging & dissemination.
 3. *Closed* (Delivery Practices & Tooling 4): a Pipeline tooling engineer other than the builder approves each release.
-4. **Binding.** The mode reason's "every Product Team's pipeline inherits it" against "Demonstrate, don't police". Whether a check for an approved standard may be made mandatory in team pipelines is a recorded gap of *Turning an approved standard into a documentation and permissions check*, stage 4.
+4. **Binding.** *Partly closed* (Product Development 3 and 8): an adopted check is an optional input the team's own pipeline enforces; only Management-approved standards bind. The graph's mode reason ("every Product Team's pipeline inherits it") is to be reworded. Whether a check for an approved standard may be made mandatory in team pipelines is still a recorded gap of *Turning an approved standard into a documentation and permissions check*, stage 4.
 5. **Register.** Whether pipeline tooling belongs in the one recommendation register is a recorded gap (stage 6); it is the register's question, not this capability's.
 6. **Secondary mode.** What the deterministic secondary mode covers (for example template generation with no AI) is not recorded.
 7. **Role question, parked:** who holds the Pipeline tooling engineer role belongs in the Management domain map's open questions.

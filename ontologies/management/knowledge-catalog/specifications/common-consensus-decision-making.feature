@@ -114,3 +114,18 @@ Feature: Consensus decision-making (common)
     When the team reaches consensus on one candidate
     Then that candidate is the team's selection
     And no candidate is selected while consensus is not reached
+
+  # Steward survey decisions of 7 December 2026: Management other 18 (Product Team); Team Management 10 (Management Team).
+  Scenario: A member with a personal stake declares it and stands aside
+    Given a member has a stake in the matter that is particular to that member
+    When the team takes up the matter
+    Then the member declares the stake
+    And the member stands aside from the decision
+    And the other members decide the matter by consensus
+
+  # Steward survey decisions of 7 December 2026: Management other 18 and Finance 2 (Product Team).
+  Scenario: A decision every member shares in goes ahead with every stake declared
+    Given every member deciding the matter has the same stake in it
+    When the team takes up the matter
+    Then every member declares the stake
+    And the team decides the matter by consensus

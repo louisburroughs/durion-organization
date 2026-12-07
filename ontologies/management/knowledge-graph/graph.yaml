@@ -257,14 +257,13 @@ nodes:
   - id: mgmt:capability/pay-and-reward-decisions
     type: Capability
     label: "Pay and reward decisions"
-    description: "Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment."
+    description: "Applies the one published rate of each role to employees by rule, with no case approval; pay moves when a loaded rate takes effect, and a move that keeps the role changes no pay."
     props:
       status: candidate
       basis: map
-      mode: ai-led-human-approved
-      mode_secondary: [deterministic]
+      mode: deterministic
       provider: in-house
-      mode_reason: "Published rates and the inflation adjustment are rule-based; each individual pay or reward decision still needs an accountable person's approval."
+      mode_reason: "Each role has one published rate applied by rule without case approval; the yearly adjustment is a change to the role and pay frameworks, agreed by Management Team consensus (Human Resources 11)."
     sources: ["mgmt:catalog/capability/pay-and-reward-decisions", "mgmt:catalog/contract/pay-and-reward-decisions"]
   - id: mgmt:capability/retention-risk-review
     type: Capability
@@ -3469,7 +3468,7 @@ nodes:
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/reward-and-retention-specialist"]
         - name: "Publication of the role"
           roles: ["mgmt:role/people-and-pay-framework-steward", "bss:role/people-practice-trainer"]
-          gap: "Whether a team may request a new role at all, and how fast a request is answered, is not decided."
+          gap: "How fast a team's request for a role is answered is not decided; the Management Team decides the request (Human Resources 12)."
   - id: mgmt:journey/hiring-procedure-maintenance
     type: Journey
     label: "Maintaining the hiring procedures"
@@ -3607,8 +3606,8 @@ nodes:
         - name: "Costing of the adjustment against budgets and envelopes"
           roles: ["mgmt:role/treasurer", "bss:role/product-economics-analyst"]
           gap: "How the adjustment reaches each team's budget and P&L is not decided."
-        - name: "Agreement of the adjusted rates"
-          roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/management-consensus-facilitator"]
+        - name: "Agreement of the adjusted frameworks by Management Team consensus, once costed"
+          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/management-consensus-facilitator"]
         - name: "Publication of the adjusted rates"
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/brand-communications-steward"]
         - name: "Application in payroll"
@@ -3691,9 +3690,8 @@ nodes:
         - name: "Allocation of bonuses by the team"
           roles: ["pt:role/profit-participation-steward", "bss:role/bss-budget-steward", "tech:role/team-budget-steward", "mgmt:role/management-budget-steward", "mgmt:role/board-member"]
           gap: "How the board's approval of the Management Team's allocation reaches payroll is not modelled."
-        - name: "Receipt and check of the allocation"
+        - name: "Receipt and check of the allocation (recorded decision, payroll status and total)"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
-          gap: "What payroll checks before paying (for example that the people are current employees) is not decided."
         - name: "Payment with withholding"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
         - name: "Charging of the cost to the team"
@@ -4111,7 +4109,7 @@ nodes:
           roles: ["bss:role/privacy-officer", "bss:role/security-risk-architect"]
         - name: "Configuration, testing and release"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
-          gap: "No capability covers testing a payroll change before it pays anyone."
+          gap: "Testing is required before a change pays anyone (Human Resources 11), and no capability covers it."
         - name: "Review of who can see personal data"
           roles: ["bss:role/access-administrator", "mgmt:role/payroll-and-benefits-administrator"]
   - id: mgmt:journey/enterprise-risk-reporting-cycle
@@ -21602,16 +21600,6 @@ edges:
     props:
       stage: 2
   - from: mgmt:journey/yearly-pay-rate-adjustment
-    to: bss:capability/cost-allocation
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/yearly-pay-rate-adjustment
-    to: mgmt:capability/pay-and-reward-decisions
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/yearly-pay-rate-adjustment
     to: mgmt:capability/consensus-decision-making
     type: uses
     props:
@@ -30198,12 +30186,6 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
-  - from: mgmt:capability/role-competency-definition
-    to: mgmt:capability/role-and-pay-frameworks
-    type: precedes
-    props:
-      basis: "mgmt:journey/role-and-pay-framework-publication stage 2 before stages 3 and 6; mgmt:journey/new-role-request stages 2 and 3 before stage 4"
-      note: "Competencies are defined before the role is priced and published; no precondition of the frameworks contract names the competencies, so not requires."
   - from: mgmt:capability/obligations-register-publication
     to: bss:capability/legal-constraint-explanation
     type: precedes
@@ -31992,12 +31974,6 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
-  - from: mgmt:capability/role-and-pay-frameworks
-    to: bss:capability/cost-allocation
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Adjusting published pay for inflation)"
-      note: "Stage 1 comes before stage 2; no source says what stage 1 hands over, so not requires."
   - from: mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
     to: mgmt:term/tmlu-procedures
     type: relates_to
@@ -36450,3 +36426,14 @@ edges:
     type: uses
     props:
       stage: 1
+  - from: mgmt:journey/yearly-pay-rate-adjustment
+    to: mgmt:capability/role-and-pay-frameworks
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:capability/role-competency-definition
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)"
+      note: "Competencies are published with each role, so a role is published only with its competencies."

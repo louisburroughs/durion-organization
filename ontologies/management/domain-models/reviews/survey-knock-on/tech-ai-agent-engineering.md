@@ -124,17 +124,17 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| AAE1 | MCP tool generation; Automation & agent tooling (Technical) | Reusable frameworks & components (Technical) | Released versions for the one register; adopting teams back | Customer–supplier (between domains, agreed message) |
-| AAE3 | MCP tool generation (Technical) | Data Management & Security (Business Support; subdomain to be confirmed) | Referral of a mapping that grants more than permissions.yaml allows | Customer–supplier (Business Support as service) |
-| AAE3 | Technical standards (Technical) | MCP tool generation (Technical) | Approved permission-mapping rules | Conformist to an approved standard |
-| AAE5 | Automation & agent tooling (Technical) | Technical standards (Technical) | Confirmed AI agent requirements draft, via AI agent standards proposal | Customer–supplier |
-| AAE6 | Automation & agent tooling (Technical) | Reliability & observability practices (Technical) | Released trail tooling and its reader | Customer–supplier |
-| AAE7 | Automation & agent tooling (Technical) | Procurement (Management) | AI model provider account under the shared contract; provider selection | Customer–supplier |
-| AAE9 | Automation & agent tooling (Technical) | Component sourcing (build or buy) (Technical) | Candidate for the vendor, licence and security checks; checks and licence clearance back | Customer–supplier |
-| AAE9 | Automation & agent tooling (Technical) | Packaging & dissemination, Adoption support (Technical) | Recommendation for demonstration and adoption help | Customer–supplier |
-| AAE11 | Automation & agent tooling (Technical) | Generalization & validation (Technical) | Approved tooling for validation beyond its origin; failure back | Customer–supplier |
-| AAE11, AAE12 | Tools-development sandboxes (Technical) | Automation & agent tooling (Technical) | A ready sandbox, and notice of a breach that requires retesting | Customer–supplier |
-| AAE10 | Ontology engineering methods (Technical) | Domain agent methods (Technical) | Ambiguity criteria (may fit the existing "knowledge-engineering method" row) | Customer–supplier |
+| AAE1 | MCP tool generation; Automation & agent tooling (Technical) | Reusable frameworks & components (Technical) | Released versions for the one register; adopting teams back | Customer–supplier (between domains, agreed message) (applied) |
+| AAE3 | MCP tool generation (Technical) | Data Management & Security (Business Support; subdomain to be confirmed) | Referral of a mapping that grants more than permissions.yaml allows | Customer–supplier (Business Support as service) (applied: technical) |
+| AAE3 | Technical standards (Technical) | MCP tool generation (Technical) | Approved permission-mapping rules | Conformist to an approved standard (applied) |
+| AAE5 | Automation & agent tooling (Technical) | Technical standards (Technical) | Confirmed AI agent requirements draft, via AI agent standards proposal | Customer–supplier (applied) |
+| AAE6 | Automation & agent tooling (Technical) | Reliability & observability practices (Technical) | Released trail tooling and its reader | Customer–supplier (applied) |
+| AAE7 | Automation & agent tooling (Technical) | Procurement (Management) | AI model provider account under the shared contract; provider selection | Customer–supplier (applied: technical) |
+| AAE9 | Automation & agent tooling (Technical) | Component sourcing (build or buy) (Technical) | Candidate for the vendor, licence and security checks; checks and licence clearance back | Customer–supplier (applied) |
+| AAE9 | Automation & agent tooling (Technical) | Packaging & dissemination, Adoption support (Technical) | Recommendation for demonstration and adoption help | Customer–supplier (applied) |
+| AAE11 | Automation & agent tooling (Technical) | Generalization & validation (Technical) | Approved tooling for validation beyond its origin; failure back | Customer–supplier (applied) |
+| AAE11, AAE12 | Tools-development sandboxes (Technical) | Automation & agent tooling (Technical) | A ready sandbox, and notice of a breach that requires retesting | Customer–supplier (applied) |
+| AAE10 | Ontology engineering methods (Technical) | Domain agent methods (Technical) | Ambiguity criteria (may fit the existing "knowledge-engineering method" row) | Customer–supplier (applied) |
 
 ## Domain map
 

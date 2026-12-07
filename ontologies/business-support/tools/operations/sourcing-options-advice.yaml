@@ -35,15 +35,16 @@ operations:
       an order or pays, and never sets, changes or waives a limit. The options bind nobody:
       the team may take another route. A technical component is pointed to a service request
       to the Technical Team, and anything used across teams to the Management Team's
-      Procurement; no build-or-buy decision is taken here. Where the asker is not a Product
-      Team, stop and raise the question. It does not compare quotes, draft requirements or
-      guide the choice among vendors.
+      Procurement; no build-or-buy decision is taken here. Where the asker is neither a
+      Product Team nor a Business Support role buying outside coaching or legal help for its
+      own services, stop and raise the question. It does not compare quotes, draft
+      requirements or guide the choice among vendors.
     inputs:
       - fact: "Request for advice: that a team asks what to buy and how it could be sourced"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
         required: always
-        note: "Asking is the team's choice. An input fact, not a command the team must have approved."
+        note: "Asking is the team's choice. An input fact, not a command the team must have approved. For Business Support's own outside coaching or legal help the request comes from the owning role, the Self-management coach or the Regulatory advisor (steward survey, Service Management 1)."
       - fact: "The need: what the team needs a good or an outside service for, as the team states it"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
@@ -87,7 +88,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     errors:
       - "bss.not-ready.sourcing-need-not-stated"
       - "bss.declined.sourcing-decision-stays-with-team"
@@ -100,6 +101,8 @@ operations:
     callers:
       roles:
         - "bss:role/sourcing-advisor"
+        - "bss:role/self-management-coach"
+        - "bss:role/regulatory-advisor"
       ai_agent: unattended
       on_behalf_of: required
     approval:
@@ -108,7 +111,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the sourcing options handed to the team were sound; never what the team buys, by which route or from whom."
     open: true
-    open_note: "Contract open questions 1, 2, 4 and 9: which routes exist in full, how held vendors are known and what counts as used across teams, which teams may ask, and when a person joins. A technical component and the recruiting-partner hand-back are settled (Procurement Advisory 4; People Enablement 11)."
+    open_note: "Contract open questions 1, 2, 4 and 9: which routes exist in full, how held vendors are known and what counts as used across teams, which teams may ask, and when a person joins. A technical component and the recruiting-partner hand-back are settled (Procurement Advisory 4; People Enablement 11), and so is Business Support buying outside coaching or legal help for its own services, whose owning roles call the operation (guarantee 10; Service Management 1)."
 
   - id: "bss:operation/sourcing-options-advice/hand-over-vendors-under-consideration"
     purpose: "Make known to Vendor management advice the vendors the sourcing options brought into view, for guidance on the team's choice."

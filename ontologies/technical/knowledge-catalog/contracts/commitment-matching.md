@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
 ---
 
 # Commitment matching: capability contract
@@ -45,7 +46,7 @@ Promises the Technical Team's members that planned work is matched to a member's
 ## Preconditions
 
 1. The team has planned work to match: the current plan, after every replanning, including after a member leaves (specification, Background; `tech:journey/team-work-planning-cycle`, "Drafting of the work plan" before "Matching of work to members' commitments"; Team Management 5).
-2. The member whose commitment is matched is a member of the Technical Team with commitments recorded in the team's own TMLU records (specification, Background; graph description, "the commitments members have made in their TMLUs"). For a placed person with no TMLU yet, only the first responsibilities are matched and the full match follows the first TMLU (Team Management 5). Open for a person who arrives by placement alone (open question 3).
+2. The member whose commitment is matched is a member of the Technical Team with commitments recorded in the team's own TMLU records (specification, Background; graph description, "the commitments members have made in their TMLUs"). For a placed person with no TMLU yet, only the first responsibilities are matched and the full match follows the first TMLU (Team Management 5). A person the Management Team places is a member only once the Technical Team has admitted the person by consensus (Talent Development 7).
 3. For a match to stand: a match has been proposed and the member whose commitment it is has agreed to it ("Planned work is matched to a commitment the member agrees to").
 
 ## Guarantees
@@ -61,13 +62,12 @@ Promises the Technical Team's members that planned work is matched to a member's
 
 ## Error behaviour
 
-Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). `tech.not-ready.person-not-a-team-member` and `tech.undecided.placement-or-own-selection` exist there; the others were new with this contract. After the steward survey (Team Management 4 and 5), three are no longer used here (`tech.undecided.commitment-match-before-first-tmlu`, `tech.not-ready.commitment-match-not-approved`, `tech.undecided.unmatched-work-not-defined`).
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). `tech.not-ready.person-not-a-team-member` exists there; the others were new with this contract. After the steward survey (Team Management 4 and 5), three are no longer used here (`tech.undecided.commitment-match-before-first-tmlu`, `tech.not-ready.commitment-match-not-approved`, `tech.undecided.unmatched-work-not-defined`), nor, after Talent Development 7, `tech.undecided.placement-or-own-selection`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | There is no planned work to match | `tech.not-ready.no-planned-work-to-match` | Nothing is proposed or matched | Plan the work (Team work planning), then start again |
 | The person is not a member of the Technical Team | `tech.not-ready.person-not-a-team-member` | Nothing is matched to the person | Wait until the person has joined the team as a member |
-| The person arrived by the Management Team's placement alone and no rule says whether that makes the person a member | `tech.undecided.placement-or-own-selection` | Open | Stop and raise the open question (open question 3) |
 | The member has no commitments recorded in the team's TMLU records | `tech.not-ready.commitments-not-recorded` | Nothing is matched to the member | Have the member's TMLU agreed and recorded (TMLU negotiation; TMLU record keeping) |
 | A match is to be recorded and none has been proposed | `tech.not-ready.commitment-match-not-proposed` | Nothing is matched | Propose the match first |
 | A match is to stand and the member whose commitment it is has not agreed to it | `tech.not-ready.commitment-match-not-confirmed-by-member` | That work is not matched to the member; the others stand (guarantee 3) | Put the proposed match to the member; a disagreement goes to the team |
@@ -104,7 +104,7 @@ Not reported: an edge from `tech:capability/member-selection` or `tech:capabilit
 
 1. *Closed (Team Management 5):* at placement only first responsibilities are matched; the full match follows the first TMLU.
 2. *Closed (Team Management 5):* unmatched work returns to Team work planning, then to the team, then to Staffing needs planning.
-3. Whether a person placed by the Management Team is a member on placement alone (journey stage 2, gap).
+3. *Closed (Talent Development 7):* a person placed by the Management Team is a member only once the team admits the person by consensus; until then `tech.not-ready.person-not-a-team-member` applies.
 4. What an AI agent may read of a TMLU to compare; TMLUs are confidential to the team.
 5. *Closed (Team Management 4):* the member's agreement is the approval. Which role records it stays parked (Management open question 7).
 6. Where a match is recorded, and for how long. Team Management 4 reads "recorded in Responsibilities & TMLUs (match) or Project management"; which of the two holds a match is not clear from the wording.

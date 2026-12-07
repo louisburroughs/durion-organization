@@ -92,12 +92,12 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| Risk & Compliance 2 | Consensus decisions & escalation (Management; and each team's Team Management) | Enterprise risk | Referral of a possible emergency | customer/supplier |
+| Risk & Compliance 2 | Consensus decisions & escalation (Management; and each team's Team Management) | Enterprise risk | Referral of a possible emergency | customer/supplier (applied: technical, already present) |
 | Risk & Compliance 2 | Security operations & incident response (Business Support) | Enterprise risk | Referral of a possible emergency | customer/supplier |
 | Risk & Compliance 3 | Any team or subdomain | Enterprise risk | Notice of a loss that may be insured | open host service |
 | Risk & Compliance 3 | Enterprise risk | Talent acquisition | Insurers' conditions for the published conditions of employment | customer/supplier |
 | Risk & Compliance 4 | Product Team (the domain that reports data loss) | Enterprise risk | First and final report of customer data loss | customer/supplier |
-| Risk & Compliance 5 | Each team's Team Management; the Technical Team's technical risk reporting | Enterprise risk | One approved risk report per cycle ("no risk" when none), with key-person dependency and continuity input | customer/supplier |
+| Risk & Compliance 5 | Each team's Team Management; the Technical Team's technical risk reporting | Enterprise risk | One approved risk report per cycle ("no risk" when none), with key-person dependency and continuity input | customer/supplier (applied: technical) |
 | Risk & Compliance 6 | Enterprise risk | Every reporting team | Risk insight back to the reporter | open host service |
 | Risk & Compliance 8 | Compliance | Governance | A remediation disagreement that does not rest on a legal obligation | customer/supplier |
 | Risk & Compliance 9 | Standards | Compliance | Certification findings, refusal or loss, as shortfalls | customer/supplier |

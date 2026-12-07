@@ -9,6 +9,12 @@ rule_kind: application-policy
 sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
 ---
 
 # The Technical Team keeps one register of what it has recommended and who adopted it

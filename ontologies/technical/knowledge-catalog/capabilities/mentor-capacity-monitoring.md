@@ -14,6 +14,8 @@ sources:
   - mgmt:catalog/contract/common-need-identification
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
 ---
 
 # Mentor capacity monitoring
@@ -88,6 +90,7 @@ No rule in any catalog governs this capability directly, and none was written.
 - `tech:journey/graduate-and-developing-employee-placement`, stage 2, Check of mentor capacity and staffing fit.
 - `tech:journey/mentor-development`, stage 3, Entry into mentor matching.
 - `tech:journey/advancement-and-transfer-reporting`, stage 1, Gathering of outcomes.
+- `tech:journey/membership-adjustment-after-transfer`, stage 5 (decided 7 December 2026, Technical steward survey, Team Management 6; the graph change is for pass 2).
 
 Only the first has been taken through phases 5 to 8; the specification and contract are written for it, and for the persistent shortfall of `tech:journey/mentor-capacity` (stages 1 and 5) decided on 7 December 2026.
 
@@ -111,7 +114,7 @@ The retention schedule and legal holds reach the records each team keeps itself 
 2. **Whether the safeguard becomes a catalog rule.** The operating model calls it proposed; the domain map repeats it as the purpose of Talent Development. No policy was written.
 3. **When the comparison is made:** on each change in mentors or people in development, on a schedule, or only when asked. Not recorded.
 4. **No context-map row carries a raised shortfall** from Mentoring & skill growth (Talent Development) to Membership & hiring (Team Management). The graph and the journey maps show it; the link is not on the map, so no cross-domain contract was written.
-5. **Whether a person looks at a shortfall before it is raised.** The candidate mode is deterministic ("raised automatically") and the Talent pathway steward is accountable. No source says the steward confirms it first.
+5. *Closed (Management steward survey, Team Management 7):* a mentor shortfall is raised in one act, without a separate approval, before it reaches Membership & hiring; nobody confirms it first.
 6. **What happens to a raised shortfall that is closed** by a hire, a member prepared to mentor, or fewer people in development: whether it is withdrawn, and by which role, is not recorded.
 7. **Whether a hire may be made to close a shortfall when the comparison shows enough**, or the other way round. Not this capability's: the staffing need is the team's to state.
 8. **Mentor capacity and a placement by the Management Team.** `tech:journey/graduate-and-developing-employee-placement`, stage 2, records as a gap whether the team selects the people placed with it or accepts every placement; what a shortfall means for a placement is therefore open and not specified here.

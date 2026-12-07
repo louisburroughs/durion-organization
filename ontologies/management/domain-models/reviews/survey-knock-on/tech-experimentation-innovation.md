@@ -70,11 +70,11 @@ Decisions carried through: Experimentation & Innovation 1 to 15 in `ontologies/t
 
 | Decision | From (team, subdomain) | To (team, subdomain or external party) | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| E&I 5 | Technical, Packaging & dissemination | Business Support, Security operations & incident response | Security-relevant findings from adopters' fault reports, once, for Vulnerability tracking | Customer–supplier (Business Support's security policies are a constraint the Technical Team accepts as it is) |
-| E&I 2 | Technical, Packaging & dissemination | Product Teams, Local innovation | Adoption report to the team where an innovation started (return message on the row "innovations discovered locally"; the row becomes two-way in both teams' maps) | Open host service |
-| E&I 12 | Technical, Consensus decisions & escalation | Business Support, Coaching & Advice | Consensus facilitation when the team's consensus on a research agenda fails (widen the existing hiring-only row) | As the existing row |
-| E&I 12 | Technical, Consensus decisions & escalation | Management, Governance | Research-agenda decisions escalated when consensus is still not reached after facilitation; returned to the team (widen the existing hiring-only row) | As the existing row |
-| E&I 9 | Technical, Technology portability & migration methods | Product Teams, Product engineering | Ontology-check tooling and help on request after a transfer (fits within the existing two-way row "technology transfer support"; confirm the wording only) | Open host service |
+| E&I 5 | Technical, Packaging & dissemination | Business Support, Security operations & incident response | Security-relevant findings from adopters' fault reports, once, for Vulnerability tracking | Customer–supplier (Business Support's security policies are a constraint the Technical Team accepts as it is) (applied: technical) |
+| E&I 2 | Technical, Packaging & dissemination | Product Teams, Local innovation | Adoption report to the team where an innovation started (return message on the row "innovations discovered locally"; the row becomes two-way in both teams' maps) | Open host service (applied: technical) |
+| E&I 12 | Technical, Consensus decisions & escalation | Business Support, Coaching & Advice | Consensus facilitation when the team's consensus on a research agenda fails (widen the existing hiring-only row) | As the existing row (applied: technical) |
+| E&I 12 | Technical, Consensus decisions & escalation | Management, Governance | Research-agenda decisions escalated when consensus is still not reached after facilitation; returned to the team (widen the existing hiring-only row) | As the existing row (applied: technical) |
+| E&I 9 | Technical, Technology portability & migration methods | Product Teams, Product engineering | Ontology-check tooling and help on request after a transfer (fits within the existing two-way row "technology transfer support"; confirm the wording only) | Open host service (applied: technical, already present) |
 
 ## Domain map
 

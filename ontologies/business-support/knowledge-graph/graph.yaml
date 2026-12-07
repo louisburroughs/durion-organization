@@ -1206,7 +1206,7 @@ nodes:
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
       provider: in-house
-      mode_reason: "Checks run as rules and AI drafts expectations and follow-ups, but a role approves expectations that bind the data's owners."
+      mode_reason: "Checks run as rules and AI drafts expectations and follow-ups, but a role approves each expectation, which is agreed with the data's owner and published as advice."
     sources: ["bss:catalog/capability/data-quality-management", "bss:catalog/contract/data-quality-management"]
   - id: bss:capability/data-classification
     type: Capability
@@ -11903,7 +11903,7 @@ edges:
     to: mgmt:subdomain/brand-corporate-communications
     type: relates_to
     props:
-      role: "coordination and approval of outside messages when the breach is part of a declared emergency"
+      role: "approval of public messages only, when the breach is part of a declared emergency"
   - from: bss:capability/privacy-request-handling
     to: bss:subdomain/privacy-data-protection
     type: part_of
@@ -12102,11 +12102,6 @@ edges:
   - from: bss:capability/access-revocation
     to: bss:subdomain/identity-access-management
     type: part_of
-  - from: bss:capability/access-revocation
-    to: mgmt:subdomain/employment-separation
-    type: relates_to
-    props:
-      role: "source of leaver signals"
   - from: bss:capability/identity-lifecycle-management
     to: bss:subdomain/identity-access-management
     type: part_of
@@ -12687,11 +12682,6 @@ edges:
     type: relates_to
     props:
       role: "declaration of the production and vendor admin accounts its team holds"
-  - from: bss:capability/privileged-access-register
-    to: mgmt:subdomain/enterprise-risk
-    type: relates_to
-    props:
-      role: "destination of single-holder dependencies, as a risk"
   - from: bss:capability/privileged-access-register
     to: bss:subdomain/security-policy-risk
     type: relates_to
@@ -23015,12 +23005,6 @@ edges:
     props:
       basis: "bss:catalog/contract/access-provisioning (precondition 3)"
       note: "Access provisioning's precondition 3: the person has an identity to which access can be granted. May already be in the graph from the access-provisioning contract."
-  - from: bss:capability/access-revocation
-    to: bss:capability/identity-lifecycle-management
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (person-access-lifecycle, stages 5 and 6)"
-      note: "Order of the journey only: access is removed at stage 5 and the identity is retired at stage 6."
   - from: bss:capability/identity-lifecycle-management
     to: bss:capability/privileged-access-register
     type: parallel_with
@@ -25933,12 +25917,6 @@ edges:
       basis: "journey-map stages 2 and 3; Management context map, Business Support Team to Disputes & claims"
       note: "Order only: stage 2 before stage 3; support may continue as the pursuit runs."
   - from: bss:capability/data-classification
-    to: bss:capability/vendor-security-requirements
-    type: parallel_with
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (stage 2)"
-      note: "Both are used at stage 2 of bss:journey/vendor-security-assessment; whether the classification must be approved before the requirements are applied is not recorded."
-  - from: bss:capability/data-classification
     to: bss:capability/data-protection-impact-checks
     type: precedes
     props:
@@ -26610,23 +26588,11 @@ edges:
       basis: "journey map"
       note: "Both at stage 1; no row carries advisories or findings between them."
   - from: bss:capability/vulnerability-tracking
-    to: pt:capability/shipped-component-inventory
-    type: parallel_with
-    props:
-      basis: "journey map; graph edge to pt:subdomain/product-engineering"
-      note: "Both at stage 2; tracking reads the record (graph edge) but no row carries it, so not requires."
-  - from: bss:capability/vulnerability-tracking
     to: tech:capability/recommendation-and-adoption-register
     type: parallel_with
     props:
       basis: "journey map; graph edge to tech:subdomain/reusable-frameworks-components"
       note: "Both at stage 2; as above."
-  - from: bss:capability/vulnerability-tracking
-    to: bss:capability/security-risk-assessment
-    type: parallel_with
-    props:
-      basis: "journey map; graph contribution of bss:role/security-risk-architect"
-      note: "Both at stage 3; whether a notice waits for an approved rating is not recorded."
   - from: bss:capability/vulnerability-tracking
     to: tech:capability/component-advisory-and-withdrawal
     type: parallel_with
@@ -27319,3 +27285,73 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9, 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-coaching-advice.md"
       note: "A walk is optional; a team's offer (the change in use) or request starts one. Only changes a team offers reach a walk."
+  - from: bss:capability/identity-lifecycle-management
+    to: bss:capability/access-revocation
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 2, 8); ontologies/management/domain-models/reviews/survey-knock-on/bss-data-management-security.md"
+      note: "Identity retirement requires access revocation."
+  - from: bss:capability/security-incident-response
+    to: bss:capability/identity-lifecycle-management
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3); ontologies/management/domain-models/reviews/survey-knock-on/bss-data-management-security.md"
+      note: "Identity & access management suspends an AI agent's identity once triage confirms an incident."
+  - from: bss:capability/member-departure-handover
+    to: bss:capability/access-revocation
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8); ontologies/management/domain-models/reviews/survey-knock-on/bss-data-management-security.md"
+      note: "The team's handover comes first, then revocation."
+  - from: bss:capability/access-review
+    to: bss:capability/access-revocation
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8, 9); ontologies/management/domain-models/reviews/survey-knock-on/bss-data-management-security.md"
+      note: "Review findings use revocation directly."
+  - from: bss:capability/access-revocation
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "source of leaver signals (joiner and leaver setup triggers revocation)"
+  - from: bss:capability/vulnerability-tracking
+    to: pt:capability/shipped-component-inventory
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6); ontologies/management/domain-models/reviews/survey-knock-on/bss-data-management-security.md"
+      note: "Adopters of a shared component are found from each team's shipped-component inventory."
+  - from: bss:capability/vulnerability-tracking
+    to: bss:capability/security-risk-assessment
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11); ontologies/management/domain-models/reviews/survey-knock-on/bss-data-management-security.md"
+      note: "A single notice goes at once within severity rules; the rating follows."
+  - from: bss:capability/policy-non-conformance-handling
+    to: bss:capability/consensus-facilitation
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11); ontologies/management/domain-models/reviews/survey-knock-on/bss-data-management-security.md"
+      note: "A path a team does not follow goes to consensus facilitation, then Governance; the policy keeps binding."
+  - from: bss:capability/security-risk-assessment
+    to: bss:capability/contract-drafting
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12); ontologies/management/domain-models/reviews/survey-knock-on/bss-data-management-security.md"
+      note: "The security and privacy checks come before the team's choice; their results reach contract drafting as recommended terms the team adopts."
+  - from: bss:capability/data-classification
+    to: bss:capability/vendor-security-requirements
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12); ontologies/management/domain-models/reviews/survey-knock-on/bss-data-management-security.md"
+      note: "The data classification sets which vendor security requirements apply."
+  - from: bss:capability/data-protection-impact-checks
+    to: bss:capability/contract-drafting
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12); ontologies/management/domain-models/reviews/survey-knock-on/bss-data-management-security.md"
+      note: "The privacy check's results reach contract drafting as recommended terms the team adopts."
+  - from: bss:capability/breach-notification
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "destination of the breach notification decision for customers; the team tells its customers"

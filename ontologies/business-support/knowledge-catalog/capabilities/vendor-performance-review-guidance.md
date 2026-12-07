@@ -15,6 +15,8 @@ sources:
   - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   - bss:catalog/contract/contract-obligation-advice
   - pt:catalog/contract/team-vendor-management
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
 ---
 
 # Vendor performance review guidance
@@ -31,7 +33,7 @@ The graph relates the capability to one other place:
 
 - **Purchasing & outside services** (Product Team, Finance), "management of its own vendors using the guidance". Both teams' context maps carry one row, "sourcing and vendor advice", out to the team, and it names Sourcing & purchasing advice on the Business Support side; Vendor management advice has no row of its own to a Product Team (Open questions, 3).
 
-In the journey this entry is written for, the vendor is an outside training provider engaged for Business Support's own service, and the role named at stage 6 beside the Vendor relationship advisor is the People-practice trainer (People-practice training & materials, People Enablement). The graph does not relate this capability to that subdomain and no context-map row joins the two (Open questions, 1 and 4).
+In the journey this entry is written for, the vendor is an outside training provider engaged for Business Support's own service, and the role named at stage 6 beside the Vendor relationship advisor is the People-practice trainer (People-practice training & materials, People Enablement). Training providers are reviewed in People Enablement's own training provider review (`bss:capability/training-provider-review`, added in pass 2 of the survey knock-on), held by the People-practice trainer; Vendor management advice helps on request (decisions-steward-survey.md, People Enablement 8 and 9). The graph does not yet relate this capability to that subdomain and no context-map row joins the two yet (Open questions, 4).
 
 ## Roles
 

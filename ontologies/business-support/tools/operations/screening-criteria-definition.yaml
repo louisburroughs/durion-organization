@@ -83,12 +83,22 @@ operations:
         personal_data: false
         required: always
         note: ""
+      - fact: "Published hiring practices"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The criteria are checked against them and US federal equal-employment rules before screening starts (Team Management 2); the decision does not name which publication holds them."
+      - fact: "Advice on a criterion"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "Only when the candidate screener is unsure (Team Management 2)."
     outputs:
       - fact: "Agreed screening criteria"
         to: "bss:subdomain/candidate-screening-support"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 3, 4]
+    guarantees: [1, 3, 4, 5]
     errors:
       - "bss.not-ready.screening-not-requested"
       - "bss.undecided.criteria-disagreement"
@@ -143,5 +153,5 @@ open_questions:
   - "The team's request, requirements and agreement are input facts, not commands: an approval on them would read as a gate on the team."
   - "No context-map row carries them from the Business Support Team's own Membership & hiring; no event is defined (contract open question 1)."
   - "The existing cross-domain contract with Product Teams lists screening criteria as Open in its Required table; no event for the criteria is defined on either side."
-  - "Whether criteria are checked against equal-employment rules before screening starts is open; US states not listed, Canada after (contract open question 2)."
+  - "Criteria are checked against the published hiring practices and US federal equal-employment rules before screening starts, by the candidate screener, who asks Regulatory & compliance advisory only when unsure (Team Management 2). Open: which publication holds the hiring practices; the error code for criteria not checked (proposed bss.not-ready.screening-criteria-not-checked, to be added to errors.md and then listed on record-agreed-criteria); US states not listed, Canada after (contract open question 2)."
   - "The requesting-team callers of the read operation are the Business Support and Product Team coordinators; the Management and Technical Teams' own hiring journeys also use this capability and their roles are not listed."

@@ -23,6 +23,9 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
 ---
 
 # Pipeline tooling provision: capability contract
@@ -60,9 +63,10 @@ Promises the Product Teams that a release of pipeline tooling and its practice i
 2. A drafted release is available to no team, and no team is told to take it up, until a person has approved it; a declined draft is available to no team ("Tooling drafted with AI help reaches no team until a person approves it"). Rests on the candidate mode.
 3. Once approved, a release is available to every Product Team to take into the pipeline it runs itself, and says which practice it carries out ("An approved release of pipeline tooling is available to every Product Team"; context-map row "pipeline tooling, CI checks").
 4. The Technical Team runs no team's pipeline and deploys nothing for a team; DevOps runs the tooling ("The Technical Team provides the tooling and each team runs it"; Technical domain map, Scope decisions, "DevOps, CI/CD & reliability" and "Production operations").
-5. A release binds no team; taking it up is the team's own choice ("The Technical Team provides the tooling and each team runs it", last Then; Technical domain map, purpose, "Demonstrate, don't police"; context map, open host service).
+5. A release binds no team; taking it up is the team's own choice ("The Technical Team provides the tooling and each team runs it", last Then; Technical domain map, purpose, "Demonstrate, don't police"; context map, open host service). A check in it is an optional input the team fits to its own choices; once adopted, the team's own pipeline enforces it as one of Delivery pipeline operation's checks, and a failure returns the change (decisions, Product Development 3 and 8).
 6. Making a release available records no recommendation and no adoption; both are recorded only in the one register ("Making a release available records no recommendation"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
 7. A release is made available directly by this subdomain on the row "pipeline tooling, CI checks", carries a Semantic Versioning version number, and is approved by a Pipeline tooling engineer other than its builder; it does not wait for validation beyond the originating team or for packaging (scenarios "A release is approved by a Pipeline tooling engineer other than its builder" and "A release reaches the teams directly, versioned, without waiting for validation or packaging"; decision, Delivery Practices & Tooling 4).
+8. A fault in a release, not being a packaged innovation, is handled by this subdomain, which warns the release's adopters using the one register; it does not go through Adopter fault notification (decision, Experimentation & Innovation 4; no scenario states it).
 
 Not promised, because nothing recorded supports it: any route for needs, results or sandboxes into this subdomain from other Technical domains (open question 2); that a check for an approved standard is mandatory in team pipelines (open question 4).
 
@@ -108,12 +112,12 @@ Edges to other capabilities of `tech:journey/pipeline-tooling-development` only.
 - Specification: [`../specifications/pipeline-tooling-provision.feature`](../specifications/pipeline-tooling-provision.feature)
 - Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`../policies/one-register-of-recommendations-and-adoptions.md`](../policies/one-register-of-recommendations-and-adoptions.md)
 - Decisions: Technical domain map, purpose; Scope decisions, "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review, "Lab environments".
-- Cross-domain contracts it relies on: [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) (draft). It names only the dependency watch tooling in its Exposed table so far; the release of pipeline tooling belongs on the same row and is to be added there (its open question 1).
+- Cross-domain contracts it relies on: [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) (draft), whose Exposed table holds "A release of pipeline tooling".
 
 ## Open questions
 
 1. *Closed* (Delivery Practices & Tooling 4): released directly, with Semantic Versioning, no validation or packaging gate.
 2. Hand-overs to and from other Technical domains with no context-map row (entry, open question 2): the first two inputs.
 3. *Closed* (Delivery Practices & Tooling 4): a Pipeline tooling engineer other than the builder approves.
-4. Whether a check for an approved standard may be made mandatory in team pipelines (entry, open question 4); guarantee 5 holds for every release until that is decided.
+4. Whether a check for an approved standard may be made mandatory in team pipelines (entry, open question 4); guarantee 5 holds for every release until that is decided. *Partly closed* (Product Development 3 and 8): an adopted check is optional and enforced by the team's own pipeline.
 5. What the deterministic secondary mode covers (entry, open question 6).

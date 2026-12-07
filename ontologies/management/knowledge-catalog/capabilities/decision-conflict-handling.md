@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/capability/common-member-selection
   - mgmt:catalog/contract/common-member-selection
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9, 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
 ---
 
 # Decision conflict handling
@@ -70,6 +71,7 @@ Settled by a source:
 - **Declare and stand aside; judge only a dispute.** Anyone may raise a stake; the member declares it and stands aside; the handling is judged and recorded only if the stake is disputed (steward survey decision, Team Management 10).
 - **A disputed stake leaves the team.** It goes to Governance's intake, under Governance's conflict-of-interest rule; a disputed stake of someone working in Governance goes to complaint intake in Employment & separation; a C-level subject goes to the board, as recorded (Team Management 9, as amended in review; needs agreement from `mgmt-strategy-governance`).
 - **The facilitator's own stake.** When the holder of the consensus facilitator role has the stake, another member holds that role for the case (Team Management 9).
+- **An executive who is party to an escalated matter.** When the Management Team cannot agree on another team's escalated deadlock, its own-deadlock route applies, and a CEO or CTO who is party to the matter steps aside for the other (steward survey decision, Strategy & Governance 6). The step-aside is carried in [Own-deadlock handling](own-deadlock-handling.md); this capability's check at stage 5 of `mgmt:journey/escalated-deadlock-resolution` is where being party comes to light.
 
 Not settled; each is an open question:
 

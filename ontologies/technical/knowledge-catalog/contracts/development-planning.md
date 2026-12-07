@@ -21,6 +21,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - tech:catalog/contract/tmlu-review
 ---
 
 # Development planning: capability contract
@@ -37,6 +39,7 @@ Promises a person placed in the Technical Team, and the mentoring that works fro
 | The fit of the plan with available experiments and mentoring | What the matched Mentor finds on reviewing the draft | Mentor (role); Mentoring & skill growth | no | when the draft is reviewed |
 | The Mentor's agreement to the plan | That the matched Mentor agrees the draft or revision | Mentor (role) | yes | to approve |
 | The person's agreement to the plan | That the person the plan is for agrees the draft or revision | The person in development (no role in a graph; entry, open question 7) | yes | to approve |
+| The TMLU review's result | What the member's TMLU review found, where a new plan follows a review (Team Management 6) | Responsibilities & TMLUs (`tech:capability/tmlu-review`). No context-map row carries it yet | yes | when a new plan follows a TMLU review |
 | Whose plan is asked for | Which person in development the plan is read for | Whoever reads the plan; held in Onboarding & capability assessment | yes | when the plan is read |
 
 ## Outputs
@@ -52,6 +55,7 @@ Promises a person placed in the Technical Team, and the mentoring that works fro
 2. A technical skills framework has been approved (`tech:capability/technical-skills-framework`, its contract's precondition 1; "A development plan is drafted from the person's assessment").
 3. The person has a matched mentor whose pairing stands (`tech:capability/mentor-matching`, guarantee 3; specification, "No plan is drafted before a mentor is matched"; Talent Development 8).
 4. To approve: a plan or revision has been drafted for the person, and the person and the matched Mentor have agreed it ("An agreed plan passes to mentoring and to the first TMLU"; Talent Development 8).
+5. Where a new plan follows a TMLU review, the review's result has been recorded in Responsibilities & TMLUs (`tech:capability/tmlu-review`; Team Management 6). No scenario or error code covers it yet.
 
 ## Guarantees
 
@@ -82,7 +86,7 @@ Promises a person placed in the Technical Team, and the mentoring that works fro
 
 ## Related capabilities
 
-Edges to other capabilities of `tech:journey/new-hire-onboarding-and-assessment` only. Proposed; the graph still has the earlier edges.
+Edges to other capabilities of `tech:journey/new-hire-onboarding-and-assessment`, and the edge from the TMLU review decided in Team Management 6. Proposed; the graph still has the earlier edges.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |

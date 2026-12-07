@@ -16,6 +16,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
 ---
 
 # Board reporting: capability contract
@@ -31,7 +35,7 @@ Promises the board that what it receives as its reporting has been approved by t
 | The audit and control findings | Findings on controls (graph: "source of audit and control findings"). Open: no context-map row carries them to Governance | Compliance | no | for the board's reporting |
 | The outside auditor's findings | Audit findings and management letters (context map, External auditors and Governance; "findings reported to the board") | Outside auditor (external party, through an anti-corruption layer) | no | when the auditor has reported |
 | Technology reporting | Open: what it covers (graph, candidate role edge only) | Chief technology officer | no | Open |
-| A matter for the board's approval | What the board is asked to approve, and where the matter sits. Open: which matters (entry, open question 2) and how they reach Governance (open question 3) | The subdomain where the matter sits: Team budget & profit-share allocation (larger items of the corporation's own capital spending; the team's profit share), Accounting & financial reporting (the profit rules the Management Team is paid under). Capital planning for the capital allocation: Open (entry, open question 1) | no for these; yes for a matter about a person (a complaint about a C-level executive, a C-level role), held in Governance | when a matter is put |
+| A matter for the board's approval | What the board is asked to approve, and where the matter sits. Only a matter in the board's reserved set (Strategy & Governance 1): signatories and the bank mandate, company-level transactions, a product sale or spin-off, appointing the outside auditor, rules defining reserved authority (the executive decision list among them), the risk appetite, the profit rules the Management Team is paid under, larger capital spending, the C-level roles, changes to the board's own membership, and capital allocation for the portfolio, borrowing and capital-raise terms (Finance & Investor Relations 2), plus any a later recorded decision adds. Each comes after the Management Team's consensus. Open: how each reaches Governance (open question 3) | The subdomain where the matter sits: Team budget & profit-share allocation (larger items of the corporation's own capital spending; the team's profit share), Accounting & financial reporting (the profit rules the Management Team is paid under), Capital planning (capital allocation, borrowing, capital-raise terms), Governance and Product portfolio management for their own reserved matters | no for these; yes for a matter about a person (a complaint about a C-level executive, a C-level role), held in Governance | when a matter is put |
 | The approval of the board pack | That the accountable role holder has approved the assembled pack | Corporate secretary | no | always, before anything passes to the board |
 
 ## Outputs
@@ -39,14 +43,14 @@ Promises the board that what it receives as its reporting has been approved by t
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The board pack | The board's reporting and the matters put for approval, as approved by the accountable role holder | Board of directors & advisors (external party, through an anti-corruption layer; context map: "board reporting") | depends on the matters; none in the capital allocation journey |
-| The board's oversight and approvals, brought back | What the board decided on a matter, as the board gave it (graph description; context map: "Oversight, approvals") | The subdomain where the matter sits. Team budget & profit-share allocation is on the map; for the others no context-map row carries it (Open) | depends on the matter |
+| The board's oversight and approvals, brought back | What the board decided on a matter, as the board gave it (graph description; context map: "Oversight, approvals") | The subdomain where the matter sits. Team budget & profit-share allocation is on the map; Capital planning for capital allocation, borrowing and raise terms (Finance & Investor Relations 2); Procurement, for a recorded decision on a larger capital item before Corporate purchasing buys (Shared Operations 9); for the others no context-map row carries it (Open) | depends on the matter |
 | The board's decisions, for the corporate record | What is to be minuted and recorded as resolutions (`mgmt:journey/board-reporting-cycle`, stage 5) | Governance (Corporate records keeping; same subdomain) | depends on the matter |
 
 ## Preconditions
 
 1. A board meeting is due, or a matter needs the board's approval between meetings (trigger of `mgmt:journey/board-reporting-cycle`; entry, Starts when).
 2. For the board's reporting: the corporate performance measures, the risk appetite reporting and the audit and control findings have been supplied by Strategy, Enterprise risk and Compliance (graph edges of this capability; `mgmt:journey/board-reporting-cycle`, stage 1; specification, "The board receives its reporting").
-3. For a matter for approval: the matter has been put by the subdomain where it sits, and it is one that goes to the board (domain map, Decisions from review, for the matters named in the entry's Exceptions; for any other matter, Open).
+3. For a matter for approval: the matter has been put by the subdomain where it sits after the Management Team's consensus, and it is in the board's reserved set (Strategy & Governance 1; Finance & Investor Relations 2).
 
 ## Guarantees
 

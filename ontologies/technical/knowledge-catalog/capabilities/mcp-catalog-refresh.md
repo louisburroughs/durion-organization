@@ -20,6 +20,8 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - pt:catalog/capability/mcp-catalog-generation
   - pt:catalog/contract/mcp-catalog-generation
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
 ---
 
 # MCP catalog refresh

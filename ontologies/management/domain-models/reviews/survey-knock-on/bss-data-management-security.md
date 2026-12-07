@@ -162,22 +162,22 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 | DMS 5 | Product Team, customer support | Business Support, Security operations & incident response | Customer security reports out of hours | Published language |
 | DMS 5 | Business Support, Security operations & incident response | Management, Enterprise risk (emergency route) | Unanswered alert escalated | Published language |
 | DMS 6 | Product Team, Product engineering | Business Support, Security operations & incident response | Dependency-watch findings and shipped-component inventory | Published language |
-| DMS 6 | Technical Team, owner of `tech:capability/dependency-watch-tooling` | Business Support, Security operations & incident response | Dependency-watch findings | Published language |
-| DMS 6 | Business Support, Security operations & incident response | Product Teams and Technical Team | Single vulnerability notice (new row) | Open host service |
+| DMS 6 | Technical Team, owner of `tech:capability/dependency-watch-tooling` | Business Support, Security operations & incident response | Dependency-watch findings | Published language (applied: technical) |
+| DMS 6 | Business Support, Security operations & incident response | Product Teams and Technical Team | Single vulnerability notice (new row) | Open host service (not applied: technical: no Technical Team subdomain is named) |
 | DMS 7 | Business Support, Privacy & data protection | Product Team, Customer success & accounts | Breach decision for customers | Published language |
-| DMS 9 | Business Support, Identity & access management | Holding team (Product Team, Technical Team or Management subdomain) | Single-holder flags | Published language |
+| DMS 9 | Business Support, Identity & access management | Holding team (Product Team, Technical Team or Management subdomain) | Single-holder flags | Published language (not applied: technical: no Technical Team subdomain is named) |
 | DMS 9 | Business Support, Identity & access management | Management, Workplace technology & support | Privileged access register (read) | Open host service |
 | DMS 11 | Business Support, Security policy & risk | Business Support, Consensus facilitation & escalation support | Unfollowed path | Customer-supplier |
 | DMS 12 | Business Support, Security policy & risk | Business Support, Contract support | Recommended vendor security terms | Published language |
 | DMS 12 | Business Support, Privacy & data protection | Business Support, Contract support | Recommended vendor privacy terms | Published language |
 | DMS 13 | Management, Disputes & claims and Compliance; Business Support, Regulatory & compliance advisory | Business Support, Records management & retention | Request to lift a hold (by its placing requester), within the existing "Legal hold requests" rows | Published language |
-| DMS 14 | Business Support, Records management & retention | Every holder (Management Workplace technology & support, Product Teams, Technical Team) | Notice to suspend disposal; hold check at disposal | Open host service |
+| DMS 14 | Business Support, Records management & retention | Every holder (Management Workplace technology & support, Product Teams, Technical Team) | Notice to suspend disposal; hold check at disposal | Open host service (not applied: technical: no Technical Team subdomain is named) |
 | DMS 15 | Business Support, Records management & retention | Business Support, Contract support | Data rules for customer off-boarding (carried on to Automation & agent tooling inside the process) | Published language |
 | DMS 16 | Business Support, Data governance & stewardship | Business Support, Consensus facilitation & escalation support | Facilitation on an unfixed data problem, if the owner asks | Customer-supplier |
 | DMS 16 | Business Support, Data governance & stewardship | Management, owning subdomain of corporate data | Quality assessment to fix at source | Published language |
 | DMS 16 | Business Support, Data governance & stewardship | Product Teams | Quality expectations (advice) and problem assessments | Open host service |
-| DMS 17 | Business Support, Data governance & stewardship | Technical Team, Shared semantic model registry | Existing two-way row: refine the message to "data assets by reference to the catalog" | Published language |
-| DMS 18 | Product Teams, Technical Team, Management Team (the team doing the work) | Business Support, Privacy & data protection | Privacy referral of research or assessment work | Published language |
+| DMS 17 | Business Support, Data governance & stewardship | Technical Team, Shared semantic model registry | Existing two-way row: refine the message to "data assets by reference to the catalog" | Published language (applied: technical) |
+| DMS 18 | Product Teams, Technical Team, Management Team (the team doing the work) | Business Support, Privacy & data protection | Privacy referral of research or assessment work | Published language (not applied: technical: no Technical Team subdomain is named) |
 | DMS 7 | Business Support, Privacy & data protection | Management, Compliance | Later inquiries led from Compliance: check the existing "privacy obligations" row covers it before adding one | Published language |
 
 ## Domain map

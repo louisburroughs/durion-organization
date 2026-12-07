@@ -75,10 +75,10 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | --- | --- | --- | --- |
 | The need is not stated, or, for a recruiting partner, no partner requirements have arrived (precondition 2) | `bss.not-ready.sourcing-need-not-stated` | Nothing is set out; nothing is decided for the team | States the need, then asks again |
 | The capability is asked to choose the route or the vendor, or to place the order | `bss.declined.sourcing-decision-stays-with-team` | Nothing is chosen or ordered (guarantees 4 and 5) | The team decides and buys within its limits |
-| It must be known which vendors are held in the Management Team's Procurement for every product, or whether the team must use one | `bss.undecided.shared-vendor-pointer-source` | No vendor is presented as held for every product on a guess (guarantee 2) | Open: Open question 2; the team may ask the Management Team's Procurement itself |
+| It must be known which vendors are held in the Management Team's Procurement | `bss.undecided.shared-vendor-pointer-source` | No vendor is presented as held for every product on a guess (guarantee 2). Whether the team must use a held vendor is settled: it need not (guarantee 6) | Open: Open question 2; the team may ask the Management Team's Procurement itself |
 | A route depends on an outside-buying limit and the limits have no values | `bss.undecided.delegated-limit-values` (existing) | No limit is set, assumed or waived (guarantee 5) | Raises the open question; the routes are still set out |
 | The team's budget is needed and has not arrived over the row "team budgets" | `bss.undecided.team-budget-handover-to-sourcing` (existing) | No budget is assumed | The team states its budget itself; the open question stays raised |
-| The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 4 |
+| The request comes from a team that is neither a Product Team nor Business Support buying outside coaching or legal help for its own services | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 4 |
 | It must be known whether a purchase is unusual or large enough for a person to join | `bss.undecided.person-joining-sourcing-advice` | Open | Open: Open question 9 |
 | The vendors under consideration are to pass to Vendor management advice | `bss.undecided.vendors-under-consideration-handover` | Nothing is passed on by an unrecorded rule | The team states its vendors when it asks for selection guidance; the open question stays raised (Open question 5) |
 | The review afterwards finds advice already handed over to be wrong | `bss.undecided.sourcing-options-found-wrong-at-review` | Open; the team's decisions stay its own | Open: Open question 9 |
@@ -119,7 +119,7 @@ Questions 3 and 7 were settled by the steward survey (Procurement Advisory 4; Pe
 1. Which sourcing routes exist in full; the self-service guide is not written (entry, open question 1).
 2. How the vendors held in the Management Team's Procurement are known here, and what counts as "used across teams" (entry, open question 2). That a team need not use a held vendor is settled (guarantee 6).
 3. Settled: a technical component goes to the Technical Team by service request (guarantee 7).
-4. Which teams may ask (entry, open question 4).
+4. Which teams may ask (entry, open question 4). Settled for Business Support's own outside coaching or legal help (guarantee 10; Service Management 1).
 5. What passes to Vendor management advice over "vendors chosen", and when (entry, open question 6).
 6. The team's request and need travel against a one-way row (cross-domain contract for "sourcing and vendor advice", open question 1).
 7. Settled: in this journey the advice reaches the team through Recruiting partner sourcing, in one hand-back with the fitting partners (guarantee 6).

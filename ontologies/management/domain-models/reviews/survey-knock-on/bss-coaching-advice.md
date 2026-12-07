@@ -121,10 +121,10 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 | CA 4 | Business Support, Service catalog & service levels | Business Support, Conflict coaching & advice | Requests for conflict coaching | Customer–supplier, between domains |
 | CA 4 | Business Support, Service catalog & service levels | Business Support, TMLU facilitation | Requests for TMLU facilitation | Customer–supplier, between domains |
 | CA 1, 4 | Business Support, Consensus facilitation & escalation support | Product Team, Consensus decisions & escalation | Consensus facilitation, every matter; "help has ended" back (Two-way; both maps) | Open host service |
-| CA 1 | Business Support, Consensus facilitation & escalation support | Technical, Management and Business Support Teams, Consensus decisions & escalation (and the Management Team's own) | Widen the existing hiring-decision rows to every matter | Open host service |
+| CA 1 | Business Support, Consensus facilitation & escalation support | Technical, Management and Business Support Teams, Consensus decisions & escalation (and the Management Team's own) | Widen the existing hiring-decision rows to every matter | Open host service (applied: technical) |
 | CA 6 | Business Support, TMLU facilitation | Business Support, Responsibilities & TMLUs (Team Management) | TMLU needs, negotiation and reviews for the team's own members | Customer–supplier, between domains |
 | CA 6 | Business Support, Team & individual coaching | External, Training & coaching providers | Outside coach bought by the Business Support Team for its own case (existing row; note the buyer) | Anti-corruption layer |
-| CA 9 | Product, Technical and Management Teams, Project management | Business Support, Team & individual coaching | Request for a walk (widen the existing Two-way walk rows) | Open host service |
+| CA 9 | Product, Technical and Management Teams, Project management | Business Support, Team & individual coaching | Request for a walk (widen the existing Two-way walk rows) | Open host service (applied: technical) |
 | CA 11 | Business Support, Data Management & Security (Security policy & risk / Privacy & data protection) | Business Support, Team & individual coaching | Rule on what may be shown or shared | Published language (constraint) |
 | CA 11 | Management, the subdomain that owns `people-risk-reported-in-aggregate-only` (to confirm) | Business Support, Team & individual coaching | Aggregate-only policy for anonymised patterns | Published language (constraint) |
 

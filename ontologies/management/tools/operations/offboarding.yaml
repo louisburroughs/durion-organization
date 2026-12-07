@@ -112,7 +112,8 @@ operations:
       Use it when a departure is recorded and the person's devices are to be recovered and accounts closed.
     when_not_to_use: >-
       Do not use it to revoke access or recover a device directly: neither sits here. It carries
-      nothing about why the person is leaving.
+      nothing about why the person is leaving. Access is revoked at once on the signal; accounts,
+      licences and devices wait for the legal hold check (Shared Operations 14).
     inputs:
       - fact: "The departure, recorded"
         from: "mgmt:subdomain/employment-separation"
@@ -122,8 +123,11 @@ operations:
       - fact: "The leaver signal"
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
+      - fact: "The leaver signal, to Governance"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
     preconditions: [1]
-    guarantees: [3, 7, 8, 10]
+    guarantees: [3, 7, 8, 10, 11, 12]
     errors:
       - "mgmt.not-ready.departure-not-established"
       - "mgmt.undecided.leaver-signal-not-defined"

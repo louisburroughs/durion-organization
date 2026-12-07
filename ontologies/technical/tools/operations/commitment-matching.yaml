@@ -96,7 +96,6 @@ operations:
     errors:
       - "tech.not-ready.no-planned-work-to-match"
       - "tech.not-ready.person-not-a-team-member"
-      - "tech.undecided.placement-or-own-selection"
       - "tech.not-ready.commitments-not-recorded"
       - "tech.declined.tmlu-not-changed-by-matching"
     permission: "tech:permission/commitment-matching/propose-commitment-match"

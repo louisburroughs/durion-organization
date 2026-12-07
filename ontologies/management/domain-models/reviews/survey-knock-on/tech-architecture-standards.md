@@ -83,16 +83,16 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, Arc
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| A&S 2 | Product engineering (Product Team) | Architecture decision practice (ADRs) (Technical) | Architecture decision records the team chooses to share | Customer–supplier (voluntary; never a gate) |
-| A&S 4 | Automation & agent tooling | Technical standards | Finished AI agent requirements draft, for submission | Within the Technical Team, between domains |
-| A&S 4 | Knowledge Engineering (product ontology guideline drafting) | Technical standards | Drafted product ontology guideline proposals, for submission | Within the Technical Team, between domains |
-| A&S 4 | Specialist subdomain (not named) | Technical standards | Drafted backup and recovery requirements, for submission | Within the Technical Team, between domains |
-| A&S 5 | Standards (Management) | Technical standards | A proposal returned, with the reason | Part of the existing row "proposed ⇄ approved standards"; check the wording |
-| A&S 7, 8 | Intellectual property support (Business Support) | Component sourcing (build or buy) | Licence advice, and a pointer to the licence clearance record | Customer–supplier; no row exists |
-| A&S 9 | Product engineering (Product Team) | Reusable frameworks & components | Shipped-component records, read for adoption | Customer–supplier; no row exists |
-| A&S 12 | Reference architectures & patterns | Reliability & observability practices | Notice that an architecture is withdrawn and its pattern revised or withdrawn | Extends the existing row "observability patterns", or a new message |
-| A&S 12 | Reference architectures & patterns | Product engineering (Product Team) | Notice to adopting teams that a reference architecture is withdrawn | Extends the existing row "reference architectures" |
-| A&S 13 | Procurement (Management) | Component sourcing (build or buy) | Supplier-risk findings for the watch | Customer–supplier; only the opposite row ("Selection of vendors every product depends on") exists |
+| A&S 2 | Product engineering (Product Team) | Architecture decision practice (ADRs) (Technical) | Architecture decision records the team chooses to share | Customer–supplier (voluntary; never a gate) (applied: technical) |
+| A&S 4 | Automation & agent tooling | Technical standards | Finished AI agent requirements draft, for submission | Within the Technical Team, between domains (applied) |
+| A&S 4 | Knowledge Engineering (product ontology guideline drafting) | Technical standards | Drafted product ontology guideline proposals, for submission | Within the Technical Team, between domains (applied) |
+| A&S 4 | Specialist subdomain (not named) | Technical standards | Drafted backup and recovery requirements, for submission | Within the Technical Team, between domains (not applied: the subdomain that drafts backup and recovery requirements is not named) |
+| A&S 5 | Standards (Management) | Technical standards | A proposal returned, with the reason | Part of the existing row "proposed ⇄ approved standards"; check the wording (applied: technical) |
+| A&S 7, 8 | Intellectual property support (Business Support) | Component sourcing (build or buy) | Licence advice, and a pointer to the licence clearance record | Customer–supplier; no row exists (applied: technical) |
+| A&S 9 | Product engineering (Product Team) | Reusable frameworks & components | Shipped-component records, read for adoption | Customer–supplier; no row exists (applied: technical) |
+| A&S 12 | Reference architectures & patterns | Reliability & observability practices | Notice that an architecture is withdrawn and its pattern revised or withdrawn | Extends the existing row "observability patterns", or a new message (applied) |
+| A&S 12 | Reference architectures & patterns | Product engineering (Product Team) | Notice to adopting teams that a reference architecture is withdrawn | Extends the existing row "reference architectures" (applied: technical) |
+| A&S 13 | Procurement (Management) | Component sourcing (build or buy) | Supplier-risk findings for the watch | Customer–supplier; only the opposite row ("Selection of vendors every product depends on") exists (applied: technical) |
 
 ## Domain map
 

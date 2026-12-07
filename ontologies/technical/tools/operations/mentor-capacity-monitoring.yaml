@@ -127,7 +127,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the shortfall from Mentoring & skill growth to Membership & hiring (contract open question 1). Whether the Talent pathway steward confirms a shortfall before it is raised, and what withdraws or closes one, are open (open questions 3 and 4)."
+    open_note: "No context-map row carries the shortfall from Mentoring & skill growth to Membership & hiring (contract open question 1). A shortfall is raised in one act with no separate approval (Management steward survey, Team Management 7), so the operation carries no approval; what withdraws or closes one is open (open question 4)."
 
 events: []
 

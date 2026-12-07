@@ -10,9 +10,11 @@
 #          graph mode and mode reason (candidate)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
-# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9)
-# Not covered, because undecided: the line with Ontology check integration; how teams running a faulty
-# check are warned.
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9;
+#            Experimentation & Innovation 4), ontologies/product-team/domain-models/decisions-steward-survey.md
+#            (Product Development 3 and 8)
+# Not covered, because undecided: the line with Ontology check integration; which capability carries the
+# warning to teams running a faulty check.
 # See Open questions in capabilities/pipeline-ontology-checks.md.
 Feature: Pipeline ontology checks
 
@@ -67,3 +69,10 @@ Feature: Pipeline ontology checks
     When the team has not chosen to share them
     Then nothing of the findings reaches the Technical Team
     And the team may share them on "ontology validation tooling" when it chooses
+
+  Scenario: An adopted check is enforced by the team's own pipeline
+    Given a Product Team has chosen to adopt a pipeline ontology check into its pipeline
+    When the check fails on a change
+    Then the check runs as one of Delivery pipeline operation's checks in DevOps
+    And the failure returns the change in the team's pipeline
+    And the Technical Team enforces nothing

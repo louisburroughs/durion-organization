@@ -6,12 +6,12 @@
 #          ontologies/technical/domain-models/journey-map.md (Keeping enough experienced mentors;
 #          Hiring a Technical Team member, stage 1),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
 # rules: none in a catalog (see the entry, Rules it depends on)
 # Not covered, because undecided: what counts as enough experienced mentors and when a shortfall persists
 # (the team sets both; every scenario assumes the measure has been set and says nothing about its value);
-# mentor load and availability that are missing or out of date; when the comparison is made; whether a
-# person looks at a shortfall before it is raised; what closes or withdraws a raised shortfall; what a
+# mentor load and availability that are missing or out of date; when the comparison is made; what closes or withdraws a raised shortfall; what a
 # shortfall means for a placement by the Management Team.
 # See Open questions in capabilities/mentor-capacity-monitoring.md.
 Feature: Mentor capacity monitoring
@@ -34,6 +34,13 @@ Feature: Mentor capacity monitoring
     And the comparison shows enough experienced mentors
     Then no mentor shortfall is raised
     And the Talent pathway steward can see that the team has enough experienced mentors
+
+  Scenario: A shortfall is raised without a separate confirmation
+    Given what counts as enough experienced mentors has been set for the Technical Team
+    And the comparison shows fewer experienced mentors than enough
+    When the shortfall is raised
+    Then it reaches Membership & hiring in that one act
+    And no role approves or confirms the shortfall before it reaches Membership & hiring
 
   Scenario: A raised shortfall feeds the staffing need and decides nothing
     Given a mentor shortfall has been raised to the Membership coordinator

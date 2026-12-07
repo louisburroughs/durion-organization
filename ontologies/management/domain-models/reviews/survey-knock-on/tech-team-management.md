@@ -113,12 +113,12 @@ Decisions: the Team Management rows of `ontologies/technical/domain-models/decis
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| TM9 | Business Support, Consensus facilitation & escalation support | Technical, Responsibilities & TMLUs | TMLU facilitation when negotiation or review stalls | Service (customer–supplier) |
-| TM10 | Management, Governance | Technical, Responsibilities & TMLUs | TMLU procedures and their changes | Published constraint |
-| TM10 | Technical, Responsibilities & TMLUs | Management, Governance | The original TMLU when a termination case opens (the team keeps a copy) | Agreed message |
-| TM14 | Technical, Project management | Management, Shared services management | A method or tooling for a mandatory change cannot be ready by the fixed date | Agreed message |
-| TM3 | Business Support, Consensus facilitation & escalation support | Technical, Consensus decisions & escalation | Consensus facilitation for every matter (the existing row covers hiring only) | Service, two-way |
-| TM3 | Technical, Consensus decisions & escalation | Management, Governance | Any matter escalated after facilitation, and the outcome back to the team (the existing row covers hiring only, out only) | Agreed message, two-way |
+| TM9 | Business Support, Consensus facilitation & escalation support | Technical, Responsibilities & TMLUs | TMLU facilitation when negotiation or review stalls | Service (customer–supplier) (applied: technical) |
+| TM10 | Management, Governance | Technical, Responsibilities & TMLUs | TMLU procedures and their changes | Published constraint (applied: technical) |
+| TM10 | Technical, Responsibilities & TMLUs | Management, Governance | The original TMLU when a termination case opens (the team keeps a copy) | Agreed message (applied: technical) |
+| TM14 | Technical, Project management | Management, Shared services management | A method or tooling for a mandatory change cannot be ready by the fixed date | Agreed message (applied: technical) |
+| TM3 | Business Support, Consensus facilitation & escalation support | Technical, Consensus decisions & escalation | Consensus facilitation for every matter (the existing row covers hiring only) | Service, two-way (applied: technical) |
+| TM3 | Technical, Consensus decisions & escalation | Management, Governance | Any matter escalated after facilitation, and the outcome back to the team (the existing row covers hiring only, out only) | Agreed message, two-way (applied: technical) |
 
 ## Domain map
 

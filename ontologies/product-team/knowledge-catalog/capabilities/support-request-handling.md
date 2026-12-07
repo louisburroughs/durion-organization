@@ -21,13 +21,16 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 ---
 
 # Support request handling
 
 Receiving, triaging and answering customer support requests through to a recorded resolution. (Graph description; candidate capability, `props.basis: map`.)
 
-This entry is written for one journey: *Notifying a personal data breach* (`bss:journey/personal-data-breach-notification`, stage 3, "Notification of customers whose data it is"). The capability's other journeys were read for its general shape. What Customer support does at that stage is not stated in any source beyond the journey map naming the capability there; most of it is open (open questions 1 to 3).
+This entry is written for one journey: *Notifying a personal data breach* (`bss:journey/personal-data-breach-notification`, stage 3, "Notification of customers whose data it is"). The capability's other journeys were read for its general shape. By the steward survey (Data Management & Security 7) customers are told of a breach through Customer success & accounts, not Customer support, so Customer support gives no breach notice at that stage; the journey map still names this capability there (open question 1).
 
 ## Where it sits
 

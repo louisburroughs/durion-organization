@@ -14,6 +14,7 @@ sources:
   - bss:catalog/policy/emergency-access-not-held-in-identity-access-management
   - pt:catalog/contract/product-handover
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)
 ---
 
 # Production infrastructure operation
@@ -74,6 +75,7 @@ Settled by a recorded decision or a catalog rule:
 - **Break-glass access is not held here.** The Management Team holds it (Decisions from review, "What is reserved to the Management Team in an emergency?"; [emergency access is not held in Identity & access management](../../../business-support/knowledge-catalog/policies/emergency-access-not-held-in-identity-access-management.md)).
 - **The transfer is not decided here.** The Management Team decides on transferring the product (domain map, Product succession & continuity).
 - **A retired product's switch-off waits for its customers.** It requires every customer environment closure confirmed or recorded as an exception, with data under a legal hold preserved first (decided 7 December 2026, Product Development 12).
+- **The switch-off is carried out here on Product retirement execution's order.** Product retirement execution, in Product succession & continuity, holds the retirement plan and orders the switch-off; this capability carries it out and decides no retirement (decided 7 December 2026, Product Evolution 13).
 
 Not settled; each is an open question:
 

@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 15)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
 ---
 
@@ -64,6 +65,7 @@ Settled by a recorded decision, a domain map, a context-map row or a catalog pol
 - **Built tools have no effect until the Off-boarding automation engineer approves them** (graph mode; candidate).
 - **The Technical Team does not run the tools.** "The Technical Team runs nothing for the team: the team runs the tools on its own product" ([Product Team policy](../../../product-team/knowledge-catalog/policies/team-carries-out-customer-off-boarding.md), statement 4; Technical domain map, scope decision "Production operations": "None").
 - **The tools follow the process Business Support develops.** The capability develops no off-boarding process and sets no data rule: Contract support develops the process and Records management & retention supplies the data rules (same policy, statements 1 and 3).
+- **The data rules come inside the process.** The data rules and Business Support's privacy check reach the tooling inside the process Contract support supplies; the process and the rules are drafted in parallel, and only the tools' data steps wait for approved rules (Business Support decisions-steward-survey, Data Management & Security 15).
 - **The tools are developed and tested in the Technical Team's tools-development sandboxes, not in production** ([sandbox policy](../policies/tools-development-sandboxes-are-non-production.md)).
 - **The tools lift no legal hold and shorten no retention.** Legal holds and the retention schedule reach customer data inside a product; whoever holds the record carries the rules out ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)). The holder is the Product Team.
 - **No customer or personal data in a sandbox** unless Business Support's policy allows; holding forbidden data is a breach, tools tested in a breached sandbox are retested, and kept records move to a store Records management & retention names before the sandbox is retired (decisions-steward-survey, AI & Agent Engineering 12).

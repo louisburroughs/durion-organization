@@ -26,23 +26,19 @@ operations:
     purpose: "Draft the entry for a decision the team has reached by consensus."
     kind: command
     when_to_use: >-
-      Use it when the team has reached consensus on a matter and the decision is to be recorded: in the bonus journey, the agreement of the bonus structure and the resulting allocations.
+      Use it when the team has reached consensus on a matter and the decision is to be recorded: in the bonus journey, the agreement of the bonus structure and the split;
+      also a launch decision or a product brand (steward survey, Go-to-Market 10 and 12).
       The draft is not the team's record until its wording is confirmed.
     when_not_to_use: >-
       Never use it for a matter the team has not reached consensus on, or to record a vote, a majority or any member's position.
-      Do not put a named member's bonus allocation into a draft: whether the record holds it is not decided.
+      Never put a named member's bonus allocation into a draft: allocations stay in Profit participation allocation's own record (steward survey, Finance 4).
       It decides nothing and does not check the decision against corporate rules.
     inputs:
       - fact: "What the team decided by consensus, and on which matter"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Whether it holds personal data depends on the decision; none for a bonus structure."
-      - fact: "What the team agreed each member's bonus allocation to be"
-        from: "pt:subdomain/profit-participation-allocation"
-        personal_data: true
-        required: open
-        note: "Open: whether the decision record holds it at all (contract open question 5). Held in Profit participation allocation. No context-map row carries it."
+        note: "Whether it holds personal data depends on the decision; none for a bonus structure and split."
       - fact: "A decision taken outside the team that binds it, such as a declared emergency's binding decision, with its sender"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false

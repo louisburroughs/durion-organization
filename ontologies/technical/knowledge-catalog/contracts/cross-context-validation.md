@@ -18,6 +18,9 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
 ---
 
 # Cross-context validation: capability contract
@@ -29,7 +32,8 @@ Promises Packaging & dissemination, and the teams that may later pick an item up
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The item to validate | In this journey, agent tooling implementing a published domain agent method, built and tested in a sandbox; generally, a generalized innovation | Automation & agent tooling (Agent tooling from methods; Agent tooling engineer). Open: no context-map row (entry, open question 1). Otherwise Generalization & validation itself (Innovation generalization) | no | always |
-| The origin of the item | Which team and product the item was built for or discovered in, so that "beyond its origin" can be judged. Open: what counts for tooling built from a published method (entry, open question 2) | Innovation generalizer; Agent tooling engineer | no | always |
+| The origin of the item | Which team and product the item was built for or discovered in, so that "beyond its origin" can be judged. For agent tooling, the team whose method or process it was built from (steward survey decision, AI & Agent Engineering 11) | Innovation generalizer; Agent tooling engineer | no | always |
+| Use beyond the origin team | That agent tooling is in use beyond its origin team, in at least one product (AI & Agent Engineering 11, "as in Experimentation & Innovation 10"). Open: which record shows it, and how many teams count (parked as policy content, I-2) | Open | no | for agent tooling built from a domain agent method or from another team's process |
 | A validation sandbox | A tools-development sandbox provisioned for the validation and kept isolated | Tools-development sandboxes (Sandbox provisioning, guarantee 1; Non-production isolation, guarantees 1 and 2); Sandbox steward | no | always |
 | Ontology validation tooling | Tooling to check an item that touches product ontologies | Ontology quality toolsmith (graph). Open: no context-map row from Ontology quality & validation tooling (entry, open question 7) | no | when the item touches product ontologies |
 | The approval | Approved or declined, as a true account of the trials | Innovation generalizer (`tech:role/innovation-generalizer`) | no | before any result stands |
@@ -41,6 +45,7 @@ Promises Packaging & dissemination, and the teams that may later pick an item up
 | The validation result, awaiting approval | The trials run, the contexts tried, and where the item worked and where it did not | Innovation generalizer | no |
 | The approved validation result | Where the item was shown to work beyond its origin and where it was not | Packaging & dissemination, with the item, as a validated innovation when it was shown to work (row "validated innovations"); Innovation disseminator. Open: whether the Agent tooling engineer is told (entry, open question 4) | no |
 | That the validation result was declined | That the prepared result does not stand | Innovation generalizer; whoever prepared it | no |
+| Agent tooling returned on failure | That agent tooling was not shown to work beyond its origin and goes back for change | Automation & agent tooling (Agent tooling engineer) (AI & Agent Engineering 11, "return on failure"). Open: no context-map row (entry, open question 1) | no |
 
 ## Preconditions
 
@@ -49,6 +54,7 @@ Promises Packaging & dissemination, and the teams that may later pick an item up
 3. That sandbox is kept separate from production and from Product Teams' sandboxes (`tech:catalog/contract/non-production-isolation`, guarantees 1 and 2; third scenario).
 4. For a result to stand: a validation result has been prepared from trials in other contexts (graph mode reason; first and second scenarios). Open: which contexts (entry, open question 2).
 5. For a result to stand: the Innovation generalizer has approved it (graph mode reason; first and second scenarios).
+6. For a result on agent tooling built from a domain agent method or from another team's process to show it working beyond its origin: the tooling is in use beyond its origin team, in at least one product ("Agent tooling counts as working beyond its origin only in use beyond its origin team"; steward survey decision, AI & Agent Engineering 11). The Technical Team's own trials still run only in its sandboxes (guarantee 3); the use in a product is the Product Team's own.
 
 ## Guarantees
 

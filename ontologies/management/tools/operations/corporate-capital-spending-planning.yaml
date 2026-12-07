@@ -128,11 +128,11 @@ operations:
       - fact: "The decision on a routine item"
         to: "mgmt:subdomain/team-budget"
         personal_data: false
-      - fact: "What the plan provides for"
+      - fact: "What the plan provides for, with the recorded capital decision"
         to: "mgmt:subdomain/procurement"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 4, 7]
+    guarantees: [2, 4, 7, 8]
     errors:
       - "mgmt.declined.consensus-not-reached"
       - "mgmt.undecided.routine-or-larger-capital-item"

@@ -22,6 +22,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # Marketing fund allocation: capability contract
@@ -79,7 +81,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The marketing fund is looked for and none has been committed for the period | `pt.not-found.marketing-fund-not-found` (*new*) | Nothing is returned as the marketing fund | Have the team commit one when it agrees the split; before a profit share exists, fund the campaign from the agreed operating budget (guarantee 7) |
 | Unspent marketing funds are to be carried into a later period | `pt.undecided.marketing-fund-carry-over` (*new*) | Open: nothing is carried over on an assumption | Stop and raise the open question (open question 3) |
 | A commitment is larger than the agreed marketing portion, or is to be combined with operating budget for the same work | `pt.undecided.marketing-commitment-beyond-marketing-portion` (*new*) | Open: nothing beyond the marketing portion is committed | Stop and raise the open question (open question 4) |
-| A commitment is to be changed or withdrawn after it was made | `pt.undecided.decision-revisiting` (existing, team decision record) | The commitment stays as it is | Stop and raise the open question (open question 7) |
+| A commitment is to be changed or withdrawn after it was made and the team has not agreed the changed split by consensus | `pt.not-ready.profit-share-split-not-agreed` (existing) | The commitment stays as it is (guarantee 8) | Bring the change to the team's consensus; a decision is reopened only by consensus (Management 7) |
 | The calculated profit participation is nil or a loss, so there is no marketing portion | `pt.undecided.profit-share-split-without-distributable-profit` (existing) | Open: nothing is committed | Stop and raise the open question (Product Team domain map, open question 4) |
 
 ## Rules enforced
@@ -96,7 +98,7 @@ Edges within `pt:journey/marketing-campaign` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/marketing-fund-allocation` | requires | `pt:capability/profit-share-allocation` | Precondition 1 holds only because Profit share allocation produced the agreed marketing portion (its guarantee 1); both are in stage 1 |
-| `pt:capability/marketing-fund-allocation` | precedes | `pt:capability/campaign-management` | Stage 1 before stage 2. Not `requires`: Campaign management's input "The marketing fund committed" is open, since a campaign may perhaps be funded otherwise (its open question 1) |
+| `pt:capability/marketing-fund-allocation` | precedes | `pt:capability/campaign-management` | Stage 1 before stage 2. Not `requires`: before a profit share exists, a campaign may be funded from the agreed operating budget (Go-to-Market 13) |
 
 Not reported: stage 1 before the Business Support method and template capabilities of stage 2 (no source shows either using the fund).
 
@@ -110,14 +112,12 @@ Not reported: stage 1 before the Business Support method and template capabiliti
 
 ## Open questions
 
-Questions 1 and 2 are for the steward; the rest are parked.
-
-1. **For the steward. How a campaign is funded when there is no profit share yet** (journey gap on stage 1 of `pt:journey/marketing-campaign`; Product Team domain map, open question 4). If the operating budget may fund a campaign, stage 1 of the journey is not always this capability. Needs agreement from `pt-go-to-market` (Campaign management, open question 1).
-2. **For the steward. Is committing the marketing fund a consensus decision of its own, or settled when the team agrees the split?** The graph's mode reason says "consensus trade-off"; no domain-map sentence says so. If the split settles it, precondition 2, guarantee 3 and scenarios 1 and 3 change.
+1. *Settled* (Go-to-Market 13): until a profit share exists, the agreed operating budget may fund campaigns; stage 1 of `pt:journey/marketing-campaign` is then not this capability.
+2. *Settled* (Go-to-Market 13): agreeing the profit-share split by consensus commits the marketing fund; there is no consensus of its own.
 3. **Carry-over of unspent marketing funds** (glossary; journey gap on stage 3 of `pt:journey/profit-funded-marketing-and-r-d`).
 4. **A commitment larger than the marketing portion**, or combined with operating budget for the same work.
 5. **What "named marketing work" is**, and whether the Product marketer's proposals reach this subdomain over a row. No row carries anything from Marketing into Profit participation allocation. Needs agreement from `pt-go-to-market`.
 6. **Whether marketing goals come first**, and whether goals must fit what the fund pays for (Marketing goal setting, open question 5).
-7. **Changing or withdrawing a commitment** once made.
+7. *Settled* (Management 7): a commitment once made is reopened only by the team's consensus (guarantee 8).
 8. **A nil share or a loss** (Product Team domain map, open question 4).
 9. **No context-map row** between Profit participation allocation and Consensus decisions & escalation for the proposed and the agreed commitment (the same gap as R&D fund allocation's open question 9). Needs agreement from `pt-management`.
