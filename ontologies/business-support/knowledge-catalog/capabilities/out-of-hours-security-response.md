@@ -90,10 +90,10 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Reachability.** Working hours, who in Business Support is reachable outside them, how they are reached, how quickly they answer, and how the duty is shared are not recorded. Durion's people work remotely across the US (time zones not recorded). A member's out-of-hours duty in Business Support would be a Responsibilities & TMLUs matter of the team's own; not decided.
-2. **When nobody answers.** No route is recorded for an alert or report that reaches no person.
+1. **Reachability.** Decided (Data Management & Security 5): an on-call rotation of roles answers. Still open: working hours, which roles hold the rotation (a parked role question), how they are reached and how quickly they answer. Durion's people work remotely across the US (time zones not recorded). A member's out-of-hours duty in Business Support would be a Responsibilities & TMLUs matter of the team's own; not decided.
+2. **When nobody answers.** Decided (Data Management & Security 5): the alert or report escalates to the Management Team's emergency route (the existing context-map row "Emergency referrals to the Management Team"). How long to wait before escalating is not recorded.
 3. **Corporate accounts and break-glass access.** The graph relates this capability to Workplace technology & support; no context-map row carries the hand-over, nor how break-glass access is invoked during an incident (gap in `bss:journey/security-incident-response`, stage 3). Needs agreement from `mgmt-shared-operations`.
 4. **What the Product Team's on-call members are given to reach it** (`pt:catalog/capability/on-call-and-operating-procedures`, open question 6). Needs agreement from `pt-product-development`.
-5. **Customer reports out of hours.** Whether a customer's report taken by a Product Team's Customer support reaches this capability out of hours is not recorded (Product Team's Incident intake and reporting contract, open question 7).
+5. **Customer reports out of hours.** Decided (Data Management & Security 5): out of hours a customer's report goes straight to this capability. Still open: which Product Team capability passes it on, and the context-map row that carries it (Product Team's Incident intake and reporting contract, open question 7; needs agreement from `pt-customer-experience` and `pt-product-development`).
 6. **Technical Team.** No row links the Technical Team with Security operations & incident response.
 7. **Legal points.** Whether working time, on-call pay or rest rules affect an out-of-hours duty depends on the US states where the people on duty work (not listed) and, in Canada, on the province; no source in the RAG. This is an employment matter for the Management Team, noted only.

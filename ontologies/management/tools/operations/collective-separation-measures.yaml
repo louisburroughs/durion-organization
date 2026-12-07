@@ -29,18 +29,13 @@ operations:
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: false
         required: always
-        note: "The agreed workforce plan; or a signal from Product portfolio management or Strategy, for which no context-map row exists (contract open question 2)."
-      - fact: "Redeployment options"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Open: whether redeployment is offered first and who decides (contract error behaviour)."
+        note: "Sized in aggregate by workforce planning, which receives the signals from Product portfolio management and Strategy (steward survey Human Resources 3)."
     outputs:
       - fact: "The plan of the measure"
         to: "open"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 5, 7]
+    guarantees: [1, 5, 7, 8]
     errors:
       - "mgmt.not-ready.no-separation-cause-recorded"
       - "mgmt.undecided.collective-measure-threshold"

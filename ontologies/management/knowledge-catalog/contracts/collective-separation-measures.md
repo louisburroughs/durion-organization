@@ -105,7 +105,7 @@ Outside this journey (`mgmt:journey/collective-separation`): employee record kee
 
 1. No law is stated. Which notices, consultation and reporting apply, to whom and how long before, in the US (federal and each state where an affected person works) and in Canada (federal and provincial), has no source in the RAG. Guarantees 2 and 4 say only that what Compliance has published is followed and done first.
 2. Four hand-overs cross a domain boundary with no context-map row: obligations from Compliance, with reporting back; the signal from Product portfolio management; the signal from Strategy; the communication to Brand & corporate communications. Reported, not invented.
-3. Precondition 4 and guarantee 4 rest on the order of a candidate journey, not on a recorded decision or a legal source.
-4. Who is affected, and how that is determined (entry, open question 3): the Inputs table leaves the source open.
+3. Precondition 4 and guarantee 4 rest on steward survey Human Resources 3 (advance notice is a precondition); which notice applies still has no legal source.
+4. Who is affected is named here after teams may offer places (steward survey Human Resources 3); the criteria are open. No error code yet covers naming people before teams have had the chance to offer places (listed in the knock-on notes).
 5. Whether the plan of the measure needs the Management Team's consensus decision (entry, open question 5): the Outputs table leaves the recipient open.
 6. Whether the measure covers people who leave by agreement or by transfer to a buyer as well as by termination: the entry's Ends when follows the candidate journey, which names termination only.

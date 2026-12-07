@@ -38,10 +38,22 @@ Feature: Progress tracking
     And the progress was visible before the review
 
   Scenario: Evidence of delivered work is given for a raised shortfall
-    Given a member or the team has found that a member's TMLU commitments are not being met
-    When the TMLU steward asks for evidence of the member's delivered work
+    Given a member or the team has raised a shortfall in a member's TMLU commitments
+    When the TMLU review asks Project management for evidence of the member's delivered work
     Then the evidence shows the progress of the planned work matched to that member's confirmed commitments
     And it holds nothing of the content of the member's TMLU
+
+  Scenario: No evidence about a member is given unasked
+    Given no member and not the team has raised a shortfall in a member's commitments
+    When the tracked progress shows matched work of that member not delivered
+    Then no evidence about the member is given to anyone
+    And nobody is pointed to a possible shortfall
+
+  Scenario: Evidence later found wrong reopens the TMLU review
+    Given evidence of a member's delivered work has been given to a TMLU review
+    When the recorded status behind that evidence later proves wrong
+    Then the TMLU review is reopened
+    And the member is told
 
   Scenario: Tracking raises no shortfall and changes nothing it tracks
     Given the tracked progress shows that planned work matched to a member's commitment is not delivered

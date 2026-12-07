@@ -4,11 +4,12 @@
 # capability: mgmt:capability/above-limit-contract-signature
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Decisions from review),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/above-limit-contract-signature;
-#          mgmt:journey/product-sale-or-spin-off, stage 4), ontologies/management/knowledge-graph/graph.yaml (candidate)
+#          mgmt:journey/product-sale-or-spin-off, stage 4), ontologies/management/knowledge-graph/graph.yaml (candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5, 9)
 # rules: mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
-# Not covered, because undecided: the values of the limits; who on the list signs which contract; whether the
-# board approves a product sale before signature; what the review tests; what a team does after a return;
-# where a signed contract is registered. See Open questions in capabilities/above-limit-contract-signature.md.
+# Not covered, because undecided: the values of the limits; who on the list signs which contract; what the
+# review tests; what a team does after a return; where a signed contract is registered.
+# See Open questions in capabilities/above-limit-contract-signature.md.
 Feature: Above-limit contract signature
 
   Scenario: A contract above a team's delegated signature limit is signed for the corporation

@@ -62,6 +62,8 @@ Settled by a recorded source:
 - **The team has not said which vendor relationship is up for decision or what brings it up.** Nothing is prepared; the team states both and asks again.
 - **The team decides otherwise than the advice suggests.** The decision is the team's and stands as the team decides: a team "manages its own vendors within its limits" (domain map, Procurement Advisory; rule below). The Product Team's contract for Team vendor management says the same from the other side: "Advice about a vendor never approves or refuses anything" (guarantee 4).
 - **The capability is asked to decide, to give notice, or to draft, negotiate or sign terms.** It does not. The decision is the team's; drafting and negotiation of renewal or termination terms sit in Contract support (graph; domain map, Legal); signature is under the delegated authority or the Management Team's (domain map, Contract support).
+- **The advice is not ready before the team's notice date.** The team is warned, before the date passes, that the advice is not ready; advice the Vendor relationship advisor has not approved is not released (decisions-steward-survey.md, Procurement Advisory 3). How long before the date the warning goes is not recorded.
+- **Exit and data-return terms with a vendor.** At stage 4 of `bss:journey/vendor-dependency-preparation`, securing exit and data-return terms sits here, with Legal's Contract support (Procurement Advisory 8; needs agreement from `bss-data-management-security` and `bss-legal`). This capability advises on the terms; Contract support drafts and negotiates them.
 - **The advice touches what the signed contract obliges** (notice, renewal or termination terms). A reading of the contract is Contract obligation advice, in Contract support, given by the third-party expert service and approved by the Contract counsel (policy `legal-advice-from-third-party-expert-service`; that capability's contract, guarantee 2). This capability gives no reading of its own.
 
 Not settled; each is an open question:
@@ -90,6 +92,7 @@ No new rule is written with this entry. No recorded source states when a team mu
 - `bss:journey/recruiting-partner-performance-cycle`, stage 3
 - `bss:journey/recruiting-partner-exit`, stage 1
 - `bss:journey/external-training-programme-adoption`, stage 6
+- `bss:journey/vendor-dependency-preparation`, stage 4 (exit and data-return terms; Procurement Advisory 8; not yet in the graph)
 
 The first was examined for this draft; the second was read for where the capability starts.
 

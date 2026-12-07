@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/preliminary-candidate-screening
 graph_nodes: [bss:capability/preliminary-candidate-screening]
-sources: [bss:catalog/capability/preliminary-candidate-screening, bss:catalog/specification/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md]
+sources: [bss:catalog/capability/preliminary-candidate-screening, bss:catalog/specification/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1 and 2)]
 ---
 
 # Preliminary candidate screening: capability contract
@@ -20,7 +20,7 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Screening request | That a team with an open role asks for screening | Membership & hiring (Product Team) | no | always |
+| Screening request | That a team with an open role asks for screening | Membership & hiring (Product Team), straight to Candidate screening support; not through Service request intake (People Enablement 1) | no | always |
 | Applications | What candidates submit for the role | Candidates (external party, through an anti-corruption layer) | yes; held in Candidate screening support | when candidates apply directly |
 | Candidate shortlist | The candidates a recruiting partner the team engaged puts forward | Recruiting partners & agencies (external party, through an anti-corruption layer) | yes; held in Candidate screening support | when the team uses a partner |
 | Screening guides | The practices screening follows | People-practice training & materials | no | always |
@@ -34,6 +34,7 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 | Reasons each candidate passed | Why each screened candidate passed the filter, against the screening criteria. Open: what they must contain | Membership & hiring (Product Team) | yes; held as above |
 | Records of the candidates screened | Applicant records created by the screening | Stay in Candidate screening support, for `bss:capability/non-hire-record-disposal` | yes; held in Candidate screening support |
 | Record of the handover | That the shortlist was handed over, as a screening outcome | Stays in Candidate screening support, for `bss:capability/applicant-record-keeping` | yes; held in Candidate screening support |
+| Screening delivered | That a screening was delivered to the requesting team, for usage recording after delivery; no candidate data | Service usage & demand reporting (`bss:capability/service-usage-recording`; People Enablement 1) | no |
 
 ## Preconditions
 

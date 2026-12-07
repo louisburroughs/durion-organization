@@ -95,6 +95,7 @@ Edges to other capabilities of `mgmt:journey/technical-standard-approval`. Repor
 | --- | --- | --- | --- |
 | AI agent standards approval (`mgmt:capability/ai-agent-standards-approval`) | requires | AI agent standards proposal | Standards decides only on requirements the Technical Team proposed (domain maps, Decisions from review, AI governance; row "AI agent and backup-and-recovery requirements proposed for approval") |
 | Security policy incorporation (`tech:capability/security-policy-incorporation`) | precedes | AI agent standards proposal | The policies are built into the draft before the Standards proposer approves it (input "Security and privacy policies built into the draft"). Not `requires`: only when a policy applies |
+| AI agent standards proposal | requires | Agent requirements drafting (`tech:capability/agent-requirements-drafting`) | Nothing is proposed without the finished draft (precondition 4; steward survey, Architecture & Standards 4 and AI & Agent Engineering 5). Outside `mgmt:journey/technical-standard-approval`; in `tech:journey/agent-requirements-proposal` and `tech:journey/ai-agent-requirements-proposal` |
 
 ## Links
 
@@ -106,10 +107,10 @@ Edges to other capabilities of `mgmt:journey/technical-standard-approval`. Repor
 
 ## Open questions
 
-1. Hand-off with Agent requirements drafting (entry, open question 1): precondition 4.
-2. No row from Automation & agent tooling or Domain agent methods (entry, open question 2): precondition 4.
+1. Hand-off with Agent requirements drafting: decided (Architecture & Standards 4; AI & Agent Engineering 5); precondition 4. No context-map row carries the draft yet (entry, open question 2).
+2. Whether Domain agent methods feeds this capability directly (entry, open question 2).
 3. What the requirements hold (entry, open question 3).
 4. Consultation before submission (entry, open question 4).
-5. Which Management capability decides (entry, open question 5).
+5. Which Management node is Standards' one approval capability (entry, open question 5).
 6. After a return (entry, open question 6).
-7. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 and 5 on draft domain maps and a draft Product Team policy.
+7. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 and 5 on draft domain maps and a draft Product Team policy; guarantee 6 on Board decisions of 7 December 2026.

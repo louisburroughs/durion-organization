@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 12)
 ---
 
 # Progress tracking: capability contract
@@ -32,7 +33,7 @@ Promises the Technical Team's members that the progress of the team's work is ga
 | The team's work plan | The team's own work as the team has chosen and ordered it | Project management (`tech:capability/team-work-planning`) | yes where it names which member carries which work (team work planning, open question 6) | always |
 | The status of planned work | How each piece of planned work stands, gathered from work systems (graph mode reason) | Open: which work systems is not recorded (open question 1) | yes where it shows which member did the work | always |
 | The confirmed matches | Which planned work is matched to which member's commitment, confirmed by the member and approved (`tech:catalog/contract/commitment-matching`, guarantees 1 and 2) | Project management (`tech:capability/commitment-matching`) | yes | for evidence about a member |
-| The request for evidence of delivered work | That a member or the team has found a member's TMLU commitments not met or disputed, and the TMLU steward asks for the evidence (journey trigger; stage 1) | Responsibilities & TMLUs (TMLU steward, `tech:role/tmlu-steward`) | yes: it shows that a named member's commitments are in question | in the shortfall journey |
+| The request for evidence of delivered work | That a member or the team has raised a shortfall in a member's TMLU commitments, and the TMLU review asks for the evidence (journey trigger; stage 1; Team Management 12) | Responsibilities & TMLUs (TMLU review; the TMLU steward, `tech:role/tmlu-steward`, as a candidate) | yes: it shows that a named member's commitments are in question | always, before any evidence is given (Team Management 12) |
 
 ## Outputs
 

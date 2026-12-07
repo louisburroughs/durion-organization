@@ -87,9 +87,9 @@ Not settled; each is an open question:
 
 1. The values of the delegated signature limits are not defined, and neither is how a contract's size is measured against one (value, term, kind of commitment).
 2. Who signs which contract. The graph makes the Chief executive officer accountable and the journeys name "an authorized signatory"; the list of who may sign is kept in Governance and its content is not recorded. Whether the CEO signs every contract above a limit, or any listed signatory may, is a role question (Management domain map, open question 7).
-3. Whether the sale or spin-off of a product needs the board's approval before the transaction contracts are signed, and in which order board reporting and signature come in stage 4. For the steward: it changes the journey's stage and this specification's outcome. Evidence is missing (Delaware, US; the corporate documents).
-4. What the review tests (the "rules" of the graph's mode reason are not recorded), and whether risk or trade-compliance input is a condition of signature.
-5. A company-level transaction or a contract the Management Team itself makes (a corporate purchase, a settlement) has no team limit to exceed; the journeys use this capability for them all the same. Whether "above a team's delegated limit" covers the corporation's own contracts is not recorded.
+3. Settled on 7 December 2026 (Strategy & Governance 9): the board's resolution, and any required vote, certified, come before signature. Which votes Delaware (US) law or the corporate documents require is still evidence to gather; outside counsel advises Governance on it.
+4. What the review tests (the "rules" of the graph's mode reason are not recorded). Security, privacy and sanctions checks are conditions of the vendor choice, not of signature (Strategy & Governance other 16); whether any other risk or trade-compliance input is a condition of signature is not recorded.
+5. Settled on 7 December 2026 (Strategy & Governance 5): above-limit signature also covers corporate contracts with no team limit.
 6. Where a signed contract is registered. A Product Team's customer contracts have the team's own register; none is named for other contracts (journey gap), and the graph gives the Corporate secretary "record of the signed contract" without saying where.
 7. Whether a contract may hold personal data (named signatories or contacts) and which subdomain then holds it.
 8. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

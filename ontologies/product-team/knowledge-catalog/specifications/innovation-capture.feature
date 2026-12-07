@@ -23,6 +23,13 @@ Feature: Innovation capture
     Then the innovation is held in Local innovation in the team's own terms
     And Local innovation trials, Innovation sharing and New product idea referral can take it up
 
+  Scenario: At a retirement, capture gathers innovations and reusable knowledge
+    Given the Management Team has decided to retire the product
+    And the product's records have not been disposed of and the product has not been switched off
+    When the harvest is gathered
+    Then the innovations held in Local innovation and the product's reusable knowledge, such as its ontology and lessons, are gathered
+    And Innovation sharing can hand them to the Technical Team
+
   Scenario: A member records an innovation that only they noticed
     Given a member has noticed an innovation that was not logged from the team's work
     When the member records it

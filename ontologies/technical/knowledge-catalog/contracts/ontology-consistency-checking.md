@@ -84,7 +84,8 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 | A check is asked to test something no quality criterion covers, or a release to be made with no criteria set | `tech.undecided.consistency-criteria-not-defined` | Nothing is reported as a finding on an assumed criterion | Stops and raises the open question (entry, open question 1) |
 | A schema fault is to be found in a product graph and the node and edge types for product graphs are not agreed | `tech.undecided.product-graph-schema-not-agreed` | No schema fault is reported on assumed types; broken references are still reported | Stops and raises the open question (entry, open question 5) |
 | An AI agent is to flag contradictions with no person present and no limits are set, or the case lies outside them | `tech.undecided.contradiction-flagging-limits-not-set` | No flag is raised unattended outside set limits; findings by rule still stand | Stops and raises the open question (entry, open question 4); a person may run the flagging |
-| A team's report or results are to be passed to the Technical Team (for practice assessment or otherwise) | `tech.undecided.consistency-results-sharing-not-defined` | Nothing crosses on an assumption; the report stays with the team | Stops and raises the open question (entry, open question 3) |
+| A team's report or results are to be passed to the Technical Team and the team has not chosen to share them | `tech.declined.outside-ontology-consistency-checking` | Nothing crosses; the report stays with the team (guarantee 7) | The team shares it on "ontology validation tooling" if it chooses |
+| The check after a technology transfer is to run before the transfer has been released | `tech.declined.outside-ontology-consistency-checking` | Nothing is checked as the transfer's result (precondition 6) | Waits for the transfer to be released |
 | Check results are to be passed to Technology portability & migration methods (Portability pattern capture, Technology transfer support) | `tech.undecided.migration-method-input-not-agreed` (existing) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 3) |
 | The report is to be read or given as showing that the ontology was preserved by a transfer | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | The report shows consistency only; nothing is shown as preserved | Stops and raises the open question (entry, open question 2) |
 
@@ -105,6 +106,7 @@ Edges to other capabilities of `tech:journey/product-technology-transfer-support
 | --- | --- | --- | --- |
 | `tech:capability/technology-transfer-support` | precedes | `tech:capability/ontology-consistency-checking` | Journey order (stage 4, then stage 5). Not `requires`: no precondition here holds because support was given, and no context-map row links Technology portability & migration methods with this subdomain |
 | `tech:capability/ontology-consistency-checking` | parallel_with | `pt:capability/change-impact-tracing` | Both used at stage 5, "Check of the product ontology after the transfer", with no order given |
+| `tech:capability/ontology-consistency-checking` | parallel_with | `tech:capability/ontology-coverage-measurement` | Both used at stage 5 once Knowledge Engineering 12 is carried into the journey (coverage with consistency after the transfer is released); proposed, not yet in the graph |
 | `tech:capability/ontology-consistency-checking` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 5, then stage 6). Not `requires`: no context-map row carries check results to Technology portability & migration methods (entry, open question 3) |
 
 ## Links
@@ -119,7 +121,7 @@ Edges to other capabilities of `tech:journey/product-technology-transfer-support
 
 1. The quality criteria (entry, open question 1): precondition 3 cannot hold until Ontology engineering methods sets them.
 2. What "with its ontology intact" is measured against (entry, open question 2).
-3. Whether a team's results reach the Technical Team, and by which row (entry, open question 3).
+3. Whether results reach Technology portability & migration methods (entry, open question 3). Sharing for the practice assessment is settled (Knowledge Engineering 9; guarantee 7).
 4. Limits of unattended flagging (entry, open question 4).
 5. Product graph node and edge types (entry, open question 5): precondition 4.
 6. What the checks read, and whether any of it is personal data (entry, open question 6).

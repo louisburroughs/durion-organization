@@ -17,25 +17,27 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
 ---
 
 # Customer screening referral: capability contract
 
-Promises Compliance (Management Team) that a prospective customer is referred to it for trade screening before terms are agreed, and promises the team that the result is recorded and put before a person. It screens nobody and states no law. The grouping of inputs and outputs is *Proposed*.
+Promises Compliance (Management Team) that a prospective customer is referred to it for trade screening before terms are agreed, and that a blocked result binds the team; promises the team that the result is recorded in Sales & customer contracts and tells it whether signature and activation may go ahead. It screens nobody and states no law. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The prospective customer's details | Who the prospect is. Open: which details (entry, open question 5) | Sales & customer contracts (a qualified opportunity or a sign-up) | yes where the prospect is a person or a contact person is named; held in Sales & customer contracts | always |
-| The result of the screening | Cleared or adverse, as Compliance gives it, never the findings behind it. Open: whether other results exist | Compliance (Management Team). Open: no context-map row lands it in Sales & customer contracts | yes, as above | to end the referral |
+| The result of the screening | Clear, pending (a match awaiting a decision) or blocked, as Compliance gives it, never the findings behind it | Compliance (Management Team), received in Sales & customer contracts (decision). Open: the context-map row still lands in Product engineering | yes, as above | to end the referral |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The referral | The prospect's details, passed for screening | Compliance (Management Team). Open: no context-map row from Sales & customer contracts | yes, as above |
-| The recorded result | The screening result against the prospect | Sales & customer contracts; Account executive | yes, as above |
+| The referral | The prospect's details, passed for screening | Compliance (Management Team). Open: the context-map row still lands in Product engineering | yes, as above |
+| The recorded result | The screening result against the prospect: clear, pending or blocked | Sales & customer contracts; Account executive; read by Contract signature routing and Subscription order handling | yes, as above |
+| That the opportunity is closed on a blocked result | A fact about the opportunity | Sales & customer contracts (Opportunity management) | no |
 
 ## Preconditions
 

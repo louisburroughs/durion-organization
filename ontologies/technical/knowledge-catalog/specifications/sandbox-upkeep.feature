@@ -6,13 +6,15 @@
 #          "Production operations"; Decisions from review, "Lab environments" and "How far do legal holds
 #          and the retention schedule reach?"), ontologies/technical/domain-models/journey-map.md (Retiring
 #          agent tooling or a generator, stage 5; Providing a tools-development sandbox, stages 5 and 6),
-#          graph mode reason of tech:capability/sandbox-upkeep (candidate)
+#          graph mode reason of tech:capability/sandbox-upkeep (candidate),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Not covered, because undecided: where records that must still be kept go when their sandbox is retired;
-# what happens when no retention period is published for what a sandbox holds; the limits of unattended
-# upkeep; how the notice that a sandbox is no longer needed arrives; which contents of a sandbox are
-# records; whether retirement waits for migration help to end.
+# Not covered, because undecided: which Technical Team subdomain keeps the record store that records
+# still to be kept move to; what happens when no retention period is published for what a sandbox holds;
+# the limits of unattended upkeep themselves (who sets them is decided); how the notice that a sandbox is
+# no longer needed arrives; which contents of a sandbox are records; whether retirement waits for
+# migration help to end.
 # See Open questions in capabilities/sandbox-upkeep.md.
 Feature: Sandbox upkeep
 

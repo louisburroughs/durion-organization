@@ -110,8 +110,8 @@ Edges to other capabilities of `tech:journey/agent-tooling-retirement` only. Rep
 
 ## Open questions
 
-1. Where records that must still be kept go when their sandbox is retired (entry, open question 1): guarantee 2 and the journey's outcome cannot both hold for such a sandbox until it is answered.
-2. The limits of unattended upkeep and who sets them (entry, open question 2): precondition 5 cannot be traced to a capability; the AI-autonomous mode cannot run without them.
+1. Which Technical Team subdomain keeps the record store that records still to be kept move to (entry, open question 1). Where they go is decided (Experimentation & Innovation 1); guarantee 7 holds once the store is named.
+2. The limits of unattended upkeep (entry, open question 2): who sets them is decided (Experimentation & Innovation 1); the limits are not yet agreed, so the AI-autonomous mode cannot run yet. Precondition 5 traces to Consensus decision-making.
 3. How the notice that a sandbox is no longer needed arrives (entry, open question 3).
 4. How the retention schedule and legal holds reach this subdomain (entry, open question 4).
 5. Which contents of a sandbox are records (entry, open question 5).

@@ -96,5 +96,5 @@ No outside evidence is in the RAG for this capability, and no facility agreement
 4. What happens when a covenant is at risk or is not met, and whether that is reported to Enterprise risk as financial exposure.
 5. Whether covenant figures may come from a period that is not closed.
 6. Who approves a covenant report: the graph names only the accountable role. A role question (Management domain map, open questions).
-7. How Business Support's legal support for the facility agreement is asked for: the journey map names Contract counsel at the arrangement stage; this entry rests on no context-map row for it.
+7. **Legal support: settled.** Outside legal counsel supports the facility documents, not Business Support's Contract counsel (Finance & Investor Relations 2). The journey map's arrangement stage still names Contract counsel; how counsel is instructed (Governance's outside counsel instruction, or another route) is not recorded.
 8. Outside evidence is missing (US first, Delaware for the entity, federal law and the states involved; then Canada): whether the corporation's governing documents or Delaware corporate law reserve approval of borrowing to the board; what lending, security-interest or disclosure law requires of a borrower and its covenant reports; what an investor agreement says about taking on debt. None is in the RAG, and nothing here states it.

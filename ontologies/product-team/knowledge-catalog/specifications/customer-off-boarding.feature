@@ -9,7 +9,9 @@
 #          pt:catalog/contract/subscription-order-handling (guarantee 4)
 # rules: pt:catalog/policy/team-carries-out-customer-off-boarding,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
-#        mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
+#        mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team,
+#        bss:catalog/policy/privacy-requirements-published-once-for-every-team
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 8 and 9)
 # Not covered, because undecided: an ending before the process is published or the tools exist; a subscription
 # stopped for non-payment passing to off-boarding; a withdrawn cancellation; a customer who does not answer on
 # data return; a credit or refund due at the ending; what is returned, in what form and by when.
@@ -48,3 +50,23 @@ Feature: Customer off-boarding
     Given a customer is being off-boarded
     When the customer gives its reasons for leaving in the exit conversation
     Then the reasons are recorded and passed to Customer feedback & discovery
+
+  Scenario: Leaving reasons that name a contact are passed on with the contact removed
+    Given a customer being off-boarded has given reasons for leaving
+    And a reason names a contact person
+    When the reasons are passed to Customer feedback & discovery
+    Then the reason as given stays in the off-boarding record
+    And it is passed on with the contact removed
+    And the Customer success partner is told that it was held back
+
+  Scenario: A product retirement opens one off-boarding case per customer
+    Given the Management Team has decided to retire a product
+    When Product succession & continuity carries the retirement out
+    Then one off-boarding case is opened in Customer success & accounts for each customer of the product
+    And no case covers more than one customer
+
+  Scenario: In a retirement each customer's environment closure is called for and approved per customer
+    Given off-boarding cases have been opened for every customer of a retired product
+    When the closure of the customers' environments is to be called for
+    Then the closure is called for each customer on its own case, once the Customer success partner has approved that case
+    And no single approval covers the closures of several customers

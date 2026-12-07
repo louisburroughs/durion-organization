@@ -15,11 +15,12 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
 ---
 
 # Staffing needs identification: capability contract
 
-Promises the Business Support Team that a stated staffing need states the skills and roles it lacks, was worked out from service demand and members' commitments, and was approved by a person before it was passed on; and that stating a need decides nothing: the need goes to the budget check (stage 2) and then to the team's consensus decision on opening a vacancy (stage 3), and is not a consensus decision of its own (decision of 5 December 2026, Management domain map, Decisions from review). It sits in **Membership & hiring** (Business Support Team, Team Management) and is used at stage 1 of `bss:journey/member-hiring`. The grouping of inputs and outputs is *Proposed*.
+Promises the Business Support Team that a stated staffing need states the skills and roles it lacks, was worked out from service demand and members' commitments, and had its wording confirmed by a person before it was passed on; and that stating a need decides nothing: the need goes to the budget check (stage 2) and then to the team's consensus decision on opening a vacancy (stage 3), and is not a consensus decision of its own (decision of 5 December 2026, Management domain map, Decisions from review). It sits in **Membership & hiring** (Business Support Team, Team Management) and is used at stage 1 of `bss:journey/member-hiring`. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -34,7 +35,7 @@ Promises the Business Support Team that a stated staffing need states the skills
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted staffing need | The skills and roles the team lacks, as drafted | Business Support membership coordinator | no |
-| The stated staffing need | The skills and roles the team lacks, approved by the accountable role | Team budget & profit-share allocation (Operating budget management), for the check at stage 2; then Consensus decisions & escalation (Consensus decision-making), for the decision on opening a vacancy at stage 3 | no |
+| The stated staffing need | The skills and roles the team lacks, with its wording confirmed by the accountable role (not an approval for the team) | Team budget & profit-share allocation (Operating budget management), for the check at stage 2; then Consensus decisions & escalation (Consensus decision-making), for the decision on opening a vacancy at stage 3 | no |
 | No staffing need | That no need was stated | Membership & hiring | no |
 
 ## Preconditions
@@ -45,7 +46,7 @@ Promises the Business Support Team that a stated staffing need states the skills
 ## Guarantees
 
 1. A stated staffing need states the skills and roles the team lacks, worked out from the two views, and goes to the check of the planned hire against the team budget ("A staffing need is stated from demand and commitments").
-2. A drafted staffing need is not passed on to the budget check until the Business Support membership coordinator approves it; until then nothing changes ("A drafted staffing need is not passed on until a person approves it").
+2. A drafted staffing need is not passed on to the budget check until the Business Support membership coordinator confirms its wording; until then nothing changes. The confirmation is of the record, not an approval for the team, and no separate approval or consensus on the need is asked for ("A drafted staffing need is not passed on until a person confirms its wording"; steward survey, Team Management 4).
 3. Stating a staffing need opens no vacancy and decides nothing: what to do about the need is the team's consensus decision on opening a vacancy, at stage 3, after the budget check ("Stating a staffing need does not open a vacancy").
 4. A staffing need names skills and roles, never a member or a candidate ("A staffing need names skills and roles, not a person").
 

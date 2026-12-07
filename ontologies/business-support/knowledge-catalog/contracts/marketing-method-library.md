@@ -66,16 +66,16 @@ Promises Product Teams and the Management Team that the shared marketing methods
 | A review is proposed before the usage and satisfaction evidence has been gathered | `bss.not-ready.method-review-evidence-not-gathered` | No method is marked | Waits for the evidence (journey stage 1) |
 | The Marketing methods steward declines a proposed review outcome | `bss.declined.marketing-method-review-not-accepted` | No mark stands; every method stays published as last approved | Changes the proposed marks and proposes them again |
 | Business Support is asked to run a team's marketing or the Management Team's corporate communications | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods | Runs its own marketing with the methods; may ask for training or for help applying a method |
-| A published method is to be retired, or marked at review to be retired | `bss.undecided.method-revision-or-retirement` | The published method stays as last approved | Stops and raises the open question (entry, open question 1) |
-| A method is to be published and no rule says whether it must first pass the advertising, consent and privacy stage | `bss.undecided.method-check-before-publication` | Nothing is published on a guess | Stops and raises the open question (entry, open question 5) |
-| A method is to carry the corporate brand's usage rules | `bss.undecided.corporate-brand-in-marketing-methods` | The method states no corporate brand rule | Stops and raises the open question (entry, open question 4) |
-| The approved review outcome is to be reflected in the service catalog | `bss.undecided.method-review-service-catalog-handover` | The review outcome stays in Marketing methods & training | Stops and raises the open question (entry, open question 3) |
+| A method is to be published and its advertising, consent and privacy check has not passed (Marketing & Analytics Enablement 1) | `bss.not-ready.marketing-constraints-not-approved` | The method is not published; what was last published stays | Takes the method through Marketing compliance guidance, then proposes it again |
+| A retired method is looked for after its notice period has ended | `bss.not-found.no-marketing-method-published` | Nothing is presented as a shared method | Raises the method need if one is still wanted |
+| The approved review marks are to reach Service catalog & service levels (decided, Marketing & Analytics Enablement 4) and no context-map row carries them yet | `bss.undecided.method-review-service-catalog-handover` | The marks stand in Marketing methods & training; nothing is sent on an assumed route | Stops and raises the missing context-map row (entry, open question 3) |
 | A team's practice that is product-specific or competitively sensitive is offered for the library | `bss.undecided.team-practice-sharing` | The practice is not published | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
 
 - `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantees 4 and 5, error `bss.declined.marketing-and-analysis-stay-with-team`.
-- `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: the input "Marketing constraints to build in"; how it binds publication is open (error `bss.undecided.method-check-before-publication`).
+- `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: the input "Marketing constraints to build in"; publication waits for the check to pass (precondition 2; Marketing & Analytics Enablement 1; error `bss.not-ready.marketing-constraints-not-approved`).
+- Business Support steward-survey decisions (`decisions-steward-survey.md`): Marketing & Analytics Enablement 1 (precondition 2, guarantee 2), 3 (guarantee 7), 4 (guarantees 3 and 6), 9 (guarantee 8) and 15 (guarantee 9).
 - Guarantee 1 (no approval to use) rests on the Business Support context map, design principles 1 and 2, and section 2 (open host service); no policy entry states them yet.
 - Guarantee 5 also restates the Management domain map: the corporate brand and corporate communications sit with the Management Team; product brands stay with Product Teams.
 
@@ -90,7 +90,11 @@ Edges within `bss:journey/method-library-review`.
 | `bss:capability/marketing-method-library` | parallel_with | `bss:capability/analytics-method-library` | Both at stage 2; no source orders them |
 | `bss:capability/marketing-method-library` | parallel_with | `bss:capability/reporting-standards-definition` | Both at stage 2; no source orders them |
 | `bss:capability/marketing-method-library` | precedes | `bss:capability/demand-and-capacity-planning` | Stage 2 before stage 3; order only |
-| `bss:capability/marketing-method-library` | precedes | `bss:capability/service-catalog-publication` | The reviewed offer is reflected in the service catalog at stage 4. Not `requires` or `triggers`: no context-map row carries the review outcome there (entry, open question 3) |
+| `bss:capability/marketing-method-library` | precedes | `bss:capability/service-catalog-publication` | The reviewed offer is reflected in the service catalog at stage 4. Not `requires` or `triggers`: no context-map row carries the review outcome there yet (entry, open question 3) |
+| `bss:capability/marketing-method-library` | parallel_with | `bss:capability/marketing-template-provision` | Both review at stage 2 (Marketing & Analytics Enablement 5). Not yet in the graph |
+| `bss:capability/service-level-definition` | requires | `bss:capability/marketing-method-library` | Service level definition for the method offer needs an approved review (Marketing & Analytics Enablement 13). Not yet in the graph |
+
+Within `bss:journey/marketing-method-lifecycle`: `bss:capability/marketing-method-library` `requires` `bss:capability/marketing-compliance-guidance` (publication waits for the check, Marketing & Analytics Enablement 1), replacing the graph's `precedes` from compliance guidance to this capability. Not yet in the graph.
 
 ## Links
 

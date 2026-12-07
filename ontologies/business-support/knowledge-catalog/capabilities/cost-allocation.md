@@ -52,9 +52,9 @@ The revision of the method is the journey `bss:journey/cost-allocation-method-up
 
 ## Starts when
 
-In `mgmt:journey/yearly-pay-rate-adjustment` (stage 2, "Costing of the adjustment against budgets and envelopes"): inflation has been measured for each reference market (stage 1) and the cost of the adjustment is to be set against budgets and envelopes. The journey map records a gap at this stage: "How the adjustment reaches each team's budget and P&L is not decided." What exactly is handed to this capability then, and by which role, is not recorded; see Open questions, 1 and 2.
+When costs in the books for a closed period are to be assigned to products (for example `bss:journey/product-pl-explanation`, stage 2, after receipt of the team books and actuals), so that the product-level P&L view can be built once for that period (steward survey, Financial Advisory 1).
 
-Outside this journey the graph uses it when costs for a period are to be assigned to products (for example `bss:journey/product-pl-explanation`, stage 2, after receipt of the team books and actuals).
+It was decided on 7 December 2026 (Financial Advisory 1) that planned costs, a planned pay adjustment included, go through Pricing, budgeting & expense advisory and not through cost allocation. So this capability does not cost the adjustment in `mgmt:journey/yearly-pay-rate-adjustment` (stage 2, "Costing of the adjustment against budgets and envelopes"), the journey this entry was first written for; the graph still places it there (listed for change in the survey knock-on notes).
 
 ## Ends when
 

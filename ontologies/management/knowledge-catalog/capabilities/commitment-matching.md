@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/contract/responsibility-allocation
   - mgmt:catalog/contract/leave-administration
   - tech:catalog/capability/commitment-matching
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 3, 5)
 ---
 
 # Commitment matching
@@ -42,7 +43,7 @@ Candidates from the graph; none is agreed.
 
 Candidate, from the graph: mode **AI-led and human-approved**, with a **deterministic** secondary mode; provider **in-house**. Reason given there: "Matching work to recorded commitments is largely mechanical, but each member confirms what they take on."
 
-The mode needs an approving role. *Proposed:* the Management Team work coordinator, as the accountable role, approves a match once the member has confirmed it. Whether the member's confirmation is the approval, or the coordinator approves as well, is not recorded (open question 2).
+The mode needs a person's approval. A member's own confirmation is the only approval of a match of work to that member's commitments (steward survey decision, Team Management 3); the work coordinator adds no approval of its own. The tool design names the work coordinator as the role that records the member's confirmation, because the graph has no role for a member as such.
 
 ## Starts when
 
@@ -57,21 +58,21 @@ One of, from the journeys that use it:
 
 ## Ends when
 
-Each piece of planned work considered is matched to a member who has confirmed taking it on, and the match is approved; or it is reported to the Management Team work coordinator as work that no member's commitments cover. In `mgmt:journey/mgmt-member-departure-handover` the journey's outcome reads that the departing member's open commitments are "reallocated".
+Each piece of planned work considered is matched to a member who has confirmed taking it on; or it is reported as work that no member's commitments cover and goes back to Responsibility allocation (steward survey decisions, Team Management 3 and 5). In `mgmt:journey/mgmt-member-departure-handover` the journey's outcome reads that the departing member's open commitments are "reallocated".
 
 ## Exceptions
 
 Settled by a source:
 
-- **A match the member has not confirmed does not stand.** "Each member confirms what they take on" (graph mode reason, candidate).
-- **A proposed match is a proposal.** The mode is AI-led and human-approved: nothing stands until a person approves it.
+- **A match the member has not confirmed does not stand.** "Each member confirms what they take on" (graph mode reason, candidate). The member's confirmation is the only approval (steward survey decision, Team Management 3).
+- **A proposed match is a proposal.** The mode is AI-led and human-approved: nothing stands until the member confirms it.
+- **Matching waits for the new allocation.** After a departure, work is matched only once Responsibility allocation has recorded the new allocation; unmatched work goes back to Responsibility allocation, and then, if reallocation does not close it, to Membership & hiring (steward survey decision, Team Management 5).
 - **Matching allocates no responsibility.** Allocating responsibilities sits in Responsibilities & TMLUs and planning in Project management (domain map); the plan "allocates no responsibility" (`mgmt:catalog/contract/team-work-planning`, guarantee 5), and matching is the same.
 - **Matching reads no TMLU.** Whether Management Team members have TMLUs is not ratified (domain map, open question 2); until then the recorded source of a member's commitments is the allocation of responsibilities and the work plan (Management glossary, "Open commitment").
 - **Matching holds no reason for an absence or a departure.** It works from the fact that a member is not available, as the handover and leave administration pass it on (`mgmt:catalog/contract/leave-administration`, guarantee 4).
 
 Not settled; each is an open question:
 
-- What follows for work no member's commitments cover (open question 3).
 - Whether matching comes before or after the plan is approved (open question 4).
 - What overcommitted means (open question 5).
 

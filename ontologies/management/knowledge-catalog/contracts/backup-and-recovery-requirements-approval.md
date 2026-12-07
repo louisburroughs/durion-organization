@@ -31,16 +31,14 @@ Promises the Technical Team, Technical standards approval and every Product Team
 | --- | --- | --- | --- | --- |
 | The proposed backup and recovery requirements | The requirements for backing up a product and recovering it, new or revised, as the Technical Team proposes them. Open: what they hold (entry, open question 8) | Technical standards (Technical Team; Standards proposer), on the row "AI agent and backup-and-recovery requirements proposed for approval" | no | always |
 | The reliability practices the requirements build on | The practices the proposal rests on | Reliability & observability practices (Technical Team; graph `relates_to`). Open: no context-map row carries them to Standards | no | Open |
-| Technical judgement | The Chief technology officer's view of the proposal | Chief technology officer (`mgmt:role/chief-technology-officer`) | no | Open: whether it is a condition of approval (entry, open question 4) |
+| The published security policies and obligations | What the proposal is checked against before the decision | Security policy & risk (Business Support) and Compliance (Shared Operations 2); no context-map row yet carries the security policies to Standards | no | always |
 | The approved backup and recovery requirements in force | The requirements and version already published | Standards (Standards publication and versioning) | no | for a revision |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The drafted assessment | AI's assessment of the proposal for completeness and cost, awaiting the Standards steward | Standards steward (`mgmt:role/standards-steward`) | no |
-| The approved backup and recovery requirements | The requirements as approved in Standards | Standards publication and versioning (same subdomain), which publishes them to the teams | no |
-| The return of a proposal | That the proposal is not approved, with reasons | Technical standards (Technical Team). Open: no context-map row carries it (entry, open question 5) | no |
+| The drafted assessment | AI's assessment of the proposal for completeness and cost, with the check against security policies and obligations and the Product Teams' comments the proposal records | Technical standards approval (`mgmt:capability/technical-standards-approval`, same subdomain), for the Management Team's decision (Shared Operations 1) | no |
 | The approved requirements, for a check | The approved requirements that apply, for checking the corporate continuity plan or a product's backups against them | Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`); Product Teams. Open: no row to Enterprise risk, and the Product Team rows end in Product engineering (entry, open questions 6 and 7) | no |
 
 ## Preconditions

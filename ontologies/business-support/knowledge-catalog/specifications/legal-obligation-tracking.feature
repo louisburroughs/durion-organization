@@ -8,49 +8,58 @@
 #          "legal requirements"; Management Team, "obligations"),
 #          ontologies/business-support/domain-models/domain-map.md (Decisions from review: legal advice by a
 #          third-party expert service),
-#          mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+#          mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        mgmt:catalog/policy/obligations-published-once-for-every-domain,
 #        bss:catalog/policy/privacy-requirements-published-once-for-every-team
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: the view and the published obligations register differ; what the view is
-# beside the register; how a change in the law comes to be known; a US state not recorded as involved; the
-# outside service cannot deliver; hand-overs to Security policy & risk, Marketing methods & training and
+# Decided 7 December 2026 (Legal 14): Compliance's obligations register is the single source; this capability
+# watches the law and passes changes to Compliance, and keeps no view of its own.
+# Not covered, because undecided: which sources are watched and how often; a US state not recorded as involved;
+# the outside service cannot deliver; hand-overs to Security policy & risk, Marketing methods & training and
 # Standards (no context-map row). See Open questions in capabilities/legal-obligation-tracking.md.
 Feature: Legal obligation tracking
-  A current view of the legal obligations that bind Durion is kept and exchanged with the Management Team's
-  compliance owner.
+  The law is watched for changes that bind Durion, and each change is passed to the Management Team's
+  Compliance, whose obligations register is the single source.
 
-  Scenario: A change in the law is taken into the view and passed to Compliance
+  Scenario: A change in the law is assessed and passed to Compliance
     Given a law, regulation or binding obligation affecting Durion has been enacted, amended or newly applies
     And the third-party expert service has said whether and how it binds Durion
-    When the Regulatory advisor has approved the change to the view
-    Then the view of the legal obligations that bind Durion is current
-    And the changed obligation names the jurisdiction it comes from
-    And the Management Team's Compliance has been told of the new or changed obligation and where it comes from
+    When the Regulatory advisor has approved the assessment
+    Then the Management Team's Compliance has been told of the new or changed obligation and where it comes from
+    And the change names the jurisdiction it comes from
 
-  Scenario: A change to the view stands only after the Regulatory advisor has approved it
+  Scenario: An assessment is passed on only after the Regulatory advisor has approved it
     Given the third-party expert service has returned its assessment of a change in the law
-    And the Regulatory advisor has not approved the change to the view
-    When anyone relies on the view
-    Then the view does not hold the change
-    And nothing has been passed to Compliance, Privacy & data protection or Contract support as a changed obligation
+    And the Regulatory advisor has not approved it
+    When anyone looks for the change
+    Then nothing has been passed to Compliance or Contract support as a changed obligation
 
-  Scenario: Tracking does not publish or change the obligations register
-    Given the Regulatory advisor has approved a change to the view
-    When the obligations register is read
-    Then the register holds only what Compliance has published
-    And the change is in the register only once Compliance has published a new version
+  Scenario: Tracking keeps no view or register of its own
+    Given the Regulatory advisor has approved an assessment and passed it to Compliance
+    When the obligations that bind Durion are read
+    Then they are read from Compliance's obligations register
+    And the change is there only once Compliance has updated the register
+    And any mandatory change for teams is declared by Compliance, not by the tracking
 
-  Scenario: Legal requirements for privacy go to Privacy & data protection, where privacy requirements are set
-    Given the Regulatory advisor has approved a change to the view
-    And the change is a requirement of privacy law
+  Scenario: A change in privacy law reaches Privacy & data protection through the register
+    Given the Regulatory advisor has approved the assessment of a change in privacy law
     When the change is passed on
-    Then Privacy & data protection has the legal requirement and the jurisdiction it comes from
+    Then it goes to Compliance
+    And Privacy & data protection reads it from the obligations register
     And no privacy requirement has been set or published by the tracking
 
-  Scenario: Changes in the law are collected for the upkeep of contract templates and change no template
-    Given a review of the contract templates falls due, or the law or an obligation has changed
-    When the approved changes to the view are collected for the review
-    Then Contract support has the regulatory terms the templates must carry
+  Scenario: A template carrying regulatory terms waits for the assessment of the law change behind it
+    Given a law change touches the regulatory terms a standard contract template carries
+    When the Regulatory advisor has approved the assessment
+    Then Contract support has the assessment for the template
     And no template or clause has been changed by the tracking
+
+  Scenario: An obligation binds whether or not advice was asked
+    Given Compliance has recorded an obligation in the obligations register
+    When a team has not asked Legal for advice on it
+    Then the obligation still binds the team
+    And advice on it is given only when a team asks
