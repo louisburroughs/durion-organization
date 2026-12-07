@@ -8,7 +8,10 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Membership & hiring", "Consensus decisions & escalation");
 #          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", trigger and stages 1 to 3);
 #          ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode reason and relates_to edges; candidates);
-#          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026)
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+# Decided 7 December 2026 (steward survey, Team Management 4): a named role drafts and confirms the record's wording;
+#          the membership coordinator's confirmation of the drafted need is of its wording, not an approval for the team.
 # Not specified because undecided: what makes a shortfall a staffing need; a missing or out-of-date demand view;
 #          a shortfall closed without a hire; how the company's workforce planning bears on the need.
 #          See Open questions in capabilities/staffing-needs-identification.md.

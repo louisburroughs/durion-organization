@@ -77,7 +77,6 @@ operations:
       - "mgmt.undecided.long-absence-not-defined"
       - "mgmt.undecided.team-notification-of-departure"
       - "mgmt.undecided.management-tmlu-not-ratified"
-      - "mgmt.undecided.member-unable-to-hand-over"
     permission: "mgmt:permission/member-departure-handover/propose-handover-inventory"
     callers:
       roles:
@@ -86,16 +85,20 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 4, 5 and 7: how the team learns of a departure other than a resignation or of a long absence, a member who cannot hand over, what makes an absence long, and where commitments are read from."
+    open_note: "Contract open questions 2, 5 and 7: how the team learns of a departure other than a resignation or of a long absence, what makes an absence long, and where commitments are read from. A member who cannot hand over is settled (steward survey decision, Team Management 5): the inventory is made from what is documented."
 
   - id: "mgmt:operation/member-departure-handover/record-handover"
-    purpose: "Record the handover as done: who holds or covers each of the member's responsibilities, which are gaps, and that the open commitments and any gap have been passed on."
+    purpose: "Record the handover as done: carry out the allocation the team decided in Responsibility allocation, note which responsibilities are gaps, and pass on the open commitments, the gaps and what the member could not hand over."
     kind: command
     when_to_use: >-
-      Use it when a person holding the responsibilities steward role confirms that each
-      responsibility of the member is held or covered by another member or is reported as a gap.
-      It passes the open commitments to Project management and a gap that needs a new member to Membership & hiring.
+      Use it when Responsibility allocation has decided, by the team's consensus, who takes each responsibility, and
+      a person holding the responsibilities steward role confirms that each responsibility of the member is held or
+      covered by another member or is reported as a gap.
+      It passes the open commitments to Project management and a gap back to Responsibility allocation.
+      Where the member cannot hand over in person, it reports undocumented knowledge to Membership & hiring and
+      access nobody else holds to Workplace technology & support.
     when_not_to_use: >-
+      Do not use it to decide who takes a responsibility: that is Responsibility allocation's.
       Do not use it while a responsibility of the member is neither taken on nor reported as a gap.
       It states no membership need, opens no vacancy and replans no work.
       It ends no employment, administers no leave, closes no account and grants or revokes no access.
@@ -108,8 +111,8 @@ operations:
       - fact: "For each responsibility: the member who takes it on or covers it"
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
-        required: open
-        note: "Whether decided here or in Responsibility allocation by the team's consensus is open (contract open question 1)."
+        required: always
+        note: "Decided in Responsibility allocation by the team's consensus (steward survey decision, Team Management 5)."
       - fact: "That a person has confirmed the handover is done"
         from: "mgmt:role/management-responsibilities-steward"
         personal_data: true

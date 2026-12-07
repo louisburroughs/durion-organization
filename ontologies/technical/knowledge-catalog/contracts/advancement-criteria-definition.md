@@ -20,6 +20,8 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 2)
 ---
 
 # Advancement criteria definition: capability contract

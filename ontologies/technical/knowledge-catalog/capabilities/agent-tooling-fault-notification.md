@@ -17,6 +17,7 @@ sources:
   - pt:catalog/contract/post-incident-review
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Agent tooling fault notification
@@ -108,5 +109,5 @@ None is needed. A warning names the tooling, the fault and the corrected version
 6. **What the register shows.** Decided: every released version of an agent framework, automation tool or model integration is in the one register with its adopting teams (decisions-steward-survey, AI & Agent Engineering 1). Still open: models used outside an integration are not recorded anywhere (`tech:journey/model-integration-provision`, stage 6, gap), so their users are not shown.
 7. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Component maintainer, who keeps the register, also approves is not recorded.
 8. **Security effect.** `tech:journey/agent-tooling-fault-correction` refers a security effect to Business Support's Vulnerability tracking and Security incident response (stage 2); no context-map row carries a fault from Automation & agent tooling to Business Support (the only row carries "access requests"). Needs agreement from `bss-data-management-security`.
-9. **Incident data in a sandbox.** Which data may be used to reproduce a fault (sandbox policy, Not settled).
+9. **Incident data in a sandbox.** Decided: a tools-development sandbox holds no customer or personal data unless Business Support's policy allows, and holding forbidden data is a breach (decisions-steward-survey, AI & Agent Engineering 12). Still open: what Business Support's policy allows.
 10. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

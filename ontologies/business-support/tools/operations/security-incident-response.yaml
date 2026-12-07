@@ -47,8 +47,8 @@ operations:
       - fact: "The incident record"
         to: "bss:subdomain/security-operations-incident-response"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [1]
+    preconditions: [1, 2, 6]
+    guarantees: [1, 7]
     errors:
       - "bss.undecided.security-incident-classification"
       - "bss.undecided.vendor-incident-report-route"
@@ -61,7 +61,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How an event is classified and rated, how the report and the vendor's account arrive, and the escalation criteria are open (contract open questions 1 to 4)."
+    open_note: "Decided that triage confirms before response starts and how customer reports arrive (Data Management & Security 5). Still open: the criteria triage applies, how the vendor's account arrives, and the escalation criteria (contract open questions 1 to 4)."
 
   - id: "bss:operation/security-incident-response/record-containment-and-recovery"
     purpose: "Record a containment or recovery decision of the Security incident responder and the steps agreed with the Product Team."
@@ -89,11 +89,14 @@ operations:
       - fact: "A request to revoke compromised access"
         to: "bss:subdomain/identity-access-management"
         personal_data: true
+      - fact: "Triage's confirmation of an incident involving an AI agent"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: false
       - fact: "The incident record"
         to: "bss:subdomain/security-operations-incident-response"
         personal_data: true
-    preconditions: [2, 3]
-    guarantees: [1, 2, 5]
+    preconditions: [2, 3, 6]
+    guarantees: [1, 2, 5, 8]
     errors:
       - "bss.undecided.outside-incident-responder-engagement"
       - "bss.not-found.no-security-incident-recorded"

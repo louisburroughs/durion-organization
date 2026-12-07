@@ -4,14 +4,14 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/escalation-readiness-guidance]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/consensus-facilitation, mgmt:catalog/contract/common-consensus-decision-making]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/consensus-facilitation, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)]
 ---
 
 # Escalation readiness guidance
 
 Helps a deadlocked team check which resolution steps remain before it escalates to the Management Team.
 
-The graph marks this capability `basis: proposal`: no domain map names it. The journey stage that uses it carries the gap "Proposal." It stands only if the steward keeps it.
+The graph marks this capability `basis: proposal`. It is kept: "escalation readiness guidance is kept and is never itself a condition" (steward survey, Coaching & Advice 1).
 
 ## Where it sits
 

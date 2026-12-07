@@ -26,54 +26,54 @@ operations:
     purpose: "Build a team's product-level P&L view by rule from the team books and actuals, and hold it as the team's product results."
     kind: command
     when_to_use: >-
-      Use it when a team's actual product results are needed and the team books and actuals
-      have been received; in this journey, when a team's request for budget advice has been
-      taken in. The view is built by the report definitions, with no judgement on the case.
+      Use it once for each period closed in the Management Team's books, when the team books
+      and actuals for it have been received. The view is built by the report definitions, with
+      no judgement on the case. Until the cost allocation method, the report definitions and
+      the reporting standards are agreed, it builds the view on the interim method, states the
+      method in the view and labels the view provisional.
     when_not_to_use: >-
-      Do not use it to change, correct or add to the books: they stay as the Management Team
-      keeps them. It never calculates profit participation, explains the results to a team or
-      gives advice; those are other capabilities. Where the period is not closed, or the cost
-      allocation method or the report definitions are not defined, stop and raise the question.
+      Do not use it on a request, or for a period that is not closed. Do not use it to change,
+      correct or add to the books: they stay as the Management Team keeps them. It never puts
+      a planned cost into the view; planned costs go to Pricing, budgeting & expense advisory.
+      It never calculates profit participation, explains the results to a team or gives
+      advice; those are other capabilities.
     inputs:
       - fact: "Team books and actuals"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
         required: always
         note: "Whether what is handed over shows one person's pay is not recorded (contract open question 5); if it does, this flag changes."
-      - fact: "Cost allocation method"
+      - fact: "Cost allocation method, or until it is agreed the interim method"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "Its content is not defined (contract open question 2)."
+        note: "Its agreed content is not defined (contract open question 2); until then the interim method is stated in the view (survey decision, Financial Advisory 2)."
       - fact: "Reporting standards"
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
-        required: open
-        note: "No content yet (contract open question 3)."
-      - fact: "Report definitions"
+        required: conditional
+        note: "When agreed; until then the interim method applies (survey decision, Financial Advisory 2)."
+      - fact: "Report definitions, or until they are agreed the interim method"
         from: "bss:role/product-economics-analyst"
         personal_data: false
         required: always
-        note: "Their content is not recorded (contract open question 4)."
-      - fact: "The period the view covers"
-        from: "open"
+        note: "Their agreed content is not recorded (contract open question 4)."
+      - fact: "The closed period the view covers"
+        from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
-        required: open
-        note: "Contract open question 1."
+        required: always
+        note: "Built once for each closed period (survey decision, Financial Advisory 1)."
     outputs:
-      - fact: "Product-level P&L view"
+      - fact: "Product-level P&L view for the closed period, labelled provisional while the interim method is used"
         to: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
       - fact: "Product results"
         to: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "bss.not-ready.team-books-and-actuals-not-received"
-      - "bss.undecided.p-l-view-from-open-period"
-      - "bss.undecided.cost-allocation-method-not-defined"
-      - "bss.undecided.p-l-report-definitions-not-defined"
       - "bss.undecided.p-l-view-for-team-without-product"
     permission: "bss:permission/product-p-l-reporting/record-product-p-l-view"
     callers:
@@ -82,7 +82,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 to 4: when the view is built and for which period, the cost allocation method, the reporting standards and the report definitions are not decided, so the rule the mode rests on cannot be configured yet."
+    open_note: "When the view is built is decided (each closed period) and the view may run on a stated interim method (survey decisions, Financial Advisory 1 and 2). Still open: the content of the interim and agreed methods, and the error for a period that is not closed, which needs a new code (proposed bss.not-ready.period-not-closed) before it can be listed here."
 
   - id: "bss:operation/product-p-l-reporting/read-product-p-l-view"
     purpose: "Read a team's product-level P&L view as the product results that advice is grounded in."

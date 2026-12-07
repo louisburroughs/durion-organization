@@ -170,8 +170,7 @@ events:
     operation: "pt:operation/innovation-sharing/approve-innovation-write-up"
 
 open_questions:
-  - "No operation records the Technical Team taking an innovation in, declining it or reporting back: whether any of that crosses this link is open (contract open question 5)."
-  - "No operation harvests reusable knowledge that is not an innovation held in Local innovation: what the harvest at a retirement covers is open (contract open question 6)."
+  - "No operation records the outcome and credit the Technical Team reports back (Product Evolution 5): no context-map row and no error code carry it yet; whether the Technical Team may decline at intake is open (contract open question 5)."
   - "The Technology researcher is a caller of the read operation because the Technical Team's intake receives what is shared; the graph gives the role no edge to this capability."
   - "The personal-data flags assume a write-up names no person and no customer; this is a proposal and has not been reviewed by Data Management & Security."
   - "The counterpart follows both context maps; the Product Team graph's edge names Generalization & validation (contract open question 7)."

@@ -126,7 +126,7 @@ Not reported: an edge with `bss:capability/records-disposal` (stages 3, 5 and 6)
 
 Question 1 is for the steward; the rest are parked.
 
-1. Who agrees the agent's return to service after a halt (journey gap, `pt:journey/ai-agent-misbehaviour`, stage 5). Would change precondition 1 and add a scenario.
+1. Who agrees the agent's return to service after a halt (journey gap, `pt:journey/ai-agent-misbehaviour`, stage 5). Product Development 5 (7 December 2026) settles what must be in place first (precondition 5); it names no approver beyond the Site reliability engineer of precondition 1.
 2. Which wrong actions halt the agent automatically, with no approval; no rule is written.
 3. The AI standards are not written, and the rows that carry standards land in Product engineering, not SRE.
 4. No context-map row carries the retention schedule or legal hold notices to SRE.

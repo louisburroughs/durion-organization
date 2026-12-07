@@ -16,6 +16,9 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
 ---
 
 # Collective separation measures: capability contract
@@ -26,11 +29,12 @@ Promises the Management Team that, when many people leave at once, the measure i
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The cause of the measure | The agreed workforce plan that calls for it; or the signal of a product retirement, sale or team change; or the signal of a company-level restructuring | Workforce planning (Talent acquisition); Product portfolio management; Strategy. Open: no context-map row carries the two signals | no | always (one of them) |
-| Who is affected | The identity of each affected person. Open: how this is determined and by whom (entry, open question 3) | Open; held in Employment & separation | yes | always |
+| The cause of the measure, sized | The agreed workforce plan that calls for it, or the signal of a product retirement, sale, team change or company-level restructuring, sized in aggregate by workforce planning; no person named (steward survey Human Resources 3) | Workforce planning (Talent acquisition), which receives the signals from Product portfolio management and Strategy | no | always |
+| Who is affected | The identity of each affected person, named here after teams may offer places (steward survey Human Resources 3). Open: the criteria (entry, open question 3) | Named in Employment & separation; held there | yes | always |
 | Where each affected person works | Work location (Management glossary) | Employee record keeping (Employment & separation); held there | yes | always |
 | The notice and reporting obligations for each place people work | Obligations and required controls, as published | Compliance. Open: which capability, and by what message (entry, open question 7) | no | always |
-| Redeployment options | Places open in other teams. Open: whether they are offered first and who decides (entry, open question 4) | Open | Open | Open |
+| Places offered by teams | That a team offers an affected person a place; the team's own membership decision (steward survey Human Resources 3). Open: by what message and within what time | Membership & hiring of the offering team | yes | before the people are named |
+| Headcount | The number of employees | Employee record keeping (Employment & separation; steward survey Human Resources 3) | no | always |
 
 ## Outputs
 
@@ -39,7 +43,6 @@ Promises the Management Team that, when many people leave at once, the measure i
 | The plan of the measure | The cause, the roles and teams affected and the timing; no named person | Open: whoever must agree it (entry, open question 5) | no |
 | That the notices and consultation that apply are done | A fact about the measure, for each place an affected person works. Open: who gives a notice that goes outside the company (entry, open question 8) | Employment & separation (termination decision); Compliance, for reporting back. Open: no context-map row | no |
 | The people affected, passed on for the termination decision | The identity of each affected person | Termination decision (Employment & separation) | yes |
-| The people affected, passed on for final pay and benefits | The identity of each affected person | Payroll & benefits | yes |
 | What the company is told | A communication with no individual data. Open: its content | Brand & corporate communications. Open: no context-map row | no |
 
 ## Preconditions

@@ -12,6 +12,9 @@ sources:
   - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
   - mgmt:catalog/contract/product-sale-and-spin-off
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 16)
 ---
 
 # Above-limit contract signature

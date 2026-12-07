@@ -55,6 +55,8 @@ Promises the Product Team's members that, at the kaizen and gemba walks Business
 3. A lesson brought back is put to the team's own decision on what to adopt, by consensus, and changes nothing in how the team works until then (scenario 3; walk journey stage 4; `pt:catalog/invariant/consensus-not-voting`).
 4. The team's decision on what to adopt binds no other team, and no other team or central quality function decides it for the team (scenario 4; walk journey outcome and stage 4 gap; domain map, "There is no central quality function").
 5. A product or technical innovation is not shared as a process improvement; it is pointed to Innovation sharing (scenario 5; graph relation to Local innovation).
+6. An agreed change is offered to show without a further consensus decision; a lesson the team adopts is adopted by the team's consensus, which is that agreement (scenario "Offering to show an agreed change needs no further consensus"; steward survey, Management 6).
+7. Coaching content offered for a walk is declined by the team's side and never shown (scenario "The team declines coaching content offered for a walk"; steward survey, Management 13).
 
 ## Error behaviour
 
@@ -66,7 +68,7 @@ Codes with the prefix `pt` are in the Product Team's [`errors.md`](errors.md). A
 | The team is to take part and no walk has been organized | `pt.not-ready.no-walk-organized` | Nothing is offered or captured (guarantee 2) | Offer the improvement to show; the walk is organized in Team & individual coaching |
 | A lesson brought back is to change how the team works without the team's decision | `pt.declined.walk-lesson-not-adopted-by-team` | How the team works is unchanged (guarantee 3) | Put the lesson to the team's consensus decision |
 | The capability is asked to organize a walk, to decide what another team adopts, to have its adoption decided outside the team, or to share a product or technical innovation | `pt.declined.outside-cross-team-improvement-sharing` | Nothing of these is done (guarantees 2, 4 and 5) | Team & individual coaching for a walk; the other team; Consensus decision-making; Innovation sharing |
-| Material is to be shown and it is not decided whether the team chooses by consensus what it shows | `pt.undecided.what-team-shows-at-walk` | Nothing is offered on an assumed authority | Stop and raise the open question (open question 1) |
+| Material offered for a walk holds coaching content | `pt.declined.coaching-content-not-shown-at-walk` (new, steward survey, Management 13) | Nothing of it is shown (guarantee 7) | Remove the coaching content; it stays behind the confidentiality wall |
 | Material to show touches customer data, personal data or confidential product material, and what may be shown is not defined | `pt.undecided.walk-material-confidentiality` | Nothing of it is shown | Stop and raise the open question (open question 2) |
 
 ## Rules enforced

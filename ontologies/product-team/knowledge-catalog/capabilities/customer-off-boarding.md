@@ -18,6 +18,9 @@ sources:
   - pt:catalog/contract/product-retirement-execution
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
 ---
 
 # Customer off-boarding

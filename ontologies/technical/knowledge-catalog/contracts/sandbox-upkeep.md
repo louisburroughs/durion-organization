@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
 ---
 
 # Sandbox upkeep: capability contract
@@ -32,7 +33,7 @@ Promises the Technical Team's roles who work in its tools-development sandboxes,
 | Notice that a sandbox is no longer needed | That an experiment has ended, or, in this journey, that the Technical Team agreed to retire a piece of agent tooling or a generator and withdrew it from the register, so the sandboxes kept for it are no longer needed | Technology researcher (graph, contributing role). In this journey: Consensus decisions & escalation and Reusable frameworks & components; open, no context-map row carries it (entry, open question 3) | no | for retirement |
 | The published retention period | How long a kind of record held in the sandbox is kept and when it is disposed of | Records management & retention (Business Support Team). Open: no context-map row carries it to the Technical Team (entry, open question 4), and no period is published (entry, open question 5) | no | when the sandbox holds records |
 | A legal hold | That a legal hold covers a record the sandbox holds | Records management & retention (Business Support Team). Open: no context-map row (entry, open question 4) | no | when there is one |
-| The limits of unattended upkeep | Within which limits AI may update and retire a sandbox with no person present | Open: not set, and no role is named to set them (entry, open question 2) | no | always |
+| The limits of unattended upkeep | Within which limits AI may update and retire a sandbox with no person present | The Technical Team's consensus (Consensus decisions & escalation), on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite (steward survey decision, Experimentation & Innovation 1). Not yet agreed (entry, open question 2) | no | always |
 
 ## Outputs
 
@@ -41,6 +42,7 @@ Promises the Technical Team's roles who work in its tools-development sandboxes,
 | The kept sandbox | That a sandbox in use is usable and current | The role working in it; Technology research & experiments (context-map row "sandboxes for experiments") | no |
 | The retired sandbox | That a sandbox no longer needed is retired | Sandbox steward; Tools-development sandboxes. To the roles of the journey's other stages in other domains: open, no context-map row (entry, open question 3) | no |
 | The record of upkeep | What was updated or retired, and what was kept because of a hold or a period, for the Sandbox steward's review afterwards | Sandbox steward (`tech:role/sandbox-steward`); held in Tools-development sandboxes | no |
+| Records still to be kept | The records a retiring sandbox held that are under a hold or within their period | A Technical Team record store, under Records management & retention's rules (steward survey decision, Experimentation & Innovation 1). Open: which Technical Team subdomain keeps the store (entry, open question 1) | no |
 
 No input or output is personal data. Whether a sandbox holds personal data at all depends on rules Business Support has not stated (entry, Exceptions).
 

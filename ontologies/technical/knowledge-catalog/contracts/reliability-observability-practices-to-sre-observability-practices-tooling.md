@@ -8,22 +8,22 @@ contract_kind: cross-domain
 context_map_link:
   from: tech:subdomain/reliability-observability-practices
   to: pt:subdomain/sre
-  carries: "observability practices & tooling"
+  carries: "reliability and observability practices & tooling"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/reliability-observability-practices, pt:subdomain/sre]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/product-team/domain-models/domain-map.md, tech:catalog/capability/observability-pattern-adoption, tech:catalog/specification/observability-pattern-adoption, tech:catalog/contract/observability-pattern-adoption, tech:catalog/policy/tools-development-sandboxes-are-non-production, pt:catalog/contract/reliability-monitoring]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/product-team/domain-models/domain-map.md, tech:catalog/capability/observability-pattern-adoption, tech:catalog/specification/observability-pattern-adoption, tech:catalog/contract/observability-pattern-adoption, tech:catalog/policy/tools-development-sandboxes-are-non-production, pt:catalog/contract/reliability-monitoring, tech:catalog/contract/reliability-practice-guidance, tech:catalog/contract/incident-practice-guidance, tech:catalog/contract/backup-and-recovery-practice, tech:catalog/contract/capacity-planning-practice, "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)"]
 ---
 
-# Reliability & observability practices to SRE, observability practices and tooling: cross-domain contract
+# Reliability & observability practices to SRE, reliability and observability practices and tooling: cross-domain contract
 
-Promises every Product Team's SRE that an observability practice it takes from the Technical Team was approved by the Observability tooling engineer before it was offered, binds the team to nothing, and leaves setting up and running monitoring in the product to the team. The row also carries tooling: that half is named here and left open, because the capability behind it (Monitoring tooling provision) has no catalog entry yet and the line between the two capabilities is not recorded.
+Promises every Product Team's SRE and DevOps that a reliability or observability practice it takes from the Technical Team was accepted before it was offered, binds the team to nothing, and leaves setting up and running monitoring, recovery, incident handling and capacity in the product to the team. The row was renamed from "observability practices & tooling" and now carries recovery, incident and capacity-planning practice from Reliability & observability practices, besides observability practice; backup and recovery *requirements* still travel the standards path (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`). The row also carries tooling: that half is named here and left open, because the line between Monitoring tooling provision and the practice capabilities is not recorded.
 
 ## Context-map link realized
 
 - Technical Team context map, section 4, Product Teams: "Reliability & observability practices | observability practices & tooling | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
 - Product Team context map, Technical Team: "SRE | observability practices & tooling | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
 
-The two maps word what crosses identically.
+Both rows are to be renamed "reliability and observability practices & tooling", and the decision names DevOps as a receiving subdomain beside SRE (decision, Delivery Practices & Tooling 1); the two maps still carry the old wording until they are updated.
 
 ## Owner
 

@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
 ---
 
 # Renewal and exit advice: capability contract
@@ -30,6 +31,7 @@ Promises a team that asks for it advice on whether and how to renew, renegotiate
 | --- | --- | --- | --- | --- |
 | Request for advice | That a team asks for advice on a vendor relationship that has come up for decision (entry, "Starts when") | Purchasing & outside services (Product Team). The only row to a Product Team, "sourcing and vendor advice", is one-way, out to the team, and names Sourcing & purchasing advice (Open question 3) | no | always |
 | The vendor relationship and what brings it up | Which vendor relationship it is, and whether its term, a renewal date or the team's changed need brings it up for decision (specification, Background) | Purchasing & outside services (Product Team); the Team purchasing coordinator | no. Whether a vendor can be one person is not recorded (Open question 9) | always |
+| The notice date | The date by which the team must give notice under the vendor contract, as the team states it (decisions-steward-survey.md, Procurement Advisory 3) | Purchasing & outside services (Product Team) | no | conditional: when the relationship has a notice date |
 | Performance, spend and contract terms of the relationship | What the team holds about how the vendor has performed, what has been spent and what the contract's terms are (graph, mode reason: "terms, spend and options") | Open: the team states them itself; no context-map row carries them to Vendor management advice (Open question 2) | no (subject to Open question 9) | Open |
 | Alternative sources | A comparison with alternative sources at renewal (graph, Sourcing advisor's contribution) | Sourcing & purchasing advice (same domain) | no | Open: when alternatives were reviewed |
 | The vendor's standing against current security requirements | The result of a re-check of the vendor (graph, Vendor security liaison's contribution) | Vendor management advice (`bss:capability/vendor-security-requirements-guidance`) | no | Open (Open question 5) |
@@ -42,6 +44,7 @@ Promises a team that asks for it advice on whether and how to renew, renegotiate
 | The proposed advice | Advice prepared and awaiting approval | Vendor relationship advisor | no (subject to Open question 9) |
 | The approved advice | Advice on whether and how to renew, renegotiate or end the vendor relationship; advice the team may follow or not | Purchasing & outside services (Product Team) | no (subject to Open question 9) |
 | The record of the approval | That the Vendor relationship advisor approved, or did not accept, the advice | Vendor management advice | no |
+| Advice-not-ready warning | Before the notice date passes, that the advice is not ready; it carries no unapproved advice (Procurement Advisory 3) | Purchasing & outside services (Product Team) | no |
 | Record of the advice | Open (entry, open question 10) | Open | Open |
 
 ## Preconditions

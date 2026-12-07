@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
 ---
 
 # Innovation capture: capability contract
@@ -31,6 +32,8 @@ Promises the rest of Local innovation that a discovery made in the team is held 
 | Discoveries | Something new discovered while the team builds its product | Product engineering (context-map row "discoveries"; Product Development, a different domain; no cross-domain contract yet) | Open: whether the discovering member is named (open question 2) | always, unless a member records the innovation |
 | What a member noticed | An innovation a member noticed that was not logged from the team's work | A member (graph secondary mode: "members add what only they notice"); the Innovation liaison or the Product engineer as candidate roles | Open, as above | when a member records it |
 | The review afterwards | Whether the Innovation liaison finds the record to be an innovation, recorded rightly | Innovation liaison (candidate role) | no | after the record is made. Open: what follows when it is found wrong (open question 1) |
+| That the product is being retired | The Management Team's retirement decision, which calls for the harvest | Product succession & continuity (`pt:capability/product-retirement-execution`; Product Evolution 10) | no | at a retirement |
+| The reusable knowledge | At a retirement: the product's ontology and the team's lessons | The team's product ontology (Product Ontology domain) and the team's members | no, as *Proposed* | at a retirement |
 
 ## Outputs
 

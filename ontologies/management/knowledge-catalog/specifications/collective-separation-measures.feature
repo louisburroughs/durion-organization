@@ -61,8 +61,13 @@ Feature: Collective separation measures
     Then each termination is decided as a termination decision of the Management Team
     And no team decides that a member's employment ends
 
-  Scenario: Final pay and benefits for the people affected are settled in Payroll & benefits
+  Scenario: The measure hands nobody to Payroll & benefits
     Given the people affected by a collective measure are being separated
     When their final pay and benefits are due
-    Then the settlement is passed to Payroll & benefits
-    And the measure itself pays nothing
+    Then offboarding hands each person's final pay to Payroll & benefits
+    And the measure itself pays nothing and hands nobody to Payroll & benefits
+
+  Scenario: Everyone the measure separates is offered outplacement
+    Given a person is separated in a collective measure
+    When the person's separation is carried out
+    Then the person is offered outplacement support

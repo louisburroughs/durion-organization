@@ -17,6 +17,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 5)
 ---
 
 # AI agent standards proposal: capability contract
@@ -27,9 +29,8 @@ Promises the Management Team's Standards subdomain that every set of proposed AI
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Agent framework and tooling knowledge | What the evaluated frameworks and tooling show about agent behaviour and checks | Automation & agent tooling (graph edge). Open: no context-map row (entry, open question 2) | no | Open |
-| Agent methods | The methods the requirements build on | Domain agent methods (graph edge). Open: no context-map row (entry, open question 2) | no | Open |
-| A draft from Agent requirements drafting | Drafted requirements for agent behaviour, autonomy and checks | Open: hand-off not stated (entry, open question 1) | no | Open |
+| Agent methods | The methods the requirements build on | Domain agent methods (graph edge). Open: whether it reaches this capability or only the drafting (entry, open question 2) | no | Open |
+| The finished draft from Agent requirements drafting | Drafted requirements for agent behaviour, autonomy and checks, with the framework and tooling knowledge they rest on | Automation & agent tooling (`tech:capability/agent-requirements-drafting`; steward survey, Architecture & Standards 4 and AI & Agent Engineering 5). No context-map row yet | no | always |
 | Security and privacy policies built into the draft | The policies the requirements must meet | Technical standards (`tech:capability/security-policy-incorporation`) | no | when a policy applies |
 | The approved AI standards in force | The requirements and version in force | Standards (`mgmt:capability/standards-publication-and-versioning`) | no | for a revision |
 | The Standards proposer's decision | Approval of the draft as the Technical Team's proposal, or a decline | Standards proposer (`tech:role/standards-proposer`) | no | always, before anything is submitted |
@@ -39,7 +40,7 @@ Promises the Management Team's Standards subdomain that every set of proposed AI
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Drafted AI agent requirements | Requirements drafted with AI help, awaiting the Standards proposer | Standards proposer | no |
+| Handed-over AI agent requirements | The finished draft, readied with AI help, awaiting the Standards proposer | Standards proposer | no |
 | Proposed AI agent requirements | The Technical Team's proposal, as the Standards proposer approved it | Standards (`tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements`) | no |
 | The proposal with Standards' decision | A submitted proposal and the decision returned on it | Technical standards (Standards proposer; Agent tooling engineer) | no |
 

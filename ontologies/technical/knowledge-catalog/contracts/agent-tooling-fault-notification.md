@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Agent tooling fault notification: capability contract
@@ -34,7 +35,7 @@ Promises the teams that adopted an agent framework, automation tool or model int
 | --- | --- | --- | --- | --- |
 | The suspected fault | Which recommended agent tooling (framework, automation tool or model integration) and which version, what is wrong with it and what shows it; in this journey, the analysis of a Product Team's post-incident findings (stage 3) | Automation & agent tooling, same subdomain (Agent evaluation tooling, Model integration); Domain agent methods, same domain (Agent-led domain research). Open: the findings themselves come from a Product Team's SRE on no context-map row (entry, open question 1) | no | always |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing the corrected version | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build the corrected version |
-| Incident data to reproduce the fault | Data from the incident used to reproduce the fault in a sandbox | Open: which data may enter a sandbox is not stated (sandbox policy, Not settled; entry, open question 9) | Open | Open |
+| Incident data to reproduce the fault | Data from the incident used to reproduce the fault in a sandbox | No customer or personal data unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12). Open: what that policy allows is not recorded (entry, open question 9) | Open | Open |
 | The adopting teams | Which teams the register shows as having adopted the tooling | Reusable frameworks & components (register contract, Outputs, "The adopting teams of an item"). Every released version of agent tooling is in the register (decisions-steward-survey, AI & Agent Engineering 1). Open: no context-map row between the domains yet (entry, open question 4) | no | to send |
 | The decision on the draft | The Agent tooling engineer's confirmation of the fault and approval of the warning and corrected version, or the decline | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before anything is sent |
 

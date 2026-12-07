@@ -7,7 +7,9 @@
 #          "Procurement" and "Funding"; Decisions from review, "Who buys, and who advises?"),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/contract-renewal-renegotiation-termination, stage 2;
 #          bss:journey/vendor-renewal-or-exit-advice),
-#          bss:catalog/contract/contract-obligation-advice (guarantee 2), pt:catalog/contract/team-vendor-management (guarantee 4)
+#          bss:catalog/contract/contract-obligation-advice (guarantee 2), pt:catalog/contract/team-vendor-management (guarantee 4),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
+# How long before the notice date the warning is given is not recorded; the last scenario does not state it.
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/legal-advice-from-third-party-expert-service
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
 # The approval in the second scenario rests on the candidate mode in the graph (AI-led and human-approved), not on a decision.
@@ -52,3 +54,11 @@ Feature: Renewal and exit advice
     When renewal and exit advice is prepared for the team
     Then the advice gives no reading of the contract of its own
     And what the contract obliges is advised in Contract support, as contract obligation advice
+
+  Scenario: The team is warned before its notice date that the advice is not ready
+    Given the team has stated the notice date of the vendor relationship
+    And the advice has not been approved by the Vendor relationship advisor
+    When the notice date is near and has not yet passed
+    Then the team is warned that the renewal and exit advice is not ready
+    And no unapproved advice is released to the team
+    And whether to renew, renegotiate or end, and whether to give notice, stay the team's decision

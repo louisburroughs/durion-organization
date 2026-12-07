@@ -8,6 +8,8 @@ contract_kind: capability
 capability: mgmt:capability/corporate-continuity-planning
 graph_nodes: [mgmt:capability/corporate-continuity-planning]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
   - mgmt:catalog/capability/corporate-continuity-planning
   - mgmt:catalog/specification/corporate-continuity-planning
   - mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
@@ -60,6 +62,7 @@ Promises the corporation that its own continuity plan for loss of people, fundin
 5. No company-wide view of key-person dependency is held in the plan ("The corporate plan does not take over a team's key-person dependency"; `pt:catalog/policy/team-manages-its-own-key-person-dependency`, point 2).
 6. Preparing or approving the plan declares no emergency; declaring sits in emergency declaration and coordination (graph: separate capability; entry, Where it sits). No scenario: an ordering fact, not a behaviour.
 7. Nothing is invented where the plan's content, its review interval or its approver is not recorded: the work stops on the open question (entry, open questions 1 and 2).
+8. Continuity input names responsibilities only, never a person; a team's continuity input and its residual key-person dependency reach the plan only in that team's approved risk report for the cycle, through the enterprise risk register (steward survey Risk & Compliance 5 and 7). No scenario yet.
 
 ## Error behaviour
 
@@ -107,4 +110,5 @@ Edges to other capabilities of *Exiting or replacing a critical vendor* (`mgmt:j
 3. Supplier risk, backup and recovery requirements, emergency access and a Product Team's recovery results reach Enterprise risk over no context-map row (entry, open question 3). Until they do, the supplier risk edge stays `precedes`.
 4. Whether and how the approved plan reaches the other teams and Brand & corporate communications (entry, open questions 4 and 5).
 5. What the continuity step adds to stage 2 of the supplier-exit journey: a revision of the plan for each vendor, or a check only (entry, open question 6).
-6. Whether key-person facts name people (entry, open question 7).
+6. *Decided 7 December 2026 (steward survey Risk & Compliance 7):* key-person facts and other continuity input name responsibilities only (guarantee 8). The refusal of an input that names a person has no error code yet (steward-survey knock-on notes).
+7. *Decided in part (steward survey Risk & Compliance 5):* a team's continuity input travels in its approved risk report over a row from its Team Management to Enterprise risk; the row is not yet in the context maps, so `mgmt.undecided.continuity-input-link-not-agreed` still applies until it is.
