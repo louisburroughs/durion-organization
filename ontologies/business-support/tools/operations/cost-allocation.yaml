@@ -26,51 +26,40 @@ operations:
     purpose: "Apply the agreed cost allocation method to the costs handed over and hold the allocated costs for each product."
     kind: command
     when_to_use: >-
-      Use it when shared and direct costs are to be assigned to products and the cost
-      allocation method has been agreed. The method is applied as it stands, with no
-      judgement on the case, so every product's costs are assigned the same way.
+      Use it when shared and direct costs in the books for a closed period are to be assigned
+      to products. The method is applied as it stands, with no judgement on the case, so every
+      product's costs are assigned the same way. Until a method is agreed, the interim method
+      is applied, stated in the allocation, and the allocation is labelled provisional.
     when_not_to_use: >-
       Do not use it to revise the method; that is the journey for establishing and revising
       the cost allocation method. It never changes the books, sets a pay rate, or approves or
-      refuses a team's budget. Where the method is not agreed, the cost is a planned cost
-      that is not in the books, or the period is not closed, stop and raise the question.
+      refuses a team's budget. Never use it on a planned cost, a planned pay adjustment
+      included: that goes to Pricing, budgeting & expense advisory. Never use it on a period
+      that is not closed.
     inputs:
-      - fact: "Cost allocation method"
+      - fact: "Cost allocation method, or until it is agreed the interim method"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "Its content is not defined and who agrees it is not decided (contract open question 2)."
-      - fact: "The costs to be assigned"
+        note: "Its agreed content is not defined and who agrees it is not decided (contract open question 2); until then the interim method is stated (survey decision, Financial Advisory 2)."
+      - fact: "The costs to be assigned, as the books record them for a closed period"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
-        required: conditional
-        note: "For costs in the books. Whether what is handed over shows one person's pay is not recorded (contract open question 4); if it does, this flag changes."
-      - fact: "The cost of the proposed yearly inflation adjustment"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "A planned cost; whether the method applies to it and where it comes from are not decided (contract open question 1)."
+        required: always
+        note: "Costs in the books only (survey decision, Financial Advisory 1). Whether what is handed over shows one person's pay is not recorded (contract open question 4); if it does, this flag changes."
       - fact: "Reporting standards"
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
-        required: open
-        note: "No content yet (contract open question 6)."
-      - fact: "The period the costs belong to"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Whether costs of a period that is not closed may be allocated is not recorded."
+        required: conditional
+        note: "When agreed; until then the interim method applies (survey decision, Financial Advisory 2)."
     outputs:
-      - fact: "Allocated costs"
+      - fact: "Allocated costs, labelled provisional while the interim method is used"
         to: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
-      - "bss.undecided.cost-allocation-method-not-defined"
       - "bss.not-ready.team-books-and-actuals-not-received"
-      - "bss.undecided.cost-allocation-of-planned-cost"
-      - "bss.undecided.cost-allocation-from-open-period"
     permission: "bss:permission/cost-allocation/record-cost-allocation"
     callers:
       roles:
@@ -78,7 +67,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 2: no cost allocation method is agreed, and whether the method applies to the planned cost of the yearly adjustment is not decided, so the rule the mode rests on cannot be configured yet."
+    open_note: "Planned costs and open periods are settled (not allocated) and an interim method may be used (survey decisions, Financial Advisory 1 and 2). Still open: the content of the interim and agreed methods, who agrees the method (contract open question 2), and the new error codes for a planned cost and an open period (proposed bss.declined.planned-cost-not-allocated and bss.not-ready.period-not-closed), which must be defined before they can be listed here."
 
   - id: "bss:operation/cost-allocation/read-cost-allocation"
     purpose: "Read the costs allocated to each product."
@@ -117,12 +106,12 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Who may read allocated costs outside Financial Advisory, the Treasurer in the yearly pay adjustment included, is not decided (contract open question 5)."
+    open_note: "Who may read allocated costs outside Financial Advisory is not decided (contract open question 5). The Treasurer in the yearly pay adjustment no longer reads them there: the adjustment is costed in Pricing, budgeting & expense advisory (survey decision, Financial Advisory 1)."
 
 events: []
 
 open_questions:
-  - "No event is written: allocated costs pass inside the Financial Advisory domain, and no context-map row or cross-domain contract carries the proposed adjustment's cost in or an allocation out to a Management subdomain (contract open question 1)."
-  - "Nothing can be configured until the cost allocation method has content and it is decided who agrees it (contract open question 2)."
+  - "No event is written: allocated costs pass inside the Financial Advisory domain. The yearly adjustment's cost does not come here (survey decision, Financial Advisory 1)."
+  - "The interim method can be configured once it is written down; the agreed method waits on its content and on who agrees it (contract open question 2)."
   - "No operation revises the method: the revision is the journey bss:journey/cost-allocation-method-upkeep, where the capability's secondary mode (AI-assisted) applies; it is outside this design."
   - "Other journeys use this capability (period close, payroll run, product P&L explanation, expense advice); those uses are outside this design."

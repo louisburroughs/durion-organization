@@ -73,25 +73,24 @@ operations:
         from: "mgmt:subdomain/standards"
         personal_data: false
         required: always
-      - fact: "Technical judgement"
-        from: "mgmt:role/chief-technology-officer"
+      - fact: "The published security policies and obligations"
+        from: "bss:subdomain/security-policy-risk"
         personal_data: false
-        required: open
-        note: "Whether it is required for every guideline is open."
+        required: always
+        note: "With Compliance's obligations; the check is required before the decision (Shared Operations 2)."
       - fact: "Product Teams' views"
-        from: "open"
+        from: "tech:subdomain/ontology-engineering-methods"
         personal_data: false
-        required: open
-        note: "How Product Teams' ontology stewards are heard is open (contract open question 1)."
+        required: conditional
+        note: "As the Technical Team's proposal records them; no separate consultation (Shared Operations 2)."
     outputs:
       - fact: "The guideline decision"
         to: "mgmt:role/standards-steward"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 5]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 5, 7]
     errors:
       - "mgmt.not-ready.guideline-review-not-done"
-      - "mgmt.undecided.guideline-product-team-hearing"
     permission: "mgmt:permission/product-ontology-guideline-approval/propose-guideline-decision"
     callers:
       roles:
@@ -103,9 +102,9 @@ operations:
       required: true
       approver_role: "mgmt:role/standards-steward"
       moment: before_effect
-      what_is_approved: "That the recommended decision goes forward to the Standards steward's own decision."
-    open: true
-    open_note: "Hearing the Product Teams and the CTO's part are open (contract open questions 1 and 5)."
+      what_is_approved: "That the recommended decision goes forward to the Management Team's consensus decision."
+    open: false
+    open_note: "Settled by Shared Operations 1 and 2: Product Teams are heard through the Technical Team's proposal, the check against security policies and obligations is required, and the CTO's agreement is a condition of approval."
 
   - id: "mgmt:operation/product-ontology-guideline-approval/approve-guideline"
     purpose: "Approve a proposed guideline as a standard every product ontology follows, and pass it to publication."

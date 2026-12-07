@@ -185,47 +185,7 @@ operations:
       moment: before_effect
       what_is_approved: "The change to the view, before it stands or is passed on."
     open: true
-    open_note: "No context-map row carries a changed obligation to Security policy & risk, Marketing methods & training, Records management & retention or Standards (contract open question 2); only the three destinations listed are designed."
-
-  - id: "bss:operation/legal-obligation-tracking/read-obligation-view"
-    purpose: "Read the current, approved view of the legal obligations that bind Durion."
-    kind: query
-    when_to_use: >-
-      Use it when a role that relies on the view needs the approved obligations and the
-      jurisdiction of each, for example when collecting changes for a review of contract
-      templates.
-    when_not_to_use: >-
-      It never returns a change the Regulatory advisor has not approved, and it is not the
-      obligations register: read the published register from Compliance for what every
-      domain must use.
-    inputs:
-      - fact: "The jurisdictions involved"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "The states and provinces involved are not listed."
-    outputs:
-      - fact: "The current view"
-        to: "bss:role/regulatory-advisor"
-        personal_data: false
-    preconditions: [3]
-    guarantees: [1, 2, 4]
-    errors:
-      - "bss.not-ready.obligation-view-change-not-approved"
-      - "mgmt.undecided.register-and-advisory-view-differ"
-    permission: "bss:permission/legal-obligation-tracking/read-obligation-view"
-    callers:
-      roles:
-        - "bss:role/regulatory-advisor"
-        - "bss:role/contract-counsel"
-        - "bss:role/privacy-officer"
-        - "bss:role/records-manager"
-        - "bss:role/security-risk-architect"
-        - "mgmt:role/compliance-officer"
-      ai_agent: with_person
-      on_behalf_of: required
-    open: true
-    open_note: "Who may read the view beyond the roles the journeys name is open, as is what the view is beside the register (contract open question 1)."
+    open_note: "No context-map row carries a changed obligation to Security policy & risk, Marketing methods & training, Records management & retention or Standards (contract open question 2). After Legal 14 those domains read Compliance's register; whether any direct hand-over is still needed is open."
 
 events:
   - id: "bss:event/legal-obligation-tracking/new-or-changed-obligation"
@@ -235,17 +195,10 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations"
     counterpart: "mgmt:subdomain/compliance"
     operation: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
-  - id: "bss:event/legal-obligation-tracking/legal-requirements-for-privacy"
-    direction: emits
-    fact: "The legal requirements of privacy law and the jurisdiction of each"
-    personal_data: false
-    cross_domain_contract: "bss:catalog/contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements"
-    counterpart: "bss:subdomain/privacy-data-protection"
-    operation: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
 
 open_questions:
-  - "What the view is beside the obligations register, and which is the source when they differ (contract open question 1); the operations hold only for a view that publishes and changes nothing in the register."
+  - "Decided 7 December 2026 (Legal 14): Compliance's obligations register is the single source. The operation that read a view kept here was removed, and so was the event that sent legal requirements for privacy straight to Privacy & data protection, which now reads the register. The operation ids that still say 'view' are listed for renaming in the survey knock-on notes (bss-legal)."
   - "No context-map row carries a changed obligation to Security policy & risk, Marketing methods & training, Records management & retention or Standards, so no event is defined for them."
   - "The regulatory terms pass to Contract support inside the Legal domain (shared model), so no event is defined for them."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
-  - "How a change in the law comes to be known is open; no operation watches for changes."
+  - "Watching the law sits here (Legal 14), but which sources are watched and how often is open; no operation watches for changes."

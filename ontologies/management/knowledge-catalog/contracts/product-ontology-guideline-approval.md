@@ -97,8 +97,8 @@ No catalog rule yet. From the Management domain map, Standards row ("Only approv
 
 ## Open questions
 
-1. How the Product Teams' ontology stewards are heard before approval (entry, open question 1).
+1. Decided (Shared Operations 2): Product Teams are heard through the Technical Team's proposal.
 2. How the decision reaches a Decisions from review table, and which (entry, open question 2).
 3. The route of a proposal into Standards, and of the decision back to Knowledge Engineering (entry, open question 3).
 4. Whether rules already tagged Established count as approved, and how a guideline not proposed by the Technical Team is decided (entry, open questions 4 and 5).
-5. Whether consistency checks must pass, and the CTO's judgement be given, before Standards decides (entry, open questions 6 and 7).
+5. Whether consistency checks must pass before Standards decides (entry, open question 7). The CTO's agreement is required (Shared Operations 1).

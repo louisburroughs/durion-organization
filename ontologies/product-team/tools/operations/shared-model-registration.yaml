@@ -161,7 +161,6 @@ operations:
     errors:
       - "pt.not-permitted.model-not-built-by-team"
       - "pt.not-ready.offered-model-not-in-approved-catalog"
-      - "pt.undecided.shared-model-contribution-ip-step"
       - "pt.undecided.shared-model-registrability-not-defined"
     permission: "pt:permission/shared-model-registration/propose-model-offer"
     callers:
@@ -176,7 +175,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the model is offered to the registry with this team as its governing team."
     open: true
-    open_note: "Whether an IP step is needed and what makes a model registrable are not decided (contract open questions 1 and 3)."
+    open_note: "Offers wait for approved meaning (Product Ontology 2) and reuse inside Durion is authorized by the governing team (Product Ontology 15). Still open: what makes a model registrable (contract open question 3)."
 
   - id: "pt:operation/shared-model-registration/approve-model-offer"
     purpose: "Approve the offer of a model the team built, so it is handed to the Technical Team's registry with the team as its governing team."

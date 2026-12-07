@@ -93,9 +93,9 @@ It promises nothing about how often reviews are held or which data may be used (
 | A review is asked to agree terms, renew, expand, grant a credit or refund, or change a subscription | `pt.not-permitted.account-review-agrees-no-terms` | Nothing is agreed, granted or changed (guarantee 4) | Takes it to Renewal management, Account expansion, Service credit and refund decisions or Sales & customer contracts |
 | What a contract obliges is looked for and the register holds no entry | `pt.not-found.customer-contract-not-in-register` | Nothing is assumed about the terms | Has the register brought up to date in Sales & customer contracts |
 | A review, its outcome or a diagnosed cause is looked for and none is recorded | `pt.not-found.account-review-not-found` | Nothing is returned | Checks whether the review or diagnosis was held |
-| The customer declines to take part in a review or diagnosis | `pt.declined.customer-declined-account-review` | Nothing is recorded as an outcome or cause. Open: what else follows | Open (open question 3) |
+| The customer declines to take part in a review or diagnosis | `pt.declined.customer-declined-account-review` | Nothing is recorded as an outcome or cause; the decline is recorded with its reasons and the team is told (guarantee 7) | The team decides whether to accept the risk, which is then recorded here with its reasons |
+| A support case is to be opened for the customer and the customer has not agreed (precondition 5) | pt.not-ready.customer-agreement-to-support-case-missing (proposed; not yet in errors.md) | No support case is opened for the customer (guarantee 8) | Asks the customer, or waits for it to raise a request itself |
 | It must be said when a review falls due, or who may request one | `pt.undecided.account-review-frequency` | No review is scheduled on an assumed period | Stops and raises the open question (open question 1) |
-| Recovery actions for an at-risk account are to be agreed and no capability is recorded for them | `pt.undecided.at-risk-recovery-plan` | No recovery plan is recorded here on an assumption | Stops and raises the open question (open question 2) |
 | Usage or customer analysis, or what a contract obliges, is to come from another domain and no context-map row carries it | `pt.undecided.account-review-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (open question 4) |
 | It must be known which data may be used to prepare a review | `pt.undecided.customer-data-use-in-analysis` | Nothing that names a person is used on an assumed rule | Stops and raises the open question (open question 5) |
 | A recorded outcome, cause or signal would name a person | `pt.undecided.customer-feedback-personal-data` | Nothing that names a person is passed on | Stops and raises the open question (open question 5) |
@@ -112,13 +112,13 @@ Edges within `pt:journey/at-risk-account-recovery` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Account health monitoring (`pt:capability/account-health-monitoring`) | precedes | Customer account reviews | Stage 1 before stage 2: the flag comes before the diagnosis. Not `requires`: the journey also comes from the review cycle, so the risk may be seen in a review, not only from a flag |
+| Account health monitoring (`pt:capability/account-health-monitoring`) | precedes | Customer account reviews | Stage 1 before stage 2: the flag comes before the diagnosis. Not `requires`: a risk seen in a review counts as a flag too (steward survey, Customer Experience 4) |
 | Customer analysis (`pt:capability/customer-analysis`) | precedes | Customer account reviews | Stage 1 before stage 2. Mere order: no context-map row brings customer findings to this subdomain |
-| Customer account reviews | precedes | Customer training delivery (`pt:capability/customer-training-delivery`) | Stage 2 before stage 3. Not `requires`: no recovery plan capability is named (journey gap), so no precondition there is recorded as resting on the diagnosed cause |
-| Customer account reviews | precedes | Support request handling (`pt:capability/support-request-handling`) | Stage 2 before stage 3; same reason |
+| Customer account reviews | precedes | Customer training delivery (`pt:capability/customer-training-delivery`) | Recovery actions are agreed here as review follow-ups (Customer Experience 3) and may call for training. Not `requires`: training also starts from other journeys |
+| Customer account reviews | triggers | Support request handling (`pt:capability/support-request-handling`) | Customer success & accounts may open a support case for the customer, with its agreement, marked as raised by it (Customer Experience 4) |
 | Customer account reviews | precedes | Feedback collection and consolidation (`pt:capability/feedback-collection-and-consolidation`) | Stage 2 before stage 5: the diagnosed cause is passed as a customer signal (that contract, input "The cause of an at-risk account"). Not `requires`: that contract's precondition is met by any source the context map carries |
 
-Not reported: an edge to Account health monitoring at stage 4 (check of the result): it would reverse the stage-1 edge, and whether the check reads the diagnosed cause is not recorded.
+Not reported: an edge to Account health monitoring at stage 4 (check of the result). The check of the result is made in the next review here (Customer Experience 3), not in Account health monitoring, which records health and judges nothing.
 
 ## Links
 

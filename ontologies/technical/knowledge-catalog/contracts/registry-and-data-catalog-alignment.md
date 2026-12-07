@@ -35,6 +35,7 @@ Promises the Semantic registry curator and Business Support's Data steward that 
 | The registry's knowledge format | The format registry entries are written in | Ontology engineering methods (Ontology methodologist's contribution) and the specification bodies (row "knowledge formats", through an anti-corruption layer). Open: not recorded (open question 2) | no | open |
 | The data catalog format | The format catalog entries are written in | Data governance & stewardship, Business Support. Open: not recorded (`bss.undecided.data-catalog-format`; open question 2) | no | open |
 | The curator's approval or decline | Whether a proposed alignment of the registry goes ahead | Semantic registry curator | no | for each proposed alignment |
+| That a data asset was retired | That an asset the data catalog recorded has been retired | Data governance & stewardship, Business Support (row "data catalog, stewardship"; `bss:journey/business-data-asset-onboarding`, stage 7) | no | when an asset is retired; it triggers a comparison (Knowledge Engineering 5) |
 
 ## Outputs
 
@@ -43,7 +44,7 @@ Promises the Semantic registry curator and Business Support's Data steward that 
 | The comparison | Where the registry entry and the data catalog entry agree, and every difference | Semantic registry curator; Data steward (Business Support; row "data catalog, stewardship", no cross-domain contract yet, open question 5) | no |
 | A proposed alignment | A change to the registry entry that would bring it in step with the data catalog; it changes nothing until approved | Semantic registry curator | no |
 | The aligned registry entry | The registry entry after an approved alignment, with the approval recorded | Shared semantic model registry | no |
-| A listed difference | A difference not settled here: on the catalog side, needing the model changed, or with no decided side to change | Semantic registry curator; Data steward; the model's governing team where the model is concerned | no |
+| A listed difference | A difference not settled here: on the catalog side, or needing the model changed | Semantic registry curator; Data steward; and, always, the model's governing team, which is told (Knowledge Engineering 5) | no |
 
 ## Preconditions
 
@@ -59,7 +60,8 @@ Promises the Semantic registry curator and Business Support's Data steward that 
 3. A declined alignment does not stand, and its difference stays listed (scenario "A declined alignment does not stand").
 4. Alignment makes and changes no data catalog entry; a difference on the catalog side is listed for the Data steward (scenario "Alignment makes and changes no data catalog entry"; context-map design rules).
 5. Alignment never changes a registered model's meaning; a difference that would need it is listed with the governing team named (scenario "Alignment never changes the meaning of a registered model"; `tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them`, point 1).
-6. Where it is not decided which side changes, nothing is changed on either side to settle the difference (entry, Exceptions; gap, `tech:journey/registry-data-catalog-alignment`, stage 3). No scenario: the outcome after a decision is open (open question 1).
+6. Neither the registry nor the data catalog changes the other automatically: a comparison lists the difference and the model's governing team is told ("A difference changes neither side automatically and the governing team is told"; Knowledge Engineering 5).
+7. A data asset's retirement in the data catalog triggers a comparison for the models registered for it ("A data asset's retirement triggers a comparison"; Knowledge Engineering 5).
 
 ## Error behaviour
 
@@ -74,8 +76,7 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | A proposed alignment is relied on before the curator has approved it | `tech.not-ready.registry-alignment-not-approved` (new) | The registry entry is unchanged (guarantee 2) | Puts it to the Semantic registry curator |
 | The curator declines a proposed alignment | `tech.declined.registry-alignment-not-accepted` (new) | The registry entry is unchanged; the difference stays listed (guarantee 3) | Changes the proposal, or leaves the difference listed |
 | An approval or decline names a proposed alignment that does not exist | `tech.not-found.registry-alignment-proposal-not-found` (new) | Nothing is changed | Checks which proposal is meant |
-| A difference must be settled and no rule says which side changes | `tech.undecided.registry-catalog-difference-resolution` (new) | Nothing on either side is changed to settle it (guarantee 6) | Stop and raise the open question (open question 1) |
-| Alignment is asked to make or change a data catalog entry, change a registered model's meaning, or set an asset's owner, steward or classification | `tech.declined.outside-registry-and-data-catalog-alignment` (new) | Nothing of that is done (guarantees 4 and 5) | Takes it to Data catalog maintenance, the model's governing team, Business data ownership assignment or Data classification (Business Support), as the case may be |
+| Alignment is asked to make or change a data catalog entry, change a registered model's meaning, change either side automatically to settle a difference, or set an asset's owner, steward or classification | `tech.declined.outside-registry-and-data-catalog-alignment` (new) | Nothing of that is done (guarantees 4 to 6) | Takes it to Data catalog maintenance, the model's governing team, Business data ownership assignment or Data classification (Business Support), as the case may be |
 
 ## Rules enforced
 

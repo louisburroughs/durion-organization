@@ -7,13 +7,14 @@
 #          and "Buying services from outside"; Decisions from review, "Who buys, and who advises?"),
 #          ontologies/business-support/domain-models/context-map.md (design principles 1 and 2; rows "partner requirements",
 #          "team budgets" and "sourcing and vendor advice"),
-#          bss:catalog/contract/recruiting-partner-search (guarantee 2)
+#          bss:catalog/contract/recruiting-partner-search (guarantee 2),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4 and 10; People Enablement 11)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario covers which sourcing routes exist, how the vendors held in the Management Team's Procurement become
-# known, whether a team must use such a vendor, a need that is a technical component, a team that is not a Product
-# Team, a route that depends on an outside-buying limit (no limit has a value), when a person joins for an unusual
-# or large purchase, or the review after the advice is handed over: each is an open question in the capability entry.
+# No scenario covers the full list of sourcing routes, how the vendors held in the Management Team's Procurement become
+# known, what counts as "used across teams", a team that is not a Product Team, a route that depends on an
+# outside-buying limit (no limit has a value), when a person joins for an unusual or large purchase, or the review
+# after the advice is handed over: each is an open question in the capability entry.
 Feature: Sourcing options advice
   Helps a Product Team work out what to buy and which sourcing routes are open to it.
   The team decides and places its own order; the advice never becomes approval.

@@ -43,7 +43,7 @@ Candidate, from the graph: mode **deterministic**, with **AI-led and human-appro
 
 ## Starts when
 
-- In `tech:journey/mcp-specification-change-uptake`, stage 3, "Update and validation of the generators", after MCP specification tracking has assessed the change's effect on the generators (stage 2), alongside MCP tool catalog generation, which updates the reference generators. Which generators in other languages are validated again after a specification change is Open (Open questions 2).
+- In `tech:journey/mcp-specification-change-uptake`, stage 3, "Update and validation of the generators", after MCP specification tracking has assessed the change's effect on the generators (stage 2), alongside MCP tool catalog generation, which updates the reference generators. After a change to the MCP specification, every MCP generator in another language is marked not yet validated (decisions-steward-survey, AI & Agent Engineering 4) until it is validated again.
 - In `tech:journey/generator-language-validation`, stages 2 and 3: "A Product Team or the Technical Team offers a generator in another language" (trigger), after intake of the generator and its origin (stage 1).
 
 ## Ends when
@@ -58,13 +58,13 @@ Settled by a domain or context map, the graph (candidate), the operating model, 
 - **An AI-written test suite is not used, and an unexplained difference is not settled, without the MCP generator maintainer's approval** (graph mode reason).
 - **A generator not found equivalent is not recorded as equivalent; its differences are reported to its authors** (journey outcome). Through what route is Open (Open questions 4).
 - **Comparisons run only in the Technical Team's tools-development sandboxes** ([policy](../policies/tools-development-sandboxes-are-non-production.md), statement 1: "its sandboxes are the only environments it runs").
+- **Only MCP generators.** It validates only MCP generators written in other languages, not OpenAPI or permissions generation for another technology, which sits with API documentation & contract tooling (decisions-steward-survey, AI & Agent Engineering 4).
+- **A specification change resets the finding.** After a change to the MCP specification, a generator in another language is marked not yet validated (decisions-steward-survey, AI & Agent Engineering 4).
 - **It binds no team.** A finding is advice; only standards approved by the Management Team's Standards subdomain bind (Technical domain map, "Demonstrate, don't police"). The team runs its own generator and owns its catalog (`pt:capability/mcp-catalog-generation`).
 - **Not here:** writing and releasing the reference generators (*MCP tool catalog generation*); tracking the MCP specification (*MCP specification tracking*); recording a recommendation and who adopted it (*Recommendation and adoption register*); telling adopting teams (*Component adoption support*); the licence check of a contributed generator (*Vendor and licence assessment*, with Business Support's open-source licence advice, `tech:journey/generator-language-validation`, stage 4); generating `OpenAPI.yaml` and keeping `permissions.yaml` (API documentation & contract tooling).
 
 Not settled; each is an open question:
 
-- What the generators "for other languages" are (Open questions 1).
-- Whether a finding recorded before a specification change still holds after it (Open questions 2).
 - The reference set of inputs and what counts as equivalent (Open questions 3).
 - The routes for a finding and a difference report (Open questions 4).
 
@@ -94,8 +94,8 @@ None is needed. A comparison reads the descriptions and permission entries in re
 
 ## Open questions
 
-1. **What "generators for other languages" are.** The graph and both journeys mean MCP generators written in another programming language whose catalog is compared with the reference generators'. The operating model and guide 5 (Proposed) speak of other languages producing "equivalent OpenAPI and permission artifacts", with the Technical Team validating "portable generators and mappings". Whether this capability also validates OpenAPI and permissions generation for another technology changes what is compared; the OpenAPI specification generation entry records the same gap ("Which subdomain validates OpenAPI generation for another technology is not recorded"). Needs agreement from `tech-delivery-practices-tooling`.
-2. **A finding after a specification change.** Whether a generator in another language recorded as equivalent before the change keeps its finding, must be validated again against the updated reference generators, or is marked as not yet validated, is not recorded. This decides whether this capability belongs in every pass through stage 3 and what stage 4 tells adopting teams.
+1. **What "generators for other languages" are.** Decided: only MCP generators written in other languages (decisions-steward-survey, AI & Agent Engineering 4). Whether API documentation & contract tooling validates OpenAPI and permissions generation for another technology is that domain's to record (`tech-delivery-practices-tooling`).
+2. **A finding after a specification change.** Decided: the generator is marked not yet validated (decisions-steward-survey, AI & Agent Engineering 4). What stage 4 tells adopting teams about the mark is not recorded.
 3. **The reference inputs and the criterion.** "No agreed reference set of OpenAPI and permissions.yaml inputs to compare generators on is recorded" (gap, `tech:journey/generator-language-validation`, stage 2). What counts as equivalent (the same tools, the same descriptions, the same permission on each tool) is not recorded either.
 4. **Routes outside the domain.** No context-map row carries a finding from MCP tool generation to the Recommendation and adoption register (Architecture & Standards), or a difference report to a generator's authors in a Product Team. Needs agreement from `tech-architecture-standards` and `pt-product-ontology`.
 5. **Whether an equivalent generator goes out on the "MCP generators" row.** The cross-domain contract for that row is written for the reference generators' releases; whether a generator in another language found equivalent is offered on it is not recorded.

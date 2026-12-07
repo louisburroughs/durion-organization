@@ -5,11 +5,14 @@
 # sources: ontologies/management/domain-models/domain-map.md (Enterprise risk; Organizational well-being;
 #          Decisions from review on the customer data loss report and AI agents' risk),
 #          ontologies/management/domain-models/context-map.md (All domains to Risk & Compliance),
-#          ontologies/management/knowledge-graph/graph.yaml
+#          ontologies/management/knowledge-graph/graph.yaml,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
 # rules: none in the catalog; the context-map pattern and the decisions above
 # Not covered, because undecided: the enterprise risk taxonomy itself; what the review afterwards tests and
 # what happens to an entry found wrong; a report over a link no context map records; risk signals passed out
-# to the portfolio review.
+# to the portfolio review; what follows a team's report that does not come in a cycle.
 # See Open questions in capabilities/enterprise-risk-register.md.
 Feature: Enterprise risk register
 
@@ -41,3 +44,32 @@ Feature: Enterprise risk register
     And the team reports the actions it has taken
     When the report is taken into the enterprise risk register
     Then the event and the actions taken are in the register
+
+  Scenario: A first report of customer data loss is recorded before the cause is confirmed and the final report joins it
+    Given a Product Team has just learned that customer data was lost or corrupted
+    And the cause is not yet confirmed
+    When the team sends its first report to Enterprise risk
+    Then the loss is recorded in the register as soon as the report arrives
+    And when the team sends its final report at the end, it is recorded against the same entry
+
+  Scenario: A security cause found later passes the case on and Enterprise risk is still told
+    Given a first report of customer data loss without a security breach is recorded in the register
+    When a security cause is found
+    Then the entry stays in the register
+    And the case passes to the security incident journey
+    And Enterprise risk is still told how the case ends
+
+  Scenario: A team's approved report for the cycle is recorded, including one that says no risk
+    Given a reporting cycle is open
+    And a team has approved its own risk report under its own rules
+    When the team pushes the report from its Team Management
+    Then the report is recorded once for that team and cycle
+    And a report that says "no risk" is recorded as a report, not as a missing one
+    And the team's residual key-person dependency and continuity input are recorded from that report, naming responsibilities only
+
+  Scenario: A group too small to hide a person is recorded only as merged or withheld with its reason
+    Given a contributing subdomain reports a trend about people in aggregate
+    When a group in the trend is too small to hide a person
+    Then the group is recorded only as merged into a larger one, or as withheld
+    And when it is withheld, the reason given to Enterprise risk is recorded
+    And no named health and safety or control-test evidence is recorded in the register

@@ -46,6 +46,10 @@ Promises a team training in how to hire and interview, and the current materials
 2. The selection is made by the team, by consensus; Business Support takes no part in it (scenario "The team selects, Business Support does not").
 3. What the materials say about roles and pay matches the frameworks, and each release is approved (scenario "The materials agree with the Management Team's frameworks").
 4. Screening guides follow the same practices as the materials (scenario "Screening follows the practices teams are trained in").
+5. People-practice training & materials publishes and versions each release itself; Service catalog publication lists the service and changes only if the service changes (scenario "A release is versioned and published by People-practice training & materials"; People Enablement 5).
+6. When an employment obligation a current release rests on changes in Compliance's published register, the release is marked "under revision" and stays available until the revised release is approved; revision starts from the register and does not wait for Legal's explanation (scenario "A changed obligation marks the release under revision and revision does not wait"; People Enablement 3 and 5).
+7. Teams and screeners are told what changed when a revised release is approved (scenario "Teams and screeners are told what changed"; People Enablement 5).
+8. Each release is checked against Privacy & data protection's published requirements at approval; while none is published, revision goes ahead (scenario "A release is checked against the published privacy requirements at approval"; People Enablement 4).
 
 ## Error behaviour
 
@@ -69,6 +73,9 @@ Promises a team training in how to hire and interview, and the current materials
 | `bss:capability/hiring-and-interviewing-training` | requires | `mgmt:capability/role-and-pay-frameworks` | Materials can match the frameworks only once they are published (specification, third scenario) |
 | `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/hiring-and-interviewing-training` | Stage 3 before stage 5; alignment corrects the materials where they differ |
 | `bss:capability/hiring-and-interviewing-training` | precedes | `pt:capability/member-selection-and-hiring` | Same stage; the entry reads the trainer as equipping the team before it interviews. Not `requires`: training is offered, not a condition |
+| `mgmt:capability/obligations-register-publication` | triggers | `bss:capability/hiring-and-interviewing-training` | *Proposed for the graph (People Enablement 3):* a changed obligation in the published register starts a revision. Not yet a graph edge |
+
+The graph's `precedes` edges from `bss:capability/legal-constraint-explanation` and `bss:capability/privacy-requirements-publication` to this capability state an order the decisions of 7 December 2026 remove: Legal's explanation is on request and revision does not wait for it (People Enablement 3), and privacy is checked at approval, with revision going ahead while nothing is published (People Enablement 4). Their removal is listed for the graph.
 
 ## Links
 
@@ -84,3 +91,4 @@ Promises a team training in how to hire and interview, and the current materials
 2. Whether training is required or offered (entry, open question 2). This contract treats it as offered.
 3. What the materials must say about lawful interviewing and selection: outside sources not in the RAG; depends on the US states involved, which are not listed; Canada after (entry, open question 3).
 4. The corporate hiring procedures the training must reflect are not defined (entry, open question 4).
+5. No error code says that a release is under revision when a team picks it up, or that a release was relied on without the privacy check at approval; both are listed for the error vocabulary. No operation yet marks a release "under revision" or sends the notice of what changed (entry, open question 5).

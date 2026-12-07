@@ -11,6 +11,8 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - pt:catalog/contract/opportunity-assessment
   - pt:catalog/contract/proposed-ontology-drafting
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)
 ---
 
 # New product idea referral

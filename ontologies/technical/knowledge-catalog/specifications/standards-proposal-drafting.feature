@@ -7,7 +7,8 @@
 #          exception to one?"), ontologies/technical/domain-models/context-map.md (section 2; Management Team rows
 #          "proposed ⇄ approved standards (Standards)" and "Proposals to retire a standard ..."),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode reason, roles),
-#          mgmt:catalog/contract/standards-publication-and-versioning
+#          mgmt:catalog/contract/standards-publication-and-versioning,
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team; others recorded in domain maps only
 #        (see "Rules it depends on" in the entry)
 # Not covered, because undecided: when a packaged innovation goes forward as a standard proposal (the stage 7
@@ -39,6 +40,13 @@ Feature: Standards proposal drafting
     When Standards has not approved it
     Then it binds no team and stays advice
     And an approved standard it would revise or retire still applies
+
+  Scenario: A product ontology guideline proposal drafted in Knowledge Engineering is submitted through Technical standards
+    Given Knowledge Engineering has drafted a proposed product ontology guideline
+    When the Standards proposer approves it as the Technical Team's proposal
+    Then it is submitted to Standards by Technical standards
+    And Standards decides it in its one approval capability
+    And it is not submitted to Standards by any other route
 
   Scenario: A revision or retirement is proposed only for a published standard
     Given a draft revision or retirement names a standard that is not an approved, published standard

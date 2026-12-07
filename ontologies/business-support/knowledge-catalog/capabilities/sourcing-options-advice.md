@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal other 19)
 ---
 
 # Sourcing options advice
@@ -134,7 +135,7 @@ Nothing in the Business Support or Management RAG covers sourcing or buying an o
 4. **Which teams may ask.** The domain map scopes the advice to Product Teams. Business Support's own buying (`bss:journey/external-coach-engagement`, `bss:journey/external-programme-adoption`), the Technical Team (`tech:journey/build-or-buy-decision`) and the Management Team (`mgmt:journey/spend-overview-cycle`) appear as users. Needs agreement from `mgmt-shared-operations` and `tech-architecture-standards`.
 5. **When a person joins, and the review afterwards.** "Unusual or large purchases" has no definition; no outside-buying limit has a value. What a role reviews after advice has reached the team, and what follows when it finds advice wrong, is not recorded.
 6. **What passes to Vendor management advice, and when.** The row says "vendors chosen"; the graph and `bss:journey/vendor-selection-advice` stage 1 hand over the vendors under consideration, before any choice.
-7. **Who receives the advice in this journey.** The row "sourcing and vendor advice" lands in Purchasing & outside services; the team's request in `bss:journey/recruiting-partner-engagement` comes with a hiring need (Membership coordinator, stage 1), and no context-map row links Recruiting partner sourcing to a Product Team (contract `bss:catalog/contract/recruiting-partner-search`, open question 1). Whether the sourcing advice reaches the team directly, or through Recruiting partner sourcing with the fitting partners, is not recorded. Needs agreement from `bss-people-enablement` and `pt-finance`.
+7. **Settled: who receives the advice in this journey.** The sourcing advice reaches the team through Recruiting partner sourcing, in one hand-back with the fitting partners (People Enablement 11). No context-map row yet links Recruiting partner sourcing to a Product Team (contract `bss:catalog/contract/recruiting-partner-search`, open question 1); that is for `bss-people-enablement`.
 8. **What "partner requirements" are.** The Recruiting partner search contract names them "What the team needs from a partner"; the cross-domain contract for the row is not written (it would be owned in Recruiting partner sourcing). Needs agreement from `bss-people-enablement`.
 9. **Whether "recruiting partners are sourced with the same advice as any other service" becomes a catalog policy**, in which team and of what kind. It is a context-map reason today.
 10. **Whether a need or a sourcing option can name an individual** (an outside provider who is one person). If so, inputs and outputs here are personal data. Not recorded.

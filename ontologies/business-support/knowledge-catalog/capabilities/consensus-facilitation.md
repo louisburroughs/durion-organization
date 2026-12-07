@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/consensus-facilitation]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/invariant/consensus-not-voting, mgmt:catalog/contract/common-consensus-decision-making]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/invariant/consensus-not-voting, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)]
 ---
 
 # Consensus facilitation
@@ -28,13 +28,13 @@ Candidate, from the graph: **AI-assisted**, **in-house**. "A person facilitates 
 
 ## Starts when
 
-A team asks for help reaching consensus on a decision (graph, `bss:journey/consensus-facilitation`, trigger).
+A team asks for help reaching consensus on a decision (graph, `bss:journey/consensus-facilitation`, trigger). Any member may ask alone; the team's agreement is not needed (steward survey, Coaching & Advice 3). The request is the team's own operation, made by a person (AI may only draft it), and it reaches Business Support through Service request intake as a catalog service (steward survey, Coaching & Advice 4).
 
-In `bss:journey/new-team-self-management-start` that is stage 5, "Facilitation of the first consensus decisions": the team is a newly formed Product Team making its first collective decisions. Whether the new team asks, or facilitation is offered to it as part of start-up, is not recorded (open question 2); how Coaching & Advice learns that a team has been formed is not defined (journey map, stage 1, gap).
+In `bss:journey/new-team-self-management-start` that is stage 5, "Facilitation of the first consensus decisions": the team is a newly formed Product Team making its first collective decisions. A new team is offered facilitation at start-up and accepts it by asking (steward survey, Coaching & Advice 4). Facilitation does not wait for the team's first TMLUs (steward survey, Coaching & Advice 5). How Coaching & Advice learns that a team has been formed is not defined (journey map, stage 1, gap).
 
 ## Ends when
 
-The team has made its own consensus decision, or knows it is deadlocked and what steps remain (graph, `bss:journey/consensus-facilitation`, outcome; a candidate). Who says that a facilitation has ended, and what is kept of it, is Open (open question 4). For a new team, the journey has "No criterion for when start-up coaching ends; the team decides" (journey map, stage 6, gap).
+The team has made its own consensus decision, or knows it is deadlocked and what steps remain (graph, `bss:journey/consensus-facilitation`, outcome; a candidate). Business Support reports to the team when its help ends, so that the team's record of the request closes (steward survey, Coaching & Advice 4). Whether the team reached consensus is not noted in Business Support: it is the team's (steward survey, Coaching & Advice 2). What else is kept of a facilitation, and for how long, is Open (open question 4). For a new team, the journey has "No criterion for when start-up coaching ends; the team decides" (journey map, stage 6, gap).
 
 ## Exceptions
 

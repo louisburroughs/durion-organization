@@ -53,6 +53,8 @@ Settled by the repository's own rules (`CLAUDE.md`; repository guidance, not a c
 - A change would put personal data in the repository: it is left out.
 - A product-ontology guideline is to be marked Established: only on a recorded decision. The guidelines are proposed by the Technical Team and approved in Standards.
 
+Settled by a recorded decision (Strategy & Governance 3): the Durion Product Team produces the organization ontology and Governance agrees what becomes authoritative. An editorial or generated change becomes authoritative on the approval of the Governance rules role; a scope or responsibility change needs the Management Team's consensus.
+
 Not settled; each is an open question:
 
 - The repository's checks fail on a change a role holder has approved.
@@ -82,7 +84,7 @@ No external constraint is stated: the RAG holds no outside source that bears on 
 
 ## Open questions
 
-1. Who the role holder is who approves each change. Every entry has `steward: TBD`; the repository's guidance says a draft stands "until the Management Team agrees it" and that the steward approves. Whether that is the Governance rules steward, the Management Team by consensus, or differs by kind of change is not recorded.
+1. Settled on 7 December 2026 (Strategy & Governance 3): it differs by kind of change, as stated under Exceptions. Where the line falls between an editorial change and a scope change in a given case is not recorded.
 2. Whether the repository's rules (`CLAUDE.md`) are to become catalog policies. Until then this capability enforces guidance, not catalog rules.
 3. Where this capability ends and [Operating procedure documentation](operating-procedure-documentation.md) begins. Both name "the operating rules"; in the limits journey both are used in stage 6. *Proposed reading:* documentation writes and publishes one rule's text with its named owner; stewardship keeps the repository as a whole (maps, graphs, catalogs, agents, tooling, the proposed constitution).
 4. The proposed constitution: its content, who ratifies it and whether Delaware (US) law or the corporate documents constrain it are not in the RAG. Nothing is stated here.

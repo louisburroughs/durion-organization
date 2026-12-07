@@ -44,7 +44,7 @@ Promises a member, and Transfer candidate availability, that a member counts as 
 
 ## Preconditions
 
-1. Advancement and transfer criteria have been published (graph description: "against the published criteria"; Advancement criteria definition; specification, Background). Open: no criteria have a catalog entry (entry, open question 1); until criteria are published the capability stops on `tech.not-found.advancement-criteria-not-published`.
+1. Advancement and transfer criteria have been published (graph description: "against the published criteria"; Advancement criteria definition; specification, Background). Open: none are published yet (entry, open question 1); until criteria are published the capability stops on `tech.not-found.advancement-criteria-not-published`.
 2. The Mentor has given evidence of the member's growth through mentoring (graph edge from `tech:role/mentor`; context-map row "readiness"; specification, first and second scenarios).
 3. The person is a member of the Technical Team in development there (graph description: "a member's readiness"; `tech:journey/mentoring-and-skill-growth`, outcome).
 
@@ -55,6 +55,9 @@ Promises a member, and Transfer candidate availability, that a member counts as 
 3. A finding of ready to transfer can be used to make the member available for selection; a finding of not ready cannot ("A member is found ready to transfer"; "A member who does not meet the criteria is not found ready"; `tech:catalog/contract/transfer-candidate-availability`, precondition 1).
 4. A finding decides nothing: the member remains a member of the Technical Team, no transfer and no advancement is decided, and nobody is listed, selected or moved by the review ("Being found ready decides no transfer"; `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`, point 2).
 5. The judgement is made against the published criteria and nothing else (graph description; entry, Exceptions).
+6. A finding of ready stands for a set period and then lapses; a lapsed finding makes nobody a ready member, and a new review is needed ("A finding of ready lapses after the set period"; Talent Development 3).
+7. A finding to advance decides no advancement: the Technical Team decides it by consensus ("Being found ready to advance decides no advancement"; Talent Development 1).
+8. A finding is kept in the Technical Team's own record and is not sent to the Management Team ("A readiness finding stays in the Technical Team"; Talent Development 5).
 
 ## Error behaviour
 
@@ -64,9 +67,10 @@ Promises a member, and Transfer candidate availability, that a member counts as 
 | The Mentor has given no evidence of the member's growth | `tech.not-ready.mentoring-evidence-not-given` | No evidence is assembled and no finding is given | Asks the member's Mentor for the evidence |
 | Assembled evidence is to stand, or be read, as a readiness finding and the Capability assessor has made no judgement | `tech.not-ready.readiness-not-judged-by-assessor` | There is no finding and the member is not a ready member (guarantee 2) | Puts the assembled evidence to the Capability assessor |
 | A readiness finding is asked for and none has been made for the member | `tech.not-found.no-readiness-finding` | Nothing is returned as a finding | Asks for a readiness review |
+| A finding is used, or read as current, after its set period has passed | code to add: tech.not-ready.readiness-finding-lapsed | The member is not a ready member on it (guarantee 6) | Asks for a new readiness review |
 | The review is asked to decide an advancement or a transfer, to list the member for selection, or to select or move the member | `tech.declined.outside-readiness-review` | Nothing changes (guarantee 4) | Goes to Transfer candidate availability for a listing; the receiving team selects |
 | The member disagrees with the finding | `tech.undecided.readiness-finding-disputed` | The finding stands as recorded. Open: what follows | Stops and raises the open question (entry, open question 5) |
-| A review is asked for by someone, or at a time, that no source covers; or the judgement is to be made by more than the Capability assessor | `tech.undecided.readiness-review-conduct-not-defined` | No finding is given on an assumed procedure | Stops and raises the open question (entry, open questions 3 and 4) |
+| A review is asked for by someone, or at a time, that no source covers | `tech.undecided.readiness-review-conduct-not-defined` | No finding is given on an assumed procedure | Stops and raises the open question (entry, open question 4). Who judges is decided: the Capability assessor with the Mentor's input |
 | The member leaves the team, or the member's development ends, before the review ends | `tech.withdrawn.person-left-during-development` (existing code) | Open; no finding is given | Open (`tech:journey/departure-during-development` is a candidate) |
 
 ## Rules enforced

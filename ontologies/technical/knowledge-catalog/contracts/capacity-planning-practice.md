@@ -103,11 +103,11 @@ Not reported: an edge with Reliability monitoring (`pt:capability/reliability-mo
 - Specification: [`../specifications/capacity-planning-practice.feature`](../specifications/capacity-planning-practice.feature)
 - Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
 - Decisions: Technical domain map, purpose and scope decisions "DevOps, CI/CD & reliability" and "Production operations".
-- Cross-domain contracts it relies on: none. The existing [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](reliability-observability-practices-to-sre-observability-practices-tooling.md) carries observability practices; whether it also carries capacity planning practice is open. On the Product Team side: [`capacity-and-cost-planning`](../../../product-team/knowledge-catalog/contracts/capacity-and-cost-planning.md), [`reliability-monitoring`](../../../product-team/knowledge-catalog/contracts/reliability-monitoring.md).
+- Cross-domain contracts it relies on: [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](reliability-observability-practices-to-sre-observability-practices-tooling.md), the row renamed "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1). On the Product Team side: [`capacity-and-cost-planning`](../../../product-team/knowledge-catalog/contracts/capacity-and-cost-planning.md), [`reliability-monitoring`](../../../product-team/knowledge-catalog/contracts/reliability-monitoring.md).
 
 ## Open questions
 
-1. Which row carries the practice to SRE and DevOps; without one, stages 1 and 2 of the journey have no recorded hand-over (entry, open questions 1 and 2; for the steward). Needs agreement from `pt-product-development`.
+1. *Closed* (Delivery Practices & Tooling 1): the row renamed "reliability and observability practices & tooling" carries the practice to SRE and DevOps. Still needs agreement from `pt-product-development`.
 2. The line with Monitoring tooling provision for load and usage metrics (entry, open question 3).
 3. What prompts a practice, and what is checked before approval (entry, open questions 4 and 5).
 4. What a practice may say on the Product Team's undecided points (entry, open question 6).

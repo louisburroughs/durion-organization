@@ -78,7 +78,7 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | The Domain modeler does not approve an offer, adoption or change | `pt.declined.shared-model-proposal-not-approved` (new) | Nothing is offered, adopted or changed | Change the proposal, or leave it |
 | A registered model is asked for and the registry holds none | `pt.not-found.registered-model-not-found` (new) | Nothing is adopted | Check which model is meant, or model it within the product |
 | The team is to change a shared model another team governs | `pt.not-permitted.shared-model-changed-only-by-governing-team` (new) | The model is unchanged (guarantee 6) | Put the change to the governing team |
-| A model is to be offered before its meaning is approved | `pt.not-ready.proposed-entry-not-approved` | Nothing is offered (precondition 2) | Put the meaning for approval first |
+| A model is to be offered before its meaning is approved | `pt.not-ready.offered-model-not-in-approved-catalog` | Nothing is offered (precondition 2) | Put the meaning for approval first |
 | A change to a model the team governs is to be made and no rule says how reusing teams are consulted | `pt.undecided.reusers-consultation-before-change` (new) | The model is unchanged | Stop and raise the open question (open question 2) |
 | Whether a model is registrable must be said and no criteria exist | `pt.undecided.shared-model-registrability-not-defined` (new) | The offer stands as made; nothing is assumed registered | Stop and raise the open question (open question 3) |
 | The Technical Team's generalization would change an offered model's terms | `pt.undecided.shared-model-generalization` (new) | The model is unchanged | Stop and raise the open question (open question 4) |
@@ -117,4 +117,4 @@ The edge `pt:capability/shared-asset-dependency-tracking` requires this capabili
 4. Whether generalization of a model's terms by the Technical Team changes the model (gap on stage 2 of the same journey).
 5. The versioning convention for registered models (gap on stage 2 of `tech:journey/shared-model-version-update`).
 6. Which side owns the cross-domain contract for the two-way row "shared model registry; originating team governs".
-7. Whether, in the build journey, a model may be offered at stage 9, before approval of first meaning at stage 16 (precondition 2).
+7. *Decided* (Product Ontology 2): a model is offered only after its meaning is approved (precondition 2).

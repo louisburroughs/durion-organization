@@ -70,8 +70,7 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- Whether, outside hiring, an outcome the CEO or the CTO decided is carried out without the team's consensus (`mgmt:catalog/contract/own-deadlock-handling`, open question 3).
-- How the members approve their plan.
+- Which matters fall under which subject (strategy and product direction, technical, people and hiring, finance and sales, reserved), so which rule applies to a given outcome (domain map, the decision of 7 December 2026 leaves it unset).
 - How work that carries out an outcome is planned when the work sits in another domain.
 - The planning period and its cadence.
 
@@ -102,9 +101,9 @@ Which member is planned to do which work is a fact about members, held in Projec
 
 ## Open questions
 
-1. **A CEO's or CTO's outcome outside hiring.** The journey carries out "the outcome", whether the team resolved the matter after coaching or the CEO or the CTO decided it. For hiring decisions the outcome is direction; for other matters no source says whether the decision is carried out as it stands or returns to the team (own-deadlock handling, open question 3). How such an outcome is recorded is open too (team decision recording, open question 1).
-2. **How the members approve their plan**: by consensus, or through the accountable role. The approving role here is *Proposed*.
-3. **Work in another domain.** A deadlocked matter may belong to another domain of the Management Team (the journey comes, among others, from Strategy & Governance's corporate strategy cycle). Whether its carrying out is planned here as the team's own work, or handed to that domain, is not recorded, and no context-map row carries it.
+1. *Partly settled (Management domain map, Decisions from review, 7 December 2026; steward survey Team Management 2):* a CEO's answer on strategy and product direction and a CTO's answer on technical matters settle the matter and are carried out as they stand; on people and hiring, finance and sales the answer is direction and the team must reach consensus before work is planned; reserved matters need both. Still open: which matters fall under which subject, and how a settling outcome is recorded (team decision recording, open question 1).
+2. *Settled (steward survey decision, Team Management 3):* the members approve their plan by consensus.
+3. **Work in another domain.** A deadlocked matter may belong to another domain of the Management Team (the journey comes, among others, from Strategy & Governance's corporate strategy cycle). Whether its carrying out is planned here as the team's own work, or handed to that domain, is not recorded, and no context-map row carries it. The survey's question on it (Team Management 2) was answered by The Board on what the answer does, not on where its work is planned.
 4. **The planning period**: no source gives a length or a cadence.
 5. **Planning and matching.** The planning cycle plans (stage 1), then matches work to commitments (stage 2, Commitment matching); stage 6 here names no matching. Whether the outcome's work is matched to members before it is in the current plan is not recorded. Commitment matching has no catalog entry yet.
 6. **What reaches the plan from a recorded decision**: the whole record or only the work it implies (team decision recording, open question 10).

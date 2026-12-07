@@ -7,10 +7,11 @@
 #          reliability" and "Production operations"),
 #          ontologies/product-team/domain-models/context-map.md (section 4, "The Technical Team runs nothing for the team"),
 #          ontologies/technical/domain-models/journey-map.md (Adopting capacity planning practice, stages 1 to 3),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; candidate roles)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; candidate roles),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        pt:catalog/invariant/consensus-not-voting
-# Not covered, because undecided: the route that carries the practice to SRE and DevOps; whether the load and usage
+# Not covered, because undecided: whether the load and usage
 # metrics tooling is offered here or in Monitoring tooling provision; what prompts a practice and what is checked
 # before approval; what a practice may say about what a capacity plan's approval commits, the periods a plan covers
 # or where tracked cost comes from. See Open questions in capabilities/capacity-planning-practice.md.
@@ -20,6 +21,7 @@ Feature: Capacity planning practice
     Given a practice and tooling for forecasting load, planning capacity and its cost and comparing actual use with the forecast have been drafted with AI
     When the Reliability practice engineer approves the practice
     Then the practice and its tooling are offered to every Product Team
+    And they reach the team's SRE and DevOps on the row "reliability and observability practices & tooling"
 
   Scenario: A drafted practice that is not approved, or is declined, is offered to no team
     Given a capacity planning practice has been drafted

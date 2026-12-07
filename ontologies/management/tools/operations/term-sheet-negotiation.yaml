@@ -47,7 +47,6 @@ operations:
     guarantees: [2]
     errors:
       - "mgmt.not-ready.funding-need-not-sized"
-      - "mgmt.undecided.legal-support-for-financing-documents"
     permission: "mgmt:permission/term-sheet-negotiation/propose-term-comparison"
     callers:
       roles:
@@ -56,8 +55,8 @@ operations:
         - "mgmt:role/chief-executive-officer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Who gives legal advice on the terms is open (contract open question 2)."
+    open: false
+    open_note: "Legal support is outside legal counsel's (Finance & Investor Relations 2); this operation gives no legal advice."
 
   - id: "mgmt:operation/term-sheet-negotiation/record-term-assessment"
     purpose: "Record the assessment of the terms on offer against the capital plan."

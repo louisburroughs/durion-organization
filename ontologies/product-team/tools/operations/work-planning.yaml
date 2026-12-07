@@ -95,12 +95,17 @@ operations:
         personal_data: false
         required: conditional
         note: "When replanning. What happens to it when a retirement is planned is open (contract open question 4)."
+      - fact: "Effort another journey places on the team, which enters through planning before it is matched to commitments"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When another journey hands work to the team (steward survey, Management 17). A declared mandatory change enters through Mandatory change planning instead."
     outputs:
       - fact: "The work proposed to be planned, not yet approved"
         to: "pt:role/work-coordinator"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4, 5, 6]
+    guarantees: [2, 4, 5, 6, 7]
     errors:
       - "pt.not-ready.nothing-to-plan-from"
       - "pt.not-ready.product-retirement-not-decided"
@@ -119,7 +124,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted work plan, before the work in it becomes the team's planned work."
     open: true
-    open_note: "Whether work that is not a roadmap item is planned the same way, and what happens to roadmap work when a retirement is planned, are open (contract open questions 1 and 4)."
+    open_note: "What happens to roadmap work when a retirement is planned is open (contract open question 4). Settled by the steward survey, Management 17 (7 December 2026): work that lands from another journey is planned here before it is matched to commitments."
 
   - id: "pt:operation/work-planning/approve-work-plan"
     purpose: "Approve a drafted work plan, so that the work in it becomes the team's planned work."
@@ -152,7 +157,7 @@ operations:
         to: "pt:role/retirement-coordinator"
         personal_data: false
     preconditions: [3]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 8]
     errors:
       - "pt.not-found.work-plan-draft-not-found"
       - "pt.declined.work-plan-not-accepted"
@@ -169,7 +174,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted plan becomes the team's planned work."
     open: true
-    open_note: "The graph says the members approve each plan; whether that is a consensus decision, each member's own approval or the accountable role's is open (contract open question 3)."
+    open_note: "The graph says the members approve each plan; whether that is each member's own approval or the accountable role's is open (contract open question 3). Settled by the steward survey, Management 6 (7 December 2026): it is not a consensus decision, since a work plan and a member's own planned work need none."
 
 events:
   - id: "pt:event/work-planning/planned-work"

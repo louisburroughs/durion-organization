@@ -103,6 +103,8 @@ Edges to other capabilities of the journey *Raising capital from new investors* 
 | Term sheet negotiation | requires | Capital allocation (`mgmt:capability/capital-allocation`) | Precondition 2 (the capital plan shows the funding need) holds only because the capital plan produced it (stage 1) |
 | Due diligence support (`mgmt:capability/due-diligence-support`) | precedes | Term sheet negotiation | Order only: stage 4 before stage 5. No source says terms wait for every answer |
 | Term sheet negotiation | precedes | Offering filings (`mgmt:capability/offering-filings`) | Order only: stage 5 before stage 6. That a filing rests on an agreed term sheet is likely but stated in no source, so no `requires` |
+| Term sheet negotiation | requires | Board reporting (`mgmt:capability/board-reporting`) | Precondition 5 (Finance & Investor Relations 2). Proposed; not yet in the graph |
+| Term sheet negotiation | requires | Outbound disclosure compliance check (`mgmt:capability/outbound-disclosure-compliance-check`) | Precondition 6 (Finance & Investor Relations 14). Proposed; not yet in the graph |
 
 No edge is reported to Signing authority register (`mgmt:capability/signing-authority-register`): precondition 4 rests on it, but it is not a capability of this journey.
 
@@ -117,7 +119,7 @@ No edge is reported to Signing authority register (`mgmt:capability/signing-auth
 ## Open questions
 
 1. Precondition 4 has no link that carries it to New investor relations and no recorded content for financing documents (entry, open question 1).
-2. Legal support (entry, open question 2). The two Open input rows follow from it and from open question 3.
-3. Whether the terms need approval beyond the person who agrees them (entry, open question 3).
+2. Legal support is settled (outside legal counsel, Finance & Investor Relations 2); the route by which counsel is instructed is not recorded, and `mgmt.undecided.legal-support-for-financing-documents` is no longer raised here.
+3. Approval is settled (Management Team consensus, then the board, Finance & Investor Relations 2); `mgmt.undecided.term-sheet-approval-authority` is no longer raised here. No context-map row carries the matter from New investor relations to Board reporting, or the compliance gate's result to New investor relations.
 4. Terms that do not fit the capital plan (entry, open question 4).
 5. The edge to Offering filings is `precedes` only; if the steward confirms a filing can be made only on an agreed term sheet it becomes `requires`.
