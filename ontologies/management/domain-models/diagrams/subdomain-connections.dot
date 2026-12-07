@@ -66,9 +66,9 @@ funding envelopes", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   PM -> TA [label="capacity needs", color="#2b4c78", fontcolor="#1c2e48"];
   TA -> TR [label="new-hire handover", color="#2b4c78", fontcolor="#1c2e48"];
   OW -> TR [label="engagement signals", color="#2b4c78", fontcolor="#1c2e48", dir=both];
-  OW -> ER [label="aggregate people risk", color="#2b4c78", fontcolor="#1c2e48"];
-  PM -> ER [label="delivery risk", color="#2b4c78", fontcolor="#1c2e48"];
-  CP -> ER [label="financial exposure", color="#2b4c78", fontcolor="#1c2e48"];
+  OW -> ER [label="aggregate people risk ⇄\nrisk insight", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  PM -> ER [label="delivery risk ⇄\nrisk insight", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  CP -> ER [label="financial exposure ⇄\nrisk insight", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   ER -> CO [label="obligations ⇄
 control status", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   ER -> GV [label="risk appetite", color="#2b4c78", fontcolor="#1c2e48"];

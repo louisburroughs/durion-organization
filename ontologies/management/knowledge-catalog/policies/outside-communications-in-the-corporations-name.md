@@ -16,7 +16,7 @@ sources:
 
 Draft. Not agreed until the steward approves it.
 
-1. **Corporate communications.** The Durion Support Services corporate brand and corporate communications sit in Brand & corporate communications (Strategy & Governance, Management Team).[^1]
+1. **Corporate communications.** The Durion Software Solutions corporate brand and corporate communications sit in Brand & corporate communications (Strategy & Governance, Management Team).[^1]
 2. **Product brands stay with their teams.** Product brands, such as Positivity, stay with their Product Teams; a team's communication under its product brand is the team's own.[^1]
 3. **A declared emergency.** During a declared emergency, what Durion says outside is coordinated and approved in Brand & corporate communications, for every outside audience.[^2]
 4. **The team still delivers.** In a declared emergency a Product Team still delivers messages to its own customers; it receives the approved outside message and delivers it.[^3]

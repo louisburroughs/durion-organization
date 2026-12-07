@@ -1,0 +1,100 @@
+---
+id: mgmt:model/founder-intentions
+status: draft
+owner: Management Team (Governance)
+sources: [mgmt:model/core-principles]
+---
+
+# The founder's intentions
+
+This file records what the founder intends, in the founder's own words where possible. It sits beside the [core principles](principles.md) and makes them sharper: each entry answers a question the principles leave open. The founder agents (`durion-ceo` and `durion-cto`) read it before answering any question, and add to it only from the founder's own answers. The founder answers as **The Board**; entries before 7 December 2026 name the earlier single `durion-founder` agent, which the two founder agents replaced.
+
+An intention is not a decision. A decision is made only when it is recorded in a team's "Decisions from review" table. An intention is what the founder wants such decisions to serve.
+
+## How an entry is added
+
+1. A founder agent, or anyone working on the ontology, finds a question the principles and the recorded decisions don't settle.
+2. The question is put to the founder.
+3. The founder's answer is added here as a new entry, with its date, the question, the answer, the principles it refines and the questions it settles.
+4. An entry's answer is never edited. If the founder changes their mind, a new entry says which one it supersedes.
+
+## Entries
+
+### I-1. What the ontology is for
+
+- **Recorded:** 6 December 2026, from the founder's instructions in earlier working sessions.
+- **Founder's intent (paraphrase):** describe how Durion Software Solutions works in enough detail that applications can be built or sourced for its day-to-day operations, with the fewest people filling all the roles. This is the basis for building a product ontology.
+- **Refines:** principles 2 (our product is automation) and 8 (the ontology is at the core of every team).
+- **Settles:** where a choice is between more people and more automation for the same outcome, prefer automation, within principle 13.
+
+### I-2. Capabilities now, policies later
+
+- **Recorded:** 6 December 2026, from the founder's instructions in earlier working sessions.
+- **Founder's words:** "Do not ask for specific policies, we are build[ing] capabilities."
+- **Refines:** principle 7 (perform the smallest experiments we can).
+- **Settles:** questions that ask only for a policy's content (a rate, a threshold, a legal text, a vendor) are parked, not asked. The steward survey's "Parked: policy content" lists follow this.
+
+### I-3. A role is not a person
+
+- **Recorded:** 6 December 2026, from the founder's instructions in earlier working sessions.
+- **Founder's words:** "A role != person."
+- **Refines:** principles 1 (people pick up roles, automate them and make new ones) and 12 (a commitment to the team is not a job description).
+- **Settles:** a role is a named set of responsibilities. One person may hold several roles, and one role may be held by several people or rotate. Answers name roles, never people or positions.
+
+### I-4. Tie-breakers: none in teams, some in the C-suite
+
+- **Recorded:** 6 December 2026, from the founder's answer on the governance drafts.
+- **Founder's words:** "Team's have no tie-breakers, but c-suite needs them."
+- **Refines:** principle 10 (consensus, no tie-breakers), which holds inside every team.
+- **Settles:** founder-level and executive decisions may have a tie-breaker, as the founders questionnaire sets out. A team's own decision never does; it is escalated, not forced.
+
+### I-5. The founder roles, and the rest of the C-suite as team members
+
+- **Recorded:** 6 December 2026, from the founder's answer on the governance drafts.
+- **Founder's words:** "Ontology names what we will start with, and they are the founder roles. Other c-suite roles are regular team members."
+- **Refines:** principles 9 (no managers) and 12 (accountability is a commitment to the team); I-3 (a role is not a person).
+- **Settles:** the CEO and the CTO are the founder roles Durion starts with. A CPO, COO, CFO, CRO or CSO, if there is one, is a regular team member holding that role, not a manager.
+
+### I-6. Products preferred, services allowed
+
+- **Recorded:** 6 December 2026, from the founder's answer on the governance drafts.
+- **Founder's words:** "No conflict here, just a preference."
+- **Refines:** principle 4 (a measurable strategic advantage) and the charter's business model (Find, Research, Modernize, Replace).
+- **Settles:** Durion prefers to own repeatable products. Services revenue (managed services, hosting, integration) is allowed and is not a conflict to resolve.
+
+### I-7. The risk appetite is a commitment to investors
+
+- **Recorded:** 7 December 2026, from the founder's answer to the durion-founder agent's question R1, relayed by the calling session.
+- **Question:** Is the risk appetite a commitment the corporation makes to its investors, or a working limit the Management Team sets for itself? (A: the board approves it; B: the Management Team sets it by consensus under board oversight; C: Enterprise risk sets it.)
+- **Founder's words:** "a"
+- **Founder's intent (paraphrase of option A):** the board approves the risk appetite. The Management Team drafts it in Governance from Enterprise risk's input.
+- **Refines:** principle 3 (customers, investors and team members are the three even legs of the tripod).
+- **Settles:** the risk appetite part of steward survey Finance & Investor Relations 19 (owned by Strategy & Governance); where the appetite input to drafting delegated limits comes from (Strategy & Governance 5); the gap that no Governance capability sets the appetite (enterprise risk reporting journey, stage 4); and precondition 1 of risk appetite reporting. Enterprise risk supplies input and reports against the appetite; it does not set it.
+
+### I-8. Nobody accepts a risk above appetite
+
+- **Recorded:** 7 December 2026, from the founder's answer to the durion-founder agent's question R2, relayed by the calling session.
+- **Question:** When a risk stays above appetite after treatment, who may accept it on the corporation's behalf? (A: the Management Team by consensus; B: the board, on the Management Team's proposal; C: the CEO or the CTO by domain; D: nobody.)
+- **Founder's words:** "d"
+- **Founder's intent (paraphrase of option D):** nobody accepts a risk above appetite. It must be treated until it is within appetite, or the appetite is changed by whoever sets it. Under I-7 that is the board, on the Management Team's draft.
+- **Refines:** principles 9 (corporate responsibility is not decentralized) and 3 (the investors' leg); builds on I-7.
+- **Settles:** who accepts a residual risk above appetite (risk treatment journey, stage 3 gap): no acceptance step exists above appetite; the only routes are further treatment or a change to the appetite through its setting path. Also settles the above-appetite parts of steward survey Data Management & Security 11 and Shared Operations 5, and limits any team's or role's acceptance of a risk to risks within appetite. It bears on Strategy & Governance 18 (a treatment that is not agreed) and on Risk & Compliance 6.
+
+### I-9. A position above appetite does not wait
+
+- **Recorded:** 7 December 2026, from the founder's answer to the durion-founder agent's question R3, relayed by the calling session.
+- **Question:** When the reported risk position goes above appetite, does it wait for the next regular report? (A: no, it goes at once to Governance and the board is told at once; B: at once to the Management Team, the board in the next regular report; C: only in the next regular report.)
+- **Founder's words:** "a"
+- **Founder's intent (paraphrase of option A):** no. A risk position above appetite goes at once to Governance, and the board is told at once, outside the regular reporting cycle.
+- **Refines:** principles 3 (the investors' leg) and 6 (bias towards action); builds on I-7 and I-8.
+- **Settles:** what follows a reported position above appetite (cash and payment run cycle, question from mgmt-risk-compliance-1): an out-of-cycle report to Governance and the board, not a wait for the next report; stage 6 of that journey (a forecast shortfall that takes the position above appetite starts such a report); and the missing above-appetite scenario in the risk appetite reporting specification. How often regular reports run stays policy content (I-2).
+
+### I-10. A security policy is met or excepted, not accepted against
+
+- **Recorded:** 7 December 2026, from the founder's answer to the durion-founder agent's question R4, relayed by the calling session.
+- **Question:** Can a team accept a risk that a Business Support security policy rules out, or may it only ask for an exception? (A: only an exception, in Security policy & risk; B: the team may accept any risk within appetite, policy included; C: only Enterprise risk may accept or grant an exception.)
+- **Founder's words:** "A"
+- **Founder's intent (paraphrase of option A):** a team may only ask for an exception to a security policy. The exception sits in Business Support's Security policy & risk, mirroring the Standards exception path. The team accepts only risks the policy allows.
+- **Refines:** principles 9 (freedom inside clear guardrails) and 11 (enable, don't gate); with I-8, a team's acceptance is bounded by both the policy and the appetite.
+- **Settles:** steward survey Data Management & Security 11 (who may accept a security risk instead of fixing it), and how a security shortfall is handled beside a standards shortfall in Shared Operations 3.
+

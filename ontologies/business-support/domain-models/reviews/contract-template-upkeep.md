@@ -111,7 +111,7 @@ From the Technical Team's Component sourcing agent. Categories only; no vendor o
 
 | From | Point | Jurisdiction | Kind of source |
 | --- | --- | --- | --- |
-| `bss-legal-1` | Which laws and regulations bind Durion Support Services as a Delaware software company with a remote US workforce and US customers (no register of obligations is in the RAG) | US: Delaware, federal law and the states involved (not listed); then Canada (federal and provinces, not listed) | Regulators' own sites (FTC, state attorneys general) and Cornell LII; research notes in the Management or Business Support RAG |
+| `bss-legal-1` | Which laws and regulations bind Durion Software Solutions as a Delaware software company with a remote US workforce and US customers (no register of obligations is in the RAG) | US: Delaware, federal law and the states involved (not listed); then Canada (federal and provinces, not listed) | Regulators' own sites (FTC, state attorneys general) and Cornell LII; research notes in the Management or Business Support RAG |
 | `bss-legal-1` | Privacy law that would be handed to Privacy & data protection as legal requirements | US federal and states (not listed); Canada federal and provincial; EU or UK only if Durion goes beyond the US and Canada | FTC, IAPP comparisons, EUR-Lex; a research note |
 | `bss-legal-1` | Law that contract templates must carry as regulatory terms (for example consumer, auto-renewal or trade rules) | US federal and states (not listed); then Canada | FTC, Cornell LII; a research note |
 | `bss-legal-1` | Whether outside law restricts who may assess which obligations bind a company, and how that advice is protected when passed on | US states (not listed); then Canada | American Bar Association or state bar rules |

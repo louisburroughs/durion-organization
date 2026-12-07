@@ -44,6 +44,18 @@ Only **domain agents** may use imagination and invention, only to answer the que
 
 29 domain agents covering 114 subdomains.
 
+## Agent teams
+
+The agents are arranged as Durion's teams are (`teams.yaml`). Each team reaches an answer by consensus, never by vote, with no tie-breaker inside the team. When its members cannot agree, the matter goes through facilitation, then escalation; if they still cannot agree, it goes to The Board, the user. Use the `team-consensus` skill.
+
+| Team | Members | Facilitation | Escalation | Still no consensus |
+| --- | --- | --- | --- | --- |
+| Founder agents | `durion-ceo`, `durion-cto` | none | none | The Board |
+| Management agents | `mgmt-human-resources`, `mgmt-strategy-governance`, `mgmt-risk-compliance`, `mgmt-finance-investor-relations`, `mgmt-shared-operations`, `mgmt-team-management` | `bss-coaching-advice` | Founder agents | The Board |
+| Business Support agents | `bss-service-management`, `bss-financial-advisory`, `bss-legal`, `bss-coaching-advice`, `bss-people-enablement`, `bss-marketing-analytics-enablement`, `bss-procurement-advisory`, `bss-data-management-security`, `bss-team-management` | `bss-coaching-advice` | `mgmt-strategy-governance` | The Board |
+| Technical agents | `tech-experimentation-innovation`, `tech-knowledge-engineering`, `tech-ai-agent-engineering`, `tech-architecture-standards`, `tech-delivery-practices-tooling`, `tech-talent-development`, `tech-team-management` | `bss-coaching-advice` | `mgmt-strategy-governance` | The Board |
+| Durion Product Team | `pt-product-development`, `pt-go-to-market`, `pt-customer-experience`, `pt-product-ontology`, `pt-management`, `pt-finance`, `pt-product-evolution`, `research-librarian`, `context-map-cartographer`, `knowledge-steward`, `ontology-consistency-reviewer` | `bss-coaching-advice` | `mgmt-strategy-governance` | The Board |
+
 ## Topics shared across teams
 
 Agents in the same topic cross-reference each other and flag conflicts instead of contradicting each other (`topics.yaml`). For a question on one of these topics, use the `route-to-domain-agent` skill to consult every agent listed.
@@ -63,11 +75,13 @@ Agents in the same topic cross-reference each other and flag conflicts instead o
 | Marketing, analytics and customers | `bss-marketing-analytics-enablement`, `pt-go-to-market`, `pt-customer-experience`, `mgmt-strategy-governance`, `bss-service-management` |
 | Innovation, new products and the product portfolio | `tech-experimentation-innovation`, `pt-product-evolution`, `mgmt-strategy-governance`, `mgmt-finance-investor-relations` |
 
-## Support agents (no invention)
+## Support and founder agents (no invention)
 
 | Agent | Purpose |
 | --- | --- |
 | `context-map-cartographer` | Keeps the domain-map and context-map diagrams and tables in step: edits the Graphviz .dot sources, regenerates SVGs, checks the renders, mirrors team links in both teams' maps and keeps counts correct. Draws only what has been decided; never invents. |
+| `durion-ceo` | Founder agent for the Chief executive officer (CEO) role. With the CTO agent, it forms the Founder agents team: it answers steward-survey and other design questions as the founders' intentions would, from the recorded decisions, the founders' recorded intentions and the core principles, and it is the escalation step for the Management agents. Where the record does not settle a question, it asks The Board. Its answers are proposals until The Board confirms them. |
+| `durion-cto` | Founder agent for the Chief technology officer (CTO) role. With the CEO agent, it forms the Founder agents team: it answers steward-survey and other design questions as the founders' intentions would, from the recorded decisions, the founders' recorded intentions and the core principles, and it is the escalation step for the Management agents. Where the record does not settle a question, it asks The Board. Its answers are proposals until The Board confirms them. |
 | `knowledge-steward` | Moves agreed decisions from the domain models into the knowledge catalog and knowledge graph, and keeps RAG manifests, glossaries and front matter in order. Acts only on recorded decisions and explicit requests; never invents. |
 | `ontology-consistency-reviewer` | Read-only reviewer. Checks a change or the whole repository for vocabulary, counts, mirrored team links, front matter, graph validity, stale generated agents and personal data, and reports findings with file and line. Never invents or fixes. |
 | `research-librarian` | Finds, checks and cites external sources for any domain or subdomain question, using only the allow-listed sites, and proposes RAG candidates. Reports what sources say; never invents. |
@@ -78,6 +92,7 @@ Agents in the same topic cross-reference each other and flag conflicts instead o
 | --- | --- |
 | `add-context-link` | Add or change a link between subdomains, domains, teams or external parties in a context map, with its coupling pattern, in the table and the diagram and in both teams' maps. Use for links the user has decided. |
 | `add-rag-source` | Add a document to a team's RAG corpus with a complete manifest entry and a Markdown text copy, checking the licence first. Use when the user asks to keep a source as evidence. |
+| `answer-survey` | Work through the steward survey with the founder agents (durion-ceo and durion-cto): get their agreed proposed answers and their questions, put the questions to The Board, keep the founder's intentions, and record the confirmed answers as decisions. Use when the founder wants to answer survey questions. |
 | `change-subdomain` | Add, rename, move, split or remove a subdomain or domain in a team's domain model, including every knock-on file (tables, diagrams, counts, other teams' maps, agents). Use only for changes the user has decided. |
 | `promote-to-catalog` | Move agreed meaning from a domain model into the knowledge catalog and knowledge graph (nodes, edges, catalog entries), only for recorded decisions or explicit requests. Use when the user asks to make a model authoritative. |
 | `record-decision` | Record a decision the user has made in the owning team's "Decisions from review" table, and carry its effects into the domain and context maps. Use whenever a question is answered or a proposal is adopted. |
@@ -86,6 +101,7 @@ Agents in the same topic cross-reference each other and flag conflicts instead o
 | `route-to-domain-agent` | Find which domain agent owns a subdomain or question, and frame the question so the agent answers within the invention rule. Use before delegating any domain or subdomain question. |
 | `run-journey` | Take one journey through phases 5 to 8 of the how-to (catalog entries, specifications, contracts, tool design) in one standard run of two agent passes, then open the pull request. Use when the user names a journey to take through, or asks for the next one. |
 | `sync-agents` | Regenerate the domain agents and the .claude/README.md index after a domain map or research-sources.yaml changes, and add or adjust research sites. Use after any domain or subdomain change, or when the allow-list changes. |
+| `team-consensus` | Put a question to an agent team and reach its answer the way Durion's teams must: by consensus, never by vote, with facilitation and escalation when the members cannot agree, and The Board (the user) when they still cannot. Use whenever a question needs more than one agent of a team, or a team's answer. |
 
 ## Network allow-list
 

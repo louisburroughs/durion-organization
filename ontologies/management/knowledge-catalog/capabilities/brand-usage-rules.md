@@ -21,13 +21,13 @@ sources:
 
 Sets and applies the rules for using the corporate brand, leaving product brands to their Product Teams.
 
-It holds the rules for using the Durion Support Services corporate brand and checks a use of the corporate brand against them. It does not keep the logos, design system or style guide themselves, which sit in [Corporate brand stewardship](corporate-brand-stewardship.md), and it sets no rule for a product brand, which stays with its Product Team. What the rules say is not recorded anywhere in the repository.
+It holds the rules for using the Durion Software Solutions corporate brand and checks a use of the corporate brand against them. It does not keep the logos, design system or style guide themselves, which sit in [Corporate brand stewardship](corporate-brand-stewardship.md), and it sets no rule for a product brand, which stays with its Product Team. What the rules say is not recorded anywhere in the repository.
 
 **Scope of this draft.** Written for `bss:journey/marketing-method-lifecycle`, stage 4, "Alignment with corporate brand usage rules": a shared marketing method or template Business Support has drafted is aligned with the corporate brand's usage rules before it is published in the shared library. The other journeys that use it are listed under Used by; they inform the scenarios only where the graph or a recorded decision supports them.
 
 ## Where it sits
 
-Brand & corporate communications subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The subdomain holds "the Durion Support Services corporate brand (logos, design system and style guide) and its rules"; product brands, such as Positivity, stay with their Product Teams (Management domain map, Brand & corporate communications row; Decisions from review, "Who owns the corporate brand and corporate communications?").
+Brand & corporate communications subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The subdomain holds "the Durion Software Solutions corporate brand (logos, design system and style guide) and its rules"; product brands, such as Positivity, stay with their Product Teams (Management domain map, Brand & corporate communications row; Decisions from review, "Who owns the corporate brand and corporate communications?").
 
 Business Support supplies marketing methods and training only and holds none of the corporate brand ([Business Support policy](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)). The only context-map row between the two is "Marketing methods and training", from Business Support into Brand & corporate communications. No row carries the usage rules out to Business Support or to Product Teams, and no row carries a drafted method or template in for alignment (open question 3).
 

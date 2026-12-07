@@ -83,7 +83,7 @@ Not settled; each is an open question:
 2. Who may sign the transaction for the corporation. Governance keeps the list of who may bind the company; no entry is recorded.
 3. Whether team members may transfer to the buyer or the spin-off and on what terms; what law applies to their employment on a sale (US federal and the states involved, which are not listed; Canada) has no source in the RAG.
 4. No context-map row carries the signal of a sale to Employment & separation, the proceeds or the envelope adjustment to Capital planning, or the transfer of the product to the Product Team's Product succession & continuity.
-5. What a spin-off is in law (a new entity, and who owns it) is not recorded; the Management glossary says only that a venture is treated as a product of Durion Support Services.
+5. What a spin-off is in law (a new entity, and who owns it) is not recorded; the Management glossary says only that a venture is treated as a product of Durion Software Solutions.
 6. What happens to the product's customers' contracts and data on a sale is the Product Team's and Business Support's side (`bss:journey/contract-ending-on-product-retirement-or-sale`); nothing is stated here.
 7. What the sale is judged on (price, fit with the corporate themes and goals) is not recorded.
 8. Whether and when a sale in negotiation may be made known inside the company: the graph says negotiation is in confidence; the disclosure policy (Governance) is not recorded.

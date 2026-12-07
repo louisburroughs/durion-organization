@@ -74,7 +74,7 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 
 ## Status
 
-Draft, drawn from the [Organizational and Operating Model (Rev 8)](../../ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md), sections 03 to 08. The operating model lists these as decisions to ratify before scaling: ontology stewardship, approval and publication boundaries; practitioner research safeguards; DDR adoption; and language-portable API documentation and tool catalog validation practices. The first Product Team's ontology is meant to pilot them.
+Draft, drawn from the [Organizational and Operating Model (Rev 9)](../../ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev9.md), sections 03 to 08. The operating model lists these as decisions to ratify before scaling: ontology stewardship, approval and publication boundaries; practitioner research safeguards; DDR adoption; and language-portable API documentation and tool catalog validation practices. The first Product Team's ontology is meant to pilot them.
 
 Rules 16 to 18 don't come from the operating model. They come from decisions made in December 2026 for this repository's own domain agents ([`.claude/README.md`](../../.claude/README.md)), and are proposed here so that product ontologies work the same way.
 

@@ -35,11 +35,11 @@ Click the diagram to open it full size.
 | Product portfolio management | Talent acquisition | Team capacity needs | Hiring follows the product teams' plans |
 | Talent acquisition | Talent retention | New-hire handover | A hire becomes an employee to keep |
 | Organizational well-being | Talent retention (both ways) | Engagement signals | Well-being and retention inform each other |
-| Organizational well-being | Enterprise risk | Aggregate people risk (no individual data) | Burnout or attrition is an enterprise risk |
-| Product portfolio management | Enterprise risk | Product and delivery risk | Portfolio bets carry risk |
-| Capital planning | Enterprise risk | Financial exposure | Funding gaps and commitments are risk |
+| Organizational well-being | Enterprise risk (both ways) | Aggregate people risk (no individual data); risk insight back | Burnout or attrition is an enterprise risk; insight goes back to every reporter (decided 7 December 2026) |
+| Product portfolio management | Enterprise risk (both ways) | Product and delivery risk; risk insight back | Portfolio bets carry risk; insight goes back to every reporter (decided 7 December 2026) |
+| Capital planning | Enterprise risk (both ways) | Financial exposure; risk insight back | Funding gaps and commitments are risk; insight goes back to every reporter (decided 7 December 2026) |
 | Enterprise risk | Compliance (both ways) | Obligations; control status | Risks create obligations; controls report back |
-| Enterprise risk | Governance | Risk appetite reporting | Governance sets and checks risk appetite |
+| Enterprise risk | Governance | Risk appetite reporting; a position above appetite is reported at once | Governance drafts the risk appetite from Enterprise risk's input, and the board approves it (decided 7 December 2026) |
 | Compliance | Standards | Regulatory requirements | Rules become working standards |
 | Governance | Standards | Approval of standards | Standards carry governance authority |
 | Standards | Shared services management | Service standards | Shared services are run to the standards |
@@ -125,7 +125,7 @@ Every external interface goes through an anti-corruption layer. Outside models (
 
 | External party | Subdomain | What flows | Direction |
 | --- | --- | --- | --- |
-| Board of directors & advisors | Governance | Oversight, approvals, board reporting; complaints about a C-level executive, for which the board manages an external investigator | Two-way |
+| Board of directors & advisors | Governance | Oversight, approvals, board reporting (including approval of the risk appetite, and an immediate report when the risk position goes above it); complaints about a C-level executive, for which the board manages an external investigator | Two-way |
 | Banks & lenders | Capital planning | Credit facilities, covenants, covenant reporting | Two-way |
 | Prospective investors | New investor relations | Pitches, due diligence, term sheets | Two-way |
 | Existing investors & shareholders | Existing investor relations | Reports, votes, feedback | Two-way |
@@ -170,7 +170,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams (Positivity, Product B, Product C) | Product portfolio management | Portfolio decisions, funding, capacity; product results back | Two-way |
 | Product Teams | Strategy | Strategic themes | Out to the team |
 | Product Teams | Standards | Standards | Out to the team |
-| Product Teams | Enterprise risk | Delivery risk | Into the Management Team |
+| Product Teams | Enterprise risk | Delivery risk; risk insight back | Two-way |
 | Product Teams | Revenue collection & billing operations | Billing data from each product's embedded billing | Into the Management Team |
 | Product Teams | Product portfolio management | Proposals for new products or ontologies; decisions on new ventures, succession and failure | Two-way |
 | Product Teams | Governance | Pricing, spending, outside-buying and signature limits out; contracts above delegated limits and escalated deadlocks in | Two-way |
@@ -190,7 +190,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Revenue collection & billing operations | Service credits and refunds the team has decided, to be issued through central billing | Into the Management Team |
 | Product Teams | Employment & separation | A team member's resignation, passed on for the employment side | Into the Management Team |
 | Product Teams | Standards | Requests for an exception to an approved standard; the decision back | Two-way |
-| Product Teams | Enterprise risk | The risk from the team's own AI agents | Into the Management Team |
+| Product Teams | Enterprise risk | The risk from the team's own AI agents; risk insight back | Two-way |
 | Business Support Team | Shared services management | Service agreements | Two-way |
 | Business Support Team | Accounting & financial reporting | Team books and actuals, so Business Support can explain each team's numbers | Out to the team |
 | Business Support Team | Accounting & financial reporting | Profit participation rules out; calculated allocations back | Two-way |
@@ -201,7 +201,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Product portfolio management | IP assignments for approval | Into the Management Team |
 | Business Support Team | Brand & corporate communications | Marketing methods and training | Into the Management Team |
 | Business Support Team | Strategy | Analytics methods and training | Into the Management Team |
-| Business Support Team | Enterprise risk | Security risk | Into the Management Team |
+| Business Support Team | Enterprise risk | Security risk; risk insight back | Two-way |
 | Business Support Team | Talent acquisition | Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the Product Teams. | Two-way |
 | Business Support Team | Compliance | Legal obligations | Two-way |
 | Business Support Team | Compliance | Privacy obligations | Two-way |
@@ -221,7 +221,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Technical Team | Revenue collection & billing operations | Billing requirements out; the standard billing service back | Two-way |
 | Technical Team | Standards | Technical standards | Out to the team |
 | Technical Team | Product portfolio management | Technical priorities, including the billing component embedded in each product | Out to the team |
-| Technical Team | Enterprise risk | Technical risk (security is Business Support's; each product runs and owns its own reliability) | Into the Management Team |
+| Technical Team | Enterprise risk | Technical risk (security is Business Support's; each product runs and owns its own reliability); risk insight back | Two-way |
 | Technical Team | Talent acquisition | New hires and developing employees placed in the Technical Team | Out to the team |
 | Technical Team | Talent retention | Advancement and transfer outcomes | Into the Management Team |
 | Technical Team | Standards | AI agent and backup-and-recovery requirements proposed for approval | Into the Management Team |

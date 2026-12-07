@@ -142,7 +142,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Product roadmap & improvement | product results ⇄ portfolio decisions, funding, capacity | Two-way |
 | Product roadmap & improvement | strategic themes | Into the Product Team |
 | Product engineering | approved standards | Into the Product Team |
-| DevOps | delivery risk | Out to the Management Team |
+| DevOps | delivery risk; risk insight back | Two-way |
 | Pricing & subscriptions | billing data | Out to the Management Team |
 | New product & ontology proposals | proposals ⇄ venture, succession & failure decisions | Two-way |
 | Consensus decisions & escalation | limits, contract signature, escalations | Two-way |
@@ -162,7 +162,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Customer success & accounts | Service credits and refunds the team has decided, to be issued through central billing | Out to the Management Team |
 | Membership & hiring | A team member's resignation, passed on for the employment side | Out to the Management Team |
 | Product engineering | Requests for an exception to an approved standard; the decision back | Two-way |
-| SRE | The risk from the team's own AI agents | Out to the Management Team |
+| SRE | The risk from the team's own AI agents; risk insight back | Two-way |
 
 ### Business Support Team
 

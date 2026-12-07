@@ -35,7 +35,7 @@ Feature: Design system maintenance
     And the Technical Team neither designs the product nor approves the team's design
 
   Scenario: The corporate brand's design system is not changed in Design systems & UX practices
-    Given a change to the Durion Support Services corporate logos, design system or style guide is wanted
+    Given a change to the Durion Software Solutions corporate logos, design system or style guide is wanted
     When the change is brought to Design systems & UX practices
     Then nothing in the corporate brand is changed there
     And the change is asked for in Brand & corporate communications

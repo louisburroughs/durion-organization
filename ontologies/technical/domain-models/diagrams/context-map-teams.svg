@@ -341,9 +341,10 @@
 <!-- AD&#45;&gt;MT -->
 <g id="edge28" class="edge">
 <title>AD&#45;&gt;MT</title>
-<path fill="none" stroke="#a06a1a" stroke-width="2.2" d="M436.03,-1495.65C492.24,-1502.95 559.57,-1513.77 619,-1529 668.99,-1541.81 677.19,-1559.97 728,-1569 857.09,-1591.94 1195.17,-1614.85 1318,-1569 1363.75,-1551.92 1358.3,-1520.7 1401,-1497 1421.47,-1485.63 1443.97,-1475.82 1466.67,-1467.42"/>
+<path fill="none" stroke="#a06a1a" stroke-width="2.2" d="M445.01,-1496.84C499.32,-1504.11 562.7,-1514.58 619,-1529 668.99,-1541.81 677.19,-1559.97 728,-1569 857.09,-1591.94 1195.17,-1614.85 1318,-1569 1363.75,-1551.92 1358.3,-1520.7 1401,-1497 1421.47,-1485.63 1443.97,-1475.82 1466.67,-1467.42"/>
+<polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.2" points="445.36,-1493.71 436.03,-1495.65 444.54,-1499.95 445.36,-1493.71"/>
 <polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.2" points="1467.99,-1470.3 1475.38,-1464.27 1465.84,-1464.37 1467.99,-1470.3"/>
-<text text-anchor="middle" x="1023" y="-1600" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">technical risk</text>
+<text text-anchor="middle" x="1023" y="-1600" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">technical risk ⇄ risk insight</text>
 </g>
 <!-- TS -->
 <g id="node16" class="node">

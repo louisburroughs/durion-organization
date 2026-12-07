@@ -128,7 +128,7 @@ Positivity · Product B · Product C", fillcolor="#ffffff", color="#158f83", fon
 capacity ⇄ product results", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   ST -> PT [label="strategic themes", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
   SD -> PT [label="standards", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
-  ER -> PT [label="delivery risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  ER -> PT [label="delivery risk ⇄\nrisk insight", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   SSM -> BST [label="service agreements", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   AC -> BST [label="team books & actuals", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   RV -> PT [label="billing data from each product", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
@@ -146,14 +146,14 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   CO -> BST [label="legal & privacy obligations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   SSM -> TT [label="service agreements: research, tools, methods", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   SD -> TT [label="technical standards", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
-  ER -> TT [label="technical risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  ER -> TT [label="technical risk ⇄\nrisk insight", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   PM -> TT [label="technical priorities", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
   SUPP -> PRC [label="quotes, orders, renewals", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   AC -> BST [label="profit rules ⇄ allocations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   BC -> BST [label="marketing methods, training", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   ST -> BST [label="analytics methods, training", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PM -> BST [label="IP assignments for approval", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
-  ER -> BST [label="security risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  ER -> BST [label="security risk ⇄\nrisk insight", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   TA -> TT [label="new hires placed", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   TR -> TT [label="advancement & transfer outcomes", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PY -> PT [label="team purchases for payment", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
@@ -185,7 +185,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   RV -> PT [label="service credits & refunds\nthe team has decided", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   ES -> PT [label="team member's resignation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SD -> PT [label="requests for an exception to\nan approved standard ⇄ decision", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  ER -> PT [label="risk from the team's\nown AI agents", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  ER -> PT [label="risk from the team's own AI\nagents ⇄ risk insight", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   ES -> BST [label="team member's resignation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   DC -> BST [label="legal hold requests", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   CO -> BST [label="legal hold requests, also for\nTax & statutory filings", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];

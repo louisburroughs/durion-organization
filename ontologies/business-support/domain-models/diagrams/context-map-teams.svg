@@ -618,9 +618,10 @@
 <!-- SR&#45;&gt;MT -->
 <g id="edge48" class="edge">
 <title>SR&#45;&gt;MT</title>
-<path fill="none" stroke="#a06a1a" stroke-width="2.2" d="M405.22,-868.07C488.97,-875.43 616.84,-886.42 728,-895 777.42,-898.81 1132.8,-897 1173,-926 1408.67,-1096.02 1469.41,-1474.09 1484.6,-1627.93"/>
+<path fill="none" stroke="#a06a1a" stroke-width="2.2" d="M414.21,-868.86C497.94,-876.2 620.75,-886.73 728,-895 777.42,-898.81 1132.8,-897 1173,-926 1408.67,-1096.02 1469.41,-1474.09 1484.6,-1627.93"/>
+<polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.2" points="414.46,-865.72 405.22,-868.07 413.91,-871.99 414.46,-865.72"/>
 <polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.2" points="1481.51,-1628.64 1485.5,-1637.3 1487.78,-1628.04 1481.51,-1628.64"/>
-<text text-anchor="middle" x="950.5" y="-931" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">security risk</text>
+<text text-anchor="middle" x="950.5" y="-931" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">security risk ⇄ risk insight</text>
 </g>
 <!-- SO -->
 <g id="node23" class="node">

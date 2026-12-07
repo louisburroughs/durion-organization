@@ -13,7 +13,23 @@
 #   notes     anything a reader should know (optional)
 sources:
   - id: mgmt:rag/organizational-operating-model
-    title: "Durion Organizational and Operating Model (Rev 8)"
+    title: "Durion Organizational and Operating Model (Rev 9)"
+    kind: other
+    path: sources/Durion_Organizational_Operating_Model_Rev9.docx
+    text: sources/Durion_Organizational_Operating_Model_Rev9.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: Internal Durion document
+    reviewed: 2026-12-06
+    notes: >-
+      Working draft, not yet ratified corporate policy. Rev 9 adopts the company's name,
+      Durion Software Solutions (short name Durion), in the text and the page header, uses
+      the updated poster as Figure 1, describes Business Support's coaching as coaching and
+      advice rather than mediation, and notes that founder-level and executive decisions may
+      have a tie-breaker (Management decisions, 6 December 2026). Otherwise unchanged from
+      Rev 8. The .md file is a text copy for retrieval.
+  - id: mgmt:rag/organizational-operating-model-rev8
+    title: "Durion Organizational and Operating Model (Rev 8, superseded)"
     kind: other
     path: sources/Durion_Organizational_Operating_Model_Rev8.docx
     text: sources/Durion_Organizational_Operating_Model_Rev8.md
@@ -22,11 +38,61 @@ sources:
     licence: Internal Durion document
     reviewed: 2026-12-03
     notes: >-
-      Working draft, not yet ratified corporate policy. Rev 8 brings the text into line with
-      the decisions recorded in the team domain maps, uses the current (v2) poster as
-      Figure 1, corrects the page header to Durion Support Services, and gives the Technical
-      Team and corporate governance their own pages (16 pages). Rev 7 replaced "Pod" with
-      "Team" and PMLU with TMLU. The .md file is a text copy for retrieval.
+      Superseded by Rev 9 (mgmt:rag/organizational-operating-model). Kept because catalog
+      entries and review notes written before 6 December 2026 cite it. Rev 8 brought the
+      text into line with the decisions recorded in the team domain maps, used the v2 poster
+      as Figure 1 and gave the Technical Team and corporate governance their own pages.
+  - id: mgmt:rag/company-charter
+    title: "Durion Software Solutions: Company Charter (draft)"
+    kind: other
+    path: ../../../governance/Durion Software Solutions — Company Charter.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: Internal Durion document
+    reviewed: 2026-12-06
+    notes: >-
+      Draft, not ratified or filed. Vision, mission, the business model (Find, Research,
+      Modernize, Replace), market and product strategy, ownership, capital, governance,
+      leadership positions, IP, data and AI, profits and exit. Its name for the company,
+      Durion Software Solutions, was adopted on 6 December 2026.
+  - id: mgmt:rag/founders-questionnaire
+    title: "Durion Software Solutions: Founders Questionnaire (draft)"
+    kind: other
+    path: ../../../governance/Durion Software Solutions — Founders Questionnaire.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: Internal Durion document
+    reviewed: 2026-12-06
+    notes: >-
+      Draft. The founders' answers on ownership, corporate structure, decision rights,
+      vesting, time commitment, departure, IP, product ownership, outside financing and the
+      Founders Agreement. Differs from the C-Corp playbook on Positivity, the founder split,
+      vesting and the board (see governance/README.md).
+  - id: mgmt:rag/c-corp-strategy-playbook
+    title: "Delaware C corporation: formation notes (from the C-corp strategy playbook rev 2, draft)"
+    kind: other
+    path: ../../../governance/c-corp-formation-notes.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: Internal Durion document
+    reviewed: 2026-12-06
+    notes: >-
+      The non-personal points of a draft playbook (revised 17 November 2026; general guidance,
+      not legal or tax advice). The playbook was removed and purged from the repository
+      history on 6 December 2026 because it held personal data (founders' names and holdings). Delaware C corporation that owns all of the Positivity IP; capitalization and a
+      priced round, QSBS (US federal, IRC 1202), IP transfer, Delaware franchise tax, and
+      registration in South Carolina. Figures are planning assumptions to confirm with counsel.
+  - id: mgmt:rag/startup-expenses-estimate
+    title: "Durion startup expenses (draft planning estimate)"
+    kind: other
+    path: ../../../governance/durion-startup-expenses.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: Internal Durion document
+    reviewed: 2026-12-06
+    notes: >-
+      Draft planning placeholders: one-time formation and launch costs and six months of
+      operating overhead, before payroll and product engineering. Not a budget.
   - id: mgmt:rag/research-note-employment-eligibility
     title: "Research note: employment eligibility verification (US federal, Canada federal)"
     kind: research-note

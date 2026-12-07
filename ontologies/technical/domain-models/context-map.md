@@ -170,7 +170,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Packaging & dissemination | service agreements: research, tools, methods | Two-way |
 | Technical standards | proposed ⇄ approved standards (Standards) | Two-way |
 | Technology research & experiments | technical priorities | Into the Technical Team |
-| Architecture decision practice (ADRs) | technical risk | Out to the team |
+| Architecture decision practice (ADRs) | technical risk; risk insight back | Two-way |
 | Onboarding & capability assessment | new hires placed | Into the Technical Team |
 | Advancement & transfer pathways | advancement & transfer outcomes | Out to the team |
 | Technical standards | AI agent and backup-and-recovery requirements proposed for approval | Out to the team |

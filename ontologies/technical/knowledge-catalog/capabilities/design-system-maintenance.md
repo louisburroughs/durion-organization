@@ -9,7 +9,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md (Product Teams, "Design systems & UX practices | design methods & systems | Out to the team"; section 1, "Design systems & UX practices ... have no recorded links inside the team yet")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Product design & UX | design methods & systems | Into the Product Team")
   - ontologies/product-team/domain-models/domain-map.md (Product design & UX, "keeping the product's own design system"; Decisions from review, "Who covers design and user experience?")
-  - ontologies/management/domain-models/domain-map.md (Brand & corporate communications, "The Durion Support Services corporate brand (logos, design system and style guide) and its rules")
+  - ontologies/management/domain-models/domain-map.md (Brand & corporate communications, "The Durion Software Solutions corporate brand (logos, design system and style guide) and its rules")
   - ontologies/management/domain-models/journey-map.md (Changing the corporate brand, stage 5)
   - ontologies/technical/domain-models/journey-map.md (Design system release and adoption; Updating design and accessibility practice, stage 2)
   - ontologies/product-team/domain-models/journey-map.md (Keeping the product's design system and accessibility current, stage 1)
@@ -29,7 +29,7 @@ Subdomain **Design systems & UX practices**, in the Technical Team's **Architect
 
 The graph relates the capability to the Product Team's **Product design & UX** ("adoption of the design system; design of its own product"). Released design systems reach that subdomain on the context-map row "design methods & systems" (Technical map: Out to the team; Product Team map: Into the Product Team), realized by the existing cross-domain contract [`design-systems-ux-practices-to-product-design-ux-design-methods-systems`](../contracts/design-systems-ux-practices-to-product-design-ux-design-methods-systems.md), whose "A design system" row is still open (that contract, open question 1).
 
-The Durion Support Services **corporate** design system is not held here: it is part of the corporate brand, which sits in the Management Team's **Brand & corporate communications** (Management domain map). How the corporate design system relates to the Technical Team's design systems is undecided (gap in `mgmt:journey/corporate-brand-change`, stage 5; `mgmt.undecided.corporate-and-technical-design-system-relation`). No context-map row runs between Brand & corporate communications and Design systems & UX practices.
+The Durion Software Solutions **corporate** design system is not held here: it is part of the corporate brand, which sits in the Management Team's **Brand & corporate communications** (Management domain map). How the corporate design system relates to the Technical Team's design systems is undecided (gap in `mgmt:journey/corporate-brand-change`, stage 5; `mgmt.undecided.corporate-and-technical-design-system-relation`). No context-map row runs between Brand & corporate communications and Design systems & UX practices.
 
 The same subdomain holds Design method guidance and Accessibility practice guidance; this entry covers design systems only.
 

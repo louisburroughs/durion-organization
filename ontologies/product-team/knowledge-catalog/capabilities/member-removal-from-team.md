@@ -24,7 +24,7 @@ sources:
 
 Removing a member from the team by the team's decision, which does not end their employment.
 
-The team decides who its members are; it never decides whether a person's employment continues. A removal changes membership only: the person is no longer a member of the team and remains an employee of Durion Support Services.
+The team decides who its members are; it never decides whether a person's employment continues. A removal changes membership only: the person is no longer a member of the team and remains an employee of Durion Software Solutions.
 
 ## Where it sits
 

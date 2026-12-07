@@ -18,7 +18,7 @@ sources:
 
 # Member exchange
 
-Arranging exchanges of members with other teams. The people concerned are already employees of Durion Support Services, so nobody is hired and nobody's employment ends.
+Arranging exchanges of members with other teams. The people concerned are already employees of Durion Software Solutions, so nobody is hired and nobody's employment ends.
 
 ## Where it sits
 

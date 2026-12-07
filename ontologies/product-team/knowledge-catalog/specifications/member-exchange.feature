@@ -43,7 +43,7 @@ Feature: Member exchange
   Scenario: An exchange ends nobody's employment
     Given the exchange is agreed
     When the exchanged members move to their new teams
-    Then each exchanged member remains an employee of Durion Support Services
+    Then each exchanged member remains an employee of Durion Software Solutions
 
   Scenario: The agreed exchange is not the reallocation or the new commitments
     Given the exchange is agreed

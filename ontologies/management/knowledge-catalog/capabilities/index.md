@@ -50,7 +50,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Continuity plan exercising](continuity-plan-exercising.md) | Tests and rehearses the corporate continuity plan and feeds what the exercises show back into the plan. | draft |
 | [Control remediation follow-up](control-remediation-follow-up.md) | Records the shortfalls that control testing, audits and inspections find, agrees a fix with the domain that operates the control, and follows it up until the control is retested. | draft |
 | [Control testing](control-testing.md) | Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk and the findings to Governance for board reporting. | draft |
-| [Corporate brand stewardship](corporate-brand-stewardship.md) | Maintains the Durion Support Services logos, design system and style guide. | draft |
+| [Corporate brand stewardship](corporate-brand-stewardship.md) | Maintains the Durion Software Solutions logos, design system and style guide. | draft |
 | [Corporate capital spending planning](corporate-capital-spending-planning.md) | Planning the corporation's own capital spending within the Management Team's own budget, deciding routine spending inside the team and taking larger items to the board, apart from the portfolio capital allocated in Capital planning. | draft |
 | [Corporate communications](corporate-communications.md) | Produces communications made in the corporation's name to outside audiences. | draft |
 | [Corporate continuity planning](corporate-continuity-planning.md) | Prepares and keeps current the corporation's own continuity plan for disruptions such as loss of people, funding, systems or a critical supplier. | draft |

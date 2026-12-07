@@ -983,7 +983,7 @@ Approves an assignment of intellectual property to or from Durion that Business 
 
 ### Changing the corporate brand
 
-Changes the Durion Support Services logos, design system or style guide and rolls the change out to every team that uses them.
+Changes the Durion Software Solutions logos, design system or style guide and rolls the change out to every team that uses them.
 
 - **Kind:** request
 - **Trigger:** A brand refresh is decided, or a team asks for a change or new element in the corporate brand

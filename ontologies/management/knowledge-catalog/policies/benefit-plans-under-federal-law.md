@@ -51,7 +51,7 @@ No new source was fetched. The note behind the earlier entry found only the Cana
 
 ## Open questions
 
-- Durion's headcount, whether it has entities related under the section named in point 7, and the plans it intends are not recorded (note, Gaps). Durion Support Services is a Delaware entity from 1 January 2027, so point 8 may bear on its first year; no source in the repository says how its people are counted before that date.
+- Durion's headcount, whether it has entities related under the section named in point 7, and the plans it intends are not recorded (note, Gaps). Durion Software Solutions is a Delaware entity from 1 January 2027, so point 8 may bear on its first year; no source in the repository says how its people are counted before that date.
 - Who is the plan administrator and who the named fiduciaries would be is a role question, not answered here; when a benefits adviser is engaged, whether the adviser is a fiduciary was not researched.
 - Not researched: Form 5500 reporting, retirement-plan qualification and non-discrimination rules, cafeteria plans, the payment amounts and the affordability percentage (note, Gaps). The benefits programme design entry asked for the rules on designing a plan and on what may be shared with an adviser; the note covers only part of the first and none of the second.
 - State and provincial benefit mandates are not covered; the US states where people work are not listed.
