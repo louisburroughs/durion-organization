@@ -66,11 +66,16 @@ operations:
       those are received elsewhere in Human Resources. It records nothing a person did not answer
       or show.
     inputs:
-      - fact: "What people answer or show"
+      - fact: "Anonymous survey answers"
         from: "open"
-        personal_data: true
-        required: open
-        note: "From the workforce. Open: what is asked or observed, and whether it is tied to a person."
+        personal_data: false
+        required: conditional
+        note: "From the workforce, by anonymous survey (steward survey Human Resources 17). Open: what is asked, of whom and how often."
+      - fact: "Patterns from coaching"
+        from: "bss:subdomain/conflict-coaching-advice"
+        personal_data: false
+        required: conditional
+        note: "Only after a privacy check (steward survey Human Resources 17). No context-map row names it."
       - fact: "Exit feedback as an engagement signal"
         from: "mgmt:subdomain/talent-retention"
         personal_data: false

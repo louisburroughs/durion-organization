@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
 ---
 
 # Revenue expectation forecasting: capability contract
@@ -31,7 +32,7 @@ Promises a Product Team, and Team budget & P&L in particular, that the revenue e
 | --- | --- | --- | --- | --- |
 | Prices and plans | The prices and plans the team has set for the product | Pricing & subscriptions; Pricing steward (same subdomain; set by Price setting and Plan and subscription design) | no | always (spec scenario 1; graph description) |
 | Subscription numbers and trends | How many subscriptions the product has on each plan and how that is changing | Business analyst (graph edge "Subscription numbers and trends"; Business analytics, same domain). Open: where the numbers are read from (open question 5) | no, as counts. Open: whether they are broken down by customer (open question 3) | always (spec scenario 1; graph description) |
-| Sales targets | The sales targets the team has agreed | Sales & customer contracts (same domain; `pt:journey/commercial-goal-setting`, stage 5; description of `pt:journey/revenue-expectation`) | no | Open: the graph description does not name them (open question 3) |
+| Sales targets | The sales targets the team has agreed | Sales & customer contracts (same domain; `pt:journey/commercial-goal-setting`, stage 5; description of `pt:journey/revenue-expectation`) | no | when agreed: the single revenue expectation is the only way agreed targets reach Team budget & P&L, and stage 5 of commercial goal setting hands over the forecast, not the targets (steward survey, Marketing & Analytics Enablement other 18). The graph description does not yet name them |
 | The approval of the revenue expectations | That the accountable role approves or declines the draft and its assumptions | Pricing steward | no | always, before a draft is the revenue expectations |
 | Pricing advice | Business Support's advice on prices, as its own capability gives it | Pricing, budgeting & expense advisory (Business Support Team). Open: the advice row ends at Team budget & P&L (open question 6) | no | when the team asks for it |
 
@@ -111,7 +112,7 @@ For the steward:
 Parked:
 
 2. **The periods revenue expectations cover**, and their relation to the budget period (not recorded either).
-3. **What revenue expectations must contain**: whether sales targets are an input every time; whether they allow for negotiated discounts, service credits and refunds, cancellations, non-payment or sales tax; whether they are broken down by customer. If a breakdown can identify a customer who is a person, the tables above change.
+3. **What revenue expectations must contain**: agreed sales targets reach the budget only through them (Marketing & Analytics Enablement other 18), but whether they are an input every time is not recorded; whether they allow for negotiated discounts, service credits and refunds, cancellations, non-payment or sales tax; whether they are broken down by customer. If a breakdown can identify a customer who is a person, the tables above change.
 4. **What happens to approved revenue expectations when new ones are approved**, and how long they are kept (Records management & retention sets the rules; no period is recorded).
 5. **Where subscription numbers are read from**: the billing service, Business analytics or the Management Team's billing operations. The context map shows "subscriptions, invoices" with the billing service provider and "billing data" out to the Management Team; none names subscription numbers coming back. Needs agreement from `mgmt-finance-investor-relations`.
 6. **Use for Business Support's pricing advice** (`bss:journey/pricing-advice`, stage 4): whether a calculation on a pricing option is this capability, whether it needs approval, and which row carries it. The advice row ends at Team budget & P&L. Needs agreement from `bss-financial-advisory` and `pt-finance`.

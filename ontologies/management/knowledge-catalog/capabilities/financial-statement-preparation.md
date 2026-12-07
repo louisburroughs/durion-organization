@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - mgmt:catalog/contract/due-diligence-support
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 12)
 ---
 
 # Financial statement preparation
@@ -91,7 +92,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. Which accounting standards the statements follow, and which statements make up "the company's financial statements". Nothing is recorded (also an open question of the books policy).
 2. For which periods statements are produced and when they are due.
-3. Whether anyone beyond the accountable role holder approves the statements (the board, the CEO). The graph names the Financial controller only.
+3. Whether anyone beyond the accountable role holder approves the statements (the board, the CEO). The graph names the Financial controller only. Finance & Investor Relations 12 (7 December 2026) refers to "board-approved statements" for filings that need final figures, which are passed to Tax & statutory filings; how the board's approval reaches this capability is not recorded.
 4. Whether statements given to prospective investors in a raise must be audited, and what is given when no audit is complete.
 5. How the audit is carried: Governance arranges the auditor and holds the engagement and the findings; Accounting & financial reporting has the "Financial audits" interface with the external auditors. No row links the two subdomains, so how the engagement reaches Accounting, and how a finding that calls for a change to the statements comes back, is not recorded.
 6. Whether accounting records that show persons may be given to the auditor, and under which safeguard.
