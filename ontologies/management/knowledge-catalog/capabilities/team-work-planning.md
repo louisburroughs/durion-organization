@@ -52,17 +52,19 @@ One of, from the journeys that use it:
 - A planning period starts, or decisions and obligations add new work (`mgmt:journey/mgmt-work-planning-cycle`, trigger and stage 1); work slips or priorities change (same journey, stage 5).
 - A member leaves or is absent and the member's open commitments are passed on for replanning (`mgmt:catalog/contract/member-departure-handover`, guarantee 2); deputies have stepped in for a suddenly unavailable member (`mgmt:catalog/contract/responsibility-deputy-cover`, guarantee 3).
 - Spending drifts from the budget and plans are to be adjusted (`mgmt:catalog/contract/budget-spend-tracking`, output "The drift").
+- Employment & separation, where a complaint about a member is investigated, tells the team that the member's responsibilities need cover for a time; the notice holds no complaint content (`mgmt:journey/mgmt-code-of-conduct-in-team`, stage 3; steward survey decision, Team Management 11).
 
 ## Ends when
 
-The plan, as drafted or revised, has been approved and is the team's current work plan, against which progress is tracked (`mgmt:journey/mgmt-work-planning-cycle`, outcome; graph mode reason). In this journey: the work that carries out the recorded outcome is in the team's current plan.
+The plan, as drafted or revised, has been approved by the members' consensus and is the team's current work plan, against which progress is tracked (`mgmt:journey/mgmt-work-planning-cycle`, outcome; graph mode reason). In this journey: the work that carries out the recorded outcome is in the team's current plan.
 
 ## Exceptions
 
 Settled by a source:
 
-- **A draft binds no one.** Nothing in a draft or revision binds a member until it is approved (graph mode reason, candidate).
-- **Direction on a hiring decision is not the team's decision.** Where the CEO or the CTO decided a deadlocked hiring decision, the outcome is direction to the team: no vacancy is opened and no candidate is selected until the team itself reaches consensus (Management domain map, Decisions from review, 5 December 2026; `mgmt:catalog/contract/own-deadlock-handling`, guarantee 6). No work to open the vacancy or to hand over a selected candidate is planned on the direction alone.
+- **A draft binds no one.** Nothing in a draft or revision binds a member until the members have approved it by consensus (graph mode reason, candidate; steward survey decision, Team Management 3).
+- **What a CEO's or CTO's answer after a deadlock does depends on the subject.** On strategy and product direction the CEO's answer settles the matter, and on technical matters the CTO's; such an outcome is carried out as it stands. On people and hiring, finance and sales the answer is direction only: no work that carries it out is planned until the team itself reaches consensus. Reserved matters need both the CEO and the CTO (Management domain map, Decisions from review, 7 December 2026, steward survey Team Management 2; `mgmt:catalog/contract/own-deadlock-handling`). For a hiring decision this means no work to open the vacancy or to hand over a selected candidate is planned on the direction alone (Decisions from review, 5 December 2026).
+- **During an open complaint the team plans from a cover notice only.** Before planning work around a member about whom a complaint is being investigated, the team is told only that the member's responsibilities need cover for a time, with no complaint content (steward survey decision, Team Management 11).
 - **The plan allocates no responsibility.** Allocation and reallocation sit in Responsibilities & TMLUs (domain map).
 - **Planning decides nothing.** The plan carries out what the team decided; it does not make, change or reopen a decision (team decision recording, guarantee 5, which holds the same of recording).
 

@@ -16,6 +16,10 @@ sources:
   - pt:catalog/contract/feature-implementation
   - pt:catalog/contract/live-product-maintenance
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
 ---
 
 # Automated testing

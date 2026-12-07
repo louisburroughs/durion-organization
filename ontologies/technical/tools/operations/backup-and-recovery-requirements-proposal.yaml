@@ -107,7 +107,7 @@ operations:
         to: "mgmt:subdomain/standards"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4, 5, 6]
+    guarantees: [1, 2, 4, 5, 6, 7]
     errors:
       - "tech.not-found.standard-proposal-draft-not-found"
       - "tech.not-ready.standard-proposal-not-approved"

@@ -57,21 +57,21 @@ Promises every team and every agent that reads the organization ontology that wh
 4. No change moves a responsibility between teams without a recorded decision; the question goes to the steward ("A change that would move a responsibility between teams waits for a decision").
 5. No personal data is kept in the organization ontology ("No personal data is kept in the organization ontology").
 6. Stewardship decides nothing about how Durion is organized: it carries recorded decisions and returns the rest. No scenario; from the entry.
+7. A scope or responsibility change never becomes authoritative on one role holder's approval; it needs the Management Team's consensus ("A scope or responsibility change becomes authoritative only on the Management Team's consensus").
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-permitted.personal-data-in-organization-ontology` exists; the others are new with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-permitted.personal-data-in-organization-ontology` exists; the others were new with this contract. `mgmt.undecided.ontology-change-approver` is no longer used (Strategy & Governance 3).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A change states something as decided and no decision is recorded | `mgmt.not-ready.ontology-change-decision-not-recorded` | It stays a proposal or a draft (guarantee 3) | Takes the question to the decision, then records it |
-| A drafted change is to be in the repository and no role holder has approved it | `mgmt.not-ready.ontology-change-not-approved` | The repository is unchanged (guarantee 2) | Takes the draft to the role holder |
+| A drafted change is to be in the repository and it has not been approved as its kind requires (the Governance rules role for an editorial or generated change, the Management Team's consensus for a scope or responsibility change) | `mgmt.not-ready.ontology-change-not-approved` | The repository is unchanged (guarantees 2 and 7) | Takes the draft to the Governance rules role, or to the Management Team's consensus |
 | The role holder returns the drafted change | `mgmt.declined.ontology-change-returned` | The repository is unchanged; the reasons are recorded | Drafts again from the recorded decision, or drops the change |
 | The repository's checks do not pass on the drafted change | `mgmt.not-ready.ontology-checks-not-passed` | The change is not in the repository. Open: what happens if it was already approved | Corrects the draft and runs the checks again |
 | A change would move a responsibility between teams and no decision moves it | `mgmt.undecided.responsibility-move-between-teams` | The change is not made (guarantee 4) | Stops and puts the question to the steward, with the options |
 | A change would name a person or hold a fact about a person | `mgmt.not-permitted.personal-data-in-organization-ontology` | The fact is left out (guarantee 5) | Describes it by kind of fact; the record stays with the subdomain that holds it |
 | A guideline is to be marked Established and Standards has not approved it | `mgmt.not-ready.guideline-not-approved-in-standards` | The guideline stays Proposed | Takes the guideline to Standards |
-| No rule says who approves a change to the repository | `mgmt.undecided.ontology-change-approver` | No change is approved on an assumed right | Stops and raises the open question (entry, open question 1) |
 
 ## Rules enforced
 
@@ -101,7 +101,7 @@ Edges inside `mgmt:journey/delegated-limit-setting`.
 
 ## Open questions
 
-1. Who approves a change (entry, open question 1). Precondition 2 cannot be tested until then.
+1. Settled on 7 December 2026 (Strategy & Governance 3): the Governance rules role approves editorial and generated changes, the Management Team's consensus scope and responsibility changes. Where the line between the two kinds falls for a given change is not recorded.
 2. The boundary with Operating procedure documentation (entry, open question 3). Until it is settled the two contracts overlap on an operating rule's text.
 3. The rules enforced are repository guidance, not catalog rules (entry, open question 2).
 4. Nothing is promised about the proposed constitution: its content and how it is ratified are not recorded (entry, open question 4).

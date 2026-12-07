@@ -46,25 +46,25 @@ operations:
     open_note: "Who may read the plan is open (contract open question 5); the callers listed are the roles the journey maps put beside this capability. No context-map row carries the plan to another team (open question 1)."
 
   - id: "mgmt:operation/workforce-planning/propose-workforce-plan"
-    purpose: "Draft the workforce plan from the team capacity needs, the funding envelopes and the people strategy."
+    purpose: "Draft the workforce plan from the team capacity needs and the people strategy, or size a signalled collective measure in aggregate."
     kind: command
     when_to_use: >-
-      Use it when the corporate strategy, the product portfolio plan or the funding envelopes
-      change, or the planning cycle comes round, and the inputs have been supplied.
+      Use it when the corporate strategy or the product portfolio plan changes, the planning
+      cycle comes round, or a collective measure is signalled, and the inputs have been supplied.
     when_not_to_use: >-
       Do not use it to plan for a named person, to open a vacancy or to rule on a team's hiring
-      intention. A draft is not the plan: it stands only once approved, and is carried forward
-      only once the Management Team has agreed it.
+      intention. The funding envelopes are not an input (steward survey Human Resources 15). A
+      draft is not the plan: it stands only once the Management Team has agreed it by consensus.
     inputs:
       - fact: "Team capacity needs"
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: always
-      - fact: "The funding envelopes"
-        from: "mgmt:subdomain/capital-planning"
+      - fact: "The signal of a collective measure"
+        from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
-        required: always
-        note: "No context-map row carries it (contract open question 1)."
+        required: conditional
+        note: "Or from Strategy, for a company restructuring (steward survey Human Resources 3). No context-map row carries it to Talent acquisition."
       - fact: "The people strategy"
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: false

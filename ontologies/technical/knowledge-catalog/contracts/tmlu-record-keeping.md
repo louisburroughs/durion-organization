@@ -22,6 +22,9 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
 ---
 
 # TMLU record keeping: capability contract
@@ -32,7 +35,7 @@ Promises the Technical Team and each of its members that an agreed TMLU is held 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The agreed TMLU | What the member and the team have negotiated as the member's commitments, and that the team has agreed it | Responsibilities & TMLUs (`tech:capability/tmlu-negotiation`); the agreement from Consensus decisions & escalation (`tech:journey/first-tmlu-agreement`, stage 3) | yes; held in the team's own TMLU records | when a first or revised TMLU is recorded |
+| The agreed TMLU | What has been negotiated as the member's commitments, and that those affected (the member and affected colleagues) have agreed it; no whole-team consensus is needed unless there is a dispute (Team Management 1) | Responsibilities & TMLUs (`tech:capability/tmlu-negotiation`); a dispute goes to Consensus decisions & escalation | yes; held in the team's own TMLU records | when a first or revised TMLU is recorded; a first TMLU may be recorded now, before the TMLU procedures are in force (Team Management 9) |
 | That the member has left the team's membership | That the member is no longer, or will no longer be, a member of the Technical Team | Membership & hiring (`tech:capability/membership-change-handling`). No context-map row inside the team carries it | yes | when a record is to be closed |
 | The retention schedule | How long a TMLU record is kept and when it is disposed of | Records management & retention, Business Support Team. No context-map row (open question 1); no period is recorded (open question 2) | no | when disposal is asked for |
 | A legal hold, or its lifting | That a legal hold covers TMLU records the team keeps, or no longer does | Records management & retention, Business Support Team. No context-map row (open question 1) | Open: a hold may name whose records it covers | when a hold is issued or lifted |

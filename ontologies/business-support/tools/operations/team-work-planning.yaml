@@ -55,14 +55,16 @@ operations:
     open_note: ""
 
   - id: "bss:operation/team-work-planning/propose-work-plan"
-    purpose: "Draft the team's work plan, or a revision of it, and put it forward for approval."
+    purpose: "Draft the team's work plan, or a revision of it, and put it forward for the team's consensus."
     kind: command
     when_to_use: >-
-      Use it when a planning period starts, when new work arrives, or when a member joins, leaves, is absent
-      or takes on different responsibilities, to prepare the plan for approval.
+      Use it when a planning period starts, when new work arrives, when spending diverges from the operating
+      budget, or when a member joins, leaves, is absent or takes on different responsibilities, to prepare
+      the plan for the team's consensus.
     when_not_to_use: >-
-      It puts nothing into effect: the current plan stands until the draft is approved. Never use it to
-      allocate a responsibility or change a commitment, or to take in the reason for an absence.
+      It puts nothing into effect: the current plan stands until the team agrees the draft by consensus. Never
+      use it to allocate a responsibility or change a commitment, to change the operating budget, or to take in
+      the reason for an absence.
     inputs:
       - fact: "What work the team has to do and what demand it expects for its services"
         from: "open"
@@ -82,8 +84,13 @@ operations:
       - fact: "Which planned work is matched to a member who confirmed it, and which is unmatched"
         from: "bss:subdomain/project-management"
         personal_data: true
-        required: open
-        note: "Whether matching comes before or after the plan is approved is open (contract open question 4)."
+        required: conditional
+        note: "Work is planned first, then matched (steward survey, Team Management 8): the result of an earlier match is used when the plan is next revised."
+      - fact: "That actual spending diverges from the agreed operating budget"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: conditional
+        note: "When the plan is adjusted for a divergence (steward survey, Team Management 10)."
       - fact: "That a member will not be doing work for a time or any longer; never the reason"
         from: "bss:subdomain/responsibilities-tmlus"
         personal_data: true

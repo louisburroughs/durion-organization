@@ -53,13 +53,18 @@ Promises a customer and the Customer success partner that a review of the value 
 | The follow-up actions | Actions agreed with the customer after a review | Customer success partner; the customer (context map, "renewals, reviews") | Open, as above |
 | The diagnosed cause | Why the account is at risk, as diagnosed with the customer | Customer success partner, for the recovery actions (*Recovering an at-risk account*, stage 3); Customer feedback & discovery (stage 5) | Open, as above |
 | Review signals | What the customer values or needs, an expansion opportunity it shows, or the cause of a risk | Customer feedback & discovery; Customer insight steward (context map, section 1, "renewal & expansion signals"; same domain); Account expansion, Renewal management (same subdomain) | Open (`pt.undecided.customer-feedback-personal-data`) |
+| The recovery actions | Actions agreed with the customer to recover an at-risk account, recorded as review follow-ups | Customer success partner; the customer; Customer training delivery and Support request handling where an action calls on them (same domain) | Open, as above |
+| The result of the recovery actions | What the next review found of the recovery actions | Customer success partner (held with that review's outcome) | Open, as above |
+| A declined review or an accepted risk | That the customer declined a review or diagnosis, or that the team accepted the risk, with the reasons | Held in Customer account reviews; the team is told (steward survey, Customer Experience 3) | Open, as above |
+| A support case raised for the customer | A support case opened with the customer's agreement, marked as raised by Customer success & accounts | Customer support, Support request handling (same domain; Customer Experience 4) | yes; the customer's contact |
 
 ## Preconditions
 
 1. The account is with Customer success & accounts (scenario "A review is held with the customer by a person and its outcome is recorded"; made true by New account handover, as in `pt:catalog/contract/account-health-monitoring`, precondition 1).
 2. For a review: a review has fallen due or been requested, and the account's health and usage have been prepared as evidence (same scenario; *Customer account review cycle*, stage 1). When a review falls due is Open (open question 1).
-3. For a diagnosis: the account has been flagged at risk (scenario "The cause of an at-risk account is diagnosed with the customer"; the flag comes from Account health monitoring, guarantee 2 there).
-4. To record follow-up actions: a review has been held with the customer and its outcome recorded (scenario "Follow-up actions are agreed with the customer and recorded").
+3. For a diagnosis: the account has been flagged at risk, by Account health monitoring (guarantee 2 there) or by a risk seen in a review, which counts as a flag (scenarios "The cause of an at-risk account is diagnosed with the customer" and "A risk seen in a review counts as an at-risk flag"; steward survey, Customer Experience 4).
+4. To record follow-up actions, recovery actions among them: a review has been held with the customer and its outcome recorded (scenarios "Follow-up actions are agreed with the customer and recorded" and "Recovery actions for an at-risk account are agreed as review follow-ups").
+5. To open a support case for the customer: the customer has agreed to it (scenario "Customer success & accounts opens a support case for the customer with its agreement"; Customer Experience 4).
 
 ## Guarantees
 
@@ -69,7 +74,11 @@ Promises a customer and the Customer success partner that a review of the value 
 4. A review agrees no terms, renews or expands nothing, grants no service credit or refund and changes no subscription; what bears on those is passed to the capability where the decision sits ("A review agrees no terms and decides nothing that sits in another capability"; `pt:catalog/contract/renewal-management`, guarantee 4; `pt:catalog/contract/account-expansion`).
 5. The signals a review or a diagnosis produces are passed to Customer feedback & discovery ("Signals from a review reach Customer feedback & discovery"; context map, "renewal & expansion signals"; graph `relates_to`).
 
-It promises nothing about how often reviews are held, what follows when a customer declines one, whether recovery actions are agreed here, or which data may be used (open questions 1, 2, 3 and 5).
+6. Recovery actions for an at-risk account are agreed with the customer and recorded as follow-ups of the review, and the next review checks their result ("Recovery actions for an at-risk account are agreed as review follow-ups"; "The next review checks the result of recovery actions"; steward survey, Customer Experience 3).
+7. A declined review or diagnosis, and a risk the team accepts, are recorded here with their reasons, and the team is told ("A declined review or an accepted risk is recorded with its reasons and the team is told"; Customer Experience 3).
+8. A support case is opened for the customer only with its agreement, and is marked as raised by Customer success & accounts ("Customer success & accounts opens a support case for the customer with its agreement"; Customer Experience 4).
+
+It promises nothing about how often reviews are held or which data may be used (open questions 1 and 5).
 
 ## Error behaviour
 

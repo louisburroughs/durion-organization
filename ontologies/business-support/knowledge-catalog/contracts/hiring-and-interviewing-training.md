@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/hiring-and-interviewing-training
 graph_nodes: [bss:capability/hiring-and-interviewing-training]
-sources: [bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/policy/people-practice-materials-follow-management-frameworks, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md]
+sources: [bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/policy/people-practice-materials-follow-management-frameworks, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5)]
 ---
 
 # Hiring and interviewing training and materials: capability contract
@@ -21,6 +21,9 @@ Promises a team training in how to hire and interview, and the current materials
 | Request for training or materials | That a team wants hiring and interviewing training, or picks up the published materials | Membership & hiring (Product Team) | no | always |
 | Published role and pay frameworks | The published roles and base pay rates the materials must match | Talent acquisition (Management Team) | no | always |
 | Outside programmes and materials | What training providers offer | Training & coaching providers (external party, through an anti-corruption layer) | no | when an outside programme is used |
+| Published obligations register | The employment obligations the materials rest on, and changes to them | Compliance (Management Team), read directly (People Enablement 3) | no | when an obligation changes |
+| Explanation of a changed obligation | What a changed obligation means for the materials | Regulatory & compliance advisory, on request only; revision does not wait for it (People Enablement 3) | no | when the trainer asks |
+| Published privacy requirements | What the materials must meet on privacy | Privacy & data protection; the Privacy officer helps when the trainer is unsure (People Enablement 4) | no | at approval of a release, where published |
 
 ## Outputs
 
@@ -29,6 +32,8 @@ Promises a team training in how to hire and interview, and the current materials
 | Training delivered | That the team's members have been trained | Membership & hiring (Product Team) | no |
 | Current hiring and interviewing materials | The released materials, each release approved by the candidate role `bss:role/people-practice-trainer` | Membership & hiring (Product Team) | no |
 | Screening guides | Guides that follow the same practices as the materials | Candidate screening support | no |
+| Release version and "under revision" mark | Which release is current, and that it is under revision because an obligation it rests on changed | Membership & hiring (Product Team); Candidate screening support | no |
+| Notice of what changed | What changed in a new release | Teams (Membership & hiring) and screeners (Candidate screening support) | no |
 
 ## Preconditions
 

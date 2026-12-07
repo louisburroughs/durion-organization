@@ -69,12 +69,17 @@ Settled by a recorded source:
 - **The team takes another route, or none.** What it buys and how stand as the team decides; "a team may buy a service from outside within limits" (context map, design principle 1; domain map, Scope decisions, "Buying services from outside").
 - **The capability is asked to choose the route or the vendor, or to place the order.** It does not (rule below).
 - **A route depends on an outside-buying limit.** The limits are set by the Management Team and published in the service catalog; the advice never sets, changes or waives one (policy below, "What it does not change"). No limit has a value yet (`CLAUDE.md`, Known gaps).
+- **The need is a technical component.** The team reaches the Technical Team's build-or-buy evaluation and vendor and licence assessment by a service request; the advice points the team to that request and takes no build-or-buy decision (decisions-steward-survey.md, Procurement Advisory 4; needs agreement from `tech-architecture-standards`).
+- **The need is for something used across teams.** The Management Team's Procurement buys it and holds the contract; the advice points the team there (Procurement Advisory 4; needs agreement from `mgmt-shared-operations`).
+- **The need is the team's own AI model provider account.** The team buys it and holds the account within its limits, like any outside service (Procurement Advisory 4).
+- **A vendor Procurement already holds serves the need.** It is listed among the options; the team may choose it but need not (People Enablement 11, said there of recruiting partners).
+- **The need is a recruiting partner.** The sourcing advice reaches the team through Recruiting partner sourcing, in one hand-back with the fitting partners (People Enablement 11).
+- **The advice is given after a vendor failure that was a security or data incident** (`bss:journey/vendor-failure-advice`, stage 4). It draws on a summary of the incident's outcome and the notification decision, never on the incident record itself (Procurement Advisory 10; needs agreement from `bss-data-management-security`).
 
 Not settled; each is an open question:
 
 - Which sourcing routes exist (Open questions, 1).
-- How the vendors held in the Management Team's Procurement for every product are known to this capability (Open questions, 2).
-- A need that is a technical component (Open questions, 3).
+- How the vendors held in the Management Team's Procurement are known to this capability, and what counts as "used across teams" (Open questions, 2).
 - A request from a team that is not a Product Team (Open questions, 4).
 - When a person joins, and what follows when the review afterwards finds advice wrong (Open questions, 5).
 
@@ -123,9 +128,9 @@ Nothing in the Business Support or Management RAG covers sourcing or buying an o
 
 ## Open questions
 
-1. **Which sourcing routes exist.** The sources name three things: a vendor already held in the Management Team's Procurement for every product (graph description), buying from outside within limits (domain map), and, for a technical component, the Technical Team's build-or-buy decision. No list of routes is recorded, and the "self-service guide to the open sourcing routes" is not written.
-2. **How the vendors held in the Management Team's Procurement are known here.** The graph has the advice point a team to "the contracts with vendors every product depends on"; no context-map row carries a list of them, or a request, between Sourcing & purchasing advice and the Management Team's Procurement. Whether a team must consider or use such a vendor is not recorded. Needs agreement from `mgmt-shared-operations`.
-3. **A need that is a technical component.** `bss:journey/purchase-advice` stage 3 records the gap: "the domain map does not say how a buying request is routed to the Technical Team's build-or-buy decision". Needs agreement from `tech-architecture-standards`.
+1. **Which sourcing routes exist.** The sources name four: a vendor already held in the Management Team's Procurement (graph description), with anything used across teams bought there (Procurement Advisory 4); buying from outside within limits (domain map), which includes a team's own AI model provider account (Procurement Advisory 4); and, for a technical component, a service request for the Technical Team's build-or-buy evaluation and vendor and licence assessment (Procurement Advisory 4). No full list is recorded, and the "self-service guide to the open sourcing routes" is not written.
+2. **How the vendors held in the Management Team's Procurement are known here.** No context-map row carries a list of them, or a request, between Sourcing & purchasing advice and the Management Team's Procurement. Whether a team must use such a vendor is settled for recruiting partners (it need not; People Enablement 11) and is taken here for any need. Which needs count as "used across teams" is to be determined by Procurement under a published rule (Legal other 19), not yet written. Needs agreement from `mgmt-shared-operations`.
+3. **Settled: a need that is a technical component.** The team makes a service request to the Technical Team's build-or-buy evaluation and vendor and licence assessment (Procurement Advisory 4). Which Technical Team subdomain takes the request and how is for `tech-architecture-standards`.
 4. **Which teams may ask.** The domain map scopes the advice to Product Teams. Business Support's own buying (`bss:journey/external-coach-engagement`, `bss:journey/external-programme-adoption`), the Technical Team (`tech:journey/build-or-buy-decision`) and the Management Team (`mgmt:journey/spend-overview-cycle`) appear as users. Needs agreement from `mgmt-shared-operations` and `tech-architecture-standards`.
 5. **When a person joins, and the review afterwards.** "Unusual or large purchases" has no definition; no outside-buying limit has a value. What a role reviews after advice has reached the team, and what follows when it finds advice wrong, is not recorded.
 6. **What passes to Vendor management advice, and when.** The row says "vendors chosen"; the graph and `bss:journey/vendor-selection-advice` stage 1 hand over the vendors under consideration, before any choice.

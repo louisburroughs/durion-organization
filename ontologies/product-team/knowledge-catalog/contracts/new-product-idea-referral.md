@@ -70,7 +70,8 @@ It promises nothing about whether the Venture proposer takes the idea up, nor ab
 | The Innovation liaison declines the drafted referral | `pt.declined.new-product-idea-referral-not-accepted` | Nothing is passed on; the innovation stays in Local innovation | Change the referral and propose it again, or leave the innovation where it is |
 | The innovation falls within the existing product's scope | `pt.declined.idea-within-existing-product-scope` | It is not passed on as a new product idea (guarantee 3) | Treat it as an improvement of the existing product (Product roadmap & improvement). Open: how it gets there |
 | It cannot be said whether the innovation is inside or outside the existing product's scope | `pt.undecided.new-product-scope-boundary` | Open: where the line falls is not defined | Stops and raises the open question (open question 3) |
-| A referral is asked for an idea that comes from a customer need or a scope review, with no innovation behind it | `pt.undecided.new-product-idea-origin-undefined` | Open: no rule says how such an idea arrives | Stops and raises the open question (open question 1) |
+| A referral is asked for an idea that comes from a customer need or a scope review, with no innovation behind it | Proposed code pt.not-permitted.new-product-idea-not-from-innovation (not yet in errors.md); replaces `pt.undecided.new-product-idea-origin-undefined`, settled by Product Evolution 7 | Nothing is referred (precondition 3) | Take the idea straight to New product & ontology proposals |
+| The Venture proposer declines the referred idea | Proposed code pt.declined.new-product-idea-declined-with-reasons (not yet in errors.md) | The referral ends; the reasons are with Local innovation (guarantee 5) | Leave the innovation in Local innovation, or share it with the Technical Team |
 | A referral is looked for and none exists for the innovation | `pt.not-found.new-product-idea-referral-not-found` | Nothing is returned as a referral | Have one drafted |
 
 ## Rules enforced
@@ -84,7 +85,7 @@ Edges to capabilities of `pt:journey/new-product-proposal` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Opportunity assessment (`pt:capability/opportunity-assessment`) | requires | New product idea referral | Its precondition 1 ("a new product idea has been referred") holds only because the referral was approved (guarantee 1) |
-| Proposed ontology drafting (`pt:capability/proposed-ontology-drafting`) | requires | New product idea referral | Its precondition 1 names this capability. Open: "taken up" there, "referred" here (open question 2) |
+| Proposed ontology drafting (`pt:capability/proposed-ontology-drafting`) | requires | New product idea referral | Its precondition 1 names this capability. The one end point is take-up (Product Evolution 7), so `pt.not-ready.new-product-idea-not-taken-up` is the code that stands; for an idea from a customer need or a scope review the requirement is on New product & ontology proposals, not on this capability |
 | New product idea referral | precedes | Market and competitor analysis (`pt:capability/market-and-competitor-analysis`) | Journey stage 1 before stage 2. Mere order |
 | New product idea referral | precedes | Customer discovery research (`pt:capability/customer-discovery-research`) | Journey stage 1 before stage 2. Mere order |
 
@@ -98,11 +99,11 @@ Edges to capabilities of `pt:journey/new-product-proposal` only.
 
 ## Open questions
 
-1. How an idea from a customer need or a scope review, with no innovation behind it, reaches New product & ontology proposals: through this capability or another way.
-2. Whether the referral ends when the idea is passed on or when the Venture proposer takes it up, and whether the Venture proposer may decline it. Opportunity assessment's precondition says "referred"; Proposed ontology drafting's says "taken up".
+1. *Settled (Product Evolution 7):* an idea from a customer need or a scope review goes straight to New product & ontology proposals. No context-map row inside the domain names that route yet.
+2. *Settled (Product Evolution 7):* the referral ends when the Venture proposer takes the idea up or declines it with reasons. Opportunity assessment's precondition still says "referred" (pass-on to that capability's text).
 3. Where the line of the existing product's scope falls, and how the scope is stated.
 4. What a referral must contain, and whether it may name the member who made the discovery. *Proposed:* it names no person.
 5. What happens to an innovation within the existing scope, or within another team's product.
 6. Whether a referred innovation is also shared with the Technical Team, and in which order.
-7. Whether the team agrees a referral by consensus, or only the proposal that may follow.
+7. *Settled (Product Evolution 1):* the Innovation liaison refers alone; the team's consensus is needed only to submit the proposal that may follow.
 8. Whether a local trial must come before a referral.

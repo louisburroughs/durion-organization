@@ -109,3 +109,4 @@ The edge `bss:capability/responsibility-allocation` precedes `bss:capability/tea
 5. What the plan may hold about a member, and whether an AI agent drafting it may read members' commitments.
 6. Whether the hand-overs inside Team Management need an agreed message.
 7. Guarantee 5 has no scenario.
+8. Guarantee 7 needs a typed edge from Budget-to-actuals tracking to this capability in `bss:journey/operating-budget-cycle`, stage 5; listed for the graph.

@@ -48,13 +48,16 @@ Promises the corporation that a term sheet is agreed with a prospective investor
 | Modelled terms and compared options | Options for the people who negotiate | Investor relations officer; Chief executive officer; Treasurer | no |
 | The agreed term sheet | The terms agreed with the prospective investor | Prospective investors (external party); New investor relations (the offering filing, same subdomain) | yes (the investor's identity) |
 | That the negotiation ended without a term sheet | The outcome | New investor relations | yes (the investor's identity) |
+| That the investor is committed | The financing documents are signed (Finance & Investor Relations 15) | New investor relations (the investor stays there until the capital is received) | yes (the investor's identity) |
 
 ## Preconditions
 
 1. A prospective investor has put terms forward or is ready to discuss them (context map, external parties: "pitches, due diligence, term sheets"; "Terms on offer are assessed against the capital plan before they are agreed", Given).
 2. The capital plan shows the funding need the raise is sized to (context map, Capital planning to New investor relations; made true in stage 1 of the journey).
 3. For agreeing: the Treasurer's assessment of the terms against the capital plan is to hand ("Terms on offer are assessed against the capital plan before they are agreed").
-4. For agreeing: the signing authority register shows that the person agreeing may bind the company in this matter ("A term sheet is agreed for the company by a person who may bind it", second Given; signing authority policy, point 1).
+4. For agreeing: the signing authority register shows that the person agreeing may bind the company in this matter ("A term sheet is agreed for the company by a person who may bind it", third Given; signing authority policy, point 1).
+5. For agreeing: the Management Team has agreed the terms by consensus and the board has approved them through Board reporting ("The terms of a raise are agreed by the Management Team and approved by the board"; Finance & Investor Relations 2).
+6. For sending a term sheet to the investor: it has cleared the compliance gate ("The term sheet passes the compliance gate before it goes to the investor"; Finance & Investor Relations 14).
 
 ## Guarantees
 
@@ -63,6 +66,10 @@ Promises the corporation that a term sheet is agreed with a prospective investor
 3. A term sheet stands as agreed only when a person who may bind the company in this matter has agreed it ("A term sheet is agreed for the company by a person who may bind it").
 4. Agreeing a term sheet files no offering and receives no capital ("Agreeing a term sheet files nothing and receives no capital").
 5. No list of who may bind the company is kept here (signing authority policy, points 1 and 2; no scenario).
+6. No term sheet stands as agreed without the Management Team's consensus and the board's approval ("Terms the board has not approved are not agreed").
+7. Outside legal counsel supports the term sheet and financing documents ("Outside legal counsel supports the financing documents").
+8. No term sheet leaves the company without clearing the compliance gate ("The term sheet passes the compliance gate before it goes to the investor").
+9. An investor counts as committed once the financing documents are signed, and not before ("An investor counts as committed once the financing documents are signed").
 
 ## Error behaviour
 
@@ -75,8 +82,9 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The terms on offer do not fit the capital plan | `mgmt.undecided.terms-outside-capital-plan` (*new*) | Nothing is agreed on them; the capital plan is not changed here | Stops and raises the open question (entry, open question 4) |
 | Nothing records who may agree or sign a term sheet for the company | `mgmt.undecided.signing-authority-not-defined` | Nothing is agreed on an assumed authority (guarantee 3) | Stops and raises the open question with Governance (entry, open question 1) |
 | The person who would agree is not on the signing list for this matter | `mgmt.not-permitted.signatory-not-on-signing-list` | The term sheet does not stand as agreed | Has a person who may bind the company agree it |
-| It must be settled whether the board or the team's consensus approves the terms first | `mgmt.undecided.term-sheet-approval-authority` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
-| Legal advice on the terms or the financing documents is needed | `mgmt.undecided.legal-support-for-financing-documents` (*new*) | Nothing is assumed about who advises | Stops and raises the open question (entry, open question 2) |
+| A term sheet is to be agreed and the board has not decided the terms | `mgmt.not-ready.board-decision-not-given` | Nothing is agreed (guarantee 6) | Waits for the board's decision through Board reporting |
+| The board did not approve the terms | `mgmt.declined.board-approval-not-given` | No term sheet stands (guarantee 6) | Open: what follows a refusal is not recorded |
+| A term sheet is to go to the investor and has not cleared the compliance gate | `mgmt.not-ready.communication-not-cleared-at-disclosure-gate` | It does not leave the company (guarantee 8) | Takes it through the gate |
 | The company's people end the negotiation without agreeing | `mgmt.declined.term-sheet-not-agreed` (*new*) | No term sheet stands; nothing is filed | Open: whether the raise goes on with other prospective investors |
 | The prospective investor withdraws | `mgmt.withdrawn.prospective-investor-withdrew` (*new*, shared with investor pitching) | No term sheet stands with that investor | Open |
 

@@ -49,12 +49,13 @@ Settled by a recorded rule:
 
 - An opportunity agrees no terms and signs nothing. Terms are agreed in [Customer terms negotiation](customer-terms-negotiation.md); a contract is signed only under delegated authority within the limits or by the Management Team above them ([contract signature rule](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md), Business Support Team).
 - The deal stays the team's: asking Business Support for a draft hands over the deal facts, not the decision ([cross-domain contract](../../../business-support/knowledge-catalog/contracts/contract-support-to-sales-customer-contracts-contract-drafts-for-deals.md), Permitted interactions).
+- A prospect for whom Compliance returns a blocked trade-screening result: the result binds and the opportunity is closed. A pending match does not stop the opportunity moving to negotiation ([Customer screening referral](customer-screening-referral.md); steward survey, Go-to-Market 2).
+- A customer whose subscription cannot be activated after signature is still won: the order stays taken and not active, and Customer success & accounts is told (steward survey, Go-to-Market 3).
 
 Not settled; each is an open question:
 
 - What makes a lead qualified, and what an AI agent may decide alone for a self-service opportunity.
-- What makes an opportunity won (agreed terms, a signed contract or an active subscription).
-- A prospect that trade screening does not clear (`pt:capability/customer-screening-referral`; no entry written yet).
+- What makes an opportunity won, beyond the decision that an active subscription is not needed for it.
 - A prospect who withdraws.
 
 ## Rules it depends on
@@ -78,9 +79,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What makes an opportunity "won": the journey *Winning a customer* ends with a signed contract, recorded and handed over; the graph description says only "won or lost".
+1. What makes an opportunity "won": the journey *Winning a customer* ends with a signed contract, recorded and handed over; the graph description says only "won or lost". By decision a failed activation leaves the customer still won (steward survey, Go-to-Market 3), so an active subscription is not part of it; whether agreed terms or a signed contract is the point is not recorded.
 2. The "set rules" within which AI qualifies leads and handles self-service opportunities are not recorded. Until they are, no scenario lets an AI agent qualify or close an opportunity alone.
 3. Whether a lead can reach Sales & customer contracts other than from Marketing (the journey's trigger names a referral and self-service sign-up as well).
 4. A lead names a prospect and often a contact person. No privacy requirement for sales is published to this subdomain: the only privacy row into the Product Team lands in Knowledge acquisition & practitioner research. What US federal and state law, and Canadian law, require for contacting prospects and keeping their details is not in the RAG (evidence needed; the states are not listed).
 5. Whether every customer contract must be requested from Business Support. The domain map says "Business Support drafts contracts"; the drafting contract says nothing obliges a team to ask.
-6. Whether trade screening must be complete before an opportunity moves to negotiation (*Winning a customer* puts screening at stage 2; `bss:journey/contract-request-to-signature` has no screening stage for the customer).
+6. Settled (steward survey, Go-to-Market 2): trade screening need not be complete before an opportunity moves to negotiation; a clear result is a condition of signing and of activation, and a blocked result closes the opportunity. `bss:journey/contract-request-to-signature` still has no screening stage for the customer.

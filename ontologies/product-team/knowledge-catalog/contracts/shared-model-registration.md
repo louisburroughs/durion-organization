@@ -45,11 +45,12 @@ Promises the team that a registered model is adopted into its product only once 
 | An adopted model | That a registered model, in a version, is part of the product's model | Domain modeling & context mapping; Shared asset dependency tracking (same subdomain) for the dependency record; Shared semantic model registry for its record of adoptions (`tech:capability/model-adoption-record`) | no |
 | A model offered for registration | The model, with this team named as its governing team | Shared semantic model registry, Technical Team (`tech:capability/semantic-model-registration`) | no |
 | The governing team's decision on a change | Whether a model the team governs changes, and the new version if it does | Shared semantic model registry, Technical Team | no |
+| The governing team's authorization of reuse | Whether another Durion product may reuse a model this team governs (Product Ontology 15) | The asking team; Shared semantic model registry, Technical Team. Open: no row names it; Intellectual property support (Business Support) advises, on no recorded row | no |
 
 ## Preconditions
 
 1. To offer a model: this team built it (scenario "The team offers a model it built, as its governing team"; Technical Team domain map, Decisions from review).
-2. To offer a model: it is consistent with the team's approved catalog (same scenario; the Catalog steward's contribution in the graph).
+2. To offer a model: its meaning has been approved and it is consistent with the team's approved catalog (same scenario and "A model is not offered before its meaning is approved"; the Catalog steward's contribution in the graph; Product Ontology 2).
 3. To adopt a model: its domain and meanings have been judged compatible with the product's (scenarios "A registered model is adopted only once it is judged compatible" and "A registered model judged not compatible is not adopted"; guide 2, Established).
 4. For any offer, adoption or change: the Domain modeler has approved it (scenario "Nothing is offered or adopted without the Domain modeler's approval"; graph mode reason).
 
@@ -61,6 +62,7 @@ Promises the team that a registered model is adopted into its product only once 
 4. Registration moves no governance and no accountability to the Technical Team (scenarios "The team offers a model it built, as its governing team" and "A change to a model the team governs is the team's decision"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`).
 5. Nothing is offered, adopted or changed without the Domain modeler's approval (scenario "Nothing is offered or adopted without the Domain modeler's approval").
 6. Whether a model the team governs changes is the team's decision; the team never changes a shared model another team governs (scenario "A change to a model the team governs is the team's decision"; Technical Team domain map, Decisions from review).
+7. Reuse of a model this team governs by another Durion product is authorized or refused by this team, with Intellectual property support advising, and the authorization assigns no intellectual property (scenario "Reuse of a model inside Durion is authorized by its governing team"; Product Ontology 15).
 
 ## Error behaviour
 
@@ -76,7 +78,7 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | The Domain modeler does not approve an offer, adoption or change | `pt.declined.shared-model-proposal-not-approved` (new) | Nothing is offered, adopted or changed | Change the proposal, or leave it |
 | A registered model is asked for and the registry holds none | `pt.not-found.registered-model-not-found` (new) | Nothing is adopted | Check which model is meant, or model it within the product |
 | The team is to change a shared model another team governs | `pt.not-permitted.shared-model-changed-only-by-governing-team` (new) | The model is unchanged (guarantee 6) | Put the change to the governing team |
-| A model is to be offered and no rule says whether an IP step is needed | `pt.undecided.shared-model-contribution-ip-step` (new) | Nothing is offered on an assumption | Stop and raise the open question (open question 1) |
+| A model is to be offered before its meaning is approved | `pt.not-ready.proposed-entry-not-approved` | Nothing is offered (precondition 2) | Put the meaning for approval first |
 | A change to a model the team governs is to be made and no rule says how reusing teams are consulted | `pt.undecided.reusers-consultation-before-change` (new) | The model is unchanged | Stop and raise the open question (open question 2) |
 | Whether a model is registrable must be said and no criteria exist | `pt.undecided.shared-model-registrability-not-defined` (new) | The offer stands as made; nothing is assumed registered | Stop and raise the open question (open question 3) |
 | The Technical Team's generalization would change an offered model's terms | `pt.undecided.shared-model-generalization` (new) | The model is unchanged | Stop and raise the open question (open question 4) |
@@ -109,7 +111,7 @@ The edge `pt:capability/shared-asset-dependency-tracking` requires this capabili
 
 ## Open questions
 
-1. Whether contributing a model to another team needs any IP step (gap on stage 3 of `pt:journey/shared-model-contribution`).
+1. *Decided* (Product Ontology 15): the governing team authorizes reuse inside Durion, with Intellectual property support advising (guarantee 7). Which row carries the authorization and the advice is open.
 2. How the originating team consults reusing teams before a change (gap on stage 5 of the same journey).
 3. What makes a model registrable (gap on stage 3 of `tech:journey/shared-model-registration`).
 4. Whether generalization of a model's terms by the Technical Team changes the model (gap on stage 2 of the same journey).

@@ -15,6 +15,9 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
 ---
 
 # Readiness review: capability contract
@@ -25,7 +28,7 @@ Promises a member, and Transfer candidate availability, that a member counts as 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The published criteria | The advancement and transfer criteria the judgement is made against. Open: what they are, and whether transfer has its own (entry, open questions 1 and 2) | Advancement criteria definition (`tech:capability/advancement-criteria-definition`), same subdomain; no catalog entry | no | always |
+| The published criteria | The advancement and transfer criteria the judgement is made against. Open: whether transfer has its own (entry, open question 2) | Advancement criteria definition (`tech:capability/advancement-criteria-definition`), same subdomain | no | always |
 | Evidence of the member's growth through mentoring | What mentoring has shown of the member's growth ("Evidence of the member's growth through mentoring", graph). Open: what it holds (entry, open question 7) | Mentor (`tech:role/mentor`); Mentoring & skill growth, by the context-map row "readiness"; held in Talent Development | yes | always |
 | That a review is asked for | That the member's readiness is to be judged, and whether to advance or to transfer. Open: who may ask, and when (entry, open question 4) | Open | yes | always |
 | The member's part | Open: what part the member concerned takes (entry, open question 4) | The member concerned; no role in the graph stands for a member | yes | Open |
@@ -35,9 +38,9 @@ Promises a member, and Transfer candidate availability, that a member counts as 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Evidence set against the criteria | The Mentor's evidence assembled against the published criteria; not a finding | Capability assessor (`tech:role/capability-assessor`) | yes |
-| The readiness finding | That the Capability assessor has found the member ready, or not ready, to advance or to transfer | Transfer candidate availability (`tech:capability/transfer-candidate-availability`, its contract's first input), same subdomain; the member concerned; the Mentor. Held in Advancement & transfer pathways | yes |
+| The readiness finding | That the Capability assessor has found the member ready, or not ready, to advance or to transfer, and from when it stands until it lapses | Transfer candidate availability (`tech:capability/transfer-candidate-availability`, its contract's first input), same subdomain; the member concerned; the Mentor. Kept in the Technical Team's own record, in Advancement & transfer pathways; not sent to the Management Team (Talent Development 5) | yes |
 | Readiness evidence for the selecting team | What the finding rests on, as far as it is later to be shown. Open: what is shown (availability entry, open question 3) | Transfer candidate availability, through the Capability assessor (graph: "Readiness evidence for the selecting team") | yes |
-| The finding, for an advancement | Open: who decides an advancement after the review (entry, open question 3) | Open | yes |
+| The finding, for an advancement | That the member has been found ready to advance, for the Technical Team's consensus on the advancement (Talent Development 1) | Consensus decisions & escalation (Team Management, Technical Team). No context-map row carries it yet | yes |
 
 ## Preconditions
 

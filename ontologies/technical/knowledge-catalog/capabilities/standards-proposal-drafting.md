@@ -16,6 +16,7 @@ sources:
   - tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
   - mgmt:catalog/contract/standards-publication-and-versioning
   - bss:catalog/policy/security-policies-published-once-for-every-team
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
 ---
 
 # Standards proposal drafting

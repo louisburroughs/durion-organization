@@ -11,6 +11,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - CLAUDE.md
   - mgmt:catalog/capability/operating-procedure-documentation
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
 ---
 
 # Organization ontology stewardship

@@ -76,7 +76,7 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 | The enterprise risk taxonomy is needed and not defined | `mgmt.undecided.risk-taxonomy-not-defined` | The report is kept as given; nothing is recorded in an assumed taxonomy | Stops and raises the open question (entry, open question 1) |
 | A report does not say which domain, team or product it comes from | `mgmt.not-ready.risk-report-source-not-stated` | Nothing is recorded. *Proposed shape:* no scenario covers it | States the source and reports again |
 | A report holds a fact about one person | `mgmt.not-permitted.individual-data-in-risk-reporting` (new in this agent's run for `mgmt:journey/cash-and-payment-run-cycle`) | Nothing about the person is recorded (guarantee 4) | Reports the aggregate |
-| A report arrives over a link no context map records | `mgmt.undecided.risk-report-link-not-agreed` | Open | Stops and raises the open question (entry, open question 5) |
+| A report arrives over a link no context map records (a team's approved report from its Team Management is decided, steward survey Risk & Compliance 5, but its rows are not yet in the context maps) | `mgmt.undecided.risk-report-link-not-agreed` | Open | Stops and raises the open question (entry, open question 5) |
 | A risk is asked for and the register does not hold it | `mgmt.not-found.risk-not-in-register` (new in this agent's run for `mgmt:journey/delegated-limit-setting`) | The absence is not a finding that there is no risk | Asks the domain or team whether it has reported |
 | Risk signals are asked for by the portfolio review or a team failure determination | `mgmt.undecided.risk-signals-to-portfolio-not-agreed` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open question 2) |
 | It must be known what the review afterwards tests, or what happens to an entry found wrong | `mgmt.undecided.risk-register-review-not-defined` | The entry stands as recorded and shows as not reviewed | Stops and raises the open question (entry, open question 4) |
@@ -116,5 +116,6 @@ An edge from team failure determination (stage 5) to this capability, for the ri
 2. Risk signals out to Product portfolio management have no context-map row (entry, open question 2). Its answer decides whether investment case management and team failure determination `require` this capability.
 3. What a report must contain and how often it is made (entry, open question 3).
 4. The review afterwards (entry, open question 4).
-5. The links that are graph or journey links only (entry, open question 5).
-6. Whether a risk entry may name a customer or a supplier, and who may read the register (entry, open question 7).
+5. The links that are graph or journey links only (entry, open question 5). Decided for the teams' own reports (steward survey Risk & Compliance 5): a row from each team's Team Management, and from the Technical Team's technical risk reporting, to Enterprise risk; the rows are to be added to the context maps.
+6. Whether a risk entry may name a customer or a supplier, and who may read the register (entry, open question 7). Nothing identifying a person reaches the register by default (guarantee 10).
+7. A team's report missing at the end of a cycle: the decision gives "no risk" as an explicit report, but does not say what follows a report that does not come. No error code is defined for a missing report, for a second report of the same cycle, or for a group too small to hide a person (steward-survey knock-on notes).

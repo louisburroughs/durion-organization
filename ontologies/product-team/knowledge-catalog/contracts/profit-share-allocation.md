@@ -94,6 +94,7 @@ Failures of the calculation are defined by Business Support's contract, not here
 - `pt:catalog/policy/bonus-structure-within-corporate-rules` (point 5): guarantee 4.
 - `mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support` (the Management Team's rule; honoured from the team's side): precondition 1, guarantee 5.
 - `bss:catalog/policy/financial-advice-is-advisory`: guarantee 3.
+- Steward survey decisions Finance 1, 2 and 4 (Product Team, Decisions from review): precondition 2, guarantees 6 and 7.
 
 ## Related capabilities
 
@@ -120,14 +121,14 @@ Not reported: edges to the other teams' profit-share allocation capabilities in 
 
 For the steward:
 
-1. **Is the split of the profit share a collective decision made by consensus?** The graph edge, the mode reason and the journey say so; no domain-map sentence does (policy `team-allocates-its-own-profit-participation`, point 3). If not, precondition 2, guarantee 2 and scenarios 1 and 2 change.
+1. Settled (Finance 1): the period's split is agreed by consensus.
 
 Parked:
 
-2. **A nil share or a loss** (domain map, open question 4).
+2. **A nil share or a loss** (domain map, open question 4). When no bonus allocation results, "nothing allocated" is reported and the share is held (Finance 4).
 3. **Uses other than marketing, bonuses and R&D, and what is left unallocated or unspent.**
-4. **No context-map row** between Profit participation allocation and Consensus decisions & escalation for the proposed and the agreed split; and where the agreed split is kept (here, the team decision record, or both). Needs agreement from `pt-management`.
-5. **Changing an agreed split.**
+4. **No context-map row** between Profit participation allocation and Consensus decisions & escalation for the proposed and the agreed split. The team decision record holds the split (Finance 4). Needs agreement from `pt-management`.
+5. **Changing an agreed split after bonuses are paid or funds committed.** Before payment, guarantee 7 applies (Finance 4).
 6. **The cross-domain contract for the calculated profit participation**, and whether a team can question a calculation before allocating. Needs agreement from `bss-financial-advisory` and `mgmt-finance-investor-relations`.
-7. **Personal stake of every member in the bonus portion**; Governance's conflict-of-interest rule has no recorded content.
+7. Settled in part (Finance 2): a stake every member shares does not stop the split. How a stake particular to one member is handled is the content of Governance's conflict-of-interest rule, not recorded.
 8. **The stage's name.** Stage 2 of the Management journey is "Allocation of bonuses by the team"; this capability agrees the bonus *portion*, and the allocations to members come from Bonus structure design.

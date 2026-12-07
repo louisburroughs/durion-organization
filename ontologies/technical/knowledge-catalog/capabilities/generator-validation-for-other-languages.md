@@ -14,6 +14,7 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/mcp-tool-catalog-generation
   - tech:catalog/capability/mcp-specification-tracking
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 4)
 ---
 
 # Generator validation for other languages

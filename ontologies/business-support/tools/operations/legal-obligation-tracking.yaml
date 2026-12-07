@@ -142,7 +142,7 @@ operations:
     open_note: "Closed by Legal 14 (7 December 2026): Compliance's obligations register is the single source and no view is kept here. The operation and fact ids still say 'view'; a rename is for the generators (survey knock-on notes, bss-legal)."
 
   - id: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
-    purpose: "Approve a change to the view so that it stands and is passed to Compliance, and to Privacy & data protection and Contract support where it concerns them."
+    purpose: "Approve an assessed change so that it is passed to Compliance, which updates the register, and to Contract support where a template carries the regulatory terms it touches."
     kind: command
     when_to_use: >-
       Use it when a person holding the Regulatory advisor role has reviewed the proposed
@@ -157,16 +157,10 @@ operations:
         personal_data: false
         required: always
     outputs:
-      - fact: "The current view"
-        to: "bss:subdomain/regulatory-compliance-advisory"
-        personal_data: false
       - fact: "New or changed obligations Business Support has come to know of"
         to: "mgmt:subdomain/compliance"
         personal_data: false
-      - fact: "The legal requirements for privacy"
-        to: "bss:subdomain/privacy-data-protection"
-        personal_data: false
-      - fact: "The regulatory terms"
+      - fact: "The assessment for templates"
         to: "bss:subdomain/contract-support"
         personal_data: false
       - fact: "The record of the Regulatory advisor's approval"
@@ -179,7 +173,6 @@ operations:
       - "bss.not-permitted.obligations-register-published-in-compliance"
       - "bss.not-permitted.obligation-tracking-changes-only-the-view"
       - "bss.undecided.obligation-view-handover-message"
-      - "mgmt.undecided.register-and-advisory-view-differ"
     permission: "bss:permission/legal-obligation-tracking/approve-obligation-view-change"
     callers:
       roles:

@@ -88,4 +88,4 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 2. Is training required before a team may interview, or offered? No source makes it a condition, and a condition would be an approval gate, which the context-map rules exclude. This entry treats it as offered.
 3. What the materials must say about lawful interviewing and selection (questions that may or may not be asked, equal-employment rules) needs outside sources not in the RAG, and depends on the US states involved, which are not listed.
 4. The corporate hiring procedures the training must reflect are not yet defined (operating model: "To define: ... hiring and transfer procedures").
-5. No capability covers publishing and versioning the materials, or telling teams they changed (gaps in the Business Support journeys).
+5. *Decided 7 December 2026 (People Enablement 5):* publishing, versioning, the "under revision" mark and telling teams and screeners what changed sit in People-practice training & materials, not in Service catalog publication. The tool design has no operation yet for the mark or the notice.

@@ -16,6 +16,9 @@ sources:
   - tech:catalog/contract/cross-context-validation
   - tech:catalog/contract/component-advisory-and-withdrawal
   - tech:catalog/contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
 ---
 
 # Adopter fault notification
@@ -52,7 +55,7 @@ A fault in a packaged innovation, reported by an adopter or found by the Technic
 
 ## Ends when
 
-Every team the register shows as having adopted the packaged innovation has been sent an approved warning with guidance on what to do; or the drafted warning has been declined and nothing has been sent. Correcting or withdrawing the component follows in stage 5 (journey outcome: "a corrected or withdrawn component is released"), outside this capability.
+Every team the register shows as having adopted the packaged innovation has been sent an approved warning with guidance on what to do; or the drafted warning has been declined and nothing has been sent. A security-relevant part of the fault has gone once to Business Support's Vulnerability tracking instead (steward survey decision, Experimentation & Innovation 5). Correcting or withdrawing the packaged innovation follows (journey outcome: "a corrected or withdrawn component is released"); it also sits in Packaging & dissemination while the item is only a packaged innovation (Experimentation & Innovation 3), but no capability of the subdomain is yet named for it (Open questions 1).
 
 ## Exceptions
 

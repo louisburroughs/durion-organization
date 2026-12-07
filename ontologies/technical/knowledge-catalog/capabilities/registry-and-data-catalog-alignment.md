@@ -16,6 +16,7 @@ sources:
   - bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
   - tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them
   - tech:catalog/capability/semantic-model-registration
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
 ---
 
 # Registry and data catalog alignment
@@ -97,7 +98,7 @@ None intended. Alignment compares entries that describe assets and models; where
 
 ## Open questions
 
-1. **Which side changes on a disagreement** (gap, `tech:journey/registry-data-catalog-alignment`, stage 3). Until decided, a difference is listed, and nothing on either side is changed to settle it.
+1. **Which side changes on a disagreement.** Decided 7 December 2026 (Knowledge Engineering 5): neither side automatically; the difference is listed and the model's governing team is told (Exceptions). How the governing team is told has no context-map row of its own; the existing row to the governing team's Domain modeling & context mapping ("shared model registry") is the nearest.
 2. **Knowledge formats.** The registry's knowledge format is not recorded, nor is the data catalog's (`bss.undecided.data-catalog-format`; Business Support entry, open question 2).
 3. **The Data steward's part.** The graph mode reason says "a role holder approves each one"; the accountable role is the Semantic registry curator. Whether a change that touches the data catalog also needs the Data steward is not recorded; Data catalog maintenance records entries without prior approval and the Data steward samples them afterwards (`bss:catalog/contract/data-catalog-maintenance`, guarantee 1).
 4. **Assets with no registered model.** Whether stage 4 aligns anything for a business data asset that has no model in the registry (Semantic model registration, open question 1).

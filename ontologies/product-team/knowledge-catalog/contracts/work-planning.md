@@ -64,7 +64,7 @@ Who does what, and the members' commitments, are not inputs here: they are input
 5. Planning changes no agreed roadmap, no TMLU and no allocation of responsibilities, and matches no work to a member ("Planning changes no roadmap, no TMLU and no allocation").
 6. The plan holds nothing of the content of a TMLU (`pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 4). No scenario (open question 8).
 7. Work that lands on the team from another journey becomes planned work here before Commitment and capacity matching sets it against members' commitments; a declared mandatory change enters through Mandatory change planning instead (scenario "Work from another journey is planned before it is matched"; steward survey, Management 17).
-8. A work plan, and a member's own planned work, need no consensus decision as a precondition: the team's consensus is a precondition only where an outcome binds the team (steward survey, Management 6). The plan does not settle a trade-off or change the roadmap (guarantee 5), which stay with the team's consensus.
+8. A work plan, and a member's own planned work, need no consensus decision as a precondition: the team's consensus is a precondition only where an outcome binds the team (scenario "A work plan needs no consensus decision to take effect"; steward survey, Management 6). The plan does not settle a trade-off or change the roadmap (guarantee 5), which stay with the team's consensus.
 
 It promises nothing about dates: no source gives a planning period, and the terms of a notice to customers are open in Product retirement execution.
 

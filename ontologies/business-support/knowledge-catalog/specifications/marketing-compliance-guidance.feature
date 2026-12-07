@@ -2,6 +2,10 @@
 # status: draft
 # steward: TBD
 # capability: bss:capability/marketing-compliance-guidance
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
 # Roles named here are candidate roles from the graph; none is agreed.
 # No scenario states a law: the RAG holds no source on advertising,
 # marketing-consent or privacy law (US federal or state, or Canada).
