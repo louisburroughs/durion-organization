@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/insurance-programme-management]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Responsibilities confirmed in review, Insurance; Decisions from review, how insurers' requirements reach the published conditions of employment)
   - ontologies/management/domain-models/context-map.md (section 3, External parties: Insurers and Enterprise risk; section 1, Enterprise risk to Talent acquisition)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stage 4; mgmt:journey/insurance-claim; mgmt:journey/insurance-programme-renewal)
@@ -79,13 +81,13 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. How much control the insurer takes over the defence, including the choice of counsel and the decision to settle. For the steward: it would change stages 5 to 7 of `mgmt:journey/lawsuit-defence` and the outcome of Defence direction's and Dispute settlement's specifications.
+1. *Decided in principle 7 December 2026 (steward survey Risk & Compliance 14):* where a claim is insured, counsel and settlement follow the policy's consent terms, checked here. What those terms say depends on policy wording, which is not recorded.
 2. Who may bind insurance cover for the corporation; the delegated signature limits are not defined.
 3. When an insurer must be notified of a claim and what a notification must hold. Nothing is recorded; no time limit is stated here.
 4. What happens when a claim is not covered, or the insurer declines or reserves its position.
 5. Whether a broker is an external party on the context map, how it is engaged (Procurement) and paid, and whether notifications go through the broker or to the insurer.
 6. What about the claim reaches the insurer when the other party is a person, and under which privacy rule. Needs a privacy requirement from `bss-data-management-security`.
-7. Whether insurance is one capability or several (placing cover, claims, risk surveys): the graph has one, and the journeys use it for each.
-8. Which Enterprise risk capability is the source of the conditions insurers require for the published conditions of employment (Management domain map, open question 9).
+7. *Decided 7 December 2026 (steward survey Risk & Compliance 3):* this is the single insurer-facing capability in Enterprise risk. It takes notice of any loss that may be insured, from any incident or team (first-party losses and losses below emergency level included), not only from a declared emergency or a claim. The notice from other teams crosses no context-map row yet.
+8. *Decided 7 December 2026 (steward survey Risk & Compliance 3):* insurers' conditions reach Talent acquisition from here, and Risk assessment and treatment supplies the conditions the risk position requires (closes this part of Management domain map, open question 9).
 9. Workers' compensation is state-specific and no capability names it (gap in a workplace-injury journey; `mgmt.undecided.workers-compensation-claim`).
 10. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

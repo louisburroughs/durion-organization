@@ -67,12 +67,9 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | A match is to be proposed and no planned work is drafted, revised or current | `mgmt.not-ready.planned-work-to-match-missing` (new) | Nothing is proposed | Has the work planned (Team work planning), then starts again |
 | No allocation of responsibilities exists to match against | `mgmt.not-ready.allocation-of-responsibilities-missing` (existing; worded for the coverage review, would need widening) | Nothing is proposed | Has the responsibilities allocated (Responsibility allocation), then starts again |
 | A match is to stand and the member has not confirmed it | `mgmt.not-ready.commitment-match-not-confirmed-by-member` (new) | The work is not matched to that member (guarantee 2) | Asks the member, or proposes another member |
-| A confirmed match is to be passed on and has not been approved | `mgmt.not-ready.commitment-match-not-approved` (new) | The match is not passed on; the plan is unchanged (guarantee 2) | Puts the match to the Management Team work coordinator |
-| The approver declines a match | `mgmt.declined.commitment-match-not-approved` (new) | The match does not stand | Proposes another match, or reports the work as unmatched |
 | A match is asked for and none has been made for that work | `mgmt.not-found.commitment-match-not-found` (new) | Nothing is returned | Has the work matched |
 | Matching is asked to allocate or reallocate a responsibility | `mgmt.declined.commitment-matching-allocates-no-responsibility` (new) | No responsibility is allocated (guarantee 4) | Takes the need to Responsibility allocation |
-| What follows for unmatched work is asked | `mgmt.undecided.unmatched-work-follow-up` (new) | The work is reported as unmatched; nothing else is done on the caller's assumption | Stops and raises the open question (entry, open question 3) |
-| Who approves a match besides the member has to be known | `mgmt.undecided.commitment-match-approver` (new) | Nothing is approved on the caller's assumption | Stops and raises the open question (entry, open question 2) |
+| After a departure, work is to be matched before the new allocation is recorded | `mgmt.not-ready.allocation-of-responsibilities-missing` (existing; would need widening) | Nothing is matched (guarantee 3) | Waits for Responsibility allocation to record the new allocation |
 | Whether matching comes before or after the plan is approved has to be known | `mgmt.undecided.matching-and-plan-approval-order` (new) | Nothing is matched on the caller's assumption about the order | Stops and raises the open question (entry, open question 4) |
 | A match would leave a member overcommitted and a measure is needed | `mgmt.undecided.overcommitment-measure` (existing) | No member is reported as overcommitted | Stops and raises the open question (entry, open question 5) |
 | A member declines a proposed match and the disagreement is to be settled | `mgmt.undecided.declined-commitment-match` (new) | The match does not stand | Stops and raises the open question (entry, open question 6) |
@@ -80,7 +77,7 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 
 ## Rules enforced
 
-- No policy or invariant in a catalog governs this capability. Preconditions 3 and 4 and guarantees 1 and 2 rest on the graph's mode and mode reason, candidates. Guarantee 3 rests on the journey and the departure handover contract. Guarantee 4 rests on the domain map's split between Project management and Responsibilities & TMLUs, and on the non-ratification of the TMLU for Management Team members (domain map, open question 2).
+- No policy or invariant in a catalog governs this capability. Precondition 3 and guarantees 1 and 2 rest on the graph's mode and mode reason, candidates, and on the steward survey decision (Team Management 3). Guarantee 3 rests on the journey, the departure handover contract and the steward survey decision (Team Management 5). Guarantee 4 rests on the domain map's split between Project management and Responsibilities & TMLUs, and on the non-ratification of the TMLU for Management Team members (domain map, open question 2).
 
 ## Related capabilities
 

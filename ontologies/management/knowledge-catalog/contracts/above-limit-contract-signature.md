@@ -66,7 +66,7 @@ Promises a team whose contract exceeds its delegated signature limit that the co
 
 ## Error behaviour
 
-Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); `bss.undecided.delegated-limit-values`, `mgmt.undecided.transaction-signatory-not-named`, `mgmt.not-ready.board-decision-not-given`, `mgmt.not-ready.vote-outcome-not-certified` and `mgmt.withdrawn.product-sale-abandoned` exist, the others are new with this contract. `mgmt.undecided.board-approval-before-signature` is no longer used (Strategy & Governance 9).
+Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); `bss.undecided.delegated-limit-values`, `mgmt.undecided.transaction-signatory-not-named`, `mgmt.not-ready.board-decision-not-given`, `mgmt.not-ready.vote-outcome-not-certified`, `mgmt.withdrawn.product-sale-abandoned` and `mgmt.withdrawn.corporate-transaction-abandoned` exist, the others are new with this contract. `mgmt.undecided.board-approval-before-signature` is no longer used (Strategy & Governance 9).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -81,7 +81,8 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | It must be known what the review tests, or whether risk or trade-compliance input other than the vendor-choice checks is a condition of signature | `mgmt.undecided.above-limit-review-criteria` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
 | A transaction's contracts are to be signed and the board has not resolved on it | `mgmt.not-ready.board-decision-not-given` | Nothing is signed (precondition 5) | Waits for the board's resolution (Board reporting) |
 | A transaction's contracts are to be signed and a required vote has not been certified | `mgmt.not-ready.vote-outcome-not-certified` | Nothing is signed (precondition 5) | Waits for the certified outcome |
-| The vote fails or the signature does not take place | `mgmt.withdrawn.product-sale-abandoned` | The transaction ends as abandoned, with reasons in the corporate records (guarantee 7) | The prepared items are withdrawn. The code names the product sale; a company-level transaction needs its own code (survey knock-on notes) |
+| The vote fails or the signature does not take place on a product sale or spin-off | `mgmt.withdrawn.product-sale-abandoned` | The sale ends as abandoned, with reasons in the corporate records (guarantee 7) | The prepared items are withdrawn |
+| The vote fails or the signature does not take place on a company-level transaction | `mgmt.withdrawn.corporate-transaction-abandoned` | The transaction ends as abandoned, with reasons in the corporate records (guarantee 7) | The prepared items are withdrawn |
 | The other party withdraws before signature | `mgmt.withdrawn.counterparty-withdrew-before-signature` | Nothing is signed. Open: what else follows | Open |
 
 ## Rules enforced

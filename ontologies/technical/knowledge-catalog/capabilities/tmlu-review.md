@@ -19,6 +19,10 @@ sources:
   - tech:catalog/contract/tmlu-record-keeping
   - tech:catalog/contract/tmlu-negotiation
   - tech:catalog/contract/responsibility-allocation
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 12)
 ---
 
 # TMLU review
@@ -122,7 +126,7 @@ A member's TMLU, the evidence of delivered work set against the member's commitm
 3. **Does the review itself revise a TMLU?** The graph description says "revising it when responsibilities change". The cycle journey puts the revision in TMLU negotiation; `tech:journey/long-absence-cover` stage 4 ("Temporary revision of affected TMLUs") uses TMLU review and TMLU record keeping with no negotiation and no team agreement. The TMLU record keeping contract records only an agreed TMLU.
 4. **Does the review wait for the pay and reward decision?** Stage 4 comes before stage 5; no source says the review depends on it.
 5. **Who takes part in the review conversation, and how is its result reached?** The graph says "between people"; the operating model says "outcomes and peer feedback" and "peer evaluation should be evidence-based and allow a fair response" (evidence only). It is for the TMLU procedures (Governance), which are not in a catalog.
-6. **What follows when the member disagrees with the result, or the review shows commitments not met?** `tech:journey/tmlu-commitment-shortfall` is a candidate journey that itself starts with this capability; no rule says when a review becomes a shortfall.
+6. **What follows when the member disagrees with the result, or the review shows commitments not met?** `tech:journey/tmlu-commitment-shortfall` is a candidate journey that itself starts with this capability; no rule says when a review becomes a shortfall. Settled (Team Management 12, 7 December 2026): a shortfall is raised by a member or the team, the review then takes evidence of delivered work from Project management, and if the recorded status behind that evidence later proves wrong the review is reopened and the member told.
 7. **The review interval** is set by Management's TMLU procedures and is not stated; "quarterly" is the operating model's proposal and the name of Business Support's facilitation capability, not a recorded decision for this team.
 8. **What an AI agent may read to gather evidence.** TMLUs are confidential to the team; who in the team may see the content of a member's TMLU is open in the TMLU record keeping contract (its open question 3).
 9. **No context-map row carries Business Support's review facilitation to the Technical Team**, nor the TMLU procedures from Governance, nor a recognised advancement from Advancement & transfer pathways into Responsibilities & TMLUs.

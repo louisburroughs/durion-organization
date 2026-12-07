@@ -11,6 +11,10 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - bss:catalog/capability/team-capacity-planning
   - bss:catalog/contract/tmlu-negotiation
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 10)
 ---
 
 # Team work planning
@@ -35,7 +39,7 @@ Candidates from the graph; none is agreed.
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft and maintain the plan from service demand and commitments; the team approves it."
 
-The reason says "the team approves"; the mode's rule needs an approving role. *Proposed:* the Business Support work coordinator, as the accountable role, approves for the team. Whether the team approves its plan by consensus is not recorded (open question 2).
+The reason says "the team approves": the work plan binds the team, so the team agrees it by consensus; the Business Support work coordinator drafts it and confirms that the record matches what the team agreed (steward survey, Team Management 4, 7 December 2026). Work is planned first and then matched to members' commitments (steward survey, Team Management 8).
 
 ## Starts when
 
@@ -48,14 +52,15 @@ One of, from the journeys that use it:
 
 ## Ends when
 
-The plan, as drafted or revised, has been approved and is the team's current work plan, against which progress is tracked (`bss:journey/team-work-planning-cycle`, outcome and stage 4). In onboarding: the plan includes the new member (`bss:journey/new-member-onboarding`, stage 5).
+The plan, as drafted or revised, has been agreed by the team's consensus and is the team's current work plan, against which progress is tracked (`bss:journey/team-work-planning-cycle`, outcome and stage 4). In onboarding: the plan includes the new member (`bss:journey/new-member-onboarding`, stage 5).
 
 ## Exceptions
 
 Settled by a source:
 
-- **A draft is not the plan.** Nothing takes effect until it is approved (graph mode, a candidate).
-- **The plan allocates no responsibility and changes no TMLU.** Allocation sits in Responsibilities & TMLUs; where work and commitments diverge the journey goes to TMLU review, not to a change made by the plan (`bss:journey/team-work-planning-cycle`, stage 5).
+- **A draft is not the plan.** Nothing takes effect until the team has agreed it by consensus (graph mode; steward survey, Team Management 4).
+- **The plan allocates no responsibility and changes no TMLU.** Allocation sits in Responsibilities & TMLUs; where work and commitments diverge the divergence is only shown, and any member may raise a missed commitment in TMLU review, not a change made by the plan (`bss:journey/team-work-planning-cycle`, stage 5; steward survey, Team Management 7).
+- **Spending diverges from the operating budget.** The work plan is adjusted under the team's usual planning agreement (consensus); a change to the operating budget itself is agreed by the team's consensus in Team budget & profit-share allocation, not made by the plan (steward survey, Team Management 10).
 - **Teams are not charged for the work planned for them.** Business Support is funded by an agreed percentage of total company profits (domain map, Service Management).
 - **The plan does not administer a leave.** In a long absence the team replans; the leave sits in Payroll & benefits (domain map, Decisions from review).
 

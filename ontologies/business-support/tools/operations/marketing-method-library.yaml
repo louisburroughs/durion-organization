@@ -163,16 +163,16 @@ operations:
     open_note: "No row carries marketing methods to the Technical Team, so none of its roles is a caller (entry, open question 10)."
 
   - id: "bss:operation/marketing-method-library/propose-review-outcome"
-    purpose: "At the library's scheduled review, mark each published marketing method to keep or to revise, for approval."
+    purpose: "At the library's scheduled review, mark each published marketing method to keep, to revise or to retire, for approval."
     kind: command
     when_to_use: >-
       Use it when the scheduled review point is reached and the usage and satisfaction
       evidence has been gathered. It proposes marks only; no mark stands until a person
-      approves it.
+      approves it. A method marked to retire stays readable, marked retired, for a notice period.
     when_not_to_use: >-
-      It does not retire a method: who decides that is not agreed, so stop and raise the
-      open question. It revises no method itself (a revision goes through a new release),
-      judges no team's marketing and does not change the service catalog.
+      It revises no method itself (a revision goes through a new release), judges no team's
+      marketing and does not change the service catalog. It does not review templates or
+      training: their own capabilities do that at the same stage.
     inputs:
       - fact: "Usage and satisfaction evidence"
         from: "bss:subdomain/service-usage-demand-reporting"
@@ -189,10 +189,9 @@ operations:
         to: "bss:role/marketing-methods-steward"
         personal_data: false
     preconditions: [3]
-    guarantees: [3]
+    guarantees: [3, 6]
     errors:
       - "bss.not-ready.method-review-evidence-not-gathered"
-      - "bss.undecided.method-revision-or-retirement"
     permission: "bss:permission/marketing-method-library/propose-review-outcome"
     callers:
       roles:
@@ -204,9 +203,9 @@ operations:
       required: true
       approver_role: "bss:role/marketing-methods-steward"
       moment: before_effect
-      what_is_approved: "The marks to keep or to revise for each published marketing method at the scheduled review."
+      what_is_approved: "The marks to keep, to revise or to retire for each published marketing method at the scheduled review."
     open: true
-    open_note: "Retirement and who decides it (contract open question 1), whether templates and training are reviewed here (open question 2), the evidence's route (open question 3) and what the scheduled review point is (open question 8) are open."
+    open_note: "The notice period for a retired method and who marks a method to retire (contract open question 1), the evidence's route (open question 2) and what the scheduled review point is (open question 5) are open. Retirement itself is decided (Marketing & Analytics Enablement 4)."
 
   - id: "bss:operation/marketing-method-library/approve-review-outcome"
     purpose: "Approve the proposed marks of a scheduled review of the marketing method library."

@@ -33,7 +33,7 @@ Standards subdomain, Shared Operations domain, Management Team (domain map, Stan
 
 The graph relates it to the Technical Team's Technical standards subdomain ("proposal of the standards, and of the retirement of a standard, for approval") and to Governance ("source of the approval authority"; context map, section 1: Governance to Standards, "Approval of standards", "Standards carry governance authority").
 
-Sibling capabilities in Standards approve other kinds of standard and are not this one: AI agent standards approval, Backup and recovery requirements approval, Product-ontology guideline approval, and Regulatory requirements translation (working standards from Compliance's requirements). A team's request for an exception is decided in Standards exception and non-conformance handling (`mgmt:capability/standards-exception-and-non-conformance-handling`), not here.
+Sibling capabilities in Standards handle other kinds of standard and are not this one: AI agent standards approval and Backup and recovery requirements approval (review steps whose review is decided here; Shared Operations 1), Product-ontology guideline approval, and Regulatory requirements translation (working standards from Compliance's requirements). A team's request for an exception is decided in Standards exception and non-conformance handling (`mgmt:capability/standards-exception-and-non-conformance-handling`), not here.
 
 ## Roles
 
@@ -54,6 +54,8 @@ The decision is taken in Standards by Management Team consensus with the CTO's a
 ## Starts when
 
 Standards receives a proposal from the Technical Team: a proposed standard or revision, approved by the Standards proposer and submitted on the row "proposed ⇄ approved standards (Standards)" (`tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards`), or a proposal to retire a standard, on the row "Proposals to retire a standard, and advice on a team's request for an exception" (`tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice`).
+
+It also decides proposed AI agent requirements and product backup and recovery requirements, which reach it as the review prepared in AI agent standards approval or Backup and recovery requirements approval; those are review steps and decide nothing (decisions-steward-survey.md, Shared Operations 1).
 
 In `bss:journey/security-policy-lifecycle`, stage 4, the proposal is one into which the Technical Team has built a published security policy (`tech:capability/security-policy-incorporation`).
 

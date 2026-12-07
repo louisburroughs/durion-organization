@@ -90,7 +90,7 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | A test is to check a contract or catalog rule that has not been approved (precondition 2) | `pt.not-ready.contract-under-test-not-approved` | No test is made to check the draft (guarantee 4) | Wait for the contract's approval, or take it to catalog change |
 | The capability is asked to deploy a change itself | `pt.not-permitted.deployment-sits-in-devops` (existing) | Nothing is deployed here (guarantee 5) | Pass the release to Release deployment in DevOps |
 | A change whose tests fail is to be released anyway | `pt.declined.change-failed-automated-tests` | It is not released (guarantee 2) | Correct the change, or fix a broken test as its own change |
-| A change is to go to DevOps and the Product engineer has not approved it (precondition 4) | `pt.not-ready.change-not-approved-by-product-engineer` | It is not passed to DevOps | Take the change to the Product engineer |
+| A change is to go to DevOps and the Product engineer has not approved it (precondition 4) | `pt.not-ready.feature-change-not-approved` (existing) | It is not passed to DevOps | Take the change to the Product engineer |
 | Tests are to use customer or production personal data and no exception is granted (precondition 5) | `pt.not-permitted.production-data-in-development-store` | No such data is used (guarantee 6) | Use synthetic or masked data, or ask Security policy & risk for an exception |
 | It is needed whether the team must run the Technical Team's tooling or tests for a mandatory change, or whether results show the change done | `tech.undecided.mandatory-change-tooling-use-binding` (existing), `tech.undecided.mandatory-change-completion-evidence` (existing) | The product's own tests run; nothing more is assumed | Stop and raise the open question (open question 3) |
 | The pipeline tooling is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | No result is recorded; nothing is passed on as verified | Try again |
@@ -122,10 +122,10 @@ Not reported: an edge with `pt:capability/live-product-maintenance` (same stage 
 
 ## Open questions
 
-Question 1 is for the steward; the rest are parked.
+Questions 1 and 2 were settled on 7 December 2026; the rest are parked.
 
-1. Whether a change whose tests fail may still be released, and who decides. Would change the outcome of the scenario "A change whose tests fail is not released".
-2. Whether tests may use customer or production data, and how Business Support's privacy and security policies apply. Needs agreement from `bss-data-management-security`.
+1. Settled (Product Development 7): a failing change is never released; a change goes to DevOps only after the Product engineer approves it and its tests pass; a broken test is fixed as its own change.
+2. Settled (Product Development 15): tests use synthetic or masked data; anything else needs an exception in Security policy & risk. Needs agreement from `bss-data-management-security`.
 3. Whether the Technical Team's tooling for a mandatory change carries tests the team must run, and whether results show the change done.
 4. Who approves a drafted test beyond the accountable role.
 5. Whether accessibility checks and the Technical Team's pipeline ontology checks are part of this capability.

@@ -135,7 +135,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this customer's subscription is to be ended, its environment closed and its data returned, kept or deleted as the case says."
     open: true
-    open_note: "No context-map row carries the calls to DevOps, Pricing & subscriptions or billing; whether one approval covers every irreversible step, and who approves a retirement's cases, are open (contract open questions 2 and 8)."
+    open_note: "No context-map row carries the calls to DevOps, Pricing & subscriptions or billing, and whether one approval covers every irreversible step is open (contract open questions 2 and 8). A retirement's cases are approved one customer at a time (steward survey, Customer Experience 9); proposed code pt.not-permitted.retirement-closures-approved-as-a-set is not yet in errors.md."
 
   - id: "pt:operation/customer-off-boarding/decline-off-boarding-case"
     purpose: "Decline a prepared off-boarding case that is wrong or that the customer has withdrawn from."
@@ -187,6 +187,7 @@ operations:
     when_not_to_use: >-
       Do not record reasons the customer did not give.
       It changes nothing in the off-boarding itself.
+      Never pass on a reason that names a contact without removing the contact; the reason as given stays in the off-boarding record.
     inputs:
       - fact: "The reasons for leaving"
         from: "external party: customers"
@@ -195,7 +196,10 @@ operations:
     outputs:
       - fact: "The reasons for leaving"
         to: "pt:subdomain/customer-feedback-discovery"
-        personal_data: true
+        personal_data: false
+      - fact: "Notice that reasons were held back"
+        to: "pt:role/customer-success-partner"
+        personal_data: false
     preconditions: [1]
     guarantees: [7]
     errors:

@@ -14,21 +14,22 @@ Feature: Cost allocation
   Applies one consistent method for assigning shared and direct costs to products
   so that product results compare like with like. It applies the method and decides nothing.
 
-  Background:
+  Scenario: Costs are assigned to every product by the same method
     Given a cost allocation method has been agreed
     And the costs to be assigned have been received as the Management Team's books record them for a closed period
-
-  Scenario: Costs are assigned to every product by the same method
     When the cost allocation method is applied to the costs
     Then shared and direct costs are assigned to each product by the same cost allocation method
     And the allocated costs of one product can be compared like with like with another product's
 
   Scenario: Applying the method changes nothing in the books
+    Given the costs to be assigned have been received as the Management Team's books record them for a closed period
     When the cost allocation method is applied to the costs
     Then the books stay as the Management Team keeps them
     And no finance transaction is recorded by the Business Support Team
 
   Scenario: The method is applied as it stands
+    Given a cost allocation method has been agreed
+    And the costs to be assigned have been received as the Management Team's books record them for a closed period
     When the cost allocation method is applied to the costs
     Then the allocated costs follow the cost allocation method as it was agreed
     And the cost allocation method itself is not changed by applying it
@@ -52,7 +53,8 @@ Feature: Cost allocation
 
   Scenario: Until a method is agreed, costs are assigned by a provisional method
     Given no cost allocation method has been agreed
-    When the costs of a closed period are assigned to products
+    And the costs to be assigned have been received as the Management Team's books record them for a closed period
+    When the costs are assigned to products
     Then they are assigned to every product by the same interim method
     And the interim method is stated in the allocation
     And the allocation is labelled provisional

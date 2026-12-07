@@ -16,6 +16,9 @@ sources:
   - tech:catalog/capability/capability-assessment
   - tech:catalog/capability/technical-skills-framework
   - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
 ---
 
 # Readiness review
@@ -35,7 +38,7 @@ Candidates from the graph; none is agreed.
 - **Accountable:** Capability assessor (`tech:role/capability-assessor`).
 - **Contributing:** Mentor (`tech:role/mentor`): "Evidence of the member's growth through mentoring".
 - **The member concerned.** No role in the graph stands for a member; what part the member takes in the review is not recorded (Open questions 4).
-- The graph's mode reason speaks of "accountable people" in the plural; only one accountable role is named (Open questions 3).
+- Decided 7 December 2026 (Technical steward survey, Talent Development 3): the finding is made here by the Capability assessor role with the Mentor role's input. An advancement is then decided by the Technical Team by consensus (Talent Development 1), not in this capability.
 
 ## How it is done
 

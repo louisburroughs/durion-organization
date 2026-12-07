@@ -16,6 +16,8 @@ sources:
   - pt:catalog/contract/customer-contract-register
   - pt:catalog/policy/team-keeps-its-customer-contract-register
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4)
 ---
 
 # Customer account reviews

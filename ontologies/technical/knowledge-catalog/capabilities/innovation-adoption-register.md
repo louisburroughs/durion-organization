@@ -15,11 +15,12 @@ sources:
   - tech:catalog/contract/recommendation-and-adoption-register
   - tech:catalog/contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
   - pt:catalog/capability/shared-asset-dependency-tracking
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2)
 ---
 
 # Innovation adoption reporting
 
-Passes each packaged innovation the Technical Team has recommended, and the teams that adopted it, to the one register kept in Reusable frameworks & components.
+Passes each packaged innovation the Technical Team has recommended, and the teams that adopted it, to the one register kept in Reusable frameworks & components; and, where the innovation started in a Product Team, sends that origin team an adoption report (steward survey decision, Experimentation & Innovation 2).
 
 The graph id keeps the older slug `innovation-adoption-register`; the label is "Innovation adoption reporting". This capability keeps no register of its own.
 
@@ -61,6 +62,7 @@ Settled by a recorded decision or a catalog rule:
 - **Shared semantic models are not passed.** They stay in the Shared semantic model registry, governed by the team that built them (same policy, point 2).
 - **Not what a product ships.** A product's own record of the components it ships stays with the Product Team (same policy, point 3). The Product Team's record of the validation tooling versions its ontology depends on (`pt:capability/shared-asset-dependency-tracking`) is also the team's own.
 - **A recommendation is not a requirement.** Passing a recommendation or an adoption asks nothing of any team (Technical domain map, purpose, "Demonstrate, don't police").
+- **The origin team hears back.** Where a packaged innovation started in a Product Team, this capability also sends that team an adoption report, as an agreed message on the existing "innovations discovered locally" link between Local innovation and Technology research & experiments (steward survey decision, Experimentation & Innovation 2). The report names teams, never a person, and asks nothing of the origin team.
 
 Not settled; each is an open question:
 

@@ -17,6 +17,9 @@ sources:
   - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
   - mgmt:catalog/policy/profit-sharing-follows-team-membership
   - bss:catalog/policy/financial-advice-is-advisory
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
 ---
 
 # Profit share allocation

@@ -16,6 +16,7 @@ sources:
   - pt:catalog/capability/r-d-fund-allocation
   - pt:catalog/contract/innovation-sharing
   - pt:catalog/contract/new-product-idea-referral
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6)
 ---
 
 # Local innovation trials
@@ -43,7 +44,7 @@ Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Ch
 ## Starts when
 
 - An innovation held in Local innovation is promising enough to try (graph description, "a promising local idea"; `pt:journey/local-innovation-sharing`, stage 3, "Small-scale trial", after capture at stage 1).
-- In `pt:journey/profit-funded-marketing-and-r-d`, stage 2, "Commitment of the R&D fund": the team commits R&D fund and the journey names this capability among the uses. Whether a trial is funded from the R&D share or the operating budget is not decided (gap on stage 2 of `pt:journey/local-innovation-sharing`; open question 2).
+- In `pt:journey/profit-funded-marketing-and-r-d`, stage 2, "Commitment of the R&D fund": the team commits R&D fund and the journey names this capability among the uses. A trial is funded from the R&D share once a profit share exists, committed when the team agrees the split by consensus, with no separate consensus for the trial; until then trials come from the team's operating budget (decisions from the steward survey, Product Evolution 6; open question 2).
 
 What makes an idea "promising", and who chooses to try it, is not recorded beyond the graph's mode reason ("Choosing what to try ... needs a person").
 
@@ -62,7 +63,7 @@ Settled by the sources:
 Not settled; each is an open question:
 
 - The trial would run on the live product, or would use customer data.
-- No fund is available for the trial, or it is not decided which fund pays.
+- No fund is available for the trial: neither the agreed R&D share nor, before a profit share exists, the operating budget covers it. The trial is not recorded (Product Evolution 6); what the team does then is its own decision.
 - The trial shows no value: what then happens to the innovation.
 - The team, and not the Innovation liaison alone, is to decide what is tried.
 - A trial outgrows "small scale".
@@ -93,7 +94,7 @@ The Technical Team's rule [Tools-development sandboxes are non-production](../..
 ## Open questions
 
 1. **Live product or sandbox.** The graph's mode reason says a trial runs "on the live product"; the Site reliability engineer's contribution says "non-production sandbox", and stage 3 of `pt:journey/local-innovation-sharing` uses Sandbox environment provisioning. Where a trial runs, and whether it may touch customers or customer data, changes what a trial may do. Needs agreement from `pt-product-development` (SRE) and, for customer data, `bss-data-management-security`.
-2. **Funding.** Whether a trial is funded from the R&D share or the operating budget is not decided (journey gap; also `pt:catalog/capability/r-d-fund-allocation`, open question 3). The graph's edge from the Profit participation steward ("committed R&D fund for trials") assumes the R&D share; the context map sends the R&D fund to Product roadmap & improvement, not Local innovation.
+2. **Funding.** *Settled (Product Evolution 6):* from the R&D share once a profit share exists, committed when the team agrees the split by consensus; until then from the operating budget. Still open: the context map sends the R&D fund to Product roadmap & improvement, not Local innovation (open question 4), and the journey's stage 2 gap still states the old question.
 3. **No row for the sandbox.** The context map carries "SRE | Product engineering | fixes, sandbox environments", not SRE to Local innovation. Product Development to Product Evolution is a partnership at domain level; whether a sandbox for a trial crosses by that row or needs its own is not recorded.
 4. **No row for the fund.** No row runs from Profit participation allocation to Local innovation (also `pt:catalog/contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund`, open question 2).
 5. **Who decides what is tried.** The graph names a person; the Product Evolution domain is a partnership. Whether the Innovation liaison chooses, or the team by consensus, is not recorded; nor what "small scale" bounds.

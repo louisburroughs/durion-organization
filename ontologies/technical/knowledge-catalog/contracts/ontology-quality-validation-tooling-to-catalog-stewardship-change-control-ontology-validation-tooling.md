@@ -11,12 +11,12 @@ context_map_link:
   carries: "ontology validation tooling"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/ontology-quality-validation-tooling, pt:subdomain/catalog-stewardship-change-control]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, guidelines/product-ontology/06-quality.md, tech:catalog/capability/ontology-consistency-checking, tech:catalog/specification/ontology-consistency-checking, tech:catalog/contract/ontology-consistency-checking, tech:catalog/policy/tools-development-sandboxes-are-non-production, tech:catalog/capability/ontology-coverage-measurement, tech:catalog/contract/ontology-coverage-measurement, tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies, tech:catalog/capability/ontology-freshness-measurement, tech:catalog/contract/ontology-freshness-measurement]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, guidelines/product-ontology/06-quality.md, tech:catalog/capability/ontology-consistency-checking, tech:catalog/specification/ontology-consistency-checking, tech:catalog/contract/ontology-consistency-checking, tech:catalog/policy/tools-development-sandboxes-are-non-production, tech:catalog/capability/ontology-coverage-measurement, tech:catalog/contract/ontology-coverage-measurement, tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies, tech:catalog/capability/ontology-freshness-measurement, tech:catalog/contract/ontology-freshness-measurement, "ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9)"]
 ---
 
 # Ontology quality & validation tooling to Catalog stewardship & change control, ontology validation tooling: cross-domain contract
 
-Promises every Product Team the ontology validation tooling it runs itself on its own ontology, made available once and adopted because it helps; and promises that nothing on this link approves, stops, requires or changes anything in the team's ontology, and that nothing of the team's results comes back on it.
+Promises every Product Team the ontology validation tooling it runs itself on its own ontology, made available once and adopted because it helps; and promises that nothing on this link approves, stops, requires or changes anything in the team's ontology, and that nothing of the team's results comes back on it unless the team chooses to share them (Knowledge Engineering 9).
 
 ## Context-map link realized
 
@@ -41,7 +41,11 @@ Source capabilities written so far: `tech:capability/ontology-consistency-checki
 
 ## Required
 
-Nothing. The link is "Out to the team" in the Technical map and "Into the Product Team" in the Product Team map. A team needs no request to take a release. Nothing of a team's ontology or results is required on this link (open question 1).
+Nothing. The link is "Out to the team" in the Technical map and "Into the Product Team" in the Product Team map. A team needs no request to take a release. Nothing of a team's ontology or results is required on this link. A team may choose to share its ontology quality results and its experience with the methods on this row; they then feed the Technical Team's practice assessment (decided 7 December 2026, Knowledge Engineering 9). This is the direct route for the tools; the packaged pipeline steps reach DevOps on "pipeline tooling, CI checks" (Knowledge Engineering 3).
+
+| Optional, by the team's choice | Kind of fact | Personal data | When |
+| --- | --- | --- | --- |
+| Shared ontology quality results and method experience | A team's coverage, freshness or consistency results, or its experience with the methods, that it chooses to share | no | Only when the team chooses to share them (Knowledge Engineering 9) |
 
 ## Permitted interactions
 

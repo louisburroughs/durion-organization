@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/applicant-record-keeping]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)]
 ---
 
 # Applicant record keeping
@@ -15,7 +15,7 @@ This capability is `basis: proposal` in the graph: no domain map names it.
 
 ## Where it sits
 
-Candidate screening support, in the People Enablement domain of the Business Support Team. The privacy requirements the record must meet come from Privacy & data protection; control of who can see applicant records sits in Identity & access management; the retention schedule and legal holds sit in Records management & retention (all three in Data Management & Security). (A subdomain says where the responsibility lives; it does not act.)
+Candidate screening support, in the People Enablement domain of the Business Support Team. Candidate screening support holds the applicant record during screening, not a restricted repository with Records management & retention as its holder, and carries out Records management & retention's rules on it, disposal of a non-hire record included (decided 7 December 2026, steward survey People Enablement 2). The privacy requirements the record must meet come from Privacy & data protection; control of who can see applicant records sits in Identity & access management; the retention schedule and legal holds sit in Records management & retention (all three in Data Management & Security). (A subdomain says where the responsibility lives; it does not act.)
 
 ## Roles
 
@@ -49,7 +49,7 @@ The hiring for the role has ended and the record has passed on: the records of c
 
 No rule entry of People Enablement's own. The rules belong to the Data Management & Security domain and are recorded in the domain map but not yet written as catalog entries:
 
-- "The retention schedule and legal holds reach everything Durion holds ...; whoever holds the record carries out the rule." (domain map, Records management & retention; Decisions from review)
+- "The retention schedule and legal holds reach everything Durion holds ...; whoever holds the record carries out the rule." (domain map, Records management & retention; Decisions from review). For applicant records the holder is Candidate screening support (steward survey People Enablement 2).
 - "Restricted records need controlled access" (context map, section 1, Identity & access management → Records management & retention)
 - [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md) (bss, draft): access to the record is granted under the access policy, whose content is not yet written.
 - [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md) (bss, draft): the record evidences a filter, not a decision.

@@ -139,7 +139,7 @@ operations:
         note: "None is approved yet; the route to this subdomain is open (contract open question 4)."
     outputs:
       - fact: "An offered backup and recovery practice"
-        to: "open"
+        to: "pt:subdomain/sre"
         personal_data: false
     preconditions: [1, 2, 3]
     guarantees: [1, 3, 6, 7]
@@ -148,7 +148,6 @@ operations:
       - "tech.not-ready.backup-recovery-practice-not-accepted"
       - "tech.not-ready.backup-recovery-requirements-not-approved"
       - "tech.declined.backup-recovery-practice-is-not-a-requirement"
-      - "tech.undecided.backup-recovery-practice-route-to-product-team"
       - "tech.undecided.backup-recovery-practice-checks-before-acceptance"
     permission: "tech:permission/backup-and-recovery-practice/publish-backup-recovery-practice"
     callers:

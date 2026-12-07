@@ -118,13 +118,13 @@ Not reported: an edge with Recovery exercising (`pt:capability/recovery-exercisi
 - Specification: [`../specifications/backup-and-recovery-practice.feature`](../specifications/backup-and-recovery-practice.feature)
 - Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`corporate-continuity-plan-sits-in-enterprise-risk`](../../../management/knowledge-catalog/policies/corporate-continuity-plan-sits-in-enterprise-risk.md); [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
 - Decisions: Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review, "Who approves technical standards?", "Who sets the backup and recovery requirements every product must meet?", "How far do legal holds and the retention schedule reach?"
-- Cross-domain contracts it relies on: none. The existing [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](reliability-observability-practices-to-sre-observability-practices-tooling.md) carries observability practices; whether it also carries backup and recovery practice is open. On the Product Team side: [`backup-and-restore-operation`](../../../product-team/knowledge-catalog/contracts/backup-and-restore-operation.md), [`recovery-exercising`](../../../product-team/knowledge-catalog/contracts/recovery-exercising.md).
+- Cross-domain contracts it relies on: [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](reliability-observability-practices-to-sre-observability-practices-tooling.md), the row renamed "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1). On the Product Team side: [`backup-and-restore-operation`](../../../product-team/knowledge-catalog/contracts/backup-and-restore-operation.md), [`recovery-exercising`](../../../product-team/knowledge-catalog/contracts/recovery-exercising.md).
 
 ## Open questions
 
 1. Stage 4: the Standards steward's part and whether Standards publication and versioning belongs there (entry, open question 1; for the steward).
 2. Whether a practice may be offered before any requirements are approved (entry, open question 2; for the steward).
-3. Which rows carry the practice to SRE and DevOps (entry, open question 3). Needs agreement from `pt-product-development`.
+3. *Closed* (Delivery Practices & Tooling 1): the row renamed "reliability and observability practices & tooling" carries the practice to SRE and DevOps. Still needs agreement from `pt-product-development`.
 4. Which rows bring the approved requirements and check definitions in (entry, open question 4). Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
 5. The line with Standards check definition and with Monitoring tooling provision (entry, open questions 5 and 6).
 6. What is checked before acceptance, and whether a demonstration comes first (entry, open question 7).
