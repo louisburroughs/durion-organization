@@ -13,6 +13,9 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - bss:catalog/capability/team-process-improvement
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)
 ---
 
 # Kaizen and gemba walk organization

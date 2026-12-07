@@ -71,7 +71,7 @@ operations:
         from: "mgmt:role/workplace-technology-administrator"
         personal_data: false
         required: always
-        note: "From another domain that uses the vendor no context-map row carries it (contract open question 2)."
+        note: "From another domain that uses the vendor no context-map row carries it (contract open question 2). The billing provider's performance matters pass from Revenue collection & billing operations to Procurement (Shared Operations 8); no row carries them yet."
     outputs:
       - fact: "That the vendor is managed"
         to: "mgmt:subdomain/procurement"
@@ -88,10 +88,11 @@ operations:
       roles:
         - "mgmt:role/workplace-technology-administrator"
         - "mgmt:role/corporate-buyer"
+        - "mgmt:role/billing-operations-specialist"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Which roles outside Shared Operations may report experience, and what follows a reported failure, are open (contract open question 2; entry open question 6)."
+    open_note: "The billing operations role reports the billing provider's performance matters (Shared Operations 8). Which other roles outside Shared Operations may report experience, and what follows a reported failure, are open (contract open question 2; entry open question 6)."
 
   - id: "mgmt:operation/corporate-vendor-management/record-vendor-review"
     purpose: "Record a vendor's performance review, prepared from the experience reported and discussed with the vendor by a person."

@@ -19,11 +19,13 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Outside counsel instruction: capability contract
 
-Promises Disputes & claims and the corporation that outside counsel acts for the corporation in a recorded claim only on the Disputes and claims coordinator's choice and instruction, made from Disputes & claims; that the instruction is recorded and made known to Defence direction; that counsel is briefed with the background and earlier advice Business Support supplies; and that counsel's bills are reviewed here and paid elsewhere. How counsel is bought, signed for and paid is open. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises Disputes & claims and the corporation that outside counsel acts for the corporation in a recorded claim only on the Disputes and claims coordinator's choice and instruction, made from Disputes & claims; that the instruction is recorded and made known to Defence direction; that counsel is briefed with the background and earlier advice Business Support supplies; and that counsel's bills are reviewed here and paid elsewhere. Counsel is bought through Corporate purchasing in Procurement, for disputes and for government inquiries (steward survey Risk & Compliance 14, 7 December 2026); how it is signed for and paid is open. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 

@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 ---
 
 # Corporate vendor management: capability contract
@@ -28,7 +29,7 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 | --- | --- | --- | --- | --- |
 | The chosen supplier | Which supplier was chosen for a need of the corporation | Procurement (vendor sourcing and selection; same subdomain) | no | always |
 | That a contract or an order is in place | A fact about the vendor | Procurement (corporate purchasing); for the contract, Open: no row carries a signed corporate vendor contract to Procurement | no | Open: when a relationship starts (entry, open question 3) |
-| Experience of the vendor's service | How the vendor's service runs day to day. Never a fact about an employee | Workplace technology & support (Workplace technology administrator; graph, contributing role). From another domain that uses the vendor: Open, no context-map row | no | when a performance review is prepared |
+| Experience of the vendor's service | How the vendor's service runs day to day. Never a fact about an employee | Workplace technology & support (Workplace technology administrator; graph, contributing role). From another domain that uses the vendor: Open, no context-map row. The billing provider's performance matters pass from Revenue collection & billing operations to Procurement (Shared Operations 8); no context-map row carries them yet | no | when a performance review is prepared |
 | What was agreed with the vendor | What the vendor's service is measured against | Open: nothing records where the agreed terms are read from, or what is measured (entry, open question 4) | no | Open |
 | The renewal dates | When the vendor's contract comes up for renewal | Procurement (renewal and licence tracking; same subdomain) | no | Open |
 

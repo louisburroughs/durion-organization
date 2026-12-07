@@ -23,6 +23,7 @@ sources:
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/02-lifecycle.md
   - guidelines/product-ontology/07-domain-agents.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 10)
 ---
 
 # Ambiguity detection: capability contract
@@ -34,7 +35,8 @@ Promises every Product Team that applies it, and the stewards who resolve what i
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The knowledge-engineering method | The domain-first lifecycle and the domain modeling and context mapping method the detection follows | Ontology engineering methods (context-map row "knowledge-engineering method"; `tech:catalog/contract/domain-modeling-and-context-mapping-method`, outputs; journey stage 2) | no | always |
-| The criteria for ambiguous or conflicting terms and rules | What makes a term or rule ambiguous or conflicting | Ontology methodologist (`tech:role/ontology-methodologist`, graph relation). Open: no criteria are written (entry, open question 1) | no | to draft a version |
+| The criteria for ambiguous or conflicting terms and rules | What makes a term or rule ambiguous or conflicting | Ontology methodologist (`tech:role/ontology-methodologist`, graph relation), who writes them first (AI & Agent Engineering 10). Open: no criteria are written yet (entry, open question 1) | no | always, before a version is designed |
+| The trial and missed-ambiguity test results | That a designed version passed a trial and a missed-ambiguity test in Domain agent methods (AI & Agent Engineering 10) | Domain agent methods. Open: how the test is run (entry, open question 2) | no | before a version is approved |
 | The need for a new or revised method | That domain agents need a new or revised way to find ambiguities | A Product Team, Knowledge Engineering or the Technical Team's own experiments (journey trigger and stage 1). Open: no context-map row carries a Product Team's need into Domain agent methods | no | to draft a new version |
 | The approval or the decline | The Agent methods engineer's finding that a drafted version raises ambiguities as open questions and leaves meaning to stewards, or does not | Agent methods engineer (`tech:role/agent-methods-engineer`) | no | always, before a version is available |
 
@@ -49,7 +51,8 @@ Promises every Product Team that applies it, and the stewards who resolve what i
 ## Preconditions
 
 1. To draft a version: the knowledge-engineering method it follows is available from Ontology engineering methods (context-map row "knowledge-engineering method"; journey stage 2 before stage 3).
-2. To approve or decline: a drafted version exists (specification, fourth scenario, Given).
+2. To approve or decline: a drafted version exists (specification, fourth scenario, Given). To approve: it has passed a trial and a missed-ambiguity test in Domain agent methods ("A method version is approved only after it passes a trial and a missed-ambiguity test"; AI & Agent Engineering 10).
+4. To draft a version: the Ontology methodologist has written the ambiguity criteria ("No method version is designed before the Ontology methodologist has written the ambiguity criteria"; AI & Agent Engineering 10).
 3. For a Product Team to rely on the method: the Agent methods engineer has approved the version (fourth and fifth scenarios; graph mode reason).
 
 ## Guarantees
@@ -60,6 +63,7 @@ Promises every Product Team that applies it, and the stewards who resolve what i
 4. Under the method, no gap is filled with a plausible meaning or rule; where nothing supports one, the point stays open (rule 6; guide 7, "Who may invent"; no scenario of its own).
 5. A version of the method is available to Product Teams only once the Agent methods engineer has approved it; a declined version does not stand, and a version approved earlier is unchanged ("A version of the method does not reach Product Teams until the Agent methods engineer approves it"; graph mode reason).
 6. The approved method binds no team: each team applies it by choice; the Technical Team runs no domain agent for a team and resolves no ambiguity in any team's ontology ("The approved method binds no team and resolves no ambiguity for it"; Technical domain map, purpose).
+7. No version is designed before the Ontology methodologist's criteria are written, and none is approved before it has passed a trial and a missed-ambiguity test in Domain agent methods (last two scenarios; AI & Agent Engineering 10).
 
 ## Error behaviour
 
@@ -68,11 +72,12 @@ Promises every Product Team that applies it, and the stewards who resolve what i
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A version is to be drafted and the knowledge-engineering method it follows is not available | `tech.not-ready.knowledge-engineering-method-not-available` | Nothing is drafted on an assumed lifecycle (precondition 1) | Has Ontology engineering methods supply the method, then tries again |
-| A version is to be drafted and no criteria for ambiguous or conflicting terms and rules are written | `tech.undecided.ambiguity-criteria-not-defined` | No version is drafted on invented criteria | Stops and raises the open question (entry, open question 1) |
+| A version is to be drafted and the Ontology methodologist has not written the criteria for ambiguous or conflicting terms and rules | `tech.not-ready.ambiguity-criteria-not-written` | No version is drafted on invented criteria (guarantee 7) | Asks the Ontology methodologist for the criteria first |
+| A version is to be approved and it has not passed both a trial and a missed-ambiguity test | `tech.not-ready.method-version-not-trialled-and-tested` | It is not approved and not available to Product Teams (guarantee 7) | Has the trial and the missed-ambiguity test run in Domain agent methods |
 | A version is to be approved, declined or read and none exists | `tech.not-found.ambiguity-detection-method-not-found` | Nothing is changed or returned | Checks which version is meant, or has one drafted |
 | A drafted version is to be relied on, or passed to a team, before the Agent methods engineer has approved it | `tech.not-ready.ambiguity-detection-method-not-approved` | It goes nowhere (guarantee 5) | Puts the drafted version to the Agent methods engineer |
 | The Agent methods engineer finds a drafted version lets an agent resolve an ambiguity, pick a winner or fill a gap | `tech.declined.ambiguity-detection-method-not-accepted` | The version does not stand; a version approved earlier is unchanged (guarantee 5) | Changes the draft and proposes it again |
-| A version is to be shown as missing no ambiguity that would mislead stewards, and no way of testing that is defined | `tech.undecided.ambiguity-detection-check-not-defined` | No version is described as tested on an invented test | Stops and raises the open question (entry, open question 2) |
+| The missed-ambiguity test is to be run and how it is run is not defined | `tech.undecided.ambiguity-detection-check-not-defined` | No version is described as tested on an invented test, and none is approved (guarantee 7) | Stops and raises the open question (entry, open question 2) |
 | A team asks for the method and no version has been published to Product Teams | `tech.not-ready.domain-agent-method-not-published` | Nothing is given in its place | Waits for, or asks for, a published version |
 | The capability is asked to resolve an ambiguity or a conflict in a team's ontology, decide meaning, run a domain agent for a team, or require a team to apply the method | `tech.declined.outside-ambiguity-detection` | None of it is done here (guarantees 1 and 6) | The team's agents raise the point and its stewards resolve it; Standards for anything binding |
 

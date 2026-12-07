@@ -44,3 +44,15 @@ Feature: Sourcing strategy and spend overview
     When the Product Team chooses its supplier and places its order
     Then the category approach is not a condition of the Product Team's purchase
     And the Product Team's purchase is not approved or declined in Procurement
+
+  Scenario: Team purchases are shown from Payables' records
+    Given Product Teams have paid suppliers for their own purchases
+    When the spend overview is compiled
+    Then the teams' purchases are shown from Payables' records
+    And no Product Team is asked to supply anything for the overview
+
+  Scenario: A team vendor's risk goes to Enterprise risk
+    Given the spend overview shows a risk with a vendor a Product Team uses
+    When the risk is noticed in Procurement
+    Then the risk is passed to Enterprise risk
+    And nothing is decided about the team's vendor in Procurement

@@ -43,7 +43,12 @@ operations:
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
         required: conditional
-        note: "When the team has adopted one."
+        note: "When the team has adopted one; its version is recorded with every finding (steward survey, Go-to-Market 8)."
+      - fact: "A notice that a method is retired"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: conditional
+        note: "Work in progress may finish, marked as done with a retired method."
     outputs:
       - fact: "Customer findings"
         to: "pt:subdomain/business-analytics"
@@ -52,8 +57,9 @@ operations:
         to: "pt:subdomain/marketing"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
+      - "pt.not-ready.analysis-method-not-recorded"
       - "pt.not-ready.analytics-data-not-prepared"
       - "pt.undecided.customer-data-use-in-analysis"
       - "pt.undecided.analysis-findings-handover-not-agreed"
@@ -67,9 +73,9 @@ operations:
       required: true
       approver_role: "pt:role/business-analyst"
       moment: after_effect
-      what_is_approved: "The findings recorded, reviewed afterwards."
+      what_is_approved: "Routine findings recorded, reviewed afterwards; findings that inform a decision are approved before use when they are read for it (steward survey, Go-to-Market 9)."
     open: true
-    open_note: "What customer data may be used, and whether a finding may name a person, are open (contract open question 2)."
+    open_note: "Settled: method and version recorded (Go-to-Market 8); approval before use for a decision (Go-to-Market 9). Still open: what customer data may be used, and whether a finding may name a person (contract open question 2)."
 
   - id: "pt:operation/customer-analysis/read-customer-findings"
     purpose: "Read recorded findings on the customer base."
@@ -92,8 +98,9 @@ operations:
         to: "pt:subdomain/marketing"
         personal_data: false
     preconditions: [2]
-    guarantees: [1, 4]
+    guarantees: [1, 4, 6]
     errors:
+      - "pt.not-ready.analysis-not-approved-for-decision"
       - "pt.not-found.customer-findings-not-found"
       - "pt.declined.analysis-findings-are-not-a-decision"
       - "pt.undecided.analysis-findings-handover-not-agreed"

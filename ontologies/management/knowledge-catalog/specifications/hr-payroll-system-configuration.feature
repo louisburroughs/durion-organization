@@ -7,11 +7,11 @@
 #          ontologies/management/domain-models/context-map.md (Workplace technology & support to
 #          Payroll & benefits; Talent retention to Payroll & benefits),
 #          ontologies/management/domain-models/journey-map.md (Defining and publishing roles and base pay, stage 7),
-#          ontologies/management/knowledge-graph/graph.yaml (mode reason of the capability; candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (mode reason of the capability; candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay
 # Covers only the loading of published base pay rates (mgmt:journey/role-and-pay-framework-publication, stage 7).
-# Not covered, because undecided: whether a current employee's pay moves when a changed rate is loaded;
-# testing a change before it pays anyone; the form of a rate (figure or range, yearly or hourly);
+# Not covered, because undecided: where and by whom a change is tested; the form of a rate (figure or range, yearly or hourly);
 # what a load does while it waits for platform work; adjustment bands for high-wage areas of the US.
 # See Open questions in capabilities/hr-payroll-system-configuration.md.
 Feature: HR/payroll system configuration
@@ -44,3 +44,17 @@ Feature: HR/payroll system configuration
     When it is put forward as a configuration change in Payroll & benefits
     Then it is not made there
     And it is a matter for platform administration in Workplace technology & support
+
+  Scenario: Pay moves when a loaded rate takes effect
+    Given employees hold a published role whose rate has changed
+    And the changed rate has been loaded and tested
+    When the loaded rate takes effect
+    Then the pay of each employee who holds the role moves to the new rate
+    And no pay and reward decision is asked for any one of them
+
+  Scenario: A loaded rate takes effect only after the change is tested
+    Given a changed rate has been loaded into the HR/payroll system
+    And the change has not been tested
+    When the rate is to take effect
+    Then the rate does not take effect
+    And the system pays the rate it paid before

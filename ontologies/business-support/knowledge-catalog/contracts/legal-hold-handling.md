@@ -17,6 +17,8 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
 ---
 
 # Legal hold handling: capability contract
@@ -30,7 +32,7 @@ Promises those who may request a legal hold, and whoever holds the records, that
 | The legal hold request | That a matter needs records preserved, and which records. What a request must hold is not recorded (open question 5) | Regulatory & compliance advisory (Legal domain), Disputes & claims or Compliance (context maps: "Legal hold requests"); Tax & statutory filings through Compliance | Open: yes where the request names a person whose records are to be preserved; held in Records management & retention | to place a hold |
 | The holders of the records in scope | Which team or subdomain holds each kind of record the hold covers; here Workplace technology & support, for workplace mail and chat (graph) | Open. No data inventory row reaches this subdomain; within the domain, Data governance & stewardship (journey `bss:journey/legal-hold`, stage 2) | no | to place a hold |
 | The Records manager's approval of what the hold covers | That the Records manager approved the proposed scope, or did not | Records manager | no | before a hold is placed |
-| That the matter has ended, with the request to lift the hold | That the matter the hold serves is over and lifting is asked for | Open beyond the Legal domain (open question 4) | no | to lift a hold |
+| That the matter has ended, with the request to lift the hold | That the matter the hold serves is over and lifting is asked for | The requester that placed the hold only: Legal through Legal hold requests, Disputes & claims or Compliance through their own capabilities (Data Management & Security 13) | no | to lift a hold |
 | The Records manager's approval of the release | That the Records manager approved lifting the hold, or did not | Records manager | no | before a hold is lifted |
 | The records asked about | Whose workplace mail and chat, or which kind of record, a holder asks about | Open. For this journey, Workplace technology & support (Management Team); no context-map row carries it (open question 2) | yes: the departing person's identity; held in Employment & separation and, for the accounts, Workplace technology & support | for a check |
 
@@ -39,7 +41,7 @@ Promises those who may request a legal hold, and whoever holds the records, that
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The proposed scope of the hold | Which kinds of record, held where, the hold would cover | Records manager | Open: yes where it names a person |
-| The notice to suspend disposal | That a hold covers records the holder holds, and which | Whoever holds the records; here Workplace technology & support. Open: no context-map row carries it (open question 2) | yes where it names the person whose mailbox and chat are covered |
+| The notice to suspend disposal | That a hold covers records the holder holds, and which | Every holder of records the hold covers (Data Management & Security 14); here Workplace technology & support. Open: no context-map row carries it (open question 2) | yes where it names the person whose mailbox and chat are covered |
 | Whether a hold covers the records asked about | That a hold covers them, or that none does. Never the matter behind the hold | The holder that asked; here the Workplace technology administrator | yes: it concerns a named person's records |
 | The notice that the hold is lifted | That disposal is no longer suspended and the retention schedule applies again | Each holder that was told to suspend | yes where it names a person |
 | The record of the hold | Its request, approved scope, holders told, approvals and release | Held in Records management & retention | yes where the scope names a person |

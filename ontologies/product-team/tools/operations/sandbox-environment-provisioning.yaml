@@ -65,7 +65,8 @@ operations:
       feature or trial a local innovation. It runs as code, within the limits.
     when_not_to_use: >-
       Not for running the product for customers: that is production, through DevOps. It places no
-      production or customer data in the sandbox.
+      production or customer data in the sandbox: only synthetic or masked data, and never usability
+      session material; anything else needs an exception in Security policy & risk (Product Development 15).
     inputs:
       - fact: "The sandbox request"
         from: "pt:subdomain/product-engineering"
@@ -78,20 +79,25 @@ operations:
         required: always
         note: ""
       - fact: "Data for the sandbox"
-        from: "open"
+        from: "pt:subdomain/sre"
         personal_data: true
-        required: open
-        note: "Flagged as possible personal data: whether production or customer data may be used is undecided (contract open question 1)."
+        required: conditional
+        note: "Synthetic or masked data only (Product Development 15). The flag is kept until Data Management & Security reviews whether masked data still counts as personal data."
+      - fact: "An exception for other data"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "Only when data other than synthetic or masked data is to be used (Product Development 15; needs agreement from bss-data-management-security)."
     outputs:
       - fact: "The provided sandbox"
         to: "pt:subdomain/product-engineering"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 6]
     errors:
       - "pt.not-ready.sandbox-template-not-defined"
       - "pt.declined.sandbox-request-outside-limits"
-      - "pt.undecided.production-or-customer-data-in-sandbox"
+      - "pt.not-permitted.production-data-in-development-store"
       - "pt.undecided.sandbox-use-outside-the-team"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
     permission: "pt:permission/sandbox-environment-provisioning/issue-sandbox"
@@ -104,7 +110,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 4: data in a sandbox, and use from outside the team."
+    open_note: "Contract open question 4: use from outside the team."
 
   - id: "pt:operation/sandbox-environment-provisioning/dispose-sandbox"
     purpose: "Remove a sandbox that is no longer needed."

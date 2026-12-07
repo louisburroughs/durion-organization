@@ -14,6 +14,7 @@ sources:
   - pt:catalog/policy/team-designs-its-own-product
   - pt:catalog/contract/feature-implementation
   - pt:catalog/contract/customer-discovery-research
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
 ---
 
 # User experience design
@@ -58,10 +59,10 @@ Settled by a recorded decision, a catalog rule or an established guideline:
 
 - **The team designs its own product.** The Technical Team supplies methods and reusable design systems, used where they help; it does not design the product and does not approve the team's design ([team designs its own product](../policies/team-designs-its-own-product.md)).
 - **Behaviour comes from the approved catalog.** A design that needs behaviour the approved catalog and contracts do not describe is taken to catalog change first (guidelines, rule 3, *Established*; [feature implementation contract](../contracts/feature-implementation.md), guarantee 3).
+- **Testing, barriers and revisions during build.** A design that changes a user workflow is usability-tested before it is built (otherwise at the team's choice); a known accessibility barrier holds the design, unless the team records an exception by consensus where no legal obligation applies; a design may be revised during build and the build follows the new version (decided 7 December 2026, Product Development 14).
 
 Not settled; each is an open question:
 
-- When a design must be usability-tested before it is built (journey-map gap on `pt:journey/feature-delivery`, stage 4).
 - How discovery findings reach Product design & UX: no context-map row carries them (`pt.undecided.discovery-findings-handover`).
 
 ## Rules it depends on
@@ -90,8 +91,8 @@ The specification and contract are written for `pt:journey/feature-delivery`.
 
 ## Open questions
 
-1. **Usability testing before build.** When a design must be usability-tested before it goes to Product engineering is not decided (journey-map gap, stage 4). It would change whether stage 4 is always passed through, and the outcome of the scenario "A recorded design goes to Product engineering to be built".
+1. **Usability testing before build.** Settled on 7 December 2026 (Product Development 14): required for any change to a user workflow, otherwise at the team's choice.
 2. **Discovery findings.** No context-map row carries discovery findings from Customer feedback & discovery to Product design & UX, although the graph and the discovery journey deliver them to design.
 3. **Who records a design.** The entry takes the accountable role, the Product designer, as the person who records a design as the one to build. Whether the team agrees larger design changes by consensus is not recorded.
 4. **The product's design system.** Whether a design must use the product's own design system (Product design system upkeep, same subdomain) is not stated; no scenario covers it.
-5. **Accessibility.** How Accessibility design's review bears on a design before it is recorded is not stated beyond the journey's stage 3 grouping.
+5. **Accessibility.** Settled on 7 December 2026 (Product Development 14): a known barrier holds the design (Accessibility design, guarantee 5).

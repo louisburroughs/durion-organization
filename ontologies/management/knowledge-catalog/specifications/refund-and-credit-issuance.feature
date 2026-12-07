@@ -8,9 +8,10 @@
 #          operations; Revenue collection & billing operations to Accounting & financial reporting),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode)
 # rules: mgmt:catalog/policy/books-kept-per-team-and-consolidated
-# Not covered, because undecided: a credit or refund above the team pricing limit; who decides the final
-# credits or refunds at a product's wind-down; a refund the billing provider does not confirm; how the
-# credit or refund reaches the finance system. See Open questions in capabilities/refund-and-credit-issuance.md.
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+# Not covered, because undecided: a credit or refund above the team pricing limit; how a refund "by rule"
+# is computed; a refund the billing provider does not confirm; how the credit or refund reaches the
+# finance system. See Open questions in capabilities/refund-and-credit-issuance.md.
 Feature: Refund and credit issuance
 
   Scenario: A credit or refund a Product Team has decided is issued through central billing
@@ -26,8 +27,28 @@ Feature: Refund and credit issuance
 
   Scenario: Nothing is issued that a Product Team has not decided
     Given no Product Team has decided a service credit or refund for a customer
+    And the customer's product is not being wound down
     When a credit or refund for that customer is to be issued
     Then nothing is issued
+
+  Scenario: Unused prepayments are refunded by rule at a wind-down
+    Given Product portfolio management has decided to retire, sell or spin off a product
+    And a customer of the product holds an unused prepayment
+    When the final refunds are issued
+    Then the unused prepayment is refunded by rule under the retirement decision
+    And no case decision is asked for
+
+  Scenario: A discretionary credit at a wind-down is issued only as decided
+    Given a product is being wound down
+    When a discretionary credit for one of its customers is to be issued
+    Then it is issued only as Customer success & accounts has decided it
+    Or, once the team is gone, as Product portfolio management has decided it
+
+  Scenario: Billing ends only after the final refunds
+    Given a product is being wound down
+    When every unused prepayment has been refunded
+    Then the refunds issued are passed to billing service configuration
+    And billing for the product may then end
 
   Scenario: Issuing does not reopen the team's decision
     Given a Product Team has decided a service credit or refund for a customer within the team pricing limit

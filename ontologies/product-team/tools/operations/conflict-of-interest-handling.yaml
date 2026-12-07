@@ -3,8 +3,9 @@
 # Written from pt:catalog/contract/conflict-of-interest-handling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: the conflict-of-interest rule is Governance's and its content is
-# not recorded, so no operation says what a stake does to a decision. A member
+# Kept visible: the conflict-of-interest rule is Governance's. Decided 7 December 2026
+# (steward survey, Management other 18): a member with a personal stake declares it and
+# stands aside; a decision every decider shares in goes ahead with every stake declared. A member
 # declares the member's own interest: no AI agent declares for a member, and a
 # check result is never a declaration. The mode is ai-assisted: no command is
 # unattended.
@@ -61,7 +62,6 @@ operations:
     errors:
       - "pt.not-ready.no-matter-before-the-team"
       - "pt.undecided.known-stakes-not-defined"
-      - "pt.undecided.personal-stake-in-decision"
     permission: "pt:permission/conflict-of-interest-handling/check-known-stakes"
     callers:
       roles:
@@ -72,7 +72,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 4: the rule's content and what known stakes are; until then every call stops on pt.undecided.known-stakes-not-defined."
+    open_note: "Contract open question 4: what known stakes are; until then every call stops on pt.undecided.known-stakes-not-defined."
 
   - id: "pt:operation/conflict-of-interest-handling/record-declared-interest"
     purpose: "Record that a member has declared a personal stake in a matter before the team, so the team knows of it before deciding."
@@ -103,7 +103,6 @@ operations:
       - "pt.not-ready.no-matter-before-the-team"
       - "pt.not-ready.interest-not-declared-by-member"
       - "pt.undecided.undeclared-or-late-stake"
-      - "pt.undecided.stake-shared-by-the-deciders"
     permission: "pt:permission/conflict-of-interest-handling/record-declared-interest"
     callers:
       roles:
@@ -111,7 +110,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 6: a stake every decider shares, and a stake declared late or not at all."
+    open_note: "Contract open question 6: a stake declared late or not at all. A stake every decider shares was settled by the steward survey, Management other 18 (7 December 2026)."
 
   - id: "pt:operation/conflict-of-interest-handling/record-rule-applied"
     purpose: "Record how the conflict-of-interest rule was applied to the declared interests in a matter."
@@ -120,8 +119,8 @@ operations:
       Use it once the team has applied Governance's rule to the interests declared in a matter, so that the
       decision can be shown to stand.
     when_not_to_use: >-
-      Never to set or change the rule, and never to decide the matter. While the rule's content is not
-      recorded, stop and raise the open question instead of recording an assumption.
+      Never to set or change the rule, and never to decide the matter. It records that a member with a
+      personal stake stood aside, or that a stake every decider shares was declared by each; nothing else.
     inputs:
       - fact: "That named members have declared a stake in the matter"
         from: "pt:subdomain/consensus-decisions-escalation"
@@ -132,25 +131,25 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Content not recorded (contract open question 1)."
+        note: "A personal stake: declare and stand aside; a stake every decider shares: go ahead with every stake declared (steward survey, Management other 18)."
     outputs:
-      - fact: "What the rule required and what was done"
+      - fact: "That a member with a personal stake declared it and stood aside, or that a stake every decider shares was declared by each and the matter went ahead"
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 6, 7]
     errors:
       - "pt.not-found.declared-interest-not-found"
+      - "pt.not-ready.interest-not-declared-by-member"
       - "pt.not-permitted.conflict-of-interest-rule-set-in-governance"
-      - "pt.undecided.personal-stake-in-decision"
     permission: "pt:permission/conflict-of-interest-handling/record-rule-applied"
     callers:
       roles:
         - "pt:role/consensus-facilitator"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 1: the rule's content is not recorded, so every call stops on pt.undecided.personal-stake-in-decision until it is."
+    open: false
+    open_note: ""
 
   - id: "pt:operation/conflict-of-interest-handling/read-declared-interests"
     purpose: "Read the interests members have declared in a matter before the team."

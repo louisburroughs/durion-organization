@@ -119,11 +119,15 @@ operations:
       - fact: "The approved off-boarding tools"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: false
+      - fact: "The released version for the register"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "tech.not-ready.off-boarding-tools-not-built"
       - "tech.not-ready.off-boarding-process-not-supplied"
+      - "tech.not-ready.retest-after-sandbox-breach"
       - "tech.undecided.off-boarding-tools-release-and-fault-route"
       - "tech.declined.outside-off-boarding-tooling"
     permission: "tech:permission/customer-off-boarding-automation-tooling/approve-off-boarding-tools"
@@ -138,7 +142,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the built tools are made available to Product Teams as they stand."
     open: true
-    open_note: "Contract open question 5: whether approved tools pass through the Technical Team's component release and documentation before they reach a team."
+    open_note: "Contract open question 5: no context-map row carries the tools to Reusable frameworks & components or Experimentation & Innovation. Settled: this capability approves the release, the full innovation path applies, and every released version goes in the one register (AI & Agent Engineering 1, 8 and 11)."
 
   - id: "tech:operation/customer-off-boarding-automation-tooling/decline-off-boarding-tools"
     purpose: "Decline built off-boarding tools, so that the build does not stand and reaches no team."
@@ -179,6 +183,44 @@ operations:
       approver_role: "tech:role/off-boarding-automation-engineer"
       moment: before_effect
       what_is_approved: "That the built tools are declined and reach no team."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/customer-off-boarding-automation-tooling/withdraw-off-boarding-tools-approval"
+    purpose: "Withdraw the approval of off-boarding tools whose validation or packaging failed, and return them for change."
+    kind: command
+    when_to_use: >-
+      Use it when a validation or packaging of approved off-boarding tools has failed
+      (decisions-steward-survey, AI & Agent Engineering 8 and 11). An AI agent may propose the
+      withdrawal; a person holding the Off-boarding automation engineer role approves it.
+    when_not_to_use: >-
+      It stops no off-boarding a Product Team is carrying out, touches no customer's data and
+      requires no team to stop using a version it already runs.
+    inputs:
+      - fact: "The approved off-boarding tools"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The withdrawal of the approval"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [8]
+    errors:
+      - "tech.not-found.no-off-boarding-tools-available"
+      - "tech.withdrawn.agent-tooling-approval-withdrawn"
+    permission: "tech:permission/customer-off-boarding-automation-tooling/withdraw-off-boarding-tools-approval"
+    callers:
+      roles:
+        - "tech:role/off-boarding-automation-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/off-boarding-automation-engineer"
+      moment: before_effect
+      what_is_approved: "That the approval is withdrawn and the tools return for change."
     open: false
     open_note: ""
 
@@ -233,7 +275,7 @@ open_questions:
   - "bss:journey/subscription-end-data-disposition, stage 3 (return of data to the customer): no operation here returns data; the Product Team runs the approved tools on its own product (contract open question 1)."
   - "No operation takes in the data rules or a privacy check: no context-map row brings them to Automation & agent tooling (contract open question 3)."
   - "No operation releases or documents the tools through Reusable frameworks & components or Packaging & dissemination, and none takes a fault report from a Product Team: no context-map row (contract open questions 5 and 6)."
-  - "No operation withdraws approved tools: what happens to tools already in use when the process changes is not recorded."
+  - "A failed validation or packaging withdraws the approval (AI & Agent Engineering 8); what happens to tools already in use when the process changes is not recorded."
   - "The process arrives as an input fact; the cross-domain contract for the row 'The customer off-boarding process the tools automate' would be owned in Contract support and is not written."
   - "The operations a Product Team's own tool run would need (returning, keeping, deleting data, with evidence) belong to the Product Team's tool designs, not to this file."
   - "No review of the personal-data flags by Data Management & Security has been done."

@@ -6,13 +6,13 @@
 #          ontologies/product-team/domain-models/context-map.md ("Code of conduct and conflict-of-interest
 #          rule"), ontologies/product-team/domain-models/journey-map.md (consensus-decision, stage 2;
 #          tmlu-agreement, stage 3), ontologies/management/domain-models/domain-map.md (Decisions from
-#          review, "Who sets the code of conduct and the conflict-of-interest rule for consensus decisions?")
+#          review, "Who sets the code of conduct and the conflict-of-interest rule for consensus decisions?");
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
 # rules: mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance,
 #        pt:catalog/invariant/consensus-not-voting
-# Not covered, because undecided: what the conflict-of-interest rule requires of a member with a stake
-# (its content is not recorded); a decision in which every member has a stake; the member whose own
-# matter it is; an undeclared stake; a stake found after the decision. No scenario says what happens to
-# the decision once a stake is known. See capabilities/conflict-of-interest-handling.md.
+# Not covered, because undecided: the rest of the conflict-of-interest rule's content; the member whose own
+# matter it is; an undeclared stake; a stake found after the decision. See
+# capabilities/conflict-of-interest-handling.md.
 Feature: Conflict of interest handling
 
   Background:
@@ -40,3 +40,18 @@ Feature: Conflict of interest handling
     When the matter is decided
     Then it is a decision of the team only by consensus
     And no vote or tie-breaker settles it
+
+  # Steward survey, Management other 18 (7 December 2026).
+  Scenario: A member with a personal stake stands aside
+    Given a member has declared a personal stake in the matter
+    And the other members do not share the stake
+    When the team decides the matter
+    Then the member stands aside from the decision
+    And the team decides by consensus without that member
+
+  # Steward survey, Management other 18 (7 December 2026).
+  Scenario: A decision every decider shares in goes ahead with every stake declared
+    Given every member deciding the matter has a stake in it, as in a bonus allocation
+    When every member has declared the stake
+    Then the decision goes ahead by consensus
+    And nobody stands aside for the shared stake

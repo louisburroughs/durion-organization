@@ -22,11 +22,14 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - tech:catalog/capability/budget-tracking
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 ---
 
 # External training and certification: capability contract
 
-Promises a member of the Technical Team, and the Mentor who develops the member, that a course or certification from a training provider is arranged only for a skill in the member's agreed development plan that mentoring and experiments do not cover, takes effect only once the Mentor approves it, and leads to the member applying the skill in experiments, without changing the member's employment, role or base pay. The capability is a proposal in the graph.
+Promises a member of the Technical Team, and the Mentor who develops the member, that a course or certification from a training provider is arranged only for a skill in the member's agreed development plan that mentoring and experiments do not cover, takes effect only once the Mentor approves it and, if paid, only once its cost has been checked against a line of the team's agreed budget, is recorded in the Technical Team's own record, and leads to the member applying the skill in experiments, without changing the member's employment, role or base pay. The capability is a proposal in the graph.
 
 ## Inputs
 
@@ -37,7 +40,8 @@ Promises a member of the Technical Team, and the Mentor who develops the member,
 | Programmes Business Support already offers | Which outside programmes Business Support has adopted. Open: whether they are offered to the Technical Team (entry, open question 10) | People-practice training & materials (Business Support) | no | open |
 | Vendor selection guidance | Criteria and steps for choosing a provider | Vendor management advice (Business Support). Open: whether it serves the Technical Team (entry, open question 10) | no | open |
 | Courses and certifications on offer | What training providers offer for the skill | Training providers (external party, through an anti-corruption layer) | no | always |
-| The Mentor's approval | That a person holding the Mentor role approves the proposed arrangement. Open: whether it commits the spend (entry, open question 1) | Mentor (role) | yes | to approve |
+| The Mentor's approval | That a person holding the Mentor role approves the proposed arrangement. It does not commit the spend: a paid arrangement is checked against the team's agreed budget (Talent Development 8) | Mentor (role) | yes | to approve |
+| The budget check | Whether the cost of a paid arrangement falls within a line of the team's agreed budget. A check, not an approval: within an agreed line no new decision is needed; a change to the budget goes to the team's consensus (Talent Development 8) | Team budget & profit-share allocation (Budget tracking, `tech:capability/budget-tracking`). No context-map row carries it yet | no | for a paid arrangement |
 | Evidence of completion | That the member completed the course or obtained the certification | Training providers (external party) or the member | yes | to note completion |
 | Whose arrangement is asked for | Which member the arrangement is read for | Whoever reads it; held in Mentoring & skill growth | yes | when read |
 
@@ -46,8 +50,8 @@ Promises a member of the Technical Team, and the Mentor who develops the member,
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A proposed training arrangement | One course or certification, from one training provider, for the member's uncovered skill, awaiting approval (*Proposed:* name) | Mentor (role); held in Mentoring & skill growth | yes |
-| The approved training arrangement | The arrangement as the Mentor approved it | Mentoring & skill growth. Open: how it reaches the team's budget and payment (entry, open questions 1 to 3) | yes |
-| Completion of the training | That the member completed the course or obtained the certification | Mentor (role), for application in experiments (Experiment-based learning). Open: where it is recorded (entry, open question 4) | yes |
+| The approved training arrangement | The arrangement as the Mentor approved it, its cost checked against the team's agreed budget | Mentoring & skill growth; its cost to Team budget & profit-share allocation for the check (Talent Development 8). Open: the purchase route and limit and how payment is made (entry, open questions 2 and 3) | yes |
+| Completion of the training | That the member completed the course or obtained the certification | Mentor (role), for application in experiments (Experiment-based learning); recorded in the Technical Team's own record, in Mentoring & skill growth (Talent Development 5) | yes |
 
 ## Preconditions
 
@@ -55,16 +59,18 @@ Promises a member of the Technical Team, and the Mentor who develops the member,
 2. The skill sought is in that plan, and the Mentor or the Capability assessor has found that mentoring and experiments do not cover it (graph description; journey trigger and stage 1; scenario "A training arrangement is proposed for a skill mentoring and experiments do not cover").
 3. To approve: a training arrangement has been proposed for the member ("A proposed arrangement takes no effect until the Mentor approves it").
 4. To note completion: the arrangement was approved ("A completed course passes to application in experiments"). Whether payment must also have been made is Open (entry, open question 3).
+5. To approve a paid arrangement: its cost falls within a line of the team's agreed budget, as checked in Budget tracking ("Paid training is checked against the team's agreed budget"; Talent Development 8).
 
 ## Guarantees
 
 1. An arrangement is proposed only for a skill in the member's agreed development plan that mentoring and experiments do not cover, and names the training provider and the course or certification ("A training arrangement is proposed for a skill mentoring and experiments do not cover"; "No arrangement is proposed for a skill outside the member's development plan").
 2. A proposed arrangement takes no effect until a person holding the Mentor role approves it: until then it is not given as the member's arrangement, and neither the team's budget nor the member's time is committed ("A proposed arrangement takes no effect until the Mentor approves it"). Rests on the candidate mode reason.
-3. An approved arrangement stands as the member's training arrangement in Mentoring & skill growth (entry, Ends when). How it then reaches the team's budget and payment is Open.
+3. An approved arrangement stands as the member's training arrangement in Mentoring & skill growth (entry, Ends when). A paid arrangement stands only within a line of the team's agreed budget; within it no new decision is needed, and an arrangement outside it waits for the team's consensus on a budget change (Talent Development 8). The purchase route and payment are Open.
 4. A noted completion is given to the Mentor for the member's application of the new skill in experiments ("A completed course passes to application in experiments"; journey stages 5 and 6 and outcome).
 5. Training or a certification never makes, changes or ends the member's employment or placement, and sets no published role and no base pay ("Training leaves employment, role and base pay as the Management Team set them").
 6. The capability pays no training provider: payment sits in Payables (Management Team) (entry, Exceptions; Management domain map, Payables row).
 7. A training provider's terms, course descriptions and certificates are translated at the edge and never become the Technical Team's model (context-map design rule: external parties connect through an anti-corruption layer).
+8. Course and certification records are kept in the Technical Team's own record, in Mentoring & skill growth, and are not reported to the Management Team ("A completion is kept in the Technical Team's own record"; Talent Development 5).
 
 ## Error behaviour
 
@@ -76,8 +82,8 @@ Promises a member of the Technical Team, and the Mentor who develops the member,
 | An arrangement is to be approved and none has been proposed | `tech.not-ready.training-arrangement-not-proposed` (*new*) | Nothing is approved | Proposes the arrangement first |
 | The proposed arrangement is declined at approval | `tech.declined.training-arrangement-not-accepted` (*new*) | The proposal takes no effect (guarantee 2) | Changes the proposal and proposes it again |
 | A completion is to be noted, or the arrangement read as in effect, and it has not been approved | `tech.not-ready.training-arrangement-not-approved` (*new*) | Nothing is noted; nothing is committed (guarantee 2) | Puts the arrangement to the Mentor |
-| An arrangement is to be approved and no rule says who may commit the team's budget to it, whether it goes through Procurement or under what limit | `tech.undecided.training-purchase-route-not-defined` (*new*) | Nothing is committed on an assumed authority | Stops and raises the open question (entry, open questions 1 and 2) |
-| A completion is to be recorded and no rule says where | `tech.undecided.certification-record-holder-not-defined` (*new*) | The completion is given to the Mentor (guarantee 4); nothing is recorded elsewhere by assumption | Stops and raises the open question (entry, open question 4) |
+| A paid arrangement is to be approved and its cost does not fall within a line of the team's agreed budget | code to add: tech.not-ready.training-outside-agreed-budget-line | Nothing is committed (guarantee 3) | Takes the budget change to the team's consensus (Talent Development 8) |
+| A paid arrangement is to be bought and no rule says whether it goes through Procurement or under what limit | `tech.undecided.training-purchase-route-not-defined` (meaning narrowed: who commits the spend is settled by Talent Development 8) | Nothing is bought on an assumed route | Stops and raises the open question (entry, open question 2) |
 | The member does not complete the course or does not obtain the certification | `tech.undecided.training-not-completed` (*new*) | No completion is noted; guarantee 5 holds | Stops and raises the open question (entry, open question 5) |
 | The training provider cannot deliver the course or certification | `tech.provider-unavailable.training-provider-cannot-deliver` (*new*) | No completion is noted. Open: what follows | Raises it with the Mentor (entry, open question 5) |
 | The member leaves, or the placement ends, while an arrangement is open | `tech.withdrawn.person-left-during-development` | Open; guarantee 5 still holds | Open (entry, open question 6) |
@@ -90,6 +96,7 @@ Promises a member of the Technical Team, and the Mentor who develops the member,
 - `mgmt:catalog/policy/published-roles-and-base-pay`: point 1 (guarantee 5).
 - `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: shown only as `tech.undecided.training-purchase-route-not-defined`; the policy names Product Teams only and leaves the Technical Team's own buying open.
 - No policy or invariant on training exists. Guarantee 2 and precondition 3 rest on the candidate mode only.
+- Technical steward survey decisions of 7 December 2026: Talent Development 8 as amended in review (precondition 5, guarantee 3), resting on the Management decisions of 5 December 2026 that a team's budget is self-managed (a check, not an approval); Talent Development 5 (guarantee 8).
 
 ## Related capabilities
 
@@ -104,14 +111,14 @@ Edges to other capabilities of `tech:journey/external-training-and-certification
 | External training and certification | precedes | Team purchase payment (`mgmt:capability/team-purchase-payment`) | Stage 3 before stage 4. Not `requires`: Payables' contract stops on a purchase from a team other than a Product Team |
 | External training and certification | precedes | Experiment-based learning (`tech:capability/experiment-based-learning`) | Stage 5 before stage 6; the completion is given to the Mentor for application in experiments (guarantee 4) |
 
-No edge is reported to Budget tracking (stage 4): it compares reported spend with the budget and approves no spending, and whether stage 4 should use another capability is already asked (`tech:catalog/capability/budget-tracking`, open question 6).
+| External training and certification | requires | Budget tracking (`tech:capability/budget-tracking`) | Precondition 5: a paid arrangement is checked against the team's agreed budget there (Talent Development 8). Proposed; to be confirmed by `tech-team-management`, which owns Budget tracking |
 
 ## Links
 
 - Capability entry: [`../capabilities/external-training-and-certification.md`](../capabilities/external-training-and-certification.md)
 - Specification: [`../specifications/external-training-and-certification.feature`](../specifications/external-training-and-certification.feature)
 - Rules: [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md), [`published-roles-and-base-pay`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md), [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md)
-- Decisions: none names training. The Technical context map carries "courses, certifications" between Training providers and Mentoring & skill growth, two ways.
+- Decisions: Technical steward survey, 7 December 2026, Talent Development 5 and 8. The Technical context map carries "courses, certifications" between Training providers and Mentoring & skill growth, two ways.
 - Cross-domain contracts it relies on: none. The row with Training providers is an external party's, handled through an anti-corruption layer; no row links Mentoring & skill growth to Business Support's People-practice training & materials or Vendor management advice, to Team budget & profit-share allocation, or to Payables.
 
 ## Open questions

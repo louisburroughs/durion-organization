@@ -14,6 +14,8 @@ sources:
   - bss:catalog/policy/who-may-request-a-legal-hold
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/capability/retention-schedule-management
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
 ---
 
 # Legal hold handling
@@ -60,12 +62,14 @@ Settled by a recorded decision, a context map or a catalog rule:
 - A hold reaches everything Durion holds, so workplace mail and chat are within reach of any hold (same policy).
 - A hold is a requested suspension of disposal (glossary, "Legal hold"). Where no hold covers the records, the retention schedule alone applies ([Retention schedule management](retention-schedule-management.md)). The schedule lifts no hold.
 - A hold is lifted "when the matter ends" (graph description). Nothing in the sources lets a person's departure, or the closing of an account, lift one.
+- **Only the requester that placed a hold may ask to lift it** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 13): Legal through Legal hold requests (`bss:capability/legal-hold-requests`), Disputes & claims and Compliance through their own Management capabilities. A request to lift from anyone else is refused. Needs agreement from `mgmt-risk-compliance` and `bss-legal`.
+- **An urgent hold may be requested without the outside legal service's view and confirmed after** (Data Management & Security 13). Such a request is received and handled like any other; the Records manager still approves what it covers.
+- **Every holder is told** (Data Management & Security 14): legal hold handling notifies every holder of records a hold covers, and each disposal checks for holds again when it takes effect. Wiping workplace equipment is disposal of copies, started by the retirement schedule once the records are preserved; product records are disposed of by a named Product Team capability. Needs agreement from `pt-product-development` and `mgmt-shared-operations`.
 
 Not settled; each is an open question:
 
 - What stage 4 uses the capability for (above).
 - How a holder confirms that it has suspended disposal (gap recorded in `bss:journey/legal-hold`, stage 4).
-- Who may ask for a hold to be lifted, beyond the Legal domain.
 - How a hold already placed is extended to new holders or kinds of record (gap recorded in `bss:journey/legal-hold`, stage 5).
 - What the law requires to be preserved and from when: no source is in the RAG.
 
@@ -93,8 +97,8 @@ Not settled; each is an open question:
 1. **What stage 4 uses this capability for.** Finding out whether a hold already placed covers the leaver's mailbox and chat (a look-up), or also placing a new hold because of the departure (which needs a request from Legal, Disputes & claims or Compliance, and the Records manager's approval). The first never makes the stage wait on an approval; the second does. Not recorded.
 2. **No context-map row carries anything between Records management & retention and Workplace technology & support.** Neither the notice to suspend disposal, nor the question whether a hold covers a leaver's records, nor a confirmation back. The only rows on legal holds carry requests in. So no cross-domain contract can be written for this journey. Needs agreement from `mgmt-shared-operations`.
 3. **How a holder confirms it has suspended disposal** is not described (`bss:journey/legal-hold`, stage 4 gap), so Records management & retention cannot state that a hold is in effect, only that the holder was told.
-4. **How the closing of the leaver's accounts and the release of licences (stages 2 and 6) are kept from destroying a mailbox or chat a hold covers.** The journey orders preservation (stage 4) after revocation of access (stage 2); nothing says the check comes before anything is removed. Needs agreement from `mgmt-shared-operations`.
-5. **Who may ask for a hold to be lifted**, and whether only its requester may (policy, open question 1).
+4. **How the closing of the leaver's accounts and the release of licences (stages 2 and 6) are kept from destroying a mailbox or chat a hold covers.** Decided in part (Data Management & Security 14): each disposal checks for holds again when it takes effect, and equipment is wiped only once the records are preserved. The leaver journey's stage order is still to be brought in line. Needs agreement from `mgmt-shared-operations`.
+5. **Who may ask for a hold to be lifted.** Decided (Data Management & Security 13): only the requester that placed it. The policy [Who may request a legal hold](../policies/who-may-request-a-legal-hold.md) (open question 1) still states it as open; that policy is to be brought in line.
 6. **What a hold request and a hold's scope contain.** A scope can name the people whose records are covered. That is personal data held in Records management & retention; what is recorded, who may read it, and whether the person is told are not recorded. Privacy & data protection has published no requirement for it.
 7. **What the law requires.** When a duty to preserve records arises, what it covers and what follows a failure are not in the RAG, for the US (federal or any state) or for Canada. No legal rule is stated here.
 8. **Whether more than the Records manager's approval is needed** to place or lift a hold (for example the requester's confirmation of the scope) is not recorded.

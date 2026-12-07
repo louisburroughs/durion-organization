@@ -73,10 +73,11 @@ Settled by a source:
 - **The team sets no retention rule and no hold.** Records management & retention sets the rules and whoever holds the record carries them out ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)). Legal, Disputes & claims and Compliance may each request a hold from Records management & retention (domain map, Decisions from review).
 - **A legal hold needs a role holder's approval before it is applied or lifted on the team's records** (graph mode reason, a candidate).
 - **The original for a termination case is the Management Team's to hold** (domain map, Decisions from review).
+- **A TMLU is agreed by consensus before it is recorded.** First responsibilities are allocated by consensus, then the first TMLU is negotiated and agreed by consensus, then recorded (steward survey, Team Management 5, 7 December 2026).
+- **Matching receives commitment facts only.** Work-to-commitment matching, in Project management, receives capacity and availability, never the content of a TMLU; evidence of delivered work comes to the Business Support TMLU record keeper (steward survey, Team Management 8).
 
 Not settled; each is an open question:
 
-- Whether the team must agree a TMLU by consensus before it is recorded (the TMLU negotiation contract leaves it open).
 - How long a TMLU record is kept: no period is written anywhere in the repository.
 - Who in the team may see the content of a member's TMLU.
 - What closing a record does, and whether the record of a member who transfers moves with the member.
@@ -115,7 +116,7 @@ A member's TMLU and everything in it are personal to the member and confidential
 2. **How long a TMLU record is kept**, from when the period runs, and whether earlier versions follow it. No period is recorded.
 3. **Who in the team may see the content** of a member's TMLU, and whether an AI agent may read TMLU records at all.
 4. **What the TMLU procedures require of a record.** Not in a catalog.
-5. **Whether the team agrees a TMLU by consensus before it is recorded.**
+5. Settled; no longer open: the team agrees a TMLU by consensus before it is recorded (steward survey, Team Management 5, 7 December 2026).
 6. **What closing a record does**, and what becomes of the record of a member who transfers to another team.
 7. **Custody of the original in a termination case**: when and how it passes, and what stays with the team (`bss:journey/unfulfilled-commitment-resolution`, stage 5, gap).
 8. **What the approval of a legal hold covers.** The hold is requested from and placed by Records management & retention; the graph's mode reason asks for a role holder's approval in the team. Whether the team's role holder can withhold it is not recorded, and a hold the team could refuse would not be a hold.

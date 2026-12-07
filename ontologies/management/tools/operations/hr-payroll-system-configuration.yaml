@@ -78,7 +78,6 @@ operations:
       - "mgmt.not-permitted.platform-work-not-configuration"
       - "mgmt.not-ready.platform-work-not-done"
       - "mgmt.undecided.published-rate-form"
-      - "mgmt.undecided.loaded-rate-and-current-employees-pay"
       - "mgmt.undecided.high-wage-area-adjustment"
     permission: "mgmt:permission/hr-payroll-system-configuration/propose-rate-load"
     callers:
@@ -92,7 +91,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the change loads the published rate for each published role and nothing else, before it takes effect."
     open: true
-    open_note: "Whether a current employee's pay moves when a changed rate is loaded, and the form of a rate, are open (contract open question 1; entry open question 3)."
+    open_note: "Pay moves by rule when a loaded rate takes effect (steward survey Human Resources 11). The form of a rate is open (entry open question 3)."
 
   - id: "mgmt:operation/hr-payroll-system-configuration/approve-rate-load"
     purpose: "Approve a prepared change so that the HR/payroll system holds the published base pay rates."
@@ -117,7 +116,7 @@ operations:
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 6]
+    guarantees: [1, 2, 3, 6, 7]
     errors:
       - "mgmt.declined.rate-differs-from-published"
       - "mgmt.not-ready.configuration-change-not-approved"

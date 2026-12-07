@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/capability/team-spending-decisions
   - mgmt:catalog/capability/operating-budget-planning
   - mgmt:catalog/contract/team-spend-reporting
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 17)
 ---
 
 # Budget spend tracking
@@ -78,8 +79,7 @@ No new rule is written.
 
 ## Used by
 
-- `pt:journey/product-purchase-to-payment`, "Buying for the product, from need to payment", stage 7, Report of the spend against the team's budget. By its graph description this capability does not track a Product Team's spend: see Open questions, 1.
-- `pt:journey/budget-tracking-and-variance`, stage 1. The same question.
+- `pt:journey/product-purchase-to-payment`, stage 7, and `pt:journey/budget-tracking-and-variance`, stage 1, in the graph as it stands. Decided that they stop using this capability and use Team spend reporting (`mgmt:capability/team-spend-reporting`) in Payables instead (steward survey decision, Team Management 17); the graph is still to be changed.
 - `mgmt:journey/mgmt-operating-budget-cycle`, stage 5, Tracking of spend and adjustment of plans.
 - `mgmt:journey/mgmt-team-spending`, stage 4, Reporting of the spend against the budget.
 - `mgmt:journey/mgmt-corporate-capital-spending`, stage 7, Tracking of spend against the plan.
@@ -101,7 +101,7 @@ Open, flagged until decided: whether the reported spend shows which person claim
 
 ## Open questions
 
-1. **Product Team journeys use this capability.** `pt:journey/product-purchase-to-payment` (stage 7, with the Payables specialist as the Management role) and `pt:journey/budget-tracking-and-variance` (stage 1) use it for a Product Team's spend. The capability follows the Management Team's own budget; the report of every team's spend is Team spend reporting (`mgmt:capability/team-spend-reporting`), in Payables. Whether those stages should use Team spend reporting instead is for the steward. Needs agreement from `pt-finance` and `mgmt-finance-investor-relations`.
+1. *Settled (steward survey decision, Team Management 17):* the Product Team journeys stop using this capability; `pt:journey/product-purchase-to-payment` (stage 7) and `pt:journey/budget-tracking-and-variance` (stage 1) use Team spend reporting (`mgmt:capability/team-spend-reporting`) in Payables. The graph change needs agreement from `pt-finance` and `mgmt-finance-investor-relations`.
 2. **No context-map row** carries the Management Team's own spend report from Payables, or its actuals from Accounting & financial reporting, to this subdomain (spend reporting policy, open questions; Team spend reporting contract, open question 6). Both cross a domain boundary inside the team. No cross-domain contract was written.
 3. **Drift.** No source says how far spending must depart from the budget to count as drift, who is told, or when.
 4. **Adjusting plans.** The description gives the capability "adjusting plans"; the mode reason says "adjusting plans falls to work planning" (Team work planning, in Project management, same domain). Which holds is not settled; this entry takes the mode reason's reading, that the drift is made known and plans are adjusted in work planning.

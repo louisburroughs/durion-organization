@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/privacy-requirements-publication]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md, bss:rag/research-note-selection-and-applicant-records]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md, bss:rag/research-note-selection-and-applicant-records, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)"]
 ---
 
 # Privacy requirements publication
@@ -47,6 +47,7 @@ Settled by a recorded source:
 - **Publication is a published constraint with help to meet it, never a routine approval gate** (`CLAUDE.md`, context-map design rules). Checking a planned feature, process or vendor for privacy impact is a different capability, Data protection impact checks (`bss:capability/data-protection-impact-checks`, no catalog entry yet).
 - **This capability changes only what is published.** People-practice materials and screening guides are changed in People-practice training & materials and Candidate screening support (journey stage 4); the retention schedule in Records management & retention; marketing and analytics methods in Marketing & Analytics Enablement; contracts in Contract support.
 - **A jurisdiction that is not known is left open, not chosen.** The US states and Canadian provinces in scope are not recorded (gap in `bss:journey/privacy-requirements-lifecycle`, stage 1; repository jurisdiction convention in `CLAUDE.md`).
+- **Personal data from a team's research and assessments stays with the team** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 18): the team doing the work records consent and keeps the data in its own restricted store under the retention schedule; its sensitivity follows Business Support's data classification; a privacy referral runs alongside the work and does not stop it. The published requirements say what the team must meet; they do not move the data here. Where each team keeps it needs agreement from `pt-product-ontology`, `tech-knowledge-engineering`, `tech-talent-development` and `mgmt-human-resources`.
 
 Not settled; each is an open question:
 

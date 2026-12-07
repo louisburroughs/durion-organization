@@ -16,6 +16,8 @@ sources:
   - pt:catalog/policy/rules-classified-by-kind
   - pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
   - pt:catalog/policy/catalog-updated-before-behavior-changes
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
 ---
 
 # Rule classification and state modeling
@@ -66,12 +68,15 @@ Settled by the sources:
 - **The Catalog steward does not accept a draft.** It does not go forward (graph mode reason: "a person's review of each draft").
 - **The capability is asked to approve meaning.** It approves none: it drafts "for approval" (graph description); approval is Meaning approval, and nothing drafted here is a rule of the product until then ([evidence becomes knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)).
 
+Decided 7 December 2026 (steward survey):
+
+- The drafts' meaning is approved in Catalog stewardship & change control under the team's decision rights agreed in Ontology bundle setup; the first model needs team consensus (Product Ontology 1).
+- The decision behind each business rule is recorded in Model decision record as a Domain Decision Record; technical choices go to Product engineering's ADR set, and the two link both ways (Product Ontology 3).
+
 Not settled; each is an open question:
 
-- Whether the decision behind each business rule is recorded in Model decision record (1).
-- Who approves the drafts (2).
 - What follows when the product's documents and its code state a rule differently (3).
-- Where the technical choices go, and how (4).
+- By which row technical choices reach Product engineering (4).
 - Where a rule depends on the US state or the country a customer, an employee or the data is in: guide 7 proposes leaving the location as an open question or making the rule a configurable policy (*Proposed*); not decided here (6).
 
 ## Rules it depends on
@@ -101,10 +106,10 @@ Only the first journey has been taken through phases 5 to 8 for this capability.
 
 ## Open questions
 
-1. **Decisions behind rules.** Whether Model decision record (`pt:capability/model-decision-record`) also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated (gap on stage 13 of both journeys). Guide 3 favours Domain Decision Records for material behavioural choices (*Proposed*, not mandated).
-2. **Who approves.** Whether the Catalog steward approves meaning alone or the team decides by consensus is not decided (gap on stage 4 of `pt:journey/meaning-approval`), nor what agreement the model needs first (gap on stage 15 of the build journey).
+1. *Decided* (Product Ontology 3): Model decision record holds each business rule's decision as a Domain Decision Record.
+2. *Decided* (Product Ontology 1): under the team's decision rights; the first model by team consensus.
 3. **Disagreeing sources.** What follows when the existing documents, the code and the stories state the same rule differently is not recorded. Guide 8, step 16 proposes that conflicts are reported and put to the steward only when they change a journey, an owner or an outcome (*Proposed*).
-4. **Technical choices.** Where the product's architecture decisions are recorded is not defined (Product Team glossary, "Architecture decision"), and no context-map row carries technical choices from Catalog stewardship & change control to Product engineering.
+4. **Technical choices.** They are recorded in Product engineering's ADR set (Product Ontology 3), but no context-map row carries technical choices from Catalog stewardship & change control to Product engineering.
 5. **Methods from the Technical Team.** Whether the row "specification & contract templates" carries the ADR and DDR practice, and how the method for agents' candidate rules reaches this subdomain (its row goes to Knowledge acquisition & practitioner research), are not recorded.
 6. **Location-dependent rules.** How a rule that depends on the US state or the country involved is drafted (open question or configurable policy) is only proposed (guide 7).
 7. **State models in the graph.** The node and edge types for a product graph's states are not agreed (gap on stage 17 of the build journey); this entry drafts state models in the catalog only.

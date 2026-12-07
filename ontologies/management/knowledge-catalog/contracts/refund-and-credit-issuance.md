@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
 ---
 
 # Refund and credit issuance: capability contract
@@ -41,6 +42,7 @@ Promises a Product Team that a service credit or refund it has decided within th
 | The credit or refund | The credit against fees or the money returned (context map, Customers: "Invoices, payments") | Customers (external party); Billing service provider (external party), which carries it out | yes where the customer is an individual |
 | The credit or refund, for recording | That it was issued, for which team and how much (context map, Revenue collection & billing operations to Accounting & financial reporting: "Revenue by team") | Accounting & financial reporting (same domain) | no: by team, not by customer. Open: whether the customer is named |
 | That the credit or refund was issued | What became of the team's decision. *Proposed:* shape only; no row carries it back | Customer success & accounts (Product Team) | as the decided credit or refund |
+| The refunds issued at a wind-down | That every unused prepayment has been refunded, so billing may end (Finance & Investor Relations 7) | Billing service configuration (same subdomain) | no |
 
 ## Preconditions
 
@@ -69,7 +71,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The capability is asked to decide, change or refuse a credit or refund | `mgmt.not-permitted.credit-or-refund-decision-sits-in-product-team` (*new*) | Nothing is decided here (guarantee 4) | Takes it to the Product Team's Customer success & accounts |
 | A separate limit for credits and refunds is asked for | `mgmt.declined.no-separate-limit-for-credits-and-refunds` | None is applied (guarantee 5) | Uses the team pricing limit |
 | The decided credit or refund is above the team pricing limit, or the limit has no value and a check is asked for | `mgmt.undecided.credit-or-refund-above-pricing-limit` (*new*) | Nothing is treated as within or outside a limit by assumption | Stops and raises the open question (entry, open question 1) |
-| Final credits or refunds are to be issued for a product that is retired, sold or spun off and no team's decision stands behind them | `mgmt.undecided.final-credits-and-refunds-at-wind-down` (*new*) | Nothing is issued on an assumed decision (guarantee 6) | Stops and raises the open question (entry, open question 2) |
+| A final refund of an unused prepayment is to be issued and the retirement decision has not been received, or a discretionary credit at a wind-down has no decision from Customer success & accounts or Product portfolio management | Code to be added (see the knock-on notes for this domain) | Nothing is issued (guarantee 6) | Waits for the retirement decision, or takes the credit to the subdomain that decides it |
 | The billing provider has not confirmed the credit or refund | `mgmt.provider-unavailable.credit-or-refund-not-confirmed` (*new*) | It is not treated as issued and nothing is passed on for recording | Asks the provider again; Open (entry, open question 4) |
 | A refund fails or is returned | `mgmt.undecided.refund-failed-or-returned` (*new*) | Nothing is corrected by assumption | Stops and raises the open question (entry, open question 4) |
 | The credit or refund is to reach the finance system and no capability or rule covers that interface | `mgmt.undecided.billing-to-finance-system-interface-not-defined` | It is passed on for recording; how it reaches the finance system is not assumed | Stops and raises the open question (entry, open question 5) |
@@ -90,7 +92,8 @@ Edges to other capabilities of the journey *Financial wind-down of a retired, so
 | --- | --- | --- | --- |
 | Product succession and retirement (`mgmt:capability/product-succession-and-retirement`) | precedes | Refund and credit issuance | Order only: stage 1 (receipt of the decision) before stage 2. The decision to retire is not the decision on a credit or refund, so no `requires` is reported |
 | Product sale and spin-off (`mgmt:capability/product-sale-and-spin-off`) | precedes | Refund and credit issuance | Order only: stage 1 before stage 2 |
-| Refund and credit issuance | parallel_with | Billing service configuration (`mgmt:capability/billing-service-configuration`) | Both are in stage 2; no source says whether billing ends before or after the final credits and refunds |
+| Billing service configuration (`mgmt:capability/billing-service-configuration`) | requires | Refund and credit issuance | *Proposed after Finance & Investor Relations 7*, replacing `parallel_with` (the graph is not changed here): billing ends only after the refunds are issued |
+| Refund and credit issuance | requires | Product succession and retirement (`mgmt:capability/product-succession-and-retirement`) | *Proposed after Finance & Investor Relations 7*, for the refunds of unused prepayments only: they are made under the retirement decision (precondition 4) |
 | Refund and credit issuance | parallel_with | Product retirement execution (`pt:capability/product-retirement-execution`) | Same stage; no source makes one wait for the other |
 | Refund and credit issuance | precedes | Period close (`mgmt:capability/period-close`) | Order only: stage 2 before stage 5; the credits and refunds issued are in the books the close makes final |
 
@@ -107,7 +110,7 @@ The capability that makes precondition 1 true, the Product Team's *Service credi
 ## Open questions
 
 1. A credit or refund above the team pricing limit, and whether issuance checks the limit (entry, open question 1). Guarantee 4 says the decision is not weighed; a check against a published limit might still be wanted and no source says.
-2. Who decides the final credits or refunds at a wind-down (entry, open question 2). Guarantee 6 holds until it is decided.
+2. Settled: who decides the final credits or refunds at a wind-down (Finance & Investor Relations 7; guarantee 6). Not settled: how a decision reaches here from Product portfolio management, which has no context-map row to Revenue collection & billing operations, and what refund "by rule" computes for part of a period.
 3. What the decided credit or refund carries (entry, open question 3).
 4. A refund the provider does not confirm, or that fails or is returned (entry, open question 4).
 5. The interface to the finance system (entry, open question 5).

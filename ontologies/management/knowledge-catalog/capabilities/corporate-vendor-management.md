@@ -88,7 +88,7 @@ Not settled; each is an open question:
 2. What this capability does in the stage "Contracting with the providers": the stage names it beside corporate purchasing and renewal and licence tracking, and names no contract drafting or signature, which *Buying for the corporation* places in a stage of their own.
 3. When a vendor relationship starts (choice, contract or first order) and when it ends.
 4. What performance is measured against, how often it is reviewed, and what a review can lead to: nothing is recorded.
-5. How the work on a vendor every product depends on is divided between this capability and shared vendor contract ownership (*Resolving a vendor performance issue*, stage 3, uses both).
+5. How the work on a vendor every product depends on is divided between this capability and shared vendor contract ownership (*Resolving a vendor performance issue*, stage 3, uses both). The billing provider's performance matters pass from Revenue collection & billing operations to Procurement (decisions-steward-survey.md, Shared Operations 8); which of the two capabilities takes them is not recorded.
 6. The point at which a vendor issue becomes a claim, and how the record reaches Disputes & claims: a recorded gap, and no context-map row.
 7. *Enrolling in benefits and handling a claim*, stage 4, uses this capability for a claim the provider has not settled. That matter is about one person; how it is handled without personal data entering Procurement is not recorded.
 8. Whether the vendor record held here names people (a vendor's contact) and so carries personal data.

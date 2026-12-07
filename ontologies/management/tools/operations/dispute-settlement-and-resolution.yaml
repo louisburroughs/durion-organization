@@ -40,21 +40,31 @@ operations:
         required: always
         note: "Counsel's advice as recorded with the case in Defence direction."
       - fact: "The decision to settle or withdraw"
-        from: "open"
+        from: "mgmt:subdomain/disputes-claims"
         personal_data: false
         required: always
-        note: "Open: who decides (contract open question 1)."
+        note: "Within delegated limits, decided in Disputes & claims; above a limit the CEO decides (through Governance); a material matter, the board (steward survey Risk & Compliance 13). The limits are not set."
       - fact: "The insurer's position"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
-        required: open
-        note: "Open: whether the insurer must agree (contract open question 5)."
+        required: conditional
+        note: "When the claim is insured."
+      - fact: "The consent check for an insured claim"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "When the claim is insured: the policy's consent terms, checked through Insurance programme management (steward survey Risk & Compliance 14)."
+      - fact: "A service credit decision"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+        required: conditional
+        note: "When the settlement includes a service credit (steward survey Risk & Compliance 13). No context-map row yet."
     outputs:
       - fact: "The outcome of the dispute"
         to: "mgmt:subdomain/disputes-claims"
         personal_data: true
-    preconditions: [1, 2, 3]
-    guarantees: [2, 3]
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [2, 3, 6, 7, 8]
     errors:
       - "mgmt.not-found.claim-not-found"
       - "mgmt.not-ready.dispute-end-not-reached"
@@ -71,7 +81,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who decides to settle, whether the settlement is signed in Governance against a delegated limit, and the insurer's say are open (contract open questions 1, 2 and 5). The calling role records a decision; it is not thereby the decider."
+    open_note: "Decided (steward survey Risk & Compliance 13, 14): within limits Disputes & claims decides, above a limit the CEO with signature in Governance, the board for material matters; an insured claim follows the policy's consent terms. Open: the limits, signature within limits, the consent terms, and an operation to hand an above-limit settlement to Governance (none is added in this pass; contract open questions 1, 2, 5 and 9). The calling role records a decision; it is not thereby the decider."
 
   - id: "mgmt:operation/dispute-settlement-and-resolution/record-dispute-outcome"
     purpose: "Record how a dispute ended (settlement, judgment or withdrawal) and what the corporation owes or is owed, and pass that to Enterprise risk."

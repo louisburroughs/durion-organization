@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
 ---
 
 # Sandbox environment provisioning: capability contract
@@ -29,7 +30,8 @@ Promises the team's members that a sandbox they ask for within the limits is cre
 | The sandbox request | That a member needs a non-production environment, and for what | Product engineering (row "fixes, sandbox environments"); Product engineer, Innovation liaison | no | always |
 | The sandbox template | How a sandbox is created, as code | Site reliability engineer, with the Delivery engineer's infrastructure templates (graph roles) | no | always |
 | The sandbox limits | What a sandbox may be. Open: what they hold (open question 3) | Site reliability engineer (graph mode reason) | no | always |
-| Data for the sandbox | Data used in development and testing | Open: whether production or customer data may be used (open question 1) | open | open |
+| Data for the sandbox | Synthetic or masked data used in development and testing (Product Development 15) | SRE | yes (kept until Data Management & Security reviews masked data) | when the sandbox needs data |
+| An exception for other data | That Security policy & risk allows other data in a sandbox | Security policy & risk, Business Support (Product Development 15; needs agreement from `bss-data-management-security`) | no | when other data is to be used |
 | The removal request | That a sandbox is no longer needed | Member using it | no | to remove |
 
 ## Outputs
@@ -51,8 +53,9 @@ Promises the team's members that a sandbox they ask for within the limits is cre
 3. A sandbox is a non-production environment and is never used to run the product for customers; that is done in production, through DevOps (scenario "A sandbox is never used to run the product for customers"; policy point 3; domain map, DevOps).
 4. The team's sandboxes are its own, provided in SRE, and not the Technical Team's tools-development sandboxes (scenario "The team's sandboxes are its own"; policy points 1 and 2).
 5. A sandbox is removed on request (scenario "A sandbox is removed on request").
+6. No customer or production personal data, and no usability session material, is placed in a sandbox without an exception from Security policy & risk (scenarios "A sandbox receives only synthetic or masked data" and "Other data enters a sandbox only with an exception"; Product Development 15).
 
-It promises nothing about which data a sandbox may hold, beyond its being non-production (open question 1), nor about retiring sandboxes nobody asks to remove (open question 2).
+It promises nothing about retiring sandboxes nobody asks to remove (open question 2).
 
 ## Error behaviour
 
@@ -62,7 +65,7 @@ It promises nothing about which data a sandbox may hold, beyond its being non-pr
 | The request is outside the sandbox limits | `pt.declined.sandbox-request-outside-limits` | No sandbox is created (guarantee 2) | Change the request, or raise the limits with the Site reliability engineer |
 | A sandbox is looked for, or its removal asked, and it does not exist | `pt.not-found.sandbox-not-found` | Nothing changes | Check which sandbox is meant |
 | A sandbox would be used to run the product for customers | `pt.not-permitted.sandbox-used-as-production` | It is not so used (guarantee 3) | Deploy through DevOps (Release deployment) |
-| Production or customer data is to enter a sandbox | `pt.undecided.production-or-customer-data-in-sandbox` | No such data is placed in a sandbox on an assumption | Stop and raise the open question with Data Management & Security (open question 1) |
+| Data that is not synthetic or masked is to enter a sandbox with no exception | `pt.not-permitted.production-data-in-development-store` | It is not placed there (guarantee 6) | Use synthetic or masked data, or ask Security policy & risk for an exception |
 | A sandbox nobody asks to remove is to be retired, or its cost is to be settled | `pt.undecided.sandbox-retirement-and-cost` | The sandbox stays; nothing is removed on an assumption | Stop and raise the open question (open question 2) |
 | Someone outside the team asks to use the team's sandbox | `pt.undecided.sandbox-use-outside-the-team` | No access is given on an assumption | Stop and raise the open question (open question 4) |
 | The cloud or technology provider the sandbox runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | No sandbox is created or removed | Try again |

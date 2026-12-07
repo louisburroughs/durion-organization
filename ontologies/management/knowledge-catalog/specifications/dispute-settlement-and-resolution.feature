@@ -5,10 +5,11 @@
 # sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance, Disputes & claims; Decisions from
 #          review, who owns disputes and litigation; legal advice from a third-party expert service),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 6 to 8),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate; mode reason)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate; mode reason),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13, 14)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# Not covered, because undecided: who decides to settle and the board's part; whether a settlement is signed in
-# Governance against a delegated limit; who pays a settlement or judgment; whether the insurer must agree; appeal
+# Not covered, because undecided: the delegated limits and what makes a matter material; how a settlement within
+# limits is signed; the policy's consent terms; who pays a settlement or judgment; whether the insurer must agree; appeal
 # of a judgment; release of the legal hold. See Open questions in capabilities/dispute-settlement-and-resolution.md.
 Feature: Dispute settlement and resolution
 
@@ -37,3 +38,34 @@ Feature: Dispute settlement and resolution
     When what the corporation owes or is owed is passed on
     Then Enterprise risk is told of it, for recovery of what the insurance covers
     And for the update of the risk register
+
+  Scenario: A settlement within delegated limits is decided in Disputes & claims
+    Given a settlement of a claim is within the delegated limits set for Disputes & claims
+    And the matter is not material
+    When a person holding the Disputes and claims lead role decides it
+    Then the decision is recorded with the claim
+    And it does not go to the CEO or the board
+
+  Scenario: A settlement above a limit goes to the CEO and is signed in Governance
+    Given a settlement of a claim is above a delegated limit
+    And Governance has added such a decision to its list of CEO decisions
+    When the settlement is to be agreed
+    Then the CEO decides it
+    And the settlement is signed in Governance
+
+  Scenario: A material matter is decided by the board
+    Given a claim is a material matter
+    When the corporation is to settle it, withdraw or pursue it
+    Then the board decides
+
+  Scenario: A service credit in a settlement is decided by Customer success & accounts
+    Given a settlement with a customer would include a service credit
+    When the settlement is weighed
+    Then the credit is decided by the Product Team's Customer success & accounts within the team pricing limit
+    And Disputes & claims does not decide the credit
+
+  Scenario: An insured claim is settled only after the policy's consent terms are checked
+    Given a claim is insured
+    When a settlement is to be agreed
+    Then the policy's consent terms are first checked through Insurance programme management
+    And the settlement follows them

@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
 ---
 
 # HR/payroll system configuration: capability contract
@@ -51,7 +52,8 @@ No input or output states the pay of a named person: the rate belongs to the rol
 3. A rate that differs from the published pay rate is never loaded, and no rate is determined or altered here ("Only a published rate is loaded"; policy points 1 and 6).
 4. Roles and rates that are not published are never loaded ("Roles and rates that are not published are not loaded").
 5. Platform matters (accounts, integrations, vendor contact) are not changed here ("Platform work is not done as configuration").
-6. The load makes no pay and reward decision: those sit in Talent retention (policy point 5; Management context map, "Payroll pays what retention decides"). No scenario: whether a current employee's pay moves when a changed rate is loaded is open (entry, open question 1).
+6. The load makes no pay and reward decision. When a loaded rate takes effect, the pay of every employee who holds the role moves to it by rule, with no case approval ("Pay moves when a loaded rate takes effect"; steward survey Human Resources 11).
+7. A loaded rate does not take effect until the system change has been tested ("A loaded rate takes effect only after the change is tested"; steward survey Human Resources 11).
 
 ## Error behaviour
 
@@ -64,8 +66,7 @@ No input or output states the pay of a named person: the rate belongs to the rol
 | What is asked for is platform work | `mgmt.not-permitted.platform-work-not-configuration` | Nothing is changed here | Takes it to Workplace technology & support |
 | A load needs platform work that is not done | `mgmt.not-ready.platform-work-not-done` | Nothing is loaded. Open: how the need reaches Workplace technology & support | Waits for the platform work |
 | The form of the rate to load is not defined (figure or range; yearly or hourly) | `mgmt.undecided.published-rate-form` | Nothing is assumed about the form | Stops and raises the open question (entry, open question 3) |
-| A changed rate is to be loaded for a role employees already hold | `mgmt.undecided.loaded-rate-and-current-employees-pay` | No pay and reward decision is made by the load (guarantee 6) | Stops and raises the open question (entry, open question 1) |
-| A change is to be tested before it can pay anyone | `mgmt.undecided.configuration-change-testing` | Open | Stops and raises the open question (entry, open question 2) |
+| Where, or by whom, a change is tested before it takes effect is asked | `mgmt.undecided.configuration-change-testing` | The loaded rate does not take effect (guarantee 7) | Stops and raises the open question (entry, open question 2) |
 | More than one rate per role is asked for a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` (existing) | The published rate stays the South Carolina benchmark | Uses the published rate; the question is parked (Management domain map, open question 4) |
 
 ## Rules enforced
@@ -92,8 +93,8 @@ No input or output states the pay of a named person: the rate belongs to the rol
 
 ## Open questions
 
-1. Whether a current employee's pay moves when a changed rate is loaded (entry, open question 1). Guarantee 6 says only that the load makes no pay and reward decision.
-2. Testing before release (entry, open question 2): guarantee 2 covers approval, not testing.
+1. Settled (guarantee 6; steward survey Human Resources 11). `mgmt.undecided.loaded-rate-and-current-employees-pay` is no longer used here.
+2. Testing before a rate takes effect is settled (guarantee 7); where the testing sits is not (entry, open question 2).
 3. Who may approve a change, and whether the approver may be the role holder the change was prepared for (entry, open question 4).
 4. The published rates pass from Talent acquisition to Payroll & benefits inside Human Resources, where subdomains may share a model; no context-map row names it and none is needed for a cross-domain contract.
 5. How a need for platform work reaches Workplace technology & support: the context-map row runs one way (entry, open question 5).

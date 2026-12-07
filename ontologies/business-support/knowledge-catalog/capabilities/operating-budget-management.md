@@ -12,6 +12,10 @@ sources:
   - bss:catalog/contract/hiring-under-corporate-procedures
   - pt:catalog/capability/operating-budget-planning
   - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
 ---
 
 # Operating budget management
@@ -55,7 +59,10 @@ In the hiring journey: the team knows whether the planned vacancy fits its opera
 Settled by a recorded decision:
 
 - **The planned vacancy does not fit the team's operating budget.** The result binds: the vacancy cannot be opened until the hire fits the existing budget, and the team's consensus to open it can only be taken on a result of "fits". The check stays the team's own and nobody approves or confirms it. Opening the vacancy anyway by consensus, and changing the budget by consensus first so that the hire fits, were put to the steward and not chosen (decision of 5 December 2026, Management domain map, Decisions from review, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?"). What the team does next is open (open question 3).
-- **A change to the budget.** A budget, or a change to it, is a collective matter of the team and is agreed by its consensus (same decisions; journey `bss:journey/operating-budget-cycle`, stage 2, "Consensus on the budget"; candidate). It is not a way to open a vacancy for a hire that does not fit.
+- **A change to the budget.** A budget, or a change to it, is a collective matter of the team and is agreed by its consensus (same decisions; journey `bss:journey/operating-budget-cycle`, stage 2, "Consensus on the budget"; candidate). It is not a way to open a vacancy for a hire that does not fit. When spending diverges from the budget, Project management adjusts the work plan under the team's usual planning agreement, and any change to the operating budget itself is agreed by the team's consensus here, in Team budget & profit-share allocation (steward survey, Team Management 10, 7 December 2026).
+- **A budget check before a staffing need or outside help.** When no present member can cover a responsibility or the team is short of capacity, the team checks its own budget first, then decides by consensus between a staffing need and outside help within its limits (steward survey, Team Management 9). The check is the same self-managed check as for a hire: a result, not an approval.
+- **The agreed budget reaches the books as a fact the team owns.** The agreed operating budget goes to the Management Team's books as a fact the team owns, not as something the books approve; profit share stays outside the operating budget, in its own allocation (steward survey, Team Management 11).
+- **The team buys as a Product Team does.** The Business Support Team places its own orders and confirms its own expense claims and card spend against its operating budget; Payables (Management Team) pays (steward survey, Team Management 12).
 
 Not settled; each is an open question:
 
@@ -95,7 +102,7 @@ None in this journey. The cost set against the budget is the cost of a planned v
 2. Settled; no longer open: with no budget confirmation there is neither one confirmation nor two (same decision). The operation that recorded one in the tool design of Hiring under corporate procedures, and the one in this capability's own tool design, were removed. The number is kept so that references to the questions below still hold.
 3. Settled; no longer open: a vacancy that does not fit the budget cannot be opened until the hire fits the existing budget (decision of 5 December 2026; Exceptions). Still open: what the team does after a result of "does not fit" (whether the need is dropped, kept or restated, and whether and when the check may be made again); what "the existing budget" covers when the budget later changes for another reason or a new period begins; and where the result is recorded, for how long a result of "fits" stands and where it is noticed that a vacancy was opened without one. Nobody approves or confirms the check, so the last may not be answered with an approval (Operating budget planning (common), open questions 9 to 11).
 4. **How a planned vacancy is costed** (published base pay only, or with benefits, employer payroll taxes and equipment) and where the figures come from. Needs agreement from `mgmt-human-resources` and `mgmt-finance-investor-relations`. The answer depends on US federal law and on the state the hire works in (not known), and differs in Canada; no source is in the RAG. The cost is supplied before the vacancy is defined (stage 2 comes before stage 3), so which published role it rests on at that point is also not recorded.
-5. **How the team's funding becomes its operating budget**, who confirms it, and what the budget period is. This is the journey map's gap on the operating budget cycle and concerns the budget itself, not a hire's fit with it.
+5. **How the team's funding becomes its operating budget** and what the budget period is. This is the journey map's gap on the operating budget cycle and concerns the budget itself, not a hire's fit with it. Partly settled: the budget is agreed by the team's consensus and goes to the books as a fact the team owns (steward survey, Team Management 10 and 11); how it reaches the books (no context-map row) is open.
 6. **Whether a budget change in this journey needs its own consensus decision.** Since the decision of 5 December 2026 the hire must fit the existing budget, and changing the budget by consensus first so that the hire fits was not chosen; whether anything of this question remains is for the steward.
 7. **Corporate personnel and budget procedures are not defined.**
 8. **No Business Support capability names the team's own spending decisions** (journey map, gap on the operating budget cycle, stage 3).

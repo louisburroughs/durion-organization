@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
 ---
 
 # Component maintenance and release: capability contract
@@ -32,6 +33,7 @@ Promises every Product Team that a release of a shared framework or component is
 | A drafted release | What the release is to contain, drafted with AI, and the version it is to carry | Reusable frameworks & components, same subdomain | no | always |
 | The approval or the decline of the release | The Component maintainer's decision on the drafted release | Component maintainer (`tech:role/component-maintainer`) | no | always, before a release is available |
 | That a corrected release is needed | That a released component was found faulty | Reusable frameworks & components, same subdomain (Component advisory and withdrawal) | no | when a release corrects a fault |
+| An approved change to the standard billing integration | The integration as built and approved in Standard billing integration | Reusable frameworks & components, same subdomain (Standard billing integration) | no | when the release is of the billing integration (steward survey, Architecture & Standards 10) |
 
 ## Outputs
 
@@ -40,6 +42,7 @@ Promises every Product Team that a release of a shared framework or component is
 | The drafted release, awaiting approval | The draft | Component maintainer | no |
 | A release of the shared component | The component as products may embed it, identified by its version | Product engineering, Product Teams (context-map row "frameworks, standard billing integration", out to the team) | no |
 | That a drafted release is not available | That the draft was declined or is not approved | Whoever drafted or asked for the release | no |
+| A released version, for the register | Which version of which item was released | Reusable frameworks & components, same subdomain (Recommendation and adoption register) | no |
 
 Data of a product's customers is neither an input nor an output: the Technical Team runs the component nowhere.
 
@@ -59,6 +62,10 @@ Data of a product's customers is neither an input nor an output: the Technical T
 6. Components are provided, not run: the Technical Team embeds, deploys and runs nothing in a product ("Shared components are provided to Product Teams and run by them"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 7. A release changes no product by itself: a product changes only by its own team's embedding of the release (same scenario).
 8. A release requires nothing of a team: where no approved standard requires the component, a team that does not embed it is asked for nothing, and the release stays available ("A release binds no team"; Technical domain map, "Demonstrate, don't police").
+9. The standard billing integration is released here, and the Component maintainer approves it once, not a second time at release ("The standard billing integration is released here with one approval"; steward survey, Architecture & Standards 10). Which approval operation carries the one approval is open (open question 1).
+10. Tooling products do not embed is not released here: the domain that builds it releases it, its owning capability approving the build and the release ("Tooling that products do not embed is released by the domain that builds it"; Architecture & Standards 10, amended in review).
+11. An AI & Agent Engineering item the team has agreed is a shared component products embed, taken into the maintained set, is released here ("An AI & Agent Engineering item agreed to be a shared component is released here"; same decision).
+12. Every released version is entered in the one register ("Every released version is entered in the one register"; same decision, citing AI & Agent Engineering 1).
 
 It promises nothing about what was checked before approval, about what may change between versions, or about how and when adopting teams learn of a release (open questions 2 to 4).
 
