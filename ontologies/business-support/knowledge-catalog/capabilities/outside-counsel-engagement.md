@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/outside-counsel-engagement]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)"]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2)"]
 ---
 
 # Outside counsel engagement
@@ -23,7 +23,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Regulatory advisor (`bss:role/regulatory-advisor`).
 - Contributing: Contract counsel (`bss:role/contract-counsel`), "Specialist drafting from the same law firms"; IP recorder (`bss:role/ip-recorder`), "Specialist IP advice and filings".
-- In `bss:journey/capacity-shortfall-response`, stage 4, the journey map names the Business Support work coordinator beside this capability; the role is the journey's, not a role of this capability in the graph.
+- In `bss:journey/capacity-shortfall-response`, stage 4, the journey map names the Business Support work coordinator beside this capability; the role is the journey's, not a role of this capability in the graph. The Regulatory advisor starts the engagement and the work coordinator only coordinates (decided 7 December 2026, Service Management 2).
 
 ## How it is done
 
@@ -49,12 +49,14 @@ Settled by a recorded source:
 - **One counsel relationship** (People Enablement 17). Outside counsel gives the legal answer to every request; a Business Support role instructs it and approves only the fit to Durion's terms. Needs agreement from `mgmt-risk-compliance` for the single relationship.
 - **In a capacity shortfall the remedy is the team's choice**, made by consensus before this capability is used (`bss:journey/capacity-shortfall-response`, stage 3, "Choice of remedy": Consensus decision-making, Team capacity planning).
 - **Buying from outside is allowed within limits**, and the limits are the Management Team's (domain map, Scope decisions, "Buying services from outside"; Decisions from review, "Who sets the limits ...?"). The limits have no values.
+- **In a capacity shortfall Business Support buys** (Service Management 1): from its own team budget (Team budget & profit-share allocation), within its limits, through a purchase stage (sourcing advice, contract, signature routing) before the engagement.
+- **A firm that does not deliver in a shortfall** returns the matter to the choice of remedy, stage 3 of the capacity journey (Service Management 2).
 
 Not settled; each is an open question:
 
-- Who buys outside legal services and from which budget (journey gap, `bss:journey/outside-counsel-engagement`, stage 2).
+- Who buys outside legal services and from which budget outside a capacity shortfall (journey gap, `bss:journey/outside-counsel-engagement`, stage 2).
 - The fee is above the outside-buying limit.
-- The firm cannot deliver, or delivers late.
+- The firm cannot deliver, or delivers late, outside a capacity shortfall.
 - The brief would carry something that identifies a person.
 - The firm's advice and the third-party expert service's advice differ.
 
@@ -84,7 +86,7 @@ The RAG holds no source on the engagement of lawyers, on who may give legal advi
 ## Open questions
 
 1. *Closed by Legal 17:* outside counsel may take more of the work but never stands in for the Business Support roles that instruct it and approve its work; cover for those roles is the team's own capacity planning (`bss:capability/team-capacity-planning`).
-2. Who buys outside legal services: Business Support's own budget, the requesting team, or the Management Team's Procurement (journey gap, `bss:journey/outside-counsel-engagement`, stage 2). With it: who signs the engagement with the firm, and against which delegated limit it is tested.
+2. *Closed for a capacity shortfall by Service Management 1 (Business Support buys from its own team budget, within its limits, through a purchase stage).* Elsewhere: who buys outside legal services, Business Support's own budget, the requesting team, or the Management Team's Procurement (journey gap, `bss:journey/outside-counsel-engagement`, stage 2). With it: who signs the engagement with the firm, and against which delegated limit it is tested.
 3. No context-map row links a Team Management subdomain to the Legal domain; the context map says four of the five Team Management subdomains have no recorded links. How the chosen remedy reaches this capability is not recorded.
 4. *Partly closed by People Enablement 17:* there is one counsel relationship, which gives the legal answer to every request. Whether that makes the external law firm and the third-party expert service one party, and this capability the one that puts the service in place, is for the policy's open question 1; the single relationship needs agreement from `mgmt-risk-compliance`, whose Disputes & claims instructs dispute counsel.
 5. No catalog entry in Business Support states the disputes-and-litigation decision as a rule; a rule on who instructs dispute counsel would be the Management Team's to write.

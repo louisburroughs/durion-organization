@@ -2951,7 +2951,7 @@ nodes:
           roles: ["mgmt:role/billing-operations-specialist"]
         - name: "Gathering of evidence from the Product Team"
           roles: ["mgmt:role/billing-operations-specialist", "pt:role/customer-success-partner"]
-          gap: "Who in the Product Team supplies chargeback evidence is a parked role question (domain map open question 7)."
+          gap: "The evidence is supplied by a new evidence-supply step in Sales & customer contracts, drawn from the contract register (Go-to-Market 16); no capability names that step yet, and who supplies it is a parked role question (domain map open question 7)."
         - name: "Response through the billing provider"
           roles: ["mgmt:role/billing-operations-specialist"]
         - name: "Hand-over to Disputes & claims when the provider returns it as a legal claim"
@@ -36501,3 +36501,8 @@ edges:
     type: requires
     props:
       basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)"
+  - from: mgmt:journey/card-chargeback
+    to: pt:capability/customer-contract-register
+    type: uses
+    props:
+      stage: 2

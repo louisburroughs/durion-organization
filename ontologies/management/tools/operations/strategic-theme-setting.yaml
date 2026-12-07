@@ -93,9 +93,8 @@ operations:
         to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 4]
-    errors:
-      - "mgmt.undecided.strategy-decision-rights-not-defined"
+    guarantees: [2, 4, 5, 6]
+    errors: []
     permission: "mgmt:permission/strategic-theme-setting/propose-themes-and-goals"
     callers:
       roles:
@@ -105,7 +104,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Which decision rights Governance grants for strategy is not recorded (contract precondition 1)."
+    open_note: "The key-account input's Product Team subdomain is not named (contract Inputs); the decision rights are settled (Strategy & Governance 1)."
 
   - id: "mgmt:operation/strategic-theme-setting/record-themes-and-goals"
     purpose: "Record the themes and goals the Management Team has agreed as the corporate themes and goals."
@@ -129,16 +128,14 @@ operations:
     errors:
       - "mgmt.not-ready.themes-and-goals-not-agreed"
       - "mgmt.declined.consensus-not-reached"
-      - "mgmt.undecided.strategy-decision-rights-not-defined"
-      - "mgmt.undecided.strategy-board-approval"
     permission: "mgmt:permission/strategic-theme-setting/record-themes-and-goals"
     callers:
       roles:
         - "mgmt:role/chief-executive-officer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether the decision is the team's consensus or belongs to the CEO or the CTO, and whether the board approves or only oversees, are open (contract open question 1)."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/strategic-theme-setting/publish-themes-and-goals"
     purpose: "Pass the themes and goals that are set to Product portfolio management, Capital planning and the Product Teams."

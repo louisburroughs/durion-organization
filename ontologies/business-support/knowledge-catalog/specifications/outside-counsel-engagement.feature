@@ -52,3 +52,21 @@ Feature: Outside counsel engagement
     Then a person holding a Business Support role still instructs it and approves its work
     And no instruction or approval is moved to outside counsel or to the Management Team
     And cover for that role is found in the team's own capacity planning
+
+  Scenario: In a capacity shortfall Business Support buys outside counsel from its own budget before the engagement
+    Given the Business Support Team has chosen outside help for the Legal domain's work in a capacity shortfall
+    When outside counsel is to be engaged
+    Then Business Support has first bought the firm's services from its own team budget, within its limits
+    And the purchase went through sourcing advice, a contract and signature routing before the engagement
+
+  Scenario: The owning role starts the engagement and the work coordinator only coordinates
+    Given outside help has been chosen for the Legal domain's work in a capacity shortfall
+    When the engagement with the firm starts
+    Then a person holding the Regulatory advisor role starts it
+    And the Business Support work coordinator only coordinates
+
+  Scenario: A firm that does not deliver returns the matter to the choice of remedy
+    Given an external law firm was engaged as outside help in a capacity shortfall
+    When the firm does not deliver its advice
+    Then no advice is written in its place
+    And the matter returns to the Business Support Team's choice of remedy

@@ -73,21 +73,21 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| PE 3 | Product engineering | Product roadmap & improvement | Assessment of an imposed change | Inside the Product Team, between domains |
-| PE 5 | Technical generalization & validation (Technical Team) | Local innovation | Outcome and credit of a shared innovation | Into the Product Team (applied: technical) |
-| PE 10 | Local innovation | Shared semantic model registry (Technical Team) | Harvested ontology of a retired product | Out to the Technical Team (applied: technical) |
-| PE 13 | Product succession & continuity | DevOps | Order to switch off a retired product | Inside the Product Team, between domains |
-| PE 12 | Contract support (Business Support, Legal) | Product succession & continuity | Signed contract-ending notices | Into the Product Team (service) |
-| PE 12 | Records management / Data management & security (Business Support) | Product succession & continuity | Approved data rules for a retirement | Into the Product Team (published constraint) |
-| PE 9 | Customer feedback & discovery | New product & ontology proposals | Evidence of customer needs | Inside the Product Team, between domains |
-| PE 9 | Marketing | New product & ontology proposals | Market study, where one exists | Inside the Product Team, between domains |
-| PE 6 | Profit participation allocation (or Team budget & P&L) | Local innovation | Trial funding (existing row "R&D fund" ends in Product roadmap & improvement) | Inside the Product Team, between domains |
-| PE 15 | Identity & access management (Business Support) | Product succession & continuity | Receivers' access granted, handing-over team's revoked | Into the Product Team (service) |
-| PE 14, 15 | Catalog stewardship & change control | Product succession & continuity | Complete version history with holds | Inside the Product Team, between domains |
-| PE 14 | SRE | Product succession & continuity | Approved runbooks, on-call | Inside the Product Team, between domains |
-| PE 19 | Team budget & P&L | Product roadmap & improvement | The team's P&L | Inside the Product Team, between domains |
-| PE 19 | Customer success & accounts | Product roadmap & improvement | Account health, aggregated, without personal data | Inside the Product Team, between domains |
-| PE 2 | New product & ontology proposals | Strategic domain modeling | Outline of a proposed ontology (check against existing row "proposed ontology") | Inside the Product Team, between domains |
+| PE 3 | Product engineering | Product roadmap & improvement | Assessment of an imposed change | Inside the Product Team, between domains (applied) |
+| PE 5 | Technical generalization & validation (Technical Team) | Local innovation | Outcome and credit of a shared innovation | Into the Product Team (applied: technical) (applied: product-team) |
+| PE 10 | Local innovation | Shared semantic model registry (Technical Team) | Harvested ontology of a retired product | Out to the Technical Team (applied: technical) (applied: product-team) |
+| PE 13 | Product succession & continuity | DevOps | Order to switch off a retired product | Inside the Product Team, between domains (applied) |
+| PE 12 | Contract support (Business Support, Legal) | Product succession & continuity | Signed contract-ending notices | Into the Product Team (service) (applied: product-team) |
+| PE 12 | Records management / Data management & security (Business Support) | Product succession & continuity | Approved data rules for a retirement | Into the Product Team (published constraint) (applied: product-team) |
+| PE 9 | Customer feedback & discovery | New product & ontology proposals | Evidence of customer needs | Inside the Product Team, between domains (applied) |
+| PE 9 | Marketing | New product & ontology proposals | Market study, where one exists | Inside the Product Team, between domains (applied) |
+| PE 6 | Profit participation allocation (or Team budget & P&L) | Local innovation | Trial funding (existing row "R&D fund" ends in Product roadmap & improvement) | Inside the Product Team, between domains (not applied: names two possible source subdomains (Profit participation allocation or Team budget & P&L)) |
+| PE 15 | Identity & access management (Business Support) | Product succession & continuity | Receivers' access granted, handing-over team's revoked | Into the Product Team (service) (applied: product-team) |
+| PE 14, 15 | Catalog stewardship & change control | Product succession & continuity | Complete version history with holds | Inside the Product Team, between domains (applied) |
+| PE 14 | SRE | Product succession & continuity | Approved runbooks, on-call | Inside the Product Team, between domains (applied) |
+| PE 19 | Team budget & P&L | Product roadmap & improvement | The team's P&L | Inside the Product Team, between domains (applied) |
+| PE 19 | Customer success & accounts | Product roadmap & improvement | Account health, aggregated, without personal data | Inside the Product Team, between domains (applied) |
+| PE 2 | New product & ontology proposals | Strategic domain modeling | Outline of a proposed ontology (check against existing row "proposed ontology") | Inside the Product Team, between domains (applied, already present) |
 
 ## Domain map
 
@@ -120,7 +120,7 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 | PE 18 | bss-coaching-advice | kaizen capabilities | Kaizen walks reviewed there, not in Improvement outcome review |
 | PE 15 | bss-data-management-security | access-provisioning, access-revocation | Grant and revoke on a transfer with an overlap |
 | PE 12 | bss-legal | contract-ending-and-transfer-support (Legal 12) | Signed notices before a contract ends; hold counts as complete |
-| PE 20, 17 | mgmt-human-resources, bss-procurement-advisory | well-being support, vendor checks | Their own decisions on sourcing |
+| PE 20, 17 | mgmt-human-resources, bss-procurement-advisory | well-being support, vendor checks | Their own decisions on sourcing (not applied by bss-procurement-advisory: the row names no exact change; vendor checks are carried by Data Management & Security 12, People Enablement 10 and Shared Operations 6) |
 
 ## Open points
 

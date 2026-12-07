@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/dispute-case-support
 graph_nodes: [bss:capability/dispute-case-support]
-sources: [bss:catalog/capability/dispute-case-support, bss:catalog/specification/dispute-case-support, bss:catalog/policy/legal-supports-disputes-run-by-the-management-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/contract/legal-hold-handling, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)"]
+sources: [bss:catalog/capability/dispute-case-support, bss:catalog/specification/dispute-case-support, bss:catalog/policy/legal-supports-disputes-run-by-the-management-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/contract/legal-hold-handling, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)"]
 ---
 
 # Dispute case support: capability contract
@@ -22,7 +22,7 @@ Promises the Management Team's Disputes & claims, for a dispute or claim it runs
 | What the case needs | Which analysis, history or earlier advice Disputes & claims asks for | Disputes & claims. Open, as above | Open, as above | always |
 | The contract and its negotiation history | The contract the dispute concerns and how it was negotiated | Contract support (graph: "source of the contract and its negotiation history"; same domain). The signed contract itself: Sales & customer contracts (Product Team). Open: no context-map row carries it | Open, as above | when the dispute concerns a contract |
 | Earlier advice | Advice the Legal domain gave on the matter before the dispute | The Legal domain. Open: no capability keeps a record of it (open question 2) | Open, as above | when any is found |
-| The outside service's legal analysis | The legal analysis for the case, in the service's own terms | External party: the third-party expert service | Open, as above | when legal analysis is asked for |
+| The outside service's legal analysis | The legal analysis for the case, in the service's own terms | External party: the third-party expert service | Open, as above | for the first reading, beside intake, and until Disputes & claims instructs outside counsel; never after (Risk & Compliance 15) |
 
 ## Outputs
 

@@ -6,11 +6,23 @@
 #          bss:catalog/policy/marketing-and-analytics-methods-and-training-only,
 #          bss:catalog/contract/analytics-method-library (guarantees 1 and 3),
 #          ontologies/product-team/domain-models/journey-map.md (analysis request; commercial results reporting),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
-# Not covered, because undecided: which customer data may be prepared; billing and revenue data from
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 11)
+# Not covered, because undecided: which states and provinces apply to identifiable customer data; billing and revenue data from
 # central billing; reporting a data quality problem; data from the team's other domains.
 # See Open questions in capabilities/analytics-data-preparation.md.
 Feature: Analytics data preparation
+
+  Scenario: Customer data is prepared de-identified by default
+    Given a framed question needs customer data
+    When the data is prepared
+    Then it is prepared de-identified
+
+  Scenario: Identifiable customer data is prepared only where the contract and the law allow
+    Given a framed question needs data that identifies a customer
+    When the customer contract and the applicable US state or Canadian province law allow it, under Business Support's privacy policy
+    Then the identifiable data may be prepared
+    And where either does not allow it, or it is not known, only de-identified data is prepared
 
   Scenario: A question is framed and the data it needs is prepared
     Given a role in the team needs an analysis

@@ -109,18 +109,18 @@ Decisions 11, 17, 18 and 20 touch no Go-to-Market file: they are carried only in
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| 1 | Sales & customer contracts (Product Team) | Governance (Management Team) | An above-limit customer contract for signature, and the signed contract or reasons back | Customer–supplier (reserved authority). The Product Team row now lands on Consensus decisions & escalation |
-| 2 | Sales & customer contracts (Product Team) | Compliance (Management Team) | Trade-screening referral, and the result back | Published constraint (legal obligation). The Product Team row now lands in Product engineering |
-| 3 | Pricing & subscriptions | Customer success & accounts | A failed activation after signature | Customer–supplier, inside the team between domains |
-| 5 | Pricing & subscriptions (Product Team) | Revenue collection & billing operations (Management Team) | Agreed prices and plans for configuration in central billing | Customer–supplier; the Management side configures without re-checking the price |
-| 6 | SRE | Pricing & subscriptions | Confirmation that a plan's service levels can be delivered | Customer–supplier, inside the team between domains |
-| 7 | Pricing & subscriptions (Product Team) | Governance (Management Team) | A request for a price outside the team pricing limit, and the answer back | Customer–supplier (reserved authority) |
-| 10 | Marketing | Customer support; Customer onboarding & education | Launch readiness request, and each area's explicit confirmation back | Customer–supplier, inside the team between domains |
-| 10, 12 | Consensus decisions & escalation | Marketing | The team's recorded consensus on a launch or a product brand (Team decision record) | Customer–supplier, inside the team between domains |
-| 13 | Team budget & P&L | Marketing | The agreed operating budget available for campaigns before a profit share | Customer–supplier, inside the team between domains |
-| 14 | Customer success & accounts | Pricing & subscriptions | Moving an existing customer at renewal after a price, plan or channel change | Customer–supplier, inside the team between domains |
-| 14 | Sales & customer contracts | Customer success & accounts | Notice of a channel change for existing customers | Customer–supplier, inside the team between domains |
-| 16 | Revenue collection & billing operations (Management Team) | Sales & customer contracts (Product Team) | A request for chargeback evidence, and the evidence back | Customer–supplier |
+| 1 | Sales & customer contracts (Product Team) | Governance (Management Team) | An above-limit customer contract for signature, and the signed contract or reasons back | Customer–supplier (reserved authority). The Product Team row now lands on Consensus decisions & escalation (applied: product-team) |
+| 2 | Sales & customer contracts (Product Team) | Compliance (Management Team) | Trade-screening referral, and the result back | Published constraint (legal obligation). The Product Team row now lands in Product engineering (applied: product-team) |
+| 3 | Pricing & subscriptions | Customer success & accounts | A failed activation after signature | Customer–supplier, inside the team between domains (applied) |
+| 5 | Pricing & subscriptions (Product Team) | Revenue collection & billing operations (Management Team) | Agreed prices and plans for configuration in central billing | Customer–supplier; the Management side configures without re-checking the price (applied: product-team) |
+| 6 | SRE | Pricing & subscriptions | Confirmation that a plan's service levels can be delivered | Customer–supplier, inside the team between domains (applied) |
+| 7 | Pricing & subscriptions (Product Team) | Governance (Management Team) | A request for a price outside the team pricing limit, and the answer back | Customer–supplier (reserved authority) (applied: product-team) |
+| 10 | Marketing | Customer support; Customer onboarding & education | Launch readiness request, and each area's explicit confirmation back | Customer–supplier, inside the team between domains (applied) |
+| 10, 12 | Consensus decisions & escalation | Marketing | The team's recorded consensus on a launch or a product brand (Team decision record) | Customer–supplier, inside the team between domains (applied) |
+| 13 | Team budget & P&L | Marketing | The agreed operating budget available for campaigns before a profit share | Customer–supplier, inside the team between domains (applied) |
+| 14 | Customer success & accounts | Pricing & subscriptions | Moving an existing customer at renewal after a price, plan or channel change | Customer–supplier, inside the team between domains (applied) |
+| 14 | Sales & customer contracts | Customer success & accounts | Notice of a channel change for existing customers | Customer–supplier, inside the team between domains (applied) |
+| 16 | Revenue collection & billing operations (Management Team) | Sales & customer contracts (Product Team) | A request for chargeback evidence, and the evidence back | Customer–supplier (applied: product-team) |
 
 ## Domain map
 

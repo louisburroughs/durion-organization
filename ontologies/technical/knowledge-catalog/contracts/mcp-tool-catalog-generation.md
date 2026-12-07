@@ -25,6 +25,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
 ---
 
 # MCP tool catalog generation: capability contract
@@ -50,7 +52,7 @@ Promises every Product Team that uses it that a released generator version turns
 | That no version is released | That the release was declined, the permission-mapping test failed, or the approval was withdrawn after a failed validation or packaging | MCP generator maintainer | no |
 | The register entry of a released version | The generator version released, for the one register with the teams that adopt it | Reusable frameworks & components (decisions-steward-survey, AI & Agent Engineering 1). Open: no context-map row yet | no |
 | The referral of an over-granting mapping | That a version's mapping grants more than `permissions.yaml` allows | Business Support's Data Management & Security (decisions-steward-survey, AI & Agent Engineering 3). Open: no context-map row yet | no |
-| The report of operations left out | Which operations the generator left out for lacking documentation or a `permissions.yaml` entry | The Product Team running the generator, in its own pipeline (decisions-steward-survey, AI & Agent Engineering 4) | no |
+| The report of operations left out | Which operations the generator left out for lacking documentation or a `permissions.yaml` entry, each named, with the catalog marked incomplete | The Product Team running the generator, in its own pipeline (decisions-steward-survey, AI & Agent Engineering 4; Product Team decisions-steward-survey, Product Ontology 8) | no |
 
 ## Preconditions
 
@@ -62,7 +64,7 @@ Promises every Product Team that uses it that a released generator version turns
 ## Guarantees
 
 1. A released version turns a product's `OpenAPI.yaml` and `permissions.yaml` into the product's MCP tool catalog, each tool described from the API documentation and carrying the permission `permissions.yaml` lists for its operation ("A released generator turns a product's OpenAPI.yaml and permissions.yaml into its MCP tool catalog"; guide 5 and rule 8, Established).
-2. No tool carries a permission the generator assumed; an operation lacking documentation or a `permissions.yaml` entry is left out of the catalog and reported, and the generator does not stop the team's delivery ("No tool is given an assumed permission"; "An operation lacking documentation or a permissions entry is left out and reported without stopping delivery"; guide 5, "Enforce authorization at execution time", Established; decisions-steward-survey, AI & Agent Engineering 4).
+2. No tool carries a permission the generator assumed; an operation lacking documentation or a `permissions.yaml` entry is left out of the catalog and reported by name, the catalog is marked incomplete, and the generator does not stop the team's delivery (Product Ontology 8; "No tool is given an assumed permission"; "An operation lacking documentation or a permissions entry is left out and reported without stopping delivery"; guide 5, "Enforce authorization at execution time", Established; decisions-steward-survey, AI & Agent Engineering 4).
 3. A version is released to Product Teams only once the MCP generator maintainer has approved it; a declined version is not released ("A generator version reaches Product Teams only once the MCP generator maintainer approves its release"; graph mode reason).
 4. The Product Team runs the generator and owns the resulting catalog; the Technical Team runs it for no product and in no production environment, decides nothing about which tools a product's agent is given, and requires no team to use the release ("The team, not the Technical Team, runs the generator and owns the catalog"; Technical domain map, purpose and scope decision; graph relation to Contracts & MCP tool catalog; sandbox policy).
 5. A generated catalog is not access control: the product checks authorization when a tool is called ("A generated catalog is not access control"; guide 5, Established).

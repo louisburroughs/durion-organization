@@ -94,8 +94,8 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 | 4, 5 | Business Support, Service usage & demand reporting | Business Support, Marketing methods & training; Business analytics methods & training | Usage evidence for the review | Agreed message (applied) |
 | 2 | Business Support, Privacy & data protection; Regulatory & compliance advisory | Business Support, Marketing methods & training | Confirmation of new or changed constraints | Agreed message (applied) |
 | 15 | Business Support, Marketing methods & training; Business analytics methods & training | Business Support, Regulatory & compliance advisory | Legal question referral | Agreed message (applied) |
-| 5 | Business Support, Marketing methods & training | Product Teams, Marketing; Management, Brand & corporate communications | Existing rows reworded to "marketing methods, templates, training" (both teams' maps) | Open host service (applied: business-support) |
-| 15 | Business Support, Regulatory & compliance advisory | The team subdomain that asked | Compliant-path design lands in the asking subdomain, not Product roadmap & improvement | Service (applied: business-support, already present) |
+| 5 | Business Support, Marketing methods & training | Product Teams, Marketing; Management, Brand & corporate communications | Existing rows reworded to "marketing methods, templates, training" (both teams' maps) | Open host service (applied: business-support) (applied: product-team) |
+| 15 | Business Support, Regulatory & compliance advisory | The team subdomain that asked | Compliant-path design lands in the asking subdomain, not Product roadmap & improvement | Service (applied: business-support, already present) (not applied: product-team: names no exact subdomain ("the team subdomain that asked")) |
 
 ## Domain map
 

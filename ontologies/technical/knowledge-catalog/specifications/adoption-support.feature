@@ -10,7 +10,8 @@
 #          ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation
 #          tool, stages 5 and 6; Adopting a packaged innovation, stages 1 to 5),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 6)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 6;
+#          AI & Agent Engineering 9 and 11)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions;
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # Not covered, because undecided: whether the capability covers recommended frameworks and components not
@@ -56,3 +57,9 @@ Feature: Adoption support
     Given the Innovation disseminator has helped a team adopt a recommended framework
     When the help is recorded
     Then nothing is recorded in the recommendation and adoption register by adoption support
+
+  Scenario: A recommended agent framework is demonstrated here, not where it was evaluated
+    Given Agent framework evaluation has recorded its findings and decided to recommend an agent framework
+    When a Product Team asks to see the framework working
+    Then the demonstration and the adoption help are given in adoption support
+    And Agent framework evaluation gives no demonstration

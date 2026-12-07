@@ -60,7 +60,7 @@ Decisions are the rows "Strategy & Governance <n>" in `ontologies/management/dom
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| SG6 | Governance | Consensus decisions & escalation (each escalating team) | The escalation outcome as direction, and notice that the matter has stalled | Published language |
+| SG6 | Governance | Consensus decisions & escalation (each escalating team) | The escalation outcome as direction, and notice that the matter has stalled | Published language (applied: product-team) |
 | SG7, other 17 | Governance | Coaching & Advice (Business Support) | A request for the steps already taken in facilitation | Customer/supplier |
 | SG8 | Employment & separation | Governance | A leaver signal, so that signing authority is removed at once | Published language |
 | SG8 | Governance | Procurement | The auditor selection to order, and the order back | Customer/supplier |
@@ -85,7 +85,7 @@ Decisions are the rows "Strategy & Governance <n>" in `ontologies/management/dom
 | SG8 | `mgmt-risk-compliance` | control-remediation-follow-up (Management catalog) | It receives the outside auditor's findings from Governance. |
 | SG8 | `mgmt-shared-operations` | corporate-purchasing (Management catalog) | It orders the auditor that Governance selects. |
 | SG13 | `pt-product-evolution` | authorized-venture-handover (Product Team catalog) | The hand-over waits for the assignment of IP from outside Durion. |
-| SG6, SG7 | `mgmt-team-management` | decision-conflict-handling, own-deadlock-handling (Management catalog) | Its own-deadlock route is used when the Management Team cannot agree on an escalated deadlock, and a CEO or CTO who is party steps aside. |
+| SG6, SG7 | `mgmt-team-management` | decision-conflict-handling, own-deadlock-handling (Management catalog) | Its own-deadlock route is used when the Management Team cannot agree on an escalated deadlock, and a CEO or CTO who is party steps aside. (applied) |
 | SG8 | `mgmt-human-resources` | Employment & separation separation capabilities | A leaver signal to Governance, so that signing authority is removed at once. |
 
 ## Open points

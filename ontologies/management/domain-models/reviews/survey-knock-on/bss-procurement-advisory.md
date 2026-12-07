@@ -77,7 +77,7 @@ Pass 1 for the decisions Procurement Advisory 1 to 13 in `ontologies/business-su
 | Procurement Advisory 10 | Business Support, Security operations & incident response | Business Support, Vendor management advice | Summary of a vendor incident's outcome and the notification decision, without the incident record | Open host service, published language (Data Management & Security → other domains) |
 | Procurement Advisory 10 | Business Support, Security operations & incident response | Business Support, Sourcing & purchasing advice | Same summary | Open host service, published language |
 | Procurement Advisory 10 | Business Support, Security operations & incident response | Business Support, Contract support | Same summary, for stage 3 of vendor failure advice | Open host service, published language |
-| Procurement Advisory 4 | Product Team, Purchasing & outside services | Technical Team, Component sourcing (build or buy) | Service request for a build-or-buy evaluation and a vendor and licence assessment (two-way) | Customer–supplier; Product Teams are customers, a service and not a gate (applied: technical) |
+| Procurement Advisory 4 | Product Team, Purchasing & outside services | Technical Team, Component sourcing (build or buy) | Service request for a build-or-buy evaluation and a vendor and licence assessment (two-way) | Customer–supplier; Product Teams are customers, a service and not a gate (applied: technical) (applied: product-team) |
 
 ## Domain map
 

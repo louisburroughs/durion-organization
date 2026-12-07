@@ -16,6 +16,8 @@ sources:
   - tech:catalog/contract/component-intake
   - tech:catalog/contract/recommendation-and-adoption-register
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
 ---
 
 # Innovation packaging
@@ -60,9 +62,10 @@ Settled by a recorded decision or a catalog rule:
 Not settled; each is an open question:
 
 - What a package holds (Open questions, 1).
-- Whether a readiness judgement must come before packaging in this journey (Open questions, 2).
-- Whether every packaged innovation goes to Component intake, and whether the Technical Team's own tooling counts as a recommendation the register holds (Open questions, 3 and 4).
-- Whether a licence and component check comes before packaging tooling (Open questions, 5).
+- Where packaging falls relative to reuse readiness and the licence check (Open questions, 2 and 5). Agent tooling goes through both (AI & Agent Engineering 11); the decision does not place packaging among them.
+- Whether packaged innovations other than agent tooling go to Component intake, and whether the Technical Team's own tooling counts as a recommendation the register holds (Open questions, 3 and 4).
+
+Settled by the steward survey: agent tooling built from a domain agent method or from another team's process follows the full innovation path (reuse readiness, licence check, component intake, adoption documentation, and Component adoption support rather than Adoption support) (AI & Agent Engineering 11); pipeline tooling is not packaged here, as CI/CD practices & pipeline tooling releases it directly (Delivery Practices & Tooling 4).
 
 ## Rules it depends on
 
@@ -74,7 +77,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `tech:journey/domain-agent-tooling-release`, "Turning agent methods into reusable tooling", stage 5. The specification and contract are written for this journey.
-- Also, in the graphs, not taken through phase 5 here: `tech:journey/innovation-packaging-and-release` (stage 1), `tech:journey/shared-component-lifecycle` (stage 1), `tech:journey/pipeline-tooling-development` (stage 5), `tech:journey/ontology-method-development` (stage 6), `tech:journey/shared-model-registration` (stage 5), `tech:journey/technical-skills-framework-upkeep` (stage 2), `pt:journey/local-innovation-sharing` (stage 6) and `bss:journey/ip-recording` (stage 1).
+- Also, in the graphs, not taken through phase 5 here: `tech:journey/innovation-packaging-and-release` (stage 1), `tech:journey/shared-component-lifecycle` (stage 1), `tech:journey/pipeline-tooling-development` (stage 5; to be removed, as pipeline tooling is released directly, Delivery Practices & Tooling 4), `tech:journey/ontology-method-development` (stage 6), `tech:journey/shared-model-registration` (stage 5), `tech:journey/technical-skills-framework-upkeep` (stage 2), `pt:journey/local-innovation-sharing` (stage 6) and `bss:journey/ip-recording` (stage 1).
 
 ## Specification
 
@@ -92,7 +95,7 @@ None. A package is a reusable asset; it names no person. Whether agent tooling p
 
 1. **What a package holds.** "What a package holds is not recorded" (Technical glossary, "Packaged innovation"). The mode reason has scripted builds produce it; what the Innovation disseminator checks before approving is not stated.
 2. **Readiness before packaging.** *Packaging and releasing a validated innovation* starts when "an innovation is judged ready for reuse" (Reuse readiness assessment, *Generalizing and validating an innovation*, stage 4); in this journey packaging follows validation with no readiness judgement. Whether one is needed is not recorded.
-3. **To Component intake or only to the register.** The row "reusable components" says "Packaged assets become maintained components", and *Packaging and releasing a validated innovation* has take-on at stage 4; this journey has the register at stage 5 and no take-on stage. Whether released agent tooling is taken into the maintained set is not recorded. Needs agreement from `tech-architecture-standards`.
+3. **To Component intake or only to the register.** The row "reusable components" says "Packaged assets become maintained components", and *Packaging and releasing a validated innovation* has take-on at stage 4; this journey has the register at stage 5 and no take-on stage. Whether released agent tooling is taken into the maintained set is not recorded. **Settled for agent tooling** (AI & Agent Engineering 11): it goes through component intake. Open for other packaged innovations. Needs agreement from `tech-architecture-standards`.
 4. **What the register holds.** Whether the Technical Team's own tooling is a recommendation the register holds is undecided (`tech.undecided.what-counts-as-a-recommendation`), and no context-map row is named for the recommendation itself; whether it crosses on "reusable components" is open (cross-domain contract, open question 2).
 5. **Licence check.** *Packaging and releasing a validated innovation* has a licence and component check at stage 2; this journey has none. Whether tooling that embeds third-party or open-source components is checked before packaging is not recorded.
 6. **Announcement.** "No capability names how a release is announced to the teams" (gap, `tech:journey/innovation-packaging-and-release`, stage 6).

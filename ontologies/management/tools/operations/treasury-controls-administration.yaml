@@ -149,7 +149,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who tells the bank of a change of authority, whether a removal takes effect before approval, and how Payroll & benefits learns of the controls are open (contract open questions 3 and 4). The caller is the candidate accountable role, not a statement of who is on the list."
+    open_note: "Who tells the bank of a change of authority, and whether a removal takes effect before approval are open (contract open question 3). A payroll's funding is released like any approved run and Payables pays it (Human Resources 14), so Payroll & benefits needs no controls of its own here. The caller is the candidate accountable role, not a statement of who is on the list."
 
   - id: "mgmt:operation/treasury-controls-administration/record-capital-receipt"
     purpose: "Record that capital from a raise has been received into a bank account operated under the bank mandate."
@@ -193,5 +193,5 @@ operations:
 open_questions:
   - "No event is defined: this capability receives the signing authority from Governance (the emitting side of the cross-domain contract) and passes its outputs inside Finance & Investor Relations or to an external party."
   - "The release of an approved payment run sits here, by a role separate from scheduling and paying (Finance & Investor Relations 4), but no release operation is designed yet: it needs a new operation and permission (release-payment-run) added with scripts/generate_tools.py, and an error code for a releaser who scheduled or pays the run. Whether the mandate needs two authorizations is Governance's to record."
-  - "No operation serves Payroll & benefits or Compliance: no context-map row links them to Capital planning for these controls."
+  - "No operation serves Compliance: no context-map row links it to Capital planning for these controls. A payroll's funding is released through the same release operation as any approved run (Human Resources 14)."
   - "The personal-data flags follow the cross-domain contract (the authority names people); Data Management & Security has not reviewed them."

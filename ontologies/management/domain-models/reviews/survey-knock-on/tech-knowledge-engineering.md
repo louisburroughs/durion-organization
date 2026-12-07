@@ -88,12 +88,12 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 
 | Decision | From (team, subdomain) | To (team, subdomain or external party) | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| KE9 | Product Team, Catalog stewardship & change control | Technical, Ontology quality & validation tooling | Shared ontology quality results and method experience (by the team's choice), return on the existing "ontology validation tooling" row | Open host service (both maps) (applied: technical) |
+| KE9 | Product Team, Catalog stewardship & change control | Technical, Ontology quality & validation tooling | Shared ontology quality results and method experience (by the team's choice), return on the existing "ontology validation tooling" row | Open host service (both maps) (applied: technical) (applied: product-team) |
 | KE11 | Technical, Ontology engineering methods | Technical, Domain agent methods | "Method revised" on the existing "knowledge-engineering method" row | Shared within team (existing row) (applied) |
 | KE10 | Technical, Specification & contract methods | Technical, Architecture decision practice (ADRs) | Decision-record link (DDR to ADR), new row | Partnership (proposed) (applied) |
 | KE5 | Business Support, Data governance & stewardship | Technical, Shared semantic model registry | "Data asset retired" on the "data catalog, stewardship" row | Published language (both maps) (applied: technical) |
-| KE5 | Technical, Shared semantic model registry | Product Team, Domain modeling & context mapping | Registry and data catalog difference notice to the governing team (check the existing "shared model registry" row) | Open host service (both maps) (applied: technical) |
-| KE7 | Product Team, Knowledge acquisition & practitioner research | Technical, Practitioner research methods | Method pilot run in the team's research; de-identified findings | Open host service (both maps) (applied: technical) |
+| KE5 | Technical, Shared semantic model registry | Product Team, Domain modeling & context mapping | Registry and data catalog difference notice to the governing team (check the existing "shared model registry" row) | Open host service (both maps) (applied: technical) (applied: product-team) |
+| KE7 | Product Team, Knowledge acquisition & practitioner research | Technical, Practitioner research methods | Method pilot run in the team's research; de-identified findings | Open host service (both maps) (applied: technical) (applied: product-team) |
 
 ## Domain map
 

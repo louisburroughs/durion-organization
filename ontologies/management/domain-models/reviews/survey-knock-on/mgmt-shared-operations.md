@@ -116,7 +116,7 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 | SO2 | Management, Compliance | Management, Standards | Obligations for the check before a decision | Agreed message |
 | SO3 | Management, Standards | Management, Enterprise risk | Risk of an accepted exception or an open shortfall | Agreed message |
 | SO3 | Management, Standards | Management, Compliance | Certification findings | Agreed message |
-| SO3 | Product Teams, Product engineering | Business Support, Security policy & risk | Request for an exception to a security policy; decision back | Service |
+| SO3 | Product Teams, Product engineering | Business Support, Security policy & risk | Request for an exception to a security policy; decision back | Service (applied: product-team) |
 | SO4 | Management, Shared services management | Technical, Technology portability & migration methods | Declared mandatory change that starts the method | Agreed message (applied: technical) |
 | SO5 | Management, Enterprise risk | Management, Procurement | Risk appetite; continuity-plan check before an exit | Agreed message |
 | SO5, SO8 | Management, Procurement | Management, Enterprise risk | Accepted supplier risk assessment; a team vendor's risk | Agreed message |
@@ -155,12 +155,12 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 | SO3 | bss-data-management-security | Security policy & risk | Takes security-policy exception requests |
 | SO4 | tech-experimentation-innovation | `tech:capability/cross-team-migration-method` contract | Triggered by the declaration; needs agreement |
 | SO5 | mgmt-risk-compliance | Enterprise risk, corporate continuity planning | Risk appetite to Procurement; continuity check before an exit |
-| SO5 | mgmt-team-management | Consensus decision-making (supplier exit) | Exit decided by consensus |
-| SO6 | bss-data-management-security, bss-procurement-advisory, bss-legal | Vendor security assessment, procurement advice, contract support contracts | Checks during assessment as conditions of signature; return to selection; needs agreement |
+| SO5 | mgmt-team-management | Consensus decision-making (supplier exit) | Exit decided by consensus (applied) |
+| SO6 | bss-data-management-security, bss-procurement-advisory, bss-legal | Vendor security assessment, procurement advice, contract support contracts | Checks during assessment as conditions of signature; return to selection; needs agreement (applied by bss-procurement-advisory in vendor-security-requirements-guidance and vendor-selection-guidance) |
 | SO8 | pt-finance | Purchasing & outside services | No new reporting duty; needs agreement |
 | SO8 | mgmt-finance-investor-relations | Revenue collection & billing operations; Payables | Billing provider matters pass to Procurement; payment records to the spend overview |
 | SO9 | mgmt-finance-investor-relations | procurement-to-payables-purchases-for-payment contract; Payables | Requester's confirmation of receipt before payment; invoice matching stays there |
-| SO9 | mgmt-team-management, mgmt-strategy-governance | Team budget & profit-share allocation; Board reporting | Recorded capital decisions reach Procurement |
+| SO9 | mgmt-team-management, mgmt-strategy-governance | Team budget & profit-share allocation; Board reporting | Recorded capital decisions reach Procurement (applied: mgmt-team-management, in corporate capital spending planning; the capability id for the SO9 graph row is `mgmt:capability/corporate-capital-spending-planning`) |
 | SO10 | tech-experimentation-innovation, bss-service-management | Technical Team service offering; Service catalog | Technical Team drafts service levels and is a party; catalog lists its services; needs agreement |
 | SO11 | bss-service-management, Technical Team | Team process improvement contracts | Adopt or decline improvements by consensus |
 | SO12 | mgmt-human-resources, mgmt-finance-investor-relations | HR/payroll and finance system configuration | Owning function accepts requirements, confirms access, keeps or disposes of its records |

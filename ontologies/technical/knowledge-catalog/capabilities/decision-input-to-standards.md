@@ -15,6 +15,7 @@ sources:
   - tech:catalog/capability/technical-risk-reporting
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10)
 ---
 
 # Decision input to standards
@@ -98,5 +99,5 @@ None is needed. Input names recorded decisions and why they are flagged. A decis
 4. **What follows a review that finds input wrong.** The mode says review afterwards is enough; whether wrong input is withdrawn, and how the Standards proposer is told, is not recorded (`tech.undecided.decision-input-found-wrong-at-review`).
 5. **Exception patterns as input.** `tech:journey/standards-exception-advice`, stage 4, uses this capability, but "No capability records exceptions granted so their pattern can inform a revision" (gap), and no context-map row brings Standards' exception decisions back to the Technical Team. Parked with that journey.
 6. **Requests from teams.** A team's request for a standard is the stage 1 gap of `tech:journey/technical-standard-proposal` and has its own code (`tech.undecided.standards-request-intake-not-defined`); this capability takes in recorded decisions, not requests.
-7. **ADR practice overlap.** ADR practice appears in both Architecture decision practice (ADRs) and Specification & contract methods (`tech.undecided.adr-practice-overlap-not-settled`). It does not change what this capability passes on; parked.
+7. **ADR practice overlap.** Settled: ADR practice sits in Architecture decision practice (ADRs), DDR practice in Specification & contract methods, with an agreed link (Technical steward-survey decisions, Knowledge Engineering 10). It does not change what this capability passes on.
 8. **Role question, parked:** who holds the Reference architect role is for the Management domain map's open questions.

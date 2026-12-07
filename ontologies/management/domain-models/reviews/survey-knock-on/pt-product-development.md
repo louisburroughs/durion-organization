@@ -97,20 +97,20 @@ These codes are no longer used by any contract or tool design and may be retired
 
 | Decision | From (team, subdomain) | To (team, subdomain or external party) | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| Product Development 10 | Product Team, Product engineering | External party: customers' systems | Integration with a new customer's systems | Anti-corruption layer |
-| Product Development 11 | Product Team, SRE | Product Team, Purchasing & outside services | Vendor services the product depends on; vendor failure notice | Customer/supplier (between domains) |
-| Product Development 11 | Product Team, SRE | Product Team, Product succession & continuity | Vendor services the product depends on; vendor failure notice | Customer/supplier (between domains) |
-| Product Development 5 | Technical Team, Automation & agent tooling | Product Team, SRE and Product engineering | Agent evaluation tooling ("on its own context-map row") | Into the Product Team, service with help on request (applied: technical) |
-| Product Development 2 | Business Support, Security operations & incident response | Product Team, Product engineering | Confirmation that a hardening closes the cause, while the incident is open | Published constraint (security policy) |
-| Product Development 8 | Product Team, DevOps | Product Team, Catalog stewardship & change control | Ontology check results from the pipeline | Customer/supplier (between domains) |
-| Product Development 13 | Product Team, Product design & UX | Product Team, Project management | Checked design-system change, as work to plan | Customer/supplier (between domains) |
-| Product Development 13 | Product Team, Product design & UX | Product Team, Customer success & accounts | Alignment of a design-system change with the agreed customer experience | Partnership (between domains) |
-| Product Development other 18, 5 | Product Team, SRE | Business Support, Security monitoring (Security operations & incident response) | Agent activity | Published constraint (security policy) |
-| Product Development 1 | Product Team, Consensus decisions & escalation | Product Team, SRE | A declared emergency's binding decisions, to the Incident coordinator | Customer/supplier (between domains) |
-| Product Development 15 | Business Support, Security policy & risk | Product Team, SRE | Exception for data other than synthetic or masked data in a sandbox | Published constraint (security policy) |
-| Product Development 15 | Product Team, Knowledge acquisition & practitioner research | Product Team, Product design & UX | Research privacy safeguards for usability session material | Customer/supplier (between domains) |
-| Product Development 16 | Product Team, Product engineering | Product Team, Purchasing & outside services | Hosting or provider chosen, to buy | Customer/supplier (between domains) |
-| Product Development 12 | Business Support, Records management & retention | Product Team, DevOps | Legal holds to preserve before a product's switch-off | Published constraint |
+| Product Development 10 | Product Team, Product engineering | External party: customers' systems | Integration with a new customer's systems | Anti-corruption layer (applied) |
+| Product Development 11 | Product Team, SRE | Product Team, Purchasing & outside services | Vendor services the product depends on; vendor failure notice | Customer/supplier (between domains) (applied) |
+| Product Development 11 | Product Team, SRE | Product Team, Product succession & continuity | Vendor services the product depends on; vendor failure notice | Customer/supplier (between domains) (applied) |
+| Product Development 5 | Technical Team, Automation & agent tooling | Product Team, SRE and Product engineering | Agent evaluation tooling ("on its own context-map row") | Into the Product Team, service with help on request (applied: technical) (applied: product-team) |
+| Product Development 2 | Business Support, Security operations & incident response | Product Team, Product engineering | Confirmation that a hardening closes the cause, while the incident is open | Published constraint (security policy) (applied: product-team) |
+| Product Development 8 | Product Team, DevOps | Product Team, Catalog stewardship & change control | Ontology check results from the pipeline | Customer/supplier (between domains) (applied) |
+| Product Development 13 | Product Team, Product design & UX | Product Team, Project management | Checked design-system change, as work to plan | Customer/supplier (between domains) (applied) |
+| Product Development 13 | Product Team, Product design & UX | Product Team, Customer success & accounts | Alignment of a design-system change with the agreed customer experience | Partnership (between domains) (applied) |
+| Product Development other 18, 5 | Product Team, SRE | Business Support, Security monitoring (Security operations & incident response) | Agent activity | Published constraint (security policy) (applied: product-team) |
+| Product Development 1 | Product Team, Consensus decisions & escalation | Product Team, SRE | A declared emergency's binding decisions, to the Incident coordinator | Customer/supplier (between domains) (applied) |
+| Product Development 15 | Business Support, Security policy & risk | Product Team, SRE | Exception for data other than synthetic or masked data in a sandbox | Published constraint (security policy) (applied: product-team) |
+| Product Development 15 | Product Team, Knowledge acquisition & practitioner research | Product Team, Product design & UX | Research privacy safeguards for usability session material | Customer/supplier (between domains) (applied) |
+| Product Development 16 | Product Team, Product engineering | Product Team, Purchasing & outside services | Hosting or provider chosen, to buy | Customer/supplier (between domains) (applied) |
+| Product Development 12 | Business Support, Records management & retention | Product Team, DevOps | Legal holds to preserve before a product's switch-off | Published constraint (applied: product-team) |
 
 ## Domain map
 

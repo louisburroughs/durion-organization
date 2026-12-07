@@ -22,6 +22,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
 ---
 
 # Agent action observability: capability contract
@@ -63,7 +64,7 @@ Promises every Product Team's SRE that agent observability tooling offered by th
 5. The Product Team holding an agent's logs carries out the retention schedule and legal holds that Records management & retention sets; the Technical Team sets no retention period and disposes of no agent log ("The team holding an agent's logs carries out the retention schedule and legal holds"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`; Technical domain map, Decisions from review).
 6. Offered tooling binds no team; only AI agent requirements approved in Standards bind ("Offered tooling binds no team"; Technical domain map, Decisions from review, "Who approves technical standards?" and "Who owns AI governance for product AI agents?").
 7. The tooling builds no recorder or reader of the trail: it uses the one component Agent action trail tooling builds, fitted only after that component's sandbox demonstration and release, and adds practices, dashboards and alerts on top (scenario "Observability is built on the one trail component"; decisions, Delivery Practices & Tooling 7 and AI & Agent Engineering 6).
-8. The tooling lets a team export what it observes to Security monitoring; whether and how Security monitoring takes agent activity is Business Support's decision, not this capability's (scenario "Observed agent activity can be exported to Security monitoring"; decisions, Delivery Practices & Tooling 7 and AI & Agent Engineering 6).
+8. The tooling lets a team export what it observes to Security monitoring; whether and how Security monitoring takes agent activity is Business Support's decision, not this capability's (scenario "Observed agent activity can be exported to Security monitoring"; decisions, Delivery Practices & Tooling 7 and AI & Agent Engineering 6). Security operations & incident response watches AI agent activity; the holder of the agent (the Product Team) forwards the agreed security events through its own observability, while the trail is recorded by Agent action trail tooling; this capability forwards nothing itself (decision, Data Management & Security 1).
 
 It promises nothing about what the trail holds, about tooling built on proposed requirements, about what personal data the tooling captures or about what the approval checks (entry, open questions 3, 5 and 7).
 

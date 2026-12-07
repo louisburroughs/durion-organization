@@ -138,7 +138,7 @@ Decisions: the Team Management rows of `ontologies/technical/domain-models/decis
 | TM14 | mgmt-shared-operations | Shared services management contract and context map | The row for a mandatory change that cannot be ready in time. |
 | TM10 | mgmt-strategy-governance | Governance TMLU procedure and custody files | Procedures and their changes published; custody of the original only when a termination case opens. |
 | TM4 | pt-management, bss-team-management | Their commitment-matching and cover-planning files | The same design: the member's agreement is the approval. |
-| TM2 | mgmt-team-management, bss-team-management, pt-finance | Payout journey stage 2 and their profit-share files | Allocation by each team's consensus; escalation by the common route. |
+| TM2 | mgmt-team-management, bss-team-management, pt-finance | Payout journey stage 2 and their profit-share files | Allocation by each team's consensus; escalation by the common route. (applied: mgmt-team-management, profit-share files; the journey stage is the steward's) |
 
 ## Open points
 

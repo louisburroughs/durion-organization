@@ -13,6 +13,8 @@ sources:
   - mgmt:catalog/capability/common-consensus-decision-making
   - mgmt:catalog/specification/common-consensus-decision-making
   - mgmt:catalog/contract/common-consensus-decision-making
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
 ---
 
 # Consensus decision-making
@@ -55,7 +57,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 - **Capabilities it meets in `tech:journey/member-hiring`** (graph, `uses` edges):
   - stage 3 (`open`): after [Operating budget planning](operating-budget-planning.md) at stage 2 (the slot's budget check), and with Vacancy definition (`tech:capability/vacancy-definition`), which fills Vacancy definition (common);
   - stage 6 (`selection`): with [Member selection](member-selection.md), which fills Member selection (common), and with the team's own addition [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md).
-- **Where a failed hiring consensus goes for this team:** the route of the slot, on two context-map rows of the Technical Team's map for Consensus decisions & escalation: "Consensus facilitation when the team's own hiring consensus fails" (Business Support Team, two-way) and "Hiring decisions escalated when consensus is still not reached after facilitation" (Management Team, out to the team); Technical domain map, Decisions from review, 5 December 2026. The team's own capability for escalating is Escalation to Management (`tech:capability/escalation-to-management`, no catalog entry yet).
+- **Where a failed hiring consensus goes for this team:** the route of the slot, on two context-map rows of the Technical Team's map for Consensus decisions & escalation: "Consensus facilitation when the team's own hiring consensus fails" (Business Support Team, two-way) and "Hiring decisions escalated when consensus is still not reached after facilitation" (Management Team, out to the team); Technical domain map, Decisions from review, 5 December 2026. The team's own capability for escalating is [Escalation to Management](escalation-to-management.md). The same route holds for every matter (Technical decisions from the steward survey, Team Management 3), and for a failed consensus on a new research agenda the previous agenda stands meanwhile; Business Support's consensus facilitation advises, then Governance gives a new perspective and returns the matter to the team, which must agree itself (Experimentation & Innovation 12).
 - **Recording the decision** (a separate capability in each team, per the slot): Team decision record keeping (`tech:capability/team-decision-record-keeping`, no catalog entry yet). It is not a stage of `tech:journey/member-hiring`.
 
 ## Recorded differences

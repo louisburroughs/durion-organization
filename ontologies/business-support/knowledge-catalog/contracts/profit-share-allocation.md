@@ -22,6 +22,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
 ---
 
 # Profit-share allocation: capability contract
@@ -98,7 +102,7 @@ Edges to capabilities of `mgmt:journey/profit-share-bonus-payout`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Profit-share allocation | requires | Profit participation calculation (`bss:capability/profit-participation-calculation`) | Precondition 1: the share allocated is the one that capability calculated (stage 1; graph `relates_to` Product economics & profit participation, "calculation of the team's profit participation") |
-| Profit-share allocation | precedes | Bonus payout (`mgmt:capability/bonus-payout`) | Stage 2 before stage 3; graph `relates_to` Payroll & benefits, "payout of what the team allocates". `precedes`, not a `requires` on the payout's side: the Bonus payout contract covers a Product Team's allocations only, and no context-map row carries this team's |
+| Profit-share allocation | precedes | Bonus payout (`mgmt:capability/bonus-payout`) | Stage 2 before stage 3; graph `relates_to` Payroll & benefits, "payout of what the team allocates". Bonus payout takes every team's allocation by one route (Management steward survey, Human Resources 13); whether the edge becomes `requires` on the payout's side is for the Bonus payout contract, and no context-map row carries this team's allocation yet |
 
 Not reported: edges to the other teams' Profit-share allocation capabilities in the same stage (each team allocates its own share and no source relates them), and to Bonus structure design (`pt:capability/bonus-structure-design`), which is the Product Team's own. Consensus decision-making and Team decision log (`bss:journey/profit-share-allocation`, stages 3 and 4) are not capabilities of this journey; precondition 3 depends on the first.
 
@@ -113,12 +117,12 @@ Not reported: edges to the other teams' Profit-share allocation capabilities in 
 
 ## Open questions
 
-1. How the agreed allocation reaches Payroll & benefits: no context-map row and no cross-domain contract carries it, and the Bonus payout contract covers Product Teams only.
-2. How the calculated participation reaches this subdomain from Product economics & profit participation (another domain of the same team), and whether the figures are explained to the team first.
+1. Settled in part: the agreed allocation, with the team's recorded decision, reaches Bonus payout by the one route every team's allocation takes (guarantee 9; Management steward survey, Human Resources 13). Still open: no context-map row and no cross-domain contract carries it yet.
+2. How the calculated participation, and the explained effect of a profit-rule change (guarantee 11), reach this subdomain from Product economics & profit participation (another domain of the same team): no context-map row carries either.
 3. Whether the share may be used for anything other than payments to members (entry, open question 1).
 4. A person who joined or left the team during the period.
 5. A member's personal stake in an allocation that includes the member's own part.
-6. What follows a failed consensus on the allocation; the route decided on 5 December 2026 speaks of hiring decisions only.
+6. Settled; no longer open: a failed consensus on the allocation follows the common route, consensus facilitation and then Governance, and returns to the team (guarantee 10; Technical steward survey, Team Management 2; Coaching & Advice 1).
 7. Whether the allocation is tested against corporate bonus rules; they are not defined.
 8. Whether the allocation must add up to the calculated share, and what happens to a part left unallocated.
 9. What the Team decision log holds of the allocation (the amounts, or only that the team decided), and how long the allocation record is kept.

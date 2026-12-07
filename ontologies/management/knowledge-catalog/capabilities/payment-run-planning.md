@@ -55,7 +55,7 @@ Settled by a map or the candidate mode:
 Not settled; each is an open question:
 
 - Whether the bank mandate needs two authorizations for a release. The release itself is settled: it sits in Treasury controls administration under the bank mandate, by a role separate from scheduling and paying (Finance & Investor Relations 4, 7 December 2026); the mandate's content stays in Governance.
-- How a payroll is funded and paid. The context map gives Payroll & benefits its own link to banks ("Payroll payments") and gives Capital planning a link to Payables only ("Payment runs"); no row carries the payroll due from Payroll & benefits to Capital planning, or the approved run back. Whether a payroll is a payment run executed in Payables, a run executed in Payroll & benefits, or only funded here is not recorded.
+- How a payroll is funded and paid: *settled* (Human Resources 14). Capital planning approves the payroll funding here, Treasury controls administration releases it under the bank mandate in a role separate from scheduling and paying, Payroll & benefits runs the payroll and Payables pays; payroll taxes are remitted on time even when a payment fails. No context-map row yet carries the payroll due from Payroll & benefits to Capital planning.
 - Which payments wait when the payments due do not fit within the cash plan, and whether payroll comes before other payments.
 - What follows a shortfall beyond the report to Enterprise risk (cash flow and treasury management entry, open question 4).
 - The approver declines a prepared run: what happens to the payments due meanwhile is not recorded.
@@ -94,7 +94,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. **Who may release a payment run: settled in part.** Treasury controls administration releases the run under the bank mandate, by a role separate from scheduling and paying (Finance & Investor Relations 4). Whether two authorizations are needed is the mandate's content, kept in Governance. This entry covers scheduling and the approval of a run, and no movement of cash.
-2. **How a payroll is funded and paid**: whether the payroll is a payment run passed to Payables, a run Payroll & benefits executes on its own link to the bank, or is only funded here; and what crosses between Payroll & benefits and Capital planning (no context-map row). No scenario covers the hand-over of a payroll.
+2. **How a payroll is funded and paid: settled** (Human Resources 14): funding approved here, released in Treasury controls administration, paid by Payables, with Payroll & benefits running the payroll. Still open: the context-map row between Payroll & benefits and Capital planning, and which capability remits payroll taxes when a payment fails.
 3. How often and when payment runs are made, whether one run carries suppliers, expenses, payroll, tax and profit shares together, and whether a payment may be made outside a run.
 4. Which payments wait when the payments due do not fit within the cash plan, and what follows a shortfall.
 5. What "within the cash plan" is measured against: the forecast as a whole, the cash held on the day, or an amount set aside for the run. The cash forecast's content is itself open (cash flow and treasury management entry, open question 2).

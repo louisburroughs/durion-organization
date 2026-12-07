@@ -118,14 +118,14 @@ Where a new error code is needed, a contract says "Code to be added (see the kno
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
 | 1 | Payables (Mgmt) | Pricing, budgeting & expense advisory (BSS) | The team's spend report (supplier, expense and card spend) | Published language |
-| 1 | Payables (Mgmt) | Product Teams, Technical Team, BSS (team budget) | Existing rows "Expense and company-card spend" widen to include supplier spend | Published language (applied: technical) |
+| 1 | Payables (Mgmt) | Product Teams, Technical Team, BSS (team budget) | Existing rows "Expense and company-card spend" widen to include supplier spend | Published language (applied: technical) (applied: product-team) |
 | 2 | Capital planning; New investor relations (Mgmt) | Governance (Mgmt) | Allocation, borrowing and raise terms for board approval, after consensus | Customer/supplier |
 | 2, 14 | New investor relations (Mgmt) | External legal counsel | Financing documents and offering filings prepared by counsel | ACL |
 | 5 | Revenue collection & billing operations (Mgmt) | DevOps (PT) | The stop or resumption to apply, with the integration's report back | Customer/supplier (two-way) |
-| 6 | Revenue collection & billing operations (Mgmt) | Customer success & accounts (PT) | End of a subscription stopped past the set period, for off-boarding | Published language |
-| 6 | Customer support (PT) | Revenue collection & billing operations (Mgmt) | A customer's dispute of a stop | Customer/supplier |
+| 6 | Revenue collection & billing operations (Mgmt) | Customer success & accounts (PT) | End of a subscription stopped past the set period, for off-boarding | Published language (applied: product-team) |
+| 6 | Customer support (PT) | Revenue collection & billing operations (Mgmt) | A customer's dispute of a stop | Customer/supplier (applied: product-team) |
 | 7 | Product portfolio management (Mgmt) | Revenue collection & billing operations; Accounting & financial reporting (Mgmt) | Retirement decision with end date; discretionary credits once the team is gone | Published language |
-| 8 | Product succession & continuity (PT) | Payables (Mgmt) | Final invoices of ended vendors, and the cards that pay them | Customer/supplier |
+| 8 | Product succession & continuity (PT) | Payables (Mgmt) | Final invoices of ended vendors, and the cards that pay them | Customer/supplier (applied: product-team) |
 | 9 | Accounting & financial reporting (Mgmt) | Compliance (Mgmt) | Fraud findings without names; named hand-over when Accounting is implicated | Published language |
 | 10 | Product economics & profit participation (BSS) | Accounting & financial reporting (Mgmt) | Advice on the cost allocation method in, the method as set out | Customer/supplier (two-way) |
 | 10 | Accounting & financial reporting (Mgmt) | External auditors | Material accounting policies | ACL |

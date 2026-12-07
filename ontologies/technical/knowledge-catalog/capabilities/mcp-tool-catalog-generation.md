@@ -20,6 +20,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
 ---
 
 # MCP tool catalog generation
@@ -64,7 +66,7 @@ Settled by a recorded decision, a domain or context map, the graph (candidate), 
 
 - **The inputs are OpenAPI.yaml and permissions.yaml.** "Together, `OpenAPI.yaml` and `permissions.yaml` are the inputs for generating the tool catalog" (guide 5, Established); every API operation carries complete OpenAPI documentation and a `permissions.yaml` entry, and the MCP catalog is regenerated from them automatically (rule 8, Established).
 - **No permission is assumed.** A tool's permission comes from `permissions.yaml`; "Filtering the tool list is not a substitute for access control" and authorization is enforced at execution time (guide 5, Established).
-- **An incomplete operation is left out and reported.** A generator leaves out an operation that lacks documentation or a `permissions.yaml` entry and reports it, without stopping the team's delivery (decisions-steward-survey, AI & Agent Engineering 4; rule 8 Established, CI rejection under rule 14 stays Proposed).
+- **An incomplete operation is left out and reported.** A generator leaves out an operation that lacks documentation or a `permissions.yaml` entry, names it and marks the catalog incomplete, without stopping the team's delivery (decisions-steward-survey, AI & Agent Engineering 4; Product Team decisions-steward-survey, Product Ontology 8; rule 8 Established, CI rejection under rule 14 stays Proposed).
 - **A written generator is not a released one.** No version goes to teams until the owning capability, here through the MCP generator maintainer, has approved its build and its release; a failed validation or packaging withdraws the approval (decisions-steward-survey, AI & Agent Engineering 8; graph mode reason). Every released version is entered in the one register in Reusable frameworks & components, with the teams that adopted it (AI & Agent Engineering 1). Only if the Technical Team agrees that a generator is a shared component products embed is it released through Component maintenance and release instead.
 - **The permission mapping is tested before release.** An approved standard sets the permission-mapping rules; each generator version is tested against them before release, and release waits on the test. A mapping that grants more than `permissions.yaml` allows is referred to Business Support's Data Management & Security (decisions-steward-survey, AI & Agent Engineering 3).
 - **Built and tested only in the Technical Team's tools-development sandboxes** ([policy](../policies/tools-development-sandboxes-are-non-production.md); `tech:journey/mcp-generator-release`, stage 4).

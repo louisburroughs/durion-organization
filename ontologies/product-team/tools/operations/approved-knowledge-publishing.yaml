@@ -64,7 +64,7 @@ operations:
         to: "pt:role/catalog-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "pt.not-ready.entry-not-approved-for-publishing"
       - "pt.not-ready.catalog-version-not-recorded"
@@ -179,4 +179,5 @@ open_questions:
   - "No operation publishes catalog content outside the team: who makes an explicit publication decision is not recorded (contract open question 2)."
   - "No operation withdraws an entry from the published language: what happens when an entry is corrected or retired is open (contract open question 4)."
   - "The three events have no consuming side yet: the receiving capabilities have no tool design."
+  - "Decided 7 December 2026 (Product Evolution 16): the version is recorded at approval, before publishing, and the change is in force from release (contract precondition 2, guarantee 6)."
   - "The published language is flagged as holding no personal data; nothing states that the catalog holds none, and the flag has not been reviewed by Data Management & Security."

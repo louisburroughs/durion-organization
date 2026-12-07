@@ -85,3 +85,14 @@ Feature: Team work planning
     And the replanning does not cover that work
     Then the work is taken to the team
     And if the team does not cover it, it goes to Staffing needs planning
+
+  Scenario: The plan keeps the share reserved for scouted work
+    Given the agreed research agenda reserves a share of capacity for scouted work
+    When the team's work plan is recorded
+    Then that share stays in the plan for the researcher to use alone
+
+  Scenario: The previous research agenda stands when consensus on a new one fails
+    Given the team has not reached consensus on a new research agenda
+    When the team's work is planned
+    Then the plan goes on from the previous agenda
+    And the new agenda goes to Business Support's consensus facilitation, then to Governance, and back to the team

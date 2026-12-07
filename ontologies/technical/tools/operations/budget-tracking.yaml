@@ -83,12 +83,20 @@ operations:
         from: "tech:subdomain/team-budget-profit-share-allocation"
         personal_data: false
         required: always
+      - fact: "The cost of a member's paid training, to be checked against the team's agreed budget"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: false
+        required: conditional
+        note: "When a paid training is proposed (Talent Development 8). No context-map row inside the team carries it yet."
     outputs:
       - fact: "The budget position"
         to: "tech:role/team-budget-steward"
         personal_data: false
+      - fact: "That a proposed paid training falls within an agreed budget line, or does not"
+        to: "tech:subdomain/mentoring-skill-growth"
+        personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 6, 7]
+    guarantees: [1, 2, 6, 7, 9]
     errors:
       - "tech.not-ready.operating-budget-missing"
       - "mgmt.not-found.spend-report-not-issued"

@@ -21,6 +21,9 @@ sources:
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
 ---
 
 # Customer off-boarding
@@ -46,7 +49,7 @@ Candidate. Mode: AI-led and human-approved (secondary: deterministic). Provider:
 
 ## Starts when
 
-A customer cancels or does not renew, or a product retirement requires every customer to be off-boarded (*Off-boarding a customer*, trigger). In `mgmt:journey/product-succession-or-retirement` it is stage 4, "Execution by the Product Team", after the Management Team's decision. `mgmt:journey/non-payment-stop-and-resume` also leads here (stage 5), but when an unpaid stopped subscription passes to off-boarding is not decided.
+A customer cancels or does not renew, or a product retirement requires every customer to be off-boarded (*Off-boarding a customer*, trigger). In `mgmt:journey/product-succession-or-retirement` it is stage 4, "Execution by the Product Team", after the Management Team's decision. `mgmt:journey/non-payment-stop-and-resume` also leads here (stage 5): a subscription stopped past a set period ends in Revenue collection & billing operations and is then off-boarded here (steward survey, Finance & Investor Relations 6); the period is not yet set. A non-renewal is recorded in the customer contract register and goes to off-boarding (Legal 9).
 
 ## Ends when
 
@@ -62,6 +65,9 @@ Settled by a recorded rule or decision:
 - What the signed contract obliges at its end is read from the customer contract register ([register rule](../policies/team-keeps-its-customer-contract-register.md)).
 - Stopping service for non-payment is not off-boarding and is not done by the team: Revenue collection & billing operations stops and resumes service (domain map, Decisions from review, "Who stops and resumes service on non-payment, and who tells the customer?").
 - **Off-boarding is governed directly by Business Support's privacy policy**, not only through the data rules. Leaving reasons that name a contact stay in the off-boarding record; they are passed to Customer feedback & discovery with the contact removed, and the Customer success partner is told that they were held back (Decisions from review, steward survey, Customer Experience 8; needs agreement from `bss-data-management-security`).
+- **What in the published process binds.** The data rules, legal holds and contract obligations inside the published off-boarding process bind the team; the rest is a service it may depart from with a recorded reason. At each ending the published process is read, not developed again (steward survey, Legal 13).
+- **A non-renewal** recorded in the customer contract register goes to off-boarding; a written notice is prepared and signed only where the contract requires one (Legal 9).
+- **A subscription stopped for non-payment** is off-boarded only once Revenue collection & billing operations has ended it after the set period (Finance & Investor Relations 6).
 - **A product retirement opens one off-boarding case per customer** here, in Customer success & accounts. Each customer's environment closure is called for and approved per customer, as for a single departure; no approval covers the set (Customer Experience 9; needs agreement from `pt-product-development` and `pt-product-evolution`).
 
 Not settled; each is an open question:
@@ -104,11 +110,12 @@ Not settled; each is an open question:
 
 1. The off-boarding process and the data rules are not in the repository (Business Support's capabilities for them have no catalog entry yet). What the team does when a subscription ends before the process is published or the tools exist is not decided.
 2. No context-map row links Customer success & accounts with DevOps (closure of the environment), Pricing & subscriptions (ending of the subscription), Sales & customer contracts (the contract's ending terms), Product succession & continuity (start of off-boarding on a retirement) or Revenue collection & billing operations (stopping of billing). The decision and the graph edges are the only source.
-3. When a subscription stopped for non-payment ends and passes to off-boarding (gap in `mgmt:journey/non-payment-stop-and-resume`, stage 5).
+3. Settled (steward survey, Finance & Investor Relations 6): a subscription stopped past a set period ends and passes to off-boarding here. Still open: the period.
 4. What is returned to the customer, in what form and by when, what is kept and what is deleted, with what evidence; and what notice or period of access a departing customer is owed. Any law on it (US federal and the customers' states, which are not listed; then Canada, federal and provincial) is not in the RAG, and no legal point is stated here.
 5. Whether customer user accounts inside a product fall under Identity & access management (Business Support Team) or the Product Team alone (gap in `bss:journey/subscription-end-data-disposition`, stage 5).
 6. How deletion reaches backups (gap in *Closing a departing customer's environment*, stage 5).
 7. Which steps of a retirement are done here and which in Product retirement execution, whose description also names notice, data return or deletion and the ending of contracts (that contract's open question 2). Partly settled (steward survey, Customer Experience 9): the retirement opens one off-boarding case per customer here, and each environment closure is called for and approved per customer; what else Product retirement execution does for customers is still open.
-8. Whether the customer's contract needs a prepared notice or termination outside a retirement: Contract ending and transfer support (Business Support Team) is described for a retirement, sale or spin-off only, yet *Off-boarding a customer*, stage 1, uses it for every ending.
+8. Partly settled (steward survey, Legal 9): for a non-renewal a written notice is prepared and signed only where the contract requires one. Still open for a cancellation.
 9. What follows when a customer withdraws its cancellation, does not answer on data return, or is due a service credit or refund at the ending.
 10. Whether the approval of a case is one approval or one for each irreversible step. Who approves the cases of a retirement is settled (Customer Experience 9): each case is approved per customer, as for a single departure, not by one approval for all.
+11. Where the team records the reason it departs from a part of the process that does not bind it (Legal 13 does not say).

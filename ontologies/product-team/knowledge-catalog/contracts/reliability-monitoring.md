@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
 ---
 
 # Reliability monitoring: capability contract
@@ -35,7 +37,7 @@ Promises a Product Team that its running product is observed, that its reliabili
 | Instrumentation of the product code | What the product itself reports about how it runs | Product engineering; Product engineer (graph edge; same domain) | Open, as above | Open |
 | The team's own reliability targets | What the team has set itself for the product's reliability | Open: where they are set and recorded (open question 2) | no | to measure against them |
 | The service levels promised to each customer | The promised service levels in confirmed entries of the contract register | Sales & customer contracts (cross-domain contract `sales-customer-contracts-to-sre-service-levels-promised-to-each-customer`) | Open: yes where a customer is a person (that contract, Exposed) | to measure against them |
-| Observability practices and tooling | The practices and tooling the team monitors with | Reliability & observability practices, Technical Team (context map, section 4: "observability practices & tooling") | no | Open |
+| Reliability and observability practices and tooling | The practices and tooling the team monitors with, including recovery, incident and capacity-planning practice | Reliability & observability practices, Technical Team, on the row renamed "reliability and observability practices & tooling" (Delivery Practices & Tooling 1; the context map still reads "observability practices & tooling") | no | when the team chooses (offered, not binding) |
 | The review | That the accountable role has reviewed recorded measurements | Site reliability engineer | no | afterwards |
 
 ## Outputs
@@ -48,6 +50,7 @@ Promises a Product Team that its running product is observed, that its reliabili
 | The vendor services the product depends on | Which outside vendors' services the running product depends on | Published for the team; read by Purchasing & outside services and Product succession & continuity (Product Development 11; no context-map row yet) | no |
 | Notice of a vendor's failure | That a detected failure is in a vendor service the product depends on | Purchasing & outside services (Finance) and Product succession & continuity (Product Evolution) (Product Development 11; no context-map row yet) | no |
 | Whether monitoring is working | That the product's monitoring is in place and working | The go-live readiness check in SRE (same subdomain; Product Development 6) | no |
+| Agreed security events | The security events from the product that Security operations & incident response has agreed with the team, forwarded by the team's observability as holder | Security monitoring, Security operations & incident response, Business Support Team (Data Management & Security 1). Open: which events are agreed; no context-map row yet | Open (open question 5) |
 
 ## Preconditions
 

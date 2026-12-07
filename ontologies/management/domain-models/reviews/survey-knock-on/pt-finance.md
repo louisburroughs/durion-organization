@@ -86,19 +86,19 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| Finance 3 | Management, Governance | Product Team, Profit participation allocation | Corporate bonus rules | Published constraint |
-| Finance 3 | Management, Payroll & benefits | Product Team, Profit participation allocation | Failing bonus item, with reasons (the existing bonus-allocations row becomes two-way) | Agreed message |
-| Finance 8, 10 | Product Team, Team budget & P&L | Management, Accounting & financial reporting | Agreed team budget | Agreed message |
-| Finance 8, 10 | Management, Accounting & financial reporting | Product Team, Team budget & P&L | Actuals, including issued credits and refunds as costs | Agreed message |
-| Finance 9 | Product Team, Team budget & P&L | Management, Product portfolio management | Funding request, and the decision back | Agreed message (two-way) |
-| Finance 12 | Management, Governance (above limit); Business Support, Contract support (within limit) | Product Team, Purchasing & outside services | Signature result | Agreed message |
-| Finance 13 | Management, Procurement | Product Team, Purchasing & outside services | Published list of shared vendors (may widen the existing row) | Published constraint |
-| Finance 11 | Product Team, Purchasing & outside services; Team budget & P&L | Management, Governance | Above-limit purchases and budget items for decision | Agreed message (escalation, not a routine gate) |
-| Finance 6 | Product Team, DevOps | Product Team, Team budget & P&L | Capacity cost | Agreed message |
-| Finance 6 | Product Team, Product roadmap & improvement | Product Team, Team budget & P&L | Agreed roadmap | Agreed message |
-| Finance 6 | Product Team, Membership & hiring | Product Team, Team budget & P&L | People the work needs | Agreed message |
-| Finance 4 | Product Team, Profit participation allocation | Product Team, Consensus decisions & escalation | The agreed split, for the team decision record | Agreed message |
-| Finance 18 | Product Team, Product engineering | Product Team, Purchasing & outside services | Model change notice | Agreed message |
+| Finance 3 | Management, Governance | Product Team, Profit participation allocation | Corporate bonus rules | Published constraint (applied: product-team) |
+| Finance 3 | Management, Payroll & benefits | Product Team, Profit participation allocation | Failing bonus item, with reasons (the existing bonus-allocations row becomes two-way) | Agreed message (applied: product-team) |
+| Finance 8, 10 | Product Team, Team budget & P&L | Management, Accounting & financial reporting | Agreed team budget | Agreed message (applied: product-team) |
+| Finance 8, 10 | Management, Accounting & financial reporting | Product Team, Team budget & P&L | Actuals, including issued credits and refunds as costs | Agreed message (applied: product-team) |
+| Finance 9 | Product Team, Team budget & P&L | Management, Product portfolio management | Funding request, and the decision back | Agreed message (two-way) (applied: product-team) |
+| Finance 12 | Management, Governance (above limit); Business Support, Contract support (within limit) | Product Team, Purchasing & outside services | Signature result | Agreed message (applied: product-team) |
+| Finance 13 | Management, Procurement | Product Team, Purchasing & outside services | Published list of shared vendors (may widen the existing row) | Published constraint (applied: product-team) |
+| Finance 11 | Product Team, Purchasing & outside services; Team budget & P&L | Management, Governance | Above-limit purchases and budget items for decision | Agreed message (escalation, not a routine gate) (applied: product-team) |
+| Finance 6 | Product Team, DevOps | Product Team, Team budget & P&L | Capacity cost | Agreed message (applied) |
+| Finance 6 | Product Team, Product roadmap & improvement | Product Team, Team budget & P&L | Agreed roadmap | Agreed message (applied) |
+| Finance 6 | Product Team, Membership & hiring | Product Team, Team budget & P&L | People the work needs | Agreed message (applied) |
+| Finance 4 | Product Team, Profit participation allocation | Product Team, Consensus decisions & escalation | The agreed split, for the team decision record | Agreed message (applied) |
+| Finance 18 | Product Team, Product engineering | Product Team, Purchasing & outside services | Model change notice | Agreed message (applied) |
 
 ## Domain map
 
@@ -131,7 +131,7 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 | Finance 13 | `mgmt-shared-operations` | Shared vendor list; product-financial-wind-down stage 3 | Publishes and holds shared vendors; a product's end leaves them untouched |
 | Finance 5, 16 | `bss-financial-advisory` | budget-planning-advice; budget-and-limit-guidance | Advice and limit guidance come on the team's draft, before consensus |
 | Finance 10 | `bss-financial-advisory` | credit-and-refund-advice | Leaves the budget-tracking stage |
-| Finance 15, 16 | `bss-procurement-advisory` | vendor-dependency-advice; renewal-and-exit-advice; vendor-dependency-preparation stage 5 | Advice only; renewal and exit advice is for a failing vendor |
+| Finance 15, 16 | `bss-procurement-advisory` | vendor-dependency-advice; renewal-and-exit-advice; vendor-dependency-preparation stage 5 | Advice only; renewal and exit advice is for a failing vendor (applied) |
 | Finance 12, 17 | `bss-legal` | signature-routing | Signature result returns to Outside service contracting |
 | Finance 11 | `bss-service-management` | Service catalog | Publishes the limit values the one check reads |
 | Finance 18 | `tech-ai-agent-engineering` | model-provider-watch | The notice goes to Product engineering |

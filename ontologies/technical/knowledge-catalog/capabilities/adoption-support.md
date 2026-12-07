@@ -14,6 +14,8 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/adoption-documentation
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
 ---
 
 # Adoption support

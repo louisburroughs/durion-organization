@@ -20,6 +20,8 @@ sources:
   - pt:catalog/capability/production-ai-agent-oversight
   - bss:catalog/contract/security-monitoring
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
 ---
 
 # Agent action observability
@@ -70,7 +72,7 @@ Settled by a recorded decision or a catalog rule:
 - **Retention is carried out by the holder.** Legal holds and the retention schedule reach AI agent logs; Records management & retention sets the rules and whoever holds the record carries them out (Technical domain map, Decisions from review; [Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)). The Product Team holding the logs carries them out; this capability sets no retention period and disposes of nothing.
 - **Built tooling is not offered tooling.** A role approves the tooling before it is offered (graph mode reason; candidate).
 - **One trail component.** The trail is recorded and read by Agent action trail tooling's one built component; this capability builds no recorder or reader of its own, and adds practices, dashboards and alerts on top (decision, Delivery Practices & Tooling 7).
-- **Export to Security monitoring.** What a team observes with the tooling can be exported to Business Support's Security monitoring (decision, Delivery Practices & Tooling 7). Whether and how agent activity reaches Security monitoring is Business Support's to decide (decision, AI & Agent Engineering 6).
+- **Export to Security monitoring.** What a team observes with the tooling can be exported to Business Support's Security monitoring (decision, Delivery Practices & Tooling 7). Whether and how agent activity reaches Security monitoring is Business Support's to decide (decision, AI & Agent Engineering 6). Security operations & incident response watches AI agent activity; each holder sends agreed security events, the trail tooling records the trail, and the holder's observability forwards the security events. The holder is the Product Team running the agent; this capability supplies the tooling and forwards nothing itself (decision, Data Management & Security 1).
 
 Not settled; each is an open question:
 

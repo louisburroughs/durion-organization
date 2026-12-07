@@ -2,11 +2,12 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/production-ai-agent-oversight
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, other 17, other 18)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, other 17, other 18); ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1, 3)
 # Roles are candidates from the Product Team and Management graphs. No periods, times or thresholds are stated because none is recorded.
 # The Site reliability engineer's approval rests on the graph's candidate mode and its reason ("a person must stay accountable").
 # Not specified because undecided: which wrong actions halt the agent automatically; which role, beyond the
-#          Site reliability engineer's approval, agrees its return to service after a halt; what the AI standards require;
+#          Site reliability engineer's approval, agrees its return to service after a halt outside a security incident;
+#          which security events are agreed; what the AI standards require;
 #          how agent activity reaches Security monitoring (Business Support's to decide); what an agent risk report contains; how the schedule and holds
 #          reach SRE; what evidence of disposal is returned.
 Feature: Production AI agent oversight
@@ -61,3 +62,15 @@ Feature: Production AI agent oversight
     When the Site reliability engineer approves the report
     Then the report of the agent's risk goes to Enterprise risk in the Management Team
     And the Technical Team's watch on model providers does not replace it
+
+  # Business Support decisions-steward-survey.md, Data Management & Security 3: the owning team's halt control stops the
+  # agent first; the owning team restores it once the Security incident responder role agrees.
+  Scenario: An agent halted in a security incident is restored only once the Security incident responder agrees
+    Given the product's AI agent is suspected of acting in a security incident
+    When the team's halt control is used
+    Then the agent is halted before its identity is suspended in Identity & access management
+    When the Site reliability engineer approves the agent's restoration
+    And the Security incident responder has not agreed
+    Then the agent stays halted or restricted
+    When the Security incident responder agrees
+    Then the team restores the agent to service

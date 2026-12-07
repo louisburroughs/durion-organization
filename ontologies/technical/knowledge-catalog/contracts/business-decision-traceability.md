@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10)
 ---
 
 # Business decision traceability: capability contract
@@ -94,7 +95,7 @@ Edges to other capabilities of `tech:journey/architecture-decision-recording`. R
 | `pt:capability/model-decision-record` | precedes | Business decision traceability | Stage 2 ("Recording of the decision by the team") before stage 3. Not `requires`: the stage's gap says the capability may record model decisions rather than architecture decisions, so it is not shown to produce the record precondition 1 needs |
 | Business decision traceability | precedes | `tech:capability/decision-input-to-standards` | Stage 3 before stage 4; its entry starts on "an architecture decision has been recorded and linked to its business decision". Not `requires`: its precondition 1 asks only that the decision be recorded, and a decision with no business decision may still go to standards marked as unlinked (steward survey, Architecture & Standards 3) |
 
-No edge to *ADR method and templates* (stage 1) or *ADR and DDR practice* (stage 1): the method sets how a link is recorded, but a link can be checked against guide 3 without an adopted method, and where ADR practice sits is not settled.
+No edge to *ADR method and templates* (stage 1) or *ADR and DDR practice* (stage 1): the method sets how a link is recorded, but a link can be checked against guide 3 without an adopted method. Where ADR practice sits is settled (Architecture decision practice (ADRs); DDR practice in Specification & contract methods, with an agreed link; Knowledge Engineering 10), and that settles no edge here.
 
 ## Links
 

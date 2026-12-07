@@ -15,6 +15,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
 ---
 
 # Treasury controls administration
@@ -96,7 +97,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 1. What the treasury procedures and the payment-release controls are (for example how many people must authorize a release, and up to what amount). Nothing is recorded; the delegated limits are not yet defined.
 2. **Release: settled.** This capability releases an approved run under the bank mandate, by a role separate from scheduling (payment run planning) and paying (Payables) (Finance & Investor Relations 4). The role holders are a role question (Management domain map, open questions).
 3. Who tells the bank of a change of authority, and whether Governance is told when the bank has put it into effect (cross-domain contract, open questions 2 and 3).
-4. Payroll payments are released under the controls (graph edge), and Payroll & benefits has its own link to banks; no context-map row links Capital planning and Payroll & benefits.
+4. **Payroll release: settled** (Human Resources 14). Capital planning approves the payroll funding and releases it here under the bank mandate, in a role separate from scheduling and paying; Payroll & benefits runs the payroll and Payables pays. No context-map row yet links Capital planning and Payroll & benefits.
 5. Compliance tests the controls (graph edge); no context-map row carries the controls or the test results between Capital planning and Compliance.
 6. How receipt of capital from a raise is confirmed, matched to an investor and made known to Accounting & financial reporting and Governance. The journey places receipt here; Cash flow and treasury management tracks receipts (Finance & Investor Relations 4), so whether stage 7 of `mgmt:journey/capital-raise` should also use it is open. New investor relations is told: it hands an investor to Existing investor relations only after the capital is received, and keeps one whose capital falls short (Finance & Investor Relations 15). The bookkeeping contract's inputs name revenue, payments and payroll costs, not capital received.
 7. Whether a removal of authority takes effect for the bank controls before it is approved (cross-domain contract, open question 5).

@@ -90,6 +90,7 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 | CA 2 | business-support | Remove the contributing `relates_to` of `bss:role/consensus-facilitator` to `bss:capability/mediation-suitability-screening` ("Recording that conflict coaching was not the applicable step") |
 | CA 11 | business-support | Add `governed_by` from `bss:capability/anonymised-pattern-sharing` to `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`, and to the Business Support security and privacy rule once it is written (also from `bss:capability/kaizen-and-gemba-walk-organization`) |
 | CA 9 | business-support | Review `props.mode` of `bss:capability/kaizen-and-gemba-walk-organization`: AI-assisted allows no unattended invitation, though the decision permits one |
+| Technical Team Management 11 (pass 2) | business-support | Set `props.mode` of `bss:capability/tmlu-procedure-guidance` to `ai-led-human-approved` (a TMLU facilitator approves each explanation before it reaches the team). Then its tool design's operations need approval `before_effect` |
 
 ## Error codes needed
 
@@ -112,6 +113,9 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 | CA 12 | Business Support | `bss.undecided.tmlu-negotiation-without-agreement` | Retire: settled |
 | CA 13 | Management | `mgmt.undecided.management-tmlu-not-ratified` | Retire, or remove Coaching & Advice capabilities from "Raised by" |
 | CA 8 | Business Support | `bss.undecided.earlier-steps-before-tmlu-commitment-coaching`, `bss.undecided.tmlu-commitment-coaching-outcome-told`, `bss.undecided.tmlu-commitment-coaching-for-team-without-link` | Retire with the folded capability's files |
+| Service Management 1 (pass 2) | Business Support | `bss.undecided.outside-coaching-buyer-and-budget`, `bss.undecided.outside-coaching-for-capacity-shortfall` | Retire: settled; no catalog or tool file uses them any more |
+| Service Management 2, 3 (pass 2) | Business Support | `bss.provider-unavailable.outside-coaching-provider-not-delivered`; `bss.not-permitted.coaching-content-behind-confidentiality-wall` | First: reword "what follows" to "the matter returns to the choice of remedy". Second: add `bss:capability/external-coach-engagement` to "Raised by" (more than the agreed need to a provider, more than process history back) |
+| Fin. Advisory other 17, Procurement Advisory other 11 (pass 2) | Business Support | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | Hold the CA 2 row's widening to "not the applicable step" notices until the conflict in Open points (pass 2) is settled |
 
 ## Context-map links implied
 
@@ -120,11 +124,11 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 | CA 4 | Business Support, Service catalog & service levels | Business Support, Consensus facilitation & escalation support | Requests for consensus facilitation (service request intake) | Customer–supplier, between domains (applied) |
 | CA 4 | Business Support, Service catalog & service levels | Business Support, Conflict coaching & advice | Requests for conflict coaching | Customer–supplier, between domains (applied) |
 | CA 4 | Business Support, Service catalog & service levels | Business Support, TMLU facilitation | Requests for TMLU facilitation | Customer–supplier, between domains (applied) |
-| CA 1, 4 | Business Support, Consensus facilitation & escalation support | Product Team, Consensus decisions & escalation | Consensus facilitation, every matter; "help has ended" back (Two-way; both maps) | Open host service (applied: business-support) |
+| CA 1, 4 | Business Support, Consensus facilitation & escalation support | Product Team, Consensus decisions & escalation | Consensus facilitation, every matter; "help has ended" back (Two-way; both maps) | Open host service (applied: business-support) (applied: product-team) |
 | CA 1 | Business Support, Consensus facilitation & escalation support | Technical, Management and Business Support Teams, Consensus decisions & escalation (and the Management Team's own) | Widen the existing hiring-decision rows to every matter | Open host service (applied: technical) (applied: business-support) |
 | CA 6 | Business Support, TMLU facilitation | Business Support, Responsibilities & TMLUs (Team Management) | TMLU needs, negotiation and reviews for the team's own members | Customer–supplier, between domains (applied) |
 | CA 6 | Business Support, Team & individual coaching | External, Training & coaching providers | Outside coach bought by the Business Support Team for its own case (existing row; note the buyer) | Anti-corruption layer (applied) |
-| CA 9 | Product, Technical and Management Teams, Project management | Business Support, Team & individual coaching | Request for a walk (widen the existing Two-way walk rows) | Open host service (applied: technical) (applied: business-support) |
+| CA 9 | Product, Technical and Management Teams, Project management | Business Support, Team & individual coaching | Request for a walk (widen the existing Two-way walk rows) | Open host service (applied: technical) (applied: business-support) (applied: product-team) |
 | CA 11 | Business Support, Data Management & Security (Security policy & risk / Privacy & data protection) | Business Support, Team & individual coaching | Rule on what may be shown or shared | Published language (constraint) (not applied: the source names two possible subdomains, Security policy & risk or Privacy & data protection) |
 | CA 11 | Management, the subdomain that owns `people-risk-reported-in-aggregate-only` (to confirm) | Business Support, Team & individual coaching | Aggregate-only policy for anonymised patterns | Published language (constraint) (applied: business-support) |
 

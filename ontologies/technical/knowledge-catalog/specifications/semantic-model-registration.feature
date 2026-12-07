@@ -46,3 +46,10 @@ Feature: Semantic model registration
     Given a business data asset under governance has a model registered for it
     When the registry entry is recorded
     Then no entry in Business Support's data catalog has been made or changed by registration
+    And the registry lists the data asset only by reference to its data catalog entry
+
+  Scenario: A faulty or withdrawn model stays findable with a warning
+    Given a registered model has been found faulty or withdrawn by its governing team
+    When another team looks for the model in the registry
+    Then the registry entry is still found
+    And it carries a warning that the model is faulty or withdrawn

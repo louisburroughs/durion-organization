@@ -4,11 +4,10 @@
 # capability: mgmt:capability/strategic-theme-setting
 # sources: ontologies/management/domain-models/domain-map.md (Strategy; Governance; Consensus decisions & escalation),
 #          ontologies/management/domain-models/context-map.md (Governance to Strategy; Strategy to Product
-#          portfolio management; Strategy to Capital planning; Product Teams and Strategy)
-# Not covered, because undecided: whether the board approves the themes and goals or only oversees them;
-# whether the decision belongs to the CEO or the CTO instead of the team's consensus; what happens when the
-# Management Team does not reach consensus on them; a theme changed or withdrawn while plans rest on it;
-# whether a theme binds a Product Team.
+#          portfolio management; Strategy to Capital planning; Product Teams and Strategy),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1 and 2)
+# Not covered, because undecided: what happens when the Management Team does not reach consensus on them;
+# a theme changed or withdrawn while plans rest on it; whether a theme binds a Product Team.
 # The second scenario rests on the capability's candidate mode (AI-assisted).
 # See Open questions in capabilities/strategic-theme-setting.md.
 Feature: Strategic theme setting
@@ -37,3 +36,17 @@ Feature: Strategic theme setting
     When themes and goals are drafted
     Then the draft is informed by that evidence
     And the choice of themes and goals remains the Management Team's
+
+  Scenario: Inputs reach theme setting only through the owning domain
+    Given an investor has expectations of Durion's strategy
+    And a key account has said something that bears on strategy
+    When the input is taken into theme setting
+    Then the investor's expectations come through Existing investor relations, as themes
+    And the key account's input comes through its Product Team
+    And the investor's expectations bind the strategy only through an agreement, a board seat or a vote
+
+  Scenario: The board oversees the themes and goals and does not approve them
+    Given the Management Team has agreed the corporate themes and goals by consensus
+    When the themes and goals are set
+    Then they are set without the board's approval
+    And the board receives them for oversight

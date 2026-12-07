@@ -377,6 +377,13 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Environment setup is scripted and AI maps and migrates the data; a role approves the result because each customer's data differs."
+  - id: pt:capability/vendor-data-recovery
+    type: Capability
+    label: "Vendor data recovery"
+    description: "Recovers the product's data from a vendor the team is leaving."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of SRE
     sources: ["pt:catalog/capability/customer-environment-and-data-migration", "pt:catalog/contract/customer-environment-and-data-migration"]
@@ -472,6 +479,13 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI helps establish what was affected and recover it; a person is accountable for the findings and the report to Enterprise risk."
+  - id: pt:capability/go-live-readiness-check
+    type: Capability
+    label: "Go-live readiness check"
+    description: "Checks, before a product serves its first customers, that a recovery rehearsal has passed and monitoring works, against approved backup and recovery requirements or, until they are approved, the team's own recorded targets."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Marketing
     sources: ["pt:catalog/capability/customer-data-loss-handling", "pt:catalog/contract/customer-data-loss-handling"]
@@ -564,6 +578,13 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can gather and synthesize market evidence; a role checks each study before it informs positioning and pricing."
+  - id: pt:capability/marketing-material-compliance-check
+    type: Capability
+    label: "Marketing material compliance check"
+    description: "Checks the team's own marketing material against advertising and consent rules, using Business Support's guidance."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Sales & customer contracts
     sources: ["pt:catalog/capability/market-and-competitor-analysis", "pt:catalog/contract/market-and-competitor-analysis"]
@@ -3180,7 +3201,6 @@ nodes:
           roles: ["pt:role/product-marketer", "pt:role/business-analyst", "bss:role/marketing-methods-steward"]
         - name: "Production of materials"
           roles: ["pt:role/product-marketer"]
-          gap: "No Product Team capability checks campaign material against advertising and marketing-consent rules before release; Business Support builds the constraints into its templates, but the team's own check is not named."
         - name: "Engagement of outside agencies or channels"
           roles: ["pt:role/team-purchasing-coordinator", "pt:role/product-marketer"]
         - name: "Campaign delivery and capture of leads"
@@ -3204,6 +3224,8 @@ nodes:
           roles: ["pt:role/product-marketer", "pt:role/account-executive"]
         - name: "Trade screening of the prospect"
           roles: ["pt:role/account-executive", "mgmt:role/trade-compliance-officer", "bss:role/regulatory-advisor"]
+        - name: "First draft of the contract"
+          roles: ["bss:role/contract-counsel", "pt:role/account-executive"]
         - name: "Negotiation of terms on the team's plans and prices"
           roles: ["pt:role/account-executive", "pt:role/pricing-steward", "bss:role/contract-counsel"]
           gap: "Whether a negotiated discount or non-standard term counts against the team pricing limit is not defined; the limits' values are open."
@@ -4103,6 +4125,8 @@ nodes:
           gap: "Notice duties depend on the US states (and, if relevant, Canadian provinces) of the affected people; those states are not known"
         - name: "Joint post-incident review"
           roles: ["pt:role/incident-coordinator", "bss:role/security-incident-responder"]
+        - name: "Building of the review fixes"
+          roles: ["pt:role/product-engineer"]
   - id: pt:journey/customer-data-loss
     type: Journey
     label: "Handling customer data loss without a breach"
@@ -4574,7 +4598,6 @@ nodes:
           roles: ["pt:role/delivery-engineer", "pt:role/product-engineer"]
         - name: "Readiness of on-call"
           roles: ["pt:role/site-reliability-engineer"]
-          gap: "No capability covers a go-live readiness check across these stages"
   - id: pt:journey/design-system-upkeep
     type: Journey
     label: "Keeping the product's design system and accessibility current"
@@ -4595,6 +4618,8 @@ nodes:
           gap: "Which accessibility requirements bind the product depends on its US customers (and Canadian provinces if it sells there); not decided"
         - name: "Alignment with the customer experience"
           roles: ["pt:role/customer-success-partner", "pt:role/product-designer"]
+        - name: "Planning of the change as work"
+          roles: ["pt:role/work-coordinator", "pt:role/product-designer"]
         - name: "Rollout in the product"
           roles: ["pt:role/product-engineer", "pt:role/delivery-engineer"]
   - id: pt:journey/product-trade-classification
@@ -18214,62 +18239,62 @@ edges:
     to: pt:capability/customer-terms-negotiation
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/lead-to-signed-contract
     to: bss:capability/contract-negotiation-support
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/lead-to-signed-contract
     to: bss:capability/contract-drafting
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: pt:journey/lead-to-signed-contract
     to: bss:capability/contract-template-maintenance
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/contract-signature-routing
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/lead-to-signed-contract
     to: bss:capability/signature-routing
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/lead-to-signed-contract
     to: mgmt:capability/above-limit-contract-signature
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/customer-contract-register
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/subscription-order-handling
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/payment-terms-and-service-suspension
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/billing-integration-operation
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/new-account-handover
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: pt:journey/lead-to-signed-contract
     to: pt:domain/go-to-market
     type: relates_to
@@ -21147,12 +21172,12 @@ edges:
     to: pt:capability/feature-implementation
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/design-system-upkeep
     to: pt:capability/release-deployment
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/design-system-upkeep
     to: pt:domain/product-development
     type: relates_to
@@ -28615,12 +28640,12 @@ edges:
     props:
       basis: "pt:catalog/contract/accessibility-design; graph contributing role"
       note: "Stage 3 before stage 5; the Product engineer implements accessibly."
-  - from: pt:capability/usability-testing
-    to: pt:capability/feature-implementation
-    type: precedes
+  - from: pt:capability/feature-implementation
+    to: pt:capability/usability-testing
+    type: requires
     props:
-      basis: "pt:catalog/contract/usability-testing; journey map"
-      note: "Stage 4 before stage 5. Mere order: testing before build is undecided."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)"
+      note: "Usability testing is required for any change to a user workflow; otherwise at the team's choice."
   - from: pt:capability/sandbox-environment-provisioning
     to: pt:capability/feature-implementation
     type: precedes
@@ -30367,3 +30392,172 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)"
       note: "Only for an account expansion that commits capacity: pursuing it needs the team's consensus."
+  - from: pt:capability/incident-response
+    to: bss:capability/security-incident-response
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)"
+      note: "Incident response in SRE carries a confirmed report into triage and triggers Security incident response."
+  - from: pt:capability/secure-coding
+    to: bss:capability/security-incident-response
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)"
+      note: "Only while a security incident is open: Security operations confirms that a hardening closes the cause before release."
+  - from: pt:journey/security-incident-product-side
+    to: pt:capability/secure-coding
+    type: uses
+    props:
+      stage: 8
+  - from: pt:capability/post-incident-review
+    to: pt:capability/secure-coding
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)"
+      note: "Review fixes are built in a new stage, after the joint review, through Secure coding."
+  - from: pt:role/incident-coordinator
+    to: pt:capability/release-planning-and-rollback
+    type: relates_to
+    props:
+      role: "Decides a roll-back during a product incident; the Delivery engineer carries it out (steward survey, Product Development 1)"
+  - from: pt:capability/emergency-referral-and-response
+    to: pt:capability/incident-response
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1)"
+      note: "A declared emergency's binding decisions reach the Incident coordinator through Consensus decisions & escalation and prevail."
+  - from: pt:capability/production-ai-agent-oversight
+    to: bss:capability/security-monitoring
+    type: relates_to
+    props:
+      role: "Agent activity feeds Security monitoring (steward survey, Product Development other 18)"
+  - from: pt:capability/feature-implementation
+    to: pt:capability/automated-testing
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 7)"
+      note: "A change passes to DevOps only after its automated tests pass; a failing change is never released."
+  - from: pt:capability/customer-integration-building
+    to: pt:capability/release-deployment
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)"
+      note: "Every change bound for production, customer integrations included, is deployed through Release deployment before hand-back."
+  - from: pt:capability/go-live-readiness-check
+    to: pt:subdomain/sre
+    type: part_of
+  - from: pt:capability/go-live-readiness-check
+    to: pt:capability/recovery-exercising
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)"
+      note: "Before first customers, the check requires a passed recovery rehearsal and working monitoring."
+  - from: pt:capability/go-live-readiness-check
+    to: pt:capability/reliability-monitoring
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)"
+      note: "Before first customers, the check requires a passed recovery rehearsal and working monitoring."
+  - from: pt:journey/production-environment-establishment
+    to: pt:capability/go-live-readiness-check
+    type: uses
+    props:
+      stage: 6
+  - from: pt:capability/vendor-data-recovery
+    to: pt:subdomain/devops
+    type: part_of
+  - from: pt:capability/reliability-monitoring
+    to: pt:capability/team-vendor-exit-planning
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)"
+      note: "Reliability monitoring sends failure notice of a vendor service the product depends on to Purchasing & outside services."
+  - from: pt:capability/production-infrastructure-operation
+    to: pt:capability/customer-environment-closure
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)"
+      note: "A product's switch-off requires every customer environment closure confirmed or recorded as an exception."
+  - from: pt:capability/production-infrastructure-operation
+    to: bss:capability/legal-hold-handling
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)"
+      note: "Data under legal hold is preserved before a product's switch-off."
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:capability/accessibility-design
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)"
+      note: "A design-system change reaches engineering after accessibility review, usability testing and alignment."
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:capability/usability-testing
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)"
+      note: "A design-system change reaches engineering after accessibility review, usability testing and alignment."
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:capability/customer-experience-design
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)"
+      note: "A design-system change reaches engineering after accessibility review, usability testing and alignment."
+  - from: pt:journey/design-system-upkeep
+    to: pt:capability/work-planning
+    type: uses
+    props:
+      stage: 5
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:capability/work-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)"
+      note: "A design-system change becomes planned work through Work planning in Project management."
+  - from: pt:capability/feature-implementation
+    to: pt:capability/accessibility-design
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)"
+      note: "A known accessibility barrier holds the design."
+  - from: pt:capability/usability-testing
+    to: pt:capability/research-privacy-safeguards
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)"
+      note: "Usability session material may sit in the research repository with restricted access and its own retention."
+  - from: pt:capability/architecture-and-framework-selection
+    to: pt:capability/product-purchasing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)"
+      note: "Hosting and providers are an architecture choice, then bought through Purchasing & outside services."
+  - from: pt:capability/architecture-and-framework-selection
+    to: pt:capability/outside-service-contracting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)"
+      note: "Hosting and providers are an architecture choice, then bought through Purchasing & outside services."
+  - from: pt:capability/delivery-pipeline-operation
+    to: pt:capability/catalog-change-control
+    type: relates_to
+    props:
+      role: "Catalog stewardship & change control reads the ontology results of the pipeline's checks (steward survey, Product Development 8)"
+  - from: pt:capability/marketing-material-compliance-check
+    to: pt:subdomain/marketing
+    type: part_of
+  - from: pt:capability/marketing-material-compliance-check
+    to: bss:capability/marketing-compliance-guidance
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)"
+      note: "Checking the team's own marketing material uses Business Support's guidance."
+  - from: pt:journey/marketing-campaign
+    to: pt:capability/marketing-material-compliance-check
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/lead-to-signed-contract
+    to: bss:capability/contract-drafting
+    type: uses
+    props:
+      stage: 3

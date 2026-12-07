@@ -21,6 +21,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
 ---
 
 # Treasury controls administration: capability contract
@@ -38,14 +39,14 @@ Promises the corporation that its bank accounts and payment-release controls are
 | The alignment with the fraud controls | What the fraud controls need of the payment-release controls (graph, candidate role edge) | Accounting & financial reporting (same domain); Financial controller | no | when a release control is changed |
 | The capital to be received | That committed investors are to pay in capital. Open: how it is made known (entry, open question 6) | New investor relations (same domain) | yes (the investor's identity; held in New investor relations) | in `mgmt:journey/capital-raise`, stage 7 |
 | The bank's confirmation | That the bank has put a change into effect, or that funds have arrived | Banks & lenders (external party, through an anti-corruption layer) | Open | when a change is made or capital is received |
-| The approved payment run, for release | A run payment run planning has scheduled and a role holder approved within the cash plan (Finance & Investor Relations 4) | Capital planning (payment run planning; same subdomain) | as the payments due | when a run is to be released |
+| The approved payment run, for release | A run payment run planning has scheduled and a role holder approved within the cash plan (Finance & Investor Relations 4), a payroll's approved funding included (Human Resources 14) | Capital planning (payment run planning; same subdomain) | as the payments due | when a run is to be released |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A prepared change, for an authorised person | A change to a procedure, account or control, prepared | Treasurer | no |
-| The bank controls as changed | The accounts and release controls in force | Capital planning; Payables (same domain), which releases supplier payments under them. Open: Payroll & benefits (entry, open question 4) | yes (who may operate an account) |
+| The bank controls as changed | The accounts and release controls in force | Capital planning; Payables (same domain), which pays supplier payments and the payroll under them (Human Resources 14) | yes (who may operate an account) |
 | The instruction to the bank | The change the bank is to make | Banks & lenders (external party). Open: who tells the bank of a change of authority (entry, open question 3) | yes |
 | The receipt of capital | That capital from a raise has been received into the corporation's bank account | Accounting & financial reporting (same domain), for recording; New investor relations, which hands the investor to Existing investor relations only after it (Finance & Investor Relations 15). Open: Governance (entry, open question 6) | yes (the investor's identity) |
 | The released payment run | That a run is released under the bank mandate (Finance & Investor Relations 4) | Payables (same domain), which pays from it; Capital planning | as the payments due |
@@ -66,7 +67,7 @@ Promises the corporation that its bank accounts and payment-release controls are
 4. Preparing a change, with or without AI, changes no bank account and no release control ("Help from AI changes no bank account and no release control"; rests on the capability's candidate mode).
 5. Capital from a raise is received into a bank account of the corporation operated under the bank mandate, and the receipt is available to Accounting & financial reporting for recording ("Capital from a raise is received into a bank account operated under the bank mandate").
 6. Nothing in this contract schedules or approves a payment run or executes a payment (entry, Where it sits).
-7. An approved payment run is released only under the bank mandate, by a role holder who neither scheduled it nor pays from it ("An approved payment run is released by a separate role under the bank mandate"; "A run is not released by the role that scheduled or pays it").
+7. An approved payment run is released only under the bank mandate, by a role holder who neither scheduled it nor pays from it ("An approved payment run is released by a separate role under the bank mandate"; "A run is not released by the role that scheduled or pays it"). A payroll's approved funding is released the same way, and Payables pays it (Human Resources 14).
 
 ## Error behaviour
 
@@ -84,7 +85,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | Whether the bank mandate needs two authorizations for a release must be known and is not recorded | `mgmt.undecided.cash-movement-authority-not-defined` | No cash is moved on an assumed mandate | Stops and raises the question with Governance |
 | The bank has not confirmed that a change is in effect | `mgmt.provider-unavailable.bank-change-not-confirmed` (*new*) | The change is not treated as in force. Open: what holds meanwhile | Asks the bank again; Open |
 | Capital expected does not arrive, arrives in part, or cannot be matched to an investor | `mgmt.undecided.capital-receipt-not-matched` | Nothing is given as received that the bank has not confirmed; an investor whose capital falls short stays with New investor relations (Finance & Investor Relations 15) | For a shortfall, New investor relations keeps the investor; for a receipt that cannot be matched, stops and raises the open question (entry, open question 6) |
-| The controls or their test results are asked for by Compliance, or a payroll release is to be made under them | `mgmt.undecided.treasury-controls-link-not-recorded` (*new*) | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open questions 4 and 5) |
+| The controls or their test results are asked for by Compliance | `mgmt.undecided.treasury-controls-link-not-recorded` (*new*) | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 5). A payroll release is no longer such a case (Human Resources 14) |
 
 ## Rules enforced
 
@@ -118,6 +119,6 @@ The edge from Offering filings (`precedes`) is in that capability's contract. No
 1. What the procedures and release controls are (entry, open question 1). The contract names kinds of change only.
 2. Settled: payment run planning schedules and approves, this contract releases, Payables pays, each by a separate role (Finance & Investor Relations 4). Whether the mandate needs two authorizations is Governance's to record.
 3. Who tells the bank, and what Governance is told back (entry, open question 3).
-4. Payroll release and the testing of the controls have no context-map row (entry, open questions 4 and 5).
+4. Payroll release is settled (Human Resources 14): it is released here like any approved run and Payables pays. The testing of the controls still has no context-map row (entry, open question 5).
 5. Guarantee 5's "available for recording" has no agreed message: the bookkeeping contract does not take capital received as an input (entry, open question 6). Both ends are in one domain, so no cross-domain contract is needed, but the bookkeeping contract would need the input.
 6. Precondition 4 has no source that says who makes it true.

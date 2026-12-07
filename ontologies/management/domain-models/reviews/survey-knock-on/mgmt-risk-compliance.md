@@ -92,25 +92,25 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| Risk & Compliance 2 | Consensus decisions & escalation (Management; and each team's Team Management) | Enterprise risk | Referral of a possible emergency | customer/supplier (applied: technical, already present) |
+| Risk & Compliance 2 | Consensus decisions & escalation (Management; and each team's Team Management) | Enterprise risk | Referral of a possible emergency | customer/supplier (applied: technical, already present) (applied: product-team, already present) |
 | Risk & Compliance 2 | Security operations & incident response (Business Support) | Enterprise risk | Referral of a possible emergency | customer/supplier |
 | Risk & Compliance 3 | Any team or subdomain | Enterprise risk | Notice of a loss that may be insured | open host service |
 | Risk & Compliance 3 | Enterprise risk | Talent acquisition | Insurers' conditions for the published conditions of employment | customer/supplier |
-| Risk & Compliance 4 | Product Team (the domain that reports data loss) | Enterprise risk | First and final report of customer data loss | customer/supplier |
-| Risk & Compliance 5 | Each team's Team Management; the Technical Team's technical risk reporting | Enterprise risk | One approved risk report per cycle ("no risk" when none), with key-person dependency and continuity input | customer/supplier (applied: technical) |
-| Risk & Compliance 6 | Enterprise risk | Every reporting team | Risk insight back to the reporter | open host service |
+| Risk & Compliance 4 | Product Team (the domain that reports data loss) | Enterprise risk | First and final report of customer data loss | customer/supplier (applied: product-team) |
+| Risk & Compliance 5 | Each team's Team Management; the Technical Team's technical risk reporting | Enterprise risk | One approved risk report per cycle ("no risk" when none), with key-person dependency and continuity input | customer/supplier (applied: technical) (not applied: product-team: names no Product Team subdomain for the risk report) |
+| Risk & Compliance 6 | Enterprise risk | Every reporting team | Risk insight back to the reporter | open host service (applied: product-team, already present) |
 | Risk & Compliance 8 | Compliance | Governance | A remediation disagreement that does not rest on a legal obligation | customer/supplier |
 | Risk & Compliance 9 | Standards | Compliance | Certification findings, refusal or loss, as shortfalls | customer/supplier |
 | Risk & Compliance 9 | Compliance | Governance | Control status, for the board | customer/supplier |
 | Risk & Compliance 10 | Compliance | Records management & retention (Business Support) | Requests to widen or release a legal hold | customer/supplier (existing hold row widened) |
 | Risk & Compliance 11 | Privacy & data protection (Business Support) | Compliance | Privacy review when personal data is found in an inquiry | customer/supplier |
 | Risk & Compliance 12 | Compliance | Regulatory & compliance advisory (Business Support, Contract drafting) | The party's screening result | published language |
-| Risk & Compliance 12 | Purchasing & outside services (Product Team) | Compliance | A request to screen a vendor at selection | customer/supplier |
+| Risk & Compliance 12 | Purchasing & outside services (Product Team) | Compliance | A request to screen a vendor at selection | customer/supplier (applied: product-team) |
 | Risk & Compliance 13 | Disputes & claims | Governance | A settlement or pursuit above a limit for the CEO's decision and signature; a material matter for the board | customer/supplier |
-| Risk & Compliance 13 | Disputes & claims | Customer success & accounts (Product Team) | Request for a service-credit decision in a settlement; the decision back | customer/supplier (a service to the team, not a gate) |
+| Risk & Compliance 13 | Disputes & claims | Customer success & accounts (Product Team) | Request for a service-credit decision in a settlement; the decision back | customer/supplier (a service to the team, not a gate) (applied: product-team) |
 | Risk & Compliance 14 | Disputes & claims | Procurement | Engagement of outside counsel as a corporate purchase | customer/supplier |
 | Risk & Compliance 14 | Compliance | Disputes & claims | Request for counsel in a government inquiry | shared kernel (same domain; no context-map row needed) |
-| Risk & Compliance 15 | Customer success & accounts (Product Team) | Disputes & claims | A customer dispute that has become a claim | customer/supplier |
+| Risk & Compliance 15 | Customer success & accounts (Product Team) | Disputes & claims | A customer dispute that has become a claim | customer/supplier (applied: product-team) |
 | Risk & Compliance 15 | Employment & separation | Disputes & claims | A claim by an employee or former employee | customer/supplier |
 | Risk & Compliance 15 | Accounting & financial reporting | Disputes & claims | A fraud finding that caused a loss | customer/supplier |
 | Risk & Compliance 15 | Compliance | Outside investigator (external party) | Instruction to investigate fraud implicating the Financial controller | anti-corruption layer |
@@ -130,7 +130,7 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 | Decision | Agent | File | What it needs |
 | --- | --- | --- | --- |
 | Risk & Compliance 1 | `mgmt-strategy-governance` | `ontologies/management/knowledge-catalog/contracts/enterprise-risk-to-brand-*` (cross-domain) | It still raises `mgmt.undecided.emergency-closure`; closing is now decided. |
-| Risk & Compliance 2 | `mgmt-team-management` | Consensus decisions & escalation entries and contracts | A referral to Enterprise risk, and the incident-role exception to consensus. |
+| Risk & Compliance 2 | `mgmt-team-management` | Consensus decisions & escalation entries and contracts | A referral to Enterprise risk, and the incident-role exception to consensus. (applied) |
 | Risk & Compliance 2, 4 | `bss-data-management-security` | Security operations & incident response; Privacy & data protection | A direct referral without waiting for the Privacy officer; the duty-to-notify check before customers are told. |
 | Risk & Compliance 3 | `mgmt-human-resources` | Talent acquisition (published conditions of employment) | Insurers' conditions as an input. |
 | Risk & Compliance 5 | `pt-team-management`, `tech-*` (technical risk reporting) | Team Management and technical risk reporting entries | One approved report per cycle; "no risk" when none; aggregates only. |

@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 ---
 
 # Budget tracking: capability contract
@@ -37,6 +38,7 @@ Promises the Technical Team's members that the team's reported spending is compa
 | The period the report covers | Open (Team spend reporting contract, open question 3) | Payables | no | always |
 | What counts as a variance | The measure by which spending departs from the budget | Open: not set | no | Open |
 | The team's planned work | What the team plans to do, against which an adjustment is prepared | Project management (`tech:capability/team-work-planning`), same domain; Work coordinator | no | when an adjustment is prepared |
+| A paid training arrangement to check | The cost of a member's paid training, to be checked against the team's agreed budget | Mentoring & skill growth (`tech:capability/external-training-and-certification`). No context-map row inside the team carries it yet | no | when a paid training is proposed (Talent Development 8) |
 
 ## Outputs
 
@@ -45,7 +47,7 @@ Promises the Technical Team's members that the team's reported spending is compa
 | The budget position | The team's spending for the period compared with its operating budget, and what is left | Team budget & profit-share allocation; Team budget steward; Work coordinator | no |
 | The variance | That spending departs from the budget, and by how much | Team budget steward; Work coordinator; Project management, same domain | no |
 | A proposed adjustment of plans | An adjustment of the team's plans for the team to weigh; never in effect until agreed | Consensus decisions & escalation (`tech:capability/consensus-decision-making`), same domain; Consensus facilitator | no |
-| A spend checked against the budget | That a proposed spend (for example a member's external training) falls within an agreed budget line, or does not; a check, not a confirmation | Whoever asked (in `tech:journey/external-training-and-certification`, stage 4, the Team budget steward) (Team Management 2) | no |
+| A spend checked against the budget | That a proposed spend (for example a member's external training) falls within an agreed budget line, or does not; a check, not a confirmation | Whoever asked (in `tech:journey/external-training-and-certification`, stage 4, the Team budget steward; for paid training, Mentoring & skill growth) (Team Management 2; Talent Development 8) | no |
 | An overspend the team cannot cover | That spending exceeds the budget and the team has not settled it by consensus | Consensus decisions & escalation (`tech:capability/escalation-to-management`), after Business Support's consensus facilitation (Team Management 3) | no |
 | The matter, returned as not for this capability | That the spend is another team's, or that a budget, plan or book change was asked of the tracking | The requester | no |
 
@@ -65,6 +67,7 @@ Promises the Technical Team's members that the team's reported spending is compa
 6. Another team's spend is never tracked here ("Another team's spend is not tracked here"; graph description).
 7. Spending within an agreed budget line needs no new decision: checking a proposed spend against the budget is a check, not a confirmation or an approval ("Spending within an agreed budget line is checked, not confirmed"; Team Management 2).
 8. An overspend the team cannot cover by its own consensus goes to Business Support's consensus facilitation, then to Governance, and the outcome returns the matter to the team, which must then agree itself ("An overspend the team cannot cover goes to facilitation, then Governance"; Team Management 3).
+9. The cost of a member's paid training is checked against the team's agreed budget: within an agreed line no new decision is needed; outside every line, nothing is committed and a change to the budget goes to the team's consensus (Talent Development 8).
 
 ## Error behaviour
 
@@ -95,6 +98,7 @@ Edges to other capabilities of `mgmt:journey/team-spend-and-results-reporting` o
 | Budget tracking | requires | Team spend reporting (`mgmt:capability/team-spend-reporting`) | Precondition 2 holds only because the spend report was issued and delivered (stages 1 and 3) |
 | Budget tracking | parallel_with | Budget spend tracking (`mgmt:capability/budget-spend-tracking`) | Same stage 4; each team tracks its own spend and none waits for another (guarantee 6) |
 | Budget tracking | parallel_with | Budget-to-actuals tracking (`bss:capability/budget-to-actuals-tracking`) | Same reason |
+| External training and certification (`tech:capability/external-training-and-certification`) | requires (proposed) | Budget tracking | Guarantee 9: paid training is checked against the agreed budget (Talent Development 8; the edge is listed in Talent Development's pass 1 notes for the graph). Outside this journey |
 | Budget tracking | parallel_with | Budget tracking and variance (`pt:capability/budget-tracking-and-variance`) | Same reason |
 
 No edge is reported with Funding envelope accounting (stage 2) or Product P&L reporting (stage 3): no input of this contract names an envelope or a product result (open question 4).

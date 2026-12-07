@@ -11,6 +11,8 @@
 # Not covered, because undecided: what a report must contain and what "fair and complete" is checked
 # against; what capacity is; how the budget effect reaches the report; a trade-off the team cannot agree
 # on. See capabilities/trade-off-reporting.md.
+# Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Finance 9): the
+# capability leaves the budget-revision journey; the scenarios stand for a trade-off with a budget effect elsewhere.
 Feature: Trade-off reporting
 
   Background:

@@ -31,7 +31,7 @@ Promises an employee, a former employee, an applicant or a contractor who raises
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The complaint | That a conduct or wage complaint is raised, who raised it, whom or what it is about. Open: what else it holds and in what form (entry, open question 1) | The employee who raises it (journey triggers); Employee HR enquiries (Payroll & benefits), for an enquiry that is a complaint (`mgmt:catalog/contract/employee-hr-enquiries`, Outputs) | yes | always |
+| The complaint | That a conduct or wage complaint is raised, who raised it, whom or what it is about. Open: what else it holds and in what form (entry, open question 1) | The employee who raises it (journey triggers); Employee HR enquiries (Payroll & benefits), for an enquiry that is a complaint (`mgmt:catalog/contract/employee-hr-enquiries`, Outputs); Consensus decisions & escalation (Team Management), for a complaint or concern about the whole Management Team or about someone working in Governance (Team Management 8 and 9). A complaint raised in Business Support's conflict coaching is brought by the person, not by the coach, except where law puts the employer on notice (Product Team Management 14) | yes | always |
 | Whether the person complained about is a Management Team member | A fact about the person complained about | Open: where intake learns it is not recorded | yes | always |
 | Who the person raising it is | An employee, a former employee, an applicant or a contractor (steward survey Human Resources 5) | The person raising it | yes | always |
 
@@ -48,7 +48,7 @@ Promises an employee, a former employee, an applicant or a contractor who raises
 ## Preconditions
 
 1. The matter is a conduct or wage complaint raised by an employee, a former employee, an applicant or a contractor (steward survey Human Resources 5; scenario "Intake accepts complaints from employees and from people outside the workforce"), and is not a peer disagreement ("A peer disagreement is offered conflict coaching").
-2. The complaint is not about a Management Team member (graph description; policy, item 1; scenario "A complaint about a Management Team member is not received here").
+2. The complaint is not about a single Management Team member (graph description; policy, item 1; scenario "A complaint about a Management Team member is not received here"). A complaint or concern about the whole Management Team is received here (Team Management 9).
 3. The matter is not a report about Governance itself, nor a complaint about a member of Governance, which counts as one (policy, item 2; graph edge to Governance; scenarios "A report about Governance is not taken in as a conduct complaint" and "A complaint about a member of Governance is a report about Governance"; steward survey Human Resources 5).
 4. For passing on or handing over: the complaint is recorded (guarantee 1).
 
@@ -64,6 +64,8 @@ Promises an employee, a former employee, an applicant or a contractor who raises
 8. Nothing about the person who raised the complaint or the person it is about leaves Human Resources on this contract; only complaint trends in aggregate reach people-risk reporting (scenario "Nothing about the people concerned leaves Human Resources"; `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`, point 2; glossary, "Complaint trends").
 9. Protection starts once, at intake: the person who raised a recorded complaint is handed to Organizational well-being when it is received, whoever they are among those who may complain (steward survey Human Resources 5; "Intake accepts complaints from employees and from people outside the workforce").
 10. A peer disagreement is offered conflict coaching and is not passed on for investigation ("A peer disagreement is offered conflict coaching"; steward survey Human Resources 5).
+11. A complaint or concern about the whole Management Team is received here; one about someone working in Governance, including a disputed personal stake of someone working in Governance, is received from the Management Team and handled as a report about Governance (guarantee 6); a C-level subject goes to the board ("A complaint about the whole Management Team is received here"; Team Management 8 and 9).
+12. A complaint that surfaces in Business Support's conflict coaching reaches intake only when the person brings it, except where law puts the employer on notice; intake asks coaching for nothing ("A complaint raised in coaching is brought by the person"; Product Team Management 14).
 
 ## Error behaviour
 

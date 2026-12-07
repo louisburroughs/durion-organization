@@ -34,8 +34,8 @@ operations:
     when_not_to_use: >-
       Never write to assumed input formats, never test outside a tools-development sandbox, and
       never let a version assume a permission for an operation with no permissions entry: such an
-      operation, or one lacking documentation, is left out and reported without stopping the team's
-      delivery. It generates no product's catalog.
+      operation, or one lacking documentation, is left out, named in the report and the catalog
+      marked incomplete, without stopping the team's delivery. It generates no product's catalog.
     inputs:
       - fact: "The input formats"
         from: "tech:subdomain/api-documentation-contract-tooling"
@@ -73,7 +73,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the tested version may be released to Product Teams."
     open: false
-    open_note: "Settled by decisions-steward-survey, AI & Agent Engineering 4: an operation lacking documentation or a permissions entry is left out and reported, without stopping delivery."
+    open_note: "Settled by decisions-steward-survey, AI & Agent Engineering 4 and Product Ontology 8: an operation lacking documentation or a permissions entry is left out, named and the catalog marked incomplete, without stopping delivery."
 
   - id: "tech:operation/mcp-tool-catalog-generation/approve-generator-release"
     purpose: "Approve the release of a tested generator version so that Product Teams may run it."

@@ -18,6 +18,7 @@ sources:
   - pt:catalog/contract/commercial-results-reporting
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 19)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 11)
 ---
 
 # Analytics data preparation
@@ -56,6 +57,7 @@ Settled by decision:
 - **Method and version.** Prepared data records the analytics method and the version used (steward survey, Go-to-Market 8).
 - **A method is retired.** The team receives a notice; preparation in progress may finish, marked as done with a retired method (Go-to-Market 8).
 - **A data quality problem** is reported with no personal data in the report (Go-to-Market 19).
+- **Customer data.** Data is prepared de-identified by default; identifiable customer data only where the customer contract and the applicable US state (or Canadian province) law allow, under Business Support's privacy policy (steward survey, Marketing & Analytics Enablement 11). Which states and provinces apply stays open.
 
 Resting on the sources:
 
@@ -65,7 +67,7 @@ Resting on the sources:
 
 Not settled; each is an open question:
 
-- Which customer data may be used, which depends on each customer's state or province and contract (gap in `pt:journey/analysis-request`, stage 2).
+- Which identifiable customer data the applicable state or provincial law and each contract allow (gap in `pt:journey/analysis-request`, stage 2); the de-identified default is settled.
 - How billing and revenue data from the Management Team's central billing reaches the team (gap in `pt:journey/commercial-results-reporting`, stage 1).
 - How a data quality problem found while preparing data is reported (`bss:journey/data-quality-issue`, stage 1; no context-map row).
 
@@ -95,7 +97,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Which customer and usage data may be prepared**, and whether prepared data may name a customer who is a person. The journey gap says it depends on each customer's state or province and contract. What US federal and state law, and Canadian law, require is not in the RAG (the states are not listed). Needs agreement from `bss-data-management-security`.
+1. **Which customer and usage data may be prepared**, and whether prepared data may name a customer who is a person. Settled in part (steward survey, Marketing & Analytics Enablement 11): de-identified by default, identifiable only where the contract and the applicable state or provincial law allow, under Business Support's privacy policy. Which states apply stays open. The journey gap says it depends on each customer's state or province and contract. What US federal and state law, and Canadian law, require is not in the RAG (the states are not listed). Needs agreement from `bss-data-management-security`.
 2. **No context-map row carries data governance or privacy requirements into Business analytics.** The graph relates the capability to Data governance & stewardship and Privacy & data protection; the only Business Support row into the team on privacy lands in Knowledge acquisition & practitioner research.
 3. **Billing and revenue data** from Revenue collection & billing operations: no capability or row brings it to the team (already open in the Commercial results reporting entry, its question 2). Needs agreement from `mgmt-finance-investor-relations`.
 4. **Data from the team's other domains** (usage from Product Development, accounts from Customer success & accounts, support data from Customer support): no context-map row carries it to Business analytics.

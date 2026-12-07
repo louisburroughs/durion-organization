@@ -20,6 +20,8 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
 ---
 
 # Semantic model registration: capability contract
@@ -58,6 +60,8 @@ Promises the team that built a model, and every team that may reuse it, that a m
 4. No registry entry names a team as governor of a model it did not build (scenario "A model is not registered with a team that did not build it as its governor").
 5. Nothing is entered in the recommendation and adoption register (scenario "A shared model is a separate record from the recommendation and adoption register").
 6. Registration makes or changes no entry in Business Support's data catalog (scenario "Registration is not the data asset's catalog entry"). Keeping the two in step is Registry and data catalog alignment.
+7. The registry owns models and lists a business data asset only by reference to the data catalog, which owns it; registration records no data asset of its own (scenario "Registration is not the data asset's catalog entry"; decided 7 December 2026, Data Management & Security 17).
+8. A faulty or withdrawn model's entry stays in the registry, findable, with a warning; it is never removed (scenario "A faulty or withdrawn model stays findable with a warning"; decided 7 December 2026, Product Ontology 16).
 
 ## Error behaviour
 
@@ -102,9 +106,9 @@ The edge `tech:capability/registry-and-data-catalog-alignment` requires this cap
 
 ## Open questions
 
-1. **What stage 4 registers.** Whether a business data asset, or the knowledge it carries, is registered when no model was offered at stage 1 (entry, open question 1).
+1. **What stage 4 registers.** The asset itself is listed only by reference (guarantee 7); whether the knowledge it carries is registered when no model was offered at stage 1 is open (entry, open question 1).
 2. **Registration criteria** are not defined (gap, `tech:journey/shared-model-registration`, stage 3).
 3. **When a person checks an unclear entry** (secondary mode) is not recorded.
-4. **Versioning convention and entry statuses** are not defined (gaps, `tech:journey/shared-model-version-update`, stage 2; `tech:journey/shared-model-fault-or-withdrawal`, stage 5).
+4. **Versioning convention and entry statuses** are not defined (gaps, `tech:journey/shared-model-version-update`, stage 2; `tech:journey/shared-model-fault-or-withdrawal`, stage 5); only that faulty and withdrawn models stay findable with a warning is decided (guarantee 8).
 5. **Offers from teams that are not Product Teams**, or a model the Technical Team spots, have no context-map row carrying them.
 6. The Product Team side mirrors this through `pt:catalog/contract/shared-model-registration`; that the offer reaches this capability only through the row "shared model registry; originating team governs" needs agreement from `pt-product-ontology`.
