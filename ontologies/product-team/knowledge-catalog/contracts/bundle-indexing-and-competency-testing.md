@@ -60,6 +60,8 @@ Promises the team that the bundle's indexes are generated from its entries on ev
 4. No drafted question is tested as a competency question until the Catalog steward has approved it; a declined draft does not stand ("A drafted competency question counts only once it is approved").
 5. Before a release each approved question has a recorded result, and a question the bundle cannot answer is added to its domain's open questions as a gap ("Competency questions are tested before a release and an unanswered one becomes a gap").
 6. When the tooling cannot be run, no result is given as a pass (guarantee 2; no scenario of its own).
+7. A first build of the bundle does not become the product's working source until it passes its competency tests (scenario "A first build becomes the working source only once its competency tests pass"; Product Ontology 10).
+8. Otherwise, a failed check or an unanswered competency question is a finding for the team's release decision, weighed under its decision rights; it stops a release only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking (scenario "A failed check after the first build is a finding for the release decision"; Product Ontology 10).
 
 ## Error behaviour
 
@@ -74,7 +76,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | A competency question is asked for and none exists for the domain | `pt.not-found.competency-question-not-found` (*new*) | Nothing is tested | Has questions drafted for the domain |
 | A drafted competency question is to be tested and has not been approved | `pt.not-ready.competency-question-not-approved` (*new*) | It is not tested as one (guarantee 4) | Takes it to the Catalog steward |
 | The Catalog steward declined a drafted competency question | `pt.declined.competency-question-not-accepted` (*new*) | It does not stand (guarantee 4) | Changes it and puts it again |
-| A failed check is to be treated as stopping, or not stopping, the release | `tech.undecided.ontology-check-failure-effect-not-defined` | The findings stand as findings | Stops and raises the open question; the team decides its own release meanwhile (open question 1) |
+| A first build is to become the working source and its competency tests have not passed | pt.not-ready.first-build-competency-tests-not-passed (*to be defined*, survey knock-on) | The bundle does not become the working source (guarantee 7) | Close the gaps and test again |
 | A scheduled check is to be run and no schedule is set | `pt.undecided.scheduled-check-period-not-set` (*new*) | Checks still run on every change; nothing is assumed about a schedule | Stops and raises the open question (open question 2) |
 | An unanswered support question carrying a customer's details is to become a competency question | `pt.undecided.customer-details-in-competency-questions` (*new*) | It is not added on an assumption | Stops and raises the open question with Data Management & Security (open question 4) |
 
@@ -94,6 +96,7 @@ Only capabilities of `pt:journey/existing-product-ontology-build` are listed.
 | Bundle indexing and competency testing | parallel_with | Delivery pipeline operation (`pt:capability/delivery-pipeline-operation`) | Both at stage 22; the graph relates this capability to DevOps for "Running of the checks in the product's own pipelines" |
 | Bundle indexing and competency testing | parallel_with | Pipeline ontology checks (`tech:capability/pipeline-ontology-checks`) | Both at stage 22. Not `requires`: the packaged checks are adopted by the team's choice (tech policy, point 3) |
 | Bundle indexing and competency testing | precedes | Shared asset dependency tracking (`pt:capability/shared-asset-dependency-tracking`) | Order only: stage 22 before stage 23 |
+| Bundle indexing and competency testing | precedes | Catalog change control (`pt:capability/catalog-change-control`) | In `pt:journey/pre-release-ontology-check`, the findings feed the one pre-release report (Product Ontology 11). Proposed; graph not yet changed |
 
 ## Links
 

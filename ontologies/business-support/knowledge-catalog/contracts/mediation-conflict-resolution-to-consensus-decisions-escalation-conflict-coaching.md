@@ -11,7 +11,7 @@ context_map_link:
   carries: conflict coaching
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/mediation-conflict-resolution, pt:subdomain/consensus-decisions-escalation]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/disagreement-mediation, bss:catalog/specification/disagreement-mediation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/disagreement-mediation, bss:catalog/specification/disagreement-mediation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 8)]
 ---
 
 # Conflict coaching & advice to Consensus decisions & escalation, conflict coaching: cross-domain contract

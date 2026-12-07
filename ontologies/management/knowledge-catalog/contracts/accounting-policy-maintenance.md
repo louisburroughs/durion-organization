@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 ---
 
 # Accounting policy maintenance: capability contract
@@ -108,8 +109,8 @@ Edges to other capabilities of the journey *Closing the books for a period* (`mg
 
 1. Which accounting standards the books follow (entry, open question 1): the contract promises the form of a policy and none of its content.
 2. The revenue recognition policy (entry, open question 2); central revenue collection waits on it for what "revenue by team" contains.
-3. Who agrees a policy besides the accountable role holder (entry, open question 3): precondition 2 rests on the candidate mode only.
+3. Settled: material policies need the Management Team's consensus and go to the outside auditor (Finance & Investor Relations 10). Not settled: what makes a policy material.
 4. From when a changed policy applies and what it does to closed periods (entry, open question 4).
-5. Whether the cost allocation method is set here (entry, open question 5).
+5. Settled: the cost allocation method is set here (Finance & Investor Relations 10). No context-map row yet carries Business Support's advice in or the method out.
 6. To whom the policies are published and over which link (entry, open questions 6 and 7).
 7. The statement of what the finance system must do passes inside Accounting & financial reporting; the finance system configuration contract covers only funding envelopes so far (its open question 6) and does not yet take a policy change as its input.

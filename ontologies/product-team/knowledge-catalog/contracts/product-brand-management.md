@@ -55,17 +55,18 @@ Promises the team, and whoever writes its materials and runs its campaigns, that
 ## Preconditions
 
 1. Before a draft is put to the team: a draft product brand has been recorded (scenario "The product brand becomes the team's only by consensus", Given).
-2. Before the product brand stands as the team's: the team has reached consensus on the draft (same scenario, When; `pt:catalog/invariant/consensus-not-voting`; journey outcome).
+2. Before the product brand stands as the team's: the team has reached consensus on the draft and the consensus is recorded in the Team decision record (same scenario, When; `pt:catalog/invariant/consensus-not-voting`; journey outcome; Go-to-Market 12).
 
 ## Guarantees
 
-1. A product brand stands only once the team has reached consensus; without it the draft stays a draft, no vote or tie-breaker settles it, and any earlier agreed product brand stays as it was ("The product brand becomes the team's only by consensus"; "Without consensus there is no new product brand").
+1. A product brand stands only once the team's consensus is recorded in the Team decision record; without it the draft stays a draft, no vote or tie-breaker settles it, and any earlier agreed product brand stays as it was ("The product brand becomes the team's only by consensus"; "Without consensus there is no new product brand").
 2. Options produced by AI enter the draft only as the Product marketer chooses them, and none is the team's product brand unagreed ("Options produced by AI are not the product brand"; graph mode reason, candidate).
 3. The corporate brand is not changed in the team; a change the product brand needs is asked of Brand & corporate communications ("The corporate brand is changed only in Brand & corporate communications"; Management domain map; `mgmt:journey/corporate-brand-change`, trigger).
 4. Nothing is assigned in the team; an assignment of the brand is left to the Management Team, prepared by Intellectual property support ("Looking after the product brand assigns no intellectual property"; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`).
 5. The product brand is the team's own: Business Support provides methods and training and does not shape the brand (`bss:catalog/policy/marketing-and-analytics-methods-and-training-only`). No scenario.
+6. The corporate brand's usage rules do not bind the product brand: none is applied to it as a condition ("The corporate brand's rules do not bind the product brand"; Go-to-Market 12).
 
-It promises nothing about how far the corporate brand's usage rules bind the product brand, whether the brand is notified for IP recording, whether brand material passes a disclosure gate, or what a product brand consists of (open questions 1 to 3 and 6).
+It promises nothing about which brand's rules govern material naming both the corporation and the product, whether the brand is notified for IP recording, whether brand material passes a disclosure gate, or what a product brand consists of (open questions 1 to 3 and 6).
 
 ## Error behaviour
 

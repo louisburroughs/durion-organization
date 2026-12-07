@@ -7,7 +7,8 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Team budget & profit-share allocation", "Consensus decisions & escalation");
 #          ontologies/business-support/domain-models/journey-map.md ("Allocating the team's profit share", stages 1, 3 and 4);
 #          ontologies/management/domain-models/journey-map.md ("Paying the bonuses a team allocates", stages 1 and 2);
-#          ontologies/business-support/knowledge-graph/graph.yaml (roles of the budget steward and the consensus steward)
+#          ontologies/business-support/knowledge-graph/graph.yaml (roles of the budget steward and the consensus steward);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
 # Scope: mgmt:journey/profit-share-bonus-payout, stage 2, for the Business Support Team's own share.
 # Not specified because undecided: uses of the share other than payments to members; a person who joined or left during
 #          the period; a member's personal stake; what follows a failed consensus; an allocation that does not add up to the
@@ -42,3 +43,9 @@ Feature: Profit-share allocation
   Scenario: An allocation leaves base pay unchanged
     When the team reaches consensus on the allocation
     Then each member's base pay stays the published rate for the member's role
+
+  # Steward survey, Team Management 11 (7 December 2026).
+  Scenario: The profit share stays outside the operating budget
+    When the team reaches consensus on the allocation
+    Then the allocated share is not added to the team's operating budget
+    And it is not drawn from the team's operating budget

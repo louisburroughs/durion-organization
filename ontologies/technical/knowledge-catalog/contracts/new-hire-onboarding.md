@@ -91,20 +91,20 @@ Edges to other capabilities of `mgmt:journey/new-hire-employment` only.
 | Device provisioning and lifecycle (`mgmt:capability/device-provisioning-and-lifecycle`) | precedes | New-hire onboarding | As above |
 | Access provisioning (`bss:capability/access-provisioning`) | precedes | New-hire onboarding | As above |
 
-Outside this journey, and so not reported as edges: Technical Team placement (`mgmt:capability/technical-team-placement`, precondition 2), Sandbox provisioning (`tech:capability/sandbox-provisioning`, precondition 3) and Capability assessment (`tech:capability/capability-assessment`, guarantee 5).
+Outside this journey, and so not reported as edges: Technical Team placement (`mgmt:capability/technical-team-placement`, precondition 2), the Technical Team's admission by consensus (precondition 2; its capability in Membership & hiring is for `tech-team-management` to name), Sandbox provisioning (`tech:capability/sandbox-provisioning`, precondition 3) and Capability assessment (`tech:capability/capability-assessment`, guarantee 5).
 
 ## Links
 
 - Capability entry: [`../capabilities/new-hire-onboarding.md`](../capabilities/new-hire-onboarding.md)
 - Specification: [`../specifications/new-hire-onboarding.feature`](../specifications/new-hire-onboarding.feature)
 - Rules: [`hiring-within-corporate-procedures`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md), [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)
-- Decisions: Technical domain map, scope decision "Production operations" and Decisions from review, "Lab environments"
+- Decisions: Technical domain map, scope decision "Production operations" and Decisions from review, "Lab environments"; Technical steward survey, 7 December 2026, Talent Development 7 and other 14
 - Cross-domain contracts it relies on: none exists. The context-map row "new hires placed" (Talent acquisition, Management Team, into Onboarding & capability assessment) has no cross-domain contract; Talent acquisition owns what is exposed, so it is the Management Team's to write. The capability contract on the other side is [`new-hire-intake`](../../../management/knowledge-catalog/contracts/new-hire-intake.md).
 
 ## Open questions
 
-1. Placement or own selection (entry, open question 1): precondition 2 cannot be checked fully until it is decided.
+1. *Closed (Talent Development 7):* employment, then placement proposed, then the Technical Team admits by consensus, then graduate intake and onboarding. `tech.undecided.placement-or-own-selection` is no longer raised. Still open: which capability in Membership & hiring records the admission, and the context-map row that carries it here. Needs agreement from `tech-team-management` and `mgmt-human-resources`.
 2. When onboarding ends (entry, open question 2): guarantee 5 follows the capability's description and the Technical journey's stages; the Onboarding guide role's description reaches further.
 3. What is handed over about the person, and what the Technical Team may hold (entry, open questions 3 and 4). `mgmt:catalog/contract/new-hire-intake` names its output "The employee, handed back to the team" for Membership & hiring (Product Team) only; nothing names the Technical Team's receiving subdomain there.
-4. Three hand-overs have no context-map row (entry, open question 6): the lab environment, the onboarding materials and the pass to Responsibilities & TMLUs.
+4. Hand-overs with no context-map row (entry, open question 6): the admission from Membership & hiring, the lab environment, lab access from Identity & access management (Talent Development other 14; needs agreement from `bss-data-management-security`), the onboarding materials and the pass to Responsibilities & TMLUs.
 5. The mode is AI-assisted with a deterministic secondary mode; which steps are scripted is not recorded, so the contract promises none.

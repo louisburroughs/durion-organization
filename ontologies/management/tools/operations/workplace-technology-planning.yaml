@@ -54,7 +54,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: always
-        note: "Open: no context-map row carries them to the Management Team."
+        note: "They arrive by their own context-map row (Shared Operations 12), which is not yet in the maps."
     outputs:
       - fact: "The drafted system requirements"
         to: "mgmt:role/workplace-technology-planner"

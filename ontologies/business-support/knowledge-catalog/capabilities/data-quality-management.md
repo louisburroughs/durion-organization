@@ -68,20 +68,21 @@ Settled by a recorded source:
 - **Customer data lost or corrupted inside a product goes on as a non-breach data loss.** At stage 3, if the assessment shows customer data inside a product is lost or corrupted, the journey continues as *Recovering from customer data loss without a security breach* (journey stage 3 gap and `hands_to`), led by Data loss recovery support in the same subdomain. The loss stays with "the Product Team, with Business Support, reporting the actions taken back to the Management Team" (Business Support domain map, Decisions from review).
 - **Product ontologies stay with their teams.** Where the data at fault is in a product's catalog, its correction stays with the Product Team's Catalog stewardship & change control (stage 4, `pt:capability/catalog-error-correction`); this capability takes over no product ontology ([policy](../policies/data-catalog-leaves-product-ontologies-with-their-teams.md)).
 - **No owner is guessed.** The follow-up goes to the owner recorded in Business data ownership assignment; where none is recorded, that is said and nobody is named on an assumption (`bss:catalog/contract/business-data-ownership-assignment`, guarantee 3).
+- **Expectations are advice agreed with the owner** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 16): Data governance & stewardship agrees quality expectations with the data's owner and publishes them as advice. They bind no team.
+- **An unfixed problem stays open and reported**, with facilitation if the owner asks (Data Management & Security 16). There is no deadline and no escalation by Business Support.
+- **Customer data inside a product is recorded as the Product Team's, and Management data is fixed in its owning subdomain** (Data Management & Security 16).
 
 Not settled; each is an open question:
 
-- Whether a quality expectation can bind a Product Team at all (open question 1).
-- What follows when the owner does not fix the problem (open question 2).
 - How a problem reaches the subdomain, and how users of the data are told (open questions 3 and 4).
-- Where a problem in corporate business data (finance, people) held by Management Team subdomains is fixed (stage 4 gap; open question 6).
+- To whom an unfixed problem is reported (open question 2).
 - What happens when the assessment suggests a security breach rather than a quality problem (open question 7).
 
 ## Rules it depends on
 
 - [The data catalog leaves product ontologies with their teams](../policies/data-catalog-leaves-product-ontologies-with-their-teams.md) (Business Support Team, draft).
 - The decisions from review on non-breach data loss (Business Support and Product Team domain maps); not yet a catalog policy.
-- The context-map design rule that Product Teams are customers and the only constraints a team must accept as they are are Management-approved standards, Business Support's security and privacy policies, and legal and financial obligations (`CLAUDE.md`). No rule is recorded that makes a data quality expectation one of them (open question 1).
+- The context-map design rule that Product Teams are customers and the only constraints a team must accept as they are are Management-approved standards, Business Support's security and privacy policies, and legal and financial obligations (`CLAUDE.md`). A data quality expectation is not one of them: it is advice (Data Management & Security 16).
 
 ## Used by
 
@@ -101,8 +102,8 @@ Nothing in the RAG covers a duty to keep business or customer data accurate, or 
 
 ## Open questions
 
-1. **Whether expectations bind a Product Team.** The graph's mode reason says a role approves "expectations that bind the data's owners". Where the owner is a Product Team, a binding expectation set in Business Support would be a constraint the team must accept, and data quality expectations are not among the constraints `CLAUDE.md` lists (standards approved by the Management Team, security and privacy policies, legal and financial obligations). Whether expectations are agreed with the owner, published as advice, or made binding by a decision is not recorded. The specification therefore says only that an expectation stands once the Data steward approves it, not that it binds a team.
-2. **When the owner does not fix.** No route is recorded (no escalation, no deadline). Business Support enables rather than gates.
+1. **Whether expectations bind a Product Team.** The graph's mode reason says a role approves "expectations that bind the data's owners". Where the owner is a Product Team, a binding expectation set in Business Support would be a constraint the team must accept, and data quality expectations are not among the constraints `CLAUDE.md` lists (standards approved by the Management Team, security and privacy policies, legal and financial obligations). Decided (Data Management & Security 16): expectations are agreed with the owner and published as advice; they bind no team. The graph's mode reason ("expectations that bind the data's owners") now states the old position (listed for the graph).
+2. **When the owner does not fix.** Decided (Data Management & Security 16): the problem stays open and reported, with facilitation if the owner asks. To whom it is reported, and the context-map row to Consensus facilitation & escalation support, are not recorded.
 3. **How a problem is reported.** No context-map row carries a quality problem from a Product Team (Business analytics, among others), the Technical Team or the Management Team into Data governance & stewardship (`pt:catalog/capability/analytics-data-preparation`, open question 5).
 4. **Who the users of the data are and how they are told.** The journey outcome says users of the data know; no row carries the notice and the users are not identified (perhaps from the data catalog; not recorded).
 5. **What starts an expectation** (a new asset, onboarding of an asset under governance, a found problem) and how expectations are kept current.

@@ -157,7 +157,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the decision is within the published pay rates and is to be paid."
     open: true
-    open_note: "Who else is told of the decision, and from what date it takes effect, are open (contract open question 4). Whether a decision that only applies a published rate needs a person's approval is for the steward (open question 3)."
+    open_note: "No case approval is needed (steward survey Human Resources 11); this operation stands only until the graph's mode is changed, and should then be removed. Who else is told of the decision, and from what date it takes effect, are open (contract open question 4)."
 
   - id: "mgmt:operation/pay-and-reward-decisions/decline-pay-and-reward-decision"
     purpose: "Decline a proposed pay and reward decision, so that it does not stand and is not paid."
@@ -196,5 +196,6 @@ operations:
 open_questions:
   - "The hand-over of the approved decision to Payroll & benefits stays inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced, so no event is defined."
   - "The Technical Team's advancement and transfer outcomes arrive through advancement outcome intake; the context-map row exists, the Technical Team owns what is exposed, and no cross-domain contract for it exists yet. They are named here as an input fact."
-  - "The yearly adjustment of the published rates themselves has no operation here: where it is decided is open (contract open question 2)."
+  - "The yearly adjustment of the published rates is a change to the frameworks in Talent acquisition (steward survey Human Resources 11); it has no operation here."
+  - "The approve and decline operations follow the graph's candidate mode (AI-led and human-approved), which the decision of no case approval makes an old position; they should be removed when the graph's mode changes."
   - "If the steward reads a published rate as a range, the check, the proposal and the first error change (contract open question 1)."
