@@ -89,3 +89,12 @@ An intention is not a decision. A decision is made only when it is recorded in a
 - **Refines:** principles 3 (the investors' leg) and 6 (bias towards action); builds on I-7 and I-8.
 - **Settles:** what follows a reported position above appetite (cash and payment run cycle, question from mgmt-risk-compliance-1): an out-of-cycle report to Governance and the board, not a wait for the next report; stage 6 of that journey (a forecast shortfall that takes the position above appetite starts such a report); and the missing above-appetite scenario in the risk appetite reporting specification. How often regular reports run stays policy content (I-2).
 
+### I-10. A security policy is met or excepted, not accepted against
+
+- **Recorded:** 7 December 2026, from the founder's answer to the durion-founder agent's question R4, relayed by the calling session.
+- **Question:** Can a team accept a risk that a Business Support security policy rules out, or may it only ask for an exception? (A: only an exception, in Security policy & risk; B: the team may accept any risk within appetite, policy included; C: only Enterprise risk may accept or grant an exception.)
+- **Founder's words:** "A"
+- **Founder's intent (paraphrase of option A):** a team may only ask for an exception to a security policy. The exception sits in Business Support's Security policy & risk, mirroring the Standards exception path. The team accepts only risks the policy allows.
+- **Refines:** principles 9 (freedom inside clear guardrails) and 11 (enable, don't gate); with I-8, a team's acceptance is bounded by both the policy and the appetite.
+- **Settles:** steward survey Data Management & Security 11 (who may accept a security risk instead of fixing it), and how a security shortfall is handled beside a standards shortfall in Shared Operations 3.
+
