@@ -22,22 +22,25 @@ Promises Product Teams and the Management Team that the shared marketing methods
 | Explained legal constraints for marketing | Which advertising and marketing-consent constraints apply, and why, as Legal explained them | Regulatory & compliance advisory (`bss:capability/legal-constraint-explanation`). Open: no context-map row carries it to this subdomain (entry, open question 1) | no | when legal constraints are built in |
 | Published privacy requirements | The privacy requirements that bear on marketing, as published | Privacy & data protection (`bss:capability/privacy-requirements-publication`). Open: no section-1 row carries them to this subdomain (entry, open question 1) | no | when privacy constraints are built in |
 | Changed marketing obligations | That an advertising, consent or privacy obligation affecting marketing has changed, with Legal's explanation | Regulatory & compliance advisory; the Management Team's obligations register (`bss:journey/marketing-rule-change-update`, stage 1). Open: no row (entry, open question 6) | no | after a change in marketing rules |
+| Confirmation of privacy constraints | That the privacy constraints built in carry the published requirements correctly | Privacy & data protection (candidate role `bss:role/privacy-officer`; Marketing & Analytics Enablement 2). No context-map row carries it yet | no | when a privacy constraint is new or changed; not for constraints already confirmed |
+| Confirmation of advertising and consent constraints | That the advertising and consent constraints built in carry Legal's explanation correctly | Regulatory & compliance advisory (candidate role `bss:role/regulatory-advisor`; Marketing & Analytics Enablement 2). No context-map row carries it yet | no | when an advertising or consent constraint is new or changed; not for constraints already confirmed |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Constraints proposed for a method or template | The constraints drafted into a method or template, with the explanation or published requirement each rests on | Marketing methods steward | no |
-| Method or template with approved constraints | A method or template carrying the approved constraints, ready for publication | Marketing methods & training (Marketing method library; Marketing template provision) | no |
+| Method or template with approved constraints | A method or template carrying the approved constraints: its check has passed and it may be published | Marketing methods & training (Marketing method library; Marketing template provision) | no |
 | Affected methods and templates | Which published methods and templates carry a constraint that changed | Marketing methods steward. Open: no register links them to obligations (entry, open question 4) | no |
+| Superseded-constraint flag | That an affected published method or template carries a superseded constraint, until its update is approved | Marketing methods & training (Marketing method library; Marketing template provision), which shows it to the teams using them | no |
 
 ## Preconditions
 
 1. One of the entry's starting events has occurred and the method or template exists in Marketing methods & training (entry, "Starts when").
 2. For legal constraints: Regulatory & compliance advisory has explained the constraints that apply (scenario "Constraints explained by Legal are built into a method or template"; graph `relates_to`, "source of the legal constraints").
 3. For privacy constraints: Privacy & data protection has published the requirements (scenario "Privacy requirements are carried as published"; `bss:catalog/policy/privacy-requirements-published-once-for-every-team`, point 3).
-4. For building in or updating: the Marketing methods steward has approved the constraints (scenarios "Constraints explained by Legal are built into a method or template" and "Affected methods and templates are updated after a change in marketing rules"; graph mode, candidate).
-5. For an update after a change: the change has been identified and Legal has explained the changed obligations (scenario "Affected methods and templates are updated after a change in marketing rules"; `bss:journey/marketing-rule-change-update`, stage 1 before stages 2 and 3).
+4. For building in or updating: constraints that are new or changed have been confirmed, the privacy ones by Privacy & data protection and the advertising and consent ones by Regulatory & compliance advisory, and the Marketing methods steward has approved the constraints (scenarios "Constraints explained by Legal are built into a method or template", "New or changed constraints are confirmed before they are approved" and "Affected methods and templates are flagged and updated after a change in marketing rules"; graph mode, candidate; Marketing & Analytics Enablement 2).
+5. For an update after a change: the change has been identified and Legal has explained the changed obligations (scenario "Affected methods and templates are flagged and updated after a change in marketing rules"; `bss:journey/marketing-rule-change-update`, stage 1 before stages 2 and 3).
 
 ## Guarantees
 

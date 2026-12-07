@@ -5,12 +5,12 @@
 # sources: ontologies/technical/domain-models/domain-map.md (MCP tool generation; purpose rules; scope decision
 #          "Production operations"), ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP
 #          specification, stage 3; Validating a generator written in another language),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 4)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: whether a finding recorded before a specification change still holds after it; the
-# reference set of inputs and what counts as equivalent; the routes for a finding and a difference report outside
-# MCP tool generation; whether OpenAPI and permissions generation in another technology is validated here. See Open
-# questions in capabilities/generator-validation-for-other-languages.md.
+# Not covered, because undecided: the reference set of inputs and what counts as equivalent; the routes for a finding
+# and a difference report outside MCP tool generation. See Open questions in
+# capabilities/generator-validation-for-other-languages.md.
 Feature: Generator validation for other languages
 
   Scenario: A generator in another language is recorded as equivalent only after its catalog is compared from the same inputs
@@ -41,3 +41,15 @@ Feature: Generator validation for other languages
     When it is run for the comparison
     Then it runs only in a Technical Team tools-development sandbox and for no product
     And no team is required by the finding to use or to stop using any generator
+
+  Scenario: A change to the MCP specification marks generators in other languages not yet validated
+    Given a generator in another language is recorded as equivalent to a reference generator version
+    When MCP specification tracking records a change to the MCP specification
+    Then the generator in another language is marked not yet validated
+    And it is recorded as equivalent again only after a new comparison with the updated reference generator
+
+  Scenario: Only MCP generators in other languages are validated here
+    Given OpenAPI or permissions generation written for another technology is offered for validation
+    When validation is asked for
+    Then it is not validated here
+    And it is left to API documentation & contract tooling

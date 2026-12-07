@@ -13,6 +13,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/hiring-within-corporate-procedures
   - mgmt:catalog/policy/published-roles-and-base-pay
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 15)
 ---
 
 # Workforce planning
@@ -23,7 +25,7 @@ Plans the numbers and kinds of roles the company as a whole will need, and adjus
 
 Talent acquisition subdomain, Human Resources domain, Management Team, by decision ("Who owns people strategy, workforce planning, collective redundancy and outplacement?", Management domain map, Decisions from review). (A subdomain says where the responsibility lives; it does not act.) The role frameworks and the hiring procedures the plan leads to changing are capabilities of their own in the same subdomain: [Role and pay frameworks](role-and-pay-frameworks.md) and [Hiring procedures](hiring-procedures.md). Collective measures, where the plan leads to them, sit in Employment & separation.
 
-The graph relates the capability to Product portfolio management ("source of the product and Product Team plans that drive staffing needs"), Capital planning ("source of the funding envelopes the plan must fit"), the Product Team's Membership & hiring ("source of the team's own hiring intentions, the hiring decision staying with the team") and Employment & separation ("destination of the plan where it leads to collective measures").
+The graph relates the capability to Product portfolio management ("source of the product and Product Team plans that drive staffing needs"), Capital planning ("source of the funding envelopes the plan must fit"; since steward survey Human Resources 15 the plan takes the portfolio's team capacity needs, not funding envelopes, and Capital planning receives the gap of a plan cut to fit), the Product Team's Membership & hiring ("source of the team's own hiring intentions, the hiring decision staying with the team") and Employment & separation ("destination of the plan where it leads to collective measures").
 
 ## Roles
 
@@ -43,20 +45,21 @@ The corporate strategy, the product portfolio plan or the funding envelopes chan
 
 ## Ends when
 
-A draft workforce plan approved by the accountable role has been put to the Management Team, the team has agreed it (journey stage 5), and the changes it calls for have been passed on: to the role and pay frameworks and the hiring procedures, and to Employment & separation where the plan leads to collective measures (journey stage 6 and "Leads to"). The journey's outcome: an agreed people strategy and workforce plan, carried into role frameworks, pay, benefits and, where needed, collective measures.
+A draft workforce plan has been put to the Management Team and the team has agreed it by consensus, its only approval (journey stage 5; steward survey Human Resources 15), and the changes it calls for have been passed on: to the role and pay frameworks and the hiring procedures, and to Employment & separation where the plan leads to collective measures (journey stage 6 and "Leads to"). The journey's outcome: an agreed people strategy and workforce plan, carried into role frameworks, pay, benefits and, where needed, collective measures.
 
 ## Exceptions
 
 Settled by the sources:
 
 - The plan does not decide a team's hiring. Hiring decisions stay with the teams ([hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md), point 1), so the plan opens no vacancy, selects nobody and approves or declines no team's intention.
-- A draft the accountable role does not approve does not stand as a workforce plan and is not put to the Management Team (graph, mode reason: "a role holder approves the plan and any framework changes").
+- The Management Team's consensus is the only approval of the plan; no role holder approves it first (steward survey Human Resources 15). The graph's mode reason ("a role holder approves the plan") states the old position.
 - A plan the Management Team has not agreed is not carried into the frameworks, the procedures or collective measures (journey stages 5 and 6).
+- The plan takes the portfolio's team capacity needs, not funding envelopes. A plan that does not fit is cut, and the gap goes to Capital planning (steward survey Human Resources 15).
+- The plan informs the teams and binds none: a team's own need or hiring intention may differ from it (steward survey Human Resources 15).
+- The signal of a collective measure comes here; workforce planning sizes the measure in aggregate and passes it to Collective separation measures, which names the people (steward survey Human Resources 3).
 
 Not settled; each is an open question:
 
-- The staffing needs the portfolio plans and the teams' intentions point to do not fit the funding envelopes. The graph says the plan "must fit" them; nothing says what gives way.
-- A team's own need or hiring intention differs from the plan. No source says how the two relate (the same question is open in [need identification](common-need-identification.md), open question 2).
 - The Management Team does not reach consensus on the plan. The deadlock route for the Management Team's own decisions is recorded (coaching by Business Support, then the CEO or the CTO); whether it applies to the plan as to any other decision is not stated.
 - An input changes after the plan is agreed and before the next cycle.
 

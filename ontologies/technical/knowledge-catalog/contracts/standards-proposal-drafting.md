@@ -34,6 +34,7 @@ Promises the Management Team's Standards subdomain that every proposed standard,
 | Recorded decisions that inform standards | Recurring or significant architecture decisions | Architecture decision practice (ADRs), same domain (row "decisions") | no | when the draft starts from them |
 | A packaged innovation offered as a candidate standard | A released, recorded packaged innovation | Open: no row from Packaging & dissemination (entry, open question 1) | no | Open |
 | A team's request for a standard, a revision or a retirement | That a team asks for one, and why | Open: no row carries it (entry, open question 2) | no | Open |
+| A drafted product ontology guideline proposal | A proposed product ontology guideline drafted by the specialist subdomain | Knowledge Engineering (steward survey, Architecture & Standards 4; no context-map row yet) | no | for a product ontology guideline |
 | The approved standard concerned | The standard and version in force | Standards (`mgmt:capability/standards-publication-and-versioning`) | no | for a revision or a retirement |
 | Security and privacy policies built into the draft | The policies the standard must meet, as Security policy incorporation applies them | Technical standards (`tech:capability/security-policy-incorporation`), from Business Support (row "security policies") | no | when a policy applies to what the standard covers |
 | The Standards proposer's decision | Approval of the draft as the Technical Team's proposal, or a decline | Standards proposer (`tech:role/standards-proposer`) | no | always, before anything is submitted |
@@ -64,6 +65,7 @@ Promises the Management Team's Standards subdomain that every proposed standard,
 4. A proposal binds no team and stays advice until Standards approves it; a standard it would revise or retire still applies until then ("A proposal binds no team until Standards approves it"; Technical domain map, Decisions from review "Who approves technical standards?" and "Who proposes retiring an approved standard, and who decides an exception to one?").
 5. No revision or retirement is proposed for a standard that is not approved and published ("A revision or retirement is proposed only for a published standard").
 6. This capability approves, publishes and retires nothing, and changes nothing in any team's product (entry, Where it sits and Exceptions; Technical scope decision "Architecture & platform services").
+7. A product ontology guideline proposal drafted in Knowledge Engineering reaches Standards only as submitted here, after the Standards proposer's approval, for a decision in Standards' one approval capability ("A product ontology guideline proposal drafted in Knowledge Engineering is submitted through Technical standards"; steward survey, Architecture & Standards 4).
 
 Not promised, because nothing recorded supports it: that a packaged innovation is drafted into a proposal (entry, open question 1); that the teams a standard would bind are consulted first (entry, open question 3); that a returned proposal is redrafted (entry, open question 5).
 
@@ -121,4 +123,4 @@ No edge to Innovation packaging, Licence clearance record keeping, Vendor and li
 5. What follows a decline in Standards (entry, open question 5).
 6. Who drafts a working standard from a regulatory requirement (entry, open question 6).
 7. The two context maps word the Standards row differently (entry, open question 7).
-8. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 to 6 on draft domain and context maps and a draft Management contract.
+8. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 to 6 on draft domain and context maps and a draft Management contract; guarantee 7 on a Board decision of 7 December 2026, read as naming this capability (entry, open question 10).

@@ -18,6 +18,9 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 11)
 ---
 
 # Sourcing options advice: capability contract
@@ -35,6 +38,7 @@ Promises a team that asks for it the sourcing routes open to it for the need it 
 | Vendors held for every product | Which vendors every product depends on are held in the Management Team's Procurement | Procurement (Management Team). No context-map row carries it (Open question 2) | no | when one may serve the need |
 | Vendors already in use | Pointers to vendors already in use (graph, Vendor relationship advisor's contribution) | Vendor management advice (same domain). What is held is not recorded: "No inventory of each team's vendors is held outside the team" (`bss:journey/buying-rule-change-propagation`, stage 4, gap) | no | Open |
 | Guide to the open sourcing routes | The self-service guide (graph, Procurement guidance curator's contribution) | Sourcing & purchasing advice. Not written (Open question 1) | no | Open |
+| Summary of a vendor incident | A summary of the outcome of a security or data incident at the team's vendor and of the notification decision, without the incident record (decisions-steward-survey.md, Procurement Advisory 10) | Security operations & incident response (Business Support). No context-map row carries it yet | no: the record, which may hold personal data, does not cross | conditional: in `bss:journey/vendor-failure-advice`, when the failure was such an incident |
 
 ## Outputs
 

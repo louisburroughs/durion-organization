@@ -62,9 +62,10 @@ Feature: Feature implementation
     Then the Product engineer's team builds it in its own product
     And the Technical Team makes no change in the product
 
-  # Context map, "Product engineering | DevOps | releases".
+  # Context map, "Product engineering | DevOps | releases"; Product Team decisions-steward-survey.md, Product Development 9.
   Scenario: Built changes are deployed in DevOps, not here
     Given the Product engineer has approved a built change
     When the change is to reach production
     Then it is deployed through Release deployment in DevOps
     And Feature implementation deploys nothing itself
+    And a mandatory change counts as carried out only once it is deployed

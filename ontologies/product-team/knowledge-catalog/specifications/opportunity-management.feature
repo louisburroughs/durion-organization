@@ -4,11 +4,12 @@
 # capability: pt:capability/opportunity-management
 # sources: ontologies/product-team/domain-models/context-map.md (Marketing to Sales & customer contracts, leads;
 #          Business Support Team, contract drafts for deals), ontologies/product-team/knowledge-graph/graph.yaml,
-#          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 1)
+#          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 1),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Not covered, because undecided: what makes a lead qualified; what an AI agent may decide alone for a
-# self-service opportunity; what makes an opportunity won; a prospect trade screening does not clear;
-# a prospect who withdraws. See Open questions in capabilities/opportunity-management.md.
+# self-service opportunity; what makes an opportunity won; a prospect who withdraws.
+# See Open questions in capabilities/opportunity-management.md.
 Feature: Opportunity management
 
   Scenario: A lead from Marketing is qualified as a sales opportunity
@@ -33,3 +34,10 @@ Feature: Opportunity management
     When the opportunity is worked
     Then no commercial terms are agreed by opportunity management
     And no contract is signed by opportunity management
+
+  Scenario: A blocked screening result closes the opportunity
+    Given a qualified sales opportunity
+    And Compliance has returned a blocked trade-screening result for the prospect
+    When the result is recorded
+    Then the opportunity is closed
+    And it is not worked further

@@ -16,6 +16,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 17)
 ---
 
 # Work planning
@@ -48,7 +50,7 @@ All candidates from the graph; none is agreed.
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "AI can break roadmap items into planned work; members approve each plan because they commit to delivering it."
 
-The reason says "members approve"; the mode's rule needs an approving role. *Proposed:* the Work coordinator, as the accountable role, records the approval for the team. Whether the members approve a plan by consensus, each for the work they would deliver, or through the accountable role is not recorded (Open questions, 3).
+The reason says "members approve"; the mode's rule needs an approving role. *Proposed:* the Work coordinator, as the accountable role, records the approval for the team. The approval is not a consensus decision (steward survey, Management 6); whether the members approve each for the work they would deliver, or through the accountable role, is not recorded (Open questions, 3).
 
 ## Starts when
 
@@ -108,9 +110,9 @@ The approval before effect is the graph's candidate mode, not a rule.
 
 ## Open questions
 
-1. **Whether work that is not a roadmap item is planned here.** The graph's description and the domain map speak of roadmap items; the journeys also bring a retirement's steps, fixes, reliability work and conforming work. The entry follows the journeys.
+1. Settled; no longer open: **whether work that is not a roadmap item is planned here.** Work that lands on the team from another journey enters through Work planning, or through Mandatory change planning for a declared change, before Commitment and capacity matching (steward survey, Management 17, 7 December 2026). The graph's description, which speaks of roadmap items only, now states an old position; the change is listed for the graph.
 2. **No context-map row links Project management with Product succession & continuity**, so nothing carries the retirement plan in or the planned retirement work back; and the only row that carries planned work out ends in Product engineering, though a retirement's steps are done in Customer success & accounts, Sales & customer contracts, DevOps, Purchasing & outside services and elsewhere.
-3. **How the members approve a plan**: by consensus, each for the work they would deliver, or through the accountable role; and what follows when a plan is not approved.
+3. **How the members approve a plan**: each for the work they would deliver, or through the accountable role; and what follows when a plan is not approved. Settled in part: not by a consensus decision, since a work plan and a member's own planned work need none (steward survey, Management 6).
 4. **What happens to work already planned from the roadmap when a retirement is planned**, and whether the roadmap itself is closed or changed by a retirement (a collective decision, or a consequence of the Management Team's decision).
 5. **What a piece of planned work is** (its size or kind), what a plan must hold, and the length of a planning period. None is recorded.
 6. **Who checks that a planned retirement step fits a date** a contract or a law sets for notice to customers. No date is stated here; the notice terms are open in Product retirement execution.

@@ -11,6 +11,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/README.md
   - CLAUDE.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
 ---
 
 # Operating procedure documentation

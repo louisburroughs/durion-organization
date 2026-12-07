@@ -198,7 +198,7 @@ operations:
     guarantees: [3, 4, 5]
     errors:
       - "pt.not-ready.shared-model-proposal-not-approved"
-      - "pt.undecided.shared-model-contribution-ip-step"
+      - "pt.not-ready.offered-model-not-in-approved-catalog"
       - "pt.undecided.shared-model-generalization"
     permission: "pt:permission/shared-model-registration/approve-model-offer"
     callers:

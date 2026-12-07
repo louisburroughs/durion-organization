@@ -60,12 +60,13 @@ Promises the Technical Team and each of its members that an agreed TMLU is held 
 ## Guarantees
 
 1. A TMLU the team has agreed is held in the Technical Team's own TMLU records as the member's current TMLU; Business Support holds no TMLU record ("An agreed TMLU is held in the team's own TMLU records"; `pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 1; `bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`).
-2. Nothing is recorded as a member's TMLU that the team has not agreed; a current TMLU stands until an agreed one replaces it ("Nothing is recorded as a member's TMLU before the team has agreed it").
-3. The content of a TMLU does not leave the team's own TMLU records: another capability learns only a fact about the record ("The content of a TMLU stays in the team's own records"; `pt:catalog/policy/team-keeps-its-own-tmlu-records`, points 2 and 4, the latter *Proposed* there). The original for a termination case is Governance's (same policy, point 3); how it passes is Open (open question 6).
+2. Nothing is recorded as a member's TMLU that those affected have not agreed; a current TMLU stands until an agreed one replaces it ("Nothing is recorded as a member's TMLU before the team has agreed it"; Team Management 1).
+3. The content of a TMLU does not leave the team's own TMLU records: another capability learns only a fact about the record ("The content of a TMLU stays in the team's own records"; `pt:catalog/policy/team-keeps-its-own-tmlu-records`, points 2 and 4, the latter *Proposed* there). The one exception: custody of the original passes to Governance only when a termination case opens, and the team keeps a copy (same policy, point 3; "Custody of the original passes to Governance only when a termination case opens"; Team Management 10).
 4. A TMLU record a legal hold covers is not disposed of while the hold applies ("A legal hold suspends the disposal of TMLU records"; Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?").
 5. A TMLU record is not disposed of before the retention schedule allows it; where the schedule sets no period, the record is kept ("A TMLU record is not disposed of before the retention schedule allows it"; same decision).
 6. The team itself carries out the retention schedule and any legal hold on its TMLU records; it sets neither ("whoever holds the record carries them out", same decision). No scenario.
 7. The records are accessible to the team (graph description). No scenario: who in the team may see what is Open (open question 3).
+8. A first TMLU agreed and recorded before the TMLU procedures are in force stands, and is reviewed against them at its next review in TMLU review ("A first TMLU is recorded before the TMLU procedures are in force"; Team Management 9).
 
 ## Error behaviour
 
@@ -74,7 +75,7 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A TMLU is to be recorded for a person who is not a member of the Technical Team | `tech.not-ready.person-not-a-team-member` | Nothing is recorded | Wait until the person has joined the team as a member |
-| Negotiated commitments are to be recorded as a member's TMLU and the team has not agreed the TMLU | `tech.not-ready.tmlu-not-agreed-by-team` | Nothing is recorded as the member's TMLU; a current TMLU stands | Take the negotiated commitments to the team's agreement |
+| Negotiated commitments are to be recorded as a member's TMLU and those affected have not agreed the TMLU | `tech.not-ready.tmlu-not-agreed-by-team` | Nothing is recorded as the member's TMLU; a current TMLU stands | Have the member and affected colleagues agree it; a dispute goes to the team's consensus |
 | A record is asked for, closed, held or disposed of, and the team keeps no TMLU record for that member | `tech.not-found.tmlu-record-not-found` | Nothing changes | Check which member is meant; a member with no agreed TMLU has no record |
 | The content of a member's TMLU is asked for outside the team's own TMLU records | `tech.not-permitted.tmlu-content-stays-in-the-team` | Nothing of the content is given | Ask for a fact about the record only; originals for termination cases are Governance's |
 | The content of a member's TMLU is asked for by another member of the team, and no rule says who in the team may see it | `tech.undecided.tmlu-record-access-within-the-team` | Open | Stop and raise the open question (open question 3) |
@@ -83,7 +84,8 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | Disposal is asked for and a legal hold covers the record | `tech.declined.tmlu-records-under-legal-hold` | The record is kept | Wait for Records management & retention to lift the hold |
 | Disposal is asked for and the retention period has not passed | `tech.not-ready.tmlu-retention-period-not-passed` | The record is kept | Wait |
 | Disposal is asked for and the retention schedule sets no period for TMLU records | `tech.undecided.tmlu-record-retention-period` | The record is kept | Stop and raise the open question with Records management & retention (open question 2) |
-| The original is asked for a termination case, and no rule says when and how custody passes to Governance | `tech.undecided.original-tmlu-custody` | Open; the record stays in the team | Stop and raise the open question (open question 6) |
+| The original is asked for by Governance and no termination case has opened | `tech.not-permitted.tmlu-content-stays-in-the-team` | Nothing passes; the record stays in the team (guarantee 3) | Custody passes only when a termination case opens (Team Management 10) |
+| A termination case has opened and how the original is handed over (form, channel, what the team's copy holds) is not recorded | `tech.undecided.original-tmlu-custody` | Custody passes to Governance and the team keeps a copy; the manner is Open | Stop and raise the open question (open question 6) |
 
 ## Rules enforced
 

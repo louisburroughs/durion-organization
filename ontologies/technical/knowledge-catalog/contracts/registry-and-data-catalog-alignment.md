@@ -106,7 +106,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `bss:journey/bus
 
 ## Open questions
 
-1. **Which side changes when the registry and the data catalog disagree** (gap, `tech:journey/registry-data-catalog-alignment`, stage 3). Until decided, differences are only listed.
+1. Settled 7 December 2026 (Knowledge Engineering 5): neither side changes automatically; the difference is listed, the governing team told, and a retirement triggers the comparison (guarantees 6 and 7). Still open: by which row the governing team is told and the retirement notice arrives; the row "data catalog, stewardship" has no cross-domain contract (open question 5).
 2. **Knowledge formats** of the registry and of the data catalog are not recorded.
 3. **Whether the Data steward approves** a change that touches the data catalog, or only receives the listed difference; Data catalog maintenance records entries without prior approval and the Data steward samples them afterwards (`bss:catalog/contract/data-catalog-maintenance`, guarantee 1). Needs agreement from `bss-data-management-security`.
 4. **Assets with no registered model:** whether anything is aligned at stage 4 (Semantic model registration, open question 1).

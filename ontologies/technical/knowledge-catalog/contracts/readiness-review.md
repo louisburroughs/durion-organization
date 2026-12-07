@@ -76,6 +76,7 @@ Promises a member, and Transfer candidate availability, that a member counts as 
 ## Rules enforced
 
 - `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team` (point 2): guarantee 4 and the error `tech.declined.outside-readiness-review`.
+- Technical steward survey decisions of 7 December 2026: Talent Development 3 (guarantees 1 and 6), 1 (guarantee 7) and 5 (guarantee 8).
 
 No other policy or invariant in any catalog governs this capability; the contract adds none.
 
@@ -99,11 +100,11 @@ No edge to Technical Team member selection, Member transfer handover, Membership
 
 ## Open questions
 
-1. Precondition 1 cannot be met today: no criteria are published and Advancement criteria definition has no catalog entry (entry, open question 1). Every guarantee holds only once criteria exist.
+1. Precondition 1 cannot be met today: no criteria are published (entry, open question 1). Every guarantee holds only once criteria exist.
 2. Whether transfer has criteria of its own, or criteria per receiving team (entry, open question 2); the finding's "to advance or to transfer" rests on it.
-3. Who judges, and who may ask for a review (entry, open questions 3 and 4): the third and fourth inputs are open.
-4. A disputed finding (entry, open question 5), and how long a finding stands (entry, open question 6): no output or error says when a member stops being a ready member; `tech.withdrawn.member-no-longer-available` in the availability contract has no rule behind it either.
-5. The fourth output: nothing says where a finding of ready to advance goes (entry, open question 3).
-6. `mgmt:journey/pay-change-after-advancement`, stage 1, uses this capability; no output to the Management Team is written, because no context-map row carries a readiness finding and the Management Team receives outcomes, not findings (entry, open question 8).
+3. Who may ask for a review, and the member's part (entry, open question 4): the third and fourth inputs are open. Who judges is decided (Talent Development 3).
+4. A disputed finding (entry, open question 5). The lapse is decided (guarantee 6); the period, and who sets it, are not (entry, open question 6). The lapse code is still to be added to the error vocabulary.
+5. The fourth output goes to the team's consensus (Talent Development 1); no context-map row carries it from Advancement & transfer pathways to Consensus decisions & escalation yet.
+6. `mgmt:journey/pay-change-after-advancement`, stage 1, uses this capability; no finding crosses to the Management Team (guarantee 8; Talent Development 5). Whether the capability should leave that stage is for the Management graph (entry, open question 8).
 7. `tech.withdrawn.person-left-during-development` is reused; its wording in the error vocabulary names the assessment, the plan and the pairing, not the review.
 8. Precondition 3 rests on a candidate journey; whether a member not in development (an experienced member) can be reviewed is not recorded.

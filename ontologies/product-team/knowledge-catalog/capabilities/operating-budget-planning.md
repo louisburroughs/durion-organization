@@ -10,11 +10,17 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
 ---
 
 # Operating budget planning
 
-Drafting and agreeing the team's operating budget for the product, by consensus, with Business Support's budget advice. In the journey "Hiring a team member" it is the capability through which the cost of a planned hire is set against the team's operating budget before a vacancy is opened.
+Drafting and agreeing the team's operating budget for the product, by consensus, with Business Support's budget advice. The budget is drafted from the revenue and cost forecast, Business Support then advises and gives limit guidance on the draft, and the team agrees it by consensus last; the agreed budget is sent to the Management Team's books (steward survey, Finance 5, 6 and 8). In the journey "Hiring a team member" it is the capability through which the cost of a planned hire is set against the team's operating budget before a vacancy is opened.
 
 This is a candidate capability (`props.status: candidate` in the graph). Nothing in this entry is agreed until its steward approves it.
 
@@ -37,6 +43,7 @@ All roles are candidates from the graph. None is agreed.
   - Pricing steward (`pt:role/pricing-steward`): expected subscription revenue from prices and plans.
   - Membership coordinator (`pt:role/membership-coordinator`): cost of planned hires for the budget.
   - Team purchasing coordinator (`pt:role/team-purchasing-coordinator`): planned outside spend for the budget.
+  - These inputs, with capacity cost and the agreed roadmap as it stands, reach the draft through Revenue and cost forecasting; Operating budget planning requires only the forecast (Finance 6). The graph still names the three roles here.
 - **In the hiring journey, stage 2:** Team finance steward, with the Pricing and budget advisor (Business Support Team, `bss:role/pricing-and-budget-advisor`) through the capability Budget planning advice.
 
 ## How it is done
@@ -57,7 +64,8 @@ Drawn from the triggers of the journeys that use the capability (candidates):
 
 ## Ends when
 
-- The team has agreed the operating budget, or a revised budget, by consensus, and the decision is recorded by the team.
+- The team has agreed the operating budget, or a revised budget, by consensus, and the decision is recorded by the team. Only the budget and any change to it are agreed by consensus; the plans that shape spending (a capacity plan, a revenue expectation, a results report, a work match, a credit or refund within limits) stand on their accountable role's approval, and nothing commits spend until the agreed budget holds it (Finance 7).
+- Team budget & P&L has sent the agreed budget to Accounting & financial reporting (Management Team) as an agreed message, so that the books hold it (Finance 8).
 - In "Hiring a team member": the team knows whether the planned hire fits its operating budget. The check is the team's own: a check, not an approval, and there is no confirmation of the budget by any role, any other team or the Management Team (decision of 5 December 2026). On a result of "fits" the journey moves to the consensus to open, and the opening of, the vacancy within corporate hiring procedures (stage 3). On a result of "does not fit" the journey does not move to stage 3: the vacancy cannot be opened until the hire fits the existing budget (decision of 5 December 2026).
 
 ## Exceptions

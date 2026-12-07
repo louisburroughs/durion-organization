@@ -110,7 +110,7 @@ operations:
     purpose: "Approve a proposed guideline as a standard every product ontology follows, and pass it to publication."
     kind: command
     when_to_use: >-
-      Use it when the Standards steward has read the proposal and the review findings and approves it.
+      Use it to record that the Management Team has approved the guideline by consensus, with the CTO's agreement, after the check against security policies and obligations.
     when_not_to_use: >-
       Never called by an AI agent. It does not mark the guideline Established, which waits for the decision
       to be recorded, and it does not publish the guideline.
@@ -119,6 +119,11 @@ operations:
         from: "mgmt:role/standards-steward"
         personal_data: false
         required: always
+      - fact: "The CTO's agreement"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: always
+        note: "A condition of approval (Shared Operations 1)."
     outputs:
       - fact: "The approved guideline"
         to: "mgmt:subdomain/standards"
@@ -126,8 +131,8 @@ operations:
       - fact: "The guideline decision"
         to: "mgmt:subdomain/governance"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 4, 5, 6]
     errors:
       - "mgmt.not-found.guideline-proposal-not-found"
       - "mgmt.not-ready.guideline-review-not-done"
@@ -143,7 +148,7 @@ operations:
       required: true
       approver_role: "mgmt:role/standards-steward"
       moment: before_effect
-      what_is_approved: "The guideline, as proposed, as a standard every product ontology follows."
+      what_is_approved: "That the Management Team, by consensus with the CTO's agreement, approved the guideline, as proposed, as a standard every product ontology follows."
     open: true
     open_note: "How the decision reaches a Decisions from review table is open (contract open question 2)."
 
@@ -151,7 +156,7 @@ operations:
     purpose: "Leave a proposed guideline Proposed, with the reasons for the Technical Team."
     kind: command
     when_to_use: >-
-      Use it when the Standards steward does not approve the proposed guideline.
+      Use it to record that the Management Team has not approved the proposed guideline.
     when_not_to_use: >-
       Never called by an AI agent. It does not withdraw a guideline already approved, and it does not
       decide a team's exception to an approved guideline.
@@ -164,8 +169,8 @@ operations:
       - fact: "The guideline decision"
         to: "tech:subdomain/ontology-engineering-methods"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [3, 5]
+    preconditions: [1, 2, 3]
+    guarantees: [3, 5, 6]
     errors:
       - "mgmt.declined.guideline-kept-proposed"
       - "mgmt.undecided.guideline-proposal-route"
@@ -187,4 +192,4 @@ events: []
 
 open_questions:
   - "No event is defined: no cross-domain contract carries a product-ontology guideline between Knowledge Engineering and Standards, or a guideline decision from Standards to Governance."
-  - "Whether the Management Team decides by consensus or the Standards steward decides alone is open; the approver role is the graph's candidate owner."
+  - "The Management Team decides by consensus with the CTO's agreement (Shared Operations 1); the approver role is still the graph's candidate owner, which records the decision. Which role records a consensus decision is a role question."

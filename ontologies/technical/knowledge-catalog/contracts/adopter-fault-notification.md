@@ -22,6 +22,9 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
 ---
 
 # Adopter fault notification: capability contract

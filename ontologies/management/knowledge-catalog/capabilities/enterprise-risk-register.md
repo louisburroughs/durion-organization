@@ -5,6 +5,10 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/enterprise-risk-register]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Organizational well-being; Decisions from review, customer data loss report and AI agents' risk)
   - ontologies/management/domain-models/context-map.md (rows into Enterprise risk; All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md
@@ -82,9 +86,9 @@ No catalog rule governs this capability yet. It rests on:
 
 1. The enterprise risk taxonomy: its categories and where it is published. Until it exists no report can be translated.
 2. Risk signals for the portfolio review and for a team failure determination come from the register in the journeys, but no context-map row runs from Enterprise risk to Product portfolio management (team failure determination contract, open question 4). Needs agreement from `mgmt-strategy-governance`.
-3. What a risk report must contain, how often each domain or team reports, and which role in a Product Team reports.
+3. What a risk report must contain beyond what was decided, and which role in a Product Team reports. *Decided 7 December 2026 (steward survey Risk & Compliance 5):* each team pushes one approved report per cycle from its Team Management, saying "no risk" when there is none, carrying its residual key-person dependency and continuity input; consensus follows the team's own rules. What follows a report that does not come is not decided. *Decided (steward survey Risk & Compliance 4):* a Product Team sends a first report of customer data loss as soon as it is known and a final report at the end; a security cause found later passes the case to the security incident journey and Enterprise risk is still told.
 4. What the Enterprise risk officer's review afterwards tests, the limits the AI works within, and what happens to an entry found wrong.
-5. Which reports have an agreed link: the context maps carry delivery risk, AI agent risk and the data loss report (Product Teams), security risk (Business Support), technical risk (Technical Team), aggregate people risk, product and delivery risk and financial exposure. Supplier risk from Procurement, fraud risk from Finance, continuity risk and a Product Team's financial risk are graph or journey links only.
-6. The level of aggregation that keeps a person unidentifiable in people risk.
+5. Which reports have an agreed link: the context maps carry delivery risk, AI agent risk and the data loss report (Product Teams), security risk (Business Support), technical risk (Technical Team), aggregate people risk, product and delivery risk and financial exposure. Supplier risk from Procurement, fraud risk from Finance, continuity risk and a Product Team's financial risk are graph or journey links only. Decided (steward survey Risk & Compliance 5): a row from each team's Team Management, and from the Technical Team's technical risk reporting, carries the team's approved report; the rows are not yet in the context maps.
+6. The level of aggregation that keeps a person unidentifiable in people risk. *Decided in part (steward survey Risk & Compliance 7):* contributing subdomains send trends already aggregated; a group too small to hide a person is merged into a larger one, or withheld with the reason given to Enterprise risk; people risk enters only through the approved report; named health and safety and control-test evidence that law requires stays inside Human Resources. The size below which a group is too small is not set.
 7. Whether a named customer or supplier may appear in a risk entry, and who may read the register.
 8. Whether this capability, not risk appetite reporting, is the Enterprise risk end of the financial exposure and product and delivery risk contracts (those contracts leave it to `mgmt-risk-compliance`; this entry proposes that it is).

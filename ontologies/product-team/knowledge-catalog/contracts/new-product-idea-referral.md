@@ -100,7 +100,7 @@ Edges to capabilities of `pt:journey/new-product-proposal` only.
 ## Open questions
 
 1. *Settled (Product Evolution 7):* an idea from a customer need or a scope review goes straight to New product & ontology proposals. No context-map row inside the domain names that route yet.
-2. *Settled (Product Evolution 7):* the referral ends when the Venture proposer takes the idea up or declines it with reasons. Opportunity assessment's precondition still says "referred" (pass-on to that capability's text).
+2. *Settled (Product Evolution 7):* the referral ends when the Venture proposer takes the idea up or declines it with reasons. Opportunity assessment's precondition now reads "taken up" as well.
 3. Where the line of the existing product's scope falls, and how the scope is stated.
 4. What a referral must contain, and whether it may name the member who made the discovery. *Proposed:* it names no person.
 5. What happens to an innovation within the existing scope, or within another team's product.

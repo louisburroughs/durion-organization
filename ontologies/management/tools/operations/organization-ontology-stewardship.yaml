@@ -154,8 +154,8 @@ operations:
       approver_role: "mgmt:role/governance-rules-steward"
       moment: before_effect
       what_is_approved: "The change to the organization ontology, as drafted."
-    open: true
-    open_note: "Who approves a change, and whether it differs by kind of change, is open (contract open question 1)."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/organization-ontology-stewardship/decline-ontology-change"
     purpose: "Return a drafted change unapproved, with the reasons."

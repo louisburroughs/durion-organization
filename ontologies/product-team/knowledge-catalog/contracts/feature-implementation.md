@@ -21,6 +21,10 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
 ---
 
 # Feature implementation: capability contract

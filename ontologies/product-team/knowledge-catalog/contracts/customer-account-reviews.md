@@ -131,8 +131,8 @@ Not reported: an edge to Account health monitoring at stage 4 (check of the resu
 ## Open questions
 
 1. How often a regular review falls due, and who may request one.
-2. Whether recovery actions for an at-risk account are agreed here or in a recovery capability not yet named (journey gap, *Recovering an at-risk account*, stage 3).
-3. What follows when a customer declines a review or a diagnosis.
+2. Settled (steward survey, Customer Experience 3): recovery actions are agreed here as review follow-ups, and the next review checks their result.
+3. Settled (Customer Experience 3): a declined review, or an accepted risk, is recorded here with its reasons and the team is told.
 4. No context-map row carries what a contract obliges from Sales & customer contracts, or usage and customer analysis from Business analytics, to Customer success & accounts. Needs agreement from `pt-go-to-market`.
 5. Which data may be used to prepare a review, and whether an outcome, cause or signal may name a person. No law is stated (US federal and state law, states not listed; Canada federal and provincial; no source in the RAG).
 6. Whether the Support specialist, who works on the diagnosis at stage 2, needs a graph edge to this capability.

@@ -3,6 +3,7 @@
 # steward: TBD
 # capability: bss:capability/hiring-and-interviewing-training
 # Roles named here are candidate roles from the graph; none is agreed.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5)
 Feature: Hiring and interviewing training and materials
   Teams are trained in how to hire and interview and are given the
   materials they use, so they can run their own hiring.
@@ -30,3 +31,32 @@ Feature: Hiring and interviewing training and materials
     Given hiring and interviewing materials have been released to teams
     When screening guides are prepared for Candidate screening support
     Then the screening guides follow the same practices as the materials
+
+  Scenario: A release is versioned and published by People-practice training & materials
+    Given the people-practice trainer has approved a release of the hiring and interviewing materials
+    When the release is published to teams
+    Then People-practice training & materials publishes it with its version
+    And the service catalog entry for the service does not change
+
+  Scenario: A changed obligation marks the release under revision and revision does not wait
+    Given the current hiring and interviewing materials rest on an employment obligation
+    When Compliance's published obligations register shows that the obligation has changed
+    Then the current release is marked "under revision" and stays available to teams
+    And revision of the materials starts from the register
+    And it does not wait for an explanation from Regulatory & compliance advisory
+
+  Scenario: Teams and screeners are told what changed
+    Given a revised release of the hiring and interviewing materials has been approved
+    When the release is published
+    Then teams and screeners are told what changed
+
+  Scenario: A release is checked against the published privacy requirements at approval
+    Given Privacy & data protection has published privacy requirements that apply to the materials
+    When the people-practice trainer approves a release
+    Then the release has been checked against the published privacy requirements
+
+  Scenario: Revision goes ahead while no privacy requirement is published
+    Given Privacy & data protection has published no privacy requirement that applies to the materials
+    When the materials are to be revised
+    Then the revision goes ahead
+    And the people-practice trainer may ask the Privacy officer when unsure

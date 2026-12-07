@@ -101,12 +101,11 @@ operations:
         to: "bss:role/bss-work-coordinator"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 7]
     errors:
       - "bss.not-ready.own-work-items-not-set-out"
       - "bss.not-ready.team-capacity-not-set-out"
       - "bss.declined.own-work-plan-changes-no-commitment"
-      - "bss.undecided.own-planning-and-matching-order"
       - "bss.undecided.departure-or-absence-notice-to-team"
     permission: "bss:permission/team-work-planning/propose-work-plan"
     callers:
@@ -118,37 +117,43 @@ operations:
       required: true
       approver_role: "bss:role/bss-work-coordinator"
       moment: before_effect
-      what_is_approved: "The drafted or revised work plan, before it replaces the team's current plan."
+      what_is_approved: "That the drafted or revised work plan is the one to put to the team; it replaces the current plan only by the team's consensus (steward survey, Team Management 4)."
     open: true
-    open_note: "The source of work items and demand, and the order of planning and matching, are open (contract open questions 1 and 4)."
+    open_note: "The source of work items and demand is open (contract open question 1). The order of planning and matching is settled (steward survey, Team Management 8)."
 
   - id: "bss:operation/team-work-planning/approve-work-plan"
-    purpose: "Approve a drafted or revised work plan for the team, so that it becomes the team's current plan."
+    purpose: "Record the work plan the team agreed by consensus, so that it becomes the team's current plan."
     kind: command
     when_to_use: >-
-      Use it when a person holding the Business Support work coordinator role confirms a draft or revision
-      for the team.
+      Use it once the team has agreed a draft or revision by consensus; a person holding the Business Support
+      work coordinator role confirms that the record matches what the team agreed.
     when_not_to_use: >-
-      Never called by an AI agent. It allocates no responsibility and changes no TMLU commitment. Where
-      work and commitments diverge, the divergence goes to the review of the member's TMLU.
+      Never called by an AI agent. Never use it to make a plan stand on the work coordinator's word alone,
+      without the team's consensus. It allocates no responsibility, changes no TMLU commitment and changes no
+      operating budget. Where work and commitments diverge, the divergence is only shown; any member may raise
+      a missed commitment in TMLU review.
     inputs:
       - fact: "The proposed plan of the team's work"
         from: "bss:subdomain/project-management"
         personal_data: true
         required: always
         note: ""
+      - fact: "That the team has agreed the draft or revised plan by consensus"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Steward survey, Team Management 4."
     outputs:
       - fact: "Which work the team plans, and which member is planned to do it"
         to: "bss:subdomain/project-management"
         personal_data: true
       - fact: "That planned work and a member's commitments diverge; never the commitments' content"
-        to: "bss:role/bss-tmlu-record-keeper"
+        to: "bss:subdomain/project-management"
         personal_data: true
     preconditions: [2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 6, 7]
     errors:
       - "bss.not-ready.own-work-plan-not-approved"
-      - "bss.undecided.own-work-plan-approval-by-team"
     permission: "bss:permission/team-work-planning/approve-work-plan"
     callers:
       roles:
@@ -159,9 +164,9 @@ operations:
       required: true
       approver_role: "bss:role/bss-work-coordinator"
       moment: before_effect
-      what_is_approved: "That the draft becomes the team's current work plan."
-    open: true
-    open_note: "The graph says the team approves; whether that is a consensus decision or the accountable role's is open (contract open question 2)."
+      what_is_approved: "That the record matches the work plan the team agreed by consensus (steward survey, Team Management 4)."
+    open: false
+    open_note: "Closed by the steward survey, Team Management 4: the team agrees its plan by consensus, and the work coordinator confirms the record."
 
 events: []
 

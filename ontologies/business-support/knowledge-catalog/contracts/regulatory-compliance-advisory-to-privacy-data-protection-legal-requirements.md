@@ -11,12 +11,14 @@ context_map_link:
   carries: legal requirements
   maps: [ontologies/business-support/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/regulatory-compliance-advisory, bss:subdomain/privacy-data-protection]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/capability/legal-obligation-tracking, bss:catalog/specification/legal-obligation-tracking, bss:catalog/contract/privacy-requirements-publication, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/legal-advice-from-third-party-expert-service]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/capability/legal-obligation-tracking, bss:catalog/specification/legal-obligation-tracking, bss:catalog/contract/privacy-requirements-publication, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)"]
 ---
 
 # Regulatory & compliance advisory to Privacy & data protection, legal requirements: cross-domain contract
 
 Promises Privacy & data protection the legal requirements of privacy law that bind Durion, each with its jurisdiction, so that privacy requirements can be set from them there. This contract states no law.
+
+**States an old position.** The steward survey decided on 7 December 2026 (Legal 14) that Compliance's obligations register is the single source: Regulatory & compliance advisory passes changes to Compliance, and Privacy & data protection reads the register. Whether this contract and its context-map row ("legal requirements") are retired, or kept for explanation on request only (Legal 6), is for the context-map cartographer and `bss-data-management-security`; until then nothing is handed over under it that does not also go to Compliance.
 
 ## Context-map link realized
 
