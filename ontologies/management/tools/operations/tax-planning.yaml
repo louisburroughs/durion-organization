@@ -99,7 +99,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether and how an outside adviser is engaged, and how employees' places arrive, are open (contract open questions 2, 3 and 5)."
+    open_note: "The adviser is the one outside tax firm (Finance & Investor Relations 11). How it is engaged, and how employees' places arrive, are open (contract open questions 2, 3 and 5)."
 
   - id: "mgmt:operation/tax-planning/record-adviser-advice"
     purpose: "Record the advice the outside adviser hands back on a tax position."
