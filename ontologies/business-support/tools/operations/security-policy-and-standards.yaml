@@ -86,10 +86,9 @@ operations:
         to: "bss:subdomain/security-policy-risk"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2]
+    guarantees: [2, 5]
     errors:
       - "bss.declined.security-policy-draft-not-accepted"
-      - "bss.undecided.security-policy-sign-off"
     permission: "bss:permission/security-policy-and-standards/approve-security-policy"
     callers:
       roles:
@@ -100,9 +99,9 @@ operations:
       required: true
       approver_role: "bss:role/security-risk-architect"
       moment: before_effect
-      what_is_approved: "The policy every team must accept."
-    open: true
-    open_note: "Which role signs off a policy is not decided; the Security risk architect is the graph's candidate owner (contract open question 3)."
+      what_is_approved: "The policy every team must accept; it binds on publication."
+    open: false
+    open_note: "Decided (Data Management & Security 10): the Security risk architect role signs a policy off, and it binds on publication."
 
   - id: "bss:operation/security-policy-and-standards/publish-security-policy"
     purpose: "Publish an approved security policy, or its revision, once for every team."
@@ -257,7 +256,7 @@ events:
 
 open_questions:
   - "No context-map row carries security policies to the Management Team (contract open question 2), so no event reaches Workplace technology & support for data removal before disposal."
-  - "Which role signs off a policy is not decided (contract open question 3); the approver is the graph's candidate owner."
+  - "The Security risk architect signs a policy off and it binds on publication (Data Management & Security 10)."
   - "How affected teams are consulted is not described (contract open question 4); no consultation operation is designed."
-  - "Whether interim exceptions exist is open (contract open question 6); no exception operation is designed."
+  - "Exceptions sit in Security policy & risk (Data Management & Security 11), but the risk appetite and which policies allow them are not set (contract open question 6); no exception operation is designed here until they are."
   - "No policy on removing company data from equipment is in the repository (contract open question 7)."

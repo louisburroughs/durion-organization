@@ -9,9 +9,10 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason, roles and relations of
 #          the capability; tech:journey/profit-share-allocation-cycle),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/profit-share-bonus-payout, stage 2),
-#          ontologies/management/domain-models/domain-map.md (Payroll & benefits; Decisions from review on profit sharing)
+#          ontologies/management/domain-models/domain-map.md (Payroll & benefits; Decisions from review on profit sharing),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2 and 3)
 # Not specified because undecided: the basis for allocating among members; whether part of the share may go to
-# something other than the members; what follows when the team cannot reach consensus; how a personal stake that
+# something other than the members; how a personal stake that
 # every member has is handled; whom the allocation covers when membership changed within the period; whether the
 # allocation must add up to the calculated share; how the agreed allocation reaches Payroll & benefits.
 # See Open questions in capabilities/profit-share-allocation.md.
@@ -32,6 +33,13 @@ Feature: Profit-share allocation
     Then nothing stands as the team's allocation
     And nothing is passed on to be paid
     And no vote or tie-breaker settles the allocation
+
+  Scenario: An allocation the team cannot agree goes to facilitation, then Governance, and returns to the team
+    Given the team's members cannot reach consensus on the allocation
+    When the matter is taken further
+    Then it goes to Business Support's consensus facilitation, then to Governance
+    And the outcome returns the matter to the team, which must then agree the allocation itself
+    And nothing is passed on to be paid on the outcome of the escalation alone
 
   Scenario: The team allocates the share it is given and does not set it
     Given the team's share has been calculated under the Management Team's profit participation rules

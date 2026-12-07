@@ -4,7 +4,8 @@
 # capability: mgmt:capability/new-hire-intake
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition),
 #          ontologies/management/domain-models/context-map.md (Product Teams and Talent acquisition;
-#          Talent acquisition and Talent retention, new-hire handover)
+#          Talent acquisition and Talent retention, new-hire handover),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6, 8)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: a selection that does not fit the procedures, the budget or the
 # published rate; a selected person who withdraws; eligibility and identity checks; where the offer falls
@@ -62,3 +63,48 @@ Feature: New-hire intake
     And every published condition that can be tested before the employment agreement is met
     When the hire is put forward for approval at intake
     Then the hire is approved on condition that employment eligibility is verified
+
+  Scenario: Intake waits until the conditions of employment are published
+    Given a team hands over the person it has selected
+    And the conditions of employment are not published
+    When intake is to start
+    Then intake does not start
+
+  Scenario: The joiner signal goes when the employment agreement is signed
+    Given a selected hire has been approved
+    When the employment agreement is signed
+    Then the joiner signal is given
+    And access follows by rule
+
+  Scenario: The team receives the new hire on the first day, after eligibility is verified
+    Given a new hire's employment agreement is signed
+    And employment eligibility has been verified
+    When the first day comes
+    Then the person is handed to the team as an employee
+    And benefits enrolment may still be finishing
+    And company devices are not a condition of the hand-over
+
+  Scenario: No new hire is handed to the team before eligibility is verified
+    Given a new hire's employment agreement is signed
+    And employment eligibility has not been verified
+    When the first day comes
+    Then the person is not handed to the team as an employee
+
+  Scenario Outline: Every team's selected hire reaches intake by the same route
+    Given the <team> has selected a person by consensus
+    When the selected hire is passed on
+    Then it reaches new-hire intake directly
+    And nobody approves the selection between the team and intake
+
+    Examples:
+      | team                  |
+      | Product Team          |
+      | Business Support Team |
+      | Technical Team        |
+      | Management Team       |
+
+  Scenario: A hire for a CEO or CTO founder role is not taken in through a team's hiring
+    Given a hire is for the CEO or CTO founder role
+    When the hire is to be made
+    Then the board handles it
+    And any other C-suite role, once the board has set it, is filled through the Management Team's own hiring and reaches intake like any member

@@ -24,6 +24,10 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
 ---
 
 # TMLU review: capability contract
@@ -39,7 +43,7 @@ Promises a member and the team that the member's TMLU is reviewed by people agai
 | That a member's leaving has been raised | That members have raised that the member should leave the team, recorded before the review; never the reasons | Membership & hiring (`pt:capability/member-removal-from-team`, output "The raised removal, recorded"; steward survey, Management 12), same domain | yes | when the review is held for a removal |
 | The responsibilities the member now holds | Which responsibilities the member has agreed to take | Responsibilities & TMLUs (`pt:capability/responsibility-allocation`) | yes; the team's own record | when responsibilities have changed |
 | Evidence of delivered work against the commitments | What has been delivered, set against the member's commitments | Project management (context map, "who does what"; `pt:journey/tmlu-review`, stage 1, Progress tracking), same domain | yes | Open: no source says a review cannot be held without it |
-| A comparison prepared with the help of AI | Commitments compared with delivered work, for the people who review | Open: what an AI agent may read is not decided (open question 6) | yes | Open |
+| A comparison prepared with the help of AI | Commitments compared with delivered work, for the people who review | Open: what an AI agent may read is not decided (open question 6). Never for a review held on a raised removal (steward survey, Management 12) | yes | Open; never on a removal |
 | The review conversation | That the member and the team have held the review, and what they found | The member concerned and the members who take part. Who takes part is Open (open question 2) | yes; held in the team's own TMLU records | always, for a result |
 | The team's request for facilitation or coaching | That the team asks Business Support to facilitate a review, or for coaching | The team (TMLU steward) | no content of a TMLU; that a named member's review is open is personal data | when the team wants it |
 
@@ -47,8 +51,9 @@ Promises a member and the team that the member's TMLU is reviewed by people agai
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
+| That resolution was tried | That a review was held, or skipped with a recorded reason because the member has no TMLU, or that an open review closed as overtaken by a raised removal; never what was said | Membership & hiring (`pt:capability/member-removal-from-team`, precondition 3); Consensus decisions & escalation (`pt:capability/deadlock-escalation`) before an unfulfilled commitment is escalated (steward survey, Management 10 and 12) | yes |
 | The result of the review | That the member's TMLU is confirmed, or that a revision is needed, with what the people in the review found | Responsibilities & TMLUs only (the team's own TMLU records; TMLU steward). Whether it is part of the TMLU record is Open (open question 7) | yes; never leaves the team's own records |
-| That a revision is needed | A fact about the review, for the revising of the commitments | Responsibilities & TMLUs (TMLU negotiation); Consensus decisions & escalation where the team agrees revisions (context map, "commitments & gaps"; `pt:journey/tmlu-review`, stage 4). The route is Open (open question 3) | yes |
+| That a revision is needed | A fact about the review, for the revising of the commitments | Responsibilities & TMLUs (TMLU negotiation), then Consensus decisions & escalation for the team's agreement with the member as a decider (context map, "commitments & gaps"; `pt:journey/tmlu-review`, stage 4; steward survey, Management 8) | yes |
 | A fact about the review | That the member's TMLU has been reviewed and which result it had; never the content of the TMLU or what was said | Roles of the team that need it (Membership coordinator, Consensus facilitator, Work coordinator) | yes |
 | The request for facilitation of a review | That the team asks for facilitation of a TMLU review | TMLU facilitation, Business Support Team (both context maps, "TMLU negotiation & reviews") | Open: what the facilitator is told about the member |
 | The request for coaching | That the team or a member asks for coaching | Team & individual coaching, Business Support Team (both context maps, "coaching") | Open |
@@ -68,6 +73,9 @@ Promises a member and the team that the member's TMLU is reviewed by people agai
 5. A review removes nobody from the team and ends nobody's employment: its result is about the TMLU only ("A review held when a member's leaving is raised removes nobody"; `pt:catalog/contract/member-removal-from-team`, guarantees 1 and 2; `mgmt:catalog/invariant/only-management-ends-employment`).
 6. Where Business Support's TMLU facilitator supports a review, Business Support holds no TMLU record and no record of the review, and the review is still the member's and the team's (`bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`). No scenario.
 7. The review changes no allocation of responsibilities, no bonus structure and no pay (capability entry; those sit in Responsibility allocation, Profit participation allocation and the Management Team). No scenario.
+8. A review, or a direct renegotiation, is the team's own step that must come before it decides a removal or escalates an unfulfilled commitment; Business Support's coaching stays offered and is never a condition ("A review is held before a removal is decided or a commitment escalated"; steward survey, Management 10).
+9. When a removal is raised, it is recorded first and is the occasion of the review; a member with no TMLU skips the review with a recorded reason; a review already open closes as overtaken; no AI agent prepares the comparison on this occasion ("A review on a raised removal"; the member removal specification, "A member with no TMLU skips the review with a recorded reason"; steward survey, Management 12).
+10. A revision the review finds needed follows the route of a first TMLU: negotiated by the member and the team, agreed by the team's consensus with the member as a decider, then recorded; a member who disagrees follows the consensus-failure route (steward survey, Management 8).
 
 ## Error behaviour
 
@@ -76,18 +84,20 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A review is asked for a person who is not a member of the team | `pt.not-found.tmlu-review-person-not-a-team-member` | No review is opened (precondition 1) | Check which person and which team are meant |
-| A review is asked for and the team keeps no TMLU record for that member | `pt.not-found.tmlu-record-not-found` (exists) | No review is opened | A member with no agreed TMLU has none to review: the first TMLU is negotiated and recorded first |
+| A review is asked for and the team keeps no TMLU record for that member | `pt.not-found.tmlu-record-not-found` (exists) | No review is opened | A member with no agreed TMLU has none to review: the first TMLU is negotiated and recorded first. On a raised removal, the review is skipped with a recorded reason instead (guarantee 9) |
 | A review, or its result, is looked for and none is recorded for the member | `pt.not-found.tmlu-review-not-found` | Nothing changes | Check whether a review has been opened |
 | Gathered evidence is to stand, or to be recorded or read, as the result of a review, and no review conversation has been held between people | `pt.not-ready.tmlu-review-not-held` | There is no result; the current TMLU stands (guarantee 2) | Hold the review conversation |
 | A scheduled review is to be found due and no review interval is recorded | `pt.undecided.tmlu-review-interval-not-set` | Open; no review is opened as a scheduled one | Stop and raise the open question (open question 2). A review that is asked for, or follows a change of responsibilities, does not depend on it |
 | The content of the TMLU or of the review is asked for outside the team's own TMLU records | `pt.not-permitted.tmlu-content-stays-in-team` (exists) | Nothing of the content is given (guarantee 4) | Ask for a fact about the review only |
 | A member's TMLU is to be read by an AI agent to prepare a comparison, or by another member, and no rule says who may see it | `pt.undecided.tmlu-record-access-within-the-team` (exists) | Open; nothing is read | Stop and raise the open question (open question 6) |
-| The review is to revise the TMLU itself, or its result is to be recorded as the member's TMLU, and no rule says how a revision is negotiated and agreed | `pt.undecided.tmlu-revision-route-not-defined` | The current TMLU stands (guarantee 3) | Stop and raise the open question (open question 3). In `pt:journey/tmlu-review` the revision is agreed by consensus and then recorded |
-| It matters who takes part in a review, who may ask for one or how its result is reached; or the member disagrees with the result | `pt.undecided.tmlu-review-conduct-not-defined` | Open; a recorded result stands as recorded | Stop and raise the open question (open questions 2 and 4); the members may ask for conflict coaching and advice |
+| The review is to revise the TMLU itself, or its result is to be recorded as the member's TMLU without the team's consensus | `pt.not-ready.no-consensus-decision-to-record` (exists) | The current TMLU stands (guarantee 3) | Take the revision through TMLU negotiation and the team's consensus with the member as a decider (guarantee 10; steward survey, Management 8) |
+| It matters who takes part in a review, who may ask for one or how its result is reached | `pt.undecided.tmlu-review-conduct-not-defined` | Open; a recorded result stands as recorded | Stop and raise the open question (open question 2); the members may ask for conflict coaching and advice |
+| An AI agent is to prepare the comparison for a review held on a raised removal | `pt.declined.outside-tmlu-review` | Nothing is prepared by an AI agent (guarantee 9) | The people in the review compare the commitments themselves (steward survey, Management 12) |
 | It matters what the TMLU procedures require of a review | `pt.undecided.tmlu-procedures-undefined` (exists) | Open | Stop and raise the open question (open question 2) |
 | The review is asked to remove a member, to end or settle employment, or to change the allocation of responsibilities, the bonus structure or pay | `pt.declined.outside-tmlu-review` | None of these changes (guarantees 5 and 7) | Member removal from team and the team's consensus for a removal; the Management Team for employment; Responsibility allocation for responsibilities |
-| It matters whether a review must be held, or resolution attempted, before a removal | `pt.undecided.resolution-before-removal` (exists) | Open | Stop and raise the open question (open question 1) |
-| A member has a personal stake in another member's review, or it matters whether the reviewed member takes part in a decision on their own TMLU | `pt.undecided.personal-stake-in-decision` (exists) | Open | Stop and raise the open question (open question 5); see Conflict of interest handling |
+| A member has a personal stake in another member's review | — | The member declares it and stands aside (steward survey, Management other 18) | See Conflict of interest handling |
+
+The earlier rows for `pt.undecided.tmlu-revision-route-not-defined` (steward survey, Management 8), `pt.undecided.resolution-before-removal` (Management 10) and `pt.undecided.personal-stake-in-decision` (Management other 18; the reviewed member is a decider on their own TMLU, Management 8) were removed on 7 December 2026.
 
 Facilitation or coaching that is not asked for, or not available, is not an error: the review is the member's and the team's.
 
@@ -107,7 +117,8 @@ Edges to capabilities of `pt:journey/member-removal` only. Proposed; not in a gr
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/tmlu-review` | precedes | `pt:capability/member-removal-from-team` | Stage 1 before stage 2. Mere order: that contract's input "That resolution was attempted" is Open, and whether resolution must be attempted before a removal is the journey's gap (open question 1), so not `requires` |
+| `pt:capability/member-removal-from-team` | requires | `pt:capability/tmlu-review` | Guarantee 8: a review, or a direct renegotiation, is a condition before a removal is decided (steward survey, Management 10). Replaces the graph's `precedes` edge; not in the graph yet |
+| `pt:capability/member-removal-from-team` | triggers | `pt:capability/tmlu-review` | Guarantee 9: the recorded raising of a removal is the occasion of the review (steward survey, Management 12). Not in the graph yet |
 | `pt:capability/tmlu-review` | parallel_with | `bss:capability/team-coaching` | Same stage: "with coaching and advice where asked"; both context maps, "coaching". Neither produces a precondition of the other |
 | `pt:capability/tmlu-review` | parallel_with | `bss:capability/disagreement-mediation` | Same stage, where the members ask for conflict coaching and advice. Neither produces a precondition of the other |
 
@@ -124,11 +135,11 @@ No edge to `pt:capability/consensus-decision-making` or `pt:capability/conflict-
 
 ## Open questions
 
-1. Whether a review must be held, or resolution attempted, before a removal (gap on `pt:journey/member-removal`, stage 1).
+1. Settled; no longer open: a review or a direct renegotiation is a condition before a removal or the escalation of an unfulfilled commitment; on a removal it comes after the removal is raised and recorded (guarantees 8 and 9; steward survey, Management 10 and 12).
 2. What the TMLU procedures (Governance) require: the interval of a scheduled review, who takes part, who may ask for one, how a result is reached. No catalog entry holds them and no context-map row brings them to the team.
-3. How a revision becomes the member's TMLU: negotiated (TMLU negotiation), agreed by consensus (`pt:journey/tmlu-review`, stage 4) or by the colleagues affected; three journeys that use the review have no agreement stage.
-4. What follows when the member disagrees with the result, or the review shows commitments not met.
-5. Whether the reviewed member takes part in a decision on their own TMLU, and how a personal stake in another member's review is handled.
+3. Settled; no longer open: a revision is negotiated, agreed by the team's consensus with the member as a decider, and then recorded (guarantee 10; steward survey, Management 8). Still open: three journeys that use the review have no agreement stage (listed for the graph).
+4. What follows when the review shows commitments not met. Settled in part: a member who disagrees with a revision follows the consensus-failure route (guarantee 10), and an unfulfilled commitment may be escalated only after a review or direct renegotiation (guarantee 8).
+5. Settled; no longer open: the reviewed member is a decider on their own TMLU (Management 8), and a member with a personal stake in another member's review declares it and stands aside (Management other 18).
 6. What an AI agent may read to prepare a comparison, and who in the team may see the content of a member's TMLU (`pt:catalog/contract/tmlu-record-keeping`, open question 3).
 7. Where the result of a review is kept and for how long.
 8. What, if anything, a review passes to Profit share and bonus allocation (`pt:journey/tmlu-review`, "Leads to"). No output is written for it.

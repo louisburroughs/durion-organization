@@ -55,7 +55,6 @@ operations:
     preconditions: [1]
     guarantees: [1, 3, 6]
     errors:
-      - "mgmt.undecided.shared-vendor-exit-decision"
       - "mgmt.undecided.mandatory-change-team-scope"
       - "mgmt.undecided.fixed-date-choice-and-change"
       - "mgmt.not-permitted.product-work-outside-product-team"
@@ -68,15 +67,15 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The output is only prepared until a person declares it. How a fixed date is chosen, whether the exit must be decided first and whether teams other than the Product Teams are bound are open (contract open questions 3 and 6; entry open question 7)."
+    open_note: "The output is only prepared until the Management Team declares it. The exit is decided first (Shared Operations 5). How a fixed date is chosen and whether teams other than the Product Teams are bound are open (contract open question 3; entry open question 7)."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/publish-mandatory-change"
     purpose: "Declare a prepared change mandatory and publish it, with its fixed date, to every Product Team."
     kind: command
     when_to_use: >-
-      Use it when the person who declares has decided that a prepared change is mandatory and its
-      fixed date is stated.
-    when_not_to_use: "Never called by an AI agent: declaring a change mandatory overrides team autonomy and needs a person's decision. It approves no team's plan and passes no method or tooling on an assumed link."
+      Use it when the Management Team has declared a prepared change mandatory by consensus, on a recorded
+      forcing decision, and its fixed date is stated.
+    when_not_to_use: "Never called by an AI agent: declaring a change mandatory overrides team autonomy and is the Management Team's consensus decision. It approves no team's plan and passes no method or tooling on an assumed link."
     inputs:
       - fact: "The declared mandatory change and its fixed date"
         from: "mgmt:subdomain/shared-services-management"
@@ -87,12 +86,14 @@ operations:
       - fact: "The declared mandatory change and its fixed date"
         to: "pt:subdomain/project-management"
         personal_data: false
+      - fact: "The start of the Technical Team's method"
+        to: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 7]
     errors:
       - "mgmt.not-ready.mandatory-change-fixed-date-not-set"
       - "mgmt.not-ready.mandatory-change-not-declared"
-      - "mgmt.undecided.mandatory-change-declaration-authority"
       - "mgmt.undecided.mandatory-change-method-and-tooling-route"
       - "mgmt.undecided.mandatory-change-team-scope"
     permission: "mgmt:permission/mandatory-cross-team-change-coordination/publish-mandatory-change"
@@ -102,7 +103,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who declares a change mandatory is not decided (consensus or the CEO or the CTO; contract open question 1); the caller listed is the capability's candidate owner, not the declaring authority."
+    open_note: "The Management Team declares by consensus on a recorded decision (Shared Operations 4); the caller listed is the capability's candidate owner, who records the declaration. No context-map row yet carries the start of the method to the Technical Team (contract open question 4)."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/record-team-progress"
     purpose: "Record a Product Team's reported progress toward the fixed date of a declared change."
@@ -142,7 +143,7 @@ operations:
     when_to_use: >-
       Use it to follow a declared change to its fixed date, or to learn at the date which teams are
       late so that what follows can be raised.
-    when_not_to_use: "It changes nothing and decides nothing about a late team: what follows a missed date is not decided. It shows only what the teams have reported."
+    when_not_to_use: "It changes nothing and decides nothing about a late team: for a change forced by a standard the team asks Standards for an exception (Shared Operations 3); for a vendor's exit what follows is not decided. It shows only what the teams have reported."
     inputs:
       - fact: "The declared mandatory change and its fixed date"
         from: "mgmt:subdomain/shared-services-management"
@@ -156,7 +157,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [4]
-    guarantees: [5]
+    guarantees: [5, 8]
     errors:
       - "mgmt.not-found.mandatory-change-not-found"
       - "mgmt.not-ready.mandatory-change-not-declared"
@@ -185,7 +186,7 @@ events:
     operation: "mgmt:operation/mandatory-cross-team-change-coordination/publish-mandatory-change"
 
 open_questions:
-  - "Who declares a change mandatory is not decided; publish-mandatory-change is a person's act, with the candidate owner as caller until the authority is set."
+  - "The Management Team declares by consensus (Shared Operations 4); publish-mandatory-change records that declaration, with the candidate owner as caller."
   - "A team's progress is an input fact over the cross-domain contract, recorded here; the Product Team is not approved or declined as a reporter."
   - "No operation handles a missed fixed date, an exception or a moved date: none is recorded."
   - "No event carries the change to the Technical Team or the late teams to Standards or Enterprise risk: no context-map row exists for either."

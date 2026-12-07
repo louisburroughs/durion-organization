@@ -8,7 +8,8 @@
 #          passed on for the employment side"), ontologies/technical/domain-models/journey-map.md
 #          (member-resignation; membership-adjustment-after-transfer),
 #          ontologies/management/domain-models/journey-map.md (employee-transfer-between-teams, stages 1 to 5),
-#          ontologies/technical/knowledge-graph/graph.yaml (relations and contributing roles of the capability)
+#          ontologies/technical/knowledge-graph/graph.yaml (relations and contributing roles of the capability),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
 # rules: mgmt:catalog/invariant/only-management-ends-employment,
 #        tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
 # Not covered, because undecided: a withdrawn resignation; a departure other than by resignation or selection;
@@ -32,10 +33,18 @@ Feature: Membership change handling
   Scenario: A member selected by another team leaves the Technical Team's membership
     Given a Technical Team member was made available for selection
     And a Product Team or the Business Support Team has selected the member
+    And the hand-over for the move has been made
     When the Membership coordinator adjusts the team's membership for the move
     Then the member is no longer a member of the Technical Team
     And the TMLU steward is told that the member is leaving, so that the member's responsibilities can be reallocated
     And the member's role, pay, employment record and access are changed by nothing the team does
+
+  Scenario: The membership is not adjusted before the hand-over is made
+    Given another team has selected a Technical Team member
+    And the hand-over for the move has not been made, or has stopped
+    When the team's membership is to be adjusted for the move
+    Then the membership is unchanged
+    And the member remains a member of the Technical Team
 
   Scenario: The membership does not change for a member who is only available for selection
     Given a Technical Team member is available for selection

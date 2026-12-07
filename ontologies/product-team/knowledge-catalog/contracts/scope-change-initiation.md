@@ -19,6 +19,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
 ---
 
 # Scope change initiation: capability contract
@@ -48,7 +50,7 @@ Promises a Product Team, and Domain modeling & context mapping in particular, th
 2. A domain model exists to compare the candidate with (graph mode reason; spec scenario "A confirmed scope change starts with the model"). How it reaches this capability is Open (open question 3).
 3. Before a scope change is handed on: the Roadmap steward has confirmed the flag (graph mode reason; scenarios "A confirmed scope change starts with the model" and "A flag alone starts nothing").
 
-Whether the team's consensus is also needed before a scope change starts is Open (open question 2).
+The team's consensus is not needed before a scope change starts: the Roadmap steward starts it alone, and the team's consensus is needed to agree the scope change (journey stage 5) (decisions from the steward survey, Product Evolution 1).
 
 ## Guarantees
 
@@ -57,6 +59,8 @@ Whether the team's consensus is also needed before a scope change starts is Open
 3. A declined flag does not stand, and nothing is handed on for it (scenario "A declined flag does not stand").
 4. A scope change is not placed in the roadmap as an improvement by this capability (scenario "A confirmed scope change starts with the model"; `pt:catalog/contract/roadmap-prioritization`, guarantee 4).
 5. Starting a scope change leaves the agreed roadmap unchanged, makes no team decision on the scope change and neither replaces nor changes the product mandate (scenario "Starting a scope change decides nothing"; `pt:catalog/invariant/consensus-not-voting`; `mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team`, point 3).
+6. The Roadmap steward's confirmation is enough to start a scope change; nothing waits for the team's consensus until the scope change is to be agreed (scenario "The Roadmap steward starts a scope change without waiting for consensus"; Product Evolution 1).
+7. A confirmed scope change may be traced for its impact while it is still a proposal, to inform the team's decision; starting it records no version of meaning and puts nothing in force, since the version is recorded at approval and the meaning is in force from release (Product Evolution 16).
 
 It promises nothing about where the existing scope ends, whether a change amounts to replacing the product mandate (journey stage 3, a recorded gap), what becomes of a declined candidate, or whether a handed-on scope change can be withdrawn (open questions 1, 4 and 5).
 
@@ -104,7 +108,7 @@ Not reported: edges to stages 3 to 6 (not adjacent; no contract shows them using
 
 For the steward:
 
-2. **Whether the Roadmap steward's confirmation is enough to start a scope change, or the team's consensus is needed first.** The mode reason names "a role holder"; the context map says "The roadmap and proposals are collective decisions"; the journey takes the team's decision at stage 5. The answer changes precondition 3, scenario "A confirmed scope change starts with the model", and possibly the journey's stages.
+2. *Settled (Product Evolution 1):* the Roadmap steward's confirmation is enough to start a scope change; the team's consensus is needed to agree it (journey stage 5). The journey's stages stand.
 
 Parked:
 

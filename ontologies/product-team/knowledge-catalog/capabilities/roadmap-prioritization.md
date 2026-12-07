@@ -78,7 +78,8 @@ Drawn from the triggers and stages of the journeys that use the capability (cand
 - **An improvement goes beyond the product's existing scope.** It is not ordered here as an improvement: recognising and starting a scope change is a separate capability in the same subdomain (`pt:capability/scope-change-initiation`). Where the line falls is not defined (open question 3).
 - **No strategic themes have been set.** The team carries on with its own roadmap; nothing waits on that link (Management Team's cross-domain contract, error row for `mgmt.not-found.themes-and-goals-not-set`).
 - **Themes change while the roadmap rests on them.** Open in the Management Team's contract (`mgmt.undecided.themes-changed-while-relied-on`); the roadmap stays the team's.
-- **A change the team did not choose, or a blocking constraint.** The journeys "Taking an imposed change into the roadmap" and "Finding a compliant path for a blocked roadmap item" re-open the prioritization; they are not examined in this draft.
+- **A change the team did not choose (a mandatory cross-team change, a retired standard, an ending AI model).** Product engineering assesses it, and its report is a required input here; nothing is ordered for the change without it. A declared mandatory change then goes to Mandatory change planning, and any other to Roadmap item handoff with any binding date; an exception is sought only for an approved standard (decisions from the steward survey, Product Evolution 3). Which Product engineering capability makes the assessment is not named.
+- **A blocking constraint.** The journey "Finding a compliant path for a blocked roadmap item" re-opens the prioritization; it is not examined in this draft.
 
 ## Rules it depends on
 

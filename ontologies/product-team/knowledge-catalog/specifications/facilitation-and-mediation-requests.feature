@@ -10,8 +10,10 @@
 #          as a neutral go-between (a mediator) inside a team?");
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
 #          pt:catalog/contract/consensus-decision-making (guarantee 8); bss:catalog/contract/consensus-facilitation
-# Not specified because undecided: whether a request needs the team's agreement or one member may ask alone; by which
-#          route the request reaches Business Support; what the request says about the matter and the members; what
+# Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management 11): every
+#          request for help in a disagreement goes through this capability, which gains a check of remaining steps; the
+#          Consensus facilitator may also offer it after a failed facilitation; any member may ask alone.
+# Not specified because undecided: by which context-map link the request reaches Business Support; what the request says about the matter and the members; what
 #          happens when a request is withdrawn or changed; whether a matter that is not a hiring decision must go to
 #          facilitation before escalation. See Open questions in capabilities/facilitation-and-mediation-requests.md.
 Feature: Facilitation, coaching and advice requests
@@ -48,3 +50,17 @@ Feature: Facilitation, coaching and advice requests
     When the team does not ask Business Support for help
     Then the team's own decision-making goes on
     And no approval from Business Support is needed for the team to decide
+
+  # Steward survey, Management 11 (7 December 2026).
+  Scenario: Any member may ask for help alone
+    Given members of the team have not settled a disagreement on their own
+    When one member asks for conflict coaching and advice without the team's agreement
+    Then the request is made of Business Support through Facilitation, coaching and advice requests
+    And the members stay the ones who settle the disagreement
+
+  # Steward survey, Management 11 (7 December 2026).
+  Scenario: A check of remaining steps is asked for through the same route
+    Given Business Support's consensus facilitation has been tried and the team has still not reached consensus
+    When the Consensus facilitator offers a check of the steps that remain before escalation, or a member asks for one
+    Then the check is asked of Business Support through Facilitation, coaching and advice requests
+    And the team still decides whether to escalate

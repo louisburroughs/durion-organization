@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)
 ---
 
 # Customer environment closure: capability contract
@@ -63,7 +64,7 @@ Promises Customer success & accounts that, on its call, a departing customer's e
 2. Nothing is closed, returned or deleted before the Delivery engineer has approved the closure; a prepared closure changes nothing and a declined one does not stand ("Nothing is closed, returned or deleted until the Delivery engineer has approved the closure").
 3. Data a legal hold or the retention schedule keeps is kept, and the closure is not confirmed as having deleted it ("Customer data under a legal hold or kept by the retention schedule is not deleted").
 4. No closure is prepared without a closure call; it ends no subscription, stops no billing and deals with the customer on nothing but the return of its data ("No environment is closed without a call from Customer success"; off-boarding rule, statement 2).
-5. In a retirement each customer's closure is carried out and confirmed in the same way, and the product itself is not switched off here; it decides no retirement ("In a retirement each customer's environment is closed and the product is not switched off here").
+5. In a retirement each customer's closure is carried out and confirmed in the same way, and the product itself is not switched off here; it decides no retirement ("In a retirement each customer's environment is closed and the product is not switched off here"). Each closure's confirmation, or its record as an exception, is what the product's switch-off waits for (Product Development 12; `pt:catalog/contract/production-infrastructure-operation`, precondition 4).
 
 It promises nothing about what is returned, in what form or by when, how deletion reaches backups, or what evidence of deletion is kept (open questions 3 and 4).
 
@@ -106,7 +107,7 @@ Edges within `pt:journey/product-retirement` only. Report only; proposed, not in
 | `pt:capability/customer-environment-closure` | requires | `pt:capability/customer-off-boarding` | Precondition 1 holds only because off-boarding, with its approved case, called for the closure (both stage 4). Open for a retirement (open question 2) |
 | `pt:capability/customer-environment-closure` | requires | `bss:capability/subscription-end-data-handling` | Precondition 2 holds only because that capability supplied the data rules (stage 4) |
 | `bss:capability/contract-ending-and-transfer-support` | precedes | `pt:capability/customer-environment-closure` | Stage 3 before stage 4. Mere order |
-| `pt:capability/customer-environment-closure` | precedes | `pt:capability/production-infrastructure-operation` | Stage 4 before stage 7: customers' environments are closed before the product is switched off. Mere order |
+| `pt:capability/customer-environment-closure` | precedes | `pt:capability/production-infrastructure-operation` | Stage 4 before stage 7: customers' environments are closed before the product is switched off. No longer mere order: the switch-off requires every closure confirmed or recorded as an exception (Product Development 12); proposed to become `requires` from Production infrastructure operation, not yet in the graph |
 
 Not reported: an edge with `bss:capability/records-disposal` (stage 6). It is on stage 5 of `pt:journey/customer-environment-closure` beside this capability, and how the two divide deletion is open (open question 3). Nor a `requires` on `mgmt:capability/product-succession-and-retirement` (precondition 4): that capability's decision reaches this one only through Product retirement execution.
 

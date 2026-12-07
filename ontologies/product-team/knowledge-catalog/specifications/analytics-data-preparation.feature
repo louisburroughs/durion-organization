@@ -5,7 +5,8 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          bss:catalog/policy/marketing-and-analytics-methods-and-training-only,
 #          bss:catalog/contract/analytics-method-library (guarantees 1 and 3),
-#          ontologies/product-team/domain-models/journey-map.md (analysis request; commercial results reporting)
+#          ontologies/product-team/domain-models/journey-map.md (analysis request; commercial results reporting),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
 # Not covered, because undecided: which customer data may be prepared; billing and revenue data from
 # central billing; reporting a data quality problem; data from the team's other domains.
 # See Open questions in capabilities/analytics-data-preparation.md.
@@ -28,6 +29,17 @@ Feature: Analytics data preparation
     When the team uses the method to prepare its data
     Then the team needs no approval to use it
     And Business Support prepares none of the team's data
+
+  Scenario: Prepared data records the method and version used
+    Given the Business analyst has framed an analysis question
+    When the data it needs is prepared
+    Then the prepared data states the analytics method and the version used
+
+  Scenario: Preparation in progress on a retired method may finish, marked
+    Given data is being prepared with a published analytics method
+    When the team receives notice that the method is retired
+    Then the preparation in progress may finish
+    And the prepared data is marked as done with a retired method
 
   Scenario: Prepared data is not a finding
     Given data has been prepared for an analysis question

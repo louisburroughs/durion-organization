@@ -71,7 +71,8 @@ operations:
     when_not_to_use: >-
       Never called by an AI agent, never without the member taking part and never for a member no
       receiving team has selected. It decides no transfer and changes no membership, role, pay,
-      employment record or access. It does not tell the Management Team of the move.
+      employment record or access. It does not tell the Management Team of the move and hands over
+      no TMLU record.
     inputs:
       - fact: "The receiving team's selection"
         from: "pt:subdomain/membership-hiring"
@@ -112,14 +113,13 @@ operations:
         to: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "tech.not-ready.member-not-selected-by-receiving-team"
       - "tech.not-ready.skills-and-needs-summary-not-available"
       - "tech.not-ready.member-not-taking-part-in-hand-over"
       - "tech.declined.outside-member-transfer-handover"
       - "tech.undecided.member-does-not-agree-to-hand-over"
-      - "tech.undecided.move-notice-to-management-not-defined"
       - "tech.undecided.hand-over-outside-receiving-teams"
       - "tech.withdrawn.selection-withdrawn-before-hand-over"
     permission: "tech:permission/member-transfer-handover/hand-over-skills-and-development-needs"
@@ -129,7 +129,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the hand-over to either receiving team (contract open question 2); the member's say (3), the notice to the Management Team (1), moves that are not a selection (5) and a withdrawn selection (6) are open."
+    open_note: "No context-map row carries the hand-over to either receiving team (contract open question 2); the member's say (3), moves that are not a selection (5) and a withdrawn selection (6) are open. The notice to the Management Team is decided: none from here (Talent Development 5)."
 
   - id: "tech:operation/member-transfer-handover/read-hand-over"
     purpose: "Read what was handed over about a selected member, or that the hand-over has been made."
@@ -178,7 +178,7 @@ operations:
 
 open_questions:
   - "No event is written: no cross-domain contract exists for the hand-over, because no context-map row carries it to a receiving team, to the Technical Team's own Membership & hiring or to the Management Team (contract open question 2)."
-  - "No operation tells the Management Team of the agreed move (mgmt:journey/employee-transfer-between-teams, stage 1, gap); hand-over-skills-and-development-needs stops on tech.undecided.move-notice-to-management-not-defined (contract open question 1)."
+  - "No operation tells the Management Team of the agreed move: decided that the named transfer outcome is reported in Advancement and transfer reporting, after the TMLU is closed (Talent Development 4 and 5); a request to do so here is declined."
   - "No operation records the member's own part or agreement: no role in the graph stands for a member, and whether a member may object or decline is open (contract open question 3). It is named as an input fact of the hand-over."
   - "No operation gives Identity & access management a signal for the change of access (bss:journey/person-access-lifecycle, stage 3, gap)."
   - "The Talent pathway steward's coordination with the selecting team is an input fact only; whether the steward rather than the Mentor makes the hand-over is open (contract open question 8)."

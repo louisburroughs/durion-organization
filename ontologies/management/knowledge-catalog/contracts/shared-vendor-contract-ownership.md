@@ -16,6 +16,9 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 ---
 
 # Shared vendor contract ownership: capability contract
@@ -29,7 +32,8 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 | The selection of the vendor | Which vendor every product is to depend on | Component sourcing (build or buy), Technical Team (context map, "Selection of vendors every product depends on") | no | always |
 | The signed contract | The contract with the vendor, signed by whoever holds the authority to sign it | Open: signature sits in Business Support's Contract support within the delegated limits and in Governance above them (*Contract from request to signature*, stage 7); no context-map row carries the signed copy to Procurement (open question 1) | Open: yes where a named signatory is a person (entry, open question 9) | always |
 | The technical judgement on the vendor's fit | A judgement on the vendor's fit for every product | Chief technology officer (graph, contributing role) | no | Open: when it is asked for is not recorded |
-| Experience of the vendor's service | How the vendor's service runs day to day | For the billing provider, Revenue collection & billing operations; inside a product, the Product Team's DevOps (graph edges) | no | Open: no context-map row carries it |
+| Experience of the vendor's service | How the vendor's service runs day to day | For the billing provider, Revenue collection & billing operations, whose performance matters pass to Procurement (Shared Operations 8); inside a product, the Product Team's DevOps (graph edges) | no | for the billing provider, when a performance matter arises. Open: no context-map row carries it yet |
+| The vendor checks | That the security, privacy, supplier-risk and sanctions checks were made while vendors were assessed, and passed; the result only, not the underlying personal data | Supplier risk and exit planning (same subdomain); Business Support's vendor security and Compliance's sanctions screening | no | always, before signature (Shared Operations 6) |
 
 ## Outputs
 
@@ -44,6 +48,7 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 
 1. The vendor is one every product depends on and was selected in the Technical Team's Component sourcing (Management domain map, Decisions from review; "A signed contract with a vendor every product depends on is held in Procurement"). Open: what makes a vendor one every product depends on (entry, open question 2).
 2. The contract has been signed by whoever holds the authority to sign it ("A signed contract with a vendor every product depends on is held in Procurement"; "A contract that is not signed is not held as a signed contract"; outcome of *Contract from request to signature*).
+3. The vendor's security, privacy, supplier-risk and sanctions checks passed before signature (Shared Operations 6; "A vendor whose checks failed is not contracted").
 
 ## Guarantees
 
@@ -53,6 +58,8 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 4. For the billing provider, the configuration and data of the standard billing service stay in Revenue collection & billing operations and staff accounts and access to the provider's console stay in Workplace technology & support; only the vendor relationship and the contract are here ("The billing provider's contract is held apart from the running of the billing service").
 5. A Product Team's own vendor contract is never held here ("A Product Team's own vendor contract is not held in Procurement").
 6. The contract is made known to the Product Teams on the row "Contracts with vendors every product depends on" (context map; no scenario, because what they receive is open).
+7. A vendor whose checks failed, or whose contract is unsigned, is not held as contracted; the matter returns to selection ("A vendor whose checks failed is not contracted"; Shared Operations 6).
+8. The contract stays held until the Management Team has decided an exit by consensus, after Enterprise risk has checked the continuity plan ("The contract stays held until an exit is decided"; Shared Operations 5).
 
 ## Error behaviour
 
@@ -68,7 +75,9 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 | It is needed who signs a contract Procurement holds, or whether the delegated limits apply | `mgmt.undecided.purchase-contract-and-signature` | Open | Stops and raises the open question |
 | It is needed what of the contract the Product Teams receive | `mgmt.undecided.shared-vendor-contract-content-for-teams` | Open | Stops and raises the open question (entry, open question 5) |
 | The vendor fails to perform, or a matter may have become a claim, and no rule says when it is handed to Disputes & claims or how | `mgmt.undecided.vendor-issue-to-claim-handover` | Open | Stops and raises the open question (gap, *Resolving a vendor performance issue*, stage 4) |
-| The vendor is to be exited and it is needed who decides, or how Durion's data comes back | `mgmt.undecided.shared-vendor-exit-decision` | The contract stays held until a decision is recorded | Stops and raises the open question (gap, *Exiting or replacing a critical vendor*, stage 4) |
+| The vendor is to be exited and the Management Team has not decided the exit | mgmt.not-ready.vendor-exit-not-decided (new, to be defined in errors.md) | The contract stays held (guarantee 8) | Takes the exit to the Management Team's consensus, after Enterprise risk checks the continuity plan |
+| The vendor is to be exited and it is needed how Durion's data comes back | `mgmt.undecided.vendor-exit-data-return` (existing) | The contract stays held | Stops and raises the open question |
+| A contract is to be held for a vendor whose checks failed or were not made | mgmt.not-ready.vendor-checks-not-passed (new, to be defined in errors.md) | Nothing is held as contracted (guarantee 7) | Returns the matter to selection |
 
 ## Rules enforced
 

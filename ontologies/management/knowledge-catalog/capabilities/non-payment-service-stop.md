@@ -19,6 +19,8 @@ sources:
   - pt:catalog/contract/account-health-monitoring
   - pt:catalog/contract/customer-off-boarding
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
 ---
 
 # Non-payment service stop
@@ -99,8 +101,8 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. How this capability and `pt:capability/payment-terms-and-service-suspension` divide the work (journey gap, stage 3). The Product Team's contract stops on `pt.undecided.payment-terms-split-with-central-billing`. Needs agreement from `pt-go-to-market`.
-2. When an unpaid stopped subscription ends and passes to off-boarding, and on whose call (journey gap, stage 5; `pt.undecided.off-boarding-after-non-payment`). The Product Team domain map says the team does not act on non-payment; whether starting off-boarding is acting on it is not stated.
+1. **Division with the Product Team: settled.** Revenue collection & billing operations sets the stop or resumption in the billing service; the product's billing integration applies it automatically and reports back; `pt:capability/payment-terms-and-service-suspension` drops "service suspension" (Finance & Investor Relations 5, 7 December 2026). The Product Team's files still raise `pt.undecided.payment-terms-split-with-central-billing`.
+2. **Long-stopped subscription: settled except the period.** A subscription stopped past a set period ends, and Customer success & accounts carries out off-boarding (Finance & Investor Relations 6). The period is policy content and parked. Also settled: a paid-but-not-resumed customer sees "paid, resumption pending", answered by AI from the status, and past a set time it becomes an incident here; disputes of a stop return here.
 3. What a stop withholds: all use of the product, or less; whether the customer can still reach its own data while stopped. No source says.
 4. What the notice of a stop or a resumption says, and what "mostly in-app" leaves to other channels.
 5. Where in the Product Team the status lands: the context-map row says Customer support; the graph also relates this capability to Customer success & accounts, and the Product Team's account health contract reads it there.

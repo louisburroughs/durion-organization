@@ -2,9 +2,10 @@
 # status: draft
 # steward: TBD
 # capability: bss:capability/reporting-standards-definition
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 10)
 # Roles named here are candidate roles from the graph; none is agreed.
-# No scenario says how a standard is agreed or whether a team must report
-# to it: both are open (entry, open question 1).
+# No scenario says which standards are needed for company-wide reporting, or who
+# says so: that is open (entry, open question 1).
 Feature: Reporting standards definition
   The reporting standards and common metric definitions are published once,
   so that teams report the same way and results compare like with like,
@@ -35,6 +36,19 @@ Feature: Reporting standards definition
     When the analytics methods steward clarifies the standard
     Then the clarified standard is published for every team
     And Business Support neither judges nor corrects either team's numbers
+
+  Scenario: A shared reporting standard is adopted by choice
+    Given a reporting standard is published as a shared definition
+    And it has not been approved by the Management Team's Standards
+    When a team reports a measure the standard covers
+    Then the team may adopt the standard or report differently
+    And Business Support does not require the team to conform
+
+  Scenario: A standard needed for company-wide reporting binds once Standards approves it
+    Given a reporting standard is needed for company-wide reporting
+    When the Management Team's Standards approves it
+    Then the standard binds every team
+    And until it is approved it stays a shared definition that binds no team
 
   Scenario: The team produces its own report, Business Support does not
     Given a team holds the published reporting standards

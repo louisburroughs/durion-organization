@@ -6,9 +6,10 @@
 #          the corporation), ontologies/management/domain-models/context-map.md (Procurement to Payables;
 #          Capital planning to Payables; Payables to Accounting & financial reporting),
 #          ontologies/management/domain-models/journey-map.md (Managing cash and releasing payment runs),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate mode)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate mode),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4, 18)
 # rules: mgmt:catalog/policy/books-kept-per-team-and-consolidated, mgmt:catalog/policy/corporate-buying-sits-in-procurement
-# Not covered, because undecided: who releases a payment under the bank mandate; confirmation of receipt
+# Not covered, because undecided: whether the bank mandate needs two authorizations; confirmation of receipt
 # before payment; which payments wait when the payments due do not fit the cash plan; a payment the bank
 # does not confirm, a returned payment or a payment made in error; which accounts a corporate purchase
 # is charged to. See Open questions in capabilities/supplier-payment.md.
@@ -22,8 +23,19 @@ Feature: Supplier payment
   Scenario: A supplier is paid for the corporation's purchase in an approved payment run
     Given a supplier's invoice for a purchase of the corporation has been matched
     And a payment run that includes it has been approved
+    And Treasury controls administration has released the run
     When the payment run is executed
     Then the supplier is paid for the purchase
+
+  Scenario: A supplier is paid only from a released run, by a separate role
+    Given an approved payment run that includes a supplier's invoice
+    When the run has not been released, or the role holder who would pay scheduled or released it
+    Then the supplier is not paid
+
+  Scenario: A purchase that has not cleared its checks is not paid
+    Given Procurement has passed on a purchase for payment
+    When the purchase has not cleared its security, privacy and sanctions checks
+    Then the supplier is not paid for it
 
   Scenario: No supplier is paid outside an approved payment run
     Given a supplier's invoice for a purchase of the corporation has been matched

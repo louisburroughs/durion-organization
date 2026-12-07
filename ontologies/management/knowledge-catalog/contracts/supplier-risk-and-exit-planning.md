@@ -18,11 +18,13 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
 ---
 
 # Supplier risk and exit planning: capability contract
 
-Promises the Management Team and every team that depends on a vendor that a supplier risk assessment and an exit plan stand for that vendor only when the Corporate buyer has accepted them, and that neither exits a vendor, chooses a replacement, or drafts, signs or ends a contract. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the Management Team and every team that depends on a vendor that a supplier risk assessment and an exit plan stand for that vendor only when the Corporate buyer has accepted them, with the CTO's agreement for a vendor every product depends on and the risk within appetite (decisions-steward-survey.md, Shared Operations 5), and that neither exits a vendor, chooses a replacement, or drafts, signs or ends a contract. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -32,7 +34,9 @@ Promises the Management Team and every team that depends on a vendor that a supp
 | What depends on the vendor | Which products, teams or corporate services rely on the vendor | Open: no source says where this comes from | no | Open |
 | The contract position | The terms that bear on leaving the vendor | Procurement (shared vendor contract ownership; corporate vendor management), once a contract is held | Open: a signed contract may name a signatory (shared vendor contract ownership, open question 9) | when a contract is held |
 | What prompted a review | A vendor failure, a change of price or terms, or an announced end of service | Procurement; Open for other sources (trigger of *Exiting or replacing a critical vendor*) | no | when a review is prompted |
-| The technical judgement on replacement vendors | A judgement on which vendors could replace this one | Chief technology officer (graph, contributing role) | no | when an exit plan is prepared. Open: whether it binds |
+| The technical judgement on replacement vendors | A judgement on which vendors could replace this one | Chief technology officer (graph, contributing role) | no | when an exit plan is prepared |
+| The CTO's agreement | That the CTO agrees with the assessment or the exit plan | Chief technology officer | no | always, for a vendor every product depends on (Shared Operations 5) |
+| The risk appetite | The level of risk Durion accepts | Enterprise risk, as the board approved it. Open: no context-map row carries it to Procurement | no | always, to accept an assessment (Shared Operations 5) |
 | The planning of the mandatory cross-team change | What an exit would require of every team, and by when | Shared services agreement owner (graph, contributing role; Shared services management, same domain) | no | when an exit plan for a vendor every product depends on is prepared |
 
 ## Outputs
@@ -49,15 +53,19 @@ Promises the Management Team and every team that depends on a vendor that a supp
 1. The vendor is identified. For a vendor every product depends on, the Technical Team has selected it ("The risk of losing a vendor every product depends on is assessed and accepted"; Management domain map, Decisions from review); for a corporate vendor, it has been chosen or is managed in Procurement (entry, "Starts when").
 2. The vendor is not a Product Team's own (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2; "A Product Team's own vendor is not assessed in Procurement").
 3. For an exit plan to be prepared: a supplier risk assessment has been accepted for the vendor ("An exit plan is prepared for a vendor Durion depends on"). *Proposed shape:* the order comes from the scenario, not from a recorded rule.
+4. For an assessment or plan to stand for a vendor every product depends on: the CTO has agreed (Shared Operations 5; "Without the CTO's agreement nothing stands for a vendor every product depends on").
+5. For an assessment to be accepted: the risk is within the risk appetite (Shared Operations 5; "A risk above the appetite is not accepted").
 
 ## Guarantees
 
 1. The supplier risk assessment that stands for a vendor is one the Corporate buyer accepted ("The risk of losing a vendor every product depends on is assessed and accepted"). Rests on the capability's candidate mode.
 2. The exit plan that stands for a vendor is one the Corporate buyer accepted ("An exit plan is prepared for a vendor Durion depends on"). Rests on the capability's candidate mode.
 3. No assessment or plan stands before the Corporate buyer has accepted it, and a declined one does not stand ("No assessment or plan stands before the Corporate buyer has accepted it").
-4. An assessment or a plan exits no vendor, chooses no replacement, and drafts, signs or ends no contract (the first two scenarios; gap, *Exiting or replacing a critical vendor*, stage 4).
+4. An assessment or a plan exits no vendor, chooses no replacement, and drafts, signs or ends no contract; an exit is decided by the Management Team by consensus, after Enterprise risk has checked the continuity plan against the vendor ("An exit is decided by the Management Team after the continuity plan is checked"; Shared Operations 5).
 5. A replacement for a vendor every product depends on is never selected here ("A replacement for a vendor every product depends on is not chosen in Procurement").
 6. A Product Team's own vendor is never assessed here ("A Product Team's own vendor is not assessed in Procurement").
+7. The supplier risk check runs while vendors are assessed and is a condition of signature: no contract with a newly selected vendor is signed without an accepted assessment, and a failed check returns the matter to selection ("No contract is signed before the supplier risk check is accepted"; Shared Operations 6).
+8. No risk above the risk appetite is accepted ("A risk above the appetite is not accepted"; Shared Operations 5).
 
 ## Error behaviour
 
@@ -73,10 +81,12 @@ Codes marked (existing) are in the Management `contracts/errors.md`; the others 
 | The supplier risk position of a vendor is asked for and nothing has been prepared for it | `mgmt.not-found.supplier-risk-position-not-found` | Nothing is returned; the absence is not a finding that there is no risk | Checks the vendor asked about |
 | The vendor is a Product Team's own | `mgmt.not-permitted.product-team-own-vendor` (existing) | Nothing is assessed or planned in Procurement (guarantee 6) | The Product Team manages its own vendor within its limits |
 | A replacement for a vendor every product depends on is to be selected here | `mgmt.not-permitted.shared-vendor-selected-in-technical-team` (existing) | No replacement is selected in Procurement (guarantee 5) | Takes the need to the Technical Team's Component sourcing |
-| An exit plan is to be acted on as the decision to exit, or it is needed who decides | `mgmt.undecided.shared-vendor-exit-decision` (existing) | No vendor is exited (guarantee 4) | Stops and raises the open question (entry, open question 2) |
+| An exit plan is to be acted on as the decision to exit | mgmt.not-ready.vendor-exit-not-decided (new, to be defined in errors.md) | No vendor is exited (guarantee 4) | Takes the exit to the Management Team's consensus, after Enterprise risk checks the continuity plan |
+| For a vendor every product depends on, the CTO has not agreed | mgmt.not-ready.cto-agreement-not-given (new, to be defined in errors.md) | The assessment or plan does not stand (precondition 4) | Takes it to the CTO |
+| The assessed risk is above the risk appetite | mgmt.declined.supplier-risk-above-appetite (new, to be defined in errors.md) | The risk is not accepted (guarantee 8) | Changes the plan or the choice of vendor; a failed check before signature returns to selection |
+| A contract with a newly selected vendor is to be signed and no assessment has been accepted | mgmt.not-ready.vendor-checks-not-passed (new, to be defined in errors.md) | Nothing is signed (guarantee 7) | Completes the check, or returns to selection |
 | It is needed whether a vendor is one the corporation or every product depends on | `mgmt.undecided.shared-vendor-not-defined` (existing) | Open | Stops and raises the open question (entry, open question 3) |
 | It is needed what the risk is measured against, how often it is reassessed, or what an exit plan must hold | `mgmt.undecided.supplier-risk-criteria-not-defined` | What was prepared still needs the Corporate buyer's acceptance (guarantee 3) | Stops and raises the open question (entry, open question 4) |
-| It is needed whether contracting a newly selected vendor waits for an accepted assessment | `mgmt.undecided.supplier-risk-before-contract` | Open | Stops and raises the open question (entry, open question 1) |
 | The accepted assessment is to be passed to Enterprise risk | `mgmt.undecided.risk-report-link-not-agreed` (existing) | The assessment stands in Procurement; nothing is passed on an assumed link | Stops and raises the open question (entry, open question 5) |
 | A need for replacement vendors is to be passed to the Technical Team | `mgmt.undecided.replacement-vendor-request-not-agreed` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open question 6) |
 | An exit plan must say how Durion's data comes back or is destroyed | `mgmt.undecided.vendor-exit-data-return` (existing) | Open | Stops and raises the open question (entry, open question 9) |
@@ -95,8 +105,8 @@ Edges to other capabilities of `mgmt:journey/shared-vendor-contracting` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Supplier risk and exit planning | requires | Shared vendor selection (`tech:capability/shared-vendor-selection`) | Precondition 1, for a vendor every product depends on, holds only because the Technical Team selected the vendor (journey trigger; Management domain map, Decisions from review; context map, "Selection of vendors every product depends on") |
-| Supplier risk and exit planning | precedes | Contract drafting (`bss:capability/contract-drafting`) | Order of the journey only (stage 2, then stage 3). Whether drafting waits for an accepted assessment is open (entry, open question 1), so no `requires` |
-| Supplier risk and exit planning | precedes | Shared vendor contract ownership (`mgmt:capability/shared-vendor-contract-ownership`) | Order of the journey only (stage 2, then stage 5) |
+| Supplier risk and exit planning | precedes | Contract drafting (`bss:capability/contract-drafting`) | Order of the journey (stage 2, then stage 3); the check is a condition of signature, not of drafting (Shared Operations 6) |
+| Shared vendor contract ownership (`mgmt:capability/shared-vendor-contract-ownership`) | requires | Supplier risk and exit planning | Guarantee 7: no signature without the accepted check (Shared Operations 6). Proposed; replaces the `precedes` edge from this capability to Shared vendor contract ownership |
 
 Sanctions and export screening and Vendor security requirements are in the same stage. No source shows whether the three run side by side or in an order, so no edge is reported.
 
@@ -110,10 +120,10 @@ Sanctions and export screening and Vendor security requirements are in the same 
 
 ## Open questions
 
-1. Whether an accepted assessment is a condition of contracting a newly selected vendor (entry, open question 1).
-2. Who decides to exit a shared vendor (recorded gap); until then guarantee 4 keeps a plan as preparation only.
+1. Decided (Shared Operations 6): an accepted assessment is a condition of signature.
+2. Decided (Shared Operations 5): the Management Team decides an exit by consensus after Enterprise risk checks the continuity plan. Still open: no context-map row carries the risk appetite or the continuity check to Procurement.
 3. Supplier risk reaches Enterprise risk, and a request for replacement vendors reaches the Technical Team, with no context-map row (entry, open questions 5 and 6).
-4. Guarantees 1 to 3 rest on a candidate mode, not on a recorded decision; whether the Chief technology officer's judgement binds for a vendor every product depends on is open (entry, open question 7).
+4. Guarantees 1 to 3 rest on a candidate mode; the CTO's agreement for a vendor every product depends on is decided (Shared Operations 5).
 5. Precondition 3 (assessment before plan) is a proposed order; no source states it.
 6. What depends on a vendor, and where that fact comes from, is not recorded.
 7. Whether any law requires an assessment or an exit plan for a vendor: no source in the RAG (US federal and the states involved; Canada).

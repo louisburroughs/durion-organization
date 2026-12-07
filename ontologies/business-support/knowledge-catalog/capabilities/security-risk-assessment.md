@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/security-risk-assessment]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/capability/vendor-security-requirements]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/capability/vendor-security-requirements, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)"]
 ---
 
 # Security risk assessment
@@ -35,7 +35,7 @@ Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI can 
 ## Starts when
 
 - "A scheduled assessment falls due, or a significant change, incident or new threat calls for one" (`bss:journey/security-risk-assessment-cycle`, trigger).
-- In `pt:journey/outside-service-contracting`, stage 2 ("Vendor selection and security requirements"): a team has decided to engage an outside service provider that needs a contract, no existing corporate contract covers it (stage 1), and the security risk the provider would bring to Durion's data, systems or product is to be assessed. Whether that assessment is made for every provider or only when the team asks is not recorded (open question 2).
+- In `pt:journey/outside-service-contracting`, stage 2 ("Vendor selection and security requirements"): a team has decided to engage an outside service provider that needs a contract, no existing corporate contract covers it (stage 1), and the security risk the provider would bring to Durion's data, systems or product is to be assessed. It was decided on 7 December 2026 (Data Management & Security 12) that the security and privacy checks come before the team's choice of vendor; whether the assessment is made for every provider or only where the data classification calls for it is not recorded (open question 2).
 - For a vendor already checked against the vendor security requirements: the gaps and the residual risk are to be assessed (`bss:journey/vendor-security-check`, stage 3).
 
 ## Ends when
@@ -51,13 +51,14 @@ Settled by a recorded source:
 - **No rating and no recommended treatment is passed on until a role has approved it** (graph, mode reason; candidate).
 - **An assessment is not a purchase decision and not an approval of a contract.** A Product Team places its own orders and manages its own vendors within its limits ([policy](../policies/procurement-advice-is-advisory.md); domain map, Decisions from review, "Who buys, and who advises?"). The assessment recommends treatment; it chooses no provider and signs nothing.
 - **The assessment sets no security policy and no vendor security requirement.** Those are other capabilities of the same subdomain (`bss:capability/security-policy-and-standards`, [`vendor-security-requirements`](vendor-security-requirements.md)).
+- **For a vendor, the check comes before the team's choice, and its results reach contract drafting as recommended terms the team adopts** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 12; needs agreement from `bss-procurement-advisory`, `bss-legal` and `bss-people-enablement`).
+- **Who accepts a risk left untreated** (Data Management & Security 11): the owning team, only within the risk appetite and where the policy allows, in writing and time-limited, recorded in Security policy & risk; nobody accepts above the appetite.
 
 Not settled; each is an open question:
 
 - The rating scale (gap in `bss:journey/security-risk-assessment-cycle`, stage 3).
-- Who accepts a security risk left untreated (gap in the same journey, stage 5).
-- What a team must do with a recommended treatment, and whether a high rating stops anything (open question 3).
-- Whether an assessment is required before a provider contract is signed (open question 2).
+- The risk appetite.
+- Whether a high rating stops anything beyond what the decisions above say (open question 3).
 
 ## Rules it depends on
 
@@ -93,8 +94,8 @@ Nothing in the Business Support or Management RAG covers security risk assessmen
 ## Open questions
 
 1. **No context-map row carries a request for an assessment, the provider's evidence or the approved result between Security policy & risk and a Product Team** (or the Technical Team, or Procurement Advisory). In the outside-service journey the result reaches the Team purchasing coordinator by no agreed message.
-2. **Whether an assessment is required before a provider contract is negotiated or signed, or is a service a team may ask for.** The journey lists the capability at stage 2 without a condition. The repository's rule is that Business Support enables rather than gates, and that security policies are accepted as they are; nothing records which holds for an assessment. The same question is open on Vendor security requirements (entry, open question 5).
-3. **What follows a rating.** What a team must do with a recommended treatment, whether any rating stops a purchase or a signature, and who accepts a risk left untreated are not decided.
+2. **Whether an assessment is required before a provider contract is negotiated or signed.** Decided (Data Management & Security 12): the security and privacy checks come before the team's choice, and the data classification sets which vendor security requirements apply. Still open: whether every provider is assessed or only those the classification calls for.
+3. **What follows a rating.** Decided: the results reach contract drafting as recommended terms the team adopts (Data Management & Security 12), and the owning team accepts a risk left untreated within the appetite (Data Management & Security 11). Still open: whether any rating stops a purchase or a signature, and the appetite.
 4. **The rating scale is not defined.** The journey map notes "it should align with the Management Team's enterprise risk method, which this domain does not own". Needs agreement from `mgmt-risk-compliance`.
 5. **How this assessment relates to the vendor assessment.** Vendor security requirements "helps assess vendors against" the requirements; this capability rates the risk. At stage 2 both are used and no source orders them or says whether one feeds the other; `bss:journey/vendor-security-check` puts the risk assessment after the evidence is gathered.
 6. **Which facts about the provider and the service the team must give**, and whether any is personal data (for example details of the provider's people). This entry assumes none; to be reviewed.

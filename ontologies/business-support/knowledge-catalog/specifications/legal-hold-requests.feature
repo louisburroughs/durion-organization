@@ -8,14 +8,14 @@
 #          ontologies/business-support/domain-models/context-map.md (Regulatory & compliance advisory
 #          to Records management & retention, Legal hold requests),
 #          graph node bss:capability/legal-hold-requests (description, mode reason and relates_to
-#          edges, candidate); bss:journey/legal-hold, stage 1
+#          edges, candidate); bss:journey/legal-hold, stage 1,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
 # rules: bss:catalog/policy/who-may-request-a-legal-hold,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        bss:catalog/policy/legal-advice-from-third-party-expert-service
-# Not covered, because undecided: what a request must contain; whether the Legal domain may ask to
-# lift a hold another requester placed; how the requester learns where records are held; what happens
-# when the outside service cannot deliver; what the law requires to be preserved. See Open questions
-# in capabilities/legal-hold-requests.md.
+# Not covered, because undecided: what a request must contain; how the requester learns where records
+# are held; what counts as urgent; what the law requires to be preserved. See Open questions in
+# capabilities/legal-hold-requests.md.
 Feature: Legal hold requests
 
   Scenario: What a hold must cover is the outside service's judgement, approved before the request goes
@@ -49,3 +49,15 @@ Feature: Legal hold requests
     When the Legal hold requester approves the request to lift it
     Then the request to lift the hold goes to Records management & retention
     And the hold stays in place until the Records manager approves the release
+
+  Scenario: The Legal domain asks to lift only the holds it placed
+    Given a legal hold placed at the request of Disputes & claims or Compliance is in place
+    When the Legal domain is asked to request that the hold be lifted
+    Then no request to lift it is made by the Legal domain
+    And only the requester that placed the hold may ask for it to be lifted
+
+  Scenario: An urgent hold is requested before the outside service's view and confirmed after
+    Given records the Legal domain needs preserved are at risk before the third-party expert service can give its view
+    When the Legal hold requester approves an urgent request
+    Then the legal hold request goes to Records management & retention without the service's view
+    And the hold is confirmed, or its cover corrected, once the service has given its view

@@ -5,10 +5,11 @@
 # sources: ontologies/management/domain-models/domain-map.md (Strategy; Governance; Decisions from review,
 #          "Who owns restructuring, mergers, acquisitions and exit?", "Who owns people strategy, workforce planning,
 #          collective redundancy and outplacement?", "Who owns employment termination?"),
-#          ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance to Human Resources)
+#          ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance to Human Resources),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 9)
 # rules: mgmt:catalog/policy/product-level-and-company-level-moves, mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: which transactions need the board's approval or a shareholder vote;
-# who signs for the corporation; diligence as acquirer; the people of an acquired company; what "exit" covers.
+# Not covered, because undecided: which transactions also need a shareholder vote under Delaware law or the
+# corporate documents; who signs for the corporation; the people of an acquired company; what "exit" covers.
 # See Open questions in capabilities/corporate-restructuring-and-transactions.md.
 Feature: Corporate restructuring and transactions
 
@@ -40,3 +41,26 @@ Feature: Corporate restructuring and transactions
     Given a company-level transaction has been planned
     When the transaction is abandoned
     Then it is recorded as abandoned with the reasons
+
+  Scenario: A company-level transaction goes to the board
+    Given the Management Team has agreed to propose a company-level transaction
+    When the transaction is to be decided
+    Then it is put to the board through board reporting
+    And it is not signed until the board has resolved on it and any required vote has been certified
+
+  Scenario: Counterparty diligence is led from Strategy
+    Given a company-level transaction is in negotiation
+    When diligence on the counterparty is needed
+    Then it is led from Strategy using Due diligence support
+
+  Scenario: Nothing is announced before signature
+    Given a company-level transaction is in negotiation
+    When notices to employees, investors or others are needed
+    Then they are prepared during the negotiation
+    And they are sent only after the transaction is signed
+
+  Scenario: A failed vote ends the transaction as abandoned
+    Given a company-level transaction needs a vote
+    When the vote fails, or the signature does not take place
+    Then the transaction is recorded as abandoned with the reasons in the corporate records
+    And the notices and other items prepared for it are withdrawn

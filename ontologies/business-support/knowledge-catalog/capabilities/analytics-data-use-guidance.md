@@ -13,6 +13,8 @@ sources:
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/capability/privacy-requirements-publication
   - bss:catalog/capability/analytics-method-library
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 11)
 ---
 
 # Analytics data-use guidance
@@ -59,21 +61,27 @@ Settled by recorded text:
 - A team asks Business Support to approve or refuse its use of data: guidance is not an approval; the team decides within the published requirements (Business Support context map, design principle 2, "Enable, don't gate").
 - A matter no published requirement covers: no requirement is stated in guidance; the matter is raised with Data Management & Security, where requirements are set ([Privacy requirements are published once, for every team](../policies/privacy-requirements-published-once-for-every-team.md), points 1 and 3).
 
+Settled by decision (Business Support, `decisions-steward-survey.md`):
+
+- **The data-use check binds publication** (Marketing & Analytics Enablement 1): a new or changed analytics method is published only after its data-use check passes; an unchecked or failed method is not published.
+- **Which customer data analysis may use** (Marketing & Analytics Enablement 11): analytics data preparation uses de-identified data by default, and identifiable customer data only where the customer contract and the applicable US state (or Canadian province) law allow, under Business Support's privacy policy. The guidance states this default; it does not say which states or provinces apply, which stays open.
+
 Resting on the graph's mode (candidate):
 
 - New, revised or privacy-sensitive guidance the Analytics methods steward has not approved is not issued; guidance already approved stands.
 
 Not settled; each is an open question:
 
-- Which customer data a team may use where that depends on the customer's US state or Canadian province and contract (gap in `pt:journey/analysis-request`, stage 2).
+- Which US states or Canadian provinces apply to a customer's data (gap in `pt:journey/analysis-request`, stage 2).
 - What holds between a published change to a requirement and the revised guidance.
-- Whether a drafted method must pass the data-use check before it is published.
 
 ## Rules it depends on
 
 - [Privacy requirements are published once, for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the guidance rests on the published requirements and keeps no version of its own.
 - [Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md) (Business Support Team, draft): the guidance prepares no data and produces no analysis.
 - Business Support context map, design principle 2: guidance carries advice, never an approval of what a team does. No catalog entry states the principle yet.
+
+- Business Support steward-survey decision Marketing & Analytics Enablement 11: de-identified data by default; identifiable customer data only where the customer contract and the applicable state or provincial law allow, under Business Support's privacy policy. No catalog policy entry states it yet (Data Management & Security owns the privacy policy).
 
 This entry states no privacy or data-protection law. Which laws bind a team's use of customer data, in which US states and whether in Canada, is not recorded in the repository.
 
@@ -97,9 +105,9 @@ This entry states no privacy or data-protection law. Which laws bind a team's us
 
 ## Open questions
 
-1. **Jurisdiction of customer data.** Which customer data may be used depends on each customer's US state or Canadian province and contract (gap in `pt:journey/analysis-request`, stage 2). The states and provinces in scope are not recorded, and the RAG holds no source on using customer data in analysis (US federal, US state, Canada federal or provincial).
+1. **Jurisdiction of customer data.** The default is decided (Marketing & Analytics Enablement 11: de-identified by default; identifiable only where contract and state or provincial law allow). Which states and provinces apply is not recorded, and the RAG holds no source on using customer data in analysis (US federal, US state, Canada federal or provincial).
 2. **Guidance and explanation.** Privacy requirements publication promises a team that asks an explanation of a requirement and help to meet it (`bss:catalog/contract/privacy-requirements-publication`, guarantee 4). Where that explanation ends and this guidance begins for a team's analysis is not recorded. Needs agreement from `bss-data-management-security`.
-3. **Check before publication.** Whether a drafted analytics method must pass the data-use check before it is published, or only may (Analytics method library entry, open question 3).
+3. **Check before publication.** Settled (Marketing & Analytics Enablement 1): a drafted analytics method must pass the data-use check before it is published.
 4. **Route to teams.** The context-map row to Product Teams and to the Management Team carries "analytics methods, training"; whether data-use guidance crosses on it is not stated, and the row has no cross-domain contract for Product Teams.
 5. **Between change and revision.** What holds for teams between a published change to a requirement and the revised guidance is not recorded.
 6. How a question reaches this subdomain from Service request intake: no context-map row carries it.

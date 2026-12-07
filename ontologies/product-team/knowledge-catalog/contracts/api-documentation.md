@@ -15,6 +15,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/05-contracts-and-tools.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
 ---
 
 # API documentation: capability contract
@@ -27,7 +29,7 @@ Promises the team, the people who explore its API and the models that pick its t
 | --- | --- | --- | --- | --- |
 | The approved contracts | The obligations each operation realizes | Contracts & MCP tool catalog (Contract definition, `pt:capability/contract-definition`) | no | always |
 | The implementation metadata | The operations the product exposes, as implemented, with their annotations | Product engineering (graph relation "implementation of the documented API"; Product engineer) | no | always |
-| The documentation tooling | The generators and the documentation standard | API documentation & contract tooling (Technical Team; graph relation). Open: no context-map row carries it here (open question 3) | no | always |
+| The documentation tooling | The generators and, where one is maintained, the documentation standard; without one, guide 5 applies (Product Ontology 8) | API documentation & contract tooling (Technical Team; graph relation). Open: no context-map row carries it here (open question 3) | no | the generators always; the standard when maintained |
 | Explanatory text | The description of an operation, written by AI within set limits | Contracts & MCP tool catalog (graph secondary mode). Open: the limits are not recorded (open question 4) | no | when an operation needs one |
 
 ## Outputs
@@ -49,6 +51,8 @@ Promises the team, the people who explore its API and the models that pick its t
 3. Each description is at most eight sentences (scenario "An operation's description stays within eight sentences").
 4. AI-written explanatory text is reviewed by the Contract and tool curator after it is published (scenario "AI-written explanatory text is reviewed after it is published"; graph mode reason; candidate).
 5. The human-readable and machine-readable descriptions come from the same metadata, ready for the MCP catalog to be regenerated (guide 5; guidelines rule 8, *Established*). No scenario.
+6. Where no Technical Team documentation standard is maintained, the documentation is written to guide 5 and not held back (scenario "Documentation goes on to guide 5 when no Technical standard is maintained"; Product Ontology 8).
+7. Documentation out of step with its capability contract or with the OpenAPI document is reported as stale to the team's release decision; it stops a release only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking (scenario "Stale documentation is a finding for the team's release decision"; Product Ontology 8 and 10).
 
 ## Error behaviour
 
@@ -61,12 +65,12 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 | An operation is looked for and is not documented | `pt.not-found.api-operation-not-found` (*new*) | Nothing is changed | Check which operation is meant |
 | The documentation tooling cannot be run | `pt.provider-unavailable.api-documentation-tooling-unavailable` (*new*) | Nothing is published as current | Restore the tooling and generate again |
 | The implementation and its contract differ | `pt.undecided.api-documentation-differs-from-contract` (*new*) | The documentation is not given as in step; nothing is assumed about which is right | Stop and raise the open question (open question 2) |
-| Missing or stale documentation is to be rejected in the pipeline | `pt.undecided.ci-rejection-of-stale-documentation` (*new*) | Nothing is rejected on an unratified rule | Stop and raise the open question (open question 1) |
+| An operation's documentation is out of step with its capability contract or the OpenAPI document | pt.not-ready.generation-input-stale (*to be defined*, survey knock-on) | Reported as a finding; nothing is rejected unless a blocking check applies (guarantee 7) | Bring it into step, or weigh the finding at the release decision |
 
 ## Rules enforced
 
 - Guide 5 and guidelines rules 7 and 8 (*Established*): guarantees 1, 2, 3 and 5. No catalog entry restates them.
-- Guidelines rule 14 (*Proposed*): shown only as an open question.
+- Guidelines rule 14 (*Proposed*): reports only, under guarantee 7; rejection needs an approved standard or the team's own adopted check (Product Ontology 10).
 - Guarantee 4 rests on the graph's candidate secondary mode.
 
 ## Related capabilities
@@ -82,12 +86,12 @@ Edges within `pt:journey/feature-delivery` only. Proposed; not in a graph.
 - Capability entry: [`../capabilities/api-documentation.md`](../capabilities/api-documentation.md)
 - Specification: [`../specifications/api-documentation.feature`](../specifications/api-documentation.feature)
 - Rules: guidelines rules 7, 8 and 14 (`guidelines/product-ontology/README.md`); guide 5 (`guidelines/product-ontology/05-contracts-and-tools.md`)
-- Decisions: none recorded.
+- Decisions: steward survey, Product Ontology 8 and 10 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: none. Whether the documentation travels on [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md) is open (its open question 3).
 
 ## Open questions
 
-1. Whether missing or stale documentation is rejected in the pipeline (entry, open question 1).
+1. *Decided* (Product Ontology 8 and 10): guarantees 6 and 7.
 2. Which source wins when implementation metadata and the contract differ (entry, open question 2).
 3. No row carries the Technical Team's documentation tooling into this subdomain (entry, open question 3).
 4. The limits on AI-written text and the timing of the review afterwards (entry, open question 4).

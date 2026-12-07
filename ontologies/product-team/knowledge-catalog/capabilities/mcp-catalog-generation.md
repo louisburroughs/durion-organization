@@ -13,6 +13,10 @@ sources:
   - pt:catalog/contract/api-documentation
   - guidelines/product-ontology/05-contracts-and-tools.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
 ---
 
 # MCP catalog generation
@@ -53,11 +57,16 @@ Settled by a source:
 - An operation without complete documentation or a `permissions.yaml` entry: every operation must carry both (guidelines rule 8, *Established*), so a catalog generated while one is missing is not given as complete.
 - The generated catalog is not access control: authorization is enforced when a tool runs, and filtering the tool list is no substitute (guidelines rule 9, guide 5, *Established*).
 
+Decided 7 December 2026 (steward survey):
+
+- The catalog holds every documented operation and is generated in the pipeline from `OpenAPI.yaml` and `permissions.yaml` after implementation; permissions come first, and Agent tool exposure selects a subset for the product's agent; the lexicon is produced here, and access capabilities sit in Permissions catalog maintenance (Product Ontology 7).
+- An operation with a missing input is left out, named, and the catalog marked incomplete; documentation goes on to guide 5 without a separate Technical standard; "stale" means out of step with the capability contract or the OpenAPI document (Product Ontology 8; needs agreement from `tech-ai-agent-engineering` and `tech-delivery-practices-tooling`).
+- Tooling reports; findings go to the team's release of the ontology bundle, weighed under its decision rights; nothing outside the team makes a check blocking except an approved standard, and a check the team adopts into its own pipeline may block (Product Ontology 10, as amended).
+- When a generator version is faulty, the adopting team is warned with the risk and a workaround and decides when to move; moving is advised, not required (Product Ontology 19).
+
 Not settled (open questions):
 
-- Whether incomplete or stale inputs are rejected in the pipeline (guidelines rule 14, *Proposed*).
-- Whether the catalog is generated from the contracts (graph description) or from the OpenAPI documentation generated from implementation metadata (guide 5).
-- Whether the catalog holds every documented operation or only those Agent tool exposure decides to expose to the product's AI agent.
+- How the generation result reaches the release decision in DevOps (no row).
 
 ## Rules it depends on
 
@@ -82,8 +91,8 @@ Also, per the graph, `pt:journey/ai-agent-misbehaviour`, `pt:journey/contract-ch
 
 ## Open questions
 
-1. Whether a catalog generated from incomplete or stale inputs is rejected in the pipeline (guidelines rule 14, *Proposed*), or only reported as incomplete.
-2. The source of generation: the graph says "from its contracts and permissions"; guide 5 says from `OpenAPI.yaml` and `permissions.yaml`, generated from implementation metadata (the same tension as API documentation's open question 2).
-3. Whether the catalog holds every documented operation, or only the tools Agent tool exposure (`pt:capability/agent-tool-exposure`, same stage) decides to expose, and in what order the two run.
+1. *Decided (Product Ontology 8 and 10):* reported, not rejected, unless an approved standard or the team's own adopted check makes it blocking.
+2. *Decided (Product Ontology 7):* from `OpenAPI.yaml` and `permissions.yaml` after implementation. The graph description ("from its contracts and permissions") now states the old position.
+3. *Decided (Product Ontology 7):* every documented operation; exposure selects a subset. Whether exposure runs before or after generation in a journey is not stated.
 4. No context-map row carries the trigger from the delivery pipeline (DevOps, `pt:capability/delivery-pipeline-operation`) into Contracts & MCP tool catalog, though guide 5 places the refresh in the delivery pipeline.
 5. The Technical Team's row "MCP generators" has no cross-domain contract yet (the Technical Team's to write), so what a generator release promises the team is not recorded.

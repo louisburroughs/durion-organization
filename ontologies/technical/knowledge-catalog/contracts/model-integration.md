@@ -19,6 +19,9 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
 ---
 
 # Model integration: capability contract
@@ -31,7 +34,7 @@ Promises whoever relies on a model integration (release and registration in stag
 | --- | --- | --- | --- | --- |
 | The model need | That a recommended framework or a Product Team needs to use a model from an AI model provider | Automation & agent tooling, for a recommended framework. Open: from a Product Team, no context-map row (entry, open question 7) | no | always |
 | The selected provider and model | Which AI model provider and which model the integration is for | Automation & agent tooling, with Vendor and licence assessment (stage 1). Open: criteria and deciding role (entry, open question 3) | no | always |
-| Sandbox access to the provider | That access to the provider for the Technical Team's tools-development sandbox has been granted | Identity & access management (Business Support), on the row "access requests". Open: who holds the provider account (entry, open question 2) | no | to build |
+| Sandbox access to the provider | That access to the provider for the Technical Team's tools-development sandbox has been granted, on the Technical Team's own account under the shared contract the Management Team's Procurement holds (decisions-steward-survey, AI & Agent Engineering 7) | Identity & access management (Business Support), on the row "access requests". Open: how the account is requested from Procurement; no context-map row (entry, open question 2) | no | to build |
 | The data classes that may be sent | Which classes of data the integration may carry to the provider | Open: Business Support's policies decide and do not yet state them (entry, open question 1) | no | Open |
 | The provider's models and APIs | What the provider offers and how it is called | External party: AI model providers (Technical context map, section 3), through the anti-corruption layer | no | always |
 | Provider change and end-of-support input | That the provider changes or ends a model the integration uses | Model provider watcher (`tech:role/model-provider-watcher`; graph, contributing role) | no | when a model changes |
@@ -43,14 +46,14 @@ Promises whoever relies on a model integration (release and registration in stag
 | --- | --- | --- | --- |
 | The request for sandbox access to the provider | Which provider sandbox access is needed for | Identity & access management (Business Support), on the row "access requests" | no |
 | The drafted integration, awaiting approval | The integration and its anti-corruption layer, written with AI | Agent tooling engineer | no |
-| The model integration | The approved integration and its anti-corruption layer, for release and registration | Automation & agent tooling. Open: to Reusable frameworks & components for stage 5, no context-map row (entry, open question 6) | no |
-| That no integration stands | That the draft was declined or is not approved | Whoever asked | no |
+| The model integration | The integration and its anti-corruption layer, approved for build and release here; each released version for the one register, and, if the team agrees it is a shared component products embed, for Component maintenance and release (decisions-steward-survey, AI & Agent Engineering 1 and 8) | Automation & agent tooling; Reusable frameworks & components. Open: no context-map row to Reusable frameworks & components (entry, open question 6) | no |
+| That no integration stands | That the draft was declined or is not approved, or the approval was withdrawn after a failed validation or packaging | Whoever asked | no |
 
 ## Preconditions
 
 1. A model need is stated: a recommended framework or a Product Team needs to use a model from an AI model provider (journey trigger; specification, first scenario, Given).
 2. A provider and a model have been selected (journey stage 1; specification, first scenario, Given). Open: on what criteria (entry, open question 3).
-3. To build: sandbox access to the provider has been granted through Access provisioning (journey stage 3; specification, first scenario, Given). Open: who holds the provider account (entry, open question 2).
+3. To build: sandbox access to the provider has been granted through Access provisioning, on the Technical Team's own account under the shared contract the Management Team's Procurement holds (journey stage 3; specification, first scenario, Given, and "The integration is built on the Technical Team's own account under Procurement's shared contract"; decisions-steward-survey, AI & Agent Engineering 7).
 4. To approve or decline: a drafted integration exists (specification, second and third scenarios, Given).
 
 ## Guarantees
@@ -60,6 +63,9 @@ Promises whoever relies on a model integration (release and registration in stag
 3. A drafted integration is not available for release and registration, and no team depends on it, until the Agent tooling engineer has approved it; a declined draft does not stand and an integration approved earlier is unchanged ("A drafted integration is not available until the Agent tooling engineer approves it"; "A declined draft does not stand"; graph mode reason).
 4. An approved integration is available for release and registration, and obliges no Product Team to adopt it ("An approved integration goes on to release and registration and binds no team"; Technical domain map, "Demonstrate, don't police").
 5. The integration does not decide which data classes may be sent to the provider; they come from Business Support's policies, and none is assumed where the policies do not state it ("The integration does not decide which data may be sent to the provider"; journey stage 2, gap).
+6. The integration holds no contract with the provider and no other team's account; the shared contract is Procurement's and each team has its own account under it ("The integration is built on the Technical Team's own account under Procurement's shared contract"; decisions-steward-survey, AI & Agent Engineering 7).
+7. This capability approves the build and the release; a failed validation or packaging withdraws the approval, and the integration is not available as released ("A failed validation or packaging withdraws the approval"; decisions-steward-survey, AI & Agent Engineering 8).
+8. Every released version is entered in the one register, with the teams that adopt it ("A released version is entered in the one register"; decisions-steward-survey, AI & Agent Engineering 1).
 
 ## Error behaviour
 
@@ -77,9 +83,10 @@ All codes are new with this contract and are proposed in the notes. No scenario 
 | A drafted integration is asked about, approved or declined and none exists | `tech.not-found.model-integration-draft-not-found` | Nothing is changed | Has the integration drafted |
 | A provider and model are to be selected and no criteria or deciding role are recorded | `tech.undecided.model-selection-criteria-not-defined` | Nothing is selected by an invented criterion | Stops and raises the open question (entry, open question 3) |
 | It is needed which data classes the integration may send to the provider, and Business Support's policies do not state them | `tech.undecided.data-classes-for-model-provider-not-stated` | No data class is assumed allowed (guarantee 5) | Stops and raises the open question (entry, open question 1) |
-| Sandbox access or an account with the provider is needed and it is not decided who holds the provider account and its contract | `tech.undecided.model-provider-account-holder-not-decided` | No account is opened and no contract made on an assumption | Stops and raises the open question (entry, open question 2) |
+| The capability is asked to hold or sign a contract with an AI model provider, or to hold another team's account | `tech.declined.outside-model-integration` | Nothing is signed or held here (guarantee 6) | The Management Team's Procurement holds the shared contract; each team holds its own account under it |
 | The provider's models or APIs cannot be reached while the integration is built | `tech.provider-unavailable.model-provider-api-not-reachable` | Nothing is drafted on a guess about the provider's API. Open: what follows (entry, open question 4) | Tries again |
-| The approved integration is to be released and it is needed whether a further approval in Component maintenance and release applies | `tech.undecided.model-integration-release-approval-split` | The integration is not treated as released by this capability's approval alone | Stops and raises the open question (entry, open question 5) |
+| A validation or packaging of an approved integration fails | `tech.withdrawn.agent-tooling-approval-withdrawn` | The approval is withdrawn and the integration is not available as released (guarantee 7) | Corrects the integration and puts it for approval again |
+| It is needed whether an integration is a shared component products embed, to be released through Component maintenance and release, and the team has not agreed it | `tech.undecided.model-integration-release-approval-split` | It is released on this capability's approval alone, as tooling, and not taken into the maintained set on an assumption (guarantee 7) | Raises it for the Technical Team's agreement (entry, open question 5) |
 | A Product Team's need for a model is to be taken in, and no context-map row carries it | `tech.undecided.model-need-from-product-team-no-link` | Nothing is promised on this contract to the team | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
@@ -117,10 +124,10 @@ No edge to Model provider watch (stage 6) is reported: the journey reaches it th
 ## Open questions
 
 1. Which data classes may be sent to a provider; the fourth input is open and guarantee 5 promises only that none is assumed (entry, open question 1).
-2. Who holds the provider account and its contract; precondition 3 cannot be met with certainty until it is decided (entry, open question 2).
-3. What a provider and model are selected against, and who decides (entry, open question 3).
+2. Decided: Procurement holds a shared contract and each team its own account under it (decisions-steward-survey, AI & Agent Engineering 7). Open: how the Technical Team's account is requested, and the context-map row (entry, open question 2).
+3. What a provider and model are selected against, and in which Technical Team capability; the Technical Team keeps selecting (decisions-steward-survey, AI & Agent Engineering 7; entry, open question 3).
 4. What follows when the provider cannot be reached (entry, open question 4).
-5. Whether the release is approved here, in Component maintenance and release, or in both (entry, open question 5).
+5. Decided: approved here for build and release; through Component maintenance and release only if the team agrees it is a shared component products embed (decisions-steward-survey, AI & Agent Engineering 8). Open: which integrations the team agrees are such (entry, open question 5).
 6. The integration's hand-over to Reusable frameworks & components has no context-map row (entry, open question 6).
 7. How a Product Team's need arrives, and how the integration reaches Product Teams (entry, open question 7).
 8. No guarantee covers the provider change and end-of-support input from the watch: it belongs to `tech:journey/model-change-notice`, outside this contract's journey.

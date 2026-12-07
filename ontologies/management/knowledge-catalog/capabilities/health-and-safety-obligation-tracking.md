@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/health-and-safety-obligation-tracking]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance row; Human Resources, Organizational well-being row; Decisions from review, who owns workplace health and safety)
   - ontologies/management/domain-models/context-map.md (section 1, Compliance to Organizational well-being; section 2, All domains to Risk & Compliance and Risk & Compliance to all domains; section 3, Regulators & government agencies and Compliance)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/regulatory-filing, stage 2; mgmt:journey/health-and-safety-reporting, stages 2 and 3; mgmt:journey/health-and-safety-report, stage 4)
@@ -82,8 +84,8 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether the incident facts Organizational well-being passes may identify a person (`mgmt:catalog/capability/workplace-health-and-safety`, open question 1). For the steward: it changes what crosses from Human Resources and what a report can be made from.
-2. Whether a report to an authority is submitted from this capability or through Regulatory filings and inspections. For the steward: it changes the stages of `mgmt:journey/health-and-safety-reporting` (stage 3) and the outcome of the reporting scenario.
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 7):* nothing identifying a person reaches Risk & Compliance by default; named health and safety records that law requires are kept and inspected inside Human Resources.
+2. *Decided 7 December 2026 (steward survey Risk & Compliance 10):* health and safety reports go through Regulatory filings and inspections with one approval of the whole filing. Stage 3 of `mgmt:journey/health-and-safety-reporting` is to use that capability (steward-survey knock-on notes).
 3. Which US states (and, later, Canadian provinces) people work in; no health and safety obligation is published for any place (CLAUDE.md, known gaps; `mgmt.undecided.jurisdictions-not-listed`).
 4. How where people work reaches Compliance from Employment & separation: the journeys name Employee record keeping at stage 2 and no context-map row carries it. Needs agreement from `mgmt-human-resources`.
 5. Who signs a report or filing for the corporation (journey gap, stage 4).

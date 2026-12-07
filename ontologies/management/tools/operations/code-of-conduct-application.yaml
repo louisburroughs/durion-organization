@@ -47,11 +47,10 @@ operations:
         to: "mgmt:role/management-consensus-facilitator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 5, 6]
+    guarantees: [1, 5, 6, 9]
     errors:
       - "mgmt.not-found.code-of-conduct-not-in-force"
       - "mgmt.not-permitted.complaint-not-about-management-member"
-      - "mgmt.undecided.conduct-concern-about-facilitator-or-whole-team"
     permission: "mgmt:permission/code-of-conduct-application/record-conduct-concern"
     callers:
       roles:
@@ -60,15 +59,17 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 4: how the code reaches the team, and who applies it when the concern is about the facilitator or the whole team."
+    open_note: "Contract open question 2: how the code reaches the team. When the concern is about the facilitator, another member holds that role for the case (steward survey decision, Team Management 9)."
 
   - id: "mgmt:operation/code-of-conduct-application/hand-over-complaint-referral"
-    purpose: "Refer a complaint about a Management Team member, arising in the team's work, to Governance, where such complaints are received."
+    purpose: "Refer a complaint about a Management Team member, or a concern the members have not settled, to Governance's intake; or, where it is about someone working in Governance or about the whole team, to complaint intake in Employment & separation."
     kind: command
     when_to_use: >-
-      Use it when a recognized concern is a complaint about a Management Team member, at any level.
+      Use it when a recognized concern is a complaint about a Management Team member, at any level, or a concern
+      that is not a complaint and that the members concerned have not settled in conversation.
     when_not_to_use: >-
       Never use it to investigate the complaint or decide its outcome; both sit outside the team.
+      Never refer a complaint or concern about someone working in Governance, or about the whole team, to Governance's intake.
       Do not use it for a concern about someone who is not a Management Team member.
     inputs:
       - fact: "The concern recognized against the code"
@@ -76,11 +77,14 @@ operations:
         personal_data: true
         required: always
     outputs:
-      - fact: "A complaint about a Management Team member, referred"
+      - fact: "A complaint about a Management Team member, or a concern not settled, referred"
         to: "mgmt:subdomain/governance"
         personal_data: true
+      - fact: "A complaint or concern about someone working in Governance, or about the whole Management Team, referred"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
     preconditions: [1, 3]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 8, 10]
     errors:
       - "mgmt.not-permitted.complaint-not-about-management-member"
       - "mgmt.not-permitted.complaint-investigated-in-team"
@@ -92,37 +96,38 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 3: no context-map row carries the referral to Governance, so no event is written; who decides that a concern has become a complaint is not recorded."
+    open_note: "Contract open question 3: no context-map row carries the referral to Governance or to Employment & separation, so no event is written; who decides that a concern has not been settled, or has become a complaint, is not recorded."
 
   - id: "mgmt:operation/code-of-conduct-application/record-in-team-handling"
-    purpose: "Record that a conduct concern was handled within the team, short of a complaint."
+    purpose: "Record only that a conduct concern that was not a complaint has been settled by the members concerned in conversation and is closed."
     kind: command
     when_to_use: >-
-      Reserved for when the steward records what the team may handle itself short of a complaint.
+      Use it when the members concerned have settled a concern that is not a complaint in conversation, with Business
+      Support coaching if they asked for it (steward survey decision, Team Management 8).
     when_not_to_use: >-
-      Until then it is not used: every such case stops on the open question.
-      Never use it for a complaint about a member, which goes to Governance.
+      Never record what was said in the conversation or in coaching: only that the concern is closed.
+      Never use it for a complaint about a member, or for a concern the members have not settled; those are referred.
     inputs:
       - fact: "The concern recognized against the code"
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: always
     outputs:
-      - fact: "That the concern was handled within the team"
+      - fact: "That the concern was closed within the team"
         to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 5]
+    guarantees: [1, 5, 7]
     errors:
-      - "mgmt.undecided.conduct-concern-handled-within-team"
+      - "mgmt.not-found.code-of-conduct-not-in-force"
     permission: "mgmt:permission/code-of-conduct-application/record-in-team-handling"
     callers:
       roles:
         - "mgmt:role/management-consensus-facilitator"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 1: what the team may handle itself is not defined (journey gap, stage 2)."
+    open: false
+    open_note: ""
 
 events: []
 

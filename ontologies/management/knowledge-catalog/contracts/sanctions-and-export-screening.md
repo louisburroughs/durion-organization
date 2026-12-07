@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
 ---
 
 # Sanctions and export screening: capability contract
@@ -26,7 +27,7 @@ Promises whoever refers a party (a Product Team for a prospective customer, Proc
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The party to be screened | The party's identity, as far as screening needs it. Open: which facts (entry, open question 8) | Sales & customer contracts (Product Team) for a prospective customer; Procurement for a vendor (graph edges) | yes where the party is a person; flagged yes until decided. Held in Compliance | always |
+| The party to be screened | The party's identity, as far as screening needs it. Open: which facts (entry, open question 8) | Sales & customer contracts (Product Team) for a prospective customer; Procurement for a vendor (graph edges); a Product Team for its own vendor, on request at selection (steward survey Risk & Compliance 12; Product Teams to Compliance row) | yes where the party is a person; flagged yes until decided. Held in Compliance | always |
 | What the programme covers | Which restrictions are screened against, and which parties and transactions | Compliance (`mgmt:capability/trade-compliance-programme`). Open: not recorded | no | always |
 | The product's classification | How a Product Team has classified its own product | Product engineering (Product Team), through the programme | no | Open (entry, open question 9) |
 | Customer billing records | Records screening may draw on (graph edge) | Revenue collection & billing operations. Open: no context-map row | yes; flagged until decided | Open |
@@ -37,7 +38,7 @@ Promises whoever refers a party (a Product Team for a prospective customer, Proc
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The screening result | That the party is cleared, or that a match awaits a decision | The one who referred the party: the Account executive (Product Team) or the Corporate buyer | yes, as the party |
+| The screening result | That the party is cleared, or that a match awaits a decision | The one who referred the party: the Account executive (Product Team), the Corporate buyer, or the Product Team selecting its own vendor; and Contract drafting (Business Support, `bss:capability/contract-drafting`), which requires it before a contract with the party is drafted (steward survey Risk & Compliance 12). Open: no context-map row to Business Support's Legal carries it | yes, as the party |
 | The decision on a match | That the party is cleared or blocked | The one who referred the party | yes, as the party |
 | The screening record | That the party was screened, the result and any decision | Compliance | yes, as the party |
 
@@ -55,6 +56,7 @@ Promises whoever refers a party (a Product Team for a prospective customer, Proc
 4. What follows a match is decided by the Trade compliance officer, and the party is then recorded as cleared or blocked ("What follows a match is decided by a person in Compliance").
 5. The screening result is decided only in Compliance. Advice informs the decision and does not replace it; no Product Team and no adviser decides it; and this capability classifies no product ("The screening result is decided only in Compliance").
 6. Every screening and every decision on a match is recorded (journey outcome, "the decision recorded"; scenario "What follows a match is decided by a person in Compliance").
+7. The screening result rests on a legal obligation, so the step that relies on it waits for it: no contract with the party is drafted before its result, and a team's own vendor is screened at selection, on the team's request to Compliance, before it is chosen ("A contract is not drafted before the party's screening result"; "A team's vendor is screened at selection on request"; steward survey Risk & Compliance 12). This is a legal constraint, not a routine approval gate.
 
 ## Error behaviour
 
@@ -69,8 +71,8 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 | Someone other than the Trade compliance officer puts forward a decision on a match | `mgmt.not-permitted.screening-decided-outside-compliance` | Nothing is recorded as a decision (guarantee 5) | Takes the match to the Trade compliance officer |
 | It must be known what follows a true match beyond the decision (a report, a licence application), or what happens to a live subscription | `mgmt.undecided.action-after-screening-match` | Nothing is assumed | Stops and raises the open question (entry, open questions 3 and 4) |
 | A screening list changes and existing parties are to be rescreened | `mgmt.undecided.rescreening-on-list-change` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
-| A party arrives by a route no context map records (a vendor from Procurement, a team's own vendor, a self-service sign-up, billing records) | `mgmt.undecided.screening-handover-not-agreed` | Open | Stops and raises the open question (entry, open questions 5 and 7) |
-| A supplier is to be chosen and it must be known whether screening comes first | `mgmt.undecided.supplier-checks-before-choice` (existing) | See the vendor sourcing and selection contract | Stops and raises the open question |
+| A party arrives by a route no context map records (a vendor from Procurement, a self-service sign-up, billing records). A team's own vendor arrives on the Product Teams to Compliance row (steward survey Risk & Compliance 12) | `mgmt.undecided.screening-handover-not-agreed` | Open | Stops and raises the open question (entry, open questions 5 and 7) |
+| A contract is to be drafted, or a vendor chosen, before the party's screening result | `mgmt.not-ready.screening-match-not-decided` | Nothing is cleared; the step that relies on the result waits (guarantee 7) | Waits for the result, or refers the party for screening. A code for a party not yet referred is listed in the steward-survey knock-on notes |
 
 ## Rules enforced
 
@@ -103,5 +105,5 @@ No edge is reported to `bss:capability/trade-compliance-advice` (same stage): no
 2. What "blocked" obliges, and whether negotiation waits for the result (entry, open question 2). Its answer decides whether the edge to customer terms negotiation is `requires`.
 3. What follows a true match, rescreening and live subscriptions (entry, open questions 3 and 4).
 4. The Product Team end of the context-map row (cross-domain contract, open question 1).
-5. The routes with no context-map row: vendors from Procurement, billing records, advice on a match, self-service sign-ups, a team's own vendor (entry, open questions 5, 7 and 10).
+5. The routes with no context-map row: vendors from Procurement, billing records, advice on a match, self-service sign-ups (entry, open questions 5, 7 and 10). *Decided (steward survey Risk & Compliance 12):* a team's own vendor is screened at selection on the team's request to Compliance, and contract drafting requires the party's result (guarantee 7); the result to Business Support's Legal has no row yet. The decision supports `requires` edges from `bss:capability/contract-drafting` and `pt:capability/outside-service-contracting` to this capability (steward-survey knock-on notes).
 6. Personal data in a screening record (entry, open question 8).

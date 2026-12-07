@@ -37,8 +37,9 @@ Promises a team that its profit participation is calculated under the profit par
 | Product-level P&L view | The product's results for the team, with costs assigned by the cost allocation method (glossary, "Product-level P&L view") | Product economics & profit participation (Business Support; Product P&L reporting, same subdomain) | no (subject to the Product P&L reporting contract, open question 5) | always, for a team with a product |
 | Allocated costs | The costs assigned to products by the cost allocation method (Cost allocation contract, Outputs: "checked for the profit participation calculation") | Product economics & profit participation (Cost allocation, same subdomain) | no | Open: whether they are checked apart from the view is not recorded |
 | The effect of service credits and refunds on the amount | Open: the graph has the Service credit financial advisor contribute it; no rule says how (entry, open question 9) | Pricing, budgeting & expense advisory (Business Support; same domain) | no | Open |
-| The period the calculation covers | Open (entry, open question 5) | Open | no | Open |
-| The funding envelope of a new product | Open: how the rules treat a product still running on one is not recorded, and no context-map row carries the envelope here (entry, open question 1) | Open | no | Open |
+| The period the calculation covers | The closed period of the product-level P&L view (Financial Advisory 1); how often the calculation is made is Open (entry, open question 5) | Product economics & profit participation (the view) | no | always |
+| Confirmation of the calculated allocation | That Accounting & financial reporting has confirmed the calculated figures against the books (Financial Advisory 9) | Accounting & financial reporting (Management Team) | no | always, before issue to the team |
+| A team's dispute of an issued figure | That a team disputes its figure (Financial Advisory 9) | The team: Team budget & P&L or Profit participation allocation (Product Team); which one is not stated | no | when a team disputes |
 
 ## Outputs
 
@@ -47,6 +48,7 @@ Promises a team that its profit participation is calculated under the profit par
 | The team's profit participation | The team's share as calculated under the rules in force (context-map row "team P&L explained, profit participation"). The profit participation statement that would carry it is not defined (entry, open question 4) | Profit participation allocation (Product Team) | no: per team. Open whether it can ever name a member (entry, open question 7) |
 | Calculated allocation | The same share, returned (glossary, "Calculated allocation"; context-map rows "profit rules ⇄ allocations" and "Profit participation rules out; calculated allocations back") | Accounting & financial reporting (Management Team) | no (same open point) |
 | A case returned as undecided | That a case arose which no rule in force covers, or which turns on a definition that is not set | Accounting & financial reporting (Management Team) | no |
+| A dispute about the rules, passed on | A team's dispute that turns on the rules, after Product economics & profit participation has taken it up (Financial Advisory 9) | Accounting & financial reporting (Management Team) | no |
 | Record of the calculation | Open (entry, open question 10) | Open | Open |
 
 ## Preconditions
@@ -54,17 +56,19 @@ Promises a team that its profit participation is calculated under the profit par
 1. At least one profit participation rule is in force and has been received from Accounting & financial reporting. Made true by Profit participation rule-setting (`mgmt:capability/profit-participation-rule-setting`; its cross-domain contract, Exposed), which is not a stage of this journey.
 2. A product-level P&L view has been built for the team's product. Made true by Product P&L reporting (`bss:capability/product-p-l-reporting`, guarantee 1); specification, Background.
 3. The costs in that view are assigned by the cost allocation method, the same for every product. Made true by Cost allocation (`bss:capability/cost-allocation`, guarantee 1).
+4. The product has profit (Financial Advisory 10). No figure is calculated for a proposed or pre-profit product.
+5. Before issue to the team: Accounting & financial reporting has confirmed the calculated allocation against the books (Financial Advisory 9). Made true by a Management Team step that no capability holds yet (listed in the survey knock-on notes).
 
 ## Guarantees
 
 1. The team's profit participation is calculated by applying the profit participation rules in force to the product-level P&L view. Scenario: "A team's profit participation is calculated under the rules in force".
-2. The team is issued its profit participation, and the calculated allocation is returned to Accounting & financial reporting. Same scenario. Which comes first is Open (Open question 2).
+2. The calculated allocation is returned to Accounting & financial reporting first, and the team is issued its profit participation only once Accounting & financial reporting has confirmed it against the books. Scenarios: "A team's profit participation is calculated under the rules in force"; "A figure that feeds pay is reviewed and confirmed before issue"; "A figure Accounting & financial reporting does not confirm is not issued" (Financial Advisory 9).
 3. No rule is decided, changed or supplied by Business Support: a case no rule in force covers is not calculated and is returned as undecided. Scenario: "A case no rule covers is returned, not decided".
 4. Nothing is calculated or issued when no rule is in force. Scenario: "Nothing is calculated when no rule is in force".
 5. The calculation allocates nothing for the team, makes no payment and records nothing in the books: how a team uses its share is the team's own decision. Scenario: "The calculation allocates nothing and pays nothing".
-6. Nothing is issued to a team or returned as a calculated allocation until the accountable role has approved the calculated result. This follows the capability's candidate mode in the graph ("an accountable role approves it before issue"), not a rule; no scenario covers it.
-
-It does not guarantee a figure for a product still running on a funding envelope (Open question 1), nor that the figures are final (Open questions 2 and 3).
+6. Nothing is issued to a team or returned as a calculated allocation until the accountable Business Support role has reviewed and approved the calculated result. Scenario: "A figure that feeds pay is reviewed and confirmed before issue" (Financial Advisory 9; the graph's mode).
+7. A team that disputes an issued figure has it taken up first in Product economics & profit participation; a dispute about the rules goes on to Accounting & financial reporting, and Business Support supplies no rule. Scenario: "A disputed figure goes first to Financial Advisory, then to Accounting on the rules" (Financial Advisory 9).
+8. No profit participation figure is calculated or issued for a product with no profit. Scenario: "No figure is given for a product with no profit" (Financial Advisory 10).
 
 ## Error behaviour
 
@@ -75,11 +79,12 @@ Codes are defined in [`errors.md`](errors.md) or in the Management Team's [`erro
 | No profit participation rule is in force (precondition 1) | `mgmt.not-ready.profit-participation-rules-not-in-force` (existing, Management) | Nothing is calculated or issued (guarantee 4) | Waits for the rules from Accounting & financial reporting |
 | A case arises that no rule in force covers | `bss.undecided.profit-rule-does-not-cover-case` | Nothing is calculated for that case; Business Support supplies no rule (guarantee 3); the case is returned | Open: waits on the Management Team; where a returned case is taken up is not recorded |
 | A rule turns on a definition that is not set (distributable profit, losses, reserves) | `mgmt.undecided.profit-definitions-not-set` (existing, Management) | Nothing is calculated on that rule | Open: Product Team domain map, open question 4 |
-| The product still runs on a funding envelope, before any profit | `bss.undecided.profit-participation-of-product-on-funding-envelope` | No figure is issued as if a rule covered the case; the envelope is untouched | Open: waits on Open question 1 |
+| The product still runs on a funding envelope, before any profit (precondition 4) | New code needed, proposed bss.not-ready.product-has-no-profit (survey knock-on notes; replaces `bss.undecided.profit-participation-of-product-on-funding-envelope`, Financial Advisory 10) | No figure is calculated or issued (guarantee 8); the envelope is untouched | Waits until the product has profit |
 | No product-level P&L view has been built for the product (precondition 2) | `bss.not-found.no-p-l-view-built` (existing) | Nothing is calculated | Asks for the view to be built, or waits for the books |
 | The cost allocation method is not defined (precondition 3) | `bss.undecided.cost-allocation-method-not-defined` (existing) | Nothing is calculated on costs assigned by a method nobody has recorded | Open: Cost allocation contract, open question 2 |
-| The calculation is asked for a period that is not closed | `bss.undecided.p-l-view-from-open-period` (existing) | No figure is issued as if it were final | Open: Open question 3 |
-| It is not recorded whether the Management Team confirms the figures before issue | `bss.undecided.management-confirmation-of-calculated-allocations` | The order of returning and issuing is not assumed | Open: waits on Open question 2 |
+| The calculation is asked for a period that is not closed | New code needed, proposed bss.not-ready.period-not-closed (survey knock-on notes; replaces `bss.undecided.p-l-view-from-open-period` here, Financial Advisory 1) | Nothing is calculated | Waits for the period to be closed |
+| Accounting & financial reporting has not yet confirmed the calculated allocation (precondition 5) | New code needed, proposed bss.not-ready.allocation-not-confirmed-by-accounting (survey knock-on notes; replaces `bss.undecided.management-confirmation-of-calculated-allocations`, Financial Advisory 9) | Nothing is issued to the team | Waits for the confirmation |
+| Accounting & financial reporting does not confirm the calculated allocation against the books | New code needed, proposed bss.declined.allocation-not-confirmed-by-accounting (survey knock-on notes; Financial Advisory 9) | Nothing is issued to the team | The calculation is made again |
 | The accountable role does not accept the calculated result | `bss.declined.profit-participation-result-not-accepted` | Nothing is issued or returned (guarantee 6) | The calculation is made again |
 | A team's profit participation is asked for and none has been approved yet | `bss.not-ready.profit-participation-result-not-approved` | No unapproved figure is shown as the team's profit participation | Waits for the approval |
 | A team's profit participation is asked for and none has been calculated | `bss.not-found.no-profit-participation-calculated` | Nothing is returned as the team's profit participation | Waits for the calculation |
@@ -99,7 +104,7 @@ Edges within `bss:journey/new-product-economics` only.
 | --- | --- | --- | --- |
 | `bss:capability/profit-participation-calculation` | requires | `bss:capability/product-p-l-reporting` | Precondition 2 holds only because that capability built the product-level P&L view (its guarantee 1); stage 4 before stage 5 |
 | `bss:capability/profit-participation-calculation` | requires | `bss:capability/cost-allocation` | Precondition 3 holds only because that capability assigned the costs by the one method (its guarantee 1); stage 4 before stage 5 |
-| `bss:capability/profit-participation-calculation` | precedes | `bss:capability/budget-planning-advice` | Stage 5 comes before stage 6 (its second use in the journey). Not `requires`: no precondition of the budget advice rests on a calculated participation |
+| `bss:capability/profit-participation-calculation` | precedes (to be removed) | `bss:capability/budget-planning-advice` | Stage 5 leaves the journey (Financial Advisory 10), so this order edge goes; listed in the survey knock-on notes |
 
 No edge is reported to `mgmt:capability/funding-envelope-accounting` or `mgmt:capability/team-and-consolidated-bookkeeping` (stage 3): they come earlier, but only through the product-level P&L view, and the envelope is not a recorded input (Open question 1). `mgmt:capability/profit-participation-rule-setting` makes precondition 1 true and is not in this journey; that edge belongs to the journeys both are used in.
 
@@ -115,9 +120,9 @@ No edge is reported to `mgmt:capability/funding-envelope-accounting` or `mgmt:ca
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. How the profit rules treat a product still running on a funding envelope, before profit (entry, open question 1; the journey's gap on stage 5). Decides what stage 5 produces for a new product, and so the first scenario for this journey. Needs agreement from `mgmt-finance-investor-relations`.
-2. Whether the Management Team confirms the calculated figures before they are issued to a team (entry, open question 3). Would put a Management Team step between calculation and issue, and fix the order in guarantee 2.
-3. When the calculation is made, when a new product enters it, and whether it may rest on a period that is not closed (entry, open questions 5 and 6).
+1. *Decided 7 December 2026 (Financial Advisory 10):* no figure until the product has profit; stage 5 leaves `bss:journey/new-product-economics` (guarantee 8).
+2. *Decided 7 December 2026 (Financial Advisory 9):* Accounting & financial reporting confirms the figures against the books before issue (guarantee 2; precondition 5). The Management Team step is not yet a capability; needs agreement from `mgmt-finance-investor-relations`.
+3. When and how often the calculation is made, and what counts as having profit (entry, open questions 5 and 6). It rests only on a closed period (Financial Advisory 1).
 
 Parked:
 

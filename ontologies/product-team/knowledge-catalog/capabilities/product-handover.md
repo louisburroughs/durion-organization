@@ -16,6 +16,9 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
 ---
 
 # Product handover
@@ -40,7 +43,7 @@ All candidates from the graph; none is agreed.
 - **Contributing:** Site reliability engineer (`pt:role/site-reliability-engineer`; operational knowledge and running procedures for the receiving team); Team purchasing coordinator (`pt:role/team-purchasing-coordinator`; transfer of the team's vendor arrangements); Domain modeler (`pt:role/domain-modeler`; handover of the domain model and context map).
 - **In the journeys, from other roles:** Portfolio steward (`mgmt:role/portfolio-steward`; the decision, the cover, the rebuild and the confirmation of the handover); Membership coordinator (`pt:role/membership-coordinator`; onboarding of the new members in a rebuild); Catalog steward (`pt:role/catalog-steward`) and Work coordinator (`pt:role/work-coordinator`) in a transfer.
 
-Who in the team does the handover when most members have left is not recorded (gap on stage 3 of `pt:journey/product-cover-handover`; Open questions, 3).
+When the team has lost most of its people, the remaining members do the handover; if none remain, the role in Product portfolio management that holds the rebuild speaks for the team, with the people arranged as cover (decisions from the steward survey, Product Evolution 11).
 
 ## How it is done
 
@@ -58,7 +61,7 @@ It is also used when a product under cover is handed back (`pt:journey/product-c
 
 ## Ends when
 
-For a transfer: "the receiving team runs the product with its knowledge, contracts and access, and customers see no break in service" (outcome of `pt:journey/product-transfer`), with the handover confirmed (stage 7). For cover: the product keeps running under cover. For a rebuild no source states the end; the journey's outcome is that the team "has enough members to run the product". What shows that receivers are ready is not defined (Open questions, 4).
+For a transfer: "the receiving team runs the product with its knowledge, contracts and access, and customers see no break in service" (outcome of `pt:journey/product-transfer`), with the handover confirmed (stage 7). For cover: the product keeps running under cover. For a rebuild no source states the end; the journey's outcome is that the team "has enough members to run the product". For a transfer, the handover is confirmed only when the transfer plan (part of Product continuity planning) is agreed, the version history is complete, the runbooks are approved, and the receiving members are on call and have production access (Product Evolution 14). During the transfer both teams hold on-call duty and access for an overlap; Identity & access management grants and revokes access under Business Support's policy; and the whole catalog history passes with its holds (Product Evolution 15).
 
 ## Exceptions
 
@@ -70,10 +73,13 @@ Settled by a recorded decision or by the sources:
 - **Intellectual property is to be assigned or a contract signed above delegated limits.** Reserved outside the team (Product Team domain map, "What the team decides, and what is reserved").
 - **Readiness of the receivers is to be confirmed.** A person confirms it, never an AI agent (the graph's reason for the mode; candidate).
 
+- **A transfer's handover is to be confirmed and one of its four conditions is not met.** It is not confirmed (Product Evolution 14).
+- **The handover is asked to grant or revoke production access.** It does not: Identity & access management does, under Business Support's policy (Product Evolution 15).
+
 Not settled; each is an open question:
 
-- Most members have left and nobody in the team can do the handover.
-- The receivers are not ready, or do not accept that they are.
+- The receivers do not accept that they are ready.
+- How long the on-call and access overlap lasts.
 - Customer contracts on a transfer between Durion teams (gap on stage 4 of `pt:journey/product-transfer`), and how budget and profit participation move (gap on stage 6).
 - The roles that cover from outside the team holds (gap on stage 4 of `pt:journey/product-cover-handover`).
 - The shared model registry is not told when the governing team changes (gap on stage 1 of `tech:journey/shared-model-governance-handover`).
@@ -105,9 +111,9 @@ Not settled; each is an open question:
 
 1. **Whether a rebuild is a case of this capability.** The graph's description names two cases: a transfer the Management Team has decided, and cover. `mgmt:journey/product-team-rebuild` uses the capability at stage 4 for the members chosen for the rebuilt team, and the glossary's "Successor member" (candidate) covers a member who joins "to keep a product supported". Whether the remaining members hand over to the new ones here, or all of it is New member onboarding, is not recorded; the two capabilities share the stage.
 2. **No agreed message carries the handover.** The only context-map row is "Cover for a product whose team cannot run it", into the Product Team. Nothing carries the succession decision to Product succession & continuity (the row "proposals ⇄ venture, succession & failure decisions" ends in New product & ontology proposals), the handed-over product to a receiving team or to cover, the confirmation back to Product portfolio management, or the arrival of formed members from Membership & hiring.
-3. **Who hands over when most members have left.** Not recorded. In a rebuild and in cover this is the usual case, and the knowledge that was never written down has no holder to pass it on.
-4. **What "ready" means and who confirms it.** The graph says people "confirm the receivers are ready"; `pt:journey/product-transfer`, stage 7, names the Continuity steward and the Portfolio steward. Which of them confirms, whether the receivers must agree, and on what showing, are not recorded.
-5. **What passes with the product.** The ontology, product knowledge and running procedures are named by the roles and journeys. Whether customer contracts, vendor arrangements, production access, budget and profit participation pass by this capability or by the others the transfer journey uses is not recorded; two of them are journey gaps.
+3. *Settled (Product Evolution 11):* the remaining members hand over; if none remain, the role in Product portfolio management that holds the rebuild speaks for the team, with the people arranged as cover. Knowledge that was never written down may still have no holder.
+4. **Who confirms that the receivers are ready.** What "ready" means for a transfer is settled (Product Evolution 14: agreed plan, complete version history, approved runbooks, receiving members on call with production access). `pt:journey/product-transfer`, stage 7, names the Continuity steward and the Portfolio steward; which of them confirms, and whether the receivers must agree, are not recorded.
+5. **What passes with the product.** The ontology with its whole catalog history and holds, product knowledge and running procedures pass; on-call and production access overlap and are granted and revoked by Identity & access management (Product Evolution 15). Whether customer contracts, vendor arrangements, budget and profit participation pass by this capability or by the others the transfer journey uses is not recorded; two of them are journey gaps.
 6. **Handing back and selling.** What is handed back from cover, by whom, and what a handover to a buyer outside Durion may contain are not recorded.
 7. **Personal data.** Product knowledge may hold practitioner research material, and customer relationships concern named people at customers. What may pass, and to cover from outside the team, is not recorded. No legal point is stated here; no source in the RAG covers what US federal or state law (states not listed) or Canadian law would require, or what customer contracts allow.
 8. **Role question, parked:** who holds the Continuity steward role is a role question for the Management domain map's open questions.

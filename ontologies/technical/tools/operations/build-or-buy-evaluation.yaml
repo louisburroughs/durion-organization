@@ -88,6 +88,16 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: always
+      - fact: "Recorded licence advice"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: conditional
+        note: "When advice was given; recorded on receipt in Business Support's licence clearance record (steward survey, Architecture & Standards 7). No context-map row yet."
+      - fact: "A watch finding"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: conditional
+        note: "From Recommended component watch, for a review; the changed recommendation is approved here (steward survey, Architecture & Standards 13)."
     outputs:
       - fact: "The build-or-buy outcome"
         to: "tech:subdomain/component-sourcing-build-or-buy"
@@ -95,8 +105,11 @@ operations:
       - fact: "The outcome, for the destination of the component"
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
+      - fact: "A changed recommendation"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 8]
     errors:
       - "tech.not-ready.component-need-not-stated"
       - "tech.declined.evaluation-buys-and-builds-nothing"
@@ -152,10 +165,11 @@ operations:
     kind: command
     when_to_use: >-
       Use it when the need falls away, or when a recommended component is reviewed and the earlier
-      outcome is no longer to be acted on.
+      outcome is no longer to be acted on. Reusable frameworks & components is told: pending intake
+      stops and a review of the component already in the set starts.
     when_not_to_use: >-
-      Never called by an AI agent. It ends no contract and withdraws no component from the reusable
-      set. It records no new outcome; record one for that.
+      Never called by an AI agent. It ends no contract and removes no component from the reusable
+      set automatically. It records no new outcome; record one for that.
     inputs:
       - fact: "The build-or-buy outcome"
         from: "tech:subdomain/component-sourcing-build-or-buy"
@@ -169,8 +183,11 @@ operations:
       - fact: "That no outcome stands"
         to: "open"
         personal_data: false
+      - fact: "A withdrawn outcome"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [3]
-    guarantees: [3]
+    guarantees: [3, 7]
     errors:
       - "tech.not-found.no-build-or-buy-outcome"
       - "tech.declined.evaluation-buys-and-builds-nothing"
@@ -180,8 +197,8 @@ operations:
         - "tech:role/sourcing-analyst"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Who is told when an outcome is withdrawn is open (contract, error behaviour, last row)."
+    open: false
+    open_note: "Closed by the steward survey (Architecture & Standards 8): Reusable frameworks & components is told; pending intake stops and a review starts, without automatic removal."
 
 open_questions:
   - "No operation serves a Product Team or Business Support: four of their journeys use the capability and no context-map row carries a request or an answer (contract open question 4)."

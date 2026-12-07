@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/trade-compliance-advice
 graph_nodes: [bss:capability/trade-compliance-advice]
-sources: [bss:catalog/capability/trade-compliance-advice, bss:catalog/specification/trade-compliance-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/contract/contract-drafting, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
+sources: [bss:catalog/capability/trade-compliance-advice, bss:catalog/specification/trade-compliance-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/contract/contract-drafting, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)"]
 ---
 
 # Trade compliance advice: capability contract
@@ -43,10 +43,11 @@ Promises a Product Team, or the Management Team's Compliance, that asks which sa
 1. The one who asked is told which sanctions and export-control constraints apply, and why (scenario "A team is advised which sanctions and export-control constraints apply").
 2. Each constraint names the jurisdiction it comes from. Where the answer depends on a US state or a country that is not recorded, the advice names that as an open point and none is chosen (same scenario; `CLAUDE.md`, Jurisdiction).
 3. The constraints stated are those the third-party expert service gave, and no advice is passed on until the Regulatory advisor has approved it (scenario "Advice reaches the one who asked only after the Regulatory advisor has approved it").
-4. It classifies no product: a Product Team that asks how to classify has advice, and the classification stays its own (scenario "The Product Team classifies its own product").
+4. It classifies no product: any member of a Product Team who asks how to classify has advice, naming the product and the programme version it was given against, and the classification stays the team's own, which Compliance records as given (Legal 15; scenario "The Product Team classifies its own product").
 5. It screens nobody and decides no screening result: the programme and the screening stay with the Management Team's Compliance (scenario "The programme and the screening stay with Compliance").
 6. It neither approves nor refuses a deal or a customer; it is advice (entry, Exceptions; context map, design principle 2; same scenario).
 7. Where the approved advice names trade-compliance terms a contract must carry, Contract support knows which (scenario "The trade-compliance terms a contract must carry reach Contract support").
+8. On a contract, trade advice is asked only where Contract support sees a trade question; it is not a condition of every contract's signature, and sanctions screening follows Compliance's programme (Legal 2; scenario "Trade advice on a contract is given only where Contract support sees a trade question").
 
 ## Error behaviour
 
@@ -95,6 +96,6 @@ No edge is reported to the capabilities that share stage 3 (`bss:capability/lega
 2. What follows when the advice says a deal cannot go ahead (entry, open question 3).
 3. What the Regulatory advisor's approval covers (entry, open question 4); guarantee 3 says only that it comes first.
 4. Personal data in a trade question, and what may go to the outside service (entry, open question 5).
-5. Who asks in `bss:journey/contract-request-to-signature`, stage 3 (entry, open question 8).
+5. *Closed by Legal 2:* in `bss:journey/contract-request-to-signature`, stage 3, Contract support asks only where it sees a trade question (guarantee 8).
 6. Outside law on sanctions and export controls: no source in the RAG (US federal first, then Canada; other countries where Durion sells).
 7. What happens when the service cannot deliver or the advice is not accepted; whether the advice is kept (entry, open questions 6 and 9).

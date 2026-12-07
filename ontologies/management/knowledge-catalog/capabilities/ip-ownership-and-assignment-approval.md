@@ -15,11 +15,12 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml (candidate journey pt:journey/authorized-venture-handover)
   - mgmt:rag/organizational-operating-model
   - mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
 ---
 
 # IP ownership and assignment approval
 
-Holds Durion's intellectual property and approves the IP assignments Business Support prepares.
+Holds Durion's intellectual property, keeps the IP register, and approves the IP assignments and registrations Business Support prepares (Strategy & Governance 13).
 
 ## Where it sits
 
@@ -39,11 +40,11 @@ Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode.
 
 ## Starts when
 
-Business Support's Intellectual property support hands over a prepared IP assignment for approval (context maps: "IP assignments for approval", into the Management Team). In the candidate journey `mgmt:journey/new-venture-to-running-team` that is at stage 6, "Handover of the venture to its team"; the Product Team's own journey for the same hand-over has a stage "Recording and assignment of IP". What IP an authorized venture needs assigned is not recorded (open question 2).
+Business Support's Intellectual property support hands over a prepared IP assignment or registration for approval (context maps: "IP assignments for approval", into the Management Team; registrations added by Strategy & Governance 13). In the candidate journey `mgmt:journey/new-venture-to-running-team` that is at stage 6, "Handover of the venture to its team"; the Product Team's own journey for the same hand-over has a stage "Recording and assignment of IP". What IP an authorized venture needs assigned is not recorded (open question 2).
 
 ## Ends when
 
-The prepared assignment is approved or declined by the holder of the approving role, and an approved assignment that has been executed is on record for the corporation. Durion's intellectual property that the assignment concerns is held in Product portfolio management.
+The prepared assignment or registration is approved, or declined with the decline recorded, by the holder of the approving role. Approval ends at "approved": a signatory listed in Governance then signs the assignment, outside this capability (Strategy & Governance 13). Durion's intellectual property, and the IP register, are held in Product portfolio management.
 
 ## Exceptions
 
@@ -53,12 +54,13 @@ Settled by the maps or by recorded decisions:
 - A Product Team, the Business Support Team or the Technical Team does not assign IP: assignment is reserved to the Management Team ([policy](../policies/ip-assignment-reserved-to-the-management-team.md)).
 - Preparing an assignment is not done here: it sits in Business Support's Intellectual property support.
 - Licensing Durion's intellectual property to others is out of scope for now and is not approved here (Management domain map, Decisions from review).
+- Product portfolio management keeps the IP register, and approves registrations as well as assignments, deciding what to register on Legal's advice; a decline is recorded (Strategy & Governance 13).
+- Approval ends at "approved"; a signatory on Governance's list then signs. Signing is not part of this capability (Strategy & Governance 13).
+- A filing waits for an executed assignment; a sale's assignments wait for the decision to sell and the draft IP clauses; a venture's hand-over waits for the assignment of IP from outside Durion (Strategy & Governance 13).
 
 Not settled; each is an open question:
 
-- Which role signs an assignment for the corporation.
-- Where the record of Durion's IP is kept.
-- Whether registrations are approved here.
+- Which listed signatory signs an assignment for the corporation.
 - The approver has a personal stake in the assignment.
 - An assignment whose validity depends on law that the RAG does not hold.
 
@@ -87,10 +89,10 @@ A prepared assignment may identify the party the IP moves from or to, who may be
 
 ## Open questions
 
-1. **Signature.** The candidate journeys end with the assignment "approved and signed", and `bss:journey/ip-assignment` records the gap "Which role signs an assignment is not named in the domain map". `mgmt:journey/ip-assignment-approval` has a separate stage "Signature for the corporation" with no capability of this subdomain behind it. Whether signing is part of this capability or of Governance (which keeps the list of who may sign for or bind the company) is not recorded. For the steward: it changes whether "approved" or "approved and signed" ends the capability.
-2. **What IP an authorized venture needs assigned at hand-over** (stage 6 of the journey), and from whom to whom: the proposing team's work already belongs to the corporation or not is a legal and employment question no source here answers. Whether stage 6 can complete while an assignment is not approved is not recorded.
-3. **Where the record of Durion's IP is kept.** The mode reason says "the IP register is kept by rule" inside this capability; Business Support has `bss:capability/ip-recording` ("Recording Durion's intellectual property assets and where they came from") and its journeys end with "Update of the IP record" by the IP recorder; the Corporate secretary contributes a "Record of executed IP assignments". Whether these are one record or three, and which subdomain holds each, is not recorded.
-4. **Registrations.** Business Support's domain map says it prepares "assignments and registrations for Management Team approval" and `bss:journey/ip-registration` uses this capability; the Management domain map, the graph description and the context-map row name assignments only.
+1. **Signature.** Settled on 7 December 2026 (Strategy & Governance 13): approval ends at "approved", and a listed signatory then signs. Which signatory is not recorded (Governance's list has no content yet).
+2. **What IP an authorized venture needs assigned at hand-over** (stage 6 of the journey): settled in part (Strategy & Governance 13): the hand-over waits for the assignment of IP from outside Durion. Whether the proposing team's own work needs an assignment is a legal and employment question no source here answers.
+3. **Where the record of Durion's IP is kept.** Settled on 7 December 2026 (Strategy & Governance 13): Product portfolio management keeps the IP register. Business Support's `bss:capability/ip-recording` and the Corporate secretary's "Record of executed IP assignments" still describe records of their own; whether they become inputs to this register is for `bss-legal` and Governance.
+4. **Registrations.** Settled on 7 December 2026 (Strategy & Governance 13): approved here, on Legal's advice. The Management context-map row still names assignments only.
 5. **The decision back.** The context-map row runs one way ("Into the Management Team"). No row carries the approval or the decline back to Intellectual property support.
 6. **Direction of an assignment.** The candidate journeys cover IP moving into Durion and out of it (a sale or spin-off). Whether an assignment out of Durion needs more than this approval (the board, the investors) is not recorded.
 7. **What the approver checks.** No criteria are recorded. The CTO contributes the identification of the technical assets covered (graph).

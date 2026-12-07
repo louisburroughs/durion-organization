@@ -72,7 +72,7 @@ All codes are new and reported in the run notes.
 | The method is asked for and none has been set | `tech.not-found.ontology-method-not-found` | No draft is given in its place | Waits for, or asks for, the method; the team's own modeling is unaffected |
 | The method is asked to model a team's domain, approve or change a team's domain map or context map, or be required of a team | `tech.declined.outside-domain-modeling-method` | Nothing of it is done (guarantees 3 and 4) | The team models and agrees its own maps; a requirement comes only from Standards |
 | Teams are to be told that the method was revised or retired | `tech.undecided.ontology-method-change-notice-not-defined` | The set method can be read; no notice is sent on an assumption | Stops and raises the open question (entry, open question 1) |
-| A revision is to reach Domain agent methods by a step nobody has defined | `tech.undecided.ontology-method-to-agent-methods-handoff-not-defined` | Nothing is handed off on an assumed step; the set method can be read | Stops and raises the open question (entry, open question 2) |
+| A revision that the methodologist has not set is to be sent to Domain agent methods as "method revised" | `tech.not-ready.ontology-method-not-set` | No message is sent; the method set before stands (guarantees 2 and 7) | Puts the draft to the Ontology methodologist |
 
 ## Rules enforced
 
@@ -87,6 +87,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 | --- | --- | --- | --- |
 | `tech:capability/domain-modeling-and-context-mapping-method` | parallel_with | `pt:capability/strategic-domain-modeling` | Both at stage 7, "Drawing of the domain map", with no order given. Not `requires`: the Product Team's contract leaves the methods open as a condition (`pt:catalog/contract/strategic-domain-modeling`, input "Ontology methods and coaching") |
 | `tech:capability/domain-modeling-and-context-mapping-method` | parallel_with | `pt:capability/model-decision-record` | Both at stage 7, with no order given |
+| `tech:capability/domain-modeling-and-context-mapping-method` | parallel_with | `pt:capability/bounded-context-mapping` | Both at stage 8, "Drawing of the context map", once Knowledge Engineering 12 is carried into the journey; proposed, not yet in the graph |
 | `tech:capability/domain-modeling-and-context-mapping-method` | precedes | `tech:capability/gherkin-acceptance-criteria-method` | Technical context map, row "specification practice": "Specifications follow from the domain model"; stage 7, then stage 12 |
 
 ## Links
@@ -95,11 +96,11 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 - Specification: [`../specifications/domain-modeling-and-context-mapping-method.feature`](../specifications/domain-modeling-and-context-mapping-method.feature)
 - Rules: [`product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md)
 - Decisions: Technical domain map, Knowledge Engineering (Ontology engineering methods); Decisions from review, "Is there a method for building an ontology from a product that already exists" (that work is *Reverse engineer existing product*, not this capability).
-- Cross-domain contracts it relies on: [`ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching`](ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching.md) (draft). None is written for the row "knowledge-engineering method" to Domain agent methods.
+- Cross-domain contracts it relies on: [`ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching`](ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching.md) (draft). None is written for the row "knowledge-engineering method" to Domain agent methods; it would carry the agreed "method revised" message (Knowledge Engineering 11).
 
 ## Open questions
 
-1. How teams learn that the method was revised or retired (entry, open question 1).
-2. How a change of method reaches Domain agent methods (entry, open question 2): precondition 3 and the third input are open.
-3. Whether stage 8 of the journey should use the method (entry, open question 3).
+1. How Product Teams learn that the method was revised or retired (entry, open question 1).
+2. Settled 7 December 2026 (Knowledge Engineering 11): "method revised" on the row "knowledge-engineering method" (precondition 3; guarantee 7).
+3. Settled 7 December 2026 (Knowledge Engineering 12): stage 8 uses the method (guarantee 8).
 4. Guarantees 1 to 5 rest on the graph's candidate mode, draft maps, a draft policy and guidelines not shown to be approved; none is ratified.

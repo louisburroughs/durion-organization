@@ -195,7 +195,6 @@ operations:
       - "pt.not-found.content-update-not-found"
       - "pt.undecided.content-update-timing-against-release"
       - "pt.undecided.help-content-accessibility-check"
-      - "pt.undecided.help-content-channel-to-customers"
       - "pt.undecided.help-content-disclosure-gate"
       - "pt.undecided.customers-told-of-corrected-content"
     permission: "pt:permission/help-content-currency/approve-content-update"
@@ -210,7 +209,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted update to lagging help content, before it stands."
     open: true
-    open_note: "Contract open questions 2, 4 to 7: timing against a release, accessibility, route to customers, disclosure gate, telling customers."
+    open_note: "Contract open questions 2, 4, 6 and 7: timing against a release, the legal accessibility standard, disclosure gate, telling customers. The route to customers is settled: one source, help centre and in-product help (steward survey, Shared Operations other 19); the accessibility guidance comes from the Technical Team (Customer Experience 11)."
 
 events: []
 

@@ -14,6 +14,8 @@ sources:
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 18)
 ---
 
 # Supplier payment
@@ -55,7 +57,8 @@ Settled by a map, a decision or a catalog entry:
 
 Not settled; each is an open question:
 
-- Who may release a payment under the bank mandate (gap in *Managing cash and releasing payment runs*, stage 4).
+- Whether the bank mandate needs two authorizations for a release. The release itself sits in Treasury controls administration, and whoever pays neither scheduled nor released the run (Finance & Investor Relations 4, 7 December 2026).
+- Settled: a purchase that has not cleared the security, privacy and sanctions checks is not paid (Finance & Investor Relations other 18).
 - Whether anyone confirms that what was bought was received before payment (gap in *Paying a supplier invoice*, stage 3).
 - The payments due do not fit within the cash plan, so a supplier waits; which payments wait is open in payment run planning.
 - The bank does not confirm a payment, or a payment is returned.
@@ -94,7 +97,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. Who may release a payment under the bank mandate, and whether two authorizations are needed (payment run planning entry, open question 1). The contract stops on `mgmt.undecided.cash-movement-authority-not-defined`.
+1. **Release: settled.** Treasury controls administration releases the run; the role that pays is separate from scheduling and release (Finance & Investor Relations 4). The graph's contributor "Treasurer (scheduling and release of the payment runs)" now spans two capabilities that need separate roles; whether the Treasurer may also be a caller here is a role question. Whether two authorizations are needed is Governance's to record.
 2. Whether receipt of what was bought is confirmed before payment, and by whom (the graph gives the Corporate buyer "confirmation of the corporation's orders behind the invoices", which is not the same fact).
 3. How this capability and supplier invoice processing divide the work: the journey *Managing cash and releasing payment runs* uses this capability, not invoice processing, to assemble the payments due, so the contract takes the matched invoice as an input and supplies the payment due. Whether that is right is not stated in the sources.
 4. Whether the payments due reach a run as totals or payment by payment (payment run planning entry, open question 7).

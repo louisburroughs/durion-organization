@@ -9,10 +9,10 @@
 #          ontologies/technical/domain-models/journey-map.md (Running a research partnership),
 #          ontologies/business-support/domain-models/domain-map.md (Contract support; scope decision
 #          "Contract signature"),
-#          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate)
+#          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
-# Not covered, because undecided: feedback to a university or research partner about graduates
-# (tech:journey/graduate-intake, stage 4); whether a research partnership is a strategic partnership
+# Not covered, because undecided: whether a research partnership is a strategic partnership
 # needing Management Team agreement; the research agreement (ownership of results, intellectual property,
 # data sharing, signature authority) and whether it must exist before anything is shared; a partner's
 # people in the Technical Team's sandboxes; publication of shared results; closing, renewing and a
@@ -47,3 +47,10 @@ Feature: Research partnership coordination
     When the joint research is completed
     Then the shared results are recorded
     And promising results are available for generalization and validation
+
+  Scenario: A university graduates are hired from is not a research partner on that ground
+    Given Durion has hired graduates from a university
+    And no research partnership with that university is recorded
+    When the university is to be told, or asks, how its graduates have fared
+    Then nothing about a graduate is taken in or told by research partnership coordination
+    And the request goes to Talent Development, where a university graduates are hired from is handled

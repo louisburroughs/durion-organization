@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/ip-recording
 graph_nodes: [bss:capability/ip-recording]
-sources: [bss:catalog/capability/ip-recording, bss:catalog/specification/ip-recording, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, pt:catalog/policy/reference-material-rights-not-assumed, bss:catalog/capability/licence-clearance-recording, mgmt:catalog/contract/ip-ownership-and-assignment-approval, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml]
+sources: [bss:catalog/capability/ip-recording, bss:catalog/specification/ip-recording, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, pt:catalog/policy/reference-material-rights-not-assumed, bss:catalog/capability/licence-clearance-recording, mgmt:catalog/contract/ip-ownership-and-assignment-approval, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 16)"]
 ---
 
 # IP recording: capability contract
@@ -28,7 +28,7 @@ Promises Durion, and Product portfolio management which owns Durion's intellectu
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The IP record entry | The asset, its origin, and which of the material in it is of third-party origin | Intellectual property support. Open: where Durion's IP record is kept (`mgmt.undecided.ip-record-holder`; entry, open question 1) | Open (entry, open question 6) |
+| The IP record entry | The asset, its origin, and which of the material in it is of third-party origin | Intellectual property support, which keeps Durion's one IP record for Product portfolio management (Legal 16) | Open (entry, open question 6) |
 | The entries for review | The entries recorded since the last review | IP recorder | Open (entry, open question 6) |
 | The record kept for the IP owner | The recorded assets and their origin, for Product portfolio management (`bss:journey/ip-recording`, outcome) | Product portfolio management. Open: no context-map row carries it (entry, open question 5) | Open |
 
@@ -48,7 +48,8 @@ Promises Durion, and Product portfolio management which owns Durion's intellectu
 5. Recording assigns nothing and decides no ownership: no intellectual property moves, and ownership is held in Product portfolio management (scenario "Recording an asset assigns nothing and decides no ownership"; Management policy, points 1, 3 and 4).
 6. Recording prepares and files no registration (scenario "Recording an asset files no registration").
 7. It gives no legal advice and promises nothing about whether an asset is protected or owned in law (graph mode reason; entry, "Rules it depends on"; no scenario).
-8. Whoever holds the record keeps it under the retention schedule and legal holds (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`; no scenario: no period is recorded).
+8. Intellectual property support keeps the record under the retention schedule and legal holds (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`; no scenario: no period is recorded).
+9. Durion's IP record is one record, kept in Intellectual property support for Product portfolio management, which owns the IP and approves assignments; no second register is kept (Legal 16; scenario "Durion's IP record is one record, kept in Intellectual property support").
 
 ## Error behaviour
 
@@ -58,7 +59,6 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | --- | --- | --- | --- |
 | The asset, or its origin, is not stated | `bss.not-ready.ip-asset-or-origin-not-stated` (*new*) | Nothing is recorded for it. *Proposed shape:* no scenario covers it | States the asset and where it came from, then asks again |
 | A notice of a new asset is to come from another team and no agreed message carries it | `bss.undecided.ip-asset-notice-route` (*new*) | Open | Stops and raises the open question (entry, open questions 2 and 5) |
-| The record is to be written or read and no source says where it is kept | `mgmt.undecided.ip-record-holder` | Open | Stops and raises the open question (entry, open question 1) |
 | Third-party material is to be recorded as Durion's intellectual property | `bss.declined.third-party-material-not-durion-ip` (*new*) | It is recorded as of third-party origin, not as Durion's (guarantee 4) | Records it as third-party; raises the rights question with the team that holds the material |
 | Recording is asked to assign intellectual property | `mgmt.not-permitted.ip-assignment-outside-management-team` | No intellectual property is assigned (guarantee 5) | Takes the need to `bss:capability/ip-assignment-preparation` |
 | Recording is asked to decide who owns an asset | `bss.not-permitted.ip-recording-decides-no-ownership` (*new*) | No ownership is decided here (guarantee 5) | Takes the question to Product portfolio management, where ownership is held |
@@ -95,7 +95,7 @@ No edge is reported to `pt:capability/ontology-bundle-setup`, `pt:capability/res
 
 ## Open questions
 
-1. Where Durion's IP record is kept (entry, open question 1); a cross-team conflict with the Management Team's capability.
+1. *Closed by Legal 16:* the one record is kept here, for Product portfolio management. The Management Team's capability and `mgmt.undecided.ip-record-holder` are to be brought into line (survey knock-on notes).
 2. Whether a product's ontology bundle must be recorded, and by what route notice reaches Intellectual property support (entry, open questions 2 and 5).
 3. Recording at stage 4 before the inventory at stage 5 (entry, open question 3).
 4. What an origin holds, and whether it may name a person (entry, open question 6).

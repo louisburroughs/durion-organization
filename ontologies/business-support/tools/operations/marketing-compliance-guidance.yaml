@@ -48,7 +48,7 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "After a change in marketing rules; from Regulatory & compliance advisory or the Management Team's obligations register, with no row (contract open question 6)."
+        note: "After a change in marketing rules; from Regulatory & compliance advisory or the Management Team's obligations register, with no row (contract open question 5)."
     outputs:
       - fact: "Constraints proposed for a method or template"
         to: "bss:role/marketing-methods-steward"
@@ -144,7 +144,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "No row carries it to this subdomain (contract open question 6)."
+        note: "No row carries it to this subdomain (contract open question 5)."
     outputs:
       - fact: "Affected methods and templates"
         to: "bss:role/marketing-methods-steward"

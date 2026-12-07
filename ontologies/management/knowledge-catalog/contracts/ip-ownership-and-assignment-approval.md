@@ -17,38 +17,42 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
 ---
 
 # IP ownership and assignment approval: capability contract
 
-Promises Business Support's Intellectual property support that an assignment it has prepared ends in one decision of the Management Team, approved or declined, and promises the company that no intellectual property is assigned on anything less than that approval.
+Promises Business Support's Intellectual property support that an assignment or registration it has prepared ends in one decision of the Management Team, approved or declined with the decline recorded, and promises the company that no intellectual property is assigned on anything less than that approval and the signature of a listed signatory. The IP register is kept here.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The prepared IP assignment | An assignment of intellectual property into or out of Durion, prepared for approval (context maps: "IP assignments for approval") | Intellectual property support (Business Support); IP recorder (candidate role) | yes, where the other party is a person: the identity of the party the IP moves from or to. Where the assignment is held is Open (entry, open question 3) | always |
+| The prepared IP assignment or registration | An assignment of intellectual property into or out of Durion, or a registration, prepared for approval with Legal's advice on what to register (context maps: "IP assignments for approval"; Strategy & Governance 13) | Intellectual property support (Business Support); IP recorder (candidate role) | yes, where the other party is a person: the identity of the party the IP moves from or to; held in the IP register here | always |
+| For a sale's assignment: the decision to sell and the draft IP clauses | That the sale is decided, and the IP clauses as drafted (Strategy & Governance 13) | Product sale and spin-off (Product portfolio management); outside counsel's drafts through Governance | no | for an assignment in a sale |
 | The technical assets the assignment covers | Which technical assets are covered | Chief technology officer (candidate contributing role) | no | Open: when it is needed (entry, open question 7) |
 | The result of the check | What a check of the prepared assignment found | Product portfolio management (this capability) | no | always, before the decision. Open: what is checked |
 | The decision of the approver | That the holder of the approving role approves or declines the assignment | Portfolio steward (candidate role) | no | always |
-| That an approved assignment has been executed | The fact of execution. Open: which role signs (entry, open question 1) | Open | no | before the executed assignment is recorded |
+| That an approved assignment has been executed | The fact of execution by a signatory on Governance's list (Strategy & Governance 13) | Governance (Signing authority register; the signatory) | no | before the executed assignment is recorded, and before a filing |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The decision on the assignment | Approved, or declined | Product portfolio management (held there). Open: how it reaches Intellectual property support; no context-map row carries it back (open question 1) | no |
-| The record of an executed IP assignment | That an approved assignment was executed | Corporate secretary (candidate contributing role). Open: which subdomain holds it and how it relates to Business Support's IP record (entry, open question 3) | yes, where the other party is a person |
+| The decision on the assignment or registration | Approved, or declined with the decline recorded | Product portfolio management (the IP register). Open: how it reaches Intellectual property support; no context-map row carries it back (open question 1) | no |
+| The approved assignment, for signature | That the assignment is approved and awaits a listed signatory | Governance (a signatory on the list) | yes, where the other party is a person |
+| The IP register | Durion's intellectual property, its approved and executed assignments and registrations, and the declines (Strategy & Governance 13) | Product portfolio management (held there) | yes, where the other party is a person |
 
 ## Preconditions
 
 1. Intellectual property support has prepared the assignment and handed it over for approval (context maps, "IP assignments for approval"; specification, "A prepared assignment is approved"). In the journey the preparing capability is outside the journey's stages (`bss:capability/ip-assignment-preparation`).
 2. Before an assignment stands as approved: the holder of the approving role has approved it (specification, "A prepared assignment is approved"; rests on the candidate mode).
 3. Before an executed assignment is recorded: the assignment was approved (guarantee 2; specification, "An assignment that is not approved does not stand").
+4. For an assignment in a sale: the decision to sell has been taken and the draft IP clauses are ready ("A sale's assignments wait for the decision to sell and the draft IP clauses"; Strategy & Governance 13).
 
 ## Guarantees
 
-1. A prepared assignment the approver approves stands as approved by the Management Team, and the decision is on record ("A prepared assignment is approved"). The record of the decision is *Proposed* shape; it is not the record of Durion's IP, whose place is open.
+1. A prepared assignment the approver approves stands as approved by the Management Team, and the decision is on record in the IP register kept here ("A prepared assignment is approved"; Strategy & Governance 13).
 2. An assignment that has not been approved never stands as approved, and a check is never an approval ("An assignment that is not approved does not stand").
 3. A declined assignment does not stand, and preparing it again stays with Intellectual property support: nothing here redrafts it ("A declined assignment goes back to be prepared again").
 4. No intellectual property is assigned by a team's own agreement: an assignment stands only with the Management Team's approval ("A team does not assign intellectual property"; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`).

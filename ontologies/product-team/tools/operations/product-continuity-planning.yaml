@@ -28,7 +28,7 @@ operations:
     kind: command
     when_to_use: >-
       Use it at a health and continuity review, after a dependency has been reduced, when a long absence is covered, or when the Management Team has decided a succession or a transfer and the plan must follow.
-      The draft is a proposal: nothing stands until the members agree it.
+      At a periodic review the draft is a proposal that stands once the members agree it by consensus; between reviews the Continuity steward's update stands alone (Product Evolution 1).
     when_not_to_use: >-
       Do not use it to plan a handover before the Management Team has decided a transfer or split.
       It decides nothing reserved to the Management Team and chooses no receiver.
@@ -69,7 +69,7 @@ operations:
         to: "pt:role/continuity-steward"
         personal_data: true
     preconditions: [2]
-    guarantees: [3, 4, 5, 6]
+    guarantees: [3, 4, 5, 6, 7]
     errors:
       - "pt.not-ready.product-handover-not-decided"
       - "pt.not-permitted.matter-reserved-outside-team"
@@ -86,7 +86,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 3 and 5: whether the plan of a transfer is held here; what a plan holds; what may be recorded of members' intentions; no agreed message carries most inputs."
+    open_note: "Contract open questions 2, 3 and 5: what a plan holds; what may be recorded of members' intentions; no agreed message carries most inputs. The transfer plan is held here (Product Evolution 14); the Continuity steward's update between reviews stands without consensus (Product Evolution 1)."
 
   - id: "pt:operation/product-continuity-planning/record-continuity-plan-agreed"
     purpose: "Record that the members have agreed, or not agreed, the proposed continuity plan."
@@ -128,7 +128,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 4 and 5: how the plan is agreed and what follows when the members cannot agree; no context-map row carries the plan of a decided action to Project management."
+    open_note: "Contract open questions 4 and 5: what follows when the members cannot agree at a periodic review; no context-map row carries the plan of a decided action to Project management. Settled: consensus is needed at the periodic review only (Product Evolution 1)."
 
   - id: "pt:operation/product-continuity-planning/check-continuity-coverage"
     purpose: "Check a proposed or agreed plan for places where support of the product is not covered."

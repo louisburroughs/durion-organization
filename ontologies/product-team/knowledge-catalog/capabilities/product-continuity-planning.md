@@ -17,13 +17,15 @@ sources:
   - pt:catalog/contract/key-dependency-tracking
   - pt:catalog/contract/product-handover
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)
 ---
 
 # Product continuity planning
 
 Planning how a successful product stays supported as the team and its members change.
 
-In the journey *Transferring a product to successors or another team* (stage 1, Planning of the handover) it is where the team's continuity plan is brought up to date for a transfer or split the Management Team has decided, alongside Product handover, which gathers what is to be passed on.
+In the journey *Transferring a product to successors or another team* (stage 1, Planning of the handover) it is where the team's continuity plan is brought up to date for a transfer or split the Management Team has decided. The transfer plan (what passes, in what order, by when) is part of the continuity plan; Product handover carries it out (decisions from the steward survey, Product Evolution 14).
 
 ## Where it sits
 
@@ -60,7 +62,7 @@ The team has "an up-to-date continuity plan, with any concern raised early" (out
 
 Settled by a recorded decision or by the sources:
 
-- **The members have not agreed the plan.** It does not stand: plans rest on members' own intentions and circumstances, which they must discuss and agree (graph; candidate). The team decides by consensus, never by voting ([invariant](../invariants/consensus-not-voting.md)).
+- **The members have not agreed the plan at its periodic review.** It does not stand: plans rest on members' own intentions and circumstances, which they must discuss and agree (graph; candidate). The team decides by consensus, never by voting ([invariant](../invariants/consensus-not-voting.md)). Between reviews the Continuity steward brings the plan up to date alone; consensus is needed at the periodic review (Product Evolution 1).
 - **The plan would split the team, recruit successors or transfer the product.** It decides none of them: the Management Team does ([policy](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md); Product Team domain map, Product succession & continuity). The team sets out its situation and options in Succession case preparation.
 - **The team cannot run its product.** Cover is arranged by the Management Team, not planned into being here (Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?").
 - **The plan calls for a responsibility to be reallocated, a TMLU changed, a member hired or moved.** None is done here: each sits in Responsibilities & TMLUs or Membership & hiring, and no TMLU content is held in the plan ([policy](../policies/team-keeps-its-own-tmlu-records.md)). Nobody's employment is ended by a plan ([invariant](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)).
@@ -99,10 +101,10 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Planning the handover: this capability or Product handover.** Stage 1 of `pt:journey/product-transfer` uses both. The graph's description of this capability is about a product staying supported as the team changes; Product handover's first operation gathers the handover material. Which of them holds the plan of a transfer (what passes, in what order, by when) is not recorded.
+1. *Settled (Product Evolution 14):* the plan of a transfer is part of this capability. Stage 1 of `pt:journey/product-transfer` still uses Product handover too (graph change listed in the survey knock-on notes).
 2. **What a continuity plan holds.** No source lists its parts, says how often it is brought up to date or defines "successful". The inputs named by the roles and journeys are product health, the agreed key dependency findings, operational continuity, vendor arrangements and, in a long absence, the cover plan.
 3. **Members' intentions and circumstances.** The graph says plans rest on them. What may be written down, who in the team may see it and how long it is kept are not recorded, and they are personal data. No legal point is stated here: no source in the RAG covers what US federal or state law (states not listed) or Canadian law requires for employee personal information of this kind.
-4. **How the plan is agreed.** The graph says members "discuss and agree"; one journey adds a consensus stage. Whether every update needs a consensus decision, or the Continuity steward's agreement is enough between reviews, is not recorded; nor what follows when the members cannot agree.
+4. **How the plan is agreed.** *Partly settled (Product Evolution 1):* the Continuity steward updates the plan alone; the periodic review needs the team's consensus. What follows when the members cannot agree at a review is not recorded.
 5. **No agreed message carries the plan's inputs or outputs** except "product health": the agreed key dependency findings stay inside the subdomain, but operational input (SRE), vendor arrangements (Purchasing & outside services), the cover plan (Responsibilities & TMLUs), the planned work (Project management) and the report to the Management Team that the team cannot run its product have no context-map row.
 6. **Who plans when most members have left** (journey gap; the same question as Product handover's open question 3).
 7. **Role question, parked:** who holds the Continuity steward role is a role question for the Management domain map's open questions.

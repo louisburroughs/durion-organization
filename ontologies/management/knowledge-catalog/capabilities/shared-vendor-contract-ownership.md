@@ -12,6 +12,10 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 ---
 
 # Shared vendor contract ownership
@@ -22,11 +26,13 @@ Holds the contract and owns the relationship with each vendor that every product
 
 Procurement subdomain, Shared Operations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Recorded decision: Procurement holds the contract and owns the relationship with a vendor every product depends on, including supplier risk and exit planning; the Technical Team keeps selecting the vendor and Business Support's Legal drafts (Management domain map, Decisions from review).
 
+Procurement buys and holds the contract for anything the corporation or more than one team uses, such as shared components, AI model accounts and security tests; the Technical Team's build-or-buy outcome is a recommendation, and a single team buys its own within its limits (decisions-steward-survey.md, Shared Operations 7). Billing provider performance matters pass to Procurement (Shared Operations 8).
+
 What sits elsewhere, by the graph edges of the capability and the same decisions:
 
 - Selection of the vendor: Component sourcing (build or buy), Technical Team.
 - Drafting of the vendor contract: Contract support, Business Support Team.
-- For the billing provider: the configuration and data of the standard billing service, and day-to-day work with the provider, sit in Revenue collection & billing operations; staff accounts and access to the provider's console sit in Workplace technology & support (decision "Is the standard billing service part of the finance system?").
+- For the billing provider: the configuration and data of the standard billing service, and day-to-day work with the provider, sit in Revenue collection & billing operations; staff accounts and access to the provider's console sit in Workplace technology & support (decision "Is the standard billing service part of the finance system?"). The provider's performance matters pass from Revenue collection & billing operations to Procurement (Shared Operations 8).
 - Running of the vendor's service inside a product: the Product Team's DevOps.
 - A claim against a shared vendor: Disputes & claims, with the contract facts supplied from here.
 
@@ -57,6 +63,9 @@ Settled by a recorded decision:
 - The capability is asked to select the vendor or to draft the contract. Neither is done here: the Technical Team selects and Business Support's Legal drafts.
 - The capability is asked to configure the standard billing service, to hold its data, or to give staff access to the provider's console. None is done here (decision on the standard billing service).
 
+- The vendor's security, privacy, supplier-risk or sanctions check has failed, or the contract is unsigned: the matter returns to selection, and nothing is integrated or added to the reusable set before signature (Shared Operations 6).
+- The vendor is to be exited: the Management Team decides by consensus, after Enterprise risk has checked the continuity plan; the contract stays held until that decision (Shared Operations 5).
+
 Following from the journey's outcome (not a decision of its own):
 
 - The contract is not signed by the authorised signer. It is not held as a signed contract.
@@ -65,7 +74,6 @@ Not settled; each is an open question:
 
 - What makes a vendor one "every product depends on".
 - The vendor fails to perform, or a matter becomes a claim.
-- The vendor is to be exited: who decides is a recorded gap.
 - A contract with a vendor the corporation itself uses (not every product): it sits with corporate vendor management, and where its signed copy is held is not recorded.
 
 ## Rules it depends on
@@ -97,8 +105,9 @@ Not settled; each is an open question:
 3. Which register holds the signed copy. Stage 8 of *Contract from request to signature* names this capability beside Corporate records keeping (Governance), Customer contract register and Team vendor management (Product Team); whether a shared vendor contract is also a corporate record, and which copy is the one relied on, is not recorded.
 4. Who signs a contract Procurement holds, and whether the delegated signature limits apply to it. The limits are not defined (the same question as `mgmt.undecided.purchase-contract-and-signature`).
 5. What the Product Teams receive on the context-map row "Contracts with vendors every product depends on" (out to the team): the whole contract, its terms of use, or only that it is in force. The Product Team map receives it in Purchasing & outside services; the graph relates this capability to the Product Team's DevOps instead.
-6. No context-map row carries the contract facts from Procurement to Disputes & claims, or the split of work to Revenue collection & billing operations; the graph has both as edges. The point at which a vendor issue becomes a claim is a recorded gap.
-7. Who decides to exit a shared vendor is a recorded gap (*Exiting or replacing a critical vendor*, stage 4); getting Durion's data back or destroyed at exit has no Procurement-side capability (gap, *Managing a corporate vendor from selection to exit*, stage 5).
+6. No context-map row carries the contract facts from Procurement to Disputes & claims, or the billing provider's performance matters from Revenue collection & billing operations to Procurement (decided to pass there: Shared Operations 8); the graph has both as edges. The point at which a vendor issue becomes a claim is a recorded gap.
+7. Who decides to exit a shared vendor: decided (Shared Operations 5), the Management Team by consensus after Enterprise risk checks the continuity plan. Getting Durion's data back or destroyed at exit has no Procurement-side capability (gap, *Managing a corporate vendor from selection to exit*, stage 5).
 8. How this capability, corporate vendor management and supplier risk and exit planning divide the work on one shared vendor: *Resolving a vendor performance issue* uses the first two in the same stage.
 9. Whether a signed contract names a person as signatory, so that the contract held carries personal data. Business Support's cross-domain contract leaves the same point open.
 10. "Supplier" and "vendor" are used for the same parties; only "Supplier" is in the Management glossary, as an open point.
+11. Shared Operations 7 brings anything more than one team uses (shared components, AI model accounts, security tests) into Procurement. Whether those contracts are held in this capability or in corporate vendor management, and whether licence records merge (the survey's note, needing agreement from `tech-architecture-standards`, `pt-product-development` and `bss-procurement-advisory`), is not decided. The decision also calls the Technical Team's build-or-buy outcome a recommendation, while the domain map's earlier decision has the Technical Team selecting a vendor every product depends on; how the two fit is for the steward.

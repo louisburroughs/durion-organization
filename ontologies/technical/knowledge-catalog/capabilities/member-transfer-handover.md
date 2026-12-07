@@ -17,6 +17,8 @@ sources:
   - mgmt:catalog/invariant/only-management-ends-employment
   - pt:catalog/contract/technical-team-member-selection
   - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
 ---
 
 # Member transfer handover
@@ -52,13 +54,13 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 - A receiving team has selected the member: `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`, stage 4, "Handover to the receiving team", after stage 3, the selection; `pt:journey/technical-team-member-selection`, stage 3, "Transfer hand-over from the Technical Team".
 - In `tech:journey/membership-adjustment-after-transfer`, stage 2, "Agreement of the move date and handover", after the "Notice of the selection".
-- In `mgmt:journey/employee-transfer-between-teams`, stage 1, "Receipt of the agreed move": two teams have agreed that an employee moves from one to the other (the journey's trigger). What this capability gives the Management Team in that stage is not recorded (Open questions 1).
+- In `mgmt:journey/employee-transfer-between-teams`, stage 1, "Receipt of the agreed move": two teams have agreed that an employee moves from one to the other (the journey's trigger). This capability gives the Management Team nothing there: the named transfer outcome reaches it from Advancement and transfer reporting, added to that stage before Advancement outcome intake (Technical steward survey, Talent Development 5).
 
 ## Ends when
 
 The receiving team has, from a hand-over the member took part in, what it needs to know about the member's skills and remaining development needs.
 
-Outside this capability: the selection (the receiving team's); making members available (Transfer candidate availability); adjusting the Technical Team's membership and agreeing the move date (Membership change handling); reallocating the member's responsibilities (Responsibility cover planning); the member's TMLU record; onboarding in the receiving team; the report of the transfer outcome to the Management Team (Advancement and transfer reporting, received by Advancement outcome intake); role, pay, agreement, profit-share eligibility, the employment record, payroll and access (stages 2 to 5 of `mgmt:journey/employee-transfer-between-teams`).
+Outside this capability: the selection (the receiving team's); making members available (Transfer candidate availability); adjusting the Technical Team's membership and agreeing the move date (Membership change handling); reallocating the member's responsibilities (Responsibility cover planning); the member's TMLU, which ends on the transfer out with its record kept closed in Responsibilities & TMLUs while the receiving team negotiates a new one (Talent Development 4); onboarding in the receiving team; the report of the transfer outcome to the Management Team (Advancement and transfer reporting, received by Advancement outcome intake); role, pay, agreement, profit-share eligibility, the employment record, payroll and access (stages 2 to 5 of `mgmt:journey/employee-transfer-between-teams`).
 
 ## Exceptions
 
@@ -66,6 +68,8 @@ Settled by a recorded decision:
 
 - **No hand-over without a selection.** A member moves only when a Product Team or the Business Support Team has selected the member ([policy](../policies/transfer-needs-selection-by-the-receiving-team.md)). Nothing is handed over about a member no receiving team has selected.
 - **The hand-over ends no employment and decides no transfer.** The decision to end employment is reserved to the Management Team ([invariant](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)); the transfer is decided by the receiving team's selection.
+- **No TMLU is handed over.** On a transfer out the Technical Team TMLU ends and its record stays closed in Responsibilities & TMLUs; it does not move with the member, and the receiving team negotiates a new one (Technical steward survey, Talent Development 4).
+- **The hand-over tells the Management Team nothing.** The named transfer outcome is reported in Advancement and transfer reporting, once the TMLU is closed (Talent Development 4 and 5).
 
 From the graph (candidate), not from a decision:
 
@@ -106,13 +110,13 @@ No law is stated here. Which rules apply to passing an employee's assessment and
 
 ## Open questions
 
-1. **Does this capability tell the Management Team of the agreed move?** The journey's stage 1 carries the gap "No HR capability receives a transfer explicitly; it falls between New-hire intake and Advancement outcome intake", and the journey is handed from "Technical Team transfer pathways". The only row from this subdomain to the Management Team is "advancement & transfer outcomes" (to Talent retention), which Advancement and transfer reporting uses at the end of a transfer (`tech:journey/transfer-to-product-team`, stage 7), not at its start. No source says that the hand-over carries the agreed move to Human Resources, or what it would carry. No scenario covers it.
+1. *Closed (Talent Development 5):* the hand-over does not tell the Management Team of the agreed move; Advancement and transfer reporting reports the named transfer outcome, and is added before Advancement outcome intake in stage 1 of `mgmt:journey/employee-transfer-between-teams`. Whether this capability should then leave that stage is for the Management graph.
 2. **No context-map row carries the hand-over.** Nothing carries the summary of skills and remaining development needs to Membership & hiring of a Product Team or of the Business Support Team; nothing carries a receiving team's selection back to Advancement & transfer pathways (also open question 2 of `pt:catalog/contract/technical-team-member-selection`); nothing links Advancement & transfer pathways and the Technical Team's own Membership & hiring (the context map records no links for the Team Management subdomains inside the team). No cross-domain contract was written.
 3. **The member's say.** Whether the member may object to what is handed over, or decline the move after being selected, and what follows, is not recorded.
 4. **The accountable role.** The graph makes the Mentor accountable and gives the Talent pathway steward "Coordination with the selecting team"; the journeys' stage roles name the Talent pathway steward first, and stage 1 of `mgmt:journey/employee-transfer-between-teams` does not name the Mentor at all. Who holds either role is a role question, parked in the Management domain map's open questions.
 5. **Moves that are not a selection by a Product Team or the Business Support Team.** The journey's description includes "a member exchange" (Member exchange, Product Team, is in the same stage); `mgmt:journey/product-team-rebuild`, stage 3, uses this capability for people chosen when Product portfolio management rebuilds a team; the decision "Who decides a transfer?" names two receiving teams only. Whether a hand-over is made in these cases, and to whom, is not recorded.
 6. **What is handed over.** What the receiving team "needs to know", whether anything from the member's development record is held back, who in the receiving team may see it and for how long.
 7. **A selection withdrawn, or a member who leaves, before the hand-over.** The handling is not recorded.
-8. **Order against the membership adjustment.** `tech:journey/transfer-to-product-team` puts the hand-over (stage 4) before Membership change handling (stage 5); `tech:journey/membership-adjustment-after-transfer` and `mgmt:journey/employee-transfer-between-teams` put the two in one stage. Whether the move date is agreed before, with or after the hand-over is not recorded.
+8. **Order against the membership adjustment.** `tech:journey/transfer-to-product-team` puts the hand-over (stage 4) before Membership change handling (stage 5); `tech:journey/membership-adjustment-after-transfer` and `mgmt:journey/employee-transfer-between-teams` put the two in one stage. Whether the move date is agreed before, with or after the hand-over is not recorded. Decided only that closing the TMLU (stage 5) finishes before the outcome is reported (stage 7) (Talent Development 4).
 9. **The Business Support side.** `bss:capability/member-selection` does not mention members made available by the Technical Team (Technical journey map, gap), and the Business Support context map does not mirror the row "members available for selection".
 10. **A signal for the change of access.** `bss:journey/person-access-lifecycle`, stage 3, uses this capability and records the gap "No signal from a team to Identity & access management when responsibilities move is described". No source says this capability gives that signal.

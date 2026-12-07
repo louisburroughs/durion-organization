@@ -4,8 +4,9 @@
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Scope: tech:journey/agent-framework-recommendation, stage 3, and the capability contract only.
-# Kept visible: no operation here recommends, registers, buys, selects a vendor, holds a contract,
-# judges a licence or a vendor's security, or requires any team to adopt anything. Trials run only
+# Kept visible: the recommendation is decided here only after the stage 2 checks (decisions-steward-survey,
+# AI & Agent Engineering 9); no operation here registers, buys, selects a vendor, holds a contract,
+# judges a licence or a vendor's security, demonstrates to teams, or requires any team to adopt anything. Trials run only
 # in the Technical Team's tools-development sandboxes. No candidate is named anywhere in this file.
 
 id: "tech:tools/operations/agent-framework-evaluation"
@@ -32,8 +33,9 @@ operations:
       agent may prepare them in a session a person is driving.
     when_not_to_use: >-
       Do not use it for a trial in production, in a product's environment or in a Product Team's
-      sandbox. Trial results are not an evaluation and recommend nothing. Do not use data in a trial
-      while the sandbox data rules are not stated.
+      sandbox. Trial results are not an evaluation and recommend nothing. Before the stage 2 checks,
+      do not use it unless the framework's own licence allows evaluation use without anyone signing
+      for Durion, and never with customer data; otherwise wait for licence clearance.
     inputs:
       - fact: "The candidate"
         from: "open"
@@ -50,17 +52,23 @@ operations:
         personal_data: false
         required: open
         note: "Graph edge only; no context-map row, and whether always needed is open (contract open questions 5 and 7)."
+      - fact: "Whether the licence allows evaluation use without signing"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+        note: "Who judges it is open (contract open question 2)."
     outputs:
       - fact: "The trial results"
         to: "tech:role/agent-tooling-engineer"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2]
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 6]
     errors:
       - "tech.not-ready.no-candidate-framework-stated"
       - "tech.not-ready.trial-sandbox-not-available"
       - "tech.declined.trial-outside-tools-development-sandbox"
-      - "tech.undecided.trial-before-stage-two-checks"
+      - "tech.not-ready.trial-awaits-licence-clearance"
+      - "tech.declined.customer-data-in-early-trial"
       - "tech.undecided.sandbox-data-rules-not-stated"
     permission: "tech:permission/agent-framework-evaluation/record-framework-trial-results"
     callers:
@@ -69,7 +77,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 3 and 5: whether a trial waits for the stage 2 checks, which data may be used, and how a candidate arrives."
+    open_note: "Contract open questions 2, 3 and 5: who judges that a licence allows evaluation use, what Business Support's policy allows into a sandbox, and how a candidate arrives. Settled: when a trial may start before the checks, and no customer data in it (AI & Agent Engineering 9)."
 
   - id: "tech:operation/agent-framework-evaluation/record-framework-evaluation"
     purpose: "Record the Agent tooling engineer's judgement of a candidate's fit for teams, favourable or not, with the reasons."
@@ -120,6 +128,45 @@ operations:
     open: true
     open_note: "Contract open questions 1 and 4: the criteria of fit, and where the reasons for not recommending are published."
 
+  - id: "tech:operation/agent-framework-evaluation/record-framework-recommendation"
+    purpose: "Record the decision to recommend a candidate agent framework or automation tool, once the stage 2 checks are done, for its register entry and adoption help."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent tooling engineer role has judged a candidate fit for teams
+      and the vendor, licence and security checks of stage 2 are all done. AI may help prepare the
+      record in a session a person is driving.
+    when_not_to_use: >-
+      Never before the stage 2 checks are done. It enters nothing in the register itself, demonstrates
+      nothing to teams (Adoption support does), runs no build-or-buy for a candidate that is neither
+      bought nor built, and requires no team to adopt.
+    inputs:
+      - fact: "The framework evaluation"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The stage 2 checks"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The recommendation decision"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [3, 5]
+    guarantees: [4, 7, 8]
+    errors:
+      - "tech.not-ready.framework-evaluation-not-judged"
+      - "tech.not-ready.recommendation-awaits-stage-two-checks"
+      - "tech.declined.outside-agent-framework-evaluation"
+    permission: "tech:permission/agent-framework-evaluation/record-framework-recommendation"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: no context-map row carries the recommendation to Reusable frameworks & components, Component sourcing or Packaging & dissemination. Settled: the recommendation is decided here and requires the checks (AI & Agent Engineering 9)."
+
   - id: "tech:operation/agent-framework-evaluation/read-framework-evaluation"
     purpose: "Read the judged evaluation of a candidate agent framework or automation tool."
     kind: query
@@ -154,7 +201,7 @@ operations:
     open_note: "Contract open question 5: no context-map row carries an evaluation to Component sourcing, the register or Packaging & dissemination, so their roles are not callers."
 
 open_questions:
-  - "No operation demonstrates a framework to teams: whether demonstrating is done here or in Adoption support is open (contract open question 6)."
+  - "No operation demonstrates a framework to teams: Adoption support does (decisions-steward-survey, AI & Agent Engineering 9)."
   - "No operation publishes the reasons for not recommending: where and by which capability is open (contract open question 4)."
   - "The Sourcing analyst (stage 4), the Component maintainer (stage 5) and the Innovation disseminator (stage 6) are not callers: no context-map row carries an evaluation across the domain boundary (contract open question 5)."
   - "No events: no cross-domain contract carries anything out of Automation & agent tooling for this capability."

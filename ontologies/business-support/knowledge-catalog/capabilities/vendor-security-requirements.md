@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/vendor-security-requirements]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)"]
 ---
 
 # Vendor security requirements
@@ -52,14 +52,15 @@ Settled by a recorded source:
 - **An assessment result is not a purchase decision.** A Product Team places its own orders and manages its own vendors within its limits; the Management Team buys for the corporation ([policy](../policies/procurement-advice-is-advisory.md); domain map, Decisions from review, "Who buys, and who advises?"). The result says what is met and what is missing. What a result of "not met" obliges the buyer to do is not decided (open question 3).
 - **The capability drafts and signs no contract.** Contract terms are drafted in Contract support (domain map, Legal); this capability changes only the published requirements and its own assessment results.
 - **Privacy requirements are not set here.** They are published in Privacy & data protection ([policy](../policies/privacy-requirements-published-once-for-every-team.md)); the Privacy officer contributes them for vendors that handle personal data (graph).
+- **The data classification sets which vendor security requirements apply** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 12). The classification is set in [Data classification](data-classification.md).
+- **The security and privacy checks come before the team's choice of vendor, and their results reach contract drafting as recommended terms the team adopts** (Data Management & Security 12; needs agreement from `bss-procurement-advisory`, `bss-legal` and `bss-people-enablement`). The team still chooses and buys; the terms are recommended, not imposed.
 
 Not settled; each is an open question:
 
 - The content of the requirements: none is in the repository.
 - Whether the requirements bear on a customer or partner contract, where Durion is not the buyer (open question 1).
-- What follows when a vendor does not meet a requirement (open question 3).
+- What follows when a vendor does not meet a requirement, beyond the recommended terms (open question 3).
 - Which evidence from a vendor is acceptable (open question 4).
-- Whether an assessment must be done before a vendor contract is signed (open question 5).
 
 ## Rules it depends on
 
@@ -101,10 +102,10 @@ Nothing in the Business Support or Management RAG covers security requirements f
 ## Open questions
 
 1. **What this capability gives a customer or partner contract.** Stage 3 of the contract journey uses it for every contract request, and the journey covers customer, partner and vendor contracts. The capability is about vendors. Whether it applies only when the counterparty is a vendor, or also when a customer asks Durion to accept the customer's own security terms (where Durion is the vendor), is not recorded. The stage's name ("regulatory, trade and privacy terms") does not mention security terms at all.
-2. **No context-map row carries the requirements to Contract support**, to the Management Team's Procurement, to the Technical Team or to a Product Team. The only row is to Vendor management advice. Product Teams and the Technical Team receive "security policies"; whether vendor security requirements are part of those is not recorded. In the contract journey the requirements therefore reach the Contract counsel by no agreed message.
+2. **No context-map row carries the requirements to Contract support**, to the Management Team's Procurement, to the Technical Team or to a Product Team. The only row is to Vendor management advice. It is decided (Data Management & Security 12) that the check results reach contract drafting as recommended terms; the row that carries them is still to be added. Product Teams and the Technical Team receive "security policies"; whether vendor security requirements are part of those is not recorded.
 3. **What follows when a vendor does not meet a requirement**: an exception, a compensating control, or not buying. Recorded as a gap in `bss:journey/vendor-security-check`, stage 4. Until it is decided, a result of "not met" is information for the buyer and nothing more can be specified.
 4. **Which evidence from a vendor is acceptable** is not recorded (gap in `bss:journey/vendor-security-check`, stage 2), nor how a vendor's evidence reaches Security policy & risk: no external-party row links a vendor to this subdomain, so the evidence comes through the team that asks.
-5. **Whether an assessment is required before a vendor contract is signed, or is a service a team may ask for.** The contract journey has no assessment stage; stage 3 identifies terms only. The repository's rule is that Business Support enables rather than gates, and that security policies are accepted as they are. Nothing records which holds here.
+5. **Whether an assessment is required before a vendor contract is signed.** Decided (Data Management & Security 12): the checks come before the team's choice, and which requirements apply follows the data classification. In the contract journey the decision moves the check ahead of stage 3; the journey's stages are to be brought in line.
 6. **Two capabilities assess vendors.** This one "helps assess vendors against" the requirements, with each result approved by a role; Vendor security requirements guidance (`bss:capability/vendor-security-requirements-guidance`, Vendor management advice) is "helping a team check a vendor against them", where "a role approves each assessment". Which of the two holds the assessment and which role approves the result is not recorded. This entry describes the assessment as the graph describes it here. Needs agreement from `bss-procurement-advisory`.
 7. **Whether "vendors must meet security requirements" becomes a catalog policy**, in which team, and of what kind. It is a context-map reason today.
 8. **What starts a change to the requirements**, how a change is made known, and what happens to vendors already assessed or contracted under the earlier version.

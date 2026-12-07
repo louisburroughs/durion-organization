@@ -100,7 +100,7 @@ operations:
         to: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 5]
+    guarantees: [2, 5, 6, 7]
     errors:
       - "pt.not-found.scope-change-not-found"
     permission: "pt:permission/scope-change-initiation/approve-scope-change"
@@ -113,9 +113,9 @@ operations:
       required: true
       approver_role: "pt:role/roadmap-steward"
       moment: before_effect
-      what_is_approved: "That the flagged candidate is a scope change to start with the model."
-    open: true
-    open_note: "Contract open question 2 (for the steward): whether the Roadmap steward's confirmation is enough, or the team's consensus is needed first."
+      what_is_approved: "That the flagged candidate is a scope change to start with the model. The Roadmap steward's confirmation is enough to start it (Product Evolution 1)."
+    open: false
+    open_note: "Settled: the Roadmap steward's confirmation is enough to start; the team's consensus is needed to agree the scope change at journey stage 5 (Product Evolution 1)."
 
   - id: "pt:operation/scope-change-initiation/decline-scope-change"
     purpose: "Decline a flagged scope change so that it does not stand and nothing starts."
@@ -244,7 +244,7 @@ events:
     operation: "pt:operation/scope-change-initiation/hand-over-scope-change"
 
 open_questions:
-  - "Whether the Roadmap steward's confirmation is enough to start a scope change or the team's consensus is needed first is for the steward (contract open question 2); approve-scope-change may change shape when it is answered."
+  - "The Roadmap steward's confirmation is enough to start a scope change; the team agrees it later by consensus (Product Evolution 1). approve-scope-change keeps its shape."
   - "No context-map row carries the domain model or the Domain modeler's input to Product roadmap & improvement (contract open question 3); a builder cannot fix what the comparison may read until it is answered."
   - "Where the existing product scope ends and how it is stated is not recorded (contract open question 1); the flag has no test to check against."
   - "Whether scope changes are pushed when confirmed or read when modelling starts is open in the cross-domain contract (question 4); both an event and a list operation are designed."

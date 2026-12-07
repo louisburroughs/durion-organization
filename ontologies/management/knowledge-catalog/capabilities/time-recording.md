@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/policy/employment-and-payroll-records-kept
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:rag/research-note-employee-records-and-benefits
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 7)
 ---
 
 # Time recording
@@ -59,10 +60,10 @@ Settled by recorded decisions:
 
 - Time worked sits in Payroll & benefits; where a person works is read from the work-location record in Employment & separation (Decisions from review, "Who owns time worked, leave and the record of where people work?").
 - South Carolina is the pay benchmark and does not say where people work (Management domain map), so it is never used as the place whose rules a time record must meet.
+- Time is recorded for every employee, whatever the role and whether or not a role is exempt under US federal wage law (steward survey Human Resources 7).
 
 Not settled; each is an open question:
 
-- Whether time is recorded for every employee or only for some roles.
 - Who records the time worked, and whether anyone confirms it. Product Teams have no managers.
 - A time record that is found to be wrong after it has been supplied to payroll.
 - The pay period itself: no source says how long it is or when it closes.
@@ -98,7 +99,7 @@ Still missing: any US state or Canadian provincial rule on hours of work or time
 
 ## Open questions
 
-1. Whether time is recorded for every employee or only for some roles. It depends on which Durion roles are exempt under US federal wage law, which is not recorded (policy entry, open question 2), and on state law, which is not in the RAG. For the steward: it changes who this capability covers.
+1. **Closed** (steward survey Human Resources 7): time is recorded for every employee. Which roles are exempt under US federal wage law still matters for what a record must hold (policy entry, open question 2); state law is not in the RAG.
 2. Who records the time worked (the employee, a tool, someone else), when, and whether anyone confirms it. Product Teams have no managers; no source names a confirming role.
 3. What a time record holds: only hours per day and week, or also the team or product the time was worked for. `mgmt:journey/payroll-run`, stage 6, records payroll costs per team; whether that draws on time records is not stated.
 4. The pay period and when it closes are not recorded (the payroll processing entry leaves the pay cycle open as well).

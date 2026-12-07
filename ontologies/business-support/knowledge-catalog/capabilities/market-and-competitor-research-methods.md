@@ -11,11 +11,12 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 12)
 ---
 
 # Market and competitor research methods
 
-Provides methods teams use to size a market and to analyse competitors and substitute products for their own product. The capability supplies methods, not research: each team makes its own study.
+Provides methods teams use to size a market and to analyse competitors and substitute products for their own product, and that the Management Team uses for its corporate market intelligence (decided, Marketing & Analytics Enablement 12). The capability supplies methods, not research: each team makes its own study.
 
 ## Where it sits
 
@@ -43,7 +44,7 @@ One of these, each from a journey map (candidates):
 
 ## Ends when
 
-The team holds the approved research methods and sizes its own market and analyses its own competitors and substitute products with them. Business Support has made no study.
+The team holds the approved research methods and sizes its own market and analyses its own competitors and substitute products with them; for the Management Team, it gathers its own corporate market intelligence with them. Business Support has made no study.
 
 ## Exceptions
 

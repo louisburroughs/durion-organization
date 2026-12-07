@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
 ---
 
 # Governance report handling: capability contract
@@ -45,7 +46,7 @@ Promises the person who reports a concern about Governance that the report is re
 
 ## Preconditions
 
-1. Someone has reported a concern about Governance or a person acting in it, and the report has reached Human Resources ("A report about Governance is received in Human Resources, not in Governance"; journey trigger).
+1. Someone has reported a concern about Governance or a person acting in it, a complaint about a member of Governance included, and the report has reached Human Resources ("A report about Governance is received in Human Resources, not in Governance"; "A complaint about a member of Governance is received here as a report about Governance"; journey trigger; steward survey Human Resources 5).
 2. For passing the report on for investigation: the report does not concern a C-level executive ("A report about a C-level executive is left to the board"; policy, item 4).
 3. For passing the report on for investigation: the person who would investigate it is not the person it concerns ("A report not about a C-level executive is investigated by someone who is not its subject"; Decisions from review, "Can a Management Team member's complaint be investigated from inside?").
 4. For passing the findings on: the investigation findings are recorded in Employment & separation (`mgmt:catalog/contract/complaint-investigation`, guarantee 1; "The findings go to whoever decides, and decide nothing themselves").
@@ -59,6 +60,7 @@ Promises the person who reports a concern about Governance that the report is re
 5. The findings decide nothing here; for a Management Team member below C-level they are for the C-level executives to decide ("The findings go to whoever decides, and decide nothing themselves"; Decisions from review, "Who decides the outcome ...?").
 6. Nothing about the individuals concerned leaves Human Resources, except the findings for the decision on the outcome (same scenario; context map, Human Resources shared kernel; `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`).
 7. A person receives, routes and passes on the report; an AI agent at most helps prepare the record in a session that person drives ("A person handles the report, with AI help only for the record"; graph mode, AI-assisted, and mode reason).
+8. A complaint about a member of Governance is received here as a report about Governance; the person reporting is handed over for protection at intake, once; and the outcome is decided by someone other than the investigator ("A complaint about a member of Governance is received here as a report about Governance"; "The outcome is decided by someone other than the investigator"; steward survey Human Resources 5).
 
 ## Error behaviour
 
@@ -66,7 +68,6 @@ Promises the person who reports a concern about Governance that the report is re
 | --- | --- | --- | --- |
 | A report is to be routed or passed on and its receipt in Employment & separation is not recorded | `mgmt.not-ready.governance-report-not-received` | Nothing is routed or passed on | Records the receipt first |
 | The matter is not a report about Governance | `mgmt.not-permitted.matter-not-a-report-about-governance` | It is not received here as a report about Governance | Brings a complaint about a Management Team member to Governance, and any other complaint to complaint intake |
-| The report concerns a Management Team member whose responsibilities are in Governance, and whether it is a report about Governance or a complaint about a Management Team member is to be settled | `mgmt.undecided.report-about-governance-member-route` | It is received and held here; it is not passed to Governance or investigated on an assumed route | Stops and raises the open question (entry, open question 1) |
 | Governance, or a person acting in it, is asked to receive, investigate or decide the report | `mgmt.not-permitted.governance-report-handled-in-governance` | Nothing is passed to Governance for that purpose (guarantee 1) | Keeps the report in Employment & separation |
 | An investigation here is asked for a report about a C-level executive | `mgmt.not-permitted.c-level-complaint-investigated-in-house` | No investigation is opened in Employment & separation (guarantee 2) | Leaves the report for the board |
 | A report about a C-level executive is to be taken to the board | `mgmt.undecided.governance-report-route-to-board` | The report stays recorded in Employment & separation; nothing is passed to the board or through Governance over an assumed route | Stops and raises the open question (entry, open question 2) |

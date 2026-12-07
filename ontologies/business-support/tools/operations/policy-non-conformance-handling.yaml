@@ -74,7 +74,7 @@ operations:
       approved; for a privacy requirement, with the Privacy officer. An AI agent may draft the
       path in a session the Security risk architect drives.
     when_not_to_use: >-
-      Do not use it to grant an interim exception, which is undecided, or to impose a path on
+      Do not use it to record a risk acceptance (record-risk-acceptance) or to impose a path on
       the team. It carries out nothing in the team's product or system.
     inputs:
       - fact: "The record of the shortfall"
@@ -111,7 +111,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether an interim exception exists is open (contract open question 2); no rating scale is defined, so precondition 3 cannot hold today."
+    open_note: "No rating scale is defined, so precondition 3 cannot hold today; the risk appetite is not set (contract open question 2)."
 
   - id: "bss:operation/policy-non-conformance-handling/record-agreed-path"
     purpose: "Record the path agreed with the team and pass the open risk to Enterprise risk."
@@ -164,8 +164,8 @@ operations:
       Use it when follow-up shows the team meets the published policy the shortfall was
       recorded against. An AI agent may prepare the record in a session a person drives.
     when_not_to_use: >-
-      Do not use it to close a shortfall the team has not met, or to record what follows when
-      the agreed path is not followed, which is undecided.
+      Do not use it to close a shortfall the team has not met; an unfollowed path is handed
+      over with hand-over-unfollowed-path.
     inputs:
       - fact: "The record of the shortfall"
         from: "bss:subdomain/security-policy-risk"
@@ -179,7 +179,6 @@ operations:
     guarantees: [1]
     errors:
       - "bss.not-found.no-policy-non-conformance-recorded"
-      - "bss.undecided.non-conformance-path-not-followed"
     permission: "bss:permission/policy-non-conformance-handling/record-policy-met"
     callers:
       roles:
@@ -188,7 +187,77 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What follows when the agreed path is not followed is open (contract open question 5); whether Enterprise risk is told when a shortfall closes is not recorded."
+    open_note: "Whether Enterprise risk is told when a shortfall closes is not recorded."
+
+  - id: "bss:operation/policy-non-conformance-handling/record-risk-acceptance"
+    purpose: "Record an owning team's written, time-limited acceptance of a security risk, within the risk appetite and where the policy allows."
+    kind: command
+    when_to_use: >-
+      Use it when the owning team has accepted a security risk instead of fixing the shortfall,
+      in writing and for a limited time, and the policy allows an exception. An AI agent may
+      draft the record in a session a person drives.
+    when_not_to_use: >-
+      Never record an acceptance above the risk appetite, or one not in writing or not
+      time-limited. Recording it does not set the policy aside for anything else.
+    inputs:
+      - fact: "The record of the shortfall"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+      - fact: "The approved assessment of the risk left open"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of the team's risk acceptance"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2, 6]
+    errors:
+      - "bss.undecided.security-policy-exception-route"
+      - "bss.undecided.security-risk-treatment-and-acceptance"
+      - "bss.declined.security-risk-acceptance-outside-appetite"
+    permission: "bss:permission/policy-non-conformance-handling/record-risk-acceptance"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Decided who accepts and where it is recorded (Data Management & Security 11). Still open: the risk appetite and which policies allow an exception (contract open question 2); no context-map row carries the team's acceptance in (contract open question 1)."
+
+  - id: "bss:operation/policy-non-conformance-handling/hand-over-unfollowed-path"
+    purpose: "Hand a team's unfollowed path to consensus facilitation, with the steps already taken, so that it can go on to Governance if needed."
+    kind: command
+    when_to_use: >-
+      Use it when follow-up shows the team is not following the agreed path. The published
+      policy keeps binding the team throughout.
+    when_not_to_use: >-
+      It imposes nothing on the team and decides nothing; facilitation and escalation give
+      direction, and the team must still agree.
+    inputs:
+      - fact: "The record of the shortfall"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An unfollowed path, for facilitation"
+        to: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 7]
+    errors:
+      - "bss.not-found.no-policy-non-conformance-recorded"
+      - "bss.undecided.policy-non-conformance-handover-message"
+    permission: "bss:permission/policy-non-conformance-handling/hand-over-unfollowed-path"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The route is decided (Data Management & Security 11); no context-map row yet links Security policy & risk to Consensus facilitation & escalation support."
 
   - id: "bss:operation/policy-non-conformance-handling/read-non-conformance"
     purpose: "Read a recorded shortfall: the policy concerned, the risk left open, the agreed path and whether it is open or met."
@@ -237,7 +306,7 @@ events:
 
 open_questions:
   - "No context-map row carries a team's report of a shortfall in, or the agreed path back (contract open question 1), so no event is defined for either and the team side is 'open'."
-  - "Whether an interim exception exists, and who grants it, is open (contract open question 2); no exception operation is designed."
-  - "What follows when the agreed path is not followed is open (contract open question 5); no escalation operation is designed."
+  - "Who accepts a risk and where an exception is recorded are decided (Data Management & Security 11); record-risk-acceptance stays open until the risk appetite is set."
+  - "An unfollowed path goes to consensus facilitation, then Governance (Data Management & Security 11); hand-over-unfollowed-path stays open until a row carries it."
   - "The rating scale is not defined, so the risk left open cannot be rated today."
   - "Where a shortfall also concerns an approved technical standard, no row links Security policy & risk to Standards; no referral operation is designed."

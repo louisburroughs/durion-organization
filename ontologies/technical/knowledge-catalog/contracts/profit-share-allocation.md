@@ -23,6 +23,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
 ---
 
 # Profit-share allocation: capability contract
@@ -70,8 +72,7 @@ Promises the Technical Team's members that the team's share of total company pro
 | A proposal or an allocation is asked for and the team's calculated share for the period has not reached the team | `tech.not-ready.calculated-share-not-received` | Nothing is proposed, agreed or passed on | Wait for the calculation (Business Support, Product economics & profit participation) |
 | An allocation is to be agreed and no allocation proposal has been prepared | `tech.not-ready.allocation-proposal-not-prepared` | Nothing is agreed | The Team budget steward prepares a proposal |
 | A proposal is to be read, recorded or passed on as the team's allocation and the team has not agreed it by consensus | `tech.not-ready.profit-share-allocation-not-agreed` | Guarantee 2 holds: nothing stands as the allocation and nothing is passed on | Take the proposal to the team's consensus decision (Consensus decision-making) |
-| The team does not reach consensus on the allocation | `mgmt.declined.consensus-not-reached` | The matter is undecided; no option stands | Keep working on it. Where it goes next is open for a matter that is not a hiring decision: see the next row |
-| A failed consensus on the allocation is to be escalated | `tech.undecided.escalation-procedure-not-defined` | The allocation stays undecided | Stop and raise the open question (open question 2) |
+| The team does not reach consensus on the allocation | `mgmt.declined.consensus-not-reached` | The matter is undecided; no option stands | Take it to Business Support's consensus facilitation, then to Governance; the outcome returns the matter to the team, which must then agree itself (Team Management 3; Escalation to management). Nothing is passed on for payout on an escalation's outcome alone |
 | A vote or tie-breaker is proposed to settle the allocation | `mgmt.declined.vote-or-tie-breaker` | The allocation is not decided | Return to seeking consensus |
 | An AI agent is to propose or agree a member's share, or to record the team's agreement | `tech.not-permitted.profit-share-allocation-by-ai-agent` | Nothing is proposed, agreed or recorded | The team's members act themselves |
 | The capability is asked to calculate or change the team's share, to change the profit participation rules, to pay a member or to change base pay | `tech.declined.outside-profit-share-allocation` | Guarantees 3 and 5 hold: none of it is done | Product economics & profit participation for the calculation; Accounting & financial reporting for the rules; Payroll & benefits for pay |
@@ -101,8 +102,7 @@ Edges to capabilities of `mgmt:journey/profit-share-bonus-payout` only.
 | --- | --- | --- | --- |
 | Profit-share allocation | requires | Profit participation calculation (`bss:capability/profit-participation-calculation`) | The share allocated is the one calculated for the team (precondition 1) |
 | Profit-share allocation | precedes | Bonus payout (`mgmt:capability/bonus-payout`) | Stage 2 before stages 3 and 4; the bonus payout contract covers a Product Team's allocations only, so no precondition there rests on this capability yet |
-
-The team's own consensus (`tech:capability/consensus-decision-making`) makes precondition 3 true and is not a capability of this journey; it is a stage of `tech:journey/profit-share-allocation-cycle`.
+| Profit-share allocation | requires | Consensus decision-making (`tech:capability/consensus-decision-making`) | Precondition 3: the allocation requires the team's consensus, and stage 2 uses each team's Consensus decision-making (Team Management 2). The edge and the stage change are for pass 2 |
 
 ## Links
 
@@ -115,7 +115,7 @@ The team's own consensus (`tech:capability/consensus-decision-making`) makes pre
 ## Open questions
 
 1. The basis for allocating among members is not decided (entry, open question 1).
-2. What happens when the team cannot reach consensus on the allocation; the decided route covers hiring decisions only (entry, open question 3).
+2. *Closed (Team Management 3, 7 December 2026):* a failed consensus on the allocation takes the same route as hiring: Business Support's consensus facilitation, then Governance, with the matter returned to the team.
 3. Whether the Technical Team's share may or must go to something other than its members (entry, open question 2).
 4. Whom the allocation covers when membership changed within the period (entry, open question 5).
 5. How the agreed allocation reaches Payroll & benefits, and what is checked there; no context-map row and no payout contract covers the Technical Team (entry, open question 7).

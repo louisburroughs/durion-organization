@@ -29,7 +29,8 @@ operations:
     when_not_to_use: >-
       It changes nothing and approves nothing. Today it can give no result
       against the limit, because the outside-buying limit has no value. It
-      never assumes a limit and never says what follows above one.
+      never assumes a limit and keeps no check of its own: it calls the one
+      check of the limit (steward survey, Finance 11).
     inputs:
       - fact: "The need: the good or outside service the product needs, and the supplier the team wants it from"
         from: "pt:role/team-purchasing-coordinator"
@@ -42,16 +43,16 @@ operations:
         required: always
         note: ""
       - fact: "The published outside-buying limit"
-        from: "open"
+        from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: always
-        note: "No value is defined, and no context-map row brings the limit to this subdomain (contract open questions 2 and 4)."
+        note: "Tested by the one check of the limit against the value published in the service catalog (Finance 11). No value is defined, and which capability holds the check is not recorded (contract open questions 2 and 4)."
     outputs:
-      - fact: "Whether the purchase is within the limit and fits the team budget"
+      - fact: "Whether the purchase is within the limit and fits the team budget; above the limit, that the Management Team must decide it"
         to: "pt:role/team-purchasing-coordinator"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [3]
+    guarantees: [3, 6, 7]
     errors:
       - "pt.not-ready.purchase-need-not-stated"
       - "pt.not-ready.budget-headroom-not-confirmed"
@@ -66,7 +67,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 4: the limit has no value and its route to this subdomain is not agreed."
+    open_note: "Contract open questions 2 and 4: the limit has no value, and which capability holds the one check is not recorded. Settled (Finance 11): above the limit the team may plan the purchase and the Management Team decides it; the Business Support code for an above-limit purchase stays listed until a Product Team code replaces it in errors.md."
 
   - id: "pt:operation/product-purchasing/propose-order"
     purpose: "Draft an order for a good or an outside service, for the accountable role to approve."

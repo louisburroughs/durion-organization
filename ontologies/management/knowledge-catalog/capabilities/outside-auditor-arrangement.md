@@ -46,17 +46,18 @@ An audit is due, or the board or investors call for one (trigger of `mgmt:journe
 
 ## Ends when
 
-An outside auditor stands as arranged for the audit, engaged to report to the board, and what the auditor reports has reached Governance for the board (context map: "findings reported to the board"). The report's way to the board is [Board reporting](board-reporting.md); the journey's outcome is that the auditor's report has reached the board and the shortfalls it found are with Compliance for follow-up.
+An outside auditor stands as arranged for the audit, engaged to report to the board, and what the auditor reports has reached Governance for the board (context map: "findings reported to the board"). The report's way to the board is [Board reporting](board-reporting.md); Governance passes the findings to Compliance for follow-up (Strategy & Governance 8).
 
 ## Exceptions
 
 Settled by a recorded decision or an existing contract:
 
 - No outside auditor has been arranged when an audit is to be supported or the auditor's testing is to be taken in: nothing is named as the auditor, and the matter comes to Governance (financial statement preparation contract, `mgmt.not-ready.outside-auditor-not-arranged`; control testing contract, precondition 4).
+- The auditor is chosen in Governance and ordered through Procurement; it reports to the board, and Governance passes its findings to Compliance (Strategy & Governance 8).
+- Appointing the outside auditor is in the board's reserved set: the board appoints the auditor chosen in Governance (Strategy & Governance 1).
 
 None of the following is settled; each is an open question.
 
-- The board itself appoints the auditor, or objects to the auditor selected (gap in the journey, stage 1).
 - The auditor selected does not take the engagement, or cannot be independent of Durion.
 - The auditor's report is late or is not delivered.
 - The engagement must be signed, or its cost needs a budget confirmation or the board's approval.
@@ -91,12 +92,12 @@ The engagement is with a firm, not a person; whether a contact at the firm is a 
 
 ## Open questions
 
-1. Whether the board itself appoints the auditor (gap in `mgmt:journey/outside-audit-cycle`, stage 1). Until it is decided, no scenario says who makes the selection final beyond the capability's candidate mode.
-2. Whether the audit firm is chosen and ordered through Procurement (vendor sourcing and selection, corporate purchasing) or chosen in Governance with Procurement's support. The graph says "support for the engagement of the audit firm as a corporate vendor"; the journey lists the three capabilities in one stage with no order. Needs agreement from `mgmt-shared-operations`.
+1. Settled on 7 December 2026 (Strategy & Governance 1): the board appoints the auditor.
+2. Settled on 7 December 2026 (Strategy & Governance 8): the firm is chosen in Governance and ordered through Procurement (Corporate purchasing). Stage 1 of the journey still lists Vendor sourcing and selection.
 3. What makes an auditor independent, and what a selection is measured against. Nothing is recorded, and the conflict-of-interest rule's content is not in a catalog.
 4. What the audit covers and how often it is due ("books and controls" is all the domain map says), and whether one engagement covers the financial audit and the testing of controls. The split between the outside financial audit (Governance), certification audits (Standards) and control testing (Compliance) is not spelled out (gap in `mgmt:journey/control-testing-cycle`, stage 3).
 5. How Accounting & financial reporting and Compliance learn that an auditor is arranged: their contracts depend on it and no context-map row carries it.
-6. How the shortfalls an audit finds reach Compliance: the journey's outcome says they are with Compliance for follow-up, the context map sends the findings to Governance, and no row carries them on (`mgmt.undecided.audit-shortfall-link-not-agreed`). Whether this capability, board reporting or the auditor passes them on is not recorded. Needs agreement from `mgmt-risk-compliance`.
+6. Settled on 7 December 2026 (Strategy & Governance 8): Governance passes the findings to Compliance. No context-map row carries them yet.
 7. Who signs the engagement, and whether its cost needs a budget confirmation (Team budget & profit-share allocation) or the board's approval. The delegated signature and buying limits are not defined.
 8. The context map has two rows between the external auditors and Governance; whether they are one link or two is not recorded.
 9. What follows when the auditor does not take the engagement, reports late or is to be replaced.

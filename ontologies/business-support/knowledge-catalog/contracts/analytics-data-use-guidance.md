@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/analytics-data-use-guidance
 graph_nodes: [bss:capability/analytics-data-use-guidance]
-sources: [bss:catalog/capability/analytics-data-use-guidance, bss:catalog/specification/analytics-data-use-guidance, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, bss:catalog/contract/privacy-requirements-publication, bss:catalog/contract/analytics-method-library, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md]
+sources: [bss:catalog/capability/analytics-data-use-guidance, bss:catalog/specification/analytics-data-use-guidance, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, bss:catalog/contract/privacy-requirements-publication, bss:catalog/contract/analytics-method-library, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 11)]
 ---
 
 # Analytics data-use guidance: capability contract
@@ -31,6 +31,7 @@ Promises a team that asks guidance on using business data in its own analysis, r
 | --- | --- | --- | --- |
 | Data-use guidance | How the published requirements bear on the team's use of a kind of data, and why | The team that asked: Business analytics (Product Team). Route Open (open question 4) | no |
 | Draft data-use guidance | New, revised or privacy-sensitive guidance, or the data-use check of a draft method, awaiting approval | Candidate role `bss:role/analytics-methods-steward` | no |
+| Result of the data-use check | That a drafted method passed its check (approved) or did not; publication of the method waits for it to pass | Analytics method library (same subdomain; Marketing & Analytics Enablement 1) | no |
 | A matter no requirement covers | That a question is not covered by any published requirement | Data Management & Security (Privacy & data protection or Data governance & stewardship) | no |
 
 The guidance concerns kinds of data, never records about people: no input or output is personal data.
@@ -48,8 +49,10 @@ The guidance concerns kinds of data, never records about people: no input or out
 3. Guidance never sets, changes or waives a requirement; a matter no published requirement covers is raised with Data Management & Security (scenario "Guidance never sets or changes a requirement").
 4. Guidance is never an approval or refusal of a team's data use or analysis; the team prepares its own data and produces its own analysis (scenario "Guidance is not an approval of the team's analysis").
 5. When a published requirement that guidance rests on changes, the affected guidance is revised to match and issued only once approved (scenario "Guidance is revised after a published requirement changes").
+6. A drafted analytics method whose data-use check the Analytics methods steward has not approved is not published (scenario "A draft method whose data-use check has not passed is not published"; Marketing & Analytics Enablement 1).
+7. Guidance on customer data states the default: de-identified data, and identifiable customer data only where the customer contract and the applicable US state or Canadian province law allow, under Business Support's privacy policy (scenario "Guidance gives de-identified data as the default for customer data"; Marketing & Analytics Enablement 11).
 
-It does not guarantee what holds between the change and the revised guidance (open question 5), or which customer data may be used in a given US state or Canadian province (open question 1).
+It does not guarantee what holds between the change and the revised guidance (open question 5), or which US state or Canadian province law applies to a given customer's data (open question 1).
 
 ## Error behaviour
 
@@ -63,8 +66,7 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 | The Analytics methods steward declines drafted guidance | `bss.declined.data-use-guidance-draft-not-accepted` | The draft does not stand; approved guidance stands | Changes the draft and proposes it again |
 | A team asks for its data use or analysis to be approved or refused | `bss.declined.data-use-guidance-is-not-an-approval` | Nothing is approved or refused (guarantee 4) | Decides itself within the published requirements; for a planned feature, process or vendor, asks for a data protection impact check (`bss:capability/data-protection-impact-checks`) |
 | Business Support is asked to prepare a team's data or do its analysis | `bss.declined.marketing-and-analysis-stay-with-team` (existing) | The team keeps the guidance (guarantee 4) | Prepares its own data and produces its own analysis |
-| The answer depends on a US state or Canadian province that is not recorded | `bss.undecided.privacy-jurisdictions-in-scope` (existing) | No state or province is chosen for the team | Stops and raises the open question (open question 1) |
-| A draft method is checked and no rule says whether the check binds its publication | `bss.undecided.method-check-before-publication` (existing) | The check is recorded; nothing is published on a guess | Stops and raises the open question (open question 3) |
+| The answer depends on a US state or Canadian province that is not recorded | `bss.undecided.privacy-jurisdictions-in-scope` (existing) | The de-identified default stands; no state or province is chosen for the team | Uses de-identified data, or stops and raises the open question (open question 1) |
 | A requirement has changed and the revised guidance is not yet approved | `bss.undecided.data-use-guidance-after-requirement-change` | The changed requirement stands as published; the guidance is not stated as current against it | Stops and raises the open question (open question 5) |
 
 ## Rules enforced
@@ -73,6 +75,7 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 - `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 4, error `bss.declined.marketing-and-analysis-stay-with-team`.
 - Business Support context map, design principle 2 (no catalog entry yet): guarantees 1 and 4, error `bss.declined.data-use-guidance-is-not-an-approval`.
 - Graph mode reason (candidate, not a rule): precondition 3, guarantee 2.
+- Business Support steward-survey decisions (`decisions-steward-survey.md`): Marketing & Analytics Enablement 1 (guarantee 6) and 11 (guarantee 7).
 
 ## Related capabilities
 
@@ -81,13 +84,13 @@ Edges within `bss:journey/analytics-method-lifecycle`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/analytics-data-use-guidance` | requires | `bss:capability/privacy-requirements-publication` | Precondition 2 holds only because the privacy requirements are published (its guarantee 1) |
-| `bss:capability/analytics-method-library` | precedes | `bss:capability/analytics-data-use-guidance` | A method is drafted (stage 2) before it is checked (stage 3). Not `requires`: the check is a condition of nothing yet (open question 3) |
+| `bss:capability/analytics-method-library` | precedes | `bss:capability/analytics-data-use-guidance` | A method is drafted (stage 2) before it is checked (stage 3) |
 | `bss:capability/goal-and-measure-setting-methods` | precedes | `bss:capability/analytics-data-use-guidance` | Stage 2 before stage 3; order only |
 | `bss:capability/analytics-data-use-guidance` | parallel_with | `bss:capability/data-catalog-maintenance` | Same stage 3; its contract is being written in the same run and no source yet makes its output a precondition here |
 | `bss:capability/analytics-data-use-guidance` | parallel_with | `bss:capability/data-classification` | Same stage 3; as above |
 | `bss:capability/analytics-data-use-guidance` | precedes | `bss:capability/service-catalog-publication` | Stage 3 before stage 4; order only |
 
-No edge is reported to the Analytics method library's publication at stage 4: whether the check comes first by rule is open (open question 3), and an edge back would form a loop with the stage-2 edge.
+The check now binds publication (Marketing & Analytics Enablement 1): `bss:capability/analytics-method-library` `requires` this capability for publication at stage 4. That edge is not yet in the graph; with the stage-2 `precedes` it runs both ways between the two capabilities, one for drafting and one for publication.
 
 ## Links
 
@@ -99,9 +102,9 @@ No edge is reported to the Analytics method library's publication at stage 4: wh
 
 ## Open questions
 
-1. Which customer data may be used, by US state, Canadian province and contract (entry, open question 1).
+1. Which US states and Canadian provinces apply to a customer's data; the default is decided (entry, open question 1).
 2. Where Privacy requirements publication's explanation ends and this guidance begins (entry, open question 2). Needs agreement from `bss-data-management-security`.
-3. Whether the data-use check binds a method's publication (entry, open question 3).
+3. Settled (Marketing & Analytics Enablement 1): the data-use check binds a method's publication.
 4. The route of the guidance to teams (entry, open question 4).
 5. What holds between a requirement change and the revised guidance (entry, open question 5).
 6. The question from Service request intake has no context-map row (entry, open question 6).

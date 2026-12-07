@@ -96,10 +96,10 @@ No edge to `pt:capability/tmlu-record-keeping` (stage 5): nothing of the coachin
 
 ## Open questions
 
-1. How an individual's request arrives and what intake may record of it (entry, open question 1).
-2. Whether the team may ask on a member's behalf, and with what agreement of the member (entry, open question 2).
-3. When an engagement ends, who says so and what is kept of it (entry, open question 3).
-4. Whether the team may be told that the member is being coached (entry, open question 4).
+1. What intake may record of an individual's request; the route is Service request intake (entry, open question 1).
+2. Closed (steward survey, Coaching & Advice 3): only the member starts coaching.
+3. What is kept of an engagement; Business Support reports when help ends (entry, open question 3).
+4. Closed (steward survey, Coaching & Advice 2): the team is not told.
 5. What AI may be given of what the colleague says (entry, open question 5).
 6. Other journeys and teams are not covered where they differ (entry, open question 6).
 7. Limits in law to a coach's confidentiality (entry, open question 7).

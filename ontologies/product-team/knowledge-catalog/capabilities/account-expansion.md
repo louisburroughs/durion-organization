@@ -14,6 +14,7 @@ sources:
   - pt:catalog/contract/customer-analysis
   - pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit
   - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
 ---
 
 # Account expansion
@@ -57,6 +58,7 @@ Settled by a recorded rule or decision:
 - The subscription is changed in [Subscription order handling](subscription-order-handling.md), as the plan's rules say, not here (*Expanding an existing customer account*, stage 4).
 - An expansion is proposed on the plans and prices the team has set ([pricing rule](../policies/prices-and-plans-within-the-team-pricing-limit.md)); this capability sets no price and designs no plan.
 - Findings from [Customer analysis](customer-analysis.md) are evidence and decide nothing (that contract's promise): an opportunity is pursued only by a person's decision.
+- **Setup for an expansion.** Only an expansion that needs new configuration, data migration or integration goes through setup. Customer success & accounts asks Customer onboarding & education for it once the subscription is changed, and the scope is confirmed there; training follows the customer's acceptance of the setup, as for a new customer (Decisions from review, steward survey, Customer Experience 2). An expansion that needs none is not set up, and the customer stays with Customer success & accounts throughout.
 
 Not settled; each is an open question:
 

@@ -16,6 +16,8 @@ sources:
   - pt:catalog/contract/customer-analysis
   - pt:catalog/contract/usage-analysis
   - pt:catalog/contract/commercial-results-reporting
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 19)
 ---
 
 # Analytics data preparation
@@ -45,9 +47,15 @@ A role in the team needs an analysis: a request for analysis (`pt:journey/analys
 
 ## Ends when
 
-The analysis question is recorded as a person framed it, and the data it needs is prepared and recorded for that question, ready for the analysis capabilities (Usage analysis, Customer analysis, Marketing effectiveness analysis, Channel performance analysis), whose contracts require prepared data.
+The analysis question is recorded as a person framed it, and the data it needs is prepared and recorded for that question, with the analytics method and version used, ready for the analysis capabilities (Usage analysis, Customer analysis, Marketing effectiveness analysis, Channel performance analysis), whose contracts require prepared data.
 
 ## Exceptions
+
+Settled by decision:
+
+- **Method and version.** Prepared data records the analytics method and the version used (steward survey, Go-to-Market 8).
+- **A method is retired.** The team receives a notice; preparation in progress may finish, marked as done with a retired method (Go-to-Market 8).
+- **A data quality problem** is reported with no personal data in the report (Go-to-Market 19).
 
 Resting on the sources:
 

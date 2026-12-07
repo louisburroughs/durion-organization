@@ -18,6 +18,8 @@ sources:
   - tech:catalog/capability/product-team-innovation-intake
   - tech:catalog/capability/consensus-decision-making
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 13)
 ---
 
 # Research agenda setting
@@ -70,10 +72,13 @@ Settled by a domain map, a context map, the graph or a catalog rule:
 - **A draft is not the agreed agenda.** A collective decision of a team exists only when the team has reached consensus; no vote or tie-breaker settles it (`pt:catalog/invariant/consensus-not-voting`, points 1 and 2, resting for every team on the operating model; Technical domain map, Consensus decisions & escalation). The research agenda is agreed by consensus in `tech:journey/research-agenda-cycle`, stage 4.
 - **A topic on the agenda is not a recommendation and asks nothing of any team.** "Adoption is driven by demonstrated value" (Technical domain map, purpose); recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)). Placing a Product Team's innovation on the agenda is not an approval of that team's work: interfaces to Product Teams are "never routine approval gates" (context-map design rules).
 - **Choosing commits and runs nothing.** Choosing a topic buys, licenses and agrees nothing (that sits in Vendor and licence assessment and Component sourcing), and anything investigated runs only in a tools-development sandbox ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1).
+- **A reserved share for scouted work.** The agreed research agenda reserves a share of capacity for scouted work that the Technology researcher may use alone; beyond that share, a topic needs the team's consensus (steward survey decision, Experimentation & Innovation 12; needs agreement from `tech-team-management`). The size of the share is policy content, not yet written.
+- **When consensus on a new agenda fails.** The previous agreed agenda stands; Business Support's consensus facilitation advises, then Governance gives a new perspective and returns the matter to the team, which must agree itself (Experimentation & Innovation 12).
+- **A change to the MCP specification is not a scouting signal.** It does not start the scouting journey and is not taken in as a candidate topic; MCP specification change uptake keeps its own journey (Experimentation & Innovation 13; needs agreement from `tech-ai-agent-engineering`).
 
 Not settled; each is an open question:
 
-- Whether a single topic chosen between planning cycles, as in the scouting journey, needs the team's consensus (open question 1).
+- The size of the share reserved for scouted work (open question 1).
 - How candidate topics are ranked against each other (open question 2).
 - Whether a candidate not chosen is set aside with a reason or stays a candidate (open question 3).
 - How strategic themes and technical priorities enter, and whether they bind (open question 4).

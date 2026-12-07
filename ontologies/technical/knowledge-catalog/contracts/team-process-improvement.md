@@ -23,6 +23,8 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 13)
 ---
 
 # Team process improvement: capability contract
@@ -60,6 +62,8 @@ Promises the Technical Team's members that what shows how the team could work be
 3. An agreed change is passed to Team decision record keeping to be recorded and to Team work planning to be put into practice; this capability changes no work plan itself ("An agreed change is recorded and put into practice through the team's own planning"; home journey stage 3).
 4. An agreed change is made available to Cross-team improvement sharing; this capability runs no kaizen or gemba walk ("An agreed change is made available for sharing with the other teams"; Technical domain map, Decisions from review on the walks).
 5. It never changes another team's processes, a service agreement or a published service level ("Only the Technical Team's own processes are improved here"; Technical and Management domain maps, "Each team improves its own processes"; Management domain map, Shared services management).
+6. A lesson brought back from a kaizen or gemba walk comes here first; this capability puts any change it leads to to the team's consensus ("A lesson from another team's walk comes here first"; Team Management 13).
+7. In `mgmt:journey/service-performance-review`, stage 4, this capability is kept alongside Team work planning, and it stops on the undecided measure (`tech.undecided.process-measures-not-defined`) until measures for the team's processes are defined (Team Management 6; precondition 4).
 
 ## Error behaviour
 

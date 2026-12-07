@@ -5,11 +5,12 @@
 # sources: ontologies/management/domain-models/domain-map.md (Compliance; Decisions from review, who owns
 #          trade compliance), ontologies/management/domain-models/context-map.md (Product Teams and
 #          Compliance), ontologies/management/domain-models/journey-map.md (Screening a party against
-#          sanctions and export restrictions), ontologies/management/knowledge-graph/graph.yaml
+#          sanctions and export restrictions), ontologies/management/knowledge-graph/graph.yaml,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
 # rules: mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
 # Not covered, because undecided: which restrictions and lists are screened against; what "blocked" obliges
 # the referring team to do; what must follow a true match; rescreening when a list changes and a live
-# subscription on a match; self-service sign-ups; how a team's own vendor reaches screening.
+# subscription on a match; self-service sign-ups.
 # States no law: the RAG holds no source on sanctions or export controls.
 # See Open questions in capabilities/sanctions-and-export-screening.md.
 Feature: Sanctions and export screening
@@ -48,3 +49,16 @@ Feature: Sanctions and export screening
     When the vendor is screened against the sanctions and export restrictions the programme covers
     Then the vendor is recorded as cleared or a match awaits a decision
     And the Corporate buyer has the screening result to act on
+
+  Scenario: A team's vendor is screened at selection on request
+    Given a Product Team is selecting a vendor of its own
+    When the team requests screening of the vendor from Compliance
+    Then the vendor is screened before it is chosen
+    And the team has the screening result to act on
+
+  Scenario: A contract is not drafted before the party's screening result
+    Given a contract with a party is to be drafted
+    And the party has no screening result, or a match awaits a decision
+    When contract drafting is to start
+    Then it waits for the party's screening result
+    And the wait rests on a legal obligation, not on a routine approval

@@ -22,6 +22,8 @@ sources:
   - mgmt:catalog/capability/service-agreement-management
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 13)
 ---
 
 # Team process improvement
@@ -52,7 +54,7 @@ Candidate, from the graph: mode **AI-assisted**, secondary **deterministic**; pr
 ## Starts when
 
 - In `mgmt:journey/service-performance-review`: the review against the agreement with the Management Team (stage 3) has a result that concerns a Technical Team service, and stage 4, agreement of improvements, begins (journey order). The journey's stage 2 gap says "Equivalent measurement for Technical Team services has no capability", so whether such a result exists yet is open (open question 3).
-- In `tech:journey/team-process-improvement` (the capability's home journey): "A review point, a recurring problem, or a lesson from another team's walk" (journey trigger); the capability is used at stage 1 (measurement) and stage 2 (agreement of the change).
+- In `tech:journey/team-process-improvement` (the capability's home journey): "A review point, a recurring problem, or a lesson from another team's walk" (journey trigger); the capability is used at stage 1 (measurement) and stage 2 (agreement of the change). A lesson brought back from a kaizen or gemba walk comes here first, and this capability puts any change to the team's consensus (Technical decisions from the steward survey, Team Management 13). In `mgmt:journey/service-performance-review`, stage 4, it is kept alongside Team work planning, which the stage adds, and it stops on the undecided measure (Team Management 6).
 
 ## Ends when
 

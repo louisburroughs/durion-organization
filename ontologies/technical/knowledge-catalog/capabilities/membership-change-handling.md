@@ -15,6 +15,7 @@ sources:
   - tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
   - mgmt:catalog/invariant/only-management-ends-employment
   - pt:catalog/contract/technical-team-member-selection
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
 ---
 
 # Membership change handling
@@ -64,7 +65,7 @@ One of, from the journeys that use it:
 - For a resignation: it has passed to Employment & separation, and the team's membership is updated (`tech:journey/member-resignation`, outcome).
 - For a member selected by another team: the member has left the Technical Team's membership (`tech:journey/membership-adjustment-after-transfer`, outcome).
 
-Reallocating the member's responsibilities, closing the member's TMLU record, replanning the team's work and staffing, the hand-over to the receiving team and the report of the transfer outcome are other capabilities (Responsibility allocation, Responsibility cover planning, TMLU record keeping, Team work planning, Staffing needs planning, Member transfer handover, Advancement and transfer reporting).
+Reallocating the member's responsibilities, closing the member's TMLU record, replanning the team's work and staffing, the hand-over to the receiving team and the report of the transfer outcome are other capabilities (Responsibility allocation, Responsibility cover planning, TMLU record keeping, Team work planning, Staffing needs planning, Member transfer handover, Advancement and transfer reporting). For a transfer, the membership is adjusted only once the hand-over has been made: membership adjustment requires the hand-over, and a hand-over that stopped leaves the member a member (Technical decisions from the steward survey, Team Management 6).
 
 ## Exceptions
 

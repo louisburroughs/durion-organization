@@ -57,13 +57,13 @@ operations:
         to: "mgmt:subdomain/compliance"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 6]
+    guarantees: [1, 2, 3, 6, 7]
     errors:
       - "mgmt.not-ready.party-to-screen-not-identified"
+      - "mgmt.not-ready.screening-match-not-decided"
       - "mgmt.undecided.screening-scope-not-defined"
       - "mgmt.undecided.screening-handover-not-agreed"
       - "mgmt.undecided.rescreening-on-list-change"
-      - "mgmt.undecided.supplier-checks-before-choice"
     permission: "mgmt:permission/sanctions-and-export-screening/record-party-screening"
     callers:
       roles:
@@ -73,7 +73,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What the programme covers is not recorded, so no party can be cleared today (contract open question 1). The routes for vendors, billing records and self-service sign-ups have no context-map row (open question 5). Rescreening on a list change is not decided."
+    open_note: "What the programme covers is not recorded, so no party can be cleared today (contract open question 1). The routes for Procurement's vendors, billing records and self-service sign-ups have no context-map row (open question 5). A team's own vendor is screened at selection on request, and contract drafting waits for the result (steward survey Risk & Compliance 12; contract guarantee 7). Rescreening on a list change is not decided."
 
   - id: "mgmt:operation/sanctions-and-export-screening/record-match-decision"
     purpose: "Record what the Trade compliance officer decides follows a match: the party is cleared or blocked."

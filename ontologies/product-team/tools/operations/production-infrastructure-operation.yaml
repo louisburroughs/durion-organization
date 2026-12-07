@@ -85,6 +85,11 @@ operations:
         personal_data: false
         required: always
         note: "Open in a transfer: which team's Delivery engineer (contract open question 1)."
+      - fact: "That every customer environment closure is confirmed or recorded as an exception, and held data preserved"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: conditional
+        note: "For the switch-off of a retired product (Product Development 12); from Customer environment closure and Legal hold handling."
     outputs:
       - fact: "Production running, as last approved"
         to: "pt:subdomain/devops"
@@ -92,12 +97,13 @@ operations:
       - fact: "Operational signals"
         to: "pt:subdomain/sre"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 3, 7]
     errors:
       - "pt.not-found.production-change-not-found"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
       - "pt.undecided.production-access-and-accounts-on-product-transfer"
+      - "pt.not-ready.switch-off-before-closures-settled"
     permission: "pt:permission/production-infrastructure-operation/approve-production-change"
     callers:
       roles:

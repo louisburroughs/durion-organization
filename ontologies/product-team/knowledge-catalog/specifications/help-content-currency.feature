@@ -9,8 +9,9 @@
 #          pt:catalog/contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge;
 #          pt:catalog/policy/catalog-updated-before-behavior-changes
 # Not specified because undecided: which capability redrafts lagging content; whether updated content waits for the
-#          release of the changed behaviour; who checks accessibility; how content reaches customers; the disclosure
-#          gate; whether customers who relied on wrong content are told. See Open questions in
+#          release of the changed behaviour; the legal accessibility standard; the disclosure gate; whether customers
+#          who relied on wrong content are told. Publication (one source, help centre and in-product help) is specified
+#          in user-guide-and-help-content-authoring.feature (steward survey, Shared Operations other 19). See Open questions in
 #          capabilities/help-content-currency.md.
 Feature: Help content currency
   Keeping guides, help content and training in step with the catalog and the product as they change.

@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
 ---
 
 # Account expansion: capability contract
@@ -44,6 +45,7 @@ Promises a customer that an opportunity to use more of the product is put to it 
 | The expansion to be agreed | That the customer accepts the proposal, and what was proposed | Sales & customer contracts (Account executive; Customer terms negotiation, input "The terms to agree"). Open: no context-map row carries it | Open, as above |
 | That the opportunity is closed | A fact about the opportunity, and whether it was not pursued or declined | Customer success & accounts | no |
 | Expansion signals | What more the customer needs, or why it declines | Customer feedback & discovery (context map, section 1: "renewal & expansion signals"; same domain) | Open: whether signals name a person is not recorded |
+| The request for setup on an expansion | That the changed subscription needs new configuration, data migration or integration | Customer onboarding & education, Onboarding specialist, who confirms the scope (same domain; steward survey, Customer Experience 2; `pt:catalog/contract/customer-onboarding`, precondition 5) | Open, as above |
 
 ## Preconditions
 
@@ -60,6 +62,7 @@ Promises a customer that an opportunity to use more of the product is put to it 
 4. Account expansion agrees no terms, signs no contract, sets no price and changes no subscription (same scenario).
 5. Every recorded opportunity ends in one of two ways: accepted and brought to be agreed, or closed; nothing is brought to Sales & customer contracts for a closed opportunity ("An opportunity that is not pursued or not accepted is closed").
 6. Expansion signals are passed to Customer feedback & discovery ("Expansion signals reach Customer feedback & discovery").
+7. Once the subscription is changed, setup is asked of Customer onboarding & education only for an expansion that needs new configuration, data migration or integration; one that needs none is not sent to setup ("Setup for an expansion is asked of Customer onboarding & education only when the expansion needs it"; steward survey, Customer Experience 2).
 
 ## Error behaviour
 
@@ -96,6 +99,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/cont
 | --- | --- | --- | --- |
 | Account expansion | precedes | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | Stage 1 before stage 2; an expansion is brought to be agreed there (that contract's precondition 2). Not `requires`: that precondition also holds for a qualified opportunity or a renewal |
 | Account expansion | precedes | Subscription order handling (`pt:capability/subscription-order-handling`) | Stage 1 before stage 4: the subscription is changed there once the amendment is signed. Mere order |
+| Account expansion | triggers | Customer onboarding (`pt:capability/customer-onboarding`) | Customer success & accounts asks for setup on an expansion that needs it, after stage 4 (steward survey, Customer Experience 2). Proposed; journey `pt:journey/account-expansion`, not the journey this contract was written for |
 
 Not reported: an edge with Renewal management (`pt:capability/renewal-management`). Both are at stage 1, but as alternatives (a renewal, or an expansion), not in parallel; whether an expansion at a renewal is one request or two is open (open question 7).
 
@@ -113,6 +117,6 @@ Not reported: an edge with Renewal management (`pt:capability/renewal-management
 2. Whether an upgrade a customer makes by itself under the plan's rules passes through this capability.
 3. What follows when an opportunity needs something no set plan offers.
 4. What use of a customer's usage data to propose an expansion is permitted. No legal point is stated; US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it and no source is in the RAG.
-5. Whether the team's consensus is needed to pursue an expansion that commits the team's capacity.
+5. Whether the team's consensus is needed to pursue an expansion that commits the team's capacity. (Which expansions need setup is settled: steward survey, Customer Experience 2.)
 6. What follows when a customer accepts and then withdraws.
 7. Whether an expansion that falls at a renewal is one request or two.

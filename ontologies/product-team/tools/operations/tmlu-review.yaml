@@ -77,7 +77,7 @@ operations:
         from: "pt:subdomain/membership-hiring"
         personal_data: true
         required: conditional
-        note: "When the review is held in pt:journey/member-removal, stage 1."
+        note: "When a removal has been raised and recorded; the recorded removal is the occasion of the review, and a review already open closes as overtaken (steward survey, Management 12)."
       - fact: "Which responsibilities the member has agreed to take"
         from: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
@@ -87,14 +87,16 @@ operations:
       - fact: "That the member's TMLU has been reviewed and which result it had; never the content of the TMLU or what was said"
         to: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
+      - fact: "That a review was held, or skipped with a recorded reason because the member has no TMLU, or that an open review closed as overtaken by a raised removal; never what was said"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
     preconditions: [1, 2]
-    guarantees: [3, 5]
+    guarantees: [3, 5, 8, 9]
     errors:
       - "pt.not-found.tmlu-review-person-not-a-team-member"
       - "pt.not-found.tmlu-record-not-found"
       - "pt.undecided.tmlu-review-interval-not-set"
       - "pt.undecided.tmlu-review-conduct-not-defined"
-      - "pt.undecided.resolution-before-removal"
     permission: "pt:permission/tmlu-review/record-review-opened"
     callers:
       roles:
@@ -102,7 +104,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 (whether a review must come before a removal) and 2 (the interval, who may ask and who takes part)."
+    open_note: "Contract open question 2 (the interval, who may ask and who takes part). Settled by the steward survey (7 December 2026): a review or direct renegotiation comes before a removal or an escalated unfulfilled commitment (Management 10); on a raised removal the review follows its recording, a member with no TMLU skips it with a recorded reason and an open review closes as overtaken (Management 12)."
 
   - id: "pt:operation/tmlu-review/propose-commitment-comparison"
     purpose: "Prepare, for the people who review, a comparison of the member's commitments with delivered work."
@@ -112,7 +114,8 @@ operations:
     when_not_to_use: >-
       The comparison is never the result of a review and is never recorded as one.
       Do not use it to judge a member, or to prepare a removal or any employment decision.
-      What an AI agent may read of a member's TMLU is not decided, so stop and raise the open question.
+      Never for a review held on a raised removal: no AI agent prepares the comparison on that occasion (steward survey, Management 12).
+      What an AI agent may read of a member's TMLU on other occasions is not decided, so stop and raise the open question.
     inputs:
       - fact: "What the member and the team last agreed as the member's commitments"
         from: "pt:subdomain/responsibilities-tmlus"
@@ -129,11 +132,12 @@ operations:
         to: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 9]
     errors:
       - "pt.not-found.tmlu-review-not-found"
       - "pt.undecided.tmlu-record-access-within-the-team"
       - "pt.not-permitted.tmlu-content-stays-in-team"
+      - "pt.declined.outside-tmlu-review"
     permission: "pt:permission/tmlu-review/propose-commitment-comparison"
     callers:
       roles:
@@ -187,7 +191,7 @@ operations:
       Use it once the review conversation has been held between people and they have reached a result.
     when_not_to_use: >-
       Never use it for a comparison or other evidence that people have not reviewed.
-      It does not revise the TMLU: the current TMLU stands until an agreed one replaces it, and how a revision is agreed is not decided.
+      It does not revise the TMLU: the current TMLU stands until an agreed one replaces it; a revision is negotiated and agreed by the team's consensus with the member as a decider (steward survey, Management 8).
       It removes nobody from the team and ends no employment.
     inputs:
       - fact: "That the member and the team have held the review, and what they found"
@@ -206,14 +210,13 @@ operations:
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 7]
+    guarantees: [1, 2, 3, 4, 5, 7, 10]
     errors:
       - "pt.not-found.tmlu-review-not-found"
       - "pt.not-ready.tmlu-review-not-held"
-      - "pt.undecided.tmlu-revision-route-not-defined"
+      - "pt.not-ready.no-consensus-decision-to-record"
       - "pt.undecided.tmlu-review-conduct-not-defined"
       - "pt.undecided.tmlu-procedures-undefined"
-      - "pt.undecided.personal-stake-in-decision"
       - "pt.declined.outside-tmlu-review"
     permission: "pt:permission/tmlu-review/record-review-result"
     callers:
@@ -222,9 +225,9 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 (how a result is reached), 3 (how a revision becomes the member's TMLU), 4 (the member disagrees), 5 (personal stake) and 7 (where the result is kept)."
+    open_note: "Contract open questions 2 (how a result is reached), 4 (commitments not met) and 7 (where the result is kept). Settled by the steward survey (7 December 2026): a revision is agreed by team consensus with the member as a decider, and a member who disagrees follows the consensus-failure route (Management 8); a personal stake is declared and the member stands aside (Management other 18)."
 
 open_questions:
   - "No event is written: the cross-domain contract bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews covers negotiation only and leaves the reviews outside its slice; the row 'coaching' has no cross-domain contract. Both are the Business Support Team's to write."
-  - "Contract open question 3: no operation records an agreed revision; that is the team's agreement and TMLU record keeping."
+  - "No operation records an agreed revision: that is TMLU negotiation, the team's consensus with the member as a decider, and TMLU record keeping (steward survey, Management 8)."
   - "Contract open question 8: no output is designed for Profit share and bonus allocation."

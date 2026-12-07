@@ -96,7 +96,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. *Closed* (Delivery Practices & Tooling 6): the tooling's check result is accepted evidence, or the team declares the change with its own proof; either goes to Shared services management. Needs agreement from `mgmt-shared-operations`. The context-map row carries the tooling into Shared services management, not the evidence; a row for the evidence from the Product Teams is still to be added.
+1. *Closed* (Delivery Practices & Tooling 6): the tooling's check result is accepted evidence, or the team declares the change with its own proof; either goes to Shared services management. Needs agreement from `mgmt-shared-operations`. The context-map row carries the tooling into Shared services management, not the evidence; the evidence goes from the team, nearest on the existing row "Mandatory cross-team changes and their dates out; progress back" (Project management to Shared services management).
 2. *Closed* (Delivery Practices & Tooling 6): use of the tooling is optional. The graph's mode reason ("before every team must use it") is to be reworded.
 3. *Closed* (Delivery Practices & Tooling 4): a Pipeline tooling engineer other than the builder approves each release.
 4. How the declared change and its fixed date reach CI/CD practices & pipeline tooling, and how the method reaches it from Technology portability & migration methods: no context-map row carries either (Management entry, open question 5).

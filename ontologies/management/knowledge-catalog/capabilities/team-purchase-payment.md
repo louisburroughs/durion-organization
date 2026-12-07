@@ -14,6 +14,10 @@ sources:
   - mgmt:catalog/contract/payment-run-planning
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 18)
 ---
 
 # Team purchase payment
@@ -96,6 +100,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 2. What happens to a purchase above the limit, and what the check uses while the limits have no values.
 3. What a team hands over with a purchase (the supplier, the amount, the budget it is charged to), and how the supplier's invoice reaches Payables and is matched to it.
 4. Whether receipt of what was bought is confirmed before payment, and by whom.
-5. Who may release the payment under the bank mandate (payment run planning entry, open question 1).
-6. What the team is told about a payment, and when; whether supplier spend is in the spend report (spend policy, open questions).
+5. **Release: settled.** Treasury controls administration releases the run, by a role separate from scheduling and paying (Finance & Investor Relations 4). The graph's contributor "Treasurer (scheduling and release of the payment runs)" spans two capabilities that now need separate roles. Settled too: a purchase is paid only once it has cleared its security, privacy and sanctions checks (Finance & Investor Relations other 18); how that clearance reaches Payables for a team's own purchase is open.
+6. What the team is told about a payment, and when. **Settled:** supplier spend is in the spend report (Finance & Investor Relations 1).
+- **At a product's end (settled):** product retirement execution in the Product Team ends the team's vendors and hands their final invoices to Payables, which pays them here (Finance & Investor Relations 8).
 7. Outside rules on paying suppliers (for example information returns for payments to individuals; US federal, then Canada) have no source in the RAG.

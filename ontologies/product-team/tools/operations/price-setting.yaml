@@ -53,7 +53,6 @@ operations:
     errors:
       - "pt.not-ready.plans-not-defined"
       - "pt.undecided.pricing-inputs-handover-not-agreed"
-      - "pt.undecided.revised-price-for-existing-subscribers"
     permission: "pt:permission/price-setting/record-price-proposal"
     callers:
       roles:
@@ -62,16 +61,16 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How advice reaches Pricing & subscriptions, and prices for existing subscribers, are open (contract open questions 4 and 5)."
+    open_note: "How advice reaches Pricing & subscriptions is open (contract open question 4). Settled: existing customers keep their terms until renewal (steward survey, Go-to-Market 14)."
 
   - id: "pt:operation/price-setting/check-price-against-limit"
-    purpose: "Tell whether a proposed price is within the published team pricing limit."
+    purpose: "Tell whether a proposed price is within the published team pricing limit: Price setting's own step at stage 4 (steward survey, Go-to-Market 7)."
     kind: query
     when_to_use: >-
-      Use it on every proposal before it goes to the team, and when the limit is set or changed.
+      Use it on every proposal before it goes to the team, and when the limit is set or changed, including the re-check of prices that stood while it had no value.
     when_not_to_use: >-
       It changes nothing and approves nothing.
-      While the limit has no value it answers only that no result can be given.
+      While the limit has no value it gives no result, and the price is not blocked: it stands, marked for re-check.
     inputs:
       - fact: "The price proposal"
         from: "pt:subdomain/pricing-subscriptions"
@@ -87,11 +86,10 @@ operations:
         to: "pt:role/pricing-steward"
         personal_data: false
     preconditions: [2]
-    guarantees: [1]
+    guarantees: [1, 6]
     errors:
       - "pt.not-found.price-proposal-not-found"
       - "pt.declined.price-outside-team-pricing-limit"
-      - "bss.undecided.price-outside-pricing-limit"
       - "bss.not-found.limit-not-published"
       - "bss.undecided.delegated-limit-values"
     permission: "pt:permission/price-setting/check-price-against-limit"
@@ -101,16 +99,47 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The limit has no value and nothing says what it measures (contract open question 1)."
+    open_note: "Nothing says what the limit measures (contract open question 1). Settled: while it has no value prices stand and are re-checked once one is published; a price outside it may go to Governance as a request (steward survey, Go-to-Market 7)."
 
-  - id: "pt:operation/price-setting/publish-agreed-prices"
-    purpose: "Make the prices the team has agreed stand as the product's prices, for sales, billing setup and revenue expectations."
+  - id: "pt:operation/price-setting/request-price-outside-limit"
+    purpose: "Send a price the team prefers that falls outside the team pricing limit to Governance as a request."
     kind: command
     when_to_use: >-
-      Use it when the team has agreed a proposal by consensus and the proposal is within the team pricing limit.
+      Use it when the check says a proposed price is outside the published limit and the team still prefers it.
+    when_not_to_use: >-
+      It does not make the price the product's price, and decides nothing for Governance.
+      Not for a price within the limit, or while the limit has no value.
+    inputs:
+      - fact: "The price proposal"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The request for a price outside the limit"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1]
+    errors:
+      - "pt.not-found.price-proposal-not-found"
+      - "pt.undecided.price-request-to-governance-handover-not-agreed"
+    permission: "pt:permission/price-setting/request-price-outside-limit"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Settled: a price outside the limit goes to Governance as a request (steward survey, Go-to-Market 7). Open: no context-map row carries it, and what Governance's answer does is not recorded (contract open question 2)."
+
+  - id: "pt:operation/price-setting/publish-agreed-prices"
+    purpose: "Make the prices the team has agreed stand as the product's prices, for sales, the hand-over for billing configuration and revenue expectations."
+    kind: command
+    when_to_use: >-
+      Use it when the team has agreed a proposal by consensus and the proposal is within the team pricing limit, or the limit has no value (the prices are then marked for re-check).
     when_not_to_use: >-
       Never use it for a proposal the team has not agreed, or for a price outside the limit.
-      It sets nothing up in billing: that is Billing service configuration.
+      It sets nothing up in billing: the agreed prices are handed over (Billing service configuration) and Revenue collection & billing operations configures them.
     inputs:
       - fact: "The price proposal"
         from: "pt:subdomain/pricing-subscriptions"
@@ -128,20 +157,19 @@ operations:
         to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6, 7]
     errors:
       - "pt.not-ready.prices-and-plans-not-agreed"
       - "pt.not-found.price-proposal-not-found"
       - "pt.declined.price-outside-team-pricing-limit"
-      - "bss.undecided.delegated-limit-values"
     permission: "pt:permission/price-setting/publish-agreed-prices"
     callers:
       roles:
         - "pt:role/pricing-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether every price needs the team's consensus is open (contract open question 3)."
+    open: false
+    open_note: "Settled: every new price and price change needs the team's consensus (steward survey, Go-to-Market 6); prices stand while the limit has no value (Go-to-Market 7)."
 
   - id: "pt:operation/price-setting/read-prices"
     purpose: "Read the product's prices as the team has agreed them, or a proposal marked as a proposal."
@@ -178,4 +206,4 @@ operations:
 
 open_questions:
   - "No event is defined: the prices pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
-  - "No operation asks Governance about a price outside the limit: no route is described."
+  - "The request to Governance has no event: no context-map row or cross-domain contract carries it."

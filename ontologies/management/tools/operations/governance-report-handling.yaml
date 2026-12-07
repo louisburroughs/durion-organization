@@ -21,8 +21,9 @@ operations:
       Use it when a person brings a concern about Governance or a person acting in it to Human
       Resources, directly or after Governance has pointed them here.
     when_not_to_use: >-
-      Not for a complaint about another Management Team member, which Governance receives, or for
-      any other complaint, which complaint intake receives. Never unattended.
+      Not for a complaint about a Management Team member who is not a member of Governance, which
+      Governance receives, or for any other complaint, which complaint intake receives. A complaint
+      about a member of Governance is received here (steward survey Human Resources 5). Never unattended.
     inputs:
       - fact: "The report about Governance"
         from: "open"
@@ -38,10 +39,9 @@ operations:
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 6, 7]
+    guarantees: [1, 6, 7, 8]
     errors:
       - "mgmt.not-permitted.matter-not-a-report-about-governance"
-      - "mgmt.undecided.report-about-governance-member-route"
       - "mgmt.not-permitted.governance-report-handled-in-governance"
       - "mgmt.not-permitted.governance-report-handled-by-ai-agent"
     permission: "mgmt:permission/governance-report-handling/record-report-received"
@@ -50,8 +50,8 @@ operations:
         - "mgmt:role/employee-relations-investigator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether a complaint about a Management Team member acting in Governance is received here is open (entry open question 1)."
+    open: false
+    open_note: "Settled by steward survey Human Resources 5: a complaint about a member of Governance is received here as a report about Governance."
 
   - id: "mgmt:operation/governance-report-handling/check-report-route"
     purpose: "Check whether a received report is for the board or for investigation here, and that the investigator is not its subject."

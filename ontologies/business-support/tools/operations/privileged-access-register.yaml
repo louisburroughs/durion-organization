@@ -91,19 +91,20 @@ operations:
         to: "bss:role/access-administrator"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 3, 4]
+    guarantees: [1, 3, 4, 9]
     errors:
       - "bss.not-found.no-privileged-access-recorded"
-      - "bss.undecided.shared-secret-handover-on-departure"
+      - "bss.not-permitted.privileged-access-register-read"
     permission: "bss:permission/privileged-access-register/read-privileged-access"
     callers:
       roles:
         - "bss:role/access-administrator"
         - "bss:role/security-risk-architect"
+        - "mgmt:role/workplace-technology-administrator"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who may read the register beyond the accountable and the contributing role is not decided (contract open question 6)."
+    open_note: "Decided (Data Management & Security 9): the holding team, for what it holds, and Workplace technology & support, for break-glass, may read the register. Which roles of the holding team read it is a role question not yet recorded, so no holding-team role is listed."
 
   - id: "bss:operation/privileged-access-register/list-single-holder-access"
     purpose: "List the critical systems, accounts and shared secrets the register flags as held by a single person or a single team."
@@ -113,7 +114,8 @@ operations:
       and the register has been brought up to date.
     when_not_to_use: >-
       It changes nothing, rates no risk and arranges no emergency (break-glass) access: that
-      is asked for in Workplace technology & support. It passes no flag to another team.
+      is asked for in Workplace technology & support. A flag goes to the holding team, never
+      to Enterprise risk.
     inputs:
       - fact: "The administrative access held"
         from: "bss:subdomain/identity-access-management"
@@ -121,13 +123,13 @@ operations:
         required: always
     outputs:
       - fact: "The single-holder flags"
-        to: "bss:role/security-risk-architect"
+        to: "open"
         personal_data: true
       - fact: "The pointer to Workplace technology & support"
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 5]
+    guarantees: [2, 5, 7]
     errors:
       - "bss.not-found.no-privileged-access-recorded"
       - "bss.undecided.single-holder-flag-handover-message"
@@ -140,11 +142,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The graph names Enterprise risk and Workplace technology & support (Management Team) as users of the flags; no context-map row carries them, and whether a company-wide list fits the decision on key-person dependency is not decided (contract open questions 3 and 4), so no Management Team role is listed as a caller."
+    open_note: "Decided (Data Management & Security 9): flags go to the holding team, not to Enterprise risk. The holding team is any team, so the output is open until the rows that carry a flag to each team are added (contract open question 3)."
 
 open_questions:
-  - "No event is defined: no context-map row carries a declaration of accounts into Identity & access management or a flag out of it, so no cross-domain contract exists (contract open questions 2 and 3)."
-  - "No operation hands over or changes a shared secret a leaver knew: the register only records holders, and what happens to the secret is not recorded (contract open question 5)."
+  - "No event is defined: no context-map row carries a declaration of accounts into Identity & access management or a flag out of it to the holding team, so no cross-domain contract exists (contract open questions 2 and 3)."
+  - "No operation here changes a shared secret: Identity & access management changes it at revocation (Data Management & Security 9), in access-revocation's withdraw-access."
   - "The capability is rule-driven and generated from access systems, but the template names only roles and AI agents as callers: whether the register is brought up to date with nobody calling it is not expressible here."
   - "Every fact is marked as personal data because the register names who can reach critical systems; who may read it is to be decided (contract open question 6)."
   - "Services and AI agents, the access review and the security risk assessment need their own reading of these operations when their journeys are written."

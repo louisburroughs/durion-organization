@@ -54,8 +54,9 @@ operations:
       Use it when a routine compliance filing needs health and safety content, or a report to an
       authority falls due under a published obligation.
     when_not_to_use: >-
-      It makes no report and supplies nothing until approved. It never states a fact Organizational
-      well-being did not record, and it follows up no report and supports no person.
+      It makes no report to an authority: the report goes as a filing through Regulatory filings
+      and inspections. It never states a fact Organizational well-being did not record, and it
+      follows up no report and supports no person.
     inputs:
       - fact: "The health and safety obligations"
         from: "mgmt:subdomain/compliance"
@@ -63,9 +64,9 @@ operations:
         required: always
       - fact: "The incident facts"
         from: "mgmt:subdomain/organizational-well-being"
-        personal_data: true
+        personal_data: false
         required: always
-        note: "Open: whether they may identify a person (contract open question 1)."
+        note: "Identifying no person; named records stay inside Human Resources (steward survey Risk & Compliance 7)."
       - fact: "That a filing needs health and safety content"
         from: "mgmt:subdomain/compliance"
         personal_data: false
@@ -79,14 +80,18 @@ operations:
     outputs:
       - fact: "The prepared report, for approval"
         to: "mgmt:role/compliance-officer"
-        personal_data: true
-    preconditions: [1, 2]
-    guarantees: [2, 3, 4, 5]
+        personal_data: false
+      - fact: "The health and safety content of a filing"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4, 5, 6]
     errors:
       - "mgmt.not-found.obligation-not-in-register"
       - "mgmt.not-ready.filing-content-not-supplied"
+      - "mgmt.not-ready.filing-not-approved"
       - "mgmt.declined.health-and-safety-follow-up-kept-in-organizational-well-being"
-      - "mgmt.undecided.incident-facts-identifying-a-person"
+      - "mgmt.declined.filing-kept-in-another-subdomain"
       - "mgmt.undecided.jurisdictions-not-listed"
       - "mgmt.undecided.workers-compensation-claim"
     permission: "mgmt:permission/health-and-safety-obligation-tracking/propose-health-and-safety-content"
@@ -99,9 +104,9 @@ operations:
       required: true
       approver_role: "mgmt:role/compliance-officer"
       moment: before_effect
-      what_is_approved: "The prepared health and safety content or report, before it is supplied for a filing or made to an authority."
+      what_is_approved: "The prepared health and safety content or report, as part of the one approval of the whole filing given in Regulatory filings and inspections (steward survey Risk & Compliance 10)."
     open: true
-    open_note: "Whether incident facts may identify a person, and how where people work reaches Compliance, are open (contract open questions 1 and 4)."
+    open_note: "How where people work reaches Compliance is open (contract open question 4). Decided 7 December 2026: incident facts identify no person, and the report goes through Regulatory filings and inspections with one approval of the whole filing (steward survey Risk & Compliance 7 and 10)."
 
   - id: "mgmt:operation/health-and-safety-obligation-tracking/approve-health-and-safety-content"
     purpose: "Approve prepared health and safety content or a report, which supplies it for the filing or releases it to be made to the authority, and record the approval."
@@ -110,12 +115,13 @@ operations:
       Use it when a person holding the approving role has read the prepared content or report
       against the incident facts reported back.
     when_not_to_use: >-
-      Never called by an AI agent. It is not the signature of an authorized signatory, and it does
-      not decide whether a report goes from here or through Regulatory filings and inspections.
+      Never called by an AI agent. It is not the signature of an authorized signatory. Superseded:
+      a report goes through Regulatory filings and inspections with one approval of the whole
+      filing, so no separate approval is given here.
     inputs:
       - fact: "The prepared report, for approval"
         from: "mgmt:subdomain/compliance"
-        personal_data: true
+        personal_data: false
         required: always
       - fact: "The approval"
         from: "mgmt:role/compliance-officer"
@@ -124,19 +130,15 @@ operations:
     outputs:
       - fact: "The health and safety content of a filing"
         to: "mgmt:subdomain/compliance"
-        personal_data: true
-      - fact: "The approved report"
-        to: "open"
-        personal_data: true
+        personal_data: false
       - fact: "The tracking of the obligations"
         to: "mgmt:subdomain/compliance"
         personal_data: false
     preconditions: [1, 2, 3]
     guarantees: [2, 3]
     errors:
-      - "mgmt.not-ready.health-and-safety-report-not-approved"
-      - "mgmt.declined.health-and-safety-report-not-accepted"
-      - "mgmt.undecided.health-and-safety-report-route"
+      - "mgmt.not-ready.filing-not-approved"
+      - "mgmt.declined.filing-kept-in-another-subdomain"
       - "mgmt.undecided.filing-signatory-not-named"
     permission: "mgmt:permission/health-and-safety-obligation-tracking/approve-health-and-safety-content"
     callers:
@@ -150,7 +152,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this health and safety content is supplied for the filing, or this report is made to the authority."
     open: true
-    open_note: "The route of a report to an authority and who signs are open (contract open questions 2 and 5)."
+    open_note: "To be removed: the steward survey (Risk & Compliance 10) decided one approval of the whole filing in Regulatory filings and inspections, so this operation has no effect of its own. Removing it needs permissions.yaml and access-capabilities.yaml reassembled (steward-survey knock-on notes). Who signs stays open (contract open question 5)."
 
   - id: "mgmt:operation/health-and-safety-obligation-tracking/check-health-and-safety-obligations"
     purpose: "Check which health and safety obligations apply, what reporting each requires and where its tracking stands."
@@ -194,6 +196,6 @@ events:
     operation: "mgmt:operation/health-and-safety-obligation-tracking/notify-health-and-safety-obligations"
 
 open_questions:
-  - "The incident facts arrive from Organizational well-being as input facts on the same row; whether they may identify a person is open (contract open question 1)."
-  - "Whether a report to an authority is made from here or through Regulatory filings and inspections is open, so no operation submits to an external party (contract open question 2)."
+  - "The incident facts arrive from Organizational well-being as input facts on the same row, identifying no person (steward survey Risk & Compliance 7)."
+  - "A report to an authority goes through Regulatory filings and inspections with one approval of the whole filing (steward survey Risk & Compliance 10), so no operation here submits to an external party."
   - "Where people work has no context-map row from Employment & separation to Compliance (contract open question 4)."

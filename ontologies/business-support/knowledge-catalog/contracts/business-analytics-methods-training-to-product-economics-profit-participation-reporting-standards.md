@@ -11,7 +11,7 @@ context_map_link:
   carries: reporting standards
   maps: [ontologies/business-support/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/business-analytics-methods-training, bss:subdomain/product-economics-profit-participation]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/journey-map.md, bss:catalog/capability/reporting-standards-definition, bss:catalog/specification/reporting-standards-definition, bss:catalog/contract/product-p-l-reporting, bss:catalog/contract/cost-allocation, bss:catalog/policy/marketing-and-analytics-methods-and-training-only]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/journey-map.md, bss:catalog/capability/reporting-standards-definition, bss:catalog/specification/reporting-standards-definition, bss:catalog/contract/product-p-l-reporting, bss:catalog/contract/cost-allocation, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 10)]
 ---
 
 # Business analytics methods & training to Product economics & profit participation, reporting standards: cross-domain contract
@@ -64,7 +64,7 @@ This is a **service** between two domains of the same team: an agreed message, p
 | --- | --- | --- |
 | A standard is looked for and none is published for the measure | `bss.not-found.no-reporting-standard-published` | Raises the standard need; meanwhile `bss.undecided.p-l-report-definitions-not-defined` (existing) applies on its own side |
 | A drafted standard is to be relied on and has not been settled | `bss.not-ready.reporting-standard-not-published` | Uses what is published, or waits |
-| A standard is to be published and no rule says how it is agreed | `bss.undecided.reporting-standard-agreement-route` | Stops and raises the open question (open question 2) |
+| A standard needed for company-wide reporting is relied on as binding before Standards has approved it | `bss.not-ready.reporting-standard-awaiting-standards-approval` | Uses it as a shared definition meanwhile (Marketing & Analytics Enablement 10) |
 | Business analytics methods & training is asked to judge or correct a team's figures | `bss.declined.team-figures-not-judged-or-corrected` | Takes the figures up with the team; asks for the standard to be clarified if it is unclear |
 
 ## Links
@@ -77,6 +77,6 @@ This is a **service** between two domains of the same team: an agreed message, p
 ## Open questions
 
 1. No reporting standard has content; the Product P&L reporting and Cost allocation contracts wait on it.
-2. How a standard is agreed and whether it binds teams (Reporting standards definition entry, open question 1).
+2. Settled (Marketing & Analytics Enablement 10): Business Support publishes standards as shared definitions teams adopt by choice; only those needed for company-wide reporting go to Standards and then bind. Which those are is not recorded (Reporting standards definition entry, open question 1).
 3. The row is one-way: how a standard need or an inconsistency from Product economics reaches this subdomain is not carried by any row.
 4. Whether Product economics must build product results by the standards, or only may (Product P&L reporting contract, open question 3).

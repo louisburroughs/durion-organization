@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)
 ---
 
 # Deadlock escalation: capability contract
@@ -54,6 +55,7 @@ Guidance from Business Support on which resolution steps remain (`bss:capability
 1. The team has sought consensus on the issue and has not reached it (scenario "An issue the team cannot resolve by consensus is taken to the Management Team"; made true by `pt:capability/consensus-decision-making`, error row `pt.declined.consensus-not-reached`). Open for a referral without a failed consensus (open question 8).
 2. The team's members have decided to escalate (scenario "A drafted escalation is not an escalation"; graph mode reason, a candidate). How the decision is reached is Open (open question 4).
 3. For a hiring decision: Business Support's consensus facilitation has been tried and consensus is still not reached (scenario "A hiring decision is escalated only after consensus facilitation"; Management domain map, Decisions from review, 5 December 2026; `pt:catalog/contract/consensus-decision-making`, guarantee 8).
+4. For a commitment a member has not fulfilled: a TMLU review or a direct renegotiation has been held first (scenario "An unfulfilled commitment is escalated only after a TMLU review or renegotiation"; made true by `pt:capability/tmlu-review` or `pt:capability/tmlu-negotiation`; steward survey, Management 10). Business Support's coaching stays offered and is never a condition.
 
 ## Guarantees
 
@@ -64,6 +66,7 @@ Guidance from Business Support on which resolution steps remain (`bss:capability
 5. Nothing is taken to the Management Team on a draft alone: an AI agent may assemble the record of steps already taken and draft the escalation, and the members decide and own the case (scenario "A drafted escalation is not an escalation").
 6. The escalation and the record of steps already taken name the steps and never hold the content of coaching (scenario "The escalation names the steps taken and never the content of coaching"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
 7. It resolves nothing itself: the resolution sits in Governance (`mgmt:capability/escalated-deadlock-resolution`; Management domain map, "It resolves issues escalated when teams cannot reach consensus"). No scenario.
+8. An unfulfilled commitment is not escalated before a TMLU review or a direct renegotiation; conflict coaching is never required first (scenario "An unfulfilled commitment is escalated only after a TMLU review or renegotiation"; steward survey, Management 10).
 
 ## Error behaviour
 
@@ -74,6 +77,7 @@ Codes with the prefix `pt` are new with this contract unless marked (exists); th
 | The team has not sought consensus on the issue | `pt.not-ready.consensus-not-sought` | Nothing is escalated | Take the matter to the team's consensus decision (Consensus decision-making) |
 | The team's members have not decided to escalate (a draft exists, or one role alone proposes it) | `pt.not-ready.escalation-not-decided-by-members` | Nothing is taken to the Management Team; a draft stays in the team | Put the question to the team's members |
 | A hiring decision is to be escalated and Business Support's consensus facilitation has not been tried | `pt.not-ready.consensus-facilitation-not-tried` | The hiring decision is not escalated and stays undecided | Ask Business Support for consensus facilitation first (Facilitation, coaching and advice requests) |
+| An unfulfilled commitment is to be escalated and no TMLU review or direct renegotiation has been held | `pt.not-ready.tmlu-review-not-held` (exists) | Nothing is escalated (guarantee 8) | Hold a TMLU review or renegotiate the commitment directly first (steward survey, Management 10) |
 | Whether a failed consensus has become a persistent deadlock is asked | `pt.undecided.persistent-deadlock-criteria` (exists) | The issue stays undecided | Stop and raise the open question (open question 1) |
 | An issue that is not a hiring decision is to be escalated, and no rule says which steps must come first or how it is put to Governance | `pt.undecided.escalation-procedure-not-defined` | Open; the issue stays undecided | Stop and raise the open question (open questions 1 and 3) |
 | It matters how the members decide to escalate, or one member escalates alone | `pt.undecided.who-decides-to-escalate` | Open: no rule says | Stop and raise the open question (open question 4) |
@@ -122,7 +126,7 @@ No edge to `bss:capability/escalation-to-management-team` or `tech:capability/es
 
 1. The escalation procedure and the criteria for persistent deadlock are still to define (domain map, open question 2).
 2. No Product Team context-map row carries consensus facilitation, so the input "That consensus facilitation has been tried" rests on the decisions of 5 December 2026 only (`pt:catalog/contract/facilitation-and-mediation-requests`, open question 2).
-3. Which steps must come first for a matter that is not a hiring decision (direct discussion, renegotiation, facilitation, conflict coaching, escalation readiness guidance).
+3. Which steps must come first for a matter that is not a hiring decision (direct discussion, renegotiation, facilitation, conflict coaching, escalation readiness guidance). Settled for an unfulfilled commitment: a TMLU review or direct renegotiation, and never conflict coaching as a condition (precondition 4; steward survey, Management 10). Whether the Management Team may send an escalation back for more steps is for `mgmt-strategy-governance`.
 4. How the members' decision to escalate is reached when the team cannot reach consensus, and whether one member may escalate.
 5. What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put without content that stays in the team.
 6. What the Management Team's resolution is for the team when the matter is not a hiring decision.

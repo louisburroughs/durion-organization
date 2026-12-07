@@ -124,50 +124,60 @@ operations:
     open_note: "Contract open question 3: which accessibility requirements bind the product."
 
   - id: "pt:operation/product-design-system-upkeep/approve-design-system-change"
-    purpose: "Approve a drafted change, so that it is current in the product's design system and available to Product engineering to implement."
+    purpose: "Approve a drafted change, so that it is current in the product's design system and, once its checks are done, becomes planned work for Product engineering."
     kind: command
     when_to_use: >-
-      Use it when the Product designer has reviewed the drafted change and accepts it.
+      Use it when the Product designer, with the Product engineer, has reviewed the drafted
+      change and accepts it (Product Development 13).
     when_not_to_use: >-
       Never called by an AI agent and never by anyone outside the team. Approving does not
-      implement or deploy the change and claims no accessibility conformance.
+      implement or deploy the change and claims no accessibility conformance. The change
+      reaches Product engineering only after its accessibility review, usability testing and
+      alignment, through Work planning.
     inputs:
       - fact: "A drafted design system change"
         from: "pt:subdomain/product-design-ux"
         personal_data: false
         required: always
         note: ""
-      - fact: "The Product designer's decision"
+      - fact: "The approval"
         from: "pt:role/product-designer"
         personal_data: false
         required: always
-        note: ""
+        note: "Given with the Product engineer (Product Development 13)."
+      - fact: "The checks' results"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: "Accessibility review, usability testing and alignment with the customer experience (recorded as not applicable where none is agreed), before the change is passed on."
     outputs:
       - fact: "The product's updated design system"
         to: "pt:subdomain/product-design-ux"
         personal_data: false
-      - fact: "The product's updated design system"
-        to: "pt:subdomain/product-engineering"
+      - fact: "The checked change, as work to plan"
+        to: "pt:subdomain/project-management"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 3, 4]
+    preconditions: [1, 2, 4]
+    guarantees: [1, 3, 4, 6]
     errors:
       - "pt.not-found.design-system-change-not-found"
       - "pt.not-permitted.product-design-system-changed-outside-team"
-      - "pt.undecided.design-system-change-approver"
+      - "pt.not-ready.design-system-change-not-approved"
+      - "pt.not-ready.design-system-change-checks-not-done"
     permission: "pt:permission/product-design-system-upkeep/approve-design-system-change"
     callers:
       roles:
         - "pt:role/product-designer"
+        - "pt:role/product-engineer"
       ai_agent: none
       on_behalf_of: required
     approval:
       required: true
       approver_role: "pt:role/product-designer"
       moment: before_effect
-      what_is_approved: "The drafted design system change."
-    open: true
-    open_note: "Contract open question 2: whether anyone besides the Product designer must also approve."
+      what_is_approved: "The drafted design system change, approved by the Product designer with the Product engineer."
+    open: false
+    open_note: "Settled 7 December 2026 (Product Development 13)."
 
   - id: "pt:operation/product-design-system-upkeep/decline-design-system-change"
     purpose: "Decline a drafted change, so that the product's design system stays as it was."
@@ -245,5 +255,4 @@ events: []
 
 open_questions:
   - "No event is written: the row 'designs' to Product engineering is inside the domain, and no context-map row joins Product design & UX to Customer success & accounts or carries proven patterns back to Design systems & UX practices (contract open question 4)."
-  - "Whether anyone besides the Product designer must approve a change is undecided (contract open question 2)."
   - "Which accessibility requirements bind the product is undecided; no operation claims conformance (contract open question 3)."

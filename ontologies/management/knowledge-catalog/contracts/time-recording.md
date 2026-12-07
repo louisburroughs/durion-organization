@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 7)
 ---
 
 # Time recording: capability contract
@@ -56,6 +57,7 @@ Promises payroll that the time employees worked in a closed pay period is record
 3. When a pay period has closed, the time worked in it is supplied to payroll. Time recording calculates no pay, pays nothing and decides no pay ("Time worked in a closed pay period is supplied to payroll"; graph description).
 4. The time records of an employee are available to the investigation of that employee's wage complaint ("Time records are available to the investigation of a wage complaint"; graph edge "use of time records in the investigation of wage complaints").
 5. Time records stay inside Human Resources (same scenario; entry, Rules it depends on: "Personal data stays inside this domain").
+6. Time worked is recorded for every employee, whatever the role and whether or not it is exempt ("Time is recorded for every employee whatever the role"; steward survey Human Resources 7).
 
 ## Error behaviour
 
@@ -98,7 +100,7 @@ Promises payroll that the time employees worked in a closed pay period is record
 
 ## Open questions
 
-1. Whose time is recorded and who records it (entry, open questions 1 and 2). Guarantee 1 is written for "the employee" without settling either.
+1. Whose time is recorded is settled (guarantee 6: every employee). Who records it is open (entry, open question 2).
 2. The input "That a pay period has closed" has no named source: the pay period is not recorded.
 3. Whether the row "Payroll tax and employment rules" carries wage and hour rules (entry, open question 7). Precondition 2 names the obligations register, as the wage-complaint journey does.
 4. Payroll processing's contract covers only the set-up of a new employee, so the `precedes` edge is reported from this side only.

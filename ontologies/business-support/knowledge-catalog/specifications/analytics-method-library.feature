@@ -2,7 +2,11 @@
 # status: draft
 # steward: TBD
 # capability: bss:capability/analytics-method-library
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
 # Roles named here are candidate roles from the graph; none is agreed.
+# No scenario states how long a retired method stays readable: the notice period is not recorded.
 Feature: Analytics method library
   The shared analytics methods are published and kept current, and
   Product Teams and the Management Team use them to produce their own
@@ -21,6 +25,31 @@ Feature: Analytics method library
     When a team picks up the shared analytics methods
     Then the team receives only methods that were approved
     And the draft is not among them
+
+  Scenario: A method whose data-use check has not passed is not published
+    Given a new or changed analytics method has been drafted
+    And its data-use check has not passed
+    When the method is to be published
+    Then the method is not published
+    And what was last published stays the published method
+
+  Scenario: At the scheduled review each method is marked to keep, revise or retire
+    Given the scheduled review point of the library is reached
+    And usage and satisfaction evidence for the methods has been gathered
+    When the analytics methods steward approves the review of the methods
+    Then each published analytics method is marked to keep, to revise or to retire
+    And a method marked to revise stays published as last approved until a revised method is approved
+    And a method marked to retire stays readable, marked retired, for a notice period
+    And Service catalog & service levels receives all three marks
+
+  Scenario: A legal question raised in method help is referred to Legal
+    Given a team asks for help applying a published analytics method
+    And the question turns on a legal constraint
+    When the analytics methods steward takes the question
+    Then the steward refers it to Regulatory & compliance advisory
+    And the alternatives Legal finds go to the team subdomain that asked
+    And if no compliant path is found the team decides with Legal's advice on record
+    And the legal obligations still bind the team
 
   Scenario: The team produces its own analysis, Business Support does not
     Given a team holds a published analytics method

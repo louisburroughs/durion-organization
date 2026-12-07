@@ -19,6 +19,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
 ---
 
 # Reliability monitoring: capability contract
@@ -43,7 +45,9 @@ Promises a Product Team that its running product is observed, that its reliabili
 | Reliability measurements | How reliable the product is against the team's own targets and against the promised service levels | SRE; Site reliability engineer. Read for capacity planning (`pt:catalog/contract/capacity-and-cost-planning`, precondition 1; same domain) | Open: by customer where measured against a customer's promised level |
 | A detection | That the product is failing or degraded | SRE, for incident handling (Incident response; same subdomain) | no |
 | The recorded review | That the Site reliability engineer has reviewed the measurements | SRE | no |
-| Notice of a vendor's failure | That a detected failure is a team vendor's | Open: Purchasing & outside services and Product succession & continuity; no context-map row carries it (open question 1) | no |
+| The vendor services the product depends on | Which outside vendors' services the running product depends on | Published for the team; read by Purchasing & outside services and Product succession & continuity (Product Development 11; no context-map row yet) | no |
+| Notice of a vendor's failure | That a detected failure is in a vendor service the product depends on | Purchasing & outside services (Finance) and Product succession & continuity (Product Evolution) (Product Development 11; no context-map row yet) | no |
+| Whether monitoring is working | That the product's monitoring is in place and working | The go-live readiness check in SRE (same subdomain; Product Development 6) | no |
 
 ## Preconditions
 
@@ -58,8 +62,10 @@ Promises a Product Team that its running product is observed, that its reliabili
 3. No promised service level is read from a proposed entry; reliability is still measured against the team's own targets ("A service level from an entry that is not confirmed is not monitored against").
 4. A failing or degraded product is detected, and the detection is recorded and available in SRE for incident handling ("A failing or degraded product is detected and the detection is available for incident handling").
 5. It handles no incident, changes nothing in production, keeps no record of what was promised, changes no register entry and decides no service credit or refund ("A failing or degraded product is detected and the detection is available for incident handling"; "Reliability monitoring keeps no record of what was promised and decides no service credit").
+6. The vendor services the product depends on are published, and a detected failure in one of them is sent as notice to Purchasing & outside services and to Product succession & continuity ("The vendor services the product depends on are published"; "A vendor's failure is noticed to Purchasing & outside services and Product succession & continuity"; Product Development 11).
+7. Whether the product's monitoring is working is available to the go-live readiness check; a product does not serve its first customers without working monitoring ("A product does not serve its first customers without working monitoring"; Product Development 6).
 
-It promises nothing about how soon a failure is detected, what the targets are, whether a detected failure is recognised as a vendor's, or to whom measured reliability is reported outside SRE (open questions 1 to 3).
+It promises nothing about how soon a failure is detected, what the targets are, or to whom measured reliability is reported outside SRE (open questions 2 and 3).
 
 ## Error behaviour
 
@@ -75,7 +81,7 @@ It promises nothing about how soon a failure is detected, what the targets are, 
 | A measurement, a detection or a review is looked for and none is recorded | `pt.not-found.reliability-record-not-found` | Nothing is changed | Checks that monitoring is set up for the product |
 | The capability is asked to handle an incident, change production, change a promised level or decide a service credit or refund | `pt.not-permitted.reliability-monitoring-observes-only` | None of it is done here (guarantee 5) | Takes it to where it sits: Incident response (SRE), DevOps, Sales & customer contracts, or Customer success & accounts |
 | The provider the monitoring runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` | No measurement is recorded as made. Open: what the team does meanwhile (open question 6) | Tries again; a failing product is handled as a product incident |
-| A detected failure is to be passed on as notice of a team vendor's failure and no agreed message carries it | `pt.undecided.vendor-failure-notice-not-agreed` | The detection stays available in SRE; nothing passes on an unrecorded link | Stops and raises the open question (open question 1) |
+| A product is to serve its first customers and its monitoring is not working (guarantee 7) | `pt.not-ready.go-live-monitoring-not-working` | The product does not serve its first customers | Sets up or repairs the monitoring |
 | Measured reliability against a promised level is to be reported outside SRE and nothing says to whom | `pt.undecided.reliability-report-against-promised-levels` | Nothing is reported on an assumed link | Stops and raises the open question (open question 3) |
 
 ## Rules enforced
@@ -91,7 +97,7 @@ Edges within `pt:journey/team-vendor-exit` only. Report only; proposed, not in a
 | --- | --- | --- | --- |
 | `pt:capability/reliability-monitoring` | parallel_with | `pt:capability/key-dependency-tracking` | Both in stage 1; no source shows either using the other's output |
 | `pt:capability/reliability-monitoring` | parallel_with | `tech:capability/model-provider-watch` | Both in stage 1; no source shows either using the other's output |
-| `pt:capability/reliability-monitoring` | precedes | `pt:capability/team-vendor-exit-planning` | Stage 1 before stage 2. Mere order: no context-map row carries the notice (open question 1), so not `triggers` |
+| `pt:capability/reliability-monitoring` | precedes | `pt:capability/team-vendor-exit-planning` | Stage 1 before stage 2. Proposed to become `triggers` (Product Development 11: failure notice goes to Purchasing & outside services); not yet in the graph |
 
 Not reported: `requires` on `pt:capability/production-infrastructure-operation` or `pt:capability/customer-contract-register` (preconditions 1 and 3). Neither is in this journey's stages.
 
@@ -105,9 +111,9 @@ Not reported: `requires` on `pt:capability/production-infrastructure-operation` 
 
 ## Open questions
 
-Question 1 is for the steward; the rest are parked.
+Question 1 was for the steward; the rest are parked.
 
-1. **A vendor's failure:** how a detection is recognised as a team vendor's, and how the notice reaches Purchasing & outside services and Key dependency tracking. No context-map row links SRE with either. Would add a scenario, an output and a `triggers` edge.
+1. **A vendor's failure.** Settled on 7 December 2026 (Product Development 11): Reliability monitoring publishes the vendor services the product depends on and sends failure notice to Purchasing & outside services and Product succession & continuity. The two context-map rows and the `triggers` edge are still to be added. Needs agreement from `pt-finance` and `pt-product-evolution`.
 2. **The team's own targets:** what they are, where they are set and recorded, and how often the review "afterwards" happens.
 3. **Whether measured reliability against a promised level is reported outside SRE**, for instance for a service credit.
 4. **What a promised service level consists of.**

@@ -54,8 +54,9 @@ operations:
       Use it when a recorded inquiry makes it necessary to preserve records, or when Tax &
       statutory filings has made known the need for a hold.
     when_not_to_use: >-
-      It does not set what the hold covers, tell any holder to suspend disposal or release a
-      hold; Records management & retention does the first two, and the release is open.
+      It does not set what the hold covers or tell any holder to suspend disposal; Records
+      management & retention does both. Widening a hold while gathering and asking for its
+      release at closure are decided as Compliance's, but have no operation yet.
     inputs:
       - fact: "The record of the inquiry"
         from: "mgmt:subdomain/compliance"
@@ -72,10 +73,9 @@ operations:
         to: "bss:subdomain/records-management-retention"
         personal_data: true
     preconditions: [2]
-    guarantees: [3, 4, 7]
+    guarantees: [3, 4, 7, 8]
     errors:
       - "mgmt.not-found.inquiry-not-found"
-      - "mgmt.undecided.legal-hold-release-not-defined"
     permission: "mgmt:permission/government-inquiry-response/request-legal-hold"
     callers:
       roles:
@@ -83,7 +83,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a request must hold is not recorded, no cross-domain contract carries it, and the release of the hold is open (contract open questions 4 and 7)."
+    open_note: "What a request must hold is not recorded and no cross-domain contract carries it (contract open question 7). Compliance widens a hold while gathering and requests its release at closure (steward survey Risk & Compliance 10; contract guarantee 8); operations for widening and release are to be added with their permissions (steward-survey knock-on notes)."
 
   - id: "mgmt:operation/government-inquiry-response/request-facts-and-records"
     purpose: "Ask the subdomain that knows the subject of an inquiry for the facts and records the response needs."
@@ -92,7 +92,8 @@ operations:
       Use it when a recorded inquiry needs facts or records that another subdomain holds.
     when_not_to_use: >-
       It takes no record into Compliance's keeping and states nothing to the agency. Where no
-      agreed link reaches the subdomain, or the facts are about a named person, it stops.
+      agreed link reaches the subdomain it stops; records found to hold personal data come only
+      after the Privacy officer's review.
     inputs:
       - fact: "The record of the inquiry"
         from: "mgmt:subdomain/compliance"
@@ -103,11 +104,10 @@ operations:
         to: "open"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 7]
+    guarantees: [2, 7, 9]
     errors:
       - "mgmt.not-found.inquiry-not-found"
       - "mgmt.undecided.inquiry-facts-handover-not-agreed"
-      - "mgmt.undecided.personal-data-for-an-inquiry"
     permission: "mgmt:permission/government-inquiry-response/request-facts-and-records"
     callers:
       roles:
@@ -115,7 +115,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Context-map rows carry facts and records only from Tax & statutory filings and Payroll & benefits; personal data for an inquiry is open (contract open questions 5 and 6)."
+    open_note: "Context-map rows carry facts and records only from Tax & statutory filings and Payroll & benefits (contract open question 5). Records go with a privacy review only when personal data is found (steward survey Risk & Compliance 11; contract guarantee 9); the row from Privacy & data protection is not yet in the context map."
 
   - id: "mgmt:operation/government-inquiry-response/issue-response"
     purpose: "Give a response to the agency, by the Compliance officer's decision, and record it with the inquiry."
@@ -124,7 +124,8 @@ operations:
       Use it when the Compliance officer has decided that a response drafted from the facts
       and records supplied, and checked as something leaving the company, is given.
     when_not_to_use: >-
-      Never called by an AI agent. It agrees no penalty or settlement and instructs no counsel.
+      Never called by an AI agent. It agrees no penalty or settlement, which is decided in
+      Disputes & claims, and instructs no counsel, which Disputes & claims instructs.
     inputs:
       - fact: "Facts and records for a government inquiry"
         from: "open"
@@ -156,7 +157,7 @@ operations:
         to: "mgmt:subdomain/compliance"
         personal_data: true
     preconditions: [3, 4]
-    guarantees: [1, 2, 5, 6]
+    guarantees: [1, 2, 5, 6, 10, 11]
     errors:
       - "mgmt.not-found.inquiry-not-found"
       - "mgmt.not-ready.inquiry-facts-not-supplied"
@@ -165,8 +166,6 @@ operations:
       - "mgmt.not-permitted.agency-contact-outside-compliance"
       - "mgmt.undecided.jurisdictions-not-listed"
       - "mgmt.undecided.disclosure-gate-scope"
-      - "mgmt.undecided.inquiry-counsel-instruction"
-      - "mgmt.undecided.agency-penalty-or-settlement-authority"
     permission: "mgmt:permission/government-inquiry-response/issue-response"
     callers:
       roles:
@@ -174,7 +173,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Whether Governance's half of the disclosure gate applies, who instructs counsel and who agrees a penalty or settlement are open (contract open questions 2, 3 and 8)."
+    open_note: "Whether Governance's half of the disclosure gate applies is open (contract open question 8). Counsel is instructed, and a penalty or settlement decided, in Disputes & claims (steward survey Risk & Compliance 13 and 14; contract guarantees 10 and 11)."
 
   - id: "mgmt:operation/government-inquiry-response/record-inquiry-outcome"
     purpose: "Record what the agency concluded or required, and pass the outcome on to be carried out and recorded."
@@ -182,8 +181,9 @@ operations:
     when_to_use: >-
       Use it when the agency has given its outcome on a recorded inquiry.
     when_not_to_use: >-
-      It agrees no fix, penalty or settlement, books no provision and releases no hold. Where
-      the inquiry has turned into litigation, it stops.
+      It agrees no fix, penalty or settlement (a penalty or settlement is decided in Disputes &
+      claims), books no provision and releases no hold. Where the inquiry has turned into
+      litigation, it stops.
     inputs:
       - fact: "The outcome of the inquiry"
         from: "external party: regulators and government agencies"
@@ -200,11 +200,9 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1]
-    guarantees: [6]
+    guarantees: [6, 11]
     errors:
       - "mgmt.not-found.inquiry-not-found"
-      - "mgmt.undecided.agency-penalty-or-settlement-authority"
-      - "mgmt.undecided.legal-hold-release-not-defined"
       - "mgmt.undecided.inquiry-turned-litigation"
     permission: "mgmt:permission/government-inquiry-response/record-inquiry-outcome"
     callers:
@@ -213,7 +211,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What closes an inquiry is not recorded, and no context-map row carries the outcome to Accounting & financial reporting or to Governance (contract open questions 3 and 5)."
+    open_note: "What closes an inquiry is not recorded, and no context-map row carries the outcome to Accounting & financial reporting or to Governance (contract open question 5). The release of the holds at closure is Compliance's to request (contract guarantee 8) but has no operation yet."
 
   - id: "mgmt:operation/government-inquiry-response/read-inquiry"
     purpose: "Read where a recorded inquiry or audit stands: what was asked, what was answered and its outcome."

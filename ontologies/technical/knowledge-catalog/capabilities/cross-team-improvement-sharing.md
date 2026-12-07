@@ -18,6 +18,7 @@ sources:
   - mgmt:catalog/capability/common-consensus-decision-making
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 13)
 ---
 
 # Cross-team improvement sharing
@@ -62,12 +63,12 @@ Settled by a source:
 - **Nothing is adopted here.** Adoption is each team's own decision ("There is no central quality function; adoption is each team's own decision", `bss:journey/kaizen-gemba-walk` stage 4 gap); for the Technical Team it is its consensus ([Consensus decision-making](consensus-decision-making.md); [Consensus decision-making (common)](../../../management/knowledge-catalog/capabilities/common-consensus-decision-making.md); [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)).
 - **The walk is not organized or hosted here.** Business Support's Team & individual coaching organizes the walks (Technical domain map, Decisions from review).
 - **Another team's processes are not changed here.** "Each team improves its own processes" (Technical domain map, Decisions from review).
+- **The team shows what it chooses, and a lesson goes first to Team process improvement.** At a walk the Technical Team shows what it chooses to offer; a lesson it brings back goes first to Team process improvement, which puts any change to the team's consensus (Technical decisions from the steward survey, Team Management 13).
 
 Not settled; each is an open question:
 
 - How often walks happen ("How often walks happen is not decided", `bss:journey/kaizen-gemba-walk` stage 1 gap) (open question 1).
 - What form a walk takes for a remote US workforce (stage 2 gap) (open question 2).
-- Whether the team must show an improvement at a walk, or shows only what it offers (journey trigger "a team offers an improvement to show") (open question 3).
 - What may not be shown: the Business Support journey *Taking a team-developed practice into the shared library* records as undecided "whether a team's practice that is product-specific or competitively sensitive may be shared" (stage 2 gap); nothing says what applies to the Technical Team's improvements, or to material that concerns individual members (open question 4).
 
 ## Rules it depends on
@@ -99,7 +100,7 @@ A process improvement names no one in itself. Material prepared for a walk, or a
 
 1. How often walks happen (journey stage 1 gap).
 2. What a "walk" (a visit to where the work happens) is for a remote US workforce (journey stage 2 gap).
-3. Whether the Technical Team must show its improvements at a walk, or shows only what it chooses to offer.
+3. *Closed (Team Management 13, 7 December 2026):* the Technical Team shows only what it chooses to offer.
 4. What may not be shown: material about individual members, or a practice that is sensitive for a product or for another team.
 5. No cross-domain contract carries the two-way context-map row "Kaizen and gemba walks for sharing process improvements between teams" (Project management, Team & individual coaching). The walk's meaning is owned in Team & individual coaching; whether one contract covers both directions, and which side writes it, is not decided. Until it exists, no event is designed for the hand-over.
 6. Where the material shown and the lessons brought back are kept, and for how long.

@@ -23,14 +23,15 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "mgmt:operation/decision-conflict-handling/record-personal-stake"
-    purpose: "Record that a Management Team member has, or may have, a personal stake in a matter before the team for decision."
+    purpose: "Record that a personal stake in a matter before the team was raised, and that the member declared it and stood aside."
     kind: command
     when_to_use: >-
-      Use it when a personal stake in one of the team's own decisions comes to light,
-      for example a member's stake in a candidate for the team's vacancy.
+      Use it when anyone raises a personal stake in one of the team's own decisions, for example a member's stake
+      in a candidate for the team's vacancy, and the member declares it and stands aside (steward survey decision,
+      Team Management 10). When the stake is held by the consensus facilitator, another member holds that role for the case.
     when_not_to_use: >-
       Do not use it for a matter that is not before the team for its collective decision.
-      It judges nothing and changes nobody's part in the decision.
+      It judges nothing: an undisputed stake is never judged.
       It is not a complaint about a member; complaints are received in Governance.
     inputs:
       - fact: "The matter to decide"
@@ -42,16 +43,16 @@ operations:
         from: "open"
         personal_data: true
         required: always
-        note: "Open: how a stake comes to light, and whether the member declares it (contract open question 3). Confidential."
+        note: "Raised by anyone and declared by the member (steward survey decision, Team Management 10). Confidential."
     outputs:
-      - fact: "A member's personal stake in the matter, recorded for handling"
-        to: "mgmt:role/management-consensus-facilitator"
+      - fact: "That the member has declared the stake and stood aside"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [5]
+    guarantees: [1, 4, 5, 7, 9]
     errors:
       - "mgmt.not-ready.no-matter-before-team"
-      - "mgmt.undecided.personal-stake-disputed"
+      - "mgmt.undecided.personal-stake-in-decision"
       - "mgmt.undecided.personal-stake-found-after-decision"
     permission: "mgmt:permission/decision-conflict-handling/record-personal-stake"
     callers:
@@ -61,7 +62,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3 and 4: how a stake comes to light and who settles a disputed one. No graph role stands for 'any member of the Management Team', so a member's own declaration has no caller role yet."
+    open_note: "Contract open question 1: what standing aside covers. No graph role stands for 'any member of the Management Team', so a member's own declaration has no caller role yet."
 
   - id: "mgmt:operation/decision-conflict-handling/list-personal-stakes"
     purpose: "List the personal stakes recorded against a matter before the team, for the person who handles them."
@@ -96,12 +97,15 @@ operations:
     open_note: "Contract open question 7: the graph's secondary mode has AI flag declared interests against agenda items; under the primary mode this query is closed to AI agents."
 
   - id: "mgmt:operation/decision-conflict-handling/record-stake-handling"
-    purpose: "Record that a member's part in a decision was handled under Governance's conflict-of-interest rule, or that no personal stake was found."
+    purpose: "Refer a disputed personal stake out of the team for judging, and record that it was referred; or record that no personal stake was raised."
     kind: command
     when_to_use: >-
-      Use it once a person has judged the stake and the member's part in the decision
-      has been handled under the rule set in Governance, before the matter goes on to the team's consensus.
+      Use it when a raised or declared stake is disputed: refer it to Governance's intake, under Governance's
+      conflict-of-interest rule; for someone working in Governance, to complaint intake in Employment & separation;
+      for a C-level subject, to the board, as recorded (steward survey decision, Team Management 9, as amended in review).
+      Use it also to record that no stake was raised before the matter goes on to the team's consensus.
     when_not_to_use: >-
+      Never use it to judge or settle a disputed stake inside the team, or for an undisputed stake, which is not judged.
       Never use it to record the team's decision or a selection: the handling decides nothing.
       Never use it to apply a rule of the team's own, or to change the rule.
     inputs:
@@ -109,26 +113,27 @@ operations:
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: conditional
-        note: "When a stake was recorded."
-      - fact: "The conflict-of-interest rule"
-        from: "mgmt:subdomain/governance"
-        personal_data: false
-        required: always
-        note: "Open: the rule's content is not in a catalog, and no context-map row carries it to this subdomain."
-    outputs:
-      - fact: "That the stake has been handled"
-        to: "mgmt:subdomain/consensus-decisions-escalation"
+        note: "When a stake was raised."
+      - fact: "That the stake is disputed"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
-      - fact: "That no personal stake was found"
+        required: conditional
+        note: "Only when disputed (Team Management 10)."
+    outputs:
+      - fact: "A disputed stake, referred"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "A disputed stake of someone working in Governance, referred"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+      - fact: "That no personal stake was raised"
         to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    preconditions: [1]
+    guarantees: [3, 4, 5, 6, 8]
     errors:
       - "mgmt.not-ready.no-matter-before-team"
-      - "mgmt.undecided.personal-stake-in-decision"
       - "mgmt.undecided.personal-stake-disputed"
-      - "mgmt.undecided.personal-stake-of-consensus-facilitator"
     permission: "mgmt:permission/decision-conflict-handling/record-stake-handling"
     callers:
       roles:
@@ -136,12 +141,12 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: what the rule requires (whether the member takes part in the discussion or the consensus, and what is recorded) is not in a catalog, so what this operation records as the handling is open."
+    open_note: "Contract open question 2: no context-map row carries a disputed stake to Governance's intake or to complaint intake in Employment & separation, so no event is written; which route applies to a C-level executive working in Governance is not said (open question 4)."
 
 events: []
 
 open_questions:
-  - "No event is written: the outputs stay inside Team Management (Consensus decisions & escalation, and Membership & hiring at stage 6), where subdomains may share a model."
+  - "No event is written: most outputs stay inside Team Management (Consensus decisions & escalation, and Membership & hiring at stage 6), where subdomains may share a model; the referral of a disputed stake to Governance or Employment & separation (steward survey decision, Team Management 9) has no context-map row or cross-domain contract yet."
   - "The conflict-of-interest rule comes from Governance, across a domain boundary, with no context-map row to the Management Team's own Consensus decisions & escalation and no cross-domain contract (contract open question 2). It is named as an input fact only."
   - "Business Support's facilitation of the decision, on request, has no context-map row either; asking for it is not an operation here."
   - "Mode human-only closes the query to AI agents as well; the graph's secondary mode (AI-assisted) would open it. A mode question for the graph."

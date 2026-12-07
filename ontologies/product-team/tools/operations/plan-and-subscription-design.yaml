@@ -54,8 +54,6 @@ operations:
       - "pt.not-found.customer-contract-not-in-register"
       - "pt.not-ready.register-entry-not-confirmed"
       - "pt.undecided.plan-definition-content"
-      - "pt.undecided.plan-service-level-deliverability"
-      - "pt.undecided.plan-change-with-existing-subscribers"
     permission: "pt:permission/plan-and-subscription-design/record-plan-definition"
     callers:
       roles:
@@ -64,19 +62,23 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a plan definition holds, and who confirms a service level can be kept, are open (contract open questions 1 and 2)."
+    open_note: "What a plan definition holds is open (contract open question 1). Settled: SRE confirms a plan's service levels before the team agrees it (steward survey, Go-to-Market 6); which SRE capability is open."
 
   - id: "pt:operation/plan-and-subscription-design/publish-agreed-plans"
     purpose: "Make the plans the team has agreed stand as the product's plans, for pricing, sales and billing setup."
     kind: command
     when_to_use: >-
-      Use it when the team has agreed the drafted plan definitions by consensus.
+      Use it when SRE has confirmed the drafted plans' service levels and the team has agreed them by consensus.
     when_not_to_use: >-
-      Never use it for a draft the team has not agreed.
-      It sets nothing up in billing and moves no subscriber between plans.
+      Never use it for a draft the team has not agreed, or whose service levels SRE has not confirmed.
+      It sets nothing up in billing and moves no subscriber between plans: existing customers move at renewal.
     inputs:
       - fact: "The drafted plan definitions"
         from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+      - fact: "SRE's confirmation"
+        from: "pt:subdomain/sre"
         personal_data: false
         required: always
       - fact: "The team's agreement"
@@ -90,20 +92,20 @@ operations:
       - fact: "The product's plans"
         to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
-    preconditions: [1]
-    guarantees: [2, 5]
+    preconditions: [1, 3]
+    guarantees: [2, 5, 6]
     errors:
       - "pt.not-ready.prices-and-plans-not-agreed"
       - "pt.not-found.plan-definition-not-found"
-      - "pt.undecided.plan-change-with-existing-subscribers"
+      - "pt.not-ready.plan-service-levels-not-confirmed"
     permission: "pt:permission/plan-and-subscription-design/publish-agreed-plans"
     callers:
       roles:
         - "pt:role/pricing-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether every plan needs the team's consensus, and plans with existing subscribers, are open (contract open questions 3 and 4)."
+    open: false
+    open_note: "Settled: every plan needs the team's consensus after SRE's confirmation (steward survey, Go-to-Market 6); existing subscribers keep their terms until renewal (Go-to-Market 14)."
 
   - id: "pt:operation/plan-and-subscription-design/read-plan-definition"
     purpose: "Read the product's plans as the team has agreed them, or a draft marked as a draft."
@@ -141,4 +143,4 @@ operations:
 
 open_questions:
   - "No event is defined: the plans pass to Sales & customer contracts inside one domain."
-  - "No operation confirms that a service level can be kept: who confirms it is open."
+  - "SRE confirms that a service level can be kept (steward survey, Go-to-Market 6); the confirmation is SRE's act, so no operation here gives it, and no event carries it until a context-map row exists."

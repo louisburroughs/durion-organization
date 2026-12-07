@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/outside-counsel-engagement]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)"]
 ---
 
 # Outside counsel engagement
@@ -31,7 +31,7 @@ Candidate, from the graph: **AI-assisted**, **in-house**. "Not legal advice itse
 
 ## Starts when
 
-- In `bss:journey/capacity-shortfall-response`, stage 4, "Reallocation or outside help": demand for a service has outrun Business Support's capacity and the team's choice of remedy (stage 3) is outside help for the Legal domain's work.
+- In `bss:journey/capacity-shortfall-response`, stage 4, "Reallocation or outside help": demand for a service has outrun Business Support's capacity and the team's choice of remedy (stage 3) is outside help for the Legal domain's work. Outside counsel may then take more of the work, but a Business Support role still instructs it and approves its work; cover for that role is the team's own capacity planning (decided 7 December 2026, Legal 17).
 - In `bss:journey/outside-counsel-engagement`: "A question or draft needs expertise Legal does not hold (excluding disputes and litigation)".
 
 ## Ends when
@@ -45,6 +45,8 @@ Settled by a recorded source:
 - **Counsel for disputes and litigation is not instructed here.** The Management Team owns disputes and litigation, "instructing outside counsel" included, in Disputes & claims; Business Support's Legal domain advises and supports the case (Business Support domain map, Decisions from review, "Does the Legal domain run disputes and litigation?"; Management domain map, Decisions from review, "Who owns disputes and litigation ...?").
 - **The firm's own terms are translated at the edge** and never become Business Support's model (context map, section 3).
 - **A person holding the role instructs the firm.** Selecting, briefing, instructing and translating are a Durion role's work, with AI help (graph, mode reason; candidate).
+- **Outside counsel never stands in for the Business Support roles** (Legal 17). In a capacity shortfall it may take more of the work; instruction and approval stay with a Business Support role, and cover for that role is the team's own capacity planning.
+- **One counsel relationship** (People Enablement 17). Outside counsel gives the legal answer to every request; a Business Support role instructs it and approves only the fit to Durion's terms. Needs agreement from `mgmt-risk-compliance` for the single relationship.
 - **In a capacity shortfall the remedy is the team's choice**, made by consensus before this capability is used (`bss:journey/capacity-shortfall-response`, stage 3, "Choice of remedy": Consensus decision-making, Team capacity planning).
 - **Buying from outside is allowed within limits**, and the limits are the Management Team's (domain map, Scope decisions, "Buying services from outside"; Decisions from review, "Who sets the limits ...?"). The limits have no values.
 
@@ -81,10 +83,10 @@ The RAG holds no source on the engagement of lawyers, on who may give legal advi
 
 ## Open questions
 
-1. **What does "outside help" mean for Legal in a capacity shortfall?** Legal advice already comes from a third-party expert service; the capacity that can run short in the Legal domain is the Business Support roles that instruct it and approve its results. An external law firm can add specialist advice; no source says it can stand in for those roles. Until this is settled, the use of this capability at stage 4 of `bss:journey/capacity-shortfall-response` rests on the stage alone.
+1. *Closed by Legal 17:* outside counsel may take more of the work but never stands in for the Business Support roles that instruct it and approve its work; cover for those roles is the team's own capacity planning (`bss:capability/team-capacity-planning`).
 2. Who buys outside legal services: Business Support's own budget, the requesting team, or the Management Team's Procurement (journey gap, `bss:journey/outside-counsel-engagement`, stage 2). With it: who signs the engagement with the firm, and against which delegated limit it is tested.
 3. No context-map row links a Team Management subdomain to the Legal domain; the context map says four of the five Team Management subdomains have no recorded links. How the chosen remedy reaches this capability is not recorded.
-4. Is an external law firm the same party as the third-party expert service (policy, open question 1)? If it is, this capability may be the one that "puts the service in place" for the other Legal capabilities, whose contracts leave that open.
+4. *Partly closed by People Enablement 17:* there is one counsel relationship, which gives the legal answer to every request. Whether that makes the external law firm and the third-party expert service one party, and this capability the one that puts the service in place, is for the policy's open question 1; the single relationship needs agreement from `mgmt-risk-compliance`, whose Disputes & claims instructs dispute counsel.
 5. No catalog entry in Business Support states the disputes-and-litigation decision as a rule; a rule on who instructs dispute counsel would be the Management Team's to write.
 6. How a firm is selected, and whether Procurement Advisory's vendor selection guidance applies (`bss:journey/outside-counsel-engagement`, stage 2, uses it).
 7. A brief may identify a person (for example in an employment or a customer question). Which subdomain holds that fact and what may go to the firm is not recorded.

@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11)
 ---
 
 # Facilitation, coaching and advice requests: capability contract
@@ -33,7 +34,7 @@ Promises the team that when it cannot reach consensus, or members cannot settle 
 | --- | --- | --- | --- | --- |
 | The matter without consensus | That the team has not reached consensus on a matter it must decide collectively | Consensus decisions & escalation (`pt:capability/consensus-decision-making`, "No decision") | depends on the matter | when consensus facilitation is asked for |
 | The disagreement | That members have not settled a disagreement on their own; never what was said | The members concerned; held in the team | yes | when conflict coaching or advice is asked for |
-| The help wanted | Which service is wanted: consensus facilitation, conflict coaching or advice | Consensus facilitator (`pt:role/consensus-facilitator`). Whether the team must have agreed the request is Open (open question 1) | no | always |
+| The help wanted | Which service is wanted: consensus facilitation, conflict coaching, advice, or a check of the steps that remain before escalation | Any member of the team, alone, or the Consensus facilitator (`pt:role/consensus-facilitator`), who may also offer it after a failed facilitation (steward survey, Management 11) | no | always |
 | That the matter is a hiring decision | That the decision is one to open a vacancy or to select a candidate | Consensus decisions & escalation | no | when the request follows a failed hiring consensus |
 
 ## Outputs
@@ -42,6 +43,7 @@ Promises the team that when it cannot reach consensus, or members cannot settle 
 | --- | --- | --- | --- |
 | The request for consensus facilitation | That the team wants help reaching consensus on a decision | Consensus facilitation & escalation support, Business Support Team (graph relation; `bss:catalog/contract/consensus-facilitation`, first input). No context-map row carries it; whether it passes through service request intake is Open (open question 2) | Open: what the request says of the members (open question 3) |
 | The request for conflict coaching or advice | That people in a disagreement want coaching and advice | Conflict coaching & advice, Business Support Team (both context maps, "conflict coaching") | yes: it is about named members; what it says is Open (open question 3) |
+| The request for a check of remaining steps | That the team or a member wants guidance on which resolution steps remain before an escalation | Consensus facilitation & escalation support, Business Support Team (`bss:capability/escalation-readiness-guidance`; steward survey, Management 11) | Open: what the request says of the members (open question 3) |
 | That help has been asked for | A fact about the request: which service was asked for and that it is open; never anything said | Consensus decisions & escalation (Consensus facilitator, Team governance liaison); for a later escalation it is one of the steps taken | yes; held in the team |
 
 The settling of the matter is **not** an output: a decision is the team's (`pt:capability/consensus-decision-making`), and a disagreement is settled by the members.
@@ -49,9 +51,9 @@ The settling of the matter is **not** an output: a decision is the team's (`pt:c
 ## Preconditions
 
 1. The team has not reached consensus on a matter it must decide collectively, or members have not settled a disagreement on their own (scenarios "A team that cannot reach consensus asks Business Support for consensus facilitation" and "Members in a disagreement ask for conflict coaching and advice", Given; graph description).
-2. The help asked for is one Business Support gives: consensus facilitation, coaching or advice (scenario "Business Support is not asked to settle the matter or to act as a go-between"; Business Support domain map, Decisions from review).
+2. The help asked for is one Business Support gives: consensus facilitation, coaching, advice, or a check of remaining steps (scenario "Business Support is not asked to settle the matter or to act as a go-between"; Business Support domain map, Decisions from review; steward survey, Management 11).
 
-Whether the team must have agreed to ask is Open (open question 1); no source makes it a condition.
+The team's agreement to ask is not a condition: any member may ask alone (steward survey, Management 11).
 
 ## Guarantees
 
@@ -62,6 +64,7 @@ Whether the team must have agreed to ask is Open (open question 1); no source ma
 5. Asking is never a condition of the team's deciding: a team that does not ask goes on deciding, and no approval from Business Support is needed (scenario "The team decides without asking for help"). Guarantee 4 sets an order before escalation of a hiring decision; it is not a condition of the team's deciding.
 6. No AI agent decides to ask, or asks, for the team (graph mode human-only, a candidate). No scenario.
 7. Nothing that is said in the facilitation or the coaching is brought back into the team's records by this capability; only the fact that help was asked for is kept (capability entry, Exceptions and Personal data; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`). No scenario.
+8. Every request for Business Support's help in a disagreement goes through this capability, whichever of the four kinds of help it is; any member may ask alone, and the Consensus facilitator may also offer a check of remaining steps after a failed facilitation (scenarios "Any member may ask for help alone" and "A check of remaining steps is asked for through the same route"; steward survey, Management 11).
 
 ## Error behaviour
 
@@ -71,12 +74,13 @@ Codes marked (exists) are in a team's `errors.md`; the others are new with this 
 | --- | --- | --- | --- |
 | Help is asked for and there is no matter without consensus and no unsettled disagreement in the team | `pt.not-ready.no-matter-to-ask-help-for` | Nothing is asked of Business Support (precondition 1) | Go on with the team's own decision-making |
 | The request would have Business Support decide the matter, settle the disagreement or act as a neutral go-between | `pt.not-permitted.business-support-not-asked-to-settle` | No such request is made (guarantee 3) | Ask for consensus facilitation, coaching or advice; an outside mediator is bought by the team itself (Purchasing & outside services) |
-| It matters whether the request needs the team's agreement, or a member asks alone | `pt.undecided.who-may-ask-for-help` | Open: no rule says | Stop and raise the open question (open question 1) |
 | A request for consensus facilitation is to cross to Business Support and it matters by which agreed link it crosses | `pt.undecided.facilitation-request-route-not-agreed` | Open: no context-map row carries it for a Product Team; the decisions of 5 December 2026 name the route | Stop and raise the open question (open question 2); Business Support's side is `bss.undecided.consensus-facilitation-for-team-without-link` (exists) |
 | It matters what the request may say of the matter or of named members | `pt.undecided.help-request-content` | Open: only that help is wanted, and which, is passed on | Stop and raise the open question (open question 3) |
 | A request is looked for and none is recorded | `pt.not-found.help-request-not-found` | Nothing changes | Check whether the team has asked |
 | The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Stop and raise the open question (open question 6) |
 | It matters whether a matter that is not a hiring decision must go to facilitation before escalation, or whether a failed consensus has become a persistent deadlock | `pt.undecided.persistent-deadlock-criteria` (exists) | The matter stays undecided | Stop and raise the open question (open question 5) |
+
+The earlier row for `pt.undecided.who-may-ask-for-help` was removed by the steward survey decision Management 11 (7 December 2026): any member may ask alone.
 
 ## Rules enforced
 
@@ -92,6 +96,7 @@ Edges to capabilities of `bss:journey/consensus-facilitation` only. Proposed; no
 | --- | --- | --- | --- |
 | `pt:capability/consensus-decision-making` | precedes | `pt:capability/facilitation-and-mediation-requests` | Precondition 1: help is asked for after the team has not reached consensus (that contract's error row for `pt.declined.consensus-not-reached` names this capability). Only when consensus fails, so not `requires` or `triggers`. The journey lists the request (stage 1) before the facilitated decision-making (stage 3), which is the team's next attempt |
 | `pt:capability/facilitation-and-mediation-requests` | triggers | `bss:capability/consensus-facilitation` | Journey trigger "A team asks for help reaching consensus on a decision"; `bss:catalog/contract/consensus-facilitation`, precondition 1 |
+| `pt:capability/facilitation-and-mediation-requests` | triggers | `bss:capability/escalation-readiness-guidance` | Guarantee 8: the check of remaining steps is asked for through this capability (steward survey, Management 11). Not in the graph yet |
 
 No edge to `bss:capability/service-request-intake` (same stage): whether the request passes through intake is open (open question 2). No edge to the capabilities of stages 4 to 6 beyond the order of the stages.
 
@@ -106,10 +111,10 @@ No edge to `bss:capability/service-request-intake` (same stage): whether the req
 
 ## Open questions
 
-1. Whether a request needs the team's agreement (the graph: "the team's agreed request") or a member may ask alone (`pt:journey/tmlu-review`, stage 3: "where the members ask for it").
+1. Settled; no longer open: any member may ask alone; the team's agreement is not needed (guarantee 8; steward survey, Management 11). The graph description's "the team's agreed request" now states an old position (listed for the graph).
 2. By which link a request for consensus facilitation crosses to Business Support, and whether any request passes through service request intake.
 3. What a request may say of the matter and of named members, and what Business Support may record of it.
-4. Whether requests for individual and team coaching sit here; the context map carries "coaching" to Responsibilities & TMLUs.
+4. Settled for a disagreement: every request for help in a disagreement goes through this capability (steward survey, Management 11). Still open: whether requests for individual and team coaching outside a disagreement sit here; the context map carries "coaching" to Responsibilities & TMLUs.
 5. Whether matters other than hiring decisions must go to facilitation before escalation; the escalation procedure and the criteria for persistent deadlock (domain map, open question 2).
 6. Withdrawing or changing a request, and what the team learns when the help has ended.
 7. Guarantees 6 and 7 have no scenario.

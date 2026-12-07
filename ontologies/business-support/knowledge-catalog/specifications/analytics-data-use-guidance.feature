@@ -2,10 +2,11 @@
 # status: draft
 # steward: TBD
 # capability: bss:capability/analytics-data-use-guidance
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 11)
 # Roles named here are candidate roles from the graph; none is agreed.
-# No scenario says which customer data a team may use in a given US state or
-# Canadian province, or whether a method must pass the data-use check before it
-# is published: both are open (entry, open questions 1 and 3).
+# No scenario names a US state or Canadian province whose law allows identifiable
+# customer data: which apply is open (entry, open question 1).
 Feature: Analytics data-use guidance
   Teams are guided on using business data in their own analysis in line with
   the data-governance and privacy requirements Data Management & Security
@@ -36,6 +37,19 @@ Feature: Analytics data-use guidance
     Then Business Support declines to approve, refuse or do the analysis
     And the team decides its own data use within the published requirements
     And the team prepares its own data and produces its own analysis
+
+  Scenario: A draft method whose data-use check has not passed is not published
+    Given a new or changed analytics method has been drafted
+    And its data-use check has not been approved by the analytics methods steward
+    When the method is to be published
+    Then the method is not published
+
+  Scenario: Guidance gives de-identified data as the default for customer data
+    Given a business analyst asks whether customer data may be used in the team's analysis
+    When the team receives the data-use guidance
+    Then the guidance says the analysis uses de-identified data by default
+    And it says identifiable customer data may be used only where the customer contract and the applicable state or provincial law allow, under Business Support's privacy policy
+    And the guidance does not state which state or province applies when that is not recorded
 
   Scenario: Guidance is revised after a published requirement changes
     Given approved data-use guidance rests on a published requirement

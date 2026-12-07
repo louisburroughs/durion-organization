@@ -17,6 +17,7 @@ sources:
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/contract/subscription-end-data-handling
   - mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)
 ---
 
 # Customer environment closure
@@ -71,7 +72,7 @@ Settled by a recorded decision or a catalog rule:
 - **Data a legal hold or the retention schedule keeps is not deleted.** The retention schedule and legal holds reach customer data inside a product ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)).
 - **The subscription is not ended here, and billing is not stopped here.** Pricing & subscriptions ends the subscription ([the team carries out customer off-boarding](../policies/team-carries-out-customer-off-boarding.md), statement 2).
 - **Off-boarding is not led here.** Customer success & accounts carries it out and deals with the customer (same rule).
-- **No retirement is decided here** ([reserved to the Management Team](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md)), and the product is not switched off here: that is stage 7 of "Retiring a product" (Product retirement execution, Production infrastructure operation).
+- **No retirement is decided here** ([reserved to the Management Team](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md)), and the product is not switched off here: that is stage 7 of "Retiring a product" (Product retirement execution, Production infrastructure operation). The switch-off waits until every closure is confirmed or recorded as an exception, with data under a legal hold preserved first (decided 7 December 2026, Product Development 12).
 - **Members' access is not revoked here.** Identity & access management revokes access ([access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md)).
 
 Not settled; each is an open question:

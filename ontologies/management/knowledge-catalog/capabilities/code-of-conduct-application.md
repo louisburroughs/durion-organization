@@ -15,13 +15,14 @@ sources:
   - mgmt:catalog/capability/code-of-conduct-stewardship
   - mgmt:catalog/capability/management-member-complaint-intake
   - mgmt:catalog/capability/decision-conflict-handling
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 8, 9, 11)
 ---
 
 # Code of conduct application
 
 Applying the code of conduct set in Governance to the Management Team's own members and its own decisions.
 
-It measures a conduct concern in the team's own work or decisions against the code Governance sets and takes a complaint about a member to where such complaints are received. It sets no code, investigates nothing and decides no outcome.
+It measures a conduct concern in the team's own work or decisions against the code Governance sets, lets the members concerned settle a concern that is not a complaint in conversation, and takes a complaint, or a concern not settled, to where such complaints are received. It sets no code, investigates nothing and decides no outcome.
 
 ## Where it sits
 
@@ -54,7 +55,11 @@ A member raises, or the team notices, a conduct concern in its own work or decis
 
 ## Ends when
 
-The concern is handled within the team where the code allows, or referred to Governance as a complaint about a member (same journey, outcome). What the team may handle itself, short of a complaint, is not defined (gap at stage 2), so only the referral is settled.
+One of (same journey, outcome; steward survey decision, Team Management 8, as amended in review):
+
+- a concern that is not a complaint is settled by the members concerned in conversation, with Business Support coaching if they ask for it, and only the fact that it is closed is recorded;
+- a complaint, or a concern not settled, goes to Governance's intake;
+- a complaint or concern about someone working in Governance goes to complaint intake in Employment & separation instead.
 
 ## Exceptions
 
@@ -64,13 +69,16 @@ Settled by a source:
 - **A complaint about a Management Team member is received in Governance**, whatever the member's level; Governance then takes it to Employment & separation, or for a C-level executive to the board ([policy](../policies/complaints-about-management-team-members-received-in-governance.md); Decisions from review).
 - **The team does not investigate a complaint about one of its members or decide its outcome.** Investigation sits in Employment & separation by default, or with an external investigator the board manages for a C-level executive; the C-level executives decide the outcome for a member below C-level and the board for a C-level executive (Decisions from review).
 - **A complaint about someone who is not a Management Team member** is received in Employment & separation (graph description of `mgmt:capability/complaint-intake`), not in Governance.
+- **A concern that is not a complaint may be settled in the team.** The members concerned may settle it in conversation, with Business Support coaching if they ask for it; only the fact that it is closed is recorded, never what was said (steward survey decision, Team Management 8).
+- **Nobody receives a complaint about their own domain.** A complaint, or a concern not settled, about someone working in Governance goes to complaint intake in Employment & separation, not to Governance's intake (Team Management 8, as amended in review; built on "Who handles a complaint about a Management Team member?" and "Nobody investigates a complaint about themselves").
+- **The facilitator as subject.** When the concern is about the holder of the consensus facilitator role, another member holds that role for the case (steward survey decision, Team Management 9).
+- **The whole team as subject.** A concern about the whole Management Team goes to complaint intake in Employment & separation; a C-level subject goes to the board, as already recorded (Team Management 9, as amended in review).
+- **While a complaint is investigated** the team is told only that the member's responsibilities need cover for a time, with no complaint content, by Employment & separation; this capability passes nothing of the complaint to the team (steward survey decision, Team Management 11).
 
 Not settled; each is an open question:
 
-- What the team may handle itself short of a complaint (Open questions, 1).
-- The concern is about the holder of the consensus facilitator role, or about the whole team's decision.
 - No code of conduct is in force yet.
-- A personal stake in a decision, as distinct from a conduct concern (boundary with Decision conflict handling, Open questions, 5).
+- Who decides that a concern has not been settled, or has become a complaint.
 
 ## Rules it depends on
 
@@ -97,12 +105,12 @@ A conduct concern about a member names that member and usually the person who ra
 
 ## Open questions
 
-1. **What the team may handle itself**, short of a complaint (gap at stage 2 of the journey). Until it is recorded, the only settled ending is a referral to Governance.
+1. *Settled (steward survey decision, Team Management 8):* the members concerned may settle a concern that is not a complaint in conversation, with Business Support coaching if asked; only the fact that it is closed is recorded. This gives stage 2 of the journey an in-team ending, which is for the graph.
 2. **How the code reaches the team's own Consensus decisions & escalation.** The context-map row "Code of conduct and conflict-of-interest rule" exists for the other three teams only; no row, and no cross-domain contract, carries it to the Management Team's own subdomain (also the policy's open question).
-3. **How a referral reaches Governance.** No context-map row carries a complaint from Consensus decisions & escalation to Governance (intake entry, open question 9). Who in the team decides that a concern has become a complaint is not recorded either.
-4. **A concern about the consensus facilitator role holder**, or about a decision the whole team took. "Nobody investigates a complaint about themselves" covers investigation only.
-5. **Boundary with Decision conflict handling** (`mgmt:capability/decision-conflict-handling`): whether a member's personal stake in a decision is handled there or here is not recorded (that entry, open question 7).
+3. **How a referral reaches Governance, or Employment & separation.** The decisions (Team Management 8 and 9) now route a complaint or an unsettled concern to Governance's intake, and one about someone working in Governance, or about the whole team, to complaint intake in Employment & separation; no context-map row carries either referral from Consensus decisions & escalation yet. Who in the team decides that a concern has not been settled, or has become a complaint, is not recorded.
+4. *Settled (steward survey decision, Team Management 9, as amended in review):* another member holds the facilitator role for the case; a concern about the whole team goes to complaint intake in Employment & separation.
+5. **Boundary with Decision conflict handling** (`mgmt:capability/decision-conflict-handling`): a personal stake is declared there (Team Management 10); a disputed stake goes to Governance's intake, or for someone working in Governance to complaint intake in Employment & separation (Team Management 9). Whether a disputed stake passes through this capability is not recorded.
 6. **What the team does while no code is in force** (stewardship entry, open question 3).
-7. **The team's work while a complaint is open** sits at stage 3 (Responsibility allocation, Team work planning); whether this capability tells the team anything of the complaint is not recorded, and personal data stays in Human Resources.
+7. *Settled (steward survey decision, Team Management 11):* this capability tells the team nothing of the complaint; Employment & separation tells the team only that the member's responsibilities need cover for a time.
 8. **Law.** Any protection for a person who raises a concern, or rule on keeping a record of it (United States federal and state, states not listed; Canada federal and provincial), is not in the RAG.
 9. **Role question, parked:** who holds the consensus facilitator role and whether it rotates (Management domain map, open question 7).

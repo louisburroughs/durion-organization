@@ -6,13 +6,13 @@
 #          review, who leads a government inquiry or audit; who may request a legal hold),
 #          ontologies/management/domain-models/context-map.md (sections 1 and 3),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/government-inquiry-response),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10, 11, 13 and 14)
 # rules: mgmt:catalog/policy/compliance-leads-every-government-inquiry,
 #        bss:catalog/policy/who-may-request-a-legal-hold,
 #        mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-# Not covered, because undecided: the line between a routine notice and an inquiry or audit; who instructs
-# outside counsel for an inquiry; who agrees a penalty or settlement with an agency; the release of the
-# legal hold; when an inquiry becomes litigation; facts the subject's owner does not supply or disputes.
+# Not covered, because undecided: the line between a routine notice and an inquiry or audit, other than for
+# tax; when an inquiry becomes litigation; facts the subject's owner does not supply or disputes.
 # See Open questions in capabilities/government-inquiry-response.md.
 Feature: Government inquiry response
 
@@ -49,3 +49,29 @@ Feature: Government inquiry response
     When the Compliance officer decides that the response is given
     Then the response is given to the agency by the single point of contact
     And the response is recorded with the inquiry
+
+  Scenario: A legal hold is widened while gathering and released at closure
+    Given Compliance has requested a legal hold for a recorded inquiry
+    When gathering facts shows that more records must be preserved
+    Then Compliance requests that the hold be widened
+    And when the inquiry closes, Compliance requests the release of every hold it requested for it
+
+  Scenario: Records go to Compliance with a privacy review only when personal data is found
+    Given an inquiry is recorded in Compliance
+    And a subdomain is gathering the records the inquiry calls for
+    When personal data is found in the records
+    Then the Privacy officer reviews them before they go to Compliance
+    And records with no personal data go to Compliance without waiting for a privacy review
+
+  Scenario: Outside counsel for an inquiry is instructed in Disputes & claims
+    Given an inquiry is recorded in Compliance
+    When the inquiry needs outside counsel
+    Then Disputes & claims instructs the counsel, engaged through Corporate purchasing
+    And Compliance still leads the inquiry as the single point of contact
+
+  Scenario: A penalty or settlement with the agency is decided in Disputes & claims, not here
+    Given an inquiry is recorded in Compliance
+    When the agency proposes a penalty or a settlement
+    Then no penalty or settlement is agreed in Compliance
+    And it is decided in Disputes & claims within delegated limits, by the CEO above a limit, or by the board for a material matter, and signed in Governance
+    And Compliance carries out the outcome once it is decided

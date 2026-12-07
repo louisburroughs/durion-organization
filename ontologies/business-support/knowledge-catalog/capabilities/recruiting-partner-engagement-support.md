@@ -32,12 +32,13 @@ A team has chosen a recruiting partner and asks for help engaging it.
 
 ## Ends when
 
-Terms are agreed and a signed contract with the partner is in place. From then on the partner is the team's vendor: the team places its own orders and manages its own vendors, and the Management Team's Payables pays (domain map, Procurement Advisory).
+Terms are agreed and a signed contract with the partner is in place. From then on the partner is the team's vendor: the team places its own orders and manages its own vendors, and the Management Team's Payables pays (domain map, Procurement Advisory). The team's purchasing role approves the order within the published limits; a retained or success fee may pass to Payables before receipt, and Payables matches the invoice (decided 7 December 2026, steward survey People Enablement 12, owned by Finance).
 
 ## Exceptions
 
 - The contract is within delegated limits: it is signed under that authority (domain map, Contract support).
 - The contract is above delegated limits: it goes to the Management Team for signature (domain map, Contract support; Scope decisions, "Contract signature").
+- A partner who will handle personal data is engaged only once it has passed the privacy impact check and the vendor security check. A partner who fails is not engaged unless the owning team accepts the risk in writing, for a limited time and within appetite, where the policy allows it, or an exception is recorded in Security policy & risk; nobody accepts a risk above appetite. Otherwise another partner is sought. A changed requirement starts a re-check (decided 7 December 2026, steward survey People Enablement 10, as amended in review). Which security capability holds the vendor check is for Data Management & Security.
 - Drafting and negotiating the partner contract sits in Contract support, in the Legal domain, whose legal-advice capabilities are provided by a third-party expert service (domain map, Decisions from review). This capability asks for that work; it does not do it.
 
 ## Rules it depends on
@@ -70,5 +71,5 @@ No rule entry of People Enablement's own. This capability depends on rules that 
 1. The values of the outside-buying and delegated-signature limits are not defined (known gap in `CLAUDE.md`), so nothing here says which partner contracts fall above or below them.
 2. Which role holds delegated signature for a partner contract is a role question; no role is agreed.
 3. Who is the contracting party on Durion's side when a team engages a partner, and whether one partner contract can serve several teams, is not stated.
-4. What a partner contract must say about candidates' personal data depends on privacy requirements not yet written (Privacy & data protection) and on outside law not in the RAG.
+4. What a partner contract must say about candidates' personal data depends on privacy requirements not yet written (Privacy & data protection) and on outside law not in the RAG. That the privacy impact and vendor security checks are conditions of engagement is decided (People Enablement 10).
 5. Catalog entries for the signature and buying rules above are needed in their owning domains; needs agreement from `bss-legal`, `bss-procurement-advisory` and `mgmt-governance`.

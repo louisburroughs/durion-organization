@@ -104,7 +104,7 @@ operations:
       moment: before_effect
       what_is_approved: "That what is recorded is the service's view for this matter."
     open: true
-    open_note: "What happens when the service cannot deliver, and whether a request may be made without its view, is open (contract open question 5)."
+    open_note: "An urgent hold may be requested without the service's view and confirmed after (Data Management & Security 13); the view recorded later confirms or corrects it. What counts as urgent is open (contract open question 5)."
 
   - id: "bss:operation/legal-hold-requests/propose-hold-request"
     purpose: "Draft the Legal domain's legal hold request from the outside service's view."
@@ -219,11 +219,10 @@ operations:
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
     preconditions: [4]
-    guarantees: [1, 6, 7]
+    guarantees: [1, 6, 7, 8]
     errors:
       - "bss.not-ready.hold-matter-not-ended"
       - "bss.not-found.no-legal-hold-recorded"
-      - "bss.undecided.lifting-hold-placed-by-another-requester"
       - "bss.declined.hold-request-not-approved"
       - "bss.not-permitted.hold-request-without-requester-approval"
     permission: "bss:permission/legal-hold-requests/request-hold-lifting"
@@ -238,7 +237,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the matter has ended and the request to lift the hold goes to Records management & retention."
     open: true
-    open_note: "Whether the context-map row carries a request to lift is open (cross-domain contract open question 2); so is lifting a hold another requester placed (contract open question 2)."
+    open_note: "Whether the context-map row carries a request to lift is open (cross-domain contract open question 2). Only the requester that placed a hold may ask to lift it (Data Management & Security 13); the error code for refusing another requester's hold is not yet defined (survey knock-on notes, bss-legal)."
 
   - id: "bss:operation/legal-hold-requests/list-hold-requests"
     purpose: "List the Legal domain's legal hold requests and requests to lift, with the view and approval behind each."

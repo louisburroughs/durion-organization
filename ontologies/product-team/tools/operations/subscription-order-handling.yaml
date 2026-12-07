@@ -62,7 +62,7 @@ operations:
     open: true
     open_note: "The agreed order for a self-service customer is open (contract open question 2). Settled: an order is taken on a signed contract in the register (steward survey, Go-to-Market 3)."
 
-  - id: "pt:operation/subscription-order-handling/activate-subscription"
+  - id: "pt:operation/subscription-order-handling/record-subscription-activation"
     purpose: "Activate a taken order and put the subscription in place in the billing service, or record that activation failed and tell Customer success & accounts."
     kind: command
     when_to_use: >-
@@ -106,7 +106,7 @@ operations:
       - "pt.not-ready.screening-not-cleared"
       - "pt.declined.prospect-blocked-by-screening"
       - "pt.provider-unavailable.billing-service-not-reachable"
-    permission: "pt:permission/subscription-order-handling/activate-subscription"
+    permission: "pt:permission/subscription-order-handling/record-subscription-activation"
     callers:
       roles:
         - "pt:role/pricing-steward"
@@ -238,7 +238,7 @@ events:
     personal_data: true
     cross_domain_contract: "pt:catalog/contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data"
     counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
-    operation: "pt:operation/subscription-order-handling/activate-subscription"
+    operation: "pt:operation/subscription-order-handling/record-subscription-activation"
 
 open_questions:
   - "Billing data is emitted on a change and an ending as well as on activation; one event is defined and tied to the activation operation."

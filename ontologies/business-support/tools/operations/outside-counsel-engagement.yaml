@@ -52,7 +52,7 @@ operations:
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
     preconditions: [1, 2, 3, 4, 5]
-    guarantees: [3, 4, 5, 6]
+    guarantees: [3, 4, 5, 6, 7]
     errors:
       - "bss.not-ready.specialist-need-not-stated"
       - "bss.declined.dispute-counsel-instructed-from-disputes-claims"
@@ -60,7 +60,6 @@ operations:
       - "bss.undecided.outside-counsel-buying-and-budget"
       - "bss.undecided.delegated-limit-values"
       - "bss.undecided.personal-data-to-legal-expert-service"
-      - "bss.undecided.outside-counsel-as-capacity-remedy"
     permission: "bss:permission/outside-counsel-engagement/hand-over-counsel-brief"
     callers:
       roles:
@@ -68,7 +67,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who buys, from which budget and against which limit, what may go to the firm when a brief identifies a person, and what outside help means in a capacity shortfall are open (contract open questions 1, 2 and 5)."
+    open_note: "Who buys, from which budget and against which limit, and what may go to the firm when a brief identifies a person are open (contract open questions 2 and 5). In a capacity shortfall the firm may take more of the work and never stands in for the roles (Legal 17); the error code for that refusal is not yet defined (survey knock-on notes, bss-legal)."
 
   - id: "bss:operation/outside-counsel-engagement/record-counsel-advice"
     purpose: "Record the advice or drafting an external law firm returns for a brief."

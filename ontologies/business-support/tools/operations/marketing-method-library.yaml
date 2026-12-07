@@ -53,7 +53,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Whether a product-specific or competitively sensitive practice may be shared is not decided (contract open question 7)."
+        note: "Whether a product-specific or competitively sensitive practice may be shared is not decided (contract open question 4)."
     outputs:
       - fact: "Proposed release awaiting approval"
         to: "bss:role/marketing-methods-steward"
@@ -178,7 +178,7 @@ operations:
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
         required: always
-        note: "Counts and summaries only. No context-map row carries it to this subdomain (contract open question 3)."
+        note: "Counts and summaries only. No context-map row carries it to this subdomain (contract open question 2)."
       - fact: "Feedback on how usable the methods are"
         from: "bss:role/marketing-analytics-trainer"
         personal_data: false
@@ -255,5 +255,5 @@ open_questions:
   - "No operation tells teams that a method carries a superseded constraint (Marketing & Analytics Enablement 3): the route of the notice is not recorded (contract open question 6)."
   - "No operation refers a legal question raised in method help to Regulatory & compliance advisory (Marketing & Analytics Enablement 15); no context-map row carries the referral (contract open question 7)."
   - "The rows 'marketing methods, training', Out to the team, for Product Teams and for the Management Team have no cross-domain contract, so no event is written."
-  - "The usage and satisfaction evidence from Service usage & demand reporting and the review outcome to the service catalog cross to Service Management with no context-map row (contract open question 3)."
+  - "The usage and satisfaction evidence from Service usage & demand reporting and the review outcome to the service catalog cross to Service Management with no context-map row (contract open question 2)."
   - "No operation answers a team's question on applying a method: where that help stops is not defined (entry; gap in bss:journey/method-application-help, stage 2)."

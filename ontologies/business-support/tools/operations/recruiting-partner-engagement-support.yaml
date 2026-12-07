@@ -144,14 +144,31 @@ operations:
         personal_data: false
         required: always
         note: "Set in Governance (Management Team) and published in Service catalog & service levels; values not yet defined."
+      - fact: "Privacy impact check result"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "When the partner will handle personal data; a condition of engaging (steward survey People Enablement 10)."
+      - fact: "Vendor security check result"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When the partner will handle personal data; a condition of engaging (People Enablement 10). Which capability holds the check is for Data Management & Security."
+      - fact: "Risk acceptance or exception"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "Only when a check failed: the owning team's written, time-limited acceptance within appetite where the policy allows it, or an exception recorded in Security policy & risk."
     outputs:
       - fact: "Signed partner contract"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 4]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4, 6]
     errors:
       - "bss.undecided.delegated-limit-values"
+      - "bss.not-found.no-privacy-check-recorded"
+      - "bss.not-found.no-vendor-check-result"
     permission: "bss:permission/recruiting-partner-engagement-support/record-signed-contract"
     callers:
       roles:
@@ -185,7 +202,7 @@ operations:
       - fact: "Contract for Management Team signature"
         to: "mgmt:subdomain/governance"
         personal_data: false
-    preconditions: [1, 2]
+    preconditions: [1, 2, 3]
     guarantees: [3]
     errors:
       - "bss.undecided.delegated-limit-values"
@@ -205,3 +222,4 @@ open_questions:
   - "The values of the outside-buying and delegated-signature limits are not defined (contract open question 2)."
   - "Who is the contracting party on Durion's side, and whether one partner contract can serve several teams (contract open question 3)."
   - "What a partner contract must say about candidates' personal data is not written (contract open question 4)."
+  - "The privacy impact and vendor security checks are conditions of engaging a partner who handles personal data (People Enablement 10). No error code exists yet for a failed check without a risk acceptance or exception, and no operation starts the re-check when a requirement changes (contract guarantee 7); both are listed in the survey knock-on notes."

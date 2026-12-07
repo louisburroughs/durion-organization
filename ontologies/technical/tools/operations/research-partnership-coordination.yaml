@@ -97,24 +97,16 @@ operations:
         personal_data: false
         required: open
         note: "Open: whether an agreement must exist first and what it must settle (contract precondition 3)."
-      - fact: "How graduates from a partner have fared"
-        from: "open"
-        personal_data: true
-        required: open
-        note: "Open: nothing recorded lets this cross; nothing is taken in or told (contract open question 1)."
     outputs:
       - fact: "What is shared with the partner"
         to: "tech:subdomain/technology-research-experiments"
         personal_data: false
-      - fact: "Feedback to the partner about graduates"
-        to: "open"
-        personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 6]
     errors:
       - "tech.not-found.research-partnership-not-found"
       - "tech.undecided.research-agreement-terms-not-defined"
-      - "tech.undecided.graduate-source-exchange-not-defined"
+      - "tech.declined.not-a-research-partner"
       - "tech.declined.outside-research-partnership-coordination"
       - "tech.withdrawn.research-partner-withdrew"
     permission: "tech:permission/research-partnership-coordination/record-partner-exchange"
@@ -124,7 +116,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What may be shared with a partner, and whether a research agreement is needed first, is not defined (contract open question 3); feedback about graduates is undecided and nothing is recorded or sent (contract open question 1)."
+    open_note: "What may be shared with a partner, and whether a research agreement is needed first, is not defined (contract open question 3). Feedback about graduates is not this capability's (Experimentation & Innovation 11): it is declined with tech.declined.not-a-research-partner and handled in Talent Development."
 
   - id: "tech:operation/research-partnership-coordination/record-shared-results"
     purpose: "Record the shared results of the joint research when it is completed."
@@ -206,6 +198,6 @@ open_questions:
   - "No event is defined: no cross-domain contract exists for the external-party row 'research partnerships', and everything it carries is open (contract open question 4)."
   - "The mode is human-only, so no AI agent may call an operation; the graph's secondary mode (AI-assisted preparation of material and follow-ups) has no operation here, and where that preparation happens is not recorded."
   - "No operation asks Contract support for a research agreement or the Management Team for strategic alignment: no context-map row carries either (contract open questions 2 and 3)."
-  - "No operation tells a university or research partner anything about graduates: whether to do so is undecided (contract open question 1)."
+  - "No operation tells a university anything about graduates: a university graduates are hired from is a separate kind of party, handled in Talent Development (Experimentation & Innovation 11)."
   - "No operation closes or renews a partnership or handles a partner's withdrawal: nothing is recorded (contract open question 5)."
   - "No review of the personal-data flags by Data Management & Security has been done."

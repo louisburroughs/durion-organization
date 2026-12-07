@@ -42,6 +42,26 @@ Feature: Reliability monitoring
     Then the detection is recorded and is available in SRE for incident handling
     And Reliability monitoring handles no incident itself
 
+  # Product Team decisions-steward-survey.md, Product Development 11.
+  Scenario: The vendor services the product depends on are published
+    Given the product depends on services from outside vendors
+    When Reliability monitoring observes the running product
+    Then it publishes which vendor services the product depends on
+
+  # Product Team decisions-steward-survey.md, Product Development 11.
+  Scenario: A vendor's failure is noticed to Purchasing & outside services and Product succession & continuity
+    Given a detected failure is in a vendor service the product depends on
+    When the detection is recorded
+    Then notice of the vendor's failure is sent to Purchasing & outside services
+    And notice of the vendor's failure is sent to Product succession & continuity
+
+  # Product Team decisions-steward-survey.md, Product Development 6.
+  Scenario: A product does not serve its first customers without working monitoring
+    Given a product is about to serve its first customers
+    And its monitoring is not working
+    When the go-live readiness check in SRE is made
+    Then the product is not ready to serve its first customers
+
   # Decisions from review: "Which Product Team subdomain keeps the record of service levels promised to customers?"
   Scenario: Reliability monitoring keeps no record of what was promised and decides no service credit
     Given reliability has been measured against a promised service level

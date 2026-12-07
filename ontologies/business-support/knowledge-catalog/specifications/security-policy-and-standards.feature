@@ -7,23 +7,44 @@
 #          ontologies/business-support/domain-models/journey-map.md (Setting and maintaining a security policy),
 #          ontologies/management/domain-models/journey-map.md (Device from purchase to disposal, stage 5),
 #          ontologies/management/domain-models/domain-map.md (Workplace technology & support; Decisions from review),
-#          ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 10, 11)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/access-follows-access-policy,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
-# Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: which role signs off a policy before publication (the scenarios say only that a role
-# approves, as the graph's mode reason does; the Security risk architect is the graph's candidate owner); how affected teams are consulted; interim exceptions; how a policy reaches the Management Team;
-# what a data-removal policy says. See Open questions in capabilities/security-policy-and-standards.md.
+# Roles named here are candidate roles from the graph; none is agreed. The Security risk architect role signs a policy
+# off (Data Management & Security 10).
+# Not covered, because undecided: how affected teams are consulted; the risk appetite and which policies allow
+# exceptions; how a policy reaches the Management Team; what a data-removal policy says. See Open questions in
+# capabilities/security-policy-and-standards.md.
 Feature: Security policy and standards
   Security policies and standards every team must meet are written, published and maintained, with help to meet them.
 
-  Scenario: A security policy is published for every team once it has been approved
+  Scenario: A security policy is published for every team once the Security risk architect has signed it off
     Given a risk assessment, an incident lesson, a new obligation or a team request shows a security policy is needed
     And a policy has been drafted
-    When the role that approves security policies has approved it
+    When the Security risk architect has signed it off
     Then the policy is published once, for every team including the Technical Team
     And it reaches Product engineering in each Product Team and Technical standards in the Technical Team as a published constraint with help to meet it
+
+  Scenario: A published security policy binds on publication
+    Given a security policy has been signed off and published
+    When a team asks whether it must meet the policy
+    Then the policy binds the team from its publication
+    And it does not wait to be incorporated into a technical standard
+
+  Scenario: Standards incorporates a security policy into a technical standard only where one is needed
+    Given a security policy has been published
+    When the policy needs a technical standard to be met in tooling or code
+    Then the Management Team's Standards incorporates it into a technical standard
+    And where no technical standard is needed, the published policy alone binds
+
+  Scenario: An exception is accepted by the owning team only within the risk appetite and recorded in Security policy & risk
+    Given a team cannot meet a published security policy
+    And the policy allows an exception
+    When the team accepts the security risk instead
+    Then the acceptance is in writing and time-limited, and recorded in Security policy & risk
+    And no acceptance is recorded for a risk above the risk appetite
 
   Scenario: A draft policy that is not approved binds nobody
     Given a security policy has been drafted

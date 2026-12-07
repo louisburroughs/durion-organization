@@ -38,7 +38,7 @@ operations:
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 5]
+    guarantees: [1, 5, 6]
     errors:
       - "mgmt.not-found.employee-record-not-opened"
       - "mgmt.undecided.time-recording-coverage"

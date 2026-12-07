@@ -96,8 +96,11 @@ operations:
       - fact: "The record of the approval"
         to: "bss:subdomain/security-policy-risk"
         personal_data: false
+      - fact: "Recommended contract terms"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 6]
     errors:
       - "bss.declined.security-risk-assessment-not-accepted"
       - "bss.undecided.security-risk-treatment-and-acceptance"
@@ -114,7 +117,7 @@ operations:
       moment: before_effect
       what_is_approved: "The ratings and the recommended treatment, before they are passed on."
     open: true
-    open_note: "No context-map row carries the result to a Product Team (contract open question 1); whether every rated risk goes to Enterprise risk is open (guarantee 3)."
+    open_note: "Decided (Data Management & Security 12): for a vendor the result comes before the team's choice and reaches contract drafting as recommended terms; no context-map row carries it to a Product Team or to Contract support yet (contract open question 1); whether every rated risk goes to Enterprise risk is open (guarantee 3)."
 
   - id: "bss:operation/security-risk-assessment/read-security-risk-assessment"
     purpose: "Read an approved assessment: the risks identified, their ratings and the recommended treatment."

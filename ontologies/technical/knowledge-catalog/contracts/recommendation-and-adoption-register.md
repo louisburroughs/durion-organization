@@ -15,11 +15,14 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - tech:catalog/policy/one-standard-billing-service-for-every-product
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
 ---
 
 # Recommendation and adoption register: capability contract
 
-Promises the Technical Team, and whoever must reach the teams that adopted something it recommended, that one register shows what the Technical Team has recommended and which teams adopted each item; and promises that the register is not a product's record of what it ships, holds no shared semantic model, and asks nothing of any team. Written for `tech:journey/billing-service-sourcing-and-integration`, stage 7. The grouping of inputs and outputs is *Proposed*.
+Promises the Technical Team, and whoever must reach the teams that adopted something it recommended, that one register shows what the Technical Team has recommended and which teams adopted each item, counted from each product's shipped-component record; and promises that the register is not a product's record of what it ships, holds no shared semantic model and no product's AI model dependencies, marks the standard billing integration "required by policy", and asks nothing of any team. Written for `tech:journey/billing-service-sourcing-and-integration`, stage 7. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -27,7 +30,8 @@ Promises the Technical Team, and whoever must reach the teams that adopted somet
 | --- | --- | --- | --- | --- |
 | A recommendation | That the Technical Team recommends a component, a framework or a packaged innovation, and which one | Component sourcing (build or buy), Sourcing analyst (graph: "Sourcing recommendations for entry in the register"); Packaging & dissemination, for packaged innovations; Reusable frameworks & components itself | no | always, to enter an item |
 | A change to a recommendation | That a recommendation is confirmed, changed or withdrawn, and why (`tech:journey/recommended-component-watch`, outcome) | Component sourcing (build or buy); Reusable frameworks & components | no | when a recommendation changes |
-| An adoption | That a team has adopted a recommended item, and which team | Open: the graph names Product engineering's "confirmation of what it adopted" and, for packaged innovations, Packaging & dissemination; no context-map row carries either (entry, open questions 2 and 5) | no | always, to record an adoption |
+| A product's shipped-component record | Which recommended items a product embeds, and so which team adopted them (steward survey, Architecture & Standards 9) | Product engineering, Product Team (`pt:capability/shipped-component-inventory`); no context-map row carries it in yet (entry, open question 5) | no | always, to record an adoption |
+| A released version | A version of an item released through Component maintenance and release, or by the domain that builds it (steward survey, Architecture & Standards 10) | Reusable frameworks & components; the releasing domain | no | when a version is released |
 | The retention and legal-hold rules | How long an entry is kept; that a legal hold covers entries, or no longer does | Records management & retention, Business Support (no context-map row; entry, open question 5) | no | Open: no period is set |
 
 ## Outputs
@@ -44,7 +48,7 @@ The register names teams, never a person.
 
 1. To enter a recommendation: the Technical Team recommends the item, and it is a component, a framework or a packaged innovation (specification, first scenario, Given; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1).
 2. To record an adoption: the register shows the recommended item (second scenario, Given).
-3. To record an adoption: a team has adopted the item (second scenario, Given). Open: what shows it (entry, open question 2).
+3. To record an adoption: the product's shipped-component record shows that it embeds the item (second scenario, Given; steward survey, Architecture & Standards 9).
 4. To dispose of an entry: the retention schedule allows it and no legal hold covers the entry (fifth scenario; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, point 2). Open: no period is set.
 
 ## Guarantees
@@ -57,8 +61,12 @@ The register names teams, never a person.
 6. An entry under a legal hold is not disposed of ("An entry under a legal hold is not disposed of").
 7. Recording a recommendation or an adoption requires nothing of any team and approves nothing in any product (entry, Exceptions, "A recommendation is not a requirement"; Technical domain map, "Demonstrate, don't police"). No scenario states it.
 8. The register names no person (entry, Personal data; graph description, "which teams adopted each one"). No scenario states it.
+9. An adoption is recorded from the product's shipped-component record, and no team is asked to report it ("A team's adoption is recorded from its product's shipped-component record"; steward survey, Architecture & Standards 9).
+10. The standard billing integration is shown marked "required by policy", and guarantee 7's non-binding rule is not shown as applying to it ("The standard billing integration is entered marked \"required by policy\""; same decision; `tech:catalog/policy/one-standard-billing-service-for-every-product`).
+11. A product's AI model dependencies are never entered; Model provider watch reads them from the shipped-component records ("A product's AI model dependencies are not kept in the register"; same decision).
+12. Every released version of an MCP generator, agent framework, automation tool or model integration is entered, with the teams that adopted it ("Every released version of an AI & Agent Engineering item is entered"; steward survey, Architecture & Standards 10, citing AI & Agent Engineering 1).
 
-It promises nothing about whether the register is complete: what makes an adoption count, and when the register is reconciled with what products ship, are open (open questions 2 and 3).
+It promises nothing about whether the register is complete: when the register is reconciled with what products ship is open (open question 3).
 
 ## Error behaviour
 

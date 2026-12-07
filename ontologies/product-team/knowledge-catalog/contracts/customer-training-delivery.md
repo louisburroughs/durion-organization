@@ -20,6 +20,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
 ---
 
 # Customer training delivery: capability contract
@@ -33,7 +35,7 @@ Promises customers' users, and the capabilities that ask for training (Customer 
 | The training need | What the training is for, which customers' users, and on what occasion | Onboarding specialist (Customer onboarding, same subdomain; `pt:catalog/contract/customer-onboarding`, guarantee 5); Education content author; Customer success partner and Support specialist (Customer Experience shared kernel; `pt:journey/at-risk-account-recovery`, stage 3; `pt:journey/customer-training-programme`, stage 1). Open: a request from Product launch coordination, Marketing, has no context-map row (entry, open question 8) | no | always |
 | The published language | The approved catalog, as the product's language | Catalog stewardship & change control ([cross-domain contract](catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge.md)) | no | always, for anything taught as what the product does |
 | The approved help content | Guides and help content the training draws on | User guide and help content authoring (same subdomain) | no | when the training uses it |
-| Accessibility requirements for training | What training must meet to be accessible | Open: no capability covers it (entry, open question 1) | no | Open |
+| Accessibility guidance for training | How training a customer uses is made accessible | Technical Team, accessibility practice guidance (`tech:capability/accessibility-practice-guidance`), on a new context-map row to Customer onboarding & education (steward survey, Customer Experience 11). Open: the row is not yet in either team's map; when the check is made and which standard binds in law (entry, open question 1) | no | Open: when the check is made |
 | The approval of the course material | That the Education content author, having checked it, approves or declines the material | Education content author (candidate role) | no | always, before use |
 | Who is to be trained | Which of the customer's users attend | External party: customers. Open: on no recorded context-map link (entry, open question 3) | yes; held in Customer onboarding & education. Open: whether it is recorded (entry, open question 2) | when training is delivered |
 
@@ -51,6 +53,7 @@ Promises customers' users, and the capabilities that ask for training (Customer 
 1. A training need has been stated (scenario "Training for a stated need describes the product only in the published language", first Given; entry, Starts when).
 2. What the training teaches the product does is in the published language, that is, approved and published by Approved knowledge publishing (same scenario; cross-domain contract, Exposed).
 3. Before course material is used: the Education content author has checked and approved it (scenarios "Course material is used only once the Education content author approves it" and "Training is delivered by a person from approved course material"; rests on the candidate mode).
+4. Before training on a customer's setup, for a new customer or an expansion: the customer has accepted the setup (scenario "Training on a setup follows the customer's acceptance"; steward survey, Customer Experience 2; `pt:catalog/contract/customer-onboarding`, guarantee 5).
 
 ## Guarantees
 
@@ -58,8 +61,9 @@ Promises customers' users, and the capabilities that ask for training (Customer 
 2. Course material that has not been approved is never used to train customers ("Course material is used only once the Education content author approves it").
 3. Declined course material does not stand; material approved earlier for the same need stays as it was ("Declined course material does not stand").
 4. Training is delivered by a person, the Education content author or the Onboarding specialist, from approved course material ("Training is delivered by a person from approved course material"; graph mode reason and contributing role).
+5. No training on a customer's setup is given before the customer has accepted that setup, in an expansion as for a new customer ("Training on a setup follows the customer's acceptance"; Customer Experience 2).
 
-It promises nothing about accessibility, a record of who was trained, how training reaches customers, the disclosure gate, or training beyond a customer's agreed terms (entry, open questions 1 to 5).
+It promises nothing about when accessibility is checked or which standard binds, a record of who was trained, how training reaches customers, the disclosure gate, or training beyond a customer's agreed terms (entry, open questions 1 to 5).
 
 ## Error behaviour
 
@@ -74,7 +78,8 @@ It promises nothing about accessibility, a record of who was trained, how traini
 | A term or rule the training would use is not in the published language | `pt.not-found.published-language-entry-not-found` | The product is not taught with it (guarantee 1) | Checks whether the entry is approved |
 | The training would rest on an entry not yet approved | `pt.not-ready.entry-not-approved-for-publishing` | The entry is treated as evidence or a proposal (guarantee 1) | Waits for approval, or trains without it |
 | Course material would hand catalog content itself to customers | `pt.undecided.publication-outside-the-team` | Nothing is handed over on a guess | Stops and raises the open question (entry, open question 4) |
-| It must be known who checks the accessibility of training, and against what | `pt.undecided.training-accessibility-check` | No training is presented as having passed an accessibility check | Stops and raises the open question (entry, open question 1) |
+| Training on a customer's setup is to be given and the customer has not accepted the setup (precondition 4) | pt.not-ready.setup-not-accepted (proposed; not yet in errors.md) | No training on the setup is given (guarantee 5) | Waits for the customer's sign-off in Customer onboarding |
+| It must be known when the accessibility of training is checked, and against which legal standard | `pt.undecided.training-accessibility-check` | No training is presented as having passed an accessibility check | Stops and raises the open question (entry, open question 1). The guidance itself comes from the Technical Team (Customer Experience 11) |
 | The customer's users who attend are to be recorded | `pt.undecided.training-attendance-record` | No attendee is recorded on an assumed rule | Stops and raises the open question (entry, open question 2) |
 | Training is to be arranged with or delivered to customers and no context-map row or channel is recorded | `pt.undecided.training-route-to-customers` | Nothing is delivered on an unrecorded route | Stops and raises the open question (entry, open question 3) |
 | A request for training is received from Product launch coordination | `pt.undecided.launch-readiness-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 8) |
@@ -93,7 +98,7 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/subscription-order-handling` | precedes | `pt:capability/customer-training-delivery` | Stage 4 before stage 5. Mere order; no source makes the changed subscription a condition of training |
-| `pt:capability/customer-onboarding` | parallel_with | `pt:capability/customer-training-delivery` | Both at stage 5 with no order stated in this journey; reported once, from Customer onboarding's contract (entry, open question 7) |
+| `pt:capability/customer-onboarding` | precedes | `pt:capability/customer-training-delivery` | Training follows acceptance in an expansion as for a new customer (steward survey, Customer Experience 2); replaces the earlier `parallel_with`; reported once, from Customer onboarding's contract |
 
 ## Links
 
@@ -105,11 +110,11 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 
 ## Open questions
 
-1. Who checks the accessibility of training, and against what standard; the binding rules (US federal and state first, then Canada) are not in the RAG.
+1. Partly settled (steward survey, Customer Experience 11): the Technical Team's accessibility practice guidance covers training and reaches this subdomain on a new context-map row. Still open: when the check is made, and the binding legal standard (US federal and state first, then Canada), not in the RAG.
 2. Whether the customer's users who attend are recorded, where and for how long.
 3. How training reaches customers; no context-map row from Customer onboarding & education to Customers.
 4. Where course material becomes publishing catalog content outside the team, and whether it passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance` on the gate.
 5. Whether training must be covered by the customer's agreed terms.
 6. The boundary with Help content currency for revising training.
-7. The order of setup and training in `pt:journey/account-expansion`, stage 5.
+7. Settled (Customer Experience 2): training follows acceptance; the graph's stage 5 of `pt:journey/account-expansion` still holds both.
 8. A request for training from Product launch coordination; no context-map row. Needs agreement from `pt-go-to-market`.

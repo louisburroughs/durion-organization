@@ -3,6 +3,7 @@
 # steward: TBD
 # capability: bss:capability/recruiting-partner-engagement-support
 # Roles named here are candidate roles from the graph; none is agreed.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 12)
 Feature: Recruiting partner engagement support
   A team is helped to engage the recruiting partner it has chosen,
   including getting terms and a contract in place. The team is the buyer.
@@ -32,4 +33,27 @@ Feature: Recruiting partner engagement support
     Given a signed contract with a recruiting partner is in place
     When the partner's service is bought
     Then the Product Team places the order within its limits
-    And the Management Team's Payables pays the partner
+    And the team's purchasing role approves the order within the published limits
+    And the Management Team's Payables pays the partner and matches the invoice
+
+  Scenario: A retained or success fee may pass to Payables before receipt
+    Given a signed contract with a recruiting partner provides for a retained or success fee
+    When the fee falls due
+    Then it may pass to the Management Team's Payables before receipt is confirmed
+
+  Scenario: A partner who will handle personal data is engaged only after both checks
+    Given a Product Team has chosen a recruiting partner who will handle candidates' personal data
+    When the partner has passed the privacy impact check and the vendor security check
+    Then the team may engage the partner
+
+  Scenario: A partner who fails a check is not engaged
+    Given a Product Team has chosen a recruiting partner who will handle candidates' personal data
+    And the partner has failed the privacy impact check or the vendor security check
+    When neither a written, time-limited acceptance of the risk within appetite by the owning team, where the policy allows it, nor an exception recorded in Security policy & risk covers the failure
+    Then the partner is not engaged
+    And the team is helped to seek another partner
+
+  Scenario: A changed requirement starts a re-check
+    Given a recruiting partner who handles candidates' personal data has been engaged
+    When the privacy or vendor security requirements change
+    Then the partner is checked again against the changed requirements

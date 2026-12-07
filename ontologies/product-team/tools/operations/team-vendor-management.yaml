@@ -32,10 +32,10 @@ operations:
       or for a vendor every product depends on (Procurement holds those).
     inputs:
       - fact: "That a contract with an outside service provider has been signed, and the contract"
-        from: "open"
+        from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
         required: always
-        note: "No context-map row carries the signed contract to this subdomain (contract open question 2). Personal data only where the provider, its signatory or its contact is a person."
+        note: "From Outside service contracting, which receives the signature result (steward survey, Finance 12). No context-map row yet carries the result from the signer to this subdomain (contract open question 2). Personal data only where the provider, its signatory or its contact is a person."
       - fact: "The provider, its contract and the dates that matter for it, as drafted for the record"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
@@ -63,7 +63,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted entry for the provider and its signed contract, before it is in the team vendor record."
     open: true
-    open_note: "Contract open questions 2 and 6: how the signed contract reaches this subdomain, and where the signed copy is kept."
+    open_note: "Contract open questions 2 and 6: no context-map row yet carries the signature result from the signer, and where the signed copy is kept is not recorded. Settled (Finance 12): the signed contract comes from Outside service contracting, and a provider is a team vendor only once signed."
 
   - id: "pt:operation/team-vendor-management/approve-vendor-record-entry"
     purpose: "Approve the drafted entry so that the signed contract is recorded and the provider is a team vendor."

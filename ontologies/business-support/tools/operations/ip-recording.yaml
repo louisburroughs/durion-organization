@@ -52,11 +52,10 @@ operations:
         to: "bss:subdomain/intellectual-property-support"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 8, 9]
     errors:
       - "bss.not-ready.ip-asset-or-origin-not-stated"
       - "bss.undecided.ip-asset-notice-route"
-      - "mgmt.undecided.ip-record-holder"
       - "bss.declined.third-party-material-not-durion-ip"
       - "mgmt.not-permitted.ip-assignment-outside-management-team"
       - "bss.not-permitted.ip-recording-decides-no-ownership"
@@ -73,7 +72,7 @@ operations:
       moment: after_effect
       what_is_approved: "The recorded entry, reviewed after it was recorded."
     open: true
-    open_note: "Where the IP record is kept, how notice arrives and what an origin holds are open (contract open questions 1, 2 and 4)."
+    open_note: "The IP record is kept here, for Product portfolio management (Legal 16). How notice arrives and what an origin holds are open (contract open questions 2 and 4)."
 
   - id: "bss:operation/ip-recording/check-ip-asset-origin"
     purpose: "Say which of an asset's origin is of third-party origin, from the IP clauses, the licence clearance records and the licences of the team's reference material."
@@ -141,10 +140,9 @@ operations:
         to: "bss:role/ip-recorder"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 5, 7]
+    guarantees: [1, 5, 7, 9]
     errors:
       - "bss.not-found.ip-asset-not-in-record"
-      - "mgmt.undecided.ip-record-holder"
       - "bss.undecided.ip-record-report-to-owner"
     permission: "bss:permission/ip-recording/read-ip-record-entry"
     callers:
@@ -193,4 +191,4 @@ open_questions:
   - "No event is defined: no cross-domain contract carries a notice of a new asset in, or the record out to Product portfolio management, because no context-map row exists (contract open questions 2 and 6)."
   - "The secondary mode is deterministic; recording is written as unattended with the IP recorder's review after the effect."
   - "Facts are marked as holding no personal data on the assumption that an origin names a team and material, not people; whether it may name a person is open and the record operation stops on it. To be reviewed by Data Management & Security."
-  - "Where Durion's IP record is kept is a cross-team question with the Management Team (mgmt.undecided.ip-record-holder)."
+  - "Decided 7 December 2026 (Legal 16): Durion's IP record is one record, kept in Intellectual property support for Product portfolio management. The Management Team's mgmt.undecided.ip-record-holder and its capability's mode reason are to be brought into line (survey knock-on notes, bss-legal). Since Product portfolio management owns the IP, a reading operation for it is still missing and waits on a context-map row."

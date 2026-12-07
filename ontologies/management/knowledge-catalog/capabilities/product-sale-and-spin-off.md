@@ -9,6 +9,9 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
 ---
 
 # Product sale and spin-off
@@ -37,7 +40,7 @@ A buyer approaches, or strategy or the portfolio review proposes selling or spin
 
 ## Ends when
 
-The product, its intellectual property and its contracts have passed to the buyer or the spin-off, and the proceeds are with Capital planning (outcome of the candidate journey). What ends the capability when a sale is not completed is not recorded.
+The product, its intellectual property and its contracts have passed to the buyer or the spin-off, and the proceeds are with Capital planning (outcome of the candidate journey). Or the sale ends as abandoned, with the reasons in the corporate records, when the vote or the signature fails (Strategy & Governance 9).
 
 ## Exceptions
 
@@ -46,11 +49,13 @@ Settled by a recorded decision:
 - The move concerns the company as a whole, not one product: it is not handled here but in Strategy ([policy](../policies/product-level-and-company-level-moves.md)).
 - The product's intellectual property is to pass and no assignment is approved: it does not pass ([IP assignment policy](../policies/ip-assignment-reserved-to-the-management-team.md)).
 - A termination is asked of the sale itself: the sale ends nobody's employment ([invariant](../invariants/only-management-ends-employment.md)).
+- A product sale or spin-off is in the board's reserved set (Strategy & Governance 1). It is signed only on the board's resolution and any required vote, certified; outside counsel advises Governance and drafts; counterparty diligence is led from Strategy using Due diligence support (Strategy & Governance 9).
+- Notices are prepared during negotiation and sent after signing; nothing is announced before signature. A failed vote or signature ends the sale as abandoned, with the reasons in the corporate records, and prepared items are withdrawn (Strategy & Governance 9).
+- The assignments of the product's intellectual property wait for the decision to sell and the draft IP clauses (Strategy & Governance 13).
 
 Not settled; each is an open question:
 
-- The buyer withdraws, or the negotiation fails.
-- Whether the board must approve, or shareholders vote on, the sale or spin-off of a product (journey gap).
+- The buyer withdraws before the vote or signature.
 - Whether members of the product's team may transfer to the buyer or the spin-off, and on what terms (journey gap).
 - Nobody is named who may sign the transaction for the corporation.
 
@@ -79,11 +84,11 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. How the decision to sell or spin off is reached: the Management Team's consensus, a decision of the CEO or the CTO, or with the board's approval or a shareholder vote. The journey records the gap; Delaware (US) law and the corporate documents are not in the RAG.
+1. Settled on 7 December 2026 (Strategy & Governance 1 and 9): the Management Team proposes by consensus and the board resolves; any required vote is certified first. Which votes Delaware (US) law or the corporate documents require is for outside counsel; not in the RAG.
 2. Who may sign the transaction for the corporation. Governance keeps the list of who may bind the company; no entry is recorded.
 3. Whether team members may transfer to the buyer or the spin-off and on what terms; what law applies to their employment on a sale (US federal and the states involved, which are not listed; Canada) has no source in the RAG.
 4. No context-map row carries the signal of a sale to Employment & separation, the proceeds or the envelope adjustment to Capital planning, or the transfer of the product to the Product Team's Product succession & continuity.
 5. What a spin-off is in law (a new entity, and who owns it) is not recorded; the Management glossary says only that a venture is treated as a product of Durion Software Solutions.
 6. What happens to the product's customers' contracts and data on a sale is the Product Team's and Business Support's side (`bss:journey/contract-ending-on-product-retirement-or-sale`); nothing is stated here.
 7. What the sale is judged on (price, fit with the corporate themes and goals) is not recorded.
-8. Whether and when a sale in negotiation may be made known inside the company: the graph says negotiation is in confidence; the disclosure policy (Governance) is not recorded.
+8. Partly settled on 7 December 2026: nothing is announced before signature (Strategy & Governance 9), and deal material passes the disclosure gate before it leaves (Strategy & Governance 10). Who inside the company may know of a sale in negotiation is not recorded.

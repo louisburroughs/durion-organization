@@ -34,28 +34,27 @@ operations:
         from: "pt:subdomain/responsibilities-tmlus"
         personal_data: false
         required: always
-        note: "An input fact, not something approved. How the request arrives is open (contract open question 1)."
+        note: "An input fact, not something approved. It reaches TMLU facilitation through Service request intake (steward survey, Coaching & Advice 4); what intake may record is open (contract open question 1)."
     outputs:
       - fact: "That the request for support was received"
         to: "bss:role/tmlu-facilitator"
         personal_data: false
     preconditions: [2]
-    guarantees: [5]
+    guarantees: [5, 6, 7]
     errors:
       - "bss.not-ready.tmlu-procedures-not-received"
       - "bss.undecided.confidential-request-record"
       - "bss.undecided.service-request-withdrawn-or-changed"
-      - "bss.undecided.tmlu-facilitation-of-own-team"
       - "bss.undecided.tmlu-facilitation-for-team-without-link"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "bss:permission/tmlu-needs-identification/request-support"
     callers:
       roles:
         - "pt:role/tmlu-steward"
+        - "bss:role/bss-tmlu-record-keeper"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How a request arrives is open (contract open question 1). Requests from the Business Support, Technical and Management Teams are open (contract open question 5), which is why only the Product Team's role is a caller, though both journeys this was written for are other teams'."
+    open_note: "What intake may record is open (contract open question 1). Requests from the Technical and Management Teams are open (contract open question 5), so no caller is defined for them; the Business Support Team's own case is settled (steward survey, Coaching & Advice 6)."
 
   - id: "bss:operation/tmlu-needs-identification/propose-needs-list-draft"
     purpose: "Offer the team structure, prompts and a draft list of needs, to use or leave."
@@ -72,12 +71,7 @@ operations:
         from: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "Stays in the team and the engagement; what TMLU facilitation may note of it is open (contract open question 3)."
-      - fact: "The responsibilities already allocated"
-        from: "pt:subdomain/responsibilities-tmlus"
-        personal_data: true
-        required: open
-        note: "Whether allocation comes first is open (contract open question 2)."
+        note: "Stays in the team and the engagement; what TMLU facilitation may note of it is open (contract open question 3). Needs come before responsibilities are allocated (steward survey, Coaching & Advice 5)."
       - fact: "TMLU procedures"
         from: "mgmt:subdomain/governance"
         personal_data: false
@@ -88,14 +82,13 @@ operations:
         to: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 6]
     errors:
       - "bss.not-ready.tmlu-needs-identification-not-requested"
       - "bss.not-ready.tmlu-procedures-not-received"
       - "bss.declined.tmlu-needs-stay-with-team"
       - "bss.not-permitted.tmlu-record-not-held-in-business-support"
       - "bss.undecided.tmlu-needs-list-held-outside-team"
-      - "bss.undecided.tmlu-needs-and-responsibility-allocation-order"
     permission: "bss:permission/tmlu-needs-identification/propose-needs-list-draft"
     callers:
       roles:
@@ -103,7 +96,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What may be kept of the draft and of what was said is open (contract open question 3); what AI may be given is open (contract open question 8); the order against responsibility allocation is open (contract open question 2)."
+    open_note: "What may be kept of the draft and of what was said is open (contract open question 3); what AI may be given is open (contract open question 8)."
 
   - id: "bss:operation/tmlu-needs-identification/record-support-ended"
     purpose: "Record that the support for a team's needs identification has ended, as a fact about it and nothing of its content."
@@ -174,9 +167,8 @@ operations:
 events: []
 
 open_questions:
-  - "How a request for TMLU facilitation arrives, and what intake may record of a confidential service, is not decided (contract open question 1)."
-  - "Whether needs are identified before or after responsibilities are allocated is not decided; the two journeys differ (contract open question 2)."
+  - "A request arrives through Service request intake (steward survey, Coaching & Advice 4); what intake may record of a confidential service is not decided (contract open question 1)."
   - "Whether the list of needs is a TMLU record is not stated; no operation stores it (contract open question 3)."
-  - "No context-map row carries TMLU facilitation to the Technical or Business Support Teams, and a Management Team TMLU is not ratified, so no caller or event is defined for them (contract open question 5)."
+  - "No context-map row carries TMLU facilitation to the Technical, Management or Business Support Teams, so no event is defined for them; Management Team members have TMLUs (steward survey, Coaching & Advice 13), but no caller is defined for them (contract open question 5)."
   - "The cross-domain contract with a Product Team does not yet expose needs identification, so no event is defined."
   - "The TMLU procedures are not recorded, so precondition 2 can be checked only as received (contract open question 6)."

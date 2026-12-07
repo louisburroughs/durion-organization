@@ -13,6 +13,8 @@ sources:
   - mgmt:catalog/contract/shared-vendor-contract-ownership
   - mgmt:catalog/contract/enterprise-risk-register
   - tech:catalog/contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
 ---
 
 # Supplier risk and exit planning
@@ -42,6 +44,8 @@ Candidates from the graph; none is agreed.
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can assess dependency risk and draft exit plans; a role holder must accept each assessment and plan as accountable for continuity.
 
+Decided (decisions-steward-survey.md, Shared Operations 5): for a vendor every product depends on, Procurement prepares the risk assessment and the exit plan and the CTO must agree; the risk is accepted only within the risk appetite; the Management Team decides an exit by consensus, after Enterprise risk has checked the continuity plan. The supplier risk check runs while vendors are assessed and is a condition of signature (Shared Operations 6).
+
 ## Starts when
 
 - In *Contracting a vendor every product depends on*, stage 2: the Technical Team has selected a vendor that every product will depend on (the journey's trigger), and its supplier risk is assessed beside sanctions and export screening and the vendor security requirements.
@@ -50,7 +54,7 @@ Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in 
 
 ## Ends when
 
-The Corporate buyer has accepted a supplier risk assessment for the vendor and, where one is prepared, an exit plan (graph description and mode reason). Carrying out an exit is not part of it: the decision to exit, the evaluation of replacements, the migration of every team and the ending of the contract are other stages of *Exiting or replacing a critical vendor*. Whether an assessment stays current or is repeated at a set interval is open.
+The Corporate buyer has accepted a supplier risk assessment for the vendor and, where one is prepared, an exit plan, with the CTO's agreement for a vendor every product depends on (graph description and mode reason; Shared Operations 5). Carrying out an exit is not part of it: the decision to exit (the Management Team's, by consensus), the evaluation of replacements, the migration of every team and the ending of the contract are other stages of *Exiting or replacing a critical vendor*. Whether an assessment stays current or is repeated at a set interval is open.
 
 ## Exceptions
 
@@ -59,17 +63,17 @@ Settled by a recorded decision:
 - The vendor is a Product Team's own. Its risk is not assessed here and no exit is planned here: Product Teams manage their own vendors within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
 - A replacement for a vendor every product depends on is to be chosen. It is not chosen here: the Technical Team keeps selecting the vendor (Management domain map, Decisions from review).
 
+- For a vendor every product depends on, the CTO does not agree with the assessment or the plan: it does not stand (Shared Operations 5).
+- The assessed risk is above the risk appetite: it is not accepted (Shared Operations 5).
+- An exit plan is taken as the decision to exit. It is not one: the Management Team decides an exit by consensus, after Enterprise risk has checked the continuity plan (Shared Operations 5).
+- The contract with a newly selected vendor is to be signed and no supplier risk assessment has been accepted: it is not signed; the check is a condition of signature, and a failed check returns the matter to selection (Shared Operations 6).
+
 Following from the capability's candidate mode (not a decision):
 
 - The Corporate buyer has not accepted the assessment or the plan, or declines it: neither stands.
 
-Following from a recorded gap (not a decision):
-
-- An exit plan is taken as the decision to exit. It is not one: who decides to exit a shared vendor is not set (gap, *Exiting or replacing a critical vendor*, stage 4).
-
 Not settled; each is an open question:
 
-- Whether an accepted assessment is a condition of drafting or signing the contract with a newly selected vendor.
 - What makes a vendor one the corporation or every product "depends on".
 - What the risk is measured against, and what an exit plan must hold.
 - The vendor fails suddenly, before any plan exists (the journey leads to an emergency declaration in Risk & Compliance).
@@ -98,13 +102,13 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether an accepted supplier risk assessment is a condition of contracting a newly selected shared vendor. Stage 2 of *Contracting a vendor every product depends on* places the assessment before drafting; no source says drafting or signature waits for it.
-2. Who decides to exit a shared vendor (recorded gap, *Exiting or replacing a critical vendor*, stage 4). Until it is set, an accepted exit plan is preparation only.
+1. **A condition of contracting.** Decided (Shared Operations 6): the supplier risk check runs while vendors are assessed and is a condition of signature; a failed check returns to selection.
+2. **Who decides to exit a shared vendor.** Decided (Shared Operations 5): the Management Team, by consensus, after Enterprise risk has checked the continuity plan against that vendor. An accepted exit plan is preparation only until then. Still open: how the risk appetite and the continuity check reach Procurement (no context-map row).
 3. What makes a vendor one the corporation or every product "depends on", and who determines it (the same question as shared vendor contract ownership, open question 2). For a corporate vendor, nothing says which vendors are assessed.
 4. What the risk of losing a vendor is measured against, how often an assessment is repeated, and what an exit plan must hold: nothing is recorded.
 5. No context-map row carries supplier risk from Procurement to Enterprise risk; the graph has it as an edge and the enterprise risk register's contract stops on `mgmt.undecided.risk-report-link-not-agreed`.
 6. No context-map row carries a request to evaluate replacement vendors from Procurement to the Technical Team's Component sourcing; the existing row runs the other way ("Selection of vendors every product depends on", into the Management Team).
-7. Whether the Corporate buyer alone accepts an assessment and a plan for a vendor every product depends on, or the Chief technology officer's technical judgement binds. The mode reason names "a role holder"; the roles are candidates.
+7. **The CTO's part.** Decided (Shared Operations 5): for a vendor every product depends on, the CTO must agree to the assessment and the exit plan. For a corporate vendor no decision requires it.
 8. How this capability, shared vendor contract ownership and corporate vendor management divide the work on one vendor (shared vendor contract ownership, open question 8).
 9. How Durion's data comes back or is destroyed at exit: no Procurement-side capability exists (gap, *Managing a corporate vendor from selection to exit*, stage 5). Whether an exit plan must cover it is not recorded.
 10. Whether Product Teams are told of a shared vendor's risk assessment or exit plan before a mandatory cross-team change is announced. The context-map row to Product Teams from Procurement carries contracts only.

@@ -5,6 +5,10 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/government-inquiry-response]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 11)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from review, who leads a government inquiry or audit; who may request a legal hold)
   - ontologies/management/domain-models/context-map.md (section 1, Tax & statutory filings and Payroll & benefits to Compliance; section 3, Regulators & government agencies and Compliance; External legal counsel and Compliance; Business Support Team and Compliance)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/government-inquiry-response, stages 1, 2, 3 and 5)
@@ -85,14 +89,14 @@ Not settled; each is an open question:
 ## Open questions
 
 1. The line between a routine inspection or notice and an inquiry or audit (gap in `mgmt:journey/regulatory-inspection`, stage 2). It decides which capability handles a notice.
-2. Whether outside counsel for an inquiry is instructed from Compliance or from Disputes & claims (journey gap, stage 4). For the steward: it would add a capability to stage 4.
-3. Who agrees a penalty or settlement with an agency, and whether the board is involved (journey gap, stage 6). For the steward: it sets the outcome of the closing scenario and may add a capability to stage 6.
-4. No capability names the release of a legal hold, or who decides it (journey gap, stage 7; `bss:catalog/policy/who-may-request-a-legal-hold`, open question 1).
+2. *Decided 7 December 2026 (steward survey Risk & Compliance 14):* Disputes & claims instructs outside counsel for an inquiry, engaged through Corporate purchasing, with Compliance leading the inquiry. Stage 4 of the journey is to use Outside counsel instruction.
+3. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* a penalty or settlement with an agency is decided in Disputes & claims within delegated limits; above a limit the CEO decides, once Governance adds it to its list of CEO decisions, and the settlement is signed in Governance; the board decides material matters. Stage 6 of the journey is to use Dispute settlement and resolution. The limits themselves are not set.
+4. *Decided 7 December 2026 (steward survey Risk & Compliance 10):* Compliance requests holds, may widen one while gathering, and requests release at closure. No operation yet widens or releases a hold.
 5. No context-map row carries a notice from Governance (official mail, registered agent) to Compliance, and none carries facts and records for an inquiry from Employment & separation, Governance or Business Support's Privacy & data protection, or the records Records production hands over. Rows exist only from Tax & statutory filings and Payroll & benefits.
 6. What closes an inquiry, and what its record holds.
 7. When an inquiry becomes litigation and what passes to Disputes & claims; and how the two work together when an inquiry overlaps a dispute already in hand (the graph gives the Disputes and claims coordinator a contributing role).
-8. Whether facts and records about a named employee may reach Compliance for an inquiry, given that Human Resources sends Risk & Compliance aggregates only (context map, section 2) and "personal data stays inside this domain". Needs agreement from `mgmt-human-resources` and `bss-data-management-security`.
+8. Whether facts and records about a named employee may reach Compliance for an inquiry, given that Human Resources sends Risk & Compliance aggregates only (context map, section 2) and "personal data stays inside this domain". *Decided in part (steward survey Risk & Compliance 11):* records go to Compliance for an inquiry with a privacy review only when personal data is found in them, and an AI agent may hold time-limited restricted-repository access recorded as a grant on its own identity, with a person accountable for its use. How this sits with Risk & Compliance 7 (nothing identifying a person by default) for an inquiry is not stated; needs agreement from `mgmt-human-resources` and `bss-data-management-security`.
 9. How this capability and Privacy & data protection share a privacy inquiry: Business Support's context map connects data protection authorities to Privacy & data protection. Needs agreement from `bss-data-management-security`.
-10. In a tax inquiry, how the single point of contact in Compliance and the Tax authorities' link to Tax & statutory filings ("Filings, assessments") fit together (`mgmt:journey/tax-assessment-or-audit`). Needs agreement from `mgmt-finance-investor-relations`.
+10. *Decided 7 December 2026 (steward survey Risk & Compliance 10):* routine questions on a filed tax return stay in Tax & statutory filings; an assessment, enquiry or audit runs this journey, of which `mgmt:journey/tax-assessment-or-audit` is a concrete case. The Tax authorities row in the context map ("Filings, assessments") is to be read accordingly.
 11. Whether the disclosure gate applies to every response, and how its two halves combine (the gate's scope is open).
 12. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

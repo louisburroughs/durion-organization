@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)
 ---
 
 # Production infrastructure operation: capability contract
@@ -48,6 +50,7 @@ Promises a Product Team, and a team that receives its product, that production h
 1. Before a change takes effect in production: the Delivery engineer has approved it (specification, scenario "A change to production takes effect only once the Delivery engineer has approved it"; rests on the candidate mode and its reason in the graph).
 2. Before an access request is passed on: the Delivery engineer has approved it (scenarios "A member's need for production access is passed on as an access request and is not granted here" and "Access for the receiving team is asked for when a product is transferred"; candidate mode).
 3. For access asked for because of a transfer: the Management Team has decided to transfer the product and the receiving team is known (scenario "Access for the receiving team is asked for when a product is transferred"; made true as `pt:catalog/contract/product-handover`, preconditions 1 and 2).
+4. Before a retired product is switched off: every customer environment closure has been confirmed or recorded as an exception, and data under a legal hold has been preserved (scenarios "A retired product is switched off only once every customer environment closure is settled" and "Data under a legal hold is preserved before the product is switched off"; made true by `pt:capability/customer-environment-closure` and `bss:capability/legal-hold-handling`; Product Development 12).
 
 ## Guarantees
 
@@ -57,6 +60,7 @@ Promises a Product Team, and a team that receives its product, that production h
 4. In a transfer, the access the receiving team's members need is asked for in the same way; the transfer decision grants nobody access by itself, and production keeps running (scenario "Access for the receiving team is asked for when a product is transferred").
 5. No break-glass access is held or given here; a request for it is directed to the Management Team (scenario "Break-glass access is not held in DevOps"; Decisions from review).
 6. It decides no transfer, chooses no receiver, buys nothing from a provider and signs no contract with one (capability entry, Exceptions and Rules it depends on; no scenario).
+7. A retired product is not switched off while a customer environment closure is neither confirmed nor recorded as an exception, nor before data under a legal hold is preserved (scenarios "A retired product is switched off only once every customer environment closure is settled" and "Data under a legal hold is preserved before the product is switched off"; Product Development 12).
 
 It promises nothing about when access asked for is granted, when the handing-over members' access is removed, whether provider accounts and arrangements pass with the product, or what happens while a provider is unavailable (open questions 1, 3 and 4).
 
@@ -76,6 +80,7 @@ Codes are proposed in the notes for the team's `contracts/errors.md`, except tho
 | It must be said which access to production a role carries, or what counts as privileged | `bss.undecided.access-policy-not-defined` (existing, Business Support) | Open: the access policy is not written | Stop and raise the open question (open question 5) |
 | It must be said when the handing-over members' access is removed in a transfer, whether both teams hold access for a time, which team's Delivery engineer approves, or whether provider accounts pass with the product | `pt.undecided.production-access-and-accounts-on-product-transfer` | Open; nobody's access is removed by this capability | Stop and raise the open question (open questions 1 and 3) |
 | It must be said whether an automatic adjustment of production is a change that needs approval | `pt.undecided.production-change-approval-scope` | Open | Stop and raise the open question (open question 2) |
+| A retired product is to be switched off and a customer environment closure is neither confirmed nor recorded as an exception, or data under a legal hold is not yet preserved (precondition 4) | `pt.not-ready.switch-off-before-closures-settled` | The product keeps running (guarantee 7) | Have each closure confirmed or recorded as an exception, and the held data preserved |
 
 ## Rules enforced
 
@@ -93,6 +98,8 @@ Edges within `pt:journey/product-transfer` only. The `parallel_with` edge to `pt
 | `pt:capability/production-infrastructure-operation` | precedes | `pt:capability/customer-contract-register` | Stage 3 before stage 4. Mere order |
 | `pt:capability/production-infrastructure-operation` | precedes | `pt:capability/team-vendor-management` | Stage 3 before stage 4. Mere order; whether provider arrangements pass here or there is open (open question 3) |
 | `pt:capability/production-infrastructure-operation` | precedes | `bss:capability/contract-ending-and-transfer-support` | Stage 3 before stage 4. Mere order |
+
+Not yet in the graph (Product Development 12): in `pt:journey/product-retirement`, `pt:capability/production-infrastructure-operation` requires `pt:capability/customer-environment-closure` (precondition 4), replacing the mere order `precedes`, and requires `bss:capability/legal-hold-handling`.
 
 Not reported: an edge to `bss:capability/access-provisioning` or `bss:capability/access-revocation`. Guarantee 3 hands an access request to Identity & access management, but neither capability is in this journey's stages (open question 6).
 

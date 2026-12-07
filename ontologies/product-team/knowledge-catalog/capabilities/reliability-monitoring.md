@@ -13,6 +13,8 @@ sources:
   - pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
   - pt:catalog/policy/team-keeps-its-customer-contract-register
   - pt:catalog/contract/production-infrastructure-operation
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
 ---
 
 # Reliability monitoring
@@ -54,7 +56,7 @@ Monitoring has no single start while the product is in service. Drawn from the j
 - Production is established and monitoring is set up for it (`pt:journey/production-environment-establishment`, stage 3).
 - A release has reached production (`pt:journey/production-release`, stage 5).
 - The product is failing or degraded and monitoring detects it (`pt:journey/product-incident`, stage 1; `pt:journey/defect-resolution`, stage 1).
-- A team vendor's service the product depends on fails (`pt:journey/team-vendor-exit`, stage 1). How a signal is recognised as a vendor's failure is not recorded (open question 1).
+- A team vendor's service the product depends on fails (`pt:journey/team-vendor-exit`, stage 1). The vendor services the product depends on are published here, so a failure is recognised against them (Product Development 11).
 
 ## Ends when
 
@@ -71,12 +73,13 @@ Settled by a recorded decision or a catalog entry:
 - **Only a confirmed register entry counts.** A proposed entry is not what was promised (cross-domain contract, Permitted interactions and Error behaviour).
 - **Service credits and refunds are not decided here.** They are decided in Customer success & accounts (domain map, Customer success & accounts).
 - **The tooling is the team's to run.** The Technical Team supplies observability practices and tooling and runs nothing.
+- **Vendor dependencies and failures.** Reliability monitoring publishes the vendor services the product depends on and sends failure notice to Purchasing & outside services and Product succession & continuity (decided 7 December 2026, Product Development 11; needs agreement from `pt-finance` and `pt-product-evolution`).
+- **Working monitoring before first customers.** The go-live readiness check in SRE requires working monitoring (Product Development 6).
 
 Not settled; each is an open question:
 
 - The team has set no reliability targets of its own.
 - Operational signals are not available, or the observability tooling is not.
-- A detected failure is a vendor's: how that is recognised and where the notice goes.
 - Whether measured reliability against a promised level is reported to anyone outside SRE.
 
 ## Rules it depends on
@@ -117,7 +120,7 @@ Only the first was examined in full for this draft; the others were read for tri
 
 ## Open questions
 
-1. **A vendor's failure.** How a detected failure or degradation is recognised as a team vendor's, and how the notice passes from SRE to Purchasing & outside services (where Team vendor exit planning sits) and to Key dependency tracking. No context-map row links SRE with either. For the steward: without it stage 1 of the vendor-exit journey has no hand-over to stage 2.
+1. **A vendor's failure.** How a detected failure or degradation is recognised as a team vendor's, and how the notice passes from SRE to Purchasing & outside services (where Team vendor exit planning sits) and to Key dependency tracking. Settled on 7 December 2026 (Product Development 11): the vendor services are published and failure notice goes to Purchasing & outside services and Product succession & continuity. The context-map rows are still to be added.
 2. **The team's own targets.** What they are, where they are set and recorded, and how often the Site reliability engineer reviews reliability "afterwards". The graph's mode reason is the only source.
 3. **Whether anything flows back** from SRE to Sales & customer contracts or Customer success & accounts: measured reliability against a promised level, which a service credit would rest on (cross-domain contract, open question 1). Needs agreement from `pt-go-to-market` and `pt-customer-experience`.
 4. **What a promised service level consists of** is not defined (cross-domain contract, open question 2).

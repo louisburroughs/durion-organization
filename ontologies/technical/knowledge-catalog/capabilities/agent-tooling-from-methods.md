@@ -14,6 +14,10 @@ sources:
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/capability/model-integration
   - tech:catalog/capability/agent-framework-evaluation
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Agent tooling from methods
@@ -44,7 +48,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 ## Starts when
 
-"A published domain agent method is in enough use that teams ask for tooling to run it" (`tech:journey/domain-agent-tooling-release`, trigger). What counts as "enough use" is not recorded (Open questions 1). The capability is used twice in the journey:
+"A published domain agent method is in enough use that teams ask for tooling to run it" (`tech:journey/domain-agent-tooling-release`, trigger). A method, or another team's process, is selected once it is used beyond its origin (decisions-steward-survey, AI & Agent Engineering 11). The capability is used twice in the journey:
 
 - stage 1, "Selection of the method to implement", with Tooling needs gathering;
 - stage 3, "Building and testing of the tooling in a sandbox", with Sandbox provisioning and Non-production isolation, after the choice of framework and model integration (stage 2).
@@ -53,7 +57,7 @@ A published method comes from `tech:journey/domain-agent-method-release` ("Leads
 
 ## Ends when
 
-The Agent methods engineer has approved the built tooling as still matching the method, and it is available to go on to validation beyond the originating team (stage 4); or has declined it, and it does not stand. The journey ends later, when the tooling is released, recorded in the recommendation register and adopted by choice (journey outcome).
+The Agent methods engineer has approved the built tooling as still matching the method, and it is available to go on along the full innovation path: validation in use beyond its origin team (at least one product), return for change on failure, reuse readiness, licence check, component intake, adoption documentation and Component adoption support (decisions-steward-survey, AI & Agent Engineering 11); or has declined it, and it does not stand. This capability's approval covers the build and the release; a failed validation or packaging withdraws it (AI & Agent Engineering 8), and the released version is entered in the one register (AI & Agent Engineering 1). Teams adopt by choice (journey outcome).
 
 ## Exceptions
 
@@ -66,12 +70,15 @@ Settled by a recorded decision, a domain or context map, the graph (candidate), 
 - **A model only through an anti-corruption layer.** Where the tooling uses a model from an AI model provider, it reaches it through a model integration's anti-corruption layer (context map, section 3; [Model integration](model-integration.md)).
 - **It binds no team.** Approved tooling is a candidate recommendation; a recommendation exists only in the one register, and teams adopt by choice ([policy](../policies/one-register-of-recommendations-and-adoptions.md); journey outcome "adopted by choice"; "Demonstrate, don't police").
 - **The method itself is not changed here.** Methods are designed in Domain agent methods (`tech:journey/domain-agent-method-release`); the tooling follows them.
+- **The full innovation path.** Tooling built from a domain agent method or from another team's process follows the full innovation path from selection to Component adoption support; a failed validation returns it for change (decisions-steward-survey, AI & Agent Engineering 11).
+- **A failed validation or packaging withdraws the approval** (decisions-steward-survey, AI & Agent Engineering 8).
+- **No customer or personal data in a sandbox** unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12).
 
 Not settled; each is an open question:
 
-- When a method is in "enough use" and which method is selected (Open questions 1).
+- The number of teams that counts as use beyond the origin, and the deciding role for the selection (Open questions 1).
 - What happens to approved tooling when its method is revised (Open questions 2).
-- Which data may be used to test the tooling in a sandbox (Open questions 3).
+- What Business Support's policy allows as test data (Open questions 3).
 
 ## Rules it depends on
 
@@ -96,13 +103,13 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None is needed to build the tooling. A team that runs the tooling on its own ontology work may handle practitioner evidence; that stays with the team. Which data may be used for testing in a sandbox is open (Open questions 3).
+None is needed to build the tooling. A team that runs the tooling on its own ontology work may handle practitioner evidence; that stays with the team. No customer or personal data is used for testing in a sandbox unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12; Open questions 3).
 
 ## Open questions
 
-1. **Which method, and when.** The trigger is "enough use" with teams asking; no measure and no deciding role for the selection in stage 1 are recorded. Stage 1 names the Agent methods engineer and the Innovation disseminator.
+1. **Which method, and when.** Decided: a method is selected once it is used beyond its origin (decisions-steward-survey, AI & Agent Engineering 11). The number of teams is policy content, parked (founder intention I-2); no deciding role for the selection in stage 1 is recorded. Stage 1 names the Agent methods engineer and the Innovation disseminator.
 2. **Method revised after tooling is approved.** Whether approved tooling is re-checked, withdrawn or left as it is when its method changes is not recorded.
-3. **Test data.** Which data may enter a tools-development sandbox is for Business Support's security and privacy policies, "not yet stated" (sandbox policy, Not settled).
-4. **Approver.** The graph's mode reason says "a role holder"; this entry takes the accountable role. Whether the Agent tooling engineer also approves, and whether a later release step (Component maintenance and release) approves again, is not recorded.
+3. **Test data.** Decided: no customer or personal data unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12). What that policy allows is not yet stated.
+4. **Approver.** The graph's mode reason says "a role holder"; this entry takes the accountable role. Decided: this capability approves the build and the release, and a failed validation or packaging withdraws the approval; only tooling the team agrees is a shared component products embed is released through Component maintenance and release (decisions-steward-survey, AI & Agent Engineering 8). Whether the Agent tooling engineer also approves is not recorded.
 5. **Links the journey has and the context maps do not:** Tools-development sandboxes to Automation & agent tooling (stage 3), and Automation & agent tooling to Generalization & validation (stage 4) and to Packaging & dissemination (stage 5); all cross a domain boundary inside the Technical Team.
 6. **Role question, parked:** who holds the Agent methods engineer role is a role question for the Management domain map's open questions.

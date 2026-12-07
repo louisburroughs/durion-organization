@@ -3,10 +3,12 @@
 # steward: TBD
 # capability: bss:capability/quarterly-tmlu-review-facilitation
 # Roles named here are candidate roles from the graph; none is agreed.
-# Written for bss:journey/quarterly-tmlu-review, stages 1 and 2, and settled for a Product Team.
-# No scenario covers the review interval, reminders on a date TMLU facilitation works out
-# itself, what AI may be given, requests from the Technical, Management or Business Support
-# Teams, or what a facilitator may note: all are open questions in the capability entry.
+# Written for bss:journey/quarterly-tmlu-review, stages 1 and 2, and settled for a Product Team
+# and for the Business Support Team's own reviews (steward survey, Coaching & Advice 6). Review
+# dates and reminders follow Coaching & Advice 7, and who starts coaching Coaching & Advice 3.
+# No scenario covers the review interval (Governance's procedure content), what AI may be given,
+# requests from the Technical or Management Teams, or what a facilitator may note: all are open
+# questions in the capability entry.
 Feature: Quarterly TMLU review facilitation
   A team that asks is supported through the review of a member's TMLU.
   The review, its result and its record stay with the member and the team.
@@ -40,7 +42,21 @@ Feature: Quarterly TMLU review facilitation
     And no approval from Business Support is needed
 
   Scenario: A self-management need found in a review is not handed to a coach
-    Given a supported review shows that the member or the team has a self-management need
+    Given a supported review shows that the member has a self-management need
     When coaching might help
-    Then coaching starts only if the member or the team asks Team & individual coaching for it
+    Then individual coaching starts only if the member asks Team & individual coaching for it
+    And the team or its TMLU steward may only suggest it
     And TMLU facilitation passes nothing of the review to the coach
+
+  Scenario: Review dates are held only when the team asks, to send reminders
+    Given a team has asked TMLU facilitation to remind it of its members' TMLU reviews
+    And the team has given its review dates
+    When a review date falls due
+    Then TMLU facilitation sends the team a reminder
+    And the review and its record stay the team's
+
+  Scenario: No reminder without the team's request
+    Given a team has not asked for reminders
+    When a review might fall due
+    Then TMLU facilitation holds no review date for the team and sends no reminder
+    And the team keeps its own dates

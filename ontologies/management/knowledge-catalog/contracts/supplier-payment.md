@@ -104,7 +104,7 @@ Edges to other capabilities of the journey *Managing cash and releasing payment 
 | Supplier payment | parallel_with | Payroll processing (`mgmt:capability/payroll-processing`) | Same stage; no source makes one wait for the other. How a payroll reaches a run is open in payment run planning |
 | Supplier payment | triggers | Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`) | The payment is passed on for recording (context map: "Every payment is recorded"); stage 5 |
 
-The pair with payment run planning runs both ways: planning needs the payments due (above), and paying needs the approved run (precondition 3). One `requires` is reported, in the journey's order; the other is in the open questions. No edge is reported to treasury controls administration or the signing authority register (stage 4): who releases a run is not recorded.
+The pair with payment run planning runs both ways: planning needs the payments due (above), and paying needs the approved run (precondition 3). One `requires` is reported, in the journey's order; the other is in the open questions. Proposed from Finance & Investor Relations 4 and not yet in the graph: Supplier payment `requires` Treasury controls administration (`mgmt:capability/treasury-controls-administration`; precondition 4).
 
 ## Links
 
@@ -116,7 +116,7 @@ The pair with payment run planning runs both ways: planning needs the payments d
 
 ## Open questions
 
-1. Who may release a payment under the bank mandate (entry, open question 1). Guarantee 6 holds until it is decided.
+1. Release is settled (Finance & Investor Relations 4): Treasury controls administration releases, by a separate role. Whether the mandate needs two authorizations is Governance's to record. How Procurement's clearance of the checks reaches Payables (with the purchase for payment, or separately) is for the procurement-to-payables contract to say.
 2. The two-way dependency with payment run planning: supplying the payments due comes before the run, paying comes after its approval. Whether these are one capability's two moments or belong to two capabilities (with supplier invoice processing supplying the payments due) is not stated (entry, open question 3).
 3. Whether receipt is confirmed before payment (entry, open question 2).
 4. Which accounts a corporate purchase is charged to (entry, open question 5): guarantee 4 says the payment is recorded, not where.

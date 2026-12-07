@@ -8,33 +8,38 @@
 #          Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a
 #          product whose team cannot?"),
 #          ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component;
-#          Reviewing a recommendation after an outside change)
+#          Reviewing a recommendation after an outside change),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # Not covered, because undecided: what counts as a recommended component; the limits of unattended watching;
-# which role approves a changed recommendation and in which capability; whether a vendor failing or no longer
-# meeting requirements is watched here; who decides that a shared vendor must be replaced; what follows a
-# missed or false finding; what happens when outside sources cannot be read.
+# what follows a missed or false finding; what happens when outside sources cannot be read.
 # See Open questions in capabilities/recommended-component-watch.md.
 Feature: Recommended component watch
 
-  Scenario: An outside change to a recommended component is recorded and the recommendation put up for review
+  Scenario: An outside change to a recommended component is recorded and triggers Build-or-buy evaluation
     Given the recommendation and adoption register shows a component the Technical Team has recommended
-    When a vulnerability advisory, a licence change or an end of support affecting that component is detected
+    When a vulnerability advisory, a licence change, an end of support, a vendor failure or an unmet requirement affecting that component is detected
     Then the outside change is recorded in Component sourcing without waiting for a person
-    And the recommendation it affects is put up for review by the Sourcing analyst
+    And the finding triggers Build-or-buy evaluation to review the recommendation it affects
     And the Sourcing analyst reviews afterwards what the watch recorded
+
+  Scenario: A finding from Supplier risk and exit planning is taken into the watch
+    Given Supplier risk and exit planning in Procurement has a finding about the vendor of a recommended component
+    When the finding is passed to the watch
+    Then the watch records it as an outside change
+    And the finding triggers Build-or-buy evaluation
 
   Scenario: A changed recommendation does not stand on the watch alone
     Given the watch has proposed to change or withdraw a recommendation after an outside change
-    When no role has approved the change
+    When Build-or-buy evaluation has not approved the change
     Then the recommendation stands in the register as it was
     And no change to the recommendation is passed on for the adopting teams
 
-  Scenario: A finding about a shared component's vendor is available for reselection and selects nothing
+  Scenario: A finding about a shared component's vendor triggers a review and selects nothing
     Given the affected component is one whose vendor every product depends on
-    When the watch records that the vendor ends support or changes the licence terms
-    Then the finding is available to the Sourcing analyst for shared vendor selection
+    When the watch records that the vendor fails, ends support, changes the licence terms or no longer meets requirements
+    Then the finding triggers Build-or-buy evaluation, where a changed recommendation is approved
     And no replacement vendor is selected by the watch
     And no contract is ended and no exit from the vendor is decided by the watch
 

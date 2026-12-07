@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/outside-counsel-engagement
 graph_nodes: [bss:capability/outside-counsel-engagement]
-sources: [bss:catalog/capability/outside-counsel-engagement, bss:catalog/specification/outside-counsel-engagement, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md]
+sources: [bss:catalog/capability/outside-counsel-engagement, bss:catalog/specification/outside-counsel-engagement, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)"]
 ---
 
 # Outside counsel engagement: capability contract
@@ -47,6 +47,7 @@ Promises whoever needs expertise the Legal domain does not hold that an external
 4. Counsel for a dispute or litigation is never instructed here; such a need is referred to the Management Team's Disputes & claims (scenario "Counsel for a dispute or litigation is not instructed here").
 5. In a capacity shortfall it follows the team's choice of remedy and does not make it (scenario "In a capacity shortfall outside counsel follows the team's choice of remedy").
 6. It pays nobody and sets, changes or waives no limit: payment sits in the Management Team's Payables and the limits are the Management Team's (entry, "Ends when" and Exceptions; no scenario of its own).
+7. In a capacity shortfall outside counsel may take more of the work, but never stands in for the Business Support roles: a person holding a Business Support role still instructs it and approves its work, and cover for that role is the team's own capacity planning (Legal 17; scenario "In a capacity shortfall outside counsel takes more of the work and never stands in for the roles").
 
 ## Error behaviour
 
@@ -62,7 +63,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | It must be known who buys the firm's services, from which budget, and who signs the engagement | `bss.undecided.outside-counsel-buying-and-budget` (*new*) | No firm is engaged on an assumption | Stops and raises the open question (entry, open question 2) |
 | The fee cannot be tested against the outside-buying limit because the limit has no value | `bss.undecided.delegated-limit-values` | Nothing is assumed about the limit | Stops and raises the open question |
 | The brief would carry a person's identity to the firm | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
-| Outside help is asked for to stand in for the Legal domain's own roles in a capacity shortfall | `bss.undecided.outside-counsel-as-capacity-remedy` (*new*) | Nothing is assumed about what a firm may stand in for | Stops and raises the open question (entry, open question 1) |
+| Outside help is asked for to stand in for the Legal domain's own roles in a capacity shortfall | Code needed: see the survey knock-on notes for `bss-legal` (proposed *declined* class, replacing `bss.undecided.outside-counsel-as-capacity-remedy`) | No instruction or approval moves to the firm (guarantee 7) | Keeps instruction and approval with a Business Support role; finds cover in Team capacity planning |
 
 ## Rules enforced
 
@@ -92,7 +93,7 @@ No edge is reported to `bss:capability/responsibility-allocation` or `bss:capabi
 
 ## Open questions
 
-1. What outside help means for Legal in a capacity shortfall (entry, open question 1). Guarantee 5 and the last scenario say only that the remedy is the team's choice.
+1. *Closed by Legal 17:* outside counsel may take more of the work and never stands in for the roles (guarantee 7).
 2. Who buys, from which budget, who signs the engagement and against which limit (entry, open question 2); precondition 5 is open.
 3. No context-map row carries the chosen remedy from Team Management to the Legal domain (entry, open question 3).
 4. Whether an external law firm is the third-party expert service, and whether this capability is the one that puts that service in place (entry, open question 4).

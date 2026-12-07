@@ -26,13 +26,14 @@ operations:
     purpose: "Build agent observability tooling with AI, for the Observability tooling engineer to approve."
     kind: command
     when_to_use: >-
-      Use it when AI agent requirements are approved in Standards, or when built agent action trail
-      tooling is to be fitted to the monitoring tooling. An AI agent may build the tooling. The
-      build is offered to no team until it is approved.
+      Use it when AI agent requirements are approved in Standards, or when the released agent action
+      trail component is to be fitted to the monitoring tooling, to build practices, dashboards,
+      alerts and an export to Security monitoring on top of it. An AI agent may build the tooling.
+      The build is offered to no team until it is approved.
     when_not_to_use: >-
       Do not use it to keep a product agent's trail or to watch an agent in production: that is the
-      Product Team's Production AI agent oversight. Do not use it to set what the trail records
-      while the line with Agent action trail tooling is open.
+      Product Team's Production AI agent oversight. Do not build a recorder or reader of the trail
+      here: Agent action trail tooling builds that one component.
     inputs:
       - fact: "The call for the tooling"
         from: "mgmt:subdomain/standards"
@@ -44,11 +45,11 @@ operations:
         personal_data: false
         required: open
         note: "No subdomain row carries it (contract Inputs)."
-      - fact: "The agent action trail tooling"
-        from: "tech:subdomain/automation-agent-tooling"
+      - fact: "The agent action trail component"
+        from: "tech:capability/agent-action-trail-tooling"
         personal_data: false
-        required: open
-        note: "Where the line with Agent action trail tooling runs is open (contract open question 1)."
+        required: always
+        note: "The one component that records and reads the trail, fitted only after its sandbox demonstration and release (decisions, Delivery Practices & Tooling 7 and AI & Agent Engineering 6)."
       - fact: "The oversight practice for agents in production"
         from: "tech:role/reliability-practice-engineer"
         personal_data: false
@@ -59,10 +60,9 @@ operations:
         to: "tech:role/observability-tooling-engineer"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 7]
     errors:
       - "tech.not-ready.no-agent-observability-call-stated"
-      - "tech.undecided.agent-trail-and-observability-split"
       - "tech.undecided.agent-observability-on-proposed-requirements"
       - "tech.undecided.agent-observability-need-from-product-team-no-link"
       - "tech.undecided.telemetry-personal-data-handling"
@@ -79,7 +79,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built tooling, before any team is offered it."
     open: true
-    open_note: "What the trail holds, building on proposed requirements, a team's need and personal data are open (contract open questions 1, 3, 4 and 5)."
+    open_note: "Building on proposed requirements, a team's need and personal data are open (contract open questions 3, 4 and 5)."
 
   - id: "tech:operation/agent-action-observability/approve-agent-observability-tooling"
     purpose: "Approve built agent observability tooling, so that it is offered to every Product Team's SRE."
@@ -104,7 +104,7 @@ operations:
         to: "pt:subdomain/sre"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 3, 4, 5, 6]
+    guarantees: [1, 3, 4, 5, 6, 7, 8]
     errors:
       - "tech.not-found.agent-observability-tooling-not-found"
       - "tech.not-ready.agent-observability-tooling-not-approved"
@@ -122,7 +122,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the built tooling is offered to every Product Team."
     open: true
-    open_note: "What the approval checks ('a complete trail') and whether agent activity reaches Security monitoring are open (contract open questions 2 and 7)."
+    open_note: "What the approval checks ('a complete trail') is open (contract open question 7). The tooling includes an export to Security monitoring (decision, Delivery Practices & Tooling 7); whether Security monitoring takes it is Business Support's decision (contract open question 2)."
 
   - id: "tech:operation/agent-action-observability/decline-agent-observability-tooling"
     purpose: "Decline built agent observability tooling, so that no team is offered it."
@@ -169,8 +169,8 @@ operations:
     purpose: "List the agent observability tooling offered to Product Teams."
     kind: query
     when_to_use: >-
-      Use it when a Product Team puts an AI agent into production, or looks for tooling to keep and
-      observe its agent's action trail.
+      Use it when a Product Team puts an AI agent into production, or looks for practices,
+      dashboards and alerts to observe its agent's actions on the trail component.
     when_not_to_use: >-
       It never returns a build as offered tooling. It returns no agent's trail or log and says
       nothing about how a product's agent behaves, how long its logs are kept or whether a team uses
@@ -213,7 +213,7 @@ events:
 
 open_questions:
   - "The cross-domain contract's tooling half is open (its open question 1); the event rides on the row 'observability practices & tooling' and promises only that approved tooling is offered."
-  - "No operation passes agent activity to Security monitoring: no row links Reliability & observability practices with Security operations & incident response (contract open question 2)."
+  - "No operation here passes agent activity to Security monitoring: the team exports it with the offered tooling (decision, Delivery Practices & Tooling 7), whether Security monitoring takes it is Business Support's decision, and no row links the two (contract open question 2)."
   - "No operation supports legal holds or retention: no row brings the rules here, and the holder carries them out (contract open question 8)."
   - "No operation withdraws superseded tooling: no capability covers retiring monitoring tooling."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the Technical Team runs nothing in a product."

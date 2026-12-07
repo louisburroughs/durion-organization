@@ -41,12 +41,17 @@ operations:
         personal_data: false
         required: open
         note: "Open: when it is asked for is not recorded."
+      - fact: "The vendor checks"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "The result of the security, privacy, supplier-risk and sanctions checks, a condition of signature (Shared Operations 6); the result only, not the underlying personal data (Shared Operations other 17)."
     outputs:
       - fact: "That the contract is held"
         to: "mgmt:role/corporate-buyer"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 5, 7]
     errors:
       - "mgmt.not-ready.shared-vendor-not-selected"
       - "mgmt.not-ready.shared-vendor-contract-not-signed"
@@ -116,12 +121,12 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 4]
+    guarantees: [1, 4, 8]
     errors:
       - "mgmt.not-found.shared-vendor-contract-not-held"
       - "mgmt.undecided.shared-vendor-not-defined"
       - "mgmt.undecided.vendor-issue-to-claim-handover"
-      - "mgmt.undecided.shared-vendor-exit-decision"
+      - "mgmt.undecided.vendor-exit-data-return"
     permission: "mgmt:permission/shared-vendor-contract-ownership/read-shared-vendor-contract"
     callers:
       roles:

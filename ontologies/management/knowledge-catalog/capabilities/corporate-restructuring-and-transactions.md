@@ -8,6 +8,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Strategy; Governance; Decisions from review, who owns restructuring, mergers, acquisitions and exit)
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
 ---
 
 # Corporate restructuring and transactions
@@ -44,11 +46,15 @@ Settled by a recorded decision:
 
 - The move concerns one product only: it is not handled here but in Product portfolio management ([policy](../policies/product-level-and-company-level-moves.md)).
 - A termination is asked of the restructuring itself: it ends nobody's employment; collective measures sit in Employment & separation ([invariant](../invariants/only-management-ends-employment.md); policy, point 4).
+- Every company-level transaction is in the board's reserved set (Strategy & Governance 1). It is signed only on the board's resolution and any required vote, certified (Strategy & Governance 9).
+- Outside counsel advises Governance on whether a vote is needed and drafts the transaction contracts (Strategy & Governance 9).
+- Diligence on the counterparty (a target, a buyer or a merger partner) is led from here, using Due diligence support (Strategy & Governance 9).
+- Notices are prepared during negotiation and sent only after signing; nothing is announced before signature (Strategy & Governance 9).
+- A failed vote or signature ends the move as abandoned, with the reasons in the corporate records; prepared items are withdrawn (Strategy & Governance 9).
 
 Not settled; each is an open question:
 
-- Which company-level transactions need the board's approval or a shareholder vote (journey gaps: Delaware (US) law and the corporate documents are not in the RAG).
-- Diligence Durion performs on a target as acquirer: no capability covers it (journey gap).
+- Which company-level transactions also need a shareholder vote under Delaware (US) law or the corporate documents (not in the RAG; outside counsel advises).
 - Nobody is named who may sign the transaction for the corporation.
 - The people of an acquired company: how they become employees and team members is not modelled.
 
@@ -76,11 +82,11 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Which company-level transactions need the board's approval or a shareholder vote, and how the decision is otherwise reached (the Management Team's consensus, or the CEO). Delaware (US) law and the corporate documents are not in the RAG; no rule is stated.
+1. Settled on 7 December 2026 (Strategy & Governance 1 and 9): the board approves every company-level transaction, after the Management Team's consensus on proposing it. Which also need a shareholder vote depends on Delaware (US) law and the corporate documents, which are not in the RAG; outside counsel advises Governance.
 2. Who may sign the transaction for the corporation. Governance keeps the list of who may bind the company; no entry is recorded.
 3. What "exit" covers (a sale of the company, a listing, a winding-up) is not defined in any source.
 4. No context-map row carries the signal of a restructuring to Employment & separation, the capital position and funding from Capital planning, the reporting to investors and the organization of their votes with Existing investor relations, or Business Support's legal support for a transaction. The graph relates the capability to each.
-5. Diligence performed by Durion as acquirer has no capability (journey gap).
+5. Settled on 7 December 2026 (Strategy & Governance 9): counterparty diligence is led from Strategy using Due diligence support (`mgmt:capability/due-diligence-support`). The journey's stages do not yet use it.
 6. Outside law that may bind a company-level transaction (US federal and the states involved, Delaware for the entity, then Canada) has no source in the RAG: see the run notes, evidence needed.
 7. Where the line falls between a company-level move and a move of several products (policy, open questions).
-8. Whether and when a transaction in negotiation may be made known inside the company: the graph says negotiation is in confidence; the disclosure policy (Governance) is not recorded.
+8. Partly settled on 7 December 2026 (Strategy & Governance 9): nothing is announced before signature, and deal material passes the disclosure gate before it leaves (Strategy & Governance 10). Who inside the company may know of a transaction in negotiation is not recorded.

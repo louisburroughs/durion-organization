@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/security-policy-and-standards]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/access-follows-access-policy, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, mgmt:catalog/policy/workplace-technology-within-security-and-access-policies, bss:catalog/capability/security-awareness-guidance]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/access-follows-access-policy, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, mgmt:catalog/policy/workplace-technology-within-security-and-access-policies, bss:catalog/capability/security-awareness-guidance, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 10)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)"]
 ---
 
 # Security policy and standards
@@ -35,7 +35,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI can draft and maintain policies against recognised standards; a role approves what every team must accept." Which role signs off a policy before publication is a recorded gap (`bss:journey/security-policy-lifecycle`, stage 3); the graph's owner, the Security risk architect, is used here as the candidate.
+Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI can draft and maintain policies against recognised standards; a role approves what every team must accept." It was decided on 7 December 2026 (Business Support decisions from the steward survey, Data Management & Security 10) that the Security risk architect role signs a policy off.
 
 ## Starts when
 
@@ -51,7 +51,9 @@ Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI can 
 
 Settled by a recorded source:
 
-- **No policy is published until a role has approved it** (graph, mode reason; candidate).
+- **No policy is published until the Security risk architect has signed it off** (graph, mode reason; Data Management & Security 10).
+- **A security policy binds teams on publication** (Data Management & Security 10). It does not wait for the Management Team's Standards; Standards incorporates it into a technical standard only where one is needed. Whether Standards approval is by consensus or by the CEO or the CTO stays with `mgmt-shared-operations`.
+- **Exceptions sit in Security policy & risk** (Data Management & Security 11): the owning team may accept a security risk instead of meeting a policy only within the risk appetite and where the policy allows, in writing and time-limited, and the acceptance is recorded here; nobody accepts above the appetite. A team that does not follow the agreed path goes to consensus facilitation, then Governance, and the policy keeps binding meanwhile (handled in [Policy non-conformance handling](policy-non-conformance-handling.md)).
 - **A published security policy applies to every team, is published once and is accepted as it is, with an explanation and help to meet it** ([policy](../policies/security-policies-published-once-for-every-team.md)).
 - **The capability removes no data, disposes of nothing and grants no access.** Removing company data from equipment and disposing of it sit in Workplace technology & support (Management domain map, Decisions from review, "Who plans the company's internal (non-product) systems and disposes of old equipment?"); granting access sits in Identity & access management ([policy](../policies/access-follows-access-policy.md)).
 - **A security policy does not override a legal hold.** The retention schedule and legal holds reach everything Durion holds, devices included, and whoever holds the record carries them out ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)); the device journey uses Legal hold handling beside this capability at stage 5.
@@ -59,9 +61,8 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- Who signs off a policy before publication (gap, `bss:journey/security-policy-lifecycle`, stage 3).
 - How affected teams are consulted before publication (gap, same journey, stage 2).
-- Whether an interim exception to a policy can be granted, and by whom (gap, `bss:journey/policy-non-conformance`, stage 3).
+- What the risk appetite is, and which policies allow an exception.
 
 ## Rules it depends on
 
@@ -94,9 +95,9 @@ Nothing in the Business Support or Management RAG covers the content of security
 
 1. **No context-map row carries the security policies to the Management Team** (Workplace technology & support), although its domain map places workplace technology within them and the graph relates this capability to it for data removal. The same point is open in `mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`.
 2. **Whether a policy on removing company data from equipment before disposal exists or is planned.** No policy content is in the repository; until one is published, data removal at stage 5 has nothing to follow.
-3. **Who signs off a security policy before publication** (gap, `bss:journey/security-policy-lifecycle`, stage 3).
+3. **Who signs off a security policy before publication.** Decided (Data Management & Security 10): the Security risk architect role.
 4. **How affected teams are consulted** before a policy is published (gap, same journey, stage 2), and whether the Management Team is consulted on a policy that binds its workplace technology.
-5. **Security standards and Management-approved standards.** "Only approved standards bind teams" (Management domain map, Standards). Whether a security standard written here binds as a security policy or only once incorporated into a technical standard the Management Team approves is not reconciled (`bss:journey/security-policy-lifecycle`, stage 4).
-6. **Interim exceptions**: whether any exist, and who grants them (gap, `bss:journey/policy-non-conformance`, stage 3).
+5. **Security standards and Management-approved standards.** Decided (Data Management & Security 10): a Business Support security policy binds on publication; Standards incorporates it into a technical standard only where one is needed, so stage 4 of `bss:journey/security-policy-lifecycle` applies only then. Whether Standards approval is by consensus or by the CEO or the CTO stays with `mgmt-shared-operations` (Management open question 6).
+6. **Interim exceptions.** Decided (Data Management & Security 11): exceptions sit in Security policy & risk; the owning team accepts within the risk appetite and where the policy allows, in writing and time-limited. Still open: the appetite, and which policies allow exceptions.
 7. **Where policies are published** (the service catalog, the knowledge catalog or a record of their own) and how a revision is made known.
 8. **Which laws and standards a data-removal policy must meet.** E-waste rules vary by US state and which states apply is open (device journey, stage 6 gap); rules on disposing of records that hold personal information are not in the RAG for the US or Canada.

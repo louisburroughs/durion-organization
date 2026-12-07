@@ -5,7 +5,8 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (Decisions from review, legal advice by a
 #          third-party expert service), ontologies/business-support/domain-models/context-map.md (design
 #          principles), ontologies/product-team/domain-models/domain-map.md (Decisions from review, who records
-#          the components the product ships), ontologies/product-team/domain-models/journey-map.md
+#          the components the product ships), ontologies/product-team/domain-models/journey-map.md,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service
 # Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: whether advice reaches the team before or after the IP recorder has seen it
@@ -46,3 +47,9 @@ Feature: Open-source licence advice
     When the licence advice is passed to the team
     Then the advice names the jurisdiction as an open point
     And no jurisdiction has been chosen for the team
+
+  Scenario: Licence advice is never a precondition, and the licence binds without it
+    Given a team has not asked for advice on the licence terms of a component
+    When the team uses, ships or buys the component
+    Then nothing in this capability holds the team's work back
+    And the component's licence terms still bind Durion

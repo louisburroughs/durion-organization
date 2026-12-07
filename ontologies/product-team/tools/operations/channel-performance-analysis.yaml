@@ -22,10 +22,11 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "pt:operation/channel-performance-analysis/record-channel-findings"
-    purpose: "Measure how each sales and marketing channel performs against the agreed measures and record the findings."
+    purpose: "Measure how each sales and marketing channel performs against the agreed measures, or record baselines as starting values, and record the findings with the method and version used."
     kind: command
     when_to_use: >-
       Use it for a channel review, the reporting cycle or the preparation of baselines, once the data is prepared.
+      For a new product with no history it records market evidence and baselines.
     when_not_to_use: >-
       Never use it on data that has not been prepared, or for a sales-partner channel.
       It chooses no channel, and records nothing that names a person while the rule on that is open.
@@ -39,7 +40,7 @@ operations:
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
         required: conditional
-        note: "When agreed; what baselines are measured against before then is open (contract open question 1)."
+        note: "When agreed; before then baselines are recorded as starting values without judgement (steward survey, Go-to-Market 8)."
       - fact: "The agreed measures"
         from: "pt:subdomain/marketing"
         personal_data: false
@@ -48,7 +49,12 @@ operations:
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
         required: conditional
-        note: "When the team has adopted one."
+        note: "When the team has adopted one; its version is recorded with every finding."
+      - fact: "A notice that a method is retired"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: conditional
+        note: "Work in progress may finish, marked as done with a retired method."
     outputs:
       - fact: "Channel findings"
         to: "pt:subdomain/business-analytics"
@@ -60,10 +66,10 @@ operations:
         to: "pt:subdomain/marketing"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "pt.not-ready.analytics-data-not-prepared"
-      - "pt.undecided.channel-baselines-without-agreed-measures"
+      - "pt.not-ready.analysis-method-not-recorded"
       - "pt.undecided.sales-partner-channel-analysis"
       - "pt.undecided.customer-data-use-in-analysis"
     permission: "pt:permission/channel-performance-analysis/record-channel-findings"
@@ -78,7 +84,7 @@ operations:
       moment: after_effect
       what_is_approved: "The findings recorded, reviewed when the team receives them."
     open: true
-    open_note: "What baselines are measured against before measures are agreed is open (contract open question 1)."
+    open_note: "Settled: baselines are starting values; every finding records its method and version; a retired method is a notice (steward survey, Go-to-Market 8). Still open: whether channel data about a person may be used (contract open question 3)."
 
   - id: "pt:operation/channel-performance-analysis/read-channel-findings"
     purpose: "Read recorded findings on how each sales and marketing channel performs."

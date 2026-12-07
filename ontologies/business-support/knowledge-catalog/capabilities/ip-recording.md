@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/ip-recording]
-sources: [ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, pt:catalog/policy/reference-material-rights-not-assumed, mgmt:catalog/capability/ip-ownership-and-assignment-approval, bss:catalog/capability/ip-assignment-preparation, bss:catalog/capability/licence-clearance-recording]
+sources: [ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, pt:catalog/policy/reference-material-rights-not-assumed, mgmt:catalog/capability/ip-ownership-and-assignment-approval, bss:catalog/capability/ip-assignment-preparation, bss:catalog/capability/licence-clearance-recording, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 16)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)"]
 ---
 
 # IP recording
@@ -37,7 +37,7 @@ In `pt:journey/existing-product-ontology-build`, stage 4, "Setup of the bundle, 
 
 ## Ends when
 
-The asset and its origin are recorded for the Management Team's product portfolio management (`bss:journey/ip-recording`, outcome), and the IP recorder has reviewed the entry afterwards (mode). Where the record is kept is open (Open questions, 1). The record is kept for the period the retention schedule sets and disposed of only when no legal hold covers it ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)); no period is recorded.
+The asset and its origin are recorded for the Management Team's product portfolio management (`bss:journey/ip-recording`, outcome), and the IP recorder has reviewed the entry afterwards (mode). Durion's IP record is one record, kept here, in Intellectual property support, for Product portfolio management, which owns the IP and approves assignments (decided 7 December 2026, Legal 16). The record is kept for the period the retention schedule sets and disposed of only when no legal hold covers it ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)); no period is recorded.
 
 ## Exceptions
 
@@ -86,7 +86,7 @@ No law is stated. Whether an asset a team member creates belongs to Durion, and 
 
 ## Open questions
 
-1. **Where Durion's IP record is kept.** The Business Support domain map puts recording in Intellectual property support; the Management capability's mode reason says "the IP register is kept by rule" in Product portfolio management, and the Corporate secretary contributes a "Record of executed IP assignments" (`mgmt.undecided.ip-record-holder`; `mgmt:catalog/capability/ip-ownership-and-assignment-approval`, open question 3).
+1. *Closed by Legal 16:* Durion's IP record is one record, kept in Intellectual property support for Product portfolio management. The Management capability's mode reason ("the IP register is kept by rule" in Product portfolio management), `mgmt.undecided.ip-record-holder` and the Corporate secretary's "Record of executed IP assignments" now state an old position or need to feed this one record (listed for `mgmt-strategy-governance`).
 2. **Whether a product's ontology bundle is recorded as IP, and when.** The journey puts IP recording in stage 4; no rule or decision says that a bundle must be recorded, and no capability obliges a team to tell Intellectual property support of a new asset (gap, `bss:journey/ip-recording`, stage 1).
 3. **Recording before the inventory.** In `pt:journey/existing-product-ontology-build`, recording is in stage 4, but the inventory of the existing code, architecture decisions, stories and business-rule documents, the bundle's origin, comes in stage 5. What origin can be recorded at stage 4 is not stated.
 4. **The IP recorder is not named in stage 4** of the journey, though it is the accountable role.

@@ -6,9 +6,10 @@
 #          ontologies/management/domain-models/domain-map.md (Payroll & benefits; Decisions from review:
 #          time worked and leave),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/payroll-run stage 1;
-#          mgmt:journey/wage-complaint stage 3)
+#          mgmt:journey/wage-complaint stage 3),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 7)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/policy/employment-and-payroll-records-kept
-# Not covered, because undecided: whether time is recorded for every role; who records time worked and
+# Not covered, because undecided: who records time worked and
 # whether anyone confirms it; a time record found wrong after it was supplied to payroll; the pay period;
 # how an investigation is kept apart from the role whose own calculation is in question.
 # See Open questions in capabilities/time-recording.md.
@@ -18,6 +19,11 @@ Feature: Time recording
     Given an employee has an open employment record
     When the employee's time worked is recorded
     Then the time record for the employee is kept in Payroll & benefits
+
+  Scenario: Time is recorded for every employee whatever the role
+    Given an employee holds a role that is exempt from overtime under US federal wage law
+    When time worked is recorded for the workforce
+    Then the employee's time worked is recorded too
 
   Scenario: Time worked in a closed pay period is supplied to payroll
     Given time worked is recorded for an employee

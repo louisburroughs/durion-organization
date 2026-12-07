@@ -10,21 +10,22 @@
 #          the product");
 #          ontologies/product-team/domain-models/journey-map.md ("Transferring a product to successors or another team",
 #          stage 1; "Reviewing product health and continuity", stages 4 and 5);
-#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode)
+#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1 and 14)
 # The steps "the members have agreed it" rest on the graph's candidate mode and its reason ("which they must discuss
-#          and agree") and on the candidate journey's consensus stage.
-# The last scenario rests on the candidate journey pt:journey/product-transfer, stage 1 (capability entry, open
-#          question 1).
-# Not specified because undecided: what a continuity plan must hold and how often it is brought up to date; what may be
-#          recorded of a member's intentions and circumstances; what follows when the members cannot agree a plan; who
-#          plans when most members have left; whether every update needs a consensus decision.
+#          and agree"), on the candidate journey's consensus stage and on Product Evolution 1 (consensus at the
+#          periodic review).
+# The last scenario rests on the candidate journey pt:journey/product-transfer, stage 1, and on Product Evolution 14.
+# Not specified because undecided: what a continuity plan must hold and how often the periodic review takes place; what
+#          may be recorded of a member's intentions and circumstances; what follows when the members cannot agree a plan
+#          at a review; who plans when most members have left.
 Feature: Product continuity planning
   Planning how a successful product stays supported as the team and its members change.
 
   Scenario: A continuity plan stands once the members have agreed it
-    Given the Continuity steward has proposed a continuity plan for the product
+    Given the Continuity steward has proposed a continuity plan for the product at its periodic review
     And the members have discussed their own intentions and circumstances
-    When the members agree the plan
+    When the members agree the plan by consensus
     Then the continuity plan stands as the team's plan for keeping the product supported
     And it shows how the product stays supported as the team and its members change
 
@@ -46,4 +47,12 @@ Feature: Product continuity planning
     Given the Management Team has decided to transfer the product to a receiving team
     When the Continuity steward brings the continuity plan up to date for the handover
     Then the plan shows how the product stays supported until the receiving team runs it
+    And the transfer plan, of what passes, in what order and by when, is part of the continuity plan
     And the plan has chosen no receiver
+
+  Scenario: The Continuity steward updates the plan between reviews
+    Given the team has an agreed continuity plan
+    And the periodic review of the plan is not yet due
+    When the Continuity steward brings the plan up to date
+    Then the updated plan stands without waiting for the team's consensus
+    And the update is taken into the next periodic review, which the team agrees by consensus

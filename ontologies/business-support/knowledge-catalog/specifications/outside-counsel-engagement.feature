@@ -7,13 +7,13 @@
 #          ontologies/business-support/domain-models/context-map.md (section 3, External law firms),
 #          ontologies/business-support/domain-models/journey-map.md (Responding to a capacity shortfall;
 #          Engagement of outside counsel for specialist advice),
-#          ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)
 # rules: none linked as enforced; bss:catalog/policy/legal-advice-from-third-party-expert-service is related
 #        (whether an external law firm is that service is open).
 # Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: who buys outside legal services and from which budget; a fee above the
-# outside-buying limit; a firm that cannot deliver; a brief that identifies a person; what outside help means for
-# Legal when advice already comes from a third-party expert service. See Open questions in
+# outside-buying limit; a firm that cannot deliver; a brief that identifies a person. See Open questions in
 # capabilities/outside-counsel-engagement.md.
 Feature: Outside counsel engagement
   Specialist advice is obtained from external law firms and translated into Durion's own terms.
@@ -42,3 +42,10 @@ Feature: Outside counsel engagement
     When specialist advice is obtained from an external law firm
     Then the advice is given in Durion's own terms to the one who needs it
     And the choice of remedy stays the Business Support Team's
+
+  Scenario: In a capacity shortfall outside counsel takes more of the work and never stands in for the roles
+    Given the Business Support Team has chosen outside help for the Legal domain's work in a capacity shortfall
+    When outside counsel takes on more of the work
+    Then a person holding a Business Support role still instructs it and approves its work
+    And no instruction or approval is moved to outside counsel or to the Management Team
+    And cover for that role is found in the team's own capacity planning

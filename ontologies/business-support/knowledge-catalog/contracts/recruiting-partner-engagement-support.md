@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/recruiting-partner-engagement-support
 graph_nodes: [bss:capability/recruiting-partner-engagement-support]
-sources: [bss:catalog/capability/recruiting-partner-engagement-support, bss:catalog/specification/recruiting-partner-engagement-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md]
+sources: [bss:catalog/capability/recruiting-partner-engagement-support, bss:catalog/specification/recruiting-partner-engagement-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 12)]
 ---
 
 # Recruiting partner engagement support: capability contract
@@ -23,6 +23,9 @@ Promises a team that has chosen a recruiting partner help to engage it, through 
 | The partner's terms | What the partner offers and asks | Recruiting partners & agencies (external party, through an anti-corruption layer) | no | always |
 | Partner contract draft | The drafted contract | Contract support (Legal), provided by a third-party expert service | no | always |
 | Delegated signature and outside-buying limits | The limits a contract and an order must fit; values not yet defined | Governance (Management Team), published in Service catalog & service levels | no | always |
+| Privacy impact check result | Whether the partner's handling of personal data passed | Privacy & data protection (`bss:capability/data-protection-impact-checks`; People Enablement 10) | no | when the partner will handle personal data |
+| Vendor security check result | Whether the partner meets the vendor security requirements | Data Management & Security; which capability holds the check is for `bss-data-management-security` (People Enablement 10) | no | when the partner will handle personal data |
+| Risk acceptance or exception | The owning team's written, time-limited acceptance of the risk within appetite where the policy allows it, or an exception recorded in Security policy & risk | The owning team; Security policy & risk | no | only when a check has failed |
 
 ## Outputs
 
@@ -36,14 +39,17 @@ Promises a team that has chosen a recruiting partner help to engage it, through 
 
 1. The team has chosen a recruiting partner (scenario "A team engages the recruiting partner it chose").
 2. The team has asked Business Support for help engaging it (same scenario).
+3. For a partner who will handle personal data: it has passed the privacy impact check and the vendor security check, or, where a check failed, the owning team has accepted the risk in writing, for a limited time and within appetite, where the policy allows it, or an exception is recorded in Security policy & risk (scenarios "A partner who will handle personal data is engaged only after both checks" and "A partner who fails a check is not engaged"; People Enablement 10, as amended in review).
 
 ## Guarantees
 
 1. Terms are agreed and a signed contract with the partner is in place; from then on the partner is the team's vendor, which the team manages itself (scenario "A team engages the recruiting partner it chose").
 2. A contract within the delegated signature limits is signed under that authority (scenario "A partner contract within delegated limits is signed under that authority").
 3. A contract above the limits goes to the Management Team for signature, and the team is helped to get it there (scenario "A partner contract above delegated limits goes to the Management Team").
-4. The Product Team places the order within its limits and the Management Team's Payables pays; Business Support does not buy (scenario "The team buys the partner's service").
+4. The Product Team places the order within its limits, its purchasing role approving it within the published limits; a retained or success fee may pass to the Management Team's Payables before receipt; Payables pays and matches the invoice; Business Support does not buy (scenario "The team buys the partner's service"; People Enablement 12, owned by Finance).
 5. Drafting and negotiating the contract sits in Contract support; this capability asks for that work and does not do it (entry, "Exceptions").
+6. A partner who fails a check is not engaged, unless the risk is accepted or an exception recorded as precondition 3 allows; nobody accepts a risk above appetite. Otherwise the team is helped to seek another partner (scenario "A partner who fails a check is not engaged"; People Enablement 10).
+7. A change to the privacy or vendor security requirements starts a re-check of an engaged partner who handles personal data (scenario "A changed requirement starts a re-check"; People Enablement 10).
 
 ## Error behaviour
 
@@ -51,6 +57,9 @@ Promises a team that has chosen a recruiting partner help to engage it, through 
 | --- | --- | --- | --- |
 | The team has not chosen a partner | `bss.not-ready.recruiting-partner-not-chosen` | No engagement starts | Chooses a partner (with `bss:capability/recruiting-partner-search` if it wants), then asks again |
 | It cannot be told whether the contract is within or above the delegated limits, because the limits have no values | `bss.undecided.delegated-limit-values` | No contract is signed on an assumed limit | Raises the open question (known gap in `CLAUDE.md`) |
+| No approved privacy impact check result is recorded for a partner who will handle personal data | `bss.not-found.no-privacy-check-recorded` | The partner is not engaged | Asks Privacy & data protection for the check, then goes on |
+| No vendor security check result exists for a partner who will handle personal data | `bss.not-found.no-vendor-check-result` | The partner is not engaged | Asks for the check, then goes on |
+| The partner failed a check and no risk acceptance or recorded exception covers it | To be defined (listed in the survey knock-on notes) | The partner is not engaged | Seeks another partner, or the owning team accepts the risk where the policy allows it |
 | The partner stops before terms are agreed | Open | Open: no source covers it | Open |
 | Contract support's third-party expert service cannot deliver the draft | Open: a code for Legal to define | Open | Open |
 
@@ -66,6 +75,9 @@ No rule entry of People Enablement's own (entry, "Rules it depends on"). The rul
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/recruiting-partner-engagement-support` | Search ends with the team's choice; engagement starts from a chosen partner |
+| `bss:capability/recruiting-partner-engagement-support` | requires | `bss:capability/data-protection-impact-checks` | *Proposed for the graph (People Enablement 10):* precondition 3. Not yet a graph edge |
+
+The matching `requires` edge to the vendor security check waits until `bss-data-management-security` names the capability that holds it.
 
 The specification of `bss:capability/preliminary-candidate-screening` has "a recruiting partner the team has engaged" sending a shortlist. That is the partner's output, not this capability's, so no edge to screening is reported.
 
@@ -82,5 +94,6 @@ The specification of `bss:capability/preliminary-candidate-screening` has "a rec
 1. **No context-map row links Recruiting partner sourcing to the Product Teams** (see [`recruiting-partner-search.md`](recruiting-partner-search.md), open question 1). No cross-domain contract is written for this service.
 2. The values of the outside-buying and delegated-signature limits (known gap in `CLAUDE.md`).
 3. Who is the contracting party on Durion's side, and whether one partner contract can serve several teams (entry, open question 3).
-4. What a partner contract must say about candidates' personal data: privacy requirements not written; outside law not in the RAG (entry, open question 4).
+4. What a partner contract must say about candidates' personal data: privacy requirements not written; outside law not in the RAG (entry, open question 4). That the checks are conditions of engagement is decided (precondition 3).
 5. What happens when the partner withdraws, or Contract support's outside provider cannot deliver: no source.
+6. Which capability holds the vendor security check (People Enablement 10 leaves it to `bss-data-management-security`), and the error code for a failed check.

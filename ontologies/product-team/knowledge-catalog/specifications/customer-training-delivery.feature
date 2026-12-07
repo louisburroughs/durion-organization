@@ -6,8 +6,10 @@
 #          ontologies/product-team/domain-models/domain-map.md (Customer onboarding & education; Decisions from review);
 #          ontologies/product-team/domain-models/journey-map.md ("Expanding an existing customer account", stage 5;
 #          "Designing and delivering customer training", stages 1 to 3; "Onboarding a new customer", stage 7);
-#          pt:catalog/contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge
-# Not specified because undecided: who checks the accessibility of training; whether a record is kept of who was
+#          pt:catalog/contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2 and 11)
+# Not specified because undecided: when the accessibility of training is checked and against which legal standard
+#          (the guidance comes from the Technical Team, Customer Experience 11); whether a record is kept of who was
 #          trained; how training reaches customers; whether course material passes the disclosure gate or publishes
 #          catalog content; whether training must be covered by the agreed terms. See Open questions in
 #          capabilities/customer-training-delivery.md.
@@ -38,3 +40,9 @@ Feature: Customer training delivery
     When the training is delivered to the customer's users
     Then it is led by the Education content author or the Onboarding specialist
     And it is given from the approved course material
+
+  Scenario: Training on a setup follows the customer's acceptance
+    Given a customer's setup, for a new customer or for an expansion, calls for training of its users
+    And the customer has not yet accepted the setup
+    When training on the setup is to be given
+    Then it is not given until the customer has accepted the setup

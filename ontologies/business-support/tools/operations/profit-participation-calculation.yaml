@@ -32,9 +32,10 @@ operations:
       Nothing reaches the team or the Management Team until the result is approved.
     when_not_to_use: >-
       Do not use it to fill a gap in the rules: a case no rule covers is not calculated and
-      stops with the undecided error. Do not use it for a product still running on a funding
-      envelope as if a rule covered it. It never allocates a team's share, pays anything or
-      records anything in the books, and it does not explain a figure to a team.
+      stops with the undecided error. Do not use it for a product that has no profit, such as
+      one still running on a funding envelope: no figure is given until there is profit. Do
+      not use it on a period that is not closed. It never allocates a team's share, pays
+      anything or records anything in the books, and it does not explain a figure to a team.
     inputs:
       - fact: "The profit participation rules in force, with the period from which each applies"
         from: "mgmt:subdomain/accounting-financial-reporting"
@@ -56,16 +57,11 @@ operations:
         personal_data: false
         required: open
         note: "No rule says how they enter the amount (contract open question 8)."
-      - fact: "The period the calculation covers"
-        from: "open"
+      - fact: "The closed period the calculation covers"
+        from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
-        required: open
-        note: "Contract open question 3."
-      - fact: "The funding envelope of a new product"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "How the rules treat a product still running on one is not recorded, and no context-map row carries it here (contract open question 1)."
+        required: always
+        note: "The period of the product-level P&L view (survey decision, Financial Advisory 1); how often the calculation is made is open (contract open question 3)."
     outputs:
       - fact: "The calculated result: the team's profit participation under the rules in force, awaiting approval"
         to: "bss:role/profit-participation-calculator"
@@ -73,16 +69,13 @@ operations:
       - fact: "A case to return as undecided: that no rule in force covers it, or that it turns on a definition that is not set"
         to: "bss:role/profit-participation-calculator"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 3, 4, 5, 6]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 3, 4, 5, 6, 8]
     errors:
       - "mgmt.not-ready.profit-participation-rules-not-in-force"
       - "mgmt.undecided.profit-definitions-not-set"
       - "bss.undecided.profit-rule-does-not-cover-case"
-      - "bss.undecided.profit-participation-of-product-on-funding-envelope"
       - "bss.not-found.no-p-l-view-built"
-      - "bss.undecided.cost-allocation-method-not-defined"
-      - "bss.undecided.p-l-view-from-open-period"
     permission: "bss:permission/profit-participation-calculation/propose-profit-participation"
     callers:
       roles:
@@ -96,7 +89,7 @@ operations:
       moment: before_effect
       what_is_approved: "The calculated result for the team and that it follows the rules in force, before it is issued or returned; never a rule, and never the team's use of its share."
     open: true
-    open_note: "Four inputs are open, and the case of a product still on a funding envelope is undecided (contract open questions 1, 3 and 8)."
+    open_note: "A product with no profit gets no figure and the period is the view's closed period (survey decisions, Financial Advisory 1 and 10); the new codes for both (proposed bss.not-ready.product-has-no-profit and bss.not-ready.period-not-closed) must be defined before they are listed here. Still open: whether allocated costs are checked apart from the view, and how service credits and refunds enter the amount (contract open question 8)."
 
   - id: "bss:operation/profit-participation-calculation/approve-profit-participation"
     purpose: "A person confirms the calculated result, and with that the team is issued its profit participation and the calculated allocation is returned to Accounting & financial reporting."
@@ -129,11 +122,10 @@ operations:
       - fact: "Record of the calculation (open: whether, where and for how long it is kept is not decided; contract open question 9)"
         to: "open"
         personal_data: false
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2, 3, 4]
     guarantees: [2, 3, 5, 6]
     errors:
       - "bss.declined.profit-participation-result-not-accepted"
-      - "bss.undecided.management-confirmation-of-calculated-allocations"
     permission: "bss:permission/profit-participation-calculation/approve-profit-participation"
     callers:
       roles:
@@ -146,7 +138,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the calculated result may be issued to the team as its profit participation and returned as the calculated allocation."
     open: true
-    open_note: "Whether the Management Team confirms the figures before issue, the order of issuing and returning, whether a figure can name a member, and the record are open (contract open questions 2, 6 and 9). The profit participation statement is not defined (open question 5)."
+    open_note: "It was decided that Accounting & financial reporting confirms the figures against the books before they are issued (survey decision, Financial Advisory 9; contract guarantee 2, precondition 5). This operation should therefore only return the calculated allocation, and a separate operation should issue the team's profit participation once the confirmation comes back; that operation and its permission are not added in this pass (the permissions file is assembled by the generator). Also open: whether a figure can name a member, and the record (contract open questions 6 and 9); the profit participation statement is not defined (open question 5)."
 
   - id: "bss:operation/profit-participation-calculation/read-profit-participation"
     purpose: "Reads a team's issued profit participation."
@@ -201,8 +193,9 @@ events:
     operation: "bss:operation/profit-participation-calculation/approve-profit-participation"
 
 open_questions:
-  - "A product still running on a funding envelope (this journey): how the rules treat it is not recorded (contract open question 1); the propose operation stops with the undecided error and nothing is issued."
-  - "Whether the Management Team confirms the figures before they are issued (contract open question 2): if it does, issuing and returning become two operations with a Management Team step between them; one approve operation carries both here."
+  - "A product with no profit gets no figure (survey decision, Financial Advisory 10); stage 5 of bss:journey/new-product-economics leaves the journey."
+  - "Accounting & financial reporting confirms the figures before they are issued (survey decision, Financial Advisory 9): issuing and returning are to become two operations with a Management Team step between them, and a consumed event for the confirmation. One approve operation still carries both here; the event 'profit-participation-issued' is to move to the new issue operation."
+  - "A team's dispute of an issued figure comes first to Product economics & profit participation, then goes to Accounting & financial reporting on the rules (survey decision, Financial Advisory 9); no operation for taking up a dispute is designed here."
   - "The profit participation rules arrive as an input fact over the Management Team's cross-domain contract; no read operation on the rules is designed here, they are Accounting & financial reporting's."
   - "A case returned as undecided has no recorded route beyond the Management cross-domain contract's error rows: no separate hand-over operation is designed."
   - "The profit participation statement is not defined (contract open question 5): the issued fact is named by kind only."

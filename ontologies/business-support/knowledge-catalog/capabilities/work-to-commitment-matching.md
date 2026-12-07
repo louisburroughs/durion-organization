@@ -13,6 +13,7 @@ sources:
   - bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records
   - bss:catalog/contract/tmlu-record-keeping
   - bss:catalog/contract/team-work-planning
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
 ---
 
 # Work-to-commitment matching
@@ -39,41 +40,41 @@ The member who confirms the work assigned is a Business Support Team member; no 
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "Matching work to recorded commitments is analysable by AI; each member confirms the work assigned against their TMLU."
 
-Two things are kept apart here, as the reason and the mode's rule give them. Each member confirms the work assigned against the member's own TMLU (the reason's words). A role holder approves before a match takes effect (the mode's rule); *Proposed:* the Business Support work coordinator, as the accountable role. No source says what that approval adds to the member's confirmation (open question 2).
+Decided (steward survey, Team Management 8, 7 December 2026): work is planned first, then matched. Matching reads commitment facts only (capacity, availability), never the content of a TMLU. An AI agent may propose a match. A match stands on the member's acceptance within the plan the team agreed; the work coordinator adds no approval of their own and only records the accepted match. Evidence of delivered work goes to the TMLU record keeper in Responsibilities & TMLUs.
 
 ## Starts when
 
 One of, from the journeys that use it:
 
-- The team's work has been planned or replanned and is to be matched to commitments (`bss:journey/team-work-planning-cycle`, stage 3; `bss:journey/service-request-fulfilment`, stage 4; `bss:journey/responsibility-reallocation`, stage 4; `bss:journey/long-absence-cover`, stage 3).
+- The team's work has been planned or replanned, and the plan agreed by the team, and is to be matched to commitments (`bss:journey/team-work-planning-cycle`, stage 3; `bss:journey/service-request-fulfilment`, stage 4; `bss:journey/responsibility-reallocation`, stage 4; `bss:journey/long-absence-cover`, stage 3).
 - A new member has a recorded first TMLU and is to be included in the team's work (`bss:journey/new-member-onboarding`, stage 5).
 - A member's commitments are reviewed against work delivered (`bss:journey/tmlu-review-cycle`, stage 2), demand is matched to capacity (`bss:journey/demand-and-capacity-planning`, stage 3), or a leave is planned around (`mgmt:journey/leave-request`, stage 3).
 
 ## Ends when
 
-Each piece of planned work looked at is matched to a member who has confirmed it against the member's TMLU, or is shown as unmatched (`bss:journey/team-work-planning-cycle`, outcome: "planned, matched to commitments and tracked, with deviations acted on").
+Each piece of planned work looked at is matched to a member who has accepted it within the agreed plan, or is shown as unmatched (`bss:journey/team-work-planning-cycle`, outcome: "planned, matched to commitments and tracked, with deviations acted on").
 
 ## Exceptions
 
 Settled by a source:
 
-- **No match without the member's confirmation.** "Each member confirms the work assigned against their TMLU" (graph mode reason, a candidate).
+- **No match without the member's acceptance.** "Each member confirms the work assigned against their TMLU" (graph mode reason); a match stands on the member's acceptance within the agreed plan, with no further approval (steward survey, Team Management 8).
+- **Matching reads commitment facts only.** Capacity and availability, never the content of a TMLU (steward survey, Team Management 8).
+- **Work is planned first, then matched.** Matching runs on the plan the team agreed, not on a draft (steward survey, Team Management 8).
 - **Matching changes no commitment.** Commitments are negotiated in TMLU negotiation and reviewed in TMLU review, in Responsibilities & TMLUs; where work and commitments diverge the planning cycle goes to replanning and TMLU review (`bss:journey/team-work-planning-cycle`, stage 5).
 - **The TMLU records stay the team's own, in Responsibilities & TMLUs** ([policy](../policies/business-support-team-keeps-its-own-tmlu-records.md)). Matching reads commitments from them (graph relation); it keeps no TMLU record of its own.
 - **Work that exceeds commitments is not a staffing decision.** The work coordinator's view of "where the team's work exceeds members' commitments" contributes to Staffing needs identification (graph); matching decides nothing there.
 
 Not settled; each is an open question:
 
-- What of a member's commitments matching may read: the content, or a reduced view.
-- A member does not confirm the work assigned.
+- A member does not accept the work assigned.
 - What follows for work no member's commitments cover.
-- Whether matching runs on a draft plan or an approved one.
 
 ## Rules it depends on
 
 - [The Business Support Team keeps its own TMLU records](../policies/business-support-team-keeps-its-own-tmlu-records.md) (draft): matching keeps no TMLU record and passes no TMLU content on.
 
-The member's confirmation and the approval before effect are the graph's candidate mode and mode reason, not rules.
+The member's acceptance, the fact-only reading and the order of planning and matching rest on the steward survey, Team Management 8, not on a catalog rule.
 
 ## Used by
 
@@ -94,10 +95,10 @@ A member's commitments are personal to the member and confidential to the team; 
 
 ## Open questions
 
-1. **What of the commitments Project management reads.** The graph makes the TMLU records the "source of members' commitments"; the record-keeping policy keeps a TMLU's content in the team's own TMLU records and lets other capabilities learn only a fact (*Proposed* point). Both subdomains are in Team Management, where a model may be shared. Whether an AI agent may read the commitments to analyse the match is the sharpest form of the question.
-2. **What the work coordinator's approval adds** to the member's confirmation, and whether it is wanted at all.
-3. **What happens when a member does not confirm** the work assigned.
+1. Settled; no longer open: matching, and an AI agent proposing a match, reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8, 7 December 2026). The survey's recommendation noted that this needs agreement from Data Management & Security; the decision does not say whether that agreement has been given.
+2. Settled; no longer open: the work coordinator's approval is not wanted; a match stands on the member's acceptance within the agreed plan (steward survey, Team Management 8).
+3. **What happens when a member does not accept** the work assigned.
 4. **What follows for unmatched work**: replanning, a TMLU review, a staffing need or outside help. The journeys show each; no rule chooses.
-5. **Whether matching runs before or after the plan is approved** (see Team work planning, open question 4).
+5. Settled; no longer open: matching runs after the plan is agreed (steward survey, Team Management 8).
 6. **How notice of a leave reaches matching** (`mgmt:journey/leave-request`, stage 3; no context-map row).
 7. **Role question, parked:** who holds the Business Support work coordinator role is a role question for the Management domain map's open questions.

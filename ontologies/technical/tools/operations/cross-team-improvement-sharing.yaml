@@ -79,7 +79,7 @@ operations:
         to: "bss:subdomain/team-individual-coaching"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 3, 4, 5]
+    guarantees: [1, 3, 4, 5, 6]
     errors:
       - "tech.not-ready.no-walk-planned"
       - "tech.not-found.process-change-not-found"
@@ -92,18 +92,19 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3 to 5: whether showing is required, what may not be shown, and no cross-domain contract for the walks row."
+    open_note: "Contract open questions 4 and 5: what may not be shown, and no cross-domain contract for the walks row. Showing is the team's choice (Team Management 13)."
 
   - id: "tech:operation/cross-team-improvement-sharing/record-lesson-from-walk"
     purpose: "Record an improvement another team showed at a walk as a lesson for the Technical Team's own process improvement."
     kind: command
     when_to_use: >-
-      Use it after a walk to bring back what another team showed, so the team can consider it in Team process
-      improvement and decide by consensus whether to adopt it. An AI agent may write it up in a session the
-      Work coordinator drives.
+      Use it after a walk to bring back what another team showed. The lesson goes first to Team process
+      improvement, which puts any change to the team's consensus. An AI agent may write it up in a session
+      the Work coordinator drives.
     when_not_to_use: >-
-      A lesson changes nothing in how the Technical Team works and is never an adopted change; adoption is the
-      team's consensus. It records nothing about another team's processes beyond what that team showed.
+      A lesson changes nothing in how the Technical Team works and is never an adopted change, and it never
+      goes straight to a consensus decision. It records nothing about another team's processes beyond what
+      that team showed.
     inputs:
       - fact: "An improvement another team showed"
         from: "bss:subdomain/team-individual-coaching"
@@ -114,9 +115,9 @@ operations:
       - fact: "A lesson from another team's walk"
         to: "tech:subdomain/project-management"
         personal_data: false
-        # Also to tech:subdomain/consensus-decisions-escalation for the team's decision on what to adopt.
+        # To Team process improvement first; it puts any change to the team's consensus (Team Management 13).
     preconditions: [1, 4]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 7]
     errors:
       - "tech.not-ready.no-walk-planned"
       - "tech.undecided.improvement-sharing-limits-not-defined"
@@ -133,4 +134,4 @@ operations:
 open_questions:
   - "No cross-domain contract carries the two-way walks row, so no event is designed for showing improvements or bringing lessons back (contract open question 5)."
   - "How often walks happen and what form a walk takes for a remote workforce are not decided (contract open questions 1 and 2)."
-  - "Whether the team must show an improvement, and what may not be shown, are not decided (contract open questions 3 and 4)."
+  - "What may not be shown is not decided (contract open question 4). The team shows only what it chooses to offer (Team Management 13)."

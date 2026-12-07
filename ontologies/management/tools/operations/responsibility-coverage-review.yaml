@@ -81,31 +81,33 @@ operations:
     open_note: "Contract open questions 2 and 3: overcommitment and members' commitments. Which role proposes a finding stays open (Management domain map, open question 7)."
 
   - id: "mgmt:operation/responsibility-coverage-review/approve-coverage-findings"
-    purpose: "Confirm drafted coverage findings so that they stand and are passed on to Responsibility allocation and to Membership & hiring."
+    purpose: "Record the confirmation of proposed coverage findings by the member concerned, so that they stand and are passed on to Responsibility allocation."
     kind: command
     when_to_use: >-
-      Use it when a person holding the confirming role has read the drafted findings and agrees
-      that they show the team's coverage as it is.
+      Use it when the member a finding concerns has read the proposed finding and confirms that it shows the team's
+      coverage as it is.
     when_not_to_use: >-
       Never called by an AI agent.
-      It confirms a finding only: it reallocates nothing, states no membership need and opens no vacancy.
+      Never use it on the steward's own judgement or as a team consensus: the member concerned confirms.
+      It confirms a finding only: it reallocates nothing, states no membership need and opens no vacancy, and it
+      passes no gap to Membership & hiring before reallocation has been tried.
     inputs:
       - fact: "The drafted coverage findings"
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
         note: ""
-      - fact: "That a drafted coverage finding is confirmed"
+      - fact: "That the member concerned confirms a proposed coverage finding"
         from: "mgmt:role/management-responsibilities-steward"
         personal_data: true
         required: always
-        note: "Open: whether the steward's, the member's concerned or the team's (contract open question 1)."
+        note: "The member concerned confirms (steward survey decision, Team Management 6); the graph has no role for a member, so the steward records it. Open: who confirms a finding that names no member."
     outputs:
       - fact: "That a subdomain has no member responsible for it"
         to: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: false
       - fact: "Which responsibility is not covered; it names no person"
-        to: "mgmt:subdomain/membership-hiring"
+        to: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: false
     preconditions: [1]
     guarantees: [2, 3, 4]
@@ -121,9 +123,9 @@ operations:
       required: true
       approver_role: "mgmt:role/management-responsibilities-steward"
       moment: before_effect
-      what_is_approved: "The coverage findings, before they stand and are passed on."
+      what_is_approved: "That the member concerned has confirmed the coverage findings before they stand and are passed on; the role records the confirmation and adds none of its own."
     open: true
-    open_note: "Contract open question 1: who confirms. Open question 5: whether every confirmed gap goes to Membership & hiring, or only one that reallocation has not closed."
+    open_note: "Contract open question 1: who confirms a finding that names no member. A gap goes to Membership & hiring only after reallocation has not closed it (steward survey decision, Team Management 6)."
 
   - id: "mgmt:operation/responsibility-coverage-review/read-coverage-findings"
     purpose: "Read the confirmed findings of the latest coverage review."
@@ -171,6 +173,6 @@ events: []
 open_questions:
   - "No event is written: everything the capability takes in and hands on stays inside the Team Management domain, where subdomains may share a model, and no cross-domain contract applies."
   - "A finding that a member is overcommitted is not an output of any operation: no measure of overcommitment is defined (contract open question 2). When one is, that output is personal data and the read operation would need to be reviewed for who may see it."
-  - "The graph's mode reason says members confirm the findings; the graph has no role id for the team's members as such, so the approver named is the capability's candidate owner (contract open question 1)."
+  - "The member concerned confirms a finding (steward survey decision, Team Management 6); the graph has no role id for the team's members as such, so the approver named is the capability's candidate owner, recording the member's confirmation."
   - "No operation schedules a review: no period is recorded (contract open question 6)."
   - "mgmt.undecided.management-tmlu-not-ratified is reused; its meaning in errors.md is worded for onboarding and would need widening."

@@ -10,12 +10,13 @@
 #          ontologies/product-team/domain-models/journey-map.md ("Transferring a product to successors or another team";
 #          "Handing a product to cover when the team cannot run it");
 #          ontologies/management/domain-models/journey-map.md ("Rebuilding a Product Team", stage 4);
-#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode)
-# The last scenario rests on the candidate journey mgmt:journey/product-team-rebuild alone: the graph's description of the
-#          capability names a transfer and cover, not a rebuild (capability entry, open question 1).
-# Not specified because undecided: who hands over when most members have left; what shows that receivers are ready and who
-#          confirms it; whether customer contracts, vendor arrangements, access, budget and profit participation pass by
-#          this capability; the hand-back from cover; a handover to a buyer outside Durion; what personal data may pass.
+#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11, 14 and 15)
+# The rebuild scenario rests on the candidate journey mgmt:journey/product-team-rebuild alone: the graph's description of
+#          the capability names a transfer and cover, not a rebuild (capability entry, open question 1).
+# Not specified because undecided: who confirms that receivers are ready; whether customer contracts, vendor arrangements,
+#          budget and profit participation pass by this capability; how long the on-call and access overlap lasts; the
+#          hand-back from cover; a handover to a buyer outside Durion; what personal data may pass.
 Feature: Product handover
   Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a
   transfer, or to whoever the Management Team arranges as cover when the team cannot run its product.
@@ -48,3 +49,26 @@ Feature: Product handover
     Then the product's knowledge passes to the new member
     And the new member's commitments are negotiated in Responsibilities & TMLUs, not set by the handover
     And the handover has ended nobody's employment
+
+  Scenario: A transfer's handover is confirmed only on its four conditions
+    Given the Management Team has decided to transfer the product to a receiving team
+    And the transfer plan in the continuity plan is agreed
+    And the product's catalog version history is complete
+    And the runbooks are approved
+    And the receiving members are on call and have production access
+    When a person confirms that the receivers are ready
+    Then the handover is confirmed
+    And if any of the four is missing, the handover is not confirmed
+
+  Scenario: On-call and access overlap during a transfer
+    Given the Management Team has decided to transfer the product to a receiving team
+    When the product's operation and access are transferred
+    Then both teams hold on-call duty and production access for an overlap
+    And Identity & access management grants the receivers' access and revokes the handing-over team's under Business Support's policy
+    And the whole catalog history passes to the receiving team with its holds
+
+  Scenario: A team with no remaining members is spoken for in the handover
+    Given the Management Team has arranged cover for a product whose team has no remaining members
+    When the team's side is needed in the handover
+    Then the role in Product portfolio management that holds the rebuild speaks for the team, with the people arranged as cover
+    And where members remain, they speak for the team instead

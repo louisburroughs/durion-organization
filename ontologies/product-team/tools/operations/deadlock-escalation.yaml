@@ -105,12 +105,13 @@ operations:
       - fact: "That the issue is escalated and still undecided"
         to: "pt:role/consensus-facilitator"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 5, 6, 7]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 5, 6, 7, 8]
     errors:
       - "pt.not-ready.consensus-not-sought"
       - "pt.not-ready.escalation-not-decided-by-members"
       - "pt.not-ready.consensus-facilitation-not-tried"
+      - "pt.not-ready.tmlu-review-not-held"
       - "pt.undecided.persistent-deadlock-criteria"
       - "pt.undecided.escalation-procedure-not-defined"
       - "pt.undecided.who-decides-to-escalate"
@@ -125,7 +126,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The escalation procedure, the steps that must come first for a matter that is not a hiring decision, how the members decide and which Management role receives it are open (contract open questions 1, 3, 4 and 9)."
+    open_note: "The escalation procedure, the steps that must come first for a matter that is neither a hiring decision nor an unfulfilled commitment, how the members decide and which Management role receives it are open (contract open questions 1, 3, 4 and 9). Settled by the steward survey, Management 10 (7 December 2026): an unfulfilled commitment is escalated only after a TMLU review or direct renegotiation."
 
   - id: "pt:operation/deadlock-escalation/record-escalation-outcome"
     purpose: "Record what the Management Team returned on an escalated issue and route it back to the team."

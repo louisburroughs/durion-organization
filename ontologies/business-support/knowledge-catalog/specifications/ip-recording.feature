@@ -6,12 +6,13 @@
 #          ontologies/business-support/domain-models/domain-map.md (Intellectual property support),
 #          ontologies/business-support/domain-models/journey-map.md (Recording of a new IP asset),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 4),
-#          guidelines/product-ontology/03-knowledge-authority.md (Intellectual capital, Established)
+#          guidelines/product-ontology/03-knowledge-authority.md (Intellectual capital, Established),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 16)
 # rules: mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team,
 #        pt:catalog/policy/reference-material-rights-not-assumed
 # Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: how Intellectual property support learns of a new asset; whether a product's
-# ontology bundle must be recorded; where the IP record is kept; an origin that is unknown or names a person;
+# ontology bundle must be recorded; an origin that is unknown or names a person;
 # what follows an entry the review finds wrong; reporting the record to Product portfolio management.
 # See Open questions in capabilities/ip-recording.md.
 Feature: IP recording
@@ -48,3 +49,9 @@ Feature: IP recording
     Given an asset is in Durion's IP record
     When nobody has prepared a registration for it
     Then no registration has been prepared or filed for the asset
+
+  Scenario: Durion's IP record is one record, kept in Intellectual property support
+    Given Product portfolio management owns Durion's intellectual property and approves assignments
+    When anyone looks for Durion's IP record
+    Then there is one record, kept in Intellectual property support for Product portfolio management
+    And no second register of Durion's intellectual property is kept elsewhere

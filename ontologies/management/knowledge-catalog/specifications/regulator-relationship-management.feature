@@ -5,11 +5,13 @@
 # sources: ontologies/management/domain-models/journey-map.md (mgmt:journey/government-inquiry-response, stage 7;
 #          mgmt:journey/regulatory-filing, stage 5; mgmt:journey/regulatory-inspection, stage 6),
 #          ontologies/management/domain-models/context-map.md (section 3, External parties),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate; basis proposal)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate; basis proposal),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10: the record only;
+#          "The history conducts no dealing" covers it)
 # rules: none of its own; mgmt:catalog/policy/compliance-leads-every-government-inquiry for the source of an
 #        inquiry's record
-# Not covered, because undecided: whether anything is delivered to a regulator from here; how dealings had
-# outside Compliance reach the history; what the review afterwards tests; what is kept about a contact.
+# Not covered, because undecided: how dealings had outside Compliance reach the history; what the review
+# afterwards tests; what is kept about a contact.
 # See Open questions in capabilities/regulator-relationship-management.md.
 Feature: Regulator relationship management
 

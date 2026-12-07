@@ -76,7 +76,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted pattern is a sound lesson of the transfers, before Reference architectures & patterns can rely on it."
     open: true
-    open_note: "Contract open questions 1 and 4: what preserving the ontology is measured against, and how ontology check results arrive."
+    open_note: "Contract open questions 1 and 4: how the decided measure (Experimentation & Innovation 9) applies to a pattern drawn from trials on a sample, and how ontology check results arrive."
 
   - id: "tech:operation/portability-pattern-capture/approve-portability-pattern"
     purpose: "Approve a drafted pattern, so that it is available to Reference architectures & patterns with the transfer records it draws on."
@@ -96,15 +96,25 @@ operations:
         from: "tech:role/portability-method-steward"
         personal_data: false
         required: always
+      - fact: "The generalized pattern"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: conditional
+        note: "For the pattern to be offered for the pattern catalog (Experimentation & Innovation 10)."
+      - fact: "Use in a product"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "For the pattern to be offered for the pattern catalog. Open: which record shows use in a product (contract open question 2)."
     outputs:
       - fact: "An approved portability pattern"
         to: "tech:subdomain/reference-architectures-patterns"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "tech.not-ready.portability-pattern-not-approved"
-      - "tech.undecided.pattern-generalization-before-approval"
+      - "tech.undecided.ontology-preservation-measure-not-defined"
     permission: "tech:permission/portability-pattern-capture/approve-portability-pattern"
     callers:
       roles:
@@ -117,7 +127,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the pattern is made available to Reference architectures & patterns as it stands."
     open: true
-    open_note: "Contract open question 2: whether a pattern drawn from one team's transfer must first be generalized."
+    open_note: "Experimentation & Innovation 10 decides the gate: offered for the pattern catalog only once generalized beyond one team and used in a product, marked 'ontology check missing' until the measure is in use. Open: which record shows use in a product; the error code for a pattern not yet generalized or used is to be defined (survey knock-on notes)."
 
   - id: "tech:operation/portability-pattern-capture/decline-portability-pattern"
     purpose: "Decline a drafted pattern, so that it never becomes a pattern."

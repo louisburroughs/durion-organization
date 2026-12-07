@@ -76,17 +76,20 @@ operations:
         personal_data: false
         required: open
         note: "Open: no context-map row carries it."
+      - fact: "Counterparty diligence"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: conditional
+        note: "For a merger, acquisition or exit: led from Strategy using Due diligence support (Strategy & Governance 9)."
     outputs:
       - fact: "The plan of the restructuring or transaction"
-        to: "open"
+        to: "mgmt:subdomain/governance"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 7]
     errors:
       - "mgmt.not-permitted.product-level-move-in-strategy"
       - "mgmt.undecided.strategy-decision-rights-not-defined"
-      - "mgmt.undecided.corporate-transaction-approval"
-      - "mgmt.undecided.acquirer-due-diligence"
     permission: "mgmt:permission/corporate-restructuring-and-transactions/propose-corporate-transaction-plan"
     callers:
       roles:
@@ -96,22 +99,22 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who receives the plan depends on who decides, which is open (contract open question 1)."
+    open_note: "The plan goes to the Management Team's consensus and then to the board through Governance (Strategy & Governance 1 and 9). The content of the decision rights Governance grants is not recorded."
 
   - id: "mgmt:operation/corporate-restructuring-and-transactions/record-corporate-transaction-decision"
     purpose: "Record the decision on a company-level restructuring or transaction."
     kind: command
     when_to_use: >-
-      Use it once the decision has been taken by whoever holds the authority.
+      Use it once the board has resolved on the move and any required vote has been certified.
     when_not_to_use: >-
       Do not use it on a plan, an analysis or a counterparty's offer. It signs nothing and
       ends nobody's employment.
     inputs:
       - fact: "The decision on the restructuring or transaction"
-        from: "open"
+        from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Open: by whom, and whether the board approves or shareholders vote."
+        note: "The board's resolution and any required vote, certified (Strategy & Governance 1 and 9)."
     outputs:
       - fact: "The decision on the restructuring or transaction"
         to: "mgmt:subdomain/strategy"
@@ -124,7 +127,8 @@ operations:
     errors:
       - "mgmt.not-permitted.product-level-move-in-strategy"
       - "mgmt.not-permitted.termination-outside-termination-decision"
-      - "mgmt.undecided.corporate-transaction-approval"
+      - "mgmt.not-ready.board-decision-not-given"
+      - "mgmt.not-ready.vote-outcome-not-certified"
     permission: "mgmt:permission/corporate-restructuring-and-transactions/record-corporate-transaction-decision"
     callers:
       roles:
@@ -133,7 +137,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who decides, and which moves need the board or shareholders, is open (contract open question 1)."
+    open_note: "Who decides is settled (the board; Strategy & Governance 1 and 9). Which moves also need a shareholder vote is for outside counsel's advice; the law is not in the RAG."
 
   - id: "mgmt:operation/corporate-restructuring-and-transactions/issue-departure-signal"
     purpose: "Signal to Employment & separation that a decided company-level restructuring or transaction means people will leave."

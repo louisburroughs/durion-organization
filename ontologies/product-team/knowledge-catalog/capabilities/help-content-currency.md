@@ -15,6 +15,8 @@ sources:
   - pt:catalog/contract/user-guide-and-help-content-authoring
   - pt:catalog/policy/catalog-updated-before-behavior-changes
   - guidelines/product-ontology/README.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19)
 ---
 
 # Help content currency
@@ -72,7 +74,7 @@ Not settled; each is an open question:
 
 - Which capability redrafts lagging content, this one or User guide and help content authoring (open question 1).
 - Whether content waits for the release of the changed behaviour, or is brought in step when the catalog changes (open question 2).
-- Who checks accessibility, how content reaches customers, the disclosure gate, and whether customers who relied on wrong content are told (open questions 4 to 7).
+- Which legal accessibility standard binds updated content, the disclosure gate, and whether customers who relied on wrong content are told (open questions 4, 6 and 7). The accessibility guidance comes from the Technical Team and covers help content and training (Decisions from review, steward survey, Customer Experience 11); updated content reaches customers as all help content does, from one source to the help centre and as in-product help (Shared Operations other 19, answered by Customer Experience).
 
 ## Rules it depends on
 
@@ -101,8 +103,8 @@ Jurisdiction: whether updated help content must meet a digital accessibility sta
 1. **Boundary with User guide and help content authoring** (same subdomain). In `pt:journey/help-content-update` this capability identifies affected content (stage 2) and authoring rewrites it (stage 3); in `pt:journey/catalog-first-behavior-change`, stage 8, authoring is not used and the graph's mode reason says this capability's AI "can redraft". Whether authoring belongs at stage 8, or this capability redrafts, is not recorded.
 2. **Timing against the release.** Stage 8 follows stage 7 (Release to engineering), and the outcome of `pt:journey/help-content-update` is content that matches "the product as released". Whether updated content waits for the changed behaviour to be released to customers is not recorded.
 3. **Notice of a release.** No context-map row carries notice of what a release changes from Product Development to Customer onboarding & education (also open for User guide and help content authoring, its open question 3).
-4. **Accessibility** of updated content: no capability covers it (gap on stage 4 of `pt:journey/help-content-update`); the binding rules are not in the RAG.
-5. **How updated content reaches customers**: no context-map row from Customer onboarding & education to Customers.
+4. **Accessibility** of updated content. Partly settled (steward survey, Customer Experience 11): the Technical Team's accessibility practice guidance covers help content and training and reaches Customer onboarding & education on a new context-map row, so stage 4 of `pt:journey/help-content-update` has no capability gap. Still open: the binding legal rules, not in the RAG.
+5. **How updated content reaches customers.** Settled (Shared Operations other 19, answered by Customer Experience): from one source to the help centre and as in-product help. Still open: no context-map row from Customer onboarding & education to Customers.
 6. **Disclosure gate**: whether help content passes Governance's disclosure gate (open in `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`). Needs agreement from `mgmt-strategy-governance`.
 7. **Customers who relied on wrong content**: whether and how they are told (gap on stage 7 of `pt:journey/catalog-error-correction`).
 8. **Signal from a support gap that the catalog does not cover**: where a gap support reveals needs meaning the catalog lacks, no row runs back to Catalog stewardship & change control (cross-domain contract, open question 2).

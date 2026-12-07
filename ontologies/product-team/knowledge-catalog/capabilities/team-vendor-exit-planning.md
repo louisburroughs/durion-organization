@@ -16,6 +16,10 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - bss:catalog/policy/procurement-advice-is-advisory
   - bss:catalog/contract/contract-ending-and-transfer-support
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
 ---
 
 # Team vendor exit planning
@@ -34,7 +38,7 @@ The graph relates the capability to five subdomains outside its own:
 - **Procurement** (Management Team): "the vendors every product depends on, with their supplier risk and exit planning". The context-map row "Purchasing & outside services | Contracts with vendors every product depends on | Into the Product Team" carries the contracts; no row carries supplier risk or exit plans either way (open question 4).
 - **SRE** (Product Team, Product Development domain): "source of which vendor services the product's reliability depends on". No context-map row carries it (open question 4).
 - **Enterprise risk** (Management Team): "destination of supplier risk the team reports". No context-map row carries it (open question 4).
-- **Automation & agent tooling** (Technical Team): "watch on AI model providers; notice to the team when a model changes or is ending" (domain map, Decisions from review, "Who watches the risk from AI agents and from the AI model providers they depend on?"). No context-map row carries the notice to this subdomain (open question 4).
+- **Automation & agent tooling** (Technical Team): "watch on AI model providers; notice to the team when a model changes or is ending" (domain map, Decisions from review, "Who watches the risk from AI agents and from the AI model providers they depend on?"). The notice goes to Product engineering, which passes it to Purchasing & outside services and to SRE inside the team; each Product Team records the AI models it depends on with the components it ships (steward survey, Finance other 18). No context-map row inside the team yet carries the notice from Product engineering to this subdomain (open question 4).
 
 The vendors themselves are external parties ("Outside service providers | Purchasing & outside services | services within limits | Two-way"), met through an anti-corruption layer.
 
@@ -56,7 +60,7 @@ Candidate, from the graph:
 - **Provider:** in-house.
 - **Reason given in the graph:** "AI can assess dependency and draft exit plans from contracts and usage; the team approves which risks to accept."
 
-The reason says "the team approves"; the accountable role in the graph is the Team purchasing coordinator. Which of the two approves is open (question 1). This entry and its contract name the accountable role as approver, as a candidate.
+The reason says "the team approves"; the accountable role in the graph is the Team purchasing coordinator. This capability drafts and approves the team's own dependency assessment and exit plan; Business Support hands over advice only (Finance 15). Plans that shape spending stand on the accountable role's approval, and only the budget is agreed by consensus (Finance 7), so this entry and its contract keep the accountable role as approver.
 
 ## Starts when
 
@@ -72,8 +76,8 @@ The reason says "the team approves"; the accountable role in the graph is the Te
 
 ## Exceptions
 
-- **The vendor is one every product depends on.** Its contract, the relationship, supplier risk and exit planning sit in Procurement (Management Team); it is not planned here (Management domain map, Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?": "Procurement, including supplier risk and exit planning"; [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md)).
-- **Advice differs from the team's view.** Vendor dependency advice and renewal and exit advice are advice; the team decides ([`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)).
+- **The vendor is one every product depends on.** Its contract, the relationship, supplier risk and exit planning sit in Procurement (Management Team); it is not planned here (Management domain map, Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?": "Procurement, including supplier risk and exit planning"; [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md)). Procurement prepares its risk assessment and exit plan with the CTO's agreement, the Management Team decides an exit by consensus, and a product's end leaves shared vendors untouched (Finance 13).
+- **Advice differs from the team's view.** Vendor dependency advice and renewal and exit advice are advice only; Business Support drafts no plan for the team, and the team drafts and approves its own (Finance 15; [`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)). For a vendor already failing, Renewal and exit advice covers the way out (Finance 15).
 - **The drafted plan is not approved.** It does not stand (graph mode; candidate).
 - **The plan is taken as the exit itself.** A plan ends no contract, gives no notice and pays no supplier: notices and terminations are prepared in Contract support (Business Support Team) "for the Product Team or the Management Team to carry out" (graph description of `bss:capability/contract-ending-and-transfer-support`), and the Management Team's Payables pays (domain map).
 - **The provider is not a team vendor.** A provider is a team vendor only once its signed contract is filed ([Team vendor management](team-vendor-management.md)); whether a plan may be prepared for a provider not yet in the team vendor record is not recorded (question 6).
@@ -114,13 +118,13 @@ No legal point is stated. What a vendor must return or delete when a contract en
 
 For the steward:
 
-1. **Who approves a vendor exit plan and which risks to accept**: the accountable role (graph `owned_by`) or the team by consensus (graph mode reason: "the team approves"; `bss:journey/vendor-dependency-preparation`, stage 5, uses Consensus decision-making).
-2. **What the capability does when the product ends.** The description is about replacing a vendor. At stage 3 of the wind-down nothing is replaced: suppliers are settled and cards withdrawn. Whether ending every team vendor at a product's end is this capability, Team vendor management or Product retirement execution, and what it hands to Payables and Company card administration, is not recorded.
+1. Settled (Finance 15, with Finance 7): the plan is drafted and approved in this capability, by its accountable role; Business Support hands over advice only. `bss:journey/vendor-dependency-preparation`, stage 5, still uses Consensus decision-making; that journey is Business Support's.
+2. **What the capability does when the product ends.** The description is about replacing a vendor. At stage 3 of the wind-down nothing is replaced: suppliers are settled and cards withdrawn. A product's end leaves shared vendors untouched (Finance 13). Whether ending every team vendor at a product's end is this capability, Team vendor management or Product retirement execution, and what it hands to Payables and Company card administration, is not recorded.
 3. **Who carries out the exit** (gives notice, ends the contract, sees the data returned). Contract support prepares documents "for the Product Team or the Management Team to carry out"; no source says which, or where in the Product Team.
 
 Parked:
 
-4. **Four hand-overs with no context-map row**: from SRE (which vendor services reliability depends on); to Enterprise risk (supplier risk the team reports); to and from Procurement (supplier risk and exit plans for shared vendors); from Automation & agent tooling (model change or end notice) to this subdomain.
+4. **Four hand-overs with no context-map row**: from SRE (which vendor services reliability depends on); to Enterprise risk (supplier risk the team reports); to and from Procurement (supplier risk and exit plans for shared vendors); from Product engineering (the model change or end notice it passes on, Finance other 18) to this subdomain.
 5. **What a dependency assessment tests, and when a vendor counts as one the product depends on**, is not recorded; Business Support's vendor dependency advice is advice.
 6. **Whether a plan may be prepared before the provider is a team vendor** (before its contract is signed and filed).
 7. **Whether the assessment and the plan are part of the team vendor record**, and so follow the retention schedule and legal holds.

@@ -6,31 +6,58 @@
 #          review, "Who holds the contract and owns the relationship with a vendor every product depends on,
 #          such as the billing provider?"; "Who runs workplace technology and buys for the corporation?"),
 #          ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on,
-#          stage 2; Exiting or replacing a critical vendor, stages 1 and 4)
+#          stage 2; Exiting or replacing a critical vendor, stages 1 and 4),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5, Shared Operations 6)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
-# The acceptance in these scenarios rests on the capability's candidate mode (AI-led and human-approved; the
-# graph: "a role holder must accept each assessment and plan as accountable for continuity"). It is not a
-# recorded decision.
-# Not covered, because undecided: whether an accepted assessment is a condition of contracting a newly
-# selected vendor; who decides to exit a shared vendor; what the risk is measured against and what an exit
-# plan must hold; how supplier risk reaches the enterprise risk register (no context-map row); a vendor that
-# fails before a plan exists; the return or destruction of Durion's data at exit.
+# The Corporate buyer's acceptance rests on the capability's candidate mode. The CTO's agreement, the risk
+# appetite, the exit decided by Management Team consensus after the continuity check, and the check as a
+# condition of signature are decided (Shared Operations 5 and 6).
+# Not covered, because undecided: what the risk is measured against and what an exit plan must hold; how
+# supplier risk reaches the enterprise risk register (no context-map row); a vendor that fails before a plan
+# exists; the return or destruction of Durion's data at exit.
 # See Open questions in capabilities/supplier-risk-and-exit-planning.md.
 Feature: Supplier risk and exit planning
 
   Scenario: The risk of losing a vendor every product depends on is assessed and accepted
     Given the Technical Team has selected a vendor that every product will depend on
-    When a supplier risk assessment is prepared for the vendor
+    When a supplier risk assessment is prepared for the vendor while vendors are assessed
     And the Corporate buyer accepts it
+    And the CTO agrees
+    And the risk is within the risk appetite
     Then the accepted supplier risk assessment stands for that vendor in Procurement
     And no contract is drafted, signed or ended by the assessment
+
+  Scenario: Without the CTO's agreement nothing stands for a vendor every product depends on
+    Given a supplier risk assessment or an exit plan has been prepared for a vendor every product depends on
+    And the Corporate buyer has accepted it
+    And the CTO has not agreed
+    When the supplier risk position of the vendor is asked for
+    Then no assessment or plan stands as accepted for the vendor
+
+  Scenario: A risk above the appetite is not accepted
+    Given a supplier risk assessment shows a risk above the risk appetite
+    When its acceptance is asked for
+    Then the risk is not accepted
+
+  Scenario: No contract is signed before the supplier risk check is accepted
+    Given a newly selected vendor has no accepted supplier risk assessment
+    When the contract with the vendor is to be signed
+    Then it is not signed
+    And a failed check returns the matter to selection
 
   Scenario: An exit plan is prepared for a vendor Durion depends on
     Given a supplier risk assessment has been accepted for a vendor the corporation or every product depends on
     When an exit plan is prepared for the vendor
-    And the Corporate buyer accepts it
+    And the Corporate buyer accepts it, with the CTO's agreement for a vendor every product depends on
     Then the accepted exit plan stands for that vendor
     And the vendor is not exited and no replacement is chosen by the plan
+
+  Scenario: An exit is decided by the Management Team after the continuity plan is checked
+    Given an exit plan has been accepted for a vendor every product depends on
+    When an exit from the vendor is to be decided
+    Then Enterprise risk first checks the continuity plan against that vendor
+    And the Management Team decides the exit by consensus
+    And the plan alone exits no vendor
 
   Scenario: No assessment or plan stands before the Corporate buyer has accepted it
     Given a supplier risk assessment or an exit plan has been prepared for a vendor

@@ -18,11 +18,13 @@ operations:
     purpose: "Record that a team has handed over the person it selected, and for which published role."
     kind: command
     when_to_use: >-
-      Use it when a team has selected a person by consensus within the hiring procedures and
-      passes the person on to be taken on as an employee.
+      Use it when a team (any team, by the same route) has selected a person by consensus within
+      the hiring procedures and passes the person on to be taken on as an employee, and the
+      conditions of employment are published (steward survey Human Resources 6 and 8).
     when_not_to_use: >-
-      Do not use it for a candidate the team has not selected. It never weighs or replaces the
-      team's choice, and it does not approve the hire.
+      Do not use it for a candidate the team has not selected, or before the conditions of
+      employment are published. Do not use it for a CEO or CTO founder-role hire, which the board
+      handles. It never weighs or replaces the team's choice, and it does not approve the hire.
     inputs:
       - fact: "The selected hire"
         from: "pt:subdomain/membership-hiring"
@@ -37,10 +39,11 @@ operations:
       - fact: "The selected hire, received at intake"
         to: "mgmt:subdomain/talent-acquisition"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [3]
+    preconditions: [1, 2, 3]
+    guarantees: [3, 10]
     errors:
       - "mgmt.undecided.hire-outside-procedures-budget-or-rate"
+      - "mgmt.undecided.conditions-not-defined"
     permission: "mgmt:permission/new-hire-intake/record-selected-hire"
     callers:
       roles:
@@ -193,10 +196,12 @@ operations:
     purpose: "Hand the new employee back to the team and pass the new hire on to be kept."
     kind: command
     when_to_use: >-
-      Use it when the hire is approved and the employment agreement is in force.
+      Use it on the first day, when the hire is approved, the employment agreement is in force and
+      employment eligibility has been verified (steward survey Human Resources 6).
     when_not_to_use: >-
-      Do not use it for a declined hire or before an agreement is in force. It does not onboard
-      the member into the team; that is the team's own work.
+      Do not use it for a declined hire, before an agreement is in force or before eligibility is
+      verified. Do not wait for benefits enrolment or devices: neither is a condition. It does not
+      onboard the member into the team; that is the team's own work.
     inputs:
       - fact: "That the employment agreement is in force"
         from: "mgmt:subdomain/employment-separation"
@@ -205,8 +210,8 @@ operations:
       - fact: "The outcome of the eligibility verification"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
-        required: conditional
-        note: "When a published condition calls for it; met or not met."
+        required: always
+        note: "Verified before the hand-over to the team (steward survey Human Resources 6); met or not met."
     outputs:
       - fact: "The employee, handed back to the team"
         to: "pt:subdomain/membership-hiring"
@@ -214,8 +219,8 @@ operations:
       - fact: "The new-hire handover"
         to: "mgmt:subdomain/talent-retention"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [5, 6, 7]
+    preconditions: [1, 2, 4]
+    guarantees: [5, 6, 7, 9]
     errors:
       - "mgmt.withdrawn.selected-person-withdrew"
       - "mgmt.undecided.eligibility-unverified-after-agreement"
@@ -232,7 +237,45 @@ operations:
       moment: before_effect
       what_is_approved: "That the person is employed by Durion in the published role and is handed back to the team."
     open: true
-    open_note: "When a person counts as employed and as a team member is open (contract open question 3), as is what follows when eligibility is not verified after the agreement."
+    open_note: "A person becomes a team member on the first day after eligibility is verified (steward survey Human Resources 6). When a person counts as employed is open (contract open question 3), as is what follows when eligibility is not verified after the agreement."
+
+  - id: "mgmt:operation/new-hire-intake/hand-over-joiner-signal"
+    purpose: "Give the joiner signal when a new hire's employment agreement is signed, so that the person is equipped and access follows by rule."
+    kind: command
+    when_to_use: >-
+      Use it as soon as the employment agreement of an approved hire is signed (steward survey
+      Human Resources 6).
+    when_not_to_use: >-
+      Do not use it before the agreement is signed. It grants no access and provisions no device
+      itself: accounts and devices sit in Workplace technology & support and access in Identity &
+      access management. It hands nobody to the team.
+    inputs:
+      - fact: "That the employment agreement is signed"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The joiner signal"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [8]
+    errors:
+      - "mgmt.withdrawn.selected-person-withdrew"
+    permission: "mgmt:permission/new-hire-intake/hand-over-joiner-signal"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "That the joiner signal is given for this signed hire."
+    open: true
+    open_note: "What the joiner signal carries is not recorded; no context-map row carries it from Talent acquisition to Workplace technology & support (listed in the knock-on notes)."
 
 events:
   - id: "mgmt:event/new-hire-intake/selected-hire-handed-over"
