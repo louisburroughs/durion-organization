@@ -13,6 +13,7 @@ sources:
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/contract/responsibility-allocation
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 17)
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md

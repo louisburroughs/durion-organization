@@ -7,10 +7,14 @@
 #          (service-performance-review, stage 4), ontologies/business-support/knowledge-graph/graph.yaml
 #          (description, mode reason and edges of the capability; bss:journey/team-process-improvement;
 #          bss:journey/kaizen-gemba-walk)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4, Team Management 14)
 # rules: pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/usage-is-not-a-basis-for-charging
-# Not covered, because undecided: whether an improvement action agreed with the Management Team in a service
-# performance review binds the team without its own consensus; what follows a poor review; whether process
-# measures may show a member's work; how often processes are measured.
+# Decided 7 December 2026 (steward survey, Team Management 4): adopting a process change binds the team and is
+# agreed by its consensus, so an improvement action agreed in a service performance review is a proposal to the team.
+# Decided 7 December 2026 (steward survey, Team Management 14): a walk shows only the process, with no coaching
+# content and nothing that identifies a member unless that member agrees.
+# Not covered, because undecided: what follows a poor review; whether process measures may show a member's work;
+# how often processes are measured.
 Feature: Team process improvement
 
   Scenario: A process change the team adopts by consensus is carried out
@@ -32,7 +36,22 @@ Feature: Team process improvement
     Then the process change does not change the published service level or the service agreement
     And the service level is left to service level definition and the agreement to service agreement management
 
+  # Steward survey, Team Management 4 (7 December 2026).
+  Scenario: An improvement action agreed in a service performance review is a proposal to the team
+    Given an improvement action for a Business Support process was agreed with the Management Team in a service performance review
+    When the action is to be carried out
+    Then it is put to the Business Support Team as a proposed process change
+    And it is carried out only once the team has adopted it by consensus
+
   Scenario: A carried-out process change is available to share at a kaizen and gemba walk
     Given the team has carried out a process change it adopted
     When improvements to show at a kaizen and gemba walk are collected
     Then the process change is available for the team to show to the other teams
+
+  # Steward survey, Team Management 14 (7 December 2026).
+  Scenario: A walk shows only the process
+    Given a process change the team carried out touches its coaching or conflict-coaching work, or shows one member's work
+    When the change is collected to show at a kaizen and gemba walk
+    Then only the process is made available to show
+    And no coaching content is shown
+    And nothing that identifies a member is shown unless that member agrees

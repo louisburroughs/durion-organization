@@ -33,9 +33,11 @@ operations:
     when_not_to_use: >-
       Do not use it when the need is not stated. It never chooses a route or a vendor, places
       an order or pays, and never sets, changes or waives a limit. The options bind nobody:
-      the team may take another route. Where the need is a technical component, or the asker
-      is not a Product Team, stop and raise the question. It does not compare quotes, draft
-      requirements or guide the choice among vendors.
+      the team may take another route. A technical component is pointed to a service request
+      to the Technical Team, and anything used across teams to the Management Team's
+      Procurement; no build-or-buy decision is taken here. Where the asker is not a Product
+      Team, stop and raise the question. It does not compare quotes, draft requirements or
+      guide the choice among vendors.
     inputs:
       - fact: "Request for advice: that a team asks what to buy and how it could be sourced"
         from: "pt:subdomain/purchasing-outside-services"

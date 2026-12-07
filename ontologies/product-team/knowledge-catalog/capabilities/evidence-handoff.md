@@ -95,8 +95,8 @@ Not settled (open questions):
 
 ## Open questions
 
-1. Whether the provenance of practitioner evidence may identify the practitioner, given guide 4's "attributed evidence" and its proposed safeguard that personal details stay out of the catalog and the graph. No rule or law in the RAG settles it; the US state privacy law that applies depends on where practitioners are (gap in `pt:journey/practitioner-research-round`, stage 3).
+1. *Decided 7 December 2026 (Product Ontology 4):* provenance names a pseudonymous research record, never the practitioner. Still open: which US state privacy law applies to the restricted research store depends on where practitioners are; no law is in the RAG.
 2. What happens to evidence already handed over, and to the entries resting on it, when its RAG source is withdrawn (gap in the journey *Bringing a reference source into the RAG and keeping it current*, stage 6).
 3. What the Catalog steward's review after the handoff decides beyond intake, and what follows when it finds a package incomplete: no source says.
-4. Who approves the meaning the evidence supports, the Catalog steward alone or the team by consensus (gap in `pt:journey/meaning-approval`, stage 4); this capability only hands the evidence over.
-5. In `pt:journey/initial-ontology-establishment` the capability sits at the meaning-approval stage (14), while in the existing-product journey it sits at the evidence stage (14) before team agreement (15); whether the handoff happens before or after the team's agreement of the model is not stated.
+4. *Decided (Product Ontology 1):* the meaning is approved under the team's decision rights (first model by consensus); this capability only hands the evidence over.
+5. *Decided (Product Ontology 2):* the handoff comes before the team's agreement of the model. `pt:journey/initial-ontology-establishment` still places it at the meaning-approval stage (14); the graph's stage needs moving.

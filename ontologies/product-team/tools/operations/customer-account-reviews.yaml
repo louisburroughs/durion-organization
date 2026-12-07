@@ -145,13 +145,12 @@ operations:
         to: "pt:subdomain/customer-feedback-discovery"
         personal_data: true
     preconditions: [1, 3]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 6, 7]
     errors:
       - "pt.not-ready.account-not-with-customer-success"
       - "pt.not-ready.account-review-not-held"
       - "pt.declined.account-health-flag-is-not-a-decision"
       - "pt.declined.customer-declined-account-review"
-      - "pt.undecided.at-risk-recovery-plan"
       - "pt.undecided.customer-feedback-personal-data"
     permission: "pt:permission/customer-account-reviews/record-diagnosed-cause"
     callers:
@@ -160,7 +159,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether recovery actions are agreed here, and what follows when a customer declines the diagnosis, are open (contract open questions 2 and 3)."
+    open_note: "Whether a cause or signal may name a person is open (contract open question 5). Where recovery actions are agreed and what follows a declined diagnosis are settled by the steward survey (Customer Experience 3 and 4)."
 
   - id: "pt:operation/customer-account-reviews/read-account-review"
     purpose: "Read a review's outcome and follow-up actions, or a diagnosed cause, for an account."

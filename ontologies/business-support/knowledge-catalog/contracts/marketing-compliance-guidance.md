@@ -75,6 +75,7 @@ Promises Product Teams and the Management Team that the shared marketing methods
 - `bss:catalog/policy/legal-advice-from-third-party-expert-service`: precondition 2 (the legal constraints come through Legal, where the advice is given); error `bss.not-ready.marketing-constraints-not-explained`.
 - `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 4, errors `bss.declined.team-marketing-not-approved-by-business-support` and `bss.declined.marketing-and-analysis-stay-with-team`.
 - Guarantee 4 also rests on the Business Support context map, design principle 2 ("Enable, don't gate"); no policy entry states it yet.
+- Business Support steward-survey decisions (`decisions-steward-survey.md`): Marketing & Analytics Enablement 1 (guarantee 6), 2 (precondition 4, guarantee 7, error `bss.not-ready.marketing-constraints-not-confirmed`), 3 (guarantee 5) and 8 (guarantee 4).
 
 ## Related capabilities
 
@@ -86,7 +87,9 @@ Edges within `bss:journey/marketing-method-lifecycle`.
 | `bss:capability/marketing-compliance-guidance` | parallel_with | `bss:capability/legal-constraint-explanation` | Both at stage 3. The explanation is the source of the legal constraints (precondition 2), but not `requires`: no context-map row carries it to this subdomain |
 | `bss:capability/marketing-compliance-guidance` | parallel_with | `bss:capability/privacy-requirements-publication` | Both at stage 3. The published requirements are the source of the privacy constraints (precondition 3), but not `requires`: no section-1 row carries them to this subdomain |
 | `bss:capability/marketing-compliance-guidance` | precedes | `mgmt:capability/brand-usage-rules` | Stage 3 before stage 4; order only |
-| `bss:capability/marketing-compliance-guidance` | precedes | `bss:capability/marketing-method-library` | Stage 3 before publication in the library (stage 5). Not `requires`: whether this stage is a condition of publication is open (entry, open question 2) |
+| `bss:capability/marketing-method-library` | requires | `bss:capability/marketing-compliance-guidance` | Publication (stage 5) waits for this check to pass (guarantee 6; Marketing & Analytics Enablement 1). Replaces the graph's `precedes` from this capability to the library; not yet in the graph |
+| `bss:capability/marketing-template-provision` | requires | `bss:capability/marketing-compliance-guidance` | A template is published at stage 5 by its own capability only after this check passes (Marketing & Analytics Enablement 1 and 5). Not yet in the graph |
+| `pt:capability/marketing-material-compliance-check` (new, proposed id) | requires | `bss:capability/marketing-compliance-guidance` | The team's own check of its material uses this guidance (Marketing & Analytics Enablement 8). Not yet in the Product Team graph; needs agreement from `pt-go-to-market` |
 | `bss:capability/marketing-compliance-guidance` | precedes | `pt:capability/marketing-materials-production` | Stage 3 before use by teams (stage 6). In `pt:journey/marketing-campaign` both sit at stage 3 (entry, open question 8) |
 
 ## Links

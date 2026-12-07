@@ -9,6 +9,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 15)
 ---
 
 # People strategy
@@ -37,7 +38,7 @@ Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: str
 
 ## Starts when
 
-The corporate strategy, the product portfolio plan or the funding envelopes change, or the planning cycle comes round (trigger of `mgmt:journey/people-strategy-and-workforce-planning`). In that journey the drafting is stage 3, after the intake of corporate themes, portfolio plans and funding envelopes (stage 1) and the collection of the teams' own staffing intentions (stage 2).
+The corporate strategy or the product portfolio plan changes, or the planning cycle comes round (trigger of `mgmt:journey/people-strategy-and-workforce-planning`). Funding envelopes are not taken in: the plan takes the portfolio's team capacity needs, not funding envelopes (steward survey Human Resources 15); the journey's trigger and stage 1 still name them. In that journey the drafting is stage 3, after the intake of corporate themes and portfolio plans (stage 1) and the collection of the teams' own staffing intentions (stage 2).
 
 ## Ends when
 

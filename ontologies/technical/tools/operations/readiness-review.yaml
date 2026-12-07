@@ -165,7 +165,7 @@ operations:
         to: "tech:role/talent-pathway-steward"
         personal_data: true
     preconditions: []
-    guarantees: [1, 2]
+    guarantees: [1, 2, 6, 8]
     errors:
       - "tech.not-found.no-readiness-finding"
       - "tech.not-ready.readiness-not-judged-by-assessor"
@@ -178,7 +178,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How long a finding stands, and who else may read it, is not recorded (contract open question 4)."
+    open_note: "A finding lapses after a set period (Talent Development 3); the period is not set, and the lapse code is still to be added to the error vocabulary (contract open question 4). Findings are kept in the Technical Team's own record and not read by the Management Team (Talent Development 5)."
 
 events: []
 
@@ -186,6 +186,6 @@ open_questions:
   - "No event is defined: the context-map row 'readiness' runs between two subdomains of Talent Development, which may share a model, so no cross-domain contract exists or is needed."
   - "No operation can give a finding today: no advancement and transfer criteria are published (contract open question 1)."
   - "No role exists in a graph for the member concerned, so the member's part is an input fact with no caller, and no operation lets a member ask for a review or dispute a finding."
-  - "Nothing passes to the Management Team: mgmt:journey/pay-change-after-advancement stage 1 uses the capability, and no context-map row carries a readiness finding (contract open question 6)."
-  - "No operation ends or renews a finding (contract open question 4)."
+  - "Nothing passes to the Management Team: findings stay in the Technical Team's own record (Talent Development 5); mgmt:journey/pay-change-after-advancement stage 1 still uses the capability (contract open question 6)."
+  - "A finding lapses after a set period (Talent Development 3); no operation records the lapse, because the period is not set and the code is still to be added (contract open question 4)."
   - "No review of the personal-data flags by Data Management & Security has been done."

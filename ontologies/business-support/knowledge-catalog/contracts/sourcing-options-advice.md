@@ -112,15 +112,15 @@ Edges within `bss:journey/recruiting-partner-engagement` only.
 
 ## Open questions
 
-Questions 2, 3, 4 and 7 are for the steward (the answer would change a stage or a specification outcome); the rest are parked.
+Questions 3 and 7 were settled by the steward survey (Procurement Advisory 4; People Enablement 11), and question 2 in part; 4 is for the steward; the rest are parked.
 
-1. Which sourcing routes exist; the self-service guide is not written (entry, open question 1).
-2. How the vendors held in the Management Team's Procurement for every product are known here, and whether a team must consider or use one (entry, open question 2). Would add a context-map row and decide the outcome of the second scenario.
-3. How a need that is a technical component reaches the Technical Team's build-or-buy decision (entry, open question 3).
+1. Which sourcing routes exist in full; the self-service guide is not written (entry, open question 1).
+2. How the vendors held in the Management Team's Procurement are known here, and what counts as "used across teams" (entry, open question 2). That a team need not use a held vendor is settled (guarantee 6).
+3. Settled: a technical component goes to the Technical Team by service request (guarantee 7).
 4. Which teams may ask (entry, open question 4).
 5. What passes to Vendor management advice over "vendors chosen", and when (entry, open question 6).
 6. The team's request and need travel against a one-way row (cross-domain contract for "sourcing and vendor advice", open question 1).
-7. Who receives the advice in this journey: the team directly, or through Recruiting partner sourcing with the fitting partners (entry, open question 7). Would decide whether stage 2 is one hand-back to the team or two.
+7. Settled: in this journey the advice reaches the team through Recruiting partner sourcing, in one hand-back with the fitting partners (guarantee 6).
 8. Whether a need or an option can name an individual; if so, inputs and outputs are personal data (entry, open question 10).
 9. When a person joins for an unusual or large purchase, and the review afterwards (entry, open question 5).
 10. What "partner requirements" are, and the missing cross-domain contract for that row (entry, open question 8); whether "sourced with the same advice as any other service" becomes a policy (entry, open question 9); the record of the advice and the service level (entry, open question 11).

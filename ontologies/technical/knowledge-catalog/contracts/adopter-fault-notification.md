@@ -68,10 +68,12 @@ The warning names teams, never a person.
 3. The warning states the confirmed fault and gives guidance on what to do (graph description, "telling them what to do about it"; first scenario). What the guidance says is Open (entry, open question 6).
 4. No warning goes out on a fault the Innovation generalizer has not confirmed ("No warning goes out on a fault that has not been confirmed").
 5. The warning by itself requires nothing of a team; the Technical Team fixes, deploys and runs nothing in a product, and what binds a team comes only from an approved standard or a Business Support security or privacy policy ("A warning by itself requires nothing of a team"; `bss:catalog/policy/security-policies-published-once-for-every-team`, point 4).
-6. The component is not corrected or withdrawn here; that is stage 5 of the journey, in Reusable frameworks & components (journey stage 5; Component maintenance and release; Component advisory and withdrawal). No scenario states it.
+6. The packaged innovation is not corrected or withdrawn by this capability. While it is only a packaged innovation, correcting or withdrawing it sits in Packaging & dissemination (steward survey decision, Experimentation & Innovation 3; which capability is open, entry open question 1); an item in the maintained reusable set is warned about, corrected and withdrawn by Reusable frameworks & components, and no warning about it is sent here ("A packaged innovation taken into the maintained reusable set is not warned about here").
 7. Tracking a vulnerability, rating it and responding to an incident are not done here (Technical domain map, scope decision "Security, identity & compliance"). No scenario states it.
+8. A security-relevant finding is sent once to Business Support's Vulnerability tracking, which tells the owning team; the warning to adopters covers everything else and does not repeat the security notice ("A security-relevant finding goes once to Vulnerability tracking"; steward survey decision, Experimentation & Innovation 5).
+9. A fault in Technical Team tooling that is not a packaged innovation is not warned about here; it goes to the subdomain that supplied the tooling ("A fault in other Technical Team tooling goes to the subdomain that supplied it"; steward survey decision, Experimentation & Innovation 4).
 
-It promises nothing about when a warning is sent, what the guidance says, what a team must do after it, how teams not shown in the register are reached, or whether a security-relevant fault also goes to Business Support (entry, open questions 3, 4, 6 and 7).
+It promises nothing about when a warning is sent, what the guidance says, what a team must do after it, or how teams not shown in the register are reached (entry, open questions 4, 6 and 7).
 
 ## Error behaviour
 
@@ -79,7 +81,7 @@ All codes but four are new and are reported in this run's notes. Existing: `tech
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A warning is asked for something that is not a packaged innovation (a shared component, recommended agent tooling, a shared semantic model, a product's own component) | `tech.declined.fault-warning-only-for-packaged-innovations` | No warning is drafted (precondition 1) | Component advisory and withdrawal; Agent tooling fault notification; the model's governing team; the product's own team |
+| A warning is asked for something that is not a packaged innovation outside the maintained reusable set (an item taken into that set, Technical Team tooling such as delivery, ontology validation, mandatory-change or agent tooling, a shared semantic model, a product's own component) | `tech.declined.fault-warning-only-for-packaged-innovations` | No warning is drafted (precondition 1; guarantees 6 and 9) | Reusable frameworks & components (Component advisory and withdrawal) for an item in the set; the subdomain that supplied the tooling; the model's governing team; the product's own team |
 | A warning is asked for a packaged innovation that does not exist | `tech.not-found.packaged-innovation-not-found` (existing) | No warning is drafted | Checks which item is meant |
 | A warning is to be drafted and the fault, or what shows it, is not stated | `tech.not-ready.innovation-fault-not-stated` | No warning is drafted (precondition 2) | States the item, the fault and the evidence |
 | A warning is to be drafted or sent and the Innovation generalizer has not confirmed the fault by re-testing | `tech.not-ready.innovation-fault-not-confirmed` | Nothing is drafted or sent (precondition 3; guarantee 4) | Has the fault re-tested in Generalization & validation |

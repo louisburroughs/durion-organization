@@ -79,7 +79,7 @@ Promises the Technical Team, and every team that writes or uses a generator in a
 | The catalogs are not equivalent | `tech.declined.generator-not-equivalent` | The generator is not recorded as equivalent; a finding recorded for an earlier reference version is unchanged (guarantee 3) | Reports the differences to the generator's authors; they change it and offer it again |
 | A finding recorded before a specification change is relied on after it | `tech.not-ready.other-language-generator-not-yet-validated` | The generator is marked not yet validated and is not described as equivalent to the updated reference version (guarantee 5) | Has the generator compared again with the updated reference generator |
 | A finding or a difference report is to be passed to the Recommendation and adoption register or to a Product Team, by a link no context-map row carries | `tech.undecided.equivalence-finding-handover-not-agreed` | Nothing crosses on an assumed link; the finding stands in MCP tool generation | Stops and raises the open question (entry, open question 4) |
-| The capability is asked to write or release a reference generator, run a generator for a product, regenerate a product's catalog, recommend a generator, tell adopting teams, check a generator's licence or require a team to use a generator | `tech.declined.outside-generator-validation-for-other-languages` | None of it is done here (guarantee 4) | MCP tool catalog generation; the team's own MCP catalog generation; the Recommendation and adoption register; Component adoption support; Vendor and licence assessment |
+| The capability is asked to write or release a reference generator, run a generator for a product, regenerate a product's catalog, recommend a generator, tell adopting teams, check a generator's licence, require a team to use a generator, or validate OpenAPI or permissions generation for another technology | `tech.declined.outside-generator-validation-for-other-languages` | None of it is done here (guarantees 4 and 6) | MCP tool catalog generation; the team's own MCP catalog generation; the Recommendation and adoption register; Component adoption support; Vendor and licence assessment; API documentation & contract tooling |
 
 ## Rules enforced
 
@@ -95,7 +95,7 @@ Edges to other capabilities of `tech:journey/mcp-specification-change-uptake` on
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Generator validation for other languages | requires | MCP tool catalog generation (`tech:capability/mcp-tool-catalog-generation`) | Precondition 2: the reference generator version compared with exists only because MCP tool catalog generation released it (its contract, guarantee 3); both in stage 3 |
-| MCP specification tracking (`tech:capability/mcp-specification-tracking`) | precedes | Generator validation for other languages | Order only: stage 2, then stage 3. Not `requires`: whether the effect assessment names generators in other languages is not recorded (entry, open question 2) |
+| MCP specification tracking (`tech:capability/mcp-specification-tracking`) | triggers | Generator validation for other languages | A recorded specification change marks every MCP generator in another language not yet validated, which calls for a new comparison (guarantee 5; decisions-steward-survey, AI & Agent Engineering 4). Was `precedes` |
 | Generator validation for other languages | precedes | Component adoption support (`tech:capability/component-adoption-support`) | Order only: stage 3, then stage 4. Whether the notice to adopting teams carries the finding is not recorded |
 | Generator validation for other languages | precedes | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Order only: stage 3, then stage 4. Not `requires` or `triggers`: no context-map row carries a finding to Reusable frameworks & components (entry, open question 4) |
 
@@ -109,8 +109,8 @@ Edges to other capabilities of `tech:journey/mcp-specification-change-uptake` on
 
 ## Open questions
 
-1. What the generators "for other languages" are: MCP generators in another programming language, or also OpenAPI and permissions generation for another technology (entry, open question 1).
-2. Whether a finding recorded before a specification change still holds after it; the first input is partly open (entry, open question 2).
+1. Decided: only MCP generators in other languages (decisions-steward-survey, AI & Agent Engineering 4; entry, open question 1).
+2. Decided: after a specification change a generator is marked not yet validated (decisions-steward-survey, AI & Agent Engineering 4). What adopting teams are told of the mark is open (entry, open question 2).
 3. The reference inputs and the equivalence criterion; precondition 3 is open (entry, open question 3).
 4. The routes for a finding and a difference report outside MCP tool generation; the second and third outputs are partly open (entry, open question 4).
 5. No context-map row from Tools-development sandboxes to MCP tool generation; the sandbox input is partly open.

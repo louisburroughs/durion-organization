@@ -32,18 +32,19 @@ Promises the Management Team that it has one current work plan, that a draft or 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The recorded decision, as work to plan | A decision of the team as a source of work for its plan. Open: whether the whole record or only the work it implies (team decision recording, open question 10) | Consensus decisions & escalation (`mgmt:capability/team-decision-recording`, its contract's second output), same domain | depends on the decision | when a decision adds work |
-| The outcome of the deadlock | That the team resolved the matter by consensus after coaching; or what the CEO or the CTO decided; or, for a hiring decision, the direction returned to the team | Consensus decisions & escalation (`mgmt:capability/own-deadlock-handling`, its contract's third output), same domain | depends on the matter | in `mgmt:journey/mgmt-own-deadlock` |
+| The outcome of the deadlock | That the team resolved the matter by consensus after coaching; or the CEO's or the CTO's answer that settles it (strategy and product direction; technical matters; a reserved matter, both); or, on people and hiring, finance and sales, the direction returned to the team (Management domain map, Decisions from review, 7 December 2026) | Consensus decisions & escalation (`mgmt:capability/own-deadlock-handling`, its contract's third output), same domain | depends on the matter | in `mgmt:journey/mgmt-own-deadlock` |
+| That a member's responsibilities need cover for a time | Only that cover is needed, with no complaint content | Employment & separation (Human Resources), where a complaint about the member is investigated (steward survey decision, Team Management 11). Open: no context-map row carries it | yes | when a complaint about a member is being investigated |
 | A member's open commitments to replan | Which commitments of a leaving or absent member need replanning | Responsibilities & TMLUs (`mgmt:catalog/contract/member-departure-handover`, output "The open commitments to replan"), same domain | yes; held in Project management | when a member leaves or is absent |
 | The deputy activation | That a named deputy holds a responsibility of an unavailable member | Responsibilities & TMLUs (`mgmt:catalog/contract/responsibility-deputy-cover`, guarantee 3), same domain | yes; held in Responsibilities & TMLUs | when a member is suddenly unavailable |
 | The drift | That spending has drifted from the budget, and by how much | Team budget & profit-share allocation (`mgmt:catalog/contract/budget-spend-tracking`, output "The drift"), same domain | no | when spending drifts |
 | The progress of the team's work | How the planned work stands against the plan | Project management (`mgmt:capability/progress-tracking`) | see that contract | for replanning (`mgmt:journey/mgmt-work-planning-cycle`, stage 5) |
-| The approval | That the draft or revised plan is approved | Management Team work coordinator (*Proposed*; entry, open question 2) | no | always, before a plan binds anyone |
+| The approval | That the members have approved the draft or revised plan by consensus (steward survey decision, Team Management 3) | Consensus decisions & escalation (`mgmt:capability/consensus-decision-making`), same domain; recorded by the Management Team work coordinator | no | always, before a plan binds anyone |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The draft or revised plan | The proposed plan of the team's work, with the work that carries an outcome out | Management Team work coordinator, for approval | yes |
+| The draft or revised plan | The proposed plan of the team's work, with the work that carries an outcome out | The members, for approval by consensus; Management Team work coordinator | yes |
 | The team's current work plan | Which work the team plans, when, and which member is planned to do it | Project management (Commitment matching; Progress tracking); the team's members. Also read for costing (`mgmt:journey/mgmt-operating-budget-cycle`, stage 1) and by Responsibility coverage review ("Evidence of member overcommitment"), same domain | yes; held in Project management |
 | A need for a responsibility | That planned work needs a responsibility no member holds; never an allocation | Responsibilities & TMLUs, same domain | no |
 

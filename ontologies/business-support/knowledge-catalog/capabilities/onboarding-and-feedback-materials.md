@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/onboarding-and-feedback-materials]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/people-practice-materials-follow-management-frameworks]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5; 6)]
 ---
 
 # Onboarding and feedback training and materials
@@ -32,7 +32,7 @@ Candidate, from the graph: **AI-led and human-approved**, with **AI-assisted** a
 One of these, each from a journey map (all candidates):
 
 - A team asks for onboarding or feedback training, "for example ahead of a new member joining or after a TMLU review shows a need" (`bss:journey/onboarding-feedback-training`).
-- The materials are to be revised: a scheduled review falls due (`bss:journey/people-practice-materials-upkeep`, stage 4), or the Management Team changes its hiring procedures or role and pay frameworks, or Compliance reports a changed employment obligation (`bss:journey/framework-or-law-change-realignment`, stage 3).
+- The materials are to be revised: a scheduled review falls due (`bss:journey/people-practice-materials-upkeep`, stage 4), or the Management Team changes its hiring procedures or role and pay frameworks, or Compliance reports a changed employment obligation (`bss:journey/framework-or-law-change-realignment`, stage 3). A changed obligation is read directly from Compliance's published obligations register; Regulatory & compliance advisory is asked only when an explanation is needed, and revision does not wait for one (decided 7 December 2026, steward survey People Enablement 3).
 - A team picks up the published materials when it brings in a new member (for example `pt:journey/new-member-integration`, stage 2).
 
 ## Ends when

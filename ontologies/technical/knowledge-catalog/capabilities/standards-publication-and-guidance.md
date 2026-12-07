@@ -16,11 +16,12 @@ sources:
   - mgmt:catalog/contract/standards-to-product-engineering-approved-standards
   - tech:catalog/capability/standards-proposal-drafting
   - pt:catalog/contract/architecture-and-framework-selection
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
 ---
 
 # Standards publication and guidance
 
-Publishes approved standards to teams with help to meet them, and keeps unapproved proposals clearly marked as advice (graph description). It approves nothing, and it never presents a proposal as a standard.
+Publishes guidance to meet approved standards, naming the testable checks, and keeps unapproved proposals clearly marked as advice. The graph description says it "publishes approved standards to teams with help to meet them"; it was decided that Standards publishes the approved text and this capability publishes the guidance (steward survey, Architecture & Standards 5). It approves nothing, and it never presents a proposal as a standard.
 
 ## Where it sits
 
@@ -33,7 +34,7 @@ The graph relates the capability to the Product Team's **Product Development** d
 
 Written as a cross-domain contract with this entry: [`technical-standards-to-product-engineering-technical-standards`](../contracts/technical-standards-to-product-engineering-technical-standards.md).
 
-**The boundary with Standards' own publication is not stated.** Standards (Management Team) publishes every approved standard "in one stable, versioned form" to the Product Teams on its own row ("approved standards"; `mgmt:catalog/contract/standards-publication-and-versioning`, guarantee 1). `tech:journey/technical-standard-proposal`, stage 6, records the gap: "Two publication capabilities ... the boundary between them is not stated" (`mgmt.undecided.standards-publication-boundary-with-technical-team`). Until it is decided, this entry holds only what is not in doubt: the help to meet an approved standard, and the marking of proposals as advice. Whether this capability also publishes the approved text is Open (Open questions 1).
+**The boundary with Standards' own publication is decided.** Standards (Management Team) publishes every approved standard "in one stable, versioned form" to the Product Teams on its own row ("approved standards"; `mgmt:catalog/contract/standards-publication-and-versioning`, guarantee 1). It was decided that Standards publishes the approved text; the Technical side publishes guidance naming the testable checks, and marks advice for a proposal Standards returns as "returned" with the reason (steward survey, Architecture & Standards 5). This capability does not publish the approved text.
 
 ## Roles
 

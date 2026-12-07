@@ -2,8 +2,11 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/operating-budget-planning
-# sources: mgmt:rag/organizational-operating-model; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026); mgmt:catalog/specification/common-operating-budget-planning
+# sources: mgmt:rag/organizational-operating-model; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026); mgmt:catalog/specification/common-operating-budget-planning; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
 # Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
+# Decided 7 December 2026 (steward survey, Finance 5 to 9 and 11): draft from the forecast, then Business Support's advice and
+#          limit guidance on the draft, then the team's consensus; the agreed budget goes to the books; extra funding is a
+#          separate request to Product portfolio management; an item above a limit may be planned, the Management Team decides it.
 # Not specified because undecided: what the team does after a result of "does not fit"; what "the existing budget" covers
 #          when the budget later changes; how a planned hire is costed;
 #          fit with corporate personnel and budget procedures (not defined).

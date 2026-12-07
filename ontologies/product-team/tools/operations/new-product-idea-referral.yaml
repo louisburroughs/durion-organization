@@ -92,8 +92,8 @@ operations:
       - fact: "The new product idea, for intake as a candidate new product proposal"
         to: "pt:role/venture-proposer"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "pt.declined.new-product-idea-referral-not-accepted"
       - "pt.declined.idea-within-existing-product-scope"
@@ -108,9 +108,9 @@ operations:
       required: true
       approver_role: "pt:role/innovation-liaison"
       moment: before_effect
-      what_is_approved: "That the innovation is passed on as a new product idea, before anything reaches New product & ontology proposals."
-    open: true
-    open_note: "Contract open questions 2 and 7: whether the Venture proposer may decline to take the idea up, and whether the team agrees a referral by consensus."
+      what_is_approved: "That the innovation is passed on as a new product idea, before anything reaches New product & ontology proposals. The Innovation liaison decides alone (Product Evolution 1)."
+    open: false
+    open_note: "Settled: the Innovation liaison refers alone (Product Evolution 1); the referral ends at take-up or a reasoned decline by the Venture proposer (Product Evolution 7)."
 
   - id: "pt:operation/new-product-idea-referral/read-new-product-idea-referral"
     purpose: "Read the referral of an innovation as a new product idea and whether it has been approved."
@@ -149,6 +149,6 @@ events: []
 
 open_questions:
   - "No event is written: the idea passes inside the Product Evolution domain (context map, 'new product ideas'), where the model is shared."
-  - "No operation records the Venture proposer taking a referred idea up or declining it: whether that step exists is open (contract open question 2)."
+  - "No operation yet records the Venture proposer taking a referred idea up or declining it with reasons, which ends the referral (Product Evolution 7): its error code is not yet in errors.md, and the step may sit with New product & ontology proposals' own capabilities."
   - "No operation passes an innovation found to be within the existing scope to Product roadmap & improvement: no row carries it (contract open question 5)."
   - "The personal-data flags assume a referral names no person; this is a proposal and has not been reviewed by Data Management & Security."

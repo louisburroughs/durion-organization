@@ -113,8 +113,10 @@ Edges within `tech:journey/mandatory-change-method-supply` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/feature-implementation` | requires | `pt:capability/mandatory-change-planning` | Precondition 4: a mandatory change is built only once it is the team's approved planned work (its guarantee 1); same stage 6 |
-| `tech:capability/mandatory-change-tooling` | precedes | `pt:capability/feature-implementation` | Stage 4 before stage 6. Mere order: whether the team must use the tooling is undecided |
-| `tech:capability/cross-team-migration-method` | precedes | `pt:capability/feature-implementation` | Stage 5 (publication of the method) before stage 6. Mere order: whether the method binds is undecided |
+| `tech:capability/mandatory-change-tooling` | precedes | `pt:capability/feature-implementation` | Stage 4 before stage 6. Mere order: the tooling is an optional input (Product Development 3) |
+| `tech:capability/cross-team-migration-method` | precedes | `pt:capability/feature-implementation` | Stage 5 (publication of the method) before stage 6. Mere order: the method is an optional input (Product Development 3) |
+
+Not yet in the graph (Product Development 7): `pt:capability/feature-implementation` requires `pt:capability/automated-testing` for passing a change to DevOps (precondition 5), replacing the order that has Automated testing require Feature implementation only.
 
 Not reported: an edge with `tech:capability/technology-transfer-support` or `tech:capability/adoption-support` (stage 7, support to teams applying the method). The row "Product engineering | technology transfer support | Two-way" exists, but no source says what passes on it for a mandatory change.
 
@@ -128,9 +130,9 @@ Not reported: an edge with `tech:capability/technology-transfer-support` or `tec
 
 ## Open questions
 
-Question 1 is for the steward; the rest are parked.
+Question 1 was for the steward; the rest are parked.
 
-1. Whether a team must follow the Technical Team's method and use its tooling for a mandatory change, or only make the change by the fixed date. Would change what stage 6 requires of this capability and add a precondition.
+1. Settled on 7 December 2026 (Product Development 3): the Technical Team's method and tooling are optional inputs; the team must make the change by the fixed date, and only Management-approved standards bind. Needs agreement from `tech-delivery-practices-tooling` and `tech-architecture-standards`.
 2. How the method and the tooling reach Product engineering: no row carries the method into a Product Team; the tooling row lands in DevOps.
 3. How far a change has come reaches Project management by no recorded link (the planned-work row runs one way; its contract, open question 1).
 4. What follows when the team will miss the fixed date.

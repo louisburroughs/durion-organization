@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
 ---
 
 # Risk insight sharing: capability contract
@@ -34,7 +35,7 @@ Promises a domain or team that reported risk that it receives the insight from t
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Risk insight | The part of the enterprise risk picture that concerns the recipient | The reporting domain or team. Open: no context-map row carries it, and the receiving role is not recorded (entry, open questions 1 and 4) | no |
+| Risk insight | The part of the enterprise risk picture that concerns the recipient | Every domain and team that reported, Product Teams included, over the agreed context-map rows ("risk insight back": Organizational well-being, Product portfolio management, Capital planning, Product Teams, Business Support Team, Technical Team; steward survey Risk & Compliance 6). Open: the rows still missing (for example to Procurement and Accounting & financial reporting) and the receiving role (entry, open questions 1 and 4) | no |
 | Insight awaiting review | What was shared and not yet reviewed | Enterprise risk officer | no |
 
 ## Preconditions

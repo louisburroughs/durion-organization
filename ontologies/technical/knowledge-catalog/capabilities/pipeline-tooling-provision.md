@@ -54,7 +54,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, with **determinis
 
 ## Ends when
 
-*Proposed* boundary, drawn from the candidate journeys and not from a decision: a release of the tooling and its practice has been approved by a person and is available for Product Teams to take into the pipelines they run themselves. Validation beyond the originating team (stage 4), packaging and documentation (stage 5) and recording a recommendation (stage 6) are other capabilities. Whether a release is made available before or only after those stages is not decided (Open questions 1).
+A release of the tooling and its practice, with a Semantic Versioning version number, has been approved by a Pipeline tooling engineer other than its builder and is available, directly from this subdomain on the row "pipeline tooling, CI checks", for Product Teams to take into the pipelines they run themselves (decision, Delivery Practices & Tooling 4). It does not wait for validation beyond the originating team or for packaging. Recording a recommendation (stage 6) is another capability.
 
 ## Exceptions
 
@@ -65,15 +65,15 @@ Settled by a domain or context map, or a catalog rule:
 - **Binds no team.** Adoption is driven by demonstrated value; only standards approved by the Management Team's Standards subdomain bind (Technical domain map, purpose, "Demonstrate, don't police"; context map, open host service "Tooling the teams run themselves"). The graph's mode reason says every Product Team's pipeline "inherits" a release; that is read here as the reason for approval, not as an obligation (Open questions 4).
 - **A release is not a recommendation.** Recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)).
 
+- **Released directly, versioned and approved by a second person.** This subdomain releases directly on the row "pipeline tooling, CI checks", with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder; no validation or packaging stage is a gate (decision, Delivery Practices & Tooling 4).
+
 Following from the candidate mode (not a decision):
 
 - Tooling drafted with AI help is available to no team until a person has approved it; a declined draft is available to no team.
 
 Not settled; each is an open question:
 
-- The release and versioning practice for pipeline tooling, and whether a release waits for validation and packaging (Open questions 1).
-- How a stated need or an experiment's result reaches this subdomain, and how a built release reaches validation, packaging and the register (Open questions 2).
-- Which role approves a release (Open questions 3).
+- How a stated need or an experiment's result reaches this subdomain, and how a release reaches the register (Open questions 2).
 - Whether a check that tests an approved standard may be made mandatory in Product Team pipelines (Open questions 4).
 
 ## Rules it depends on
@@ -85,7 +85,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `tech:journey/pipeline-tooling-development` (*Developing and releasing pipeline tooling*), stage 3, "Building of the tooling and its practice". The specification and contract are written for this journey.
+- `tech:journey/pipeline-tooling-development` (*Developing and releasing pipeline tooling*), stage 3, "Building of the tooling and its practice"; the release sits in this stage (decision, Delivery Practices & Tooling 4). The specification and contract are written for this journey.
 - Also, in the graphs: `tech:journey/pipeline-tooling-adoption` (stage 2, "Demonstration of the tooling on the team's case"), `tech:journey/pipeline-automation-request` (stage 3, "Hosting in pipeline tooling"), `tech:journey/contract-compatibility-check-lifecycle` (stage 3, "Integration of the check into pipeline tooling"), `tech:journey/delivery-tooling-fault-response` (stage 4, "Release of the corrected tooling"), `pt:journey/delivery-pipeline-lifecycle` (stage 1, "Adoption of pipeline tooling") and `mgmt:journey/technical-standard-approval` (stage 6, "Help to meet the standard and automated checks").
 
 ## Specification

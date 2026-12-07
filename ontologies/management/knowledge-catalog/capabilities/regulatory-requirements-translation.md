@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/capability/obligations-register-publication
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:catalog/capability/standards-publication-and-versioning
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
 ---
 
 # Regulatory requirements translation
@@ -37,7 +38,7 @@ Candidates from the graph; none is agreed.
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft a working standard from published requirements; a role holder must confirm each draft, because errors bind teams and carry compliance risk.
 
-So the work has two parts: a draft is made from the regulatory requirement (a working standard, or a finding that existing standards already meet it), and the draft has effect only when the accountable role has approved it.
+So the work has two parts: a draft is made from the regulatory requirement (a working standard, or a finding that existing standards already meet it), and the draft has effect only when it is approved. Like every standard, a working standard is decided in Standards by Management Team consensus with the CTO's agreement, and Standards records the decision with its reasons (decisions-steward-survey.md, Shared Operations 1).
 
 ## Starts when
 
@@ -58,13 +59,13 @@ Settled by the sources:
 
 - A draft is not approved, or is declined at approval: it is not passed to publication and binds no team ("Only approved standards bind teams"; graph mode, candidate).
 - A requirement that Compliance has not published or handed over is not translated as a regulatory requirement: obligations sit in Compliance and are published once (policy, point 1; graph description, "published in Compliance").
+- The CTO does not agree with a draft: it is not approved (Shared Operations 1).
 
 Not settled; each is an open question:
 
 - The requirement reaches Standards before the obligation is published in versioned form (`mgmt:journey/obligation-adoption`, stages 4 and 5).
 - The requirement depends on a US state or a Canadian province; the places involved are not listed.
 - A privacy, legal or marketing requirement reaches Standards from Business Support; no context-map row carries it.
-- The CTO's technical judgement and the Standards steward's approval differ.
 - An obligation changes and an approved working standard already rests on its earlier version.
 
 ## Rules it depends on

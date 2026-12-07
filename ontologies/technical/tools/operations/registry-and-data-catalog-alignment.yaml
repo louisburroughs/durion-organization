@@ -55,6 +55,11 @@ operations:
         personal_data: false
         required: open
         note: "Not recorded (contract open question 2)."
+      - fact: "That a data asset was retired"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: conditional
+        note: "Triggers a comparison (Knowledge Engineering 5). Carried on the row data catalog, stewardship, which has no cross-domain contract (contract open question 5)."
     outputs:
       - fact: "The comparison"
         to: "tech:role/semantic-registry-curator"
@@ -62,14 +67,17 @@ operations:
       - fact: "A listed difference"
         to: "bss:role/data-steward"
         personal_data: false
+      - fact: "A listed difference"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        note: "The model's governing team is told (Knowledge Engineering 5); the governing team is usually a Product Team's Domain modeling & context mapping."
     preconditions: [1, 2, 3]
-    guarantees: [1, 4, 5, 6]
+    guarantees: [1, 4, 5, 6, 7]
     errors:
       - "tech.not-found.registered-model-not-found"
       - "bss.not-found.data-asset-not-in-catalog"
       - "tech.undecided.registry-knowledge-format-not-defined"
       - "bss.undecided.data-catalog-format"
-      - "tech.undecided.registry-catalog-difference-resolution"
     permission: "tech:permission/registry-and-data-catalog-alignment/check-registry-and-catalog-entries"
     callers:
       roles:
@@ -90,7 +98,8 @@ operations:
       before it has any effect.
     when_not_to_use: >-
       Never for a difference on the data catalog's side or one needing a model's meaning changed: those
-      are listed, not proposed. Never where it is undecided which side changes.
+      are listed, not proposed, and the governing team is told. It never changes either side
+      automatically: every proposal waits for the curator (Knowledge Engineering 5).
     inputs:
       - fact: "The comparison"
         from: "tech:subdomain/shared-semantic-model-registry"
@@ -108,7 +117,6 @@ operations:
     guarantees: [2, 4, 5, 6]
     errors:
       - "tech.not-found.registered-model-not-found"
-      - "tech.undecided.registry-catalog-difference-resolution"
       - "tech.undecided.registry-knowledge-format-not-defined"
       - "tech.declined.outside-registry-and-data-catalog-alignment"
     permission: "tech:permission/registry-and-data-catalog-alignment/propose-registry-alignment"
@@ -123,7 +131,7 @@ operations:
       moment: before_effect
       what_is_approved: "The proposed change to the registry entry, before the entry is changed."
     open: true
-    open_note: "Which side changes on a disagreement is not decided (contract open question 1)."
+    open_note: "The registry's knowledge format is not recorded (contract open question 2). Which side changes is settled: neither automatically (Knowledge Engineering 5)."
 
   - id: "tech:operation/registry-and-data-catalog-alignment/approve-registry-alignment"
     purpose: "Approve a proposed alignment, so that the registry entry is aligned and the approval recorded with it."

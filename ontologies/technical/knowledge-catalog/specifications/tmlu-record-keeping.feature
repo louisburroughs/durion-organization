@@ -19,14 +19,15 @@ Feature: TMLU record keeping
   retention schedule and any legal hold on them.
 
   Scenario: An agreed TMLU is held in the team's own TMLU records
-    Given the Technical Team has agreed a member's TMLU
+    Given the member and the affected colleagues have agreed a member's TMLU
     When the TMLU is recorded
     Then it is held in the Technical Team's own TMLU records as the member's current TMLU
+    And no whole-team consensus was needed for it
     And Business Support holds no TMLU record
 
   Scenario: Nothing is recorded as a member's TMLU before the team has agreed it
     Given a member and the team have negotiated the member's commitments
-    And the team has not agreed the TMLU
+    And the member and the affected colleagues have not agreed the TMLU
     When the negotiated commitments are to be recorded as the member's TMLU
     Then nothing is recorded as the member's TMLU
     And the member's current TMLU, if there is one, stands
@@ -46,3 +47,18 @@ Feature: TMLU record keeping
     Given the period the retention schedule sets for a TMLU record has not passed
     When disposal of the record is asked for
     Then the record is kept
+
+  Scenario: A first TMLU is recorded before the TMLU procedures are in force
+    Given no TMLU procedures are in force
+    And the member and the affected colleagues have agreed the member's first TMLU
+    When the TMLU is recorded
+    Then it is held in the team's own TMLU records as the member's current TMLU
+    And it stands until it is reviewed against the procedures at its next review
+
+  Scenario: Custody of the original passes to Governance only when a termination case opens
+    Given a member has a current TMLU in the Technical Team's own TMLU records
+    When Governance asks for the original and no termination case has opened
+    Then nothing passes to Governance
+    But when a termination case concerning the member opens
+    Then custody of the original passes to Governance
+    And the team keeps a copy
