@@ -6,11 +6,12 @@
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode reason and role edges of the capability),
 #          ontologies/technical/domain-models/journey-map.md (member-advancement stage 5; tmlu-review-cycle
-#          trigger, outcome and stages 1 to 4), tech:catalog/contract/tmlu-record-keeping (guarantee 2)
+#          trigger, outcome and stages 1 to 4), tech:catalog/contract/tmlu-record-keeping (guarantee 2),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 9, Team Management 12)
 # Not specified because undecided: where a revised TMLU is negotiated, agreed and recorded after an advancement;
 # who decides an advancement; whether the review may itself revise a TMLU; whether the review waits for the pay
-# and reward decision; who takes part in the review conversation; what follows when the member disagrees or
-# commitments are not met; the review interval; what an AI agent may read.
+# and reward decision; who takes part in the review conversation; what follows when the member disagrees;
+# the review interval; what an AI agent may read.
 # See Open questions in capabilities/tmlu-review.md.
 Feature: TMLU review
   Reviewing each member's TMLU against what was agreed and revising it when responsibilities change.
@@ -43,3 +44,22 @@ Feature: TMLU review
     When another capability needs to know about the review
     Then it learns only that the review was held and which result it had
     And it receives neither the content of the TMLU nor what was said in the review
+
+  Scenario: A review after a raised shortfall takes evidence of delivered work from Project management
+    Given a member or the team has raised a shortfall in the member's TMLU commitments
+    When the member's TMLU is reviewed
+    Then the review takes evidence of the member's delivered work from Project management
+    And the evidence is not the result of the review
+
+  Scenario: Evidence later found wrong reopens the review
+    Given a review has used evidence of the member's delivered work
+    When the recorded status behind that evidence proves wrong
+    Then the review is reopened
+    And the member is told
+
+  Scenario: A TMLU agreed before the TMLU procedures were in force is reviewed against them at its next review
+    Given the member's TMLU was agreed before the TMLU procedures were in force
+    And the procedures are now in force
+    When the member's TMLU next falls due for review
+    Then it is reviewed against the TMLU procedures
+    And the TMLU stood until then as agreed

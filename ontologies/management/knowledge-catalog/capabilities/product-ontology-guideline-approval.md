@@ -15,6 +15,8 @@ sources:
   - mgmt:catalog/capability/standards-publication-and-versioning
   - mgmt:catalog/capability/organization-ontology-stewardship
   - tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
 ---
 
 # Product-ontology guideline approval

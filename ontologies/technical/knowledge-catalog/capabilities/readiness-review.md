@@ -47,12 +47,13 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 ## Starts when
 
 - Mentoring evidence suggests a member meets the criteria for the next level (`tech:journey/member-advancement`, trigger and stage 1), or the member has shown the growth set out in the development plan, "with evidence that can feed a readiness review" (`tech:journey/mentoring-and-skill-growth`, outcome).
-- In `tech:journey/transfer-to-product-team` it is stage 1, "Readiness review for transfer"; the journey's trigger is the review's finding. Who may ask for a review is not recorded (Open questions 4).
+- The transfer journeys start at the review's finding (Talent Development 3): the review comes before them, not as their stage 1. The graph still shows it as stage 1 of `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`. Who may ask for a review is not recorded (Open questions 4).
 - A ready member has stayed unselected for a long time and the member's path is reviewed with the member and the mentor (`tech:journey/unselected-ready-member`, stages 2 and 3).
+- An earlier finding has lapsed: a lapsed finding needs a new review (Talent Development 3).
 
 ## Ends when
 
-The Capability assessor has judged the member ready, or not ready, to advance or to transfer against the published criteria. A member found ready to transfer can be made available for selection ([Transfer candidate availability](transfer-candidate-availability.md), precondition 1).
+The Capability assessor, with the Mentor's input, has judged the member ready, or not ready, to advance or to transfer against the published criteria. A member found ready to transfer can be made available for selection ([Transfer candidate availability](transfer-candidate-availability.md), precondition 1), and the transfer journeys start at that finding. A finding of ready stands for a set period and then lapses (Talent Development 3); the length of the period is not recorded.
 
 What follows a finding of not ready is outside this capability; `tech:journey/candidate-request-from-receiving-team`, stage 5, has "Plans for members who were close but not ready".
 
@@ -63,11 +64,13 @@ Settled by a recorded decision or a catalog rule:
 - **Being found ready decides nothing.** "Being ready, and being made available for selection, is not a transfer and does not decide one" ([policy](../policies/transfer-needs-selection-by-the-receiving-team.md), point 2). The member remains a member of the Technical Team.
 - **No finding without the Capability assessor's judgement.** Evidence assembled by an AI agent or a member is not a finding (graph mode reason; candidate).
 - **Readiness is judged against the published criteria and nothing else** (graph description). Where no criteria are published, no finding is given.
+- **A finding lapses.** A finding stands for a set period; once it has lapsed the member is no longer a ready member on it, and a new review is needed (Technical steward survey, Talent Development 3).
+- **A finding stays in the Technical Team.** It is kept in the Technical Team's own record and is not reported to the Management Team; only an advancement or transfer outcome is reported, by name (Talent Development 5).
 
 Not settled; each is an open question:
 
 - The member disagrees with the finding (Open questions 5).
-- Whether a finding lapses, or is reviewed again, when a ready member stays unselected (Open questions 6).
+- How long a finding stands before it lapses (Open questions 6).
 - The member leaves, or is selected, before the review ends.
 
 ## Rules it depends on

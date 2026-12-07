@@ -29,7 +29,13 @@ operations:
       - fact: "Notice of the claim to Enterprise risk"
         from: "mgmt:subdomain/disputes-claims"
         personal_data: false
-        required: always
+        required: conditional
+        note: "For a claim. For a loss, the notice of a loss is used instead."
+      - fact: "Notice of a loss that may be insured"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "From any incident or team (steward survey Risk & Compliance 3); no context-map row from the other teams yet."
       - fact: "The coverage in force"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false

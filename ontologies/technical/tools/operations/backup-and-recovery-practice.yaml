@@ -161,7 +161,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted practice and its tooling are offered to every Product Team."
     open: true
-    open_note: "Which rows carry the practice to SRE and DevOps, and what is checked before acceptance, are open (contract open questions 3 and 6)."
+    open_note: "What is checked before acceptance is open (contract open question 6). The practice reaches SRE and DevOps on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
 
   - id: "tech:operation/backup-and-recovery-practice/decline-backup-recovery-practice"
     purpose: "Decline a drafted backup and recovery practice, so that no team is offered it."
@@ -217,7 +217,7 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: always
-        note: "An input fact, not a request to approve. Also asked from DevOps and from within the Technical Team; the route is open (contract open question 3)."
+        note: "An input fact, not a request to approve. Also asked from DevOps and from within the Technical Team, on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
     outputs:
       - fact: "An offered backup and recovery practice"
         to: "pt:subdomain/sre"
@@ -236,11 +236,11 @@ operations:
         - "pt:role/delivery-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Which context-map row carries the practice to SRE and DevOps is open (contract open question 3)."
+    open: false
+    open_note: ""
 
 open_questions:
-  - "No event is emitted: no cross-domain contract is recorded as carrying backup and recovery practice to SRE or DevOps (contract open question 3)."
+  - "No event is emitted yet: the cross-domain contract for the row 'reliability and observability practices & tooling' defines no event (decision, Delivery Practices & Tooling 1)."
   - "No operation takes in the approved requirements or check definitions by event: no row carries them to this subdomain (contract open question 4)."
   - "No operation withdraws a superseded practice (contract open question 7)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."

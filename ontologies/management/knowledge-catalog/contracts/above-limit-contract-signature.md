@@ -102,9 +102,8 @@ Edges inside `mgmt:journey/product-sale-or-spin-off`.
 | Product sale and spin-off (`mgmt:capability/product-sale-and-spin-off`) | requires | Above-limit contract signature | The closing is recorded only when the transaction contracts are signed by someone who may bind the company (that contract's precondition 5) |
 | Contract drafting (`bss:capability/contract-drafting`) | precedes | Above-limit contract signature | The transaction contracts are drafted in stage 3 and signed in stage 4. Not `requires`: in other journeys the contract reaches signature from a Product Team or by Business Support's signature routing |
 | Above-limit contract signature | precedes | Product handover (`pt:capability/product-handover`) | Signature is stage 4 and the transfer of the product stage 5; no source makes the hand-over a precondition's product |
-| Above-limit contract signature | precedes | Corporate communications (`mgmt:capability/corporate-communications`) | Signature is stage 4 and the announcement stage 7. Whether a sale may be announced before signature is not recorded |
-
-No edge to Board reporting (`mgmt:capability/board-reporting`), which shares stage 4: whether the board's approval comes before signature is open (open question 2).
+| Above-limit contract signature | precedes | Corporate communications (`mgmt:capability/corporate-communications`) | Signature is stage 4 and the announcement stage 7. Nothing is announced before signature (Strategy & Governance 9); whether this should be `requires` is reported in the survey knock-on notes |
+| Above-limit contract signature | requires | Board reporting (`mgmt:capability/board-reporting`) | Precondition 5: the board's resolution comes before a transaction is signed (Strategy & Governance 9) |
 
 ## Links
 
@@ -117,7 +116,7 @@ No edge to Board reporting (`mgmt:capability/board-reporting`), which shares sta
 ## Open questions
 
 1. The two context-map rows that bring a contract to Governance have no cross-domain contract. The row from Business Support exposes Contract support's prepared contract, so its contract falls to the side that owns what is exposed; the Product Team row mixes limits, contracts and escalated deadlocks in one row. Needs agreement from `bss-legal` and `pt-go-to-market`.
-2. Whether the board approves a product's sale before signature, and the order of board reporting and signature in stage 4 (entry, open question 3).
+2. Settled on 7 December 2026 (Strategy & Governance 9): the board's resolution, and any required vote, certified, come before signature. Which votes Delaware (US) law or the corporate documents require is evidence still to gather.
 3. Who signs which contract (entry, open question 2); the limits' values (entry, open question 1); what the review tests (entry, open question 4).
 4. No context-map row carries the signed transaction contracts from Governance to Product portfolio management; both sit in Strategy & Governance, which shares one model, so none is needed between them. The signed contract's way back to a Product Team rides the two-way Governance row.
 5. Guarantee 6 has no scenario; guarantee 3 rests on a candidate mode.

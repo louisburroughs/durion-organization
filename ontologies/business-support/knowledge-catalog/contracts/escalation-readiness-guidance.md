@@ -92,11 +92,10 @@ No edge to the teams' own `consensus-decision-making` capabilities (stage 3) is 
 
 ## Open questions
 
-1. The escalation procedure and the criteria for persistent deadlock are "To define" (operating model); no escalation path is published (entry, open question 1).
-2. No context-map row carries the guidance to a Product Team, the Technical Team, the Management Team or Business Support's own Team Management (entry, open question 3).
-3. Where the guidance learns which steps were taken, and whether a fact about an engagement of some members may be shown to the whole team before an escalation (entry, open question 2).
+1. The escalation procedure and the criteria for persistent deadlock are "To define" (operating model); the route for every matter is decided (entry, open question 1).
+2. The context-map rows that carry the service through Service request intake to a Product Team, the Technical Team, the Management Team and Business Support's own Team Management are decided (steward survey, Coaching & Advice 4) but not yet in the maps (entry, open question 3).
+3. Closed (steward survey, Coaching & Advice 2): the team's own account is the source; no engagement fact is shown to the team before an escalation.
 4. Whether guidance may reach a team before a person has seen it, and what is kept of a check (entry, open question 4).
 5. What the Consensus facilitator does when a team wants a person (entry, open question 5).
 6. The other journeys that use this capability are not covered where they differ (entry, open question 6).
-7. Whether the capability is kept (entry, open question 7).
-8. Guarantee 7 has no scenario.
+7. Closed (steward survey, Coaching & Advice 1): the capability is kept.

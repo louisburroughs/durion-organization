@@ -83,10 +83,10 @@ Only edges to capabilities of `bss:journey/contract-template-upkeep`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/legal-obligation-tracking` | precedes | `bss:capability/outside-counsel-engagement` | Stage 1 (collection of changes) before stage 2 (specialist drafting where needed) |
-| `bss:capability/legal-obligation-tracking` | precedes | `bss:capability/contract-template-maintenance` | Stage 1 before stage 3; the context-map row "regulatory terms" carries what the templates must hold (guarantee 6). Not `requires`: a review falling due or negotiation experience also starts a revision |
-| `bss:capability/legal-obligation-tracking` | precedes | `bss:capability/privacy-requirements-publication` | Stage 1 before stage 3; the row "legal requirements" (guarantee 5). Not `requires`: which capability hands the legal requirements over is open in the privacy contract |
+| `bss:capability/legal-obligation-tracking` | precedes | `bss:capability/contract-template-maintenance` | Stage 1 before stage 3; the context-map row "regulatory terms" (guarantee 6). Legal 4 makes a template carrying regulatory terms `require` this capability's assessment; the graph cannot scope an edge to those templates (survey knock-on notes) |
+| `bss:capability/legal-obligation-tracking` | precedes | `bss:capability/privacy-requirements-publication` | Stage 1 before stage 3. After Legal 14 Privacy & data protection reads the register, so the edge runs through `mgmt:capability/obligations-register-publication`; the change is listed in the survey knock-on notes |
 
-No edge is reported to `mgmt:capability/obligations-register-publication` or `bss:capability/contract-negotiation-support`: the three share stage 1, the exchange with Compliance is two-way, and no source gives an order.
+After Legal 14 this capability `triggers` `mgmt:capability/obligations-register-publication` (an approved change goes to Compliance, which updates the register); the edge is listed in the survey knock-on notes. No edge is reported to `bss:capability/contract-negotiation-support`.
 
 ## Links
 
@@ -98,9 +98,9 @@ No edge is reported to `mgmt:capability/obligations-register-publication` or `bs
 
 ## Open questions
 
-1. What the view is beside the obligations register, and which is the source when they differ (entry, open questions 1 and 7). Guarantee 4 holds either way; nothing else is assumed.
+1. *Closed by Legal 14:* there is no view beside the register; the register is the single source. How this capability relates to `mgmt:capability/obligations-register-publication`, which also "identifies" obligations, stays open (entry, open question 7).
 2. No context-map row carries a changed obligation to Security policy & risk, Marketing methods & training, Records management & retention (for the retention schedule) or the Management Team's Standards, though journeys use this capability for each (entry, open question 4). Reported, not invented.
 3. How a change in the law comes to be known (entry, open question 2); precondition 1 says only that one exists.
 4. Which US states and Canadian provinces the view must cover (entry, open question 3).
-5. Whether obligations arising from signed contracts belong in the view (entry, open question 5).
+5. Whether obligations arising from signed contracts are passed to Compliance for the register (entry, open question 5).
 6. What the Regulatory advisor's approval covers, what happens when the service cannot deliver, and whether any time limit applies.

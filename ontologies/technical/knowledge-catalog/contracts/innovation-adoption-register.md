@@ -16,6 +16,7 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2)
 ---
 
 # Innovation adoption reporting: capability contract
@@ -29,6 +30,7 @@ Promises Reusable frameworks & components, which keeps the one register, that ea
 | A recommended packaged innovation | That the Technical Team recommends a packaged innovation, and which one | Packaging & dissemination itself (Innovation packaging; Adoption documentation). Open: what makes it recommended and which role decides (entry, open question 2); whether ontology quality and validation tooling from Ontology quality & validation tooling counts (entry, open question 1) | no | always, to report a recommendation |
 | An adoption | That a team has adopted a recommended packaged innovation, and which team | Open: the graph names Product engineering's "confirmation of what was adopted"; in this journey the team's record sits in Shared asset dependency tracking. No context-map row carries either back (entry, open question 4) | no | always, to report an adoption |
 | The register's standing for an item | Whether the register shows the item as recommended | Reusable frameworks & components (`tech:catalog/contract/recommendation-and-adoption-register`, output "The register entry") | no | to report an adoption |
+| The origin team | Which Product Team the packaged innovation started in | Technology research & experiments (Product Team innovation intake, output "The received innovation"; same domain) | no | when the innovation started in a Product Team |
 
 ## Outputs
 

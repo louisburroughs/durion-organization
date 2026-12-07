@@ -18,11 +18,13 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
 ---
 
 # Cost allocation: capability contract
 
-Promises whoever in Financial Advisory builds on allocated costs that shared and direct costs are assigned to every product by the same agreed cost allocation method, and promises the Management Team that applying the method changes nothing in the books and decides nothing. Written for `mgmt:journey/yearly-pay-rate-adjustment`, stage 2; the capability's other journeys were not examined (capability entry, "Used by").
+Promises whoever in Financial Advisory builds on allocated costs that shared and direct costs in the books for a closed period are assigned to every product by the same cost allocation method (until one is agreed, by a stated interim method, labelled provisional), and promises the Management Team that applying the method changes nothing in the books and decides nothing. Written for `mgmt:journey/yearly-pay-rate-adjustment`, stage 2; by the decision of 7 December 2026 (steward survey, Financial Advisory 1) that use ends, because a planned pay adjustment is costed in Pricing, budgeting & expense advisory, not here. The capability's other journeys were not examined (capability entry, "Used by").
 
 ## Inputs
 

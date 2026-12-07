@@ -53,8 +53,8 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Ontology quality & validation tooling | Make releases of the tooling available; say what each check tests | Run the tooling on a team's ontology in production; hold a copy of a team's ontology; approve, stop or require a team's change or correction; decide what a finding or a flag means; take a team's results without an agreed route (open question 1) |
-| Catalog stewardship & change control | Take a release or not; run it on its own ontology, in its own pipeline or catalog work; decide what to correct, and when, in its own change control | Nothing on this link binds the team; whether a check becomes required is a matter for the standards path, not this link |
+| Ontology quality & validation tooling | Make releases of the tooling available; say what each check tests | Run the tooling on a team's ontology in production; hold a copy of a team's ontology; approve, stop or require a team's change or correction; decide what a finding or a flag means; take a team's results the team has not chosen to share |
+| Catalog stewardship & change control | Take a release or not; run it on its own ontology, in its own pipeline or catalog work; decide what to correct, and when, in its own change control; set whether a failed check or a stale entry blocks its own pipeline (Knowledge Engineering 2); share its results and method experience, or not | Nothing on this link binds the team; a failed check or a stale entry is a non-conformance only where an approved standard requires the check (Knowledge Engineering 2) |
 
 ## Shared meaning
 
@@ -74,15 +74,15 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 | A team asks for a release, or what it tests, and none has been made available | `tech.not-ready.consistency-checks-not-published` | Waits for, or asks for, a release |
 | A release of the consistency checks is to be made available before it has been validated on more than one ontology | `tech.not-ready.consistency-checks-not-validated` | Nothing is made available; nothing changes for the team |
 | The Technical Team is asked through this link to correct, approve, stop or require anything, or to show a rule as right | `tech.declined.outside-ontology-consistency-checking` | Decides in its own change control; uses the rule correctness review method for whether a rule is right |
-| A team's results are to come back to the Technical Team through this link | `tech.undecided.consistency-results-sharing-not-defined` | Keeps its results; raises the open question |
+| A team's consistency results are to come back to the Technical Team through this link and the team has not chosen to share them | `tech.declined.outside-ontology-consistency-checking` | Keeps its results; shares them if it chooses |
 | A team asks which coverage tooling is offered and none has been | `tech.not-found.ontology-validation-tooling-not-offered` | Waits for, or asks for, a version |
 | A coverage tooling version is to be offered before it has been validated on more than one ontology | `tech.not-ready.coverage-tooling-not-validated` | Nothing is offered; nothing changes for the team |
 | The Technical Team is asked through this link to change the team's ontology, approve or hold its release, or require it to run the coverage tooling | `tech.declined.outside-ontology-coverage-measurement` | Decides in its own change control |
-| A team's coverage results are to come back to the Technical Team | `tech.undecided.coverage-results-sharing-not-defined` | Keeps its results; raises the open question |
+| A team's coverage results are to come back to the Technical Team and the team has not chosen to share them | `tech.declined.outside-ontology-coverage-measurement` | Keeps its results; shares them if it chooses |
 | It is needed whether coverage means the domain covered or the artefacts complete | `tech.undecided.coverage-meaning-not-agreed` | Either side stops and raises the open question |
 | A freshness tooling version is to be offered before it has been validated on more than one ontology | `tech.not-ready.freshness-tooling-not-validated` | Nothing is offered; nothing changes for the team |
 | The Technical Team is asked through this link to change or retire the team's entries, set a review date, approve or hold its release, or require it to run the freshness tooling | `tech.declined.outside-ontology-freshness-measurement` | Acts on its own stale entries and sets its own review dates in its own change control |
-| A team's freshness results are to come back to the Technical Team | `tech.undecided.freshness-results-sharing-not-defined` | Keeps its results; raises the open question |
+| A team's freshness results are to come back to the Technical Team and the team has not chosen to share them | `tech.declined.outside-ontology-freshness-measurement` | Keeps its results; shares them if it chooses |
 
 ## Links
 

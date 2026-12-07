@@ -95,7 +95,7 @@ No edge to Member departure handover: its open commitments reach this capability
 - Capability entry: [`../capabilities/commitment-matching.md`](../capabilities/commitment-matching.md)
 - Specification: [`../specifications/commitment-matching.feature`](../specifications/commitment-matching.feature)
 - Rules: none in a catalog.
-- Decisions: none in "Decisions from review" bears on matching itself; the domain map's Team Management rows.
+- Decisions: the domain map's Team Management rows; steward survey decisions, Team Management 3 (the member's confirmation is the only approval) and 5 (matching waits for the new allocation; unmatched work goes back to allocation).
 - Capability contracts it follows or feeds: [`team-work-planning.md`](team-work-planning.md), [`responsibility-allocation.md`](responsibility-allocation.md), [`member-departure-handover.md`](member-departure-handover.md), [`progress-tracking.md`](progress-tracking.md)
 - The same capability in other teams: [Commitment matching](../../../technical/knowledge-catalog/contracts/commitment-matching.md) (Technical Team).
 - Cross-domain contracts it relies on: none. Everything it takes in and hands on inside the Team Management domain may share a model. The notice of leave from Payroll & benefits (`mgmt:journey/leave-request`, stage 3) has no context-map row, so no cross-domain contract was written.
@@ -103,8 +103,8 @@ No edge to Member departure handover: its open commitments reach this capability
 ## Open questions
 
 1. Where members' commitments are read from while a TMLU for Management Team members is not ratified (entry, open question 1).
-2. Who approves a match besides the member: the approver is *Proposed* (entry, open question 2).
-3. What follows for unmatched work (entry, open question 3).
+2. *Settled (steward survey decision, Team Management 3):* nobody besides the member approves a match.
+3. *Settled (steward survey decision, Team Management 5):* unmatched work goes back to Responsibility allocation, then to Membership & hiring.
 4. Whether matching comes before or after the plan is approved (entry, open question 4).
 5. What overcommitted means (entry, open question 5).
 6. A member who declines a match (entry, open question 6).

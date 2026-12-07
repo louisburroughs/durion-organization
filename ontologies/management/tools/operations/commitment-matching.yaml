@@ -25,12 +25,13 @@ operations:
     purpose: "Propose which planned work goes to which member, from the plan and the allocation of responsibilities, and report work no member's commitments cover."
     kind: command
     when_to_use: >-
-      Use it when work is planned or replanned: after a member departs or is absent, after responsibilities are
-      reallocated, at the start of a planning period, or when a member is on leave.
-      The proposal binds no member until the member confirms and the match is approved.
+      Use it when work is planned or replanned: after a member departs or is absent and the new allocation is
+      recorded, after responsibilities are reallocated, at the start of a planning period, or when a member is on leave.
+      The proposal binds no member until the member confirms it.
     when_not_to_use: >-
       Never use it to allocate or reallocate a responsibility, or to read a member's TMLU.
-      It decides nothing about unmatched work beyond reporting it.
+      After a departure, do not use it before Responsibility allocation has recorded the new allocation.
+      Unmatched work goes back to Responsibility allocation; it is not allocated here.
     inputs:
       - fact: "The drafted, revised or current plan of the team's work, including open commitments to replan"
         from: "mgmt:subdomain/project-management"

@@ -16,11 +16,13 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 15)
 ---
 
 # Workforce planning: capability contract
 
-Promises the Management Team a workforce plan for the company as a whole, stated in numbers and kinds of roles, that fits the funding envelopes, is put forward only once the accountable role has approved it and is carried into the role frameworks, the hiring procedures and collective measures only once the team has agreed it. Promises every team that the plan decides none of its hiring.
+Promises the Management Team a workforce plan for the company as a whole, stated in numbers and kinds of roles and drawn from the portfolio's team capacity needs, that stands only once the team has agreed it by consensus, is cut where it does not fit (the gap going to Capital planning), and is carried into the role frameworks, the hiring procedures and collective measures only once agreed. Promises every team that the plan informs it and binds none (steward survey Human Resources 15).
 
 ## Inputs
 

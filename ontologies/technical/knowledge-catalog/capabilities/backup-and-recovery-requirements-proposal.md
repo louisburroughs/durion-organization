@@ -16,11 +16,12 @@ sources:
   - bss:catalog/policy/security-policies-published-once-for-every-team
   - mgmt:catalog/capability/corporate-continuity-planning
   - tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
 ---
 
 # Backup and recovery requirements proposal
 
-Drafts and proposes for approval the backup and recovery requirements every product must meet, in a form each Product Team can test against (graph description). A proposal decides nothing: the Management Team's Standards subdomain approves or returns it, and each Product Team meets what is approved.
+Proposes for approval the backup and recovery requirements every product must meet, in a form each Product Team can test against (graph description, which also says "drafts"). It was decided that a specialist subdomain drafts backup and recovery proposals, that Technical standards submits them, and that Standards decides them in its one approval capability (steward survey, Architecture & Standards 4); this capability is the Technical standards step that submits. Which specialist subdomain drafts is not named (Open questions 3). A proposal decides nothing: the Management Team's Standards subdomain approves or returns it, and each Product Team meets what is approved.
 
 ## Where it sits
 
@@ -52,7 +53,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 ## Ends when
 
-Proposed backup and recovery requirements, approved by the Standards proposer, have been submitted to Standards; or the Standards proposer has declined the draft and nothing is submitted. The decision is made in Standards (`mgmt:capability/backup-and-recovery-requirements-approval`).
+Proposed backup and recovery requirements, approved by the Standards proposer, have been submitted to Standards; or the Standards proposer has declined the draft and nothing is submitted. The decision is made in Standards' one approval capability (steward survey, Architecture & Standards 4; the graph still names `mgmt:capability/backup-and-recovery-requirements-approval`, see Open questions 6).
 
 ## Exceptions
 
@@ -63,6 +64,7 @@ Settled by a recorded decision, a domain or context map, or a catalog rule:
 - **Not the corporate continuity plan.** Product requirements are not set in the corporate plan, and this capability sets or changes nothing in that plan, which sits in Enterprise risk (same policy, points 1 and 2).
 - **A person owns each proposal.** Nothing reaches Standards before the Standards proposer approves it (graph mode reason; candidate).
 - **Security and privacy policies are taken as given** ([`bss:catalog/policy/security-policies-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md)).
+- **One path to Standards.** A specialist subdomain drafts; Technical standards submits; Standards decides in its one approval capability. Backup and recovery requirements reach Standards by no other route (steward survey, Architecture & Standards 4).
 
 Not settled; each is an open question:
 

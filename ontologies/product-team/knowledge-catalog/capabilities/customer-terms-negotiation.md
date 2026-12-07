@@ -12,6 +12,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - bss:catalog/contract/contract-negotiation-support
   - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
 ---
 
 # Customer terms negotiation
@@ -49,11 +50,11 @@ Settled by a recorded rule or decision:
 - Agreed terms bind nobody until the contract is signed, under delegated authority within the limits or by the Management Team above them ([contract signature rule](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md)).
 - The decision on every term stays with the team; Business Support's position on a term is support, never a decision ([Contract negotiation support contract](../../../business-support/knowledge-catalog/contracts/contract-negotiation-support.md), guarantee 3).
 - No customer credit is agreed: customers pay subscription fees by card on file or prepayment, and neither customer credit nor what happens on non-payment is a case-by-case decision (Product Team domain map, Decisions from review, "Who decides customer credit and what happens on non-payment?").
+- Negotiation may go on while the prospect's trade-screening match is pending; the result is a condition of signing and of activation, not of agreeing terms. A blocked result closes the opportunity, and the negotiation with it (steward survey, Go-to-Market 2).
 
 Not settled; each is an open question:
 
 - A discount or non-standard term: whether it counts against the team pricing limit is not defined, and the limits have no values (journey gap, *Winning a customer*, stage 3).
-- Whether terms may be agreed before trade screening has cleared the prospect.
 - The customer withdraws, or the two sides do not agree.
 
 ## Rules it depends on
@@ -79,7 +80,7 @@ Not settled; each is an open question:
 
 1. Whether a negotiated discount or a non-standard term counts against the team pricing limit, and what the Account executive may agree without the team's consensus. The limits have no values (domain map, open question 1).
 2. The order of negotiation and drafting: the Product Team journey negotiates (stage 3) before the draft (stage 4); the Business Support journey drafts (stage 4) before negotiation (stage 5).
-3. Whether a trade-screening result is a condition of agreeing terms. The graph says the referral happens "before terms are agreed"; no rule says terms cannot be agreed without it.
+3. Settled (steward survey, Go-to-Market 2): a trade-screening result is not a condition of agreeing terms; it is a condition of signing and of activation, and a blocked result closes the opportunity.
 4. Which terms are "commercial" (the team's to agree) and which are legal terms on which Business Support's position is needed; whether the team may agree a term against a position it was given.
 5. No context-map row carries a negotiation-support request to Contract support or a position back (the row names "contract drafts for deals" only), and none carries a renewal or expansion from Customer success & accounts to Sales & customer contracts.
 6. What law governs the making of a contract with a customer and the terms a subscription contract must or may not carry (US federal and the customers' states, which are not listed; then Canada) is not in the RAG. No rule is stated here.

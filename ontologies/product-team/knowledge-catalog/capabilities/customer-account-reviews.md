@@ -43,12 +43,12 @@ Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Re
 ## Starts when
 
 - *Customer account review cycle* (`pt:journey/customer-account-review`), stage 2, "Review meeting with the customer": an account review falls due or is requested (journey trigger), once account health and usage have been prepared (stage 1). How often a review falls due is not recorded.
-- *Recovering an at-risk account* (`pt:journey/at-risk-account-recovery`), stage 2, "Diagnosis of the cause with the customer": account health signals show a customer at risk (journey trigger; stage 1, Account health monitoring and Customer analysis).
+- *Recovering an at-risk account* (`pt:journey/at-risk-account-recovery`), stage 2, "Diagnosis of the cause with the customer": account health signals show a customer at risk (journey trigger; stage 1, Account health monitoring and Customer analysis), or a risk is seen in a customer account review, which counts as an at-risk flag (Decisions from review, steward survey, Customer Experience 4).
 
 ## Ends when
 
 - In a review: the review has been held with the customer by the Customer success partner, its outcome is recorded, follow-up actions are agreed with the customer and recorded (*Customer account review cycle*, stage 3), and the signals it produced are passed to Customer feedback & discovery (stage 4; context map, "renewal & expansion signals").
-- In a diagnosis: the cause of the risk, as diagnosed with the customer, is recorded, so that recovery actions (stage 3) and the passing of the cause as a customer signal (stage 5) can draw on it. Whether this capability also agrees the recovery actions is not recorded (journey gap at stage 3).
+- In a diagnosis: the cause of the risk, as diagnosed with the customer, is recorded, and the recovery actions are agreed with the customer and recorded as follow-ups of the review (*Recovering an at-risk account*, stage 3; steward survey, Customer Experience 3). The next review checks their result (stage 4). A declined review, or a risk the team accepts, is recorded here with its reasons and the team is told.
 
 ## Exceptions
 

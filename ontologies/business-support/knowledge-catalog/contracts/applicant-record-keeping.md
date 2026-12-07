@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/applicant-record-keeping
 graph_nodes: [bss:capability/applicant-record-keeping]
-sources: [bss:catalog/capability/applicant-record-keeping, bss:catalog/specification/applicant-record-keeping, bss:catalog/policy/access-follows-access-policy, bss:catalog/contract/non-hire-record-disposal, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+sources: [bss:catalog/capability/applicant-record-keeping, bss:catalog/specification/applicant-record-keeping, bss:catalog/policy/access-follows-access-policy, bss:catalog/contract/non-hire-record-disposal, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)]
 ---
 
 # Applicant record keeping: capability contract
@@ -47,6 +47,7 @@ Promises that, for each role a team asks to have screened, there is a record of 
 4. The requesting team sees the record for its own role and not that of another team's role (scenario "The requesting team sees the record for its own role only").
 5. When the hiring has ended, the records of candidates who were not hired are kept under the retention schedule; this capability disposes of nothing (scenario "Records of candidates not hired pass to retention and disposal").
 6. A record under a legal hold is still kept and can be produced (scenario "A record under a legal hold stays available").
+7. Candidate screening support is the record's holder during screening and carries out Records management & retention's rules on it; the record is not moved to a restricted repository held by Records management & retention (scenario "Candidate screening support holds the record and carries out the retention rules"; steward survey People Enablement 2).
 
 ## Error behaviour
 
@@ -64,7 +65,7 @@ Promises that, for each role a team asks to have screened, there is a record of 
 
 No rule entry of People Enablement's own (entry, "Rules it depends on"):
 
-- The retention schedule and legal holds reach everything Durion holds; whoever holds the record carries out the rule (domain map, Records management & retention; Decisions from review): guarantees 5 and 6. Not yet a catalog entry; owned in Data Management & Security.
+- The retention schedule and legal holds reach everything Durion holds; whoever holds the record carries out the rule (domain map, Records management & retention; Decisions from review): guarantees 5, 6 and 7. Not yet a catalog entry; owned in Data Management & Security. Candidate screening support is the holder of applicant records (steward survey People Enablement 2).
 - `bss:catalog/policy/access-follows-access-policy`: guarantee 4 and the access errors (the access policy's content is not written).
 
 ## Related capabilities

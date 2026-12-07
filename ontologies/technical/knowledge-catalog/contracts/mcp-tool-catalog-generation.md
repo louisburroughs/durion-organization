@@ -94,6 +94,7 @@ Promises every Product Team that uses it that a released generator version turns
 - Product ontology guidelines, rule 8 and guide 5, "Generate the human and machine interfaces" and "Keep the MCP catalog in sync" (Established): guarantees 1, 2 and 5. No catalog entry.
 - Technical domain map, purpose and scope decision "Production operations": guarantee 4. No catalog entry.
 - Guarantee 3 rests on the graph's candidate mode and its reason; no rule in a catalog states it.
+- Guarantees 6, 7 and 8 rest on the Technical Team's steward-survey decisions (AI & Agent Engineering 3, 8 and 1); no catalog policy states them yet.
 
 ## Related capabilities
 
@@ -116,8 +117,8 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 
 ## Open questions
 
-1. What a generator does with an operation that has no `permissions.yaml` entry (entry, open question 1).
-2. Whether the permission mapping is checked against Business Support's security policy before release; precondition 4 is open (entry, open question 2).
-3. Who releases a generator version (entry, open question 3).
+1. Decided: an operation lacking documentation or a `permissions.yaml` entry is left out and reported without stopping delivery (decisions-steward-survey, AI & Agent Engineering 4).
+2. Decided: release waits on a test of the permission mapping against an approved standard (decisions-steward-survey, AI & Agent Engineering 3). Open: no such standard is approved yet (entry, open question 2).
+3. Decided: the owning capability approves build and release, and released versions are entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). Open: the rows for the register entry and the referral (entry, open question 3).
 4. How the team's exposure decision reaches the generator (entry, open question 4).
 5. No context-map row from Tools-development sandboxes to MCP tool generation; the third input is partly open.

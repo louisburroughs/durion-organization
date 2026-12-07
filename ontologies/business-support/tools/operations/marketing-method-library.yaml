@@ -213,10 +213,11 @@ operations:
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed marks and the
       evidence behind them. A method marked to revise stays published as last approved
-      until a revised release is approved.
+      until a revised release is approved; a method marked to retire stays readable, marked
+      retired, for a notice period.
     when_not_to_use: >-
-      An AI agent never calls it. It approves marks only; it does not retire a method and
-      does not update the service catalog, which no context-map row connects to this review.
+      An AI agent never calls it. It approves marks only; it does not update the service
+      catalog itself, which receives the marks.
     inputs:
       - fact: "Proposed review outcome"
         from: "bss:subdomain/marketing-methods-training"
@@ -228,10 +229,10 @@ operations:
         to: "bss:subdomain/marketing-methods-training"
         personal_data: false
       - fact: "Approved review outcome"
-        to: "open"
+        to: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 6]
     errors:
       - "bss.declined.marketing-method-review-not-accepted"
       - "bss.undecided.method-review-service-catalog-handover"
@@ -245,12 +246,14 @@ operations:
       required: true
       approver_role: "bss:role/marketing-methods-steward"
       moment: before_effect
-      what_is_approved: "The marks to keep or to revise for each published marketing method at the scheduled review."
+      what_is_approved: "The marks to keep, to revise or to retire for each published marketing method at the scheduled review."
     open: true
-    open_note: "The second output is the reflection of the review in the service catalog (journey stage 4); no context-map row carries it (contract open question 3)."
+    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), but no context-map row carries them yet (contract open question 2), so no event is written."
 
 open_questions:
-  - "No operation retires a published method: no capability covers versioning, deprecation notice or retirement, and who decides it is not agreed (contract open question 1)."
+  - "Retirement is marked at review (Marketing & Analytics Enablement 4); no operation ends a retired method's readability, because the notice period is not recorded (contract open question 1)."
+  - "No operation tells teams that a method carries a superseded constraint (Marketing & Analytics Enablement 3): the route of the notice is not recorded (contract open question 6)."
+  - "No operation refers a legal question raised in method help to Regulatory & compliance advisory (Marketing & Analytics Enablement 15); no context-map row carries the referral (contract open question 7)."
   - "The rows 'marketing methods, training', Out to the team, for Product Teams and for the Management Team have no cross-domain contract, so no event is written."
   - "The usage and satisfaction evidence from Service usage & demand reporting and the review outcome to the service catalog cross to Service Management with no context-map row (contract open question 3)."
   - "No operation answers a team's question on applying a method: where that help stops is not defined (entry; gap in bss:journey/method-application-help, stage 2)."
