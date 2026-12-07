@@ -7,12 +7,12 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/marketing-method-library
 graph_nodes: [bss:capability/marketing-method-library]
-sources: [bss:catalog/capability/marketing-method-library, bss:catalog/specification/marketing-method-library, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, bss:catalog/policy/privacy-requirements-published-once-for-every-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
+sources: [bss:catalog/capability/marketing-method-library, bss:catalog/specification/marketing-method-library, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, bss:catalog/policy/privacy-requirements-published-once-for-every-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)]
 ---
 
 # Marketing method library: capability contract
 
-Promises Product Teams and the Management Team that the shared marketing methods are published once, each approved before it is published, reviewed at the library's scheduled review, and free to use for their own marketing. It sits in Marketing methods & training. Business Support runs no team's marketing and no corporate communications.
+Promises Product Teams and the Management Team that the shared marketing methods are published once, each checked and approved before it is published, reviewed at the library's scheduled review (keep, revise or retire), and free to use for their own marketing. It sits in Marketing methods & training. Business Support runs no team's marketing and no corporate communications.
 
 ## Inputs
 

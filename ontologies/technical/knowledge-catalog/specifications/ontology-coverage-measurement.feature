@@ -8,9 +8,10 @@
 #          Releasing ontology quality and validation tooling, stages 2 to 4), graph mode and mode reason (candidate)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9)
 # Not covered, because undecided: what coverage means (domain covered, or artefacts complete) and what it is
 # measured against; what "without losing its ontology" is measured against after a transfer; the limits of the
-# AI comparison; whether a Product Team's results are shared back; what follows an estimate found wrong at review.
+# AI comparison; what follows an estimate found wrong at review.
 # See Open questions in capabilities/ontology-coverage-measurement.md.
 Feature: Ontology coverage measurement
 
@@ -45,3 +46,9 @@ Feature: Ontology coverage measurement
     When it is offered to Product Teams
     Then each Product Team may run it on its own ontology by its own choice
     And the offer is not an approval gate on any team
+
+  Scenario: Results reach the Technical Team only when the team shares them
+    Given a Product Team has a coverage measurement of its own ontology
+    When the team has not chosen to share it
+    Then nothing of the measurement reaches the Technical Team
+    And the team may share it on "ontology validation tooling" when it chooses

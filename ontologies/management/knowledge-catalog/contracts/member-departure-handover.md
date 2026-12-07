@@ -105,10 +105,10 @@ None is reported. The journey places this capability at stage 6, after the leave
 
 ## Open questions
 
-1. Whether the handover or Responsibility allocation decides who takes a responsibility (entry, open question 1).
-2. The hand-overs with no context-map row: the notice of a departure other than a resignation, the notice of a long absence, and anything about access and shared secrets (entry, open question 2).
-3. What the handover does about access or a shared secret only the member holds, and whether it comes before or after access is removed (entry, open questions 3 and 4).
-4. A member who cannot hand over in person (entry, open question 7).
+1. *Settled (steward survey decision, Team Management 5):* Responsibility allocation decides; guarantee 7.
+2. The hand-overs with no context-map row: the notice of a departure other than a resignation, the notice of a long absence, and the report of access nobody else holds to Workplace technology & support (entry, open question 2). No cross-domain contract was written for them.
+3. What the handover does about a shared secret the member can still hand over, and whether it comes before or after access is removed (entry, open questions 3 and 4).
+4. *Settled (steward survey decision, Team Management 5):* guarantee 8.
 5. What makes an absence long, and the return from it (entry, open questions 5 and 9).
 6. Who confirms the handover: the responsibilities steward is the candidate owner; whether the members who take the responsibilities on confirm too is not recorded.
 7. Where a member's open commitments are read from while a TMLU for Management Team members is not ratified (entry, open question 8).

@@ -66,6 +66,8 @@ Promises the affected team, and the Product Team's SRE in particular, that a sec
 4. An incident that crosses teams or cannot wait for consensus is referred to the Management Team; Security operations & incident response does not declare or lead the emergency ("An incident that crosses teams or cannot wait for consensus is not led here"; `bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`). The referral itself sits in Security incident escalation.
 5. Compromised access is revoked only in Identity & access management, under the access policy; no break-glass access is granted from here (entry, Exceptions; `bss:catalog/policy/access-follows-access-policy`, `bss:catalog/policy/emergency-access-not-held-in-identity-access-management`). *Proposed* shape; no scenario covers it.
 6. The team's course with its vendor (remedy, claim, replacement or exit) stays the team's; this capability chooses none ("The team's course with its vendor stays the team's"; `bss:catalog/policy/procurement-advice-is-advisory`).
+7. An alert, a customer report or an exploited vulnerability starts triage; incident response starts only once triage confirms. A customer report reaches triage through the team's SRE in working hours and straight through Out-of-hours security response otherwise (the three scenarios on triage and customer reports; Data Management & Security 5).
+8. Once triage confirms an incident involving an AI agent already stopped by its owning team's halt control, Identity & access management is asked to suspend the agent's identity, and the owning team restores the agent only once the Security incident responder agrees; corporate agents are treated the same ("An AI agent involved in a confirmed incident is suspended after its team has halted it"; Data Management & Security 3).
 
 ## Error behaviour
 
@@ -95,6 +97,7 @@ Edges to capabilities of this journey only.
 | Security incident response | triggers | Breach notification (`bss:capability/breach-notification`) | Context-map row "Security operations & incident response | Privacy & data protection | breach notification triggers | A breach may trigger notification duties"; graph edge "destination of breach notification triggers". Both at stage 2 |
 | Service request intake (`bss:capability/service-request-intake`) | precedes | Security incident response | Stage 1 comes before stage 2. Mere order: no precondition here rests on intake, and no row carries the report on from it (open question 1) |
 | Security incident response | precedes | Contract obligation advice (`bss:capability/contract-obligation-advice`) | Stage 2 before stage 3. Mere order; stage 2 applies only when the failure is a security or data incident |
+| Security incident response | triggers | Identity lifecycle management (`bss:capability/identity-lifecycle-management`) | Guarantee 8: triage's confirmation of an incident involving an AI agent starts the suspension of its identity (Data Management & Security 3) |
 
 ## Links
 
@@ -108,7 +111,7 @@ Edges to capabilities of this journey only.
 
 1. How the report taken at Service request intake reaches Security operations & incident response (entry, open question 1).
 2. How the vendor's account of its incident arrives (entry, open question 2).
-3. How an event is classified as a security incident and rated for severity (entry, open question 3).
+3. How an event is classified as a security incident and rated for severity (entry, open question 3). That triage confirms before response starts is decided (Data Management & Security 5).
 4. The escalation criteria (entry, open question 4).
 5. How outside incident responders are engaged (entry, open question 5).
 6. What the incident record holds, who may read it, how long it is kept, and whether it names people (entry, open question 8).

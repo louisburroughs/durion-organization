@@ -43,18 +43,22 @@ operations:
         from: "pt:subdomain/product-succession-continuity"
         personal_data: false
         required: conditional
-        note: "Only when the sharing is the harvest at a retirement. Open: what it changes (contract open question 6)."
+        note: "Only when the sharing is the harvest at a retirement, which comes before records are disposed of and the product is switched off (Product Evolution 10)."
+      - fact: "The reusable knowledge"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: conditional
+        note: "At a retirement: the product's ontology and lessons, gathered by Innovation capture (Product Evolution 10)."
     outputs:
       - fact: "The drafted write-up, awaiting the Innovation liaison's decision"
         to: "pt:role/innovation-liaison"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 5]
     errors:
       - "pt.not-found.innovation-not-found"
       - "pt.undecided.innovation-sharing-prior-steps"
       - "pt.undecided.innovation-write-up-content-undefined"
-      - "pt.undecided.retirement-harvest-scope-undefined"
     permission: "pt:permission/innovation-sharing/propose-innovation-write-up"
     callers:
       roles:
@@ -67,7 +71,7 @@ operations:
       moment: before_effect
       what_is_approved: "What is shared and that it is worth sharing, before anything reaches the Technical Team."
     open: true
-    open_note: "Contract open questions 1, 2, 3 and 6: whether a trial or the recording of IP comes first, what a write-up must contain, and what the harvest at a retirement covers."
+    open_note: "Contract open questions 1, 2 and 3: whether a trial or the recording of IP comes first and what a write-up must contain. What the harvest covers and when it comes are settled (Product Evolution 10)."
 
   - id: "pt:operation/innovation-sharing/approve-innovation-write-up"
     purpose: "Decide to hand the drafted write-up over, so that the innovation is with the Technical Team; or decline it."
@@ -96,8 +100,14 @@ operations:
       - fact: "A write-up not handed over: that the accountable role declined it"
         to: "pt:subdomain/local-innovation"
         personal_data: false
+      - fact: "The harvested ontology, at a retirement (Product Evolution 10)"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+      - fact: "That the harvest is done"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "pt.not-found.innovation-write-up-not-found"
       - "pt.declined.innovation-sharing-not-accepted"
@@ -115,7 +125,7 @@ operations:
       moment: before_effect
       what_is_approved: "What is shared and that it is worth sharing, before anything reaches the Technical Team."
     open: true
-    open_note: "Contract open questions 4, 5 and 7: whether the team agrees by consensus what is shared, whether the Technical Team may decline, and which Technical subdomain receives it."
+    open_note: "Contract open questions 5 and 7: whether the Technical Team may decline at intake, and which Technical subdomain receives it. Settled: the Innovation liaison approves alone (Product Evolution 1); the outcome and credit come back (Product Evolution 5)."
 
   - id: "pt:operation/innovation-sharing/read-innovation-sharing"
     purpose: "Read the write-up of an innovation and whether it has been approved and handed over."

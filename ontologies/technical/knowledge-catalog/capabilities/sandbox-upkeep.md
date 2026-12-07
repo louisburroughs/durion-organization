@@ -14,6 +14,7 @@ sources:
   - tech:catalog/contract/sandbox-provisioning
   - tech:catalog/contract/non-production-isolation
   - bss:catalog/contract/retention-schedule-management
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
 ---
 
 # Sandbox upkeep
@@ -34,7 +35,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-autonomous, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: non-production environments carry low risk, so AI can update and retire them within set limits; a role reviews afterwards. The limits are not set anywhere (Open questions, 2).
+Candidate. Mode: AI-autonomous, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: non-production environments carry low risk, so AI can update and retire them within set limits; a role reviews afterwards. Where the limits come from is decided: the Technical Team agrees them by consensus, on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite, and a person reviews the unattended work afterwards (steward survey decision, Experimentation & Innovation 1). The limits themselves have not yet been agreed (Open questions, 2).
 
 ## Starts when
 
@@ -54,12 +55,13 @@ Settled by recorded decisions:
 
 - Nothing in production and nothing in a Product Team's product-development sandbox is changed or retired here (scope decision "Production operations"; Decisions from review, "Lab environments"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`). Retiring the Technical Team's sandbox for agent tooling changes no adopting team's product.
 - Records held in a sandbox are within the reach of the retention schedule and legal holds, and the holder carries the rule out (Business Support and Technical domain maps, Decisions from review, "How far do legal holds and the retention schedule reach?"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`). So a record under a legal hold is not disposed of while the hold applies, and a record is not disposed of before the published period for its kind has passed.
+- **Records still to be kept leave a retiring sandbox.** When a sandbox is retired, records still to be kept (under a hold, or within their period) move to a Technical Team record store under Records management & retention's rules, so the sandbox can be retired (steward survey decision, Experimentation & Innovation 1). Which Technical Team subdomain keeps that store is not named (Open questions, 1).
+- **Unattended upkeep stays inside agreed limits.** The limits are agreed by the Technical Team's consensus on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite; a person reviews afterwards (same decision). Until the team has agreed them, nothing is updated or retired with no person present.
 
 Not settled by any recorded decision; each is an open question:
 
 - No period is published for the kinds of record a sandbox holds (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1). Nothing is disposed of on an assumed period.
-- A sandbox to be retired still holds records that must be kept (under a hold, or within their period). Whether the sandbox stays until they may be disposed of, or the records are moved somewhere they are kept, is not recorded (Open questions, 1).
-- The limits within which upkeep may update or retire a sandbox with no person present are not set (Open questions, 2).
+- What the limits within which upkeep may update or retire a sandbox with no person present are: who sets them is decided, the limits are not yet agreed (Open questions, 2).
 - A sandbox is used for more than one piece of tooling or experiment, and only one of them is retired.
 - Which data may be in a sandbox at all: Business Support's security and privacy policies are not stated (`tech:journey/sandbox-lifecycle`, stage 4, gap).
 

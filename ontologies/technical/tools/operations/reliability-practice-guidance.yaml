@@ -108,7 +108,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted practice is offered to every Product Team."
     open: true
-    open_note: "Which context-map row carries reliability practices to SRE, and what is checked before acceptance, are open (contract open questions 2 and 5)."
+    open_note: "What is checked before acceptance is open (contract open question 5). The practice reaches SRE and DevOps on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
 
   - id: "tech:operation/reliability-practice-guidance/decline-reliability-practice"
     purpose: "Decline a drafted reliability practice, so that no team is offered it."
@@ -171,7 +171,7 @@ operations:
         to: "pt:subdomain/sre"
         personal_data: false
     preconditions: [3]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6]
     errors:
       - "tech.not-found.no-reliability-practice-offered"
       - "tech.declined.reliability-targets-and-runbooks-are-the-product-teams"
@@ -184,12 +184,12 @@ operations:
         - "pt:role/delivery-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Which route carries reliability practices to SRE is open (contract open question 2)."
+    open: false
+    open_note: ""
 
 open_questions:
-  - "No event is emitted: no cross-domain contract is recorded as carrying reliability practices to SRE (contract open question 2)."
-  - "No operation takes in a lesson from a team's post-incident review: no context-map row carries it (contract open question 3)."
+  - "No event is emitted yet: the cross-domain contract for the row 'reliability and observability practices & tooling' defines no event (decision, Delivery Practices & Tooling 1)."
+  - "A lesson from a team's post-incident review reaches propose-reliability-practice through Incident practice guidance (decision, Delivery Practices & Tooling 3)."
   - "No operation hands a practice to Adoption documentation: no context-map row carries it (contract open question 6)."
   - "No operation withdraws a superseded practice (contract open question 7)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."

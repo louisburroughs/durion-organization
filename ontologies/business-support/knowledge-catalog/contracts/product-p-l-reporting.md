@@ -117,6 +117,6 @@ Parked:
 3. The reporting standards have no content (entry, open question 3). Needs agreement from `bss-marketing-analytics-enablement`.
 4. The report definitions are not recorded (entry, open question 4).
 5. Whether the team books and actuals show one person's pay; if so the first input is personal data (entry, open question 5). Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`.
-6. Whether the view reaches a team directly or only through Product results explanation, and in which Product Team subdomain it arrives (entry, open questions 7 and 8). The cross-domain contract for the row "team P&L explained, profit participation" is not written in this run: this journey does not use that hand-over.
+6. *Decided 7 December 2026 (Financial Advisory 3):* the view reaches a team in the message "team P&L explained", sent by Product results explanation and landing in Team budget & P&L. The cross-domain contract for that row still ends in Profit participation allocation and is to be changed.
 7. No cross-domain contract exists for "team books & actuals"; needs writing by `mgmt-finance-investor-relations`.
 8. Teams without a product (entry, open question 6); retention of the view (open question 9); the candidate mode and role names (open question 10).

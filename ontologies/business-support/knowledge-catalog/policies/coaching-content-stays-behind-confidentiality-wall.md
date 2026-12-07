@@ -38,10 +38,12 @@ It is Durion's choice about what Coaching & Advice shares, recorded in a domain 
 ## Related rules
 
 - [`tmlu-facilitation-holds-no-tmlu-record.md`](tmlu-facilitation-holds-no-tmlu-record.md): the same wall, for TMLU facilitation.
+- [`people-risk-reported-in-aggregate-only.md`](../../../management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md) (Management Team, draft): binds anonymised pattern sharing (steward survey, Coaching & Advice 11).
+- The one rule in Business Support's security and privacy policies on what may be shown or shared from a team's work (customer, personal and confidential material withheld or redacted): decided (steward survey, Coaching & Advice 11), not yet written as a catalog entry.
 
 ## Open questions
 
-1. What an "agreed outcome" is, who agrees that it may cross, and to whom it may cross. The context map names it and does not define it.
-2. The wall is drawn towards Product Teams and the Management Team. Whether it reads the same towards the Technical Team, and inside the Business Support Team when it is itself coached, is not stated.
+1. Closed (steward survey, Coaching & Advice 2): no "agreed outcome" crosses the wall; the people coached may tell their team themselves.
+2. The wall is drawn towards Product Teams and the Management Team. Whether it reads the same towards the Technical Team is not stated. Inside the Business Support Team, team coaching, TMLU facilitation and mediation of its own disagreements are given by a Coaching & Advice member who is not party to the matter (steward survey, Coaching & Advice 6; domain map, Decisions from review, 7 December 2026); the wall holds for them as for any team.
 3. Whether any law limits the wall, for example a duty to report or to disclose in a dispute (US: federal law and the states where people work, which are not listed; Canada: federal and provincial). No source is in the RAG.
 4. What AI may be given of what is said in coaching. The graph's candidate modes have AI helping to prepare sessions and materials; no source says what it may read.

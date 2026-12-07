@@ -51,10 +51,12 @@ Promises the Product Team, Enterprise risk and whoever relies on Durion's record
 | The disposal of trail entries | That entries past their published period, with no hold, have been disposed of | SRE | Open: kinds of entry, not content |
 | Evidence of disposal | That disposal took place, of which entries, when | Records management & retention. Open (open question 5) | no |
 | The report of the agent's risk | The risk the team's own AI agent carries | Enterprise risk (Management Team), through [`sre-to-enterprise-risk-risk-from-own-ai-agents`](sre-to-enterprise-risk-risk-from-own-ai-agents.md) | no |
+| Agent activity | What the agent did, for security watch | Security monitoring, Business Support Team (Product Development other 18). Open: how it reaches Security monitoring is Business Support's to decide; no context-map row yet | Open (open question 7) |
 
 ## Preconditions
 
-1. Before a restriction or a restoration takes effect: the Site reliability engineer has approved it (scenario "A restriction of the agent takes effect only once the Site reliability engineer has approved it"; graph candidate mode). For a restoration after a halt, who agrees is open (open question 1).
+1. Before a restriction or a restoration takes effect: the Site reliability engineer has approved it (scenario "A restriction of the agent takes effect only once the Site reliability engineer has approved it"; graph candidate mode). For a restoration after a halt, which role besides the Site reliability engineer agrees is open (open question 1).
+5. Before a halted agent returns to full service: the rule it acted on has been corrected and the corrected tools have been released; until then it may run restricted, on the Site reliability engineer's approval (scenarios "A halted agent returns to full service only once its rule is corrected and the tools are released" and "A corrected agent returns to full service"; Product Development 5 and other 17).
 2. Before a disposal: the retention schedule publishes a period for AI agent logs and it has passed (scenario "Trail entries are disposed of only once their published period has passed and no hold covers them"; made true by `bss:capability/retention-schedule-management`). Not yet true.
 3. Before a disposal: no legal hold covers the entries (same scenario; made true by the check in `bss:capability/legal-hold-handling`).
 4. Before a disposal or a report takes effect: the Site reliability engineer has approved it (scenarios "Trail entries are disposed of ..." and "The team reports its own agent's risk to Enterprise risk"; graph candidate mode).
@@ -68,8 +70,9 @@ Promises the Product Team, Enterprise risk and whoever relies on Durion's record
 5. No entry is disposed of on an assumed period; the need for a period is raised with Records management & retention (`bss:catalog/contract/records-disposal`, guarantee 4; no scenario of its own).
 6. The team's own report of its agent's risk goes to Enterprise risk on the Site reliability engineer's approval; the Technical Team's watch on model providers does not replace it (scenario "The team reports its own agent's risk to Enterprise risk"; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, point 3).
 7. It corrects no catalog rule, watches no model provider, sets no retention period and places or lifts no legal hold (capability entry, Exceptions; no scenario).
+8. A halted agent never returns to full service before its rule is corrected and the corrected tools are released; meanwhile it runs restricted or stays halted (scenarios "A halted agent returns to full service only once its rule is corrected and the tools are released" and "A corrected agent returns to full service"; Product Development 5).
 
-It promises nothing about when the agent halts automatically, who agrees a return to service, or what a risk report contains (open questions 1, 2 and 6).
+It promises nothing about when the agent halts automatically, which role besides the Site reliability engineer agrees a return to service, or what a risk report contains (open questions 1, 2 and 6).
 
 ## Error behaviour
 
@@ -82,7 +85,8 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | A draft is looked for and none exists | `pt.not-found.agent-control-change-not-found` | Nothing is changed | Have it drafted |
 | The action trail is looked for and holds nothing for the period or action asked about | `pt.not-found.agent-action-trail-not-found` | Nothing is changed | Check the period; if actions are missing from the trail, treat it as a product incident |
 | It must be said which wrong actions halt the agent with no approval | `pt.undecided.agent-automatic-halt-rules` | Open; no halt is defined here | Stop and raise the open question (open question 2) |
-| The agent is to return to service after a halt and it must be said who agrees | `pt.undecided.agent-return-to-service-approver` | The agent stays halted or restricted | Stop and raise the open question (open question 1) |
+| A halted agent is to return to full service before its rule is corrected and the corrected tools are released (precondition 5) | `pt.not-ready.agent-correction-not-released` | The agent stays halted or runs restricted (guarantee 8) | Correct the rule through Catalog stewardship & change control and release the tools |
+| The agent is to return to service after a halt and it must be said which role besides the Site reliability engineer agrees | `pt.undecided.agent-return-to-service-approver` | The agent stays halted or restricted | Stop and raise the open question (open question 1) |
 | The agent's behaviour must be checked against the AI standards and none is written | `pt.undecided.approved-standards-not-written` (existing) | Open | Stop and raise the open question with Standards (open question 3) |
 | The published period has not passed for the entries (precondition 2) | `pt.not-ready.product-records-retention-period-not-passed` | The entries are kept (guarantee 3) | Wait |
 | A legal hold covers the entries (precondition 3) | `pt.declined.product-records-under-legal-hold` | The entries are kept while the hold applies (guarantee 4) | Wait for Records management & retention to lift the hold |

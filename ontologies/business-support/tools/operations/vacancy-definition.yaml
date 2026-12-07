@@ -79,29 +79,30 @@ operations:
       required: true
       approver_role: "bss:role/bss-membership-coordinator"
       moment: before_effect
-      what_is_approved: "The role description, before it is the basis on which the vacancy is asked to be opened."
+      what_is_approved: "That the drafted role description is the one to put to the team; it stands only by the team's consensus (steward survey, Team Management 4)."
     open: true
-    open_note: "Contract open question 5: what a role description holds beyond the published role, and whether the approval is one role's or the team's. Open question 4: the procedures are not defined."
+    open_note: "Contract open question 5: what a role description holds beyond the published role (that the team agrees it by consensus is settled, steward survey, Team Management 4). Open question 4: the procedures are not defined."
 
   - id: "bss:operation/vacancy-definition/approve-role-description"
-    purpose: "Approve a drafted role description so that the vacancy can be asked to be opened on it."
+    purpose: "Record the role description the team agreed by consensus, so that the vacancy can be asked to be opened on it."
     kind: command
     when_to_use: >-
-      Use it when a person holding the approving role has read the drafted role description and agrees that it describes the role the team agreed to fill.
+      Use it once the team has agreed the drafted role description by consensus; the membership coordinator confirms that the record matches what the team agreed.
     when_not_to_use: >-
       Never called by an AI agent.
-      It approves a description of a role, not a person, a hire or a budget, and it does not open the vacancy.
+      Never use it to make a role description stand on the membership coordinator's word alone, without the team's consensus.
+      It records a description of a role, not a person, a hire or a budget, and it does not open the vacancy.
     inputs:
       - fact: "The drafted role description"
         from: "bss:subdomain/membership-hiring"
         personal_data: false
         required: always
         note: ""
-      - fact: "That the drafted role description is approved"
-        from: "bss:role/bss-membership-coordinator"
+      - fact: "That the team has agreed the drafted role description by consensus"
+        from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: whether one role's approval or the team's by consensus."
+        note: "Steward survey, Team Management 4: the role description binds the team, so it is agreed by consensus."
     outputs:
       - fact: "The role the team needs to fill, described for a published role"
         to: "bss:subdomain/membership-hiring"
@@ -122,9 +123,9 @@ operations:
       required: true
       approver_role: "bss:role/bss-membership-coordinator"
       moment: before_effect
-      what_is_approved: "The role description, before it is the basis on which the vacancy is asked to be opened."
-    open: true
-    open_note: "Contract open question 5: whether the approval is the membership coordinator's or the team's by consensus."
+      what_is_approved: "That the record matches the role description the team agreed by consensus (steward survey, Team Management 4)."
+    open: false
+    open_note: "Closed by the steward survey, Team Management 4: the team agrees the role description by consensus, and the membership coordinator confirms the record."
 
   - id: "bss:operation/vacancy-definition/request-vacancy-opening"
     purpose: "Ask for the team's vacancy to be opened under the corporate hiring procedures, on the approved role description."
@@ -229,4 +230,4 @@ open_questions:
   - "The published role, its base pay and the hiring procedures are published by the Management Team; they are named here as input facts."
   - "There is no budget confirmation (decision of 5 December 2026). The result of the team's own budget check stays inside Team Management, where subdomains may share a model; it is an input fact here. The record-budget-confirmation operation of Hiring under corporate procedures was removed."
   - "No operation withdraws or changes a vacancy: no rule covers it (contract open question 7)."
-  - "The graph's mode reason says the team approves the role description; the graph has no role id for the team's members as such, so the approver named is the capability's candidate owner."
+  - "The team agrees the role description by consensus (steward survey, Team Management 4); the graph has no role id for the team's members as such, so approver_role names the capability's candidate owner, who confirms that the record matches."

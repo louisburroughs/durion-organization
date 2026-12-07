@@ -15,6 +15,8 @@ sources:
   - mgmt:catalog/capability/corporate-continuity-planning
   - mgmt:catalog/capability/emergency-declaration-and-coordination
   - pt:catalog/capability/recovery-exercising
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
 ---
 
 # Continuity plan exercising
@@ -103,8 +105,8 @@ Not settled; each is an open question:
 ## Open questions
 
 1. **Corporate review of a declared emergency.** The journey places this capability at stage 7 but records the gap that no capability names a corporate review of a declared emergency. Whether that review sits here (a declared emergency treated as an unplanned exercise) or needs a capability of its own is not decided.
-2. Whether the review waits for the emergency to be closed: closure is undefined (gap, stage 6).
+2. *Decided 7 December 2026 (steward survey Risk & Compliance 1):* Enterprise risk closes the emergency and its binding decisions are reviewed afterwards, so the review follows closure. The Board did not say where the review sits (open question 1); the survey's recommendation to hold it here as an unplanned exercise was not adopted in the decision.
 3. How often the plan is exercised, which scenarios are rehearsed, and who takes part. Nothing is recorded.
 4. No context-map row carries to Enterprise risk the teams' post-incident review findings (Product Team SRE; Business Support Security operations & incident response), a Product Team's recovery results, or Workplace technology & support's and Brand & corporate communications' part in an exercise.
-5. Whether findings name roles only, or also people (personal data). Treated here as roles only; needs a requirement from `bss-data-management-security`.
+5. *Decided 7 December 2026 (steward survey Risk & Compliance 7):* continuity input names responsibilities only, so findings name responsibilities, never a person.
 6. Whether any law, insurer or customer contract requires the plan to be exercised, or at what interval (US federal and the states involved, which are not listed; Canada). No source is in the RAG.

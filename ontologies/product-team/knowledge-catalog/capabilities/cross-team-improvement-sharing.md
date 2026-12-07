@@ -18,6 +18,9 @@ sources:
   - pt:catalog/capability/innovation-sharing
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 13)
 ---
 
 # Cross-team improvement sharing
@@ -62,10 +65,11 @@ Settled by a source:
 - **A lesson brought back changes nothing until the team decides.** "There is no central quality function; adoption is each team's own decision" (walk journey, stage 4 gap); the team's collective decisions are by consensus ([Consensus, never voting](../invariants/consensus-not-voting.md)).
 - **The team's choice binds no other team**, and no other team's choice binds this one: "each has decided for itself what to adopt" (walk journey outcome).
 - **Product and technical innovations do not travel by the walks.** Graph relation to Local innovation; they go to [Innovation sharing](innovation-sharing.md).
+- **Offering to show an agreed change needs no further consensus.** The change was agreed in Team process improvement; offering it at a walk is not a decision that binds the team. A lesson the team adopts at a walk is itself the team's consensus agreement (steward survey, Management 6, 7 December 2026).
+- **Coaching content is not shown.** The coaching confidentiality policy governs this capability: the team's side itself declines any coaching content offered for a walk, as well as Business Support's walk organization ([coaching content stays behind the confidentiality wall](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md); steward survey, Management 13).
 
 Not settled; each is an open question:
 
-- Whether the team decides by consensus which agreed changes it shows, or any agreed change may be shown (open question 1).
 - What may be shown at a walk when the real work touches customer data, personal data or confidential product material (open question 2).
 - Whether taking part in a walk is expected of every team or is the team's choice (open question 3).
 - How often walks happen (stage 1 gap) and what form a "walk" takes for a remote US workforce (stage 2 gap); both sit with Team & individual coaching.
@@ -74,6 +78,7 @@ Not settled; each is an open question:
 
 - [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team catalog): adoption of a lesson.
 - [Retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support catalog): reaches what the team keeps of the walks. No period is set.
+- [Coaching content stays behind the confidentiality wall](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md) (Business Support catalog): the team declines coaching content offered for a walk (steward survey, Management 13).
 - Business Support's security and privacy policies are constraints the team accepts as they are (CLAUDE.md, context-map design rules); which of them governs what may be shown at a walk is not recorded (open question 2).
 
 ## Used by
@@ -95,8 +100,8 @@ What the team shows is a process change, which names no one. Showing "real work"
 
 ## Open questions
 
-1. **Whether the team decides by consensus which agreed changes it shows at a walk**, or any agreed change may be shown by the Work coordinator. The answer changes a specification outcome (whether showing needs a team decision).
-2. What may be shown at a walk when the real work touches customer data, personal data or confidential product material, and which Business Support policy governs it.
+1. Settled; no longer open: **whether the team decides by consensus which agreed changes it shows at a walk.** It does not: offering to show an agreed change needs no consensus of its own (steward survey, Management 6, 7 December 2026).
+2. What may be shown at a walk when the real work touches customer data, personal data or confidential product material, and which Business Support security or privacy policy governs it. Settled for coaching content only: it is never shown (steward survey, Management 13).
 3. Whether taking part in a walk is expected of every team or is the team's choice.
 4. No cross-domain contract exists yet for the context-map row "Kaizen and gemba walks for sharing process improvements between teams" (Two-way, Team & individual coaching and Project management). The walks are organized on Business Support's side, which owns what the row mainly exposes; none was written here.
 5. Where what the team brings back is kept, and for how long.

@@ -13,13 +13,15 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
   - mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
   - mgmt:catalog/capability/standards-publication-and-versioning
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
 ---
 
 # Backup and recovery requirements approval
 
 Reviews and approves the product backup and recovery requirements the Technical Team proposes, as standards each Product Team meets.
 
-It approves or returns a proposal; it does not draft the requirements, publish them, run backups or keep the corporate continuity plan. The requirements are proposed in the Technical Team (`tech:capability/backup-and-recovery-requirements-proposal`); approved requirements are published in Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`); each Product Team meets them in its own product (`pt:capability/backup-and-restore-operation`, `pt:capability/recovery-exercising`); the corporation's own continuity plan sits in Enterprise risk (`mgmt:capability/corporate-continuity-planning`).
+It is a review step: it assesses the proposal and passes the assessment to Technical standards approval (`mgmt:capability/technical-standards-approval`), where every standard, these requirements included, is decided by Management Team consensus with the CTO's agreement and recorded with its reasons (decisions-steward-survey.md, Shared Operations 1). It does not approve or return a proposal itself, draft the requirements, publish them, run backups or keep the corporate continuity plan. The requirements are proposed in the Technical Team (`tech:capability/backup-and-recovery-requirements-proposal`); approved requirements are published in Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`); each Product Team meets them in its own product (`pt:capability/backup-and-restore-operation`, `pt:capability/recovery-exercising`); the corporation's own continuity plan sits in Enterprise risk (`mgmt:capability/corporate-continuity-planning`).
 
 ## Where it sits
 

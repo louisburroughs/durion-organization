@@ -191,7 +191,7 @@ operations:
         to: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
     preconditions: []
-    guarantees: [2]
+    guarantees: [2, 7]
     errors:
       - "mgmt.not-ready.capital-allocation-not-decided"
       - "mgmt.undecided.funding-envelope-recipient-not-agreed"
@@ -201,8 +201,8 @@ operations:
         - "mgmt:role/treasurer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "How an envelope reaches a team or Human Resources is open (contract open question 2)."
+    open: false
+    open_note: "Envelopes reach teams and Financial Advisory only through Product portfolio management (Finance & Investor Relations 1). How Human Resources reads them stays open (contract open question 2) and is not sent from here."
 
 events:
   - id: "mgmt:event/capital-allocation/funding-envelopes-set"
@@ -214,7 +214,7 @@ events:
     operation: "mgmt:operation/capital-allocation/hand-over-funding-envelopes"
 
 open_questions:
-  - "Where approval of the allocation sits is not recorded; record-allocation-decision carries no approval block until it is decided."
+  - "Approval is Management Team consensus, then the board through Board reporting (Finance & Investor Relations 2). No event carries the allocation to Board reporting or the consensus back from Team Management: no context-map row or cross-domain contract exists yet."
   - "The outputs to New investor relations (funding needs), Existing investor relations (use of capital) and the books stay inside Finance & Investor Relations and may share a model; no operation or event is defined for them."
   - "The strategic priorities and the investment cases are consumed as input facts; the investment-case link is owned by Product portfolio management and has no cross-domain contract yet."
   - "No operation changes, releases or transfers an envelope between planning rounds; mgmt.undecided.funding-envelope-change-between-rounds is listed where it can surface."
