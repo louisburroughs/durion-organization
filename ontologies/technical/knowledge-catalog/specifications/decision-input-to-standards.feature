@@ -6,10 +6,11 @@
 #          Decisions from review "Who approves technical standards?"), ontologies/technical/domain-models/context-map.md
 #          (section 1, row "decisions: Decisions inform standards"; section 2), ontologies/technical/knowledge-graph/graph.yaml
 #          (description, mode, mode reason, roles), ontologies/technical/domain-models/journey-map.md (Proposing a new
-#          technical standard, stage 1)
+#          technical standard, stage 1), ontologies/technical/domain-models/decisions-steward-survey.md
+#          (Architecture & Standards 2 and 3)
 # rules: none in a catalog; "Only approved standards bind teams" is recorded in the domain maps only
-# Not covered, because undecided: what makes a decision recurring or significant; whether a Product Team's decision
-# records are read; what the input holds; what follows a review that finds input wrong. See Open questions in
+# Not covered, because undecided: what makes a decision recurring or significant; what the input holds beyond the
+# linked or unlinked mark; what follows a review that finds input wrong. See Open questions in
 # capabilities/decision-input-to-standards.md.
 Feature: Decision input to standards
 
@@ -35,3 +36,16 @@ Feature: Decision input to standards
     Given an architecture decision is not in a decision record
     When it is put forward as input to standards
     Then nothing is passed on to Technical standards as a recorded decision
+
+  Scenario: A decision with no business decision may still go, marked as unlinked
+    Given a recorded architecture decision is marked "no business decision" with a reason
+    And it has been flagged as input to standards
+    When the input is passed on
+    Then Technical standards has it as input
+    And the input marks it as unlinked, with the reason
+
+  Scenario: A Product Team's records are read only when the team shares them
+    Given a Product Team has recorded architecture decisions for its own product
+    When the team has shared those records with the Technical Team
+    Then the shared records may be flagged as input to standards
+    And records the team has not shared are not read

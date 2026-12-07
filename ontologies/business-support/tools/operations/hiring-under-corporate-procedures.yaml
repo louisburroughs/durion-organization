@@ -99,7 +99,7 @@ operations:
         to: "mgmt:subdomain/talent-acquisition"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 6]
     errors:
       - "bss.not-ready.own-member-not-selected"
       - "bss.not-ready.own-vacancy-not-opened"

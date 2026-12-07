@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9)
 ---
 
 # Pipeline ontology checks: capability contract
@@ -37,14 +38,14 @@ Promises CI/CD practices & pipeline tooling a release of ontology checks built o
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A release of the pipeline ontology checks | The checks, packaged from validated measurements, with what each tests | CI/CD practices & pipeline tooling (row "ontology checks"; cross-domain contract). To Product Teams: open, which row carries it (entry, open question 1) | no |
-| Ontology check findings | What the checks found on a team's ontology | The Product Team running the checks (Product engineer, Delivery engineer, Catalog steward); they stay with the team | no |
+| A release of the pipeline ontology checks | The checks, packaged from validated measurements, with what each tests | CI/CD practices & pipeline tooling (row "ontology checks"; cross-domain contract), which carries the packaged pipeline steps on to DevOps on "pipeline tooling, CI checks"; the tools themselves reach Catalog stewardship & change control on "ontology validation tooling" (Knowledge Engineering 3) | no |
+| Ontology check findings | What the checks found on a team's ontology | The Product Team running the checks (Product engineer, Delivery engineer, Catalog steward); they stay with the team, and reach the Technical Team only when the team chooses to share them, on "ontology validation tooling" (Knowledge Engineering 9) | no |
 
 ## Preconditions
 
 1. For a release: every measurement in it has been validated on more than one ontology ("Only validated measurements are packaged as pipeline checks"; `tech:journey/ontology-quality-tool-release`, stage 3, candidate).
 2. For a release: the packaging is done in a tools-development sandbox (`tech:catalog/policy/tools-development-sandboxes-are-non-production`; `tech:journey/ontology-quality-tool-fault`, stage 2).
-3. For a team's run: the team has taken a release into its own pipeline ("A Product Team runs the ontology checks in its own pipeline"). Open: by which route (entry, open question 1).
+3. For a team's run: the team has taken a release into its own pipeline ("A Product Team runs the ontology checks in its own pipeline"), as packaged pipeline steps through DevOps on "pipeline tooling, CI checks" or as tools through Catalog stewardship & change control on "ontology validation tooling" (Knowledge Engineering 3).
 4. For a team's run: the team's ontology is given (same scenario).
 
 ## Guarantees
@@ -54,8 +55,10 @@ Promises CI/CD practices & pipeline tooling a release of ontology checks built o
 3. When a team runs the checks, the team has the findings; the Technical Team runs no pipeline and nothing in production ("A Product Team runs the ontology checks in its own pipeline"; Technical domain map, scope decisions).
 4. The checks change no entry of the team's ontology; the Technical Team approves or blocks nothing in the team's release; the team remains accountable for its ontology ("Ontology check findings change nothing and stay with the team"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`).
 5. The same release gives the same findings on an unchanged ontology ("The same checks give the same findings on the same ontology"). Rests on the graph's candidate mode.
+6. A failed check is a finding the team weighs; the team sets whether it blocks its own pipeline, and it is a non-conformance only where an approved standard requires the check ("A failed check is a finding the team weighs"; Knowledge Engineering 2).
+7. A team's findings reach the Technical Team only when the team chooses to share them, on "ontology validation tooling" ("Findings reach the Technical Team only when the team shares them"; Knowledge Engineering 9).
 
-Not promised, because nothing recorded supports it: how a failed check bears on the team's release decision, or whether the team's pipeline stops on it (entry, open question 2); that findings reach the Technical Team (entry, open question 7); that teams running a faulty check are warned (entry, open question 5).
+Not promised, because nothing recorded supports it: that teams running a faulty check are warned (entry, open question 5).
 
 ## Error behaviour
 
@@ -67,11 +70,9 @@ Codes marked (existing) are in a team's `contracts/errors.md`; codes marked (cov
 | The checks are asked for, or what they test, before a release has been made available | `tech.not-ready.pipeline-ontology-checks-not-published` | Nothing changes | Waits for, or asks for, a release |
 | Packaging is to be done and no tools-development sandbox is ready | `tech.not-ready.measurement-sandbox-not-available` (coverage run) | Nothing is packaged elsewhere | Asks the Sandbox steward for a sandbox |
 | A team runs the checks and no ontology is given | `tech.not-found.ontology-to-measure-not-found` (coverage run) | No findings | States which ontology is meant |
-| A release is to reach a Product Team and it is not recorded whether it goes through "pipeline tooling, CI checks" or "ontology validation tooling" | `tech.undecided.pipeline-ontology-checks-route-to-teams` | Nothing crosses on an assumed route; the release stays available to CI/CD practices & pipeline tooling | Stops and raises the open question (entry, open question 1) |
-| A failed check is to be treated as stopping, or not stopping, the team's release | `tech.undecided.ontology-check-failure-effect-not-defined` | The findings stand as findings; nothing is approved or blocked by the Technical Team (guarantee 4) | Stops and raises the open question (entry, open question 2); the team decides its own release meanwhile |
 | A coverage check is to run and what coverage means is not agreed | `tech.undecided.coverage-meaning-not-agreed` (coverage run) | No coverage check is in the release under the meaning in doubt | Stops and raises the open question |
 | The Technical Team is asked to run a team's pipeline or the checks for a team, change a team's ontology, approve or block a release, or require a team to adopt the checks | `tech.declined.outside-pipeline-ontology-checks` | Nothing of it is done (guarantees 2, 3 and 4) | The team runs its own pipeline and decides its own release and corrections |
-| A team's findings are to be passed to the Technical Team | `tech.undecided.ontology-check-findings-sharing-not-defined` | Nothing is passed | Stops and raises the open question (entry, open question 7) |
+| A team's findings are to be passed to the Technical Team and the team has not chosen to share them | `tech.declined.outside-pipeline-ontology-checks` | Nothing is passed (guarantee 7) | The findings stay with the team; the team shares them on "ontology validation tooling" if it chooses |
 
 ## Rules enforced
 
@@ -86,7 +87,7 @@ Edges to other capabilities of `pt:journey/feature-delivery` only. Report only; 
 | --- | --- | --- | --- |
 | `tech:capability/pipeline-ontology-checks` | parallel_with | `pt:capability/automated-testing` | Both in stage 6, "Testing against contracts and catalog rules". Whether Automated testing includes the checks is open (`pt:catalog/contract/automated-testing`, open question 5) |
 | `pt:capability/feature-implementation` | precedes | `tech:capability/pipeline-ontology-checks` | Journey order (stage 5, then stage 6): the checks run on a built feature. Not `requires`: the checks run on the ontology, not on what Feature implementation produces |
-| `tech:capability/pipeline-ontology-checks` | precedes | `pt:capability/release-deployment` | Journey order (stage 6, then stage 7). Not `requires`: how a failed check bears on the release is not decided (entry, open question 2) |
+| `tech:capability/pipeline-ontology-checks` | precedes | `pt:capability/release-deployment` | Journey order (stage 6, then stage 7). Not `requires`: a failed check is a finding the team weighs, and the team sets whether it blocks its release (guarantee 6) |
 
 ## Links
 
@@ -94,13 +95,13 @@ Edges to other capabilities of `pt:journey/feature-delivery` only. Report only; 
 - Specification: [`../specifications/pipeline-ontology-checks.feature`](../specifications/pipeline-ontology-checks.feature)
 - Rules: [`product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md); [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md)
 - Decisions: Technical domain map, purpose; Delivery Practices & Tooling; scope decisions "DevOps, CI/CD & reliability" and "Production operations"
-- Cross-domain contracts it relies on: [`ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks`](ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks.md) (written in this run). Onward to Product Teams, possibly [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) or [`ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling`](ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling.md) (entry, open question 1).
+- Cross-domain contracts it relies on: [`ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks`](ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks.md) (written in this run). Onward to Product Teams, both (Knowledge Engineering 3): [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) for the packaged pipeline steps and [`ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling`](ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling.md) for the tools and for findings a team chooses to share.
 
 ## Open questions
 
-1. The route to Product Teams (entry, open question 1): the first output's onward path is open.
-2. The effect of a failed check on the release (entry, open question 2).
+1. Settled 7 December 2026: the route to Product Teams (Knowledge Engineering 3).
+2. Settled 7 December 2026: the effect of a failed check on the release (Knowledge Engineering 2; guarantee 6).
 3. The line with Ontology check integration (entry, open question 3).
 4. Whether Automated testing includes the checks (entry, open question 4).
-5. Fault warnings and findings shared back (entry, open questions 5 and 7).
+5. Fault warnings (entry, open question 5). Findings shared back are settled (Knowledge Engineering 9; guarantee 7).
 6. Guarantee 5 rests on the graph's candidate mode; precondition 1 on a candidate journey.

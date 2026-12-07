@@ -15,6 +15,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6)
 ---
 
 # Service catalog publication: capability contract
@@ -53,6 +54,7 @@ Promises every team one published service catalog in which the people-practice s
 4. The service catalog lists the service only: it never holds, publishes or versions the people-practice materials, and each release of the materials is still approved by the People-practice trainer ("The catalog lists the service and does not hold the materials"; journey map, stage 5 gap).
 5. A listing never makes a service a condition or an approval gate: a team needs nobody's approval to use what the listing says ("Finding a listed service needs no approval and carries no charge"; context map, design principle 2 and section 4).
 6. No listing states a charge to a team ("Finding a listed service needs no approval and carries no charge"; domain map, Scope decisions, "Funding").
+7. When the Management Team's agreement owner does not accept a change or withdrawal of a service that Business Support has decided, the listing stays as last published under the agreement still in force; nothing is withdrawn from the catalog before the steward decides a change that would move a responsibility assigned by a decision from review ("A service change or withdrawal not accepted in the service agreements leaves the listing as it is"; decisions-steward-survey.md, Service Management 6). Outside this contract's journey (`bss:journey/service-change-or-retirement`); no error code is defined for it yet.
 
 ## Error behaviour
 

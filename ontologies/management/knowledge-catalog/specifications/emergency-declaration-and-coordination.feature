@@ -8,11 +8,14 @@
 #          communications; section 3, the teams' emergency referral rows),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/insurance-claim, stage 1;
 #          mgmt:journey/cross-team-emergency),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
 # rules: mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk,
 #        mgmt:catalog/policy/outside-communications-in-the-corporations-name
-# Not covered, because undecided: the criteria for declaring; who may declare; what the binding decisions may
-# cover; how an emergency is closed; what a notice of a loss must hold.
+# Not covered, because undecided: the criteria for declaring; who takes a binding decision when an emergency
+# touches both the CEO's and the CTO's domain; what the binding decisions may cover beyond their duration;
+# where the review afterwards sits; what a notice of a loss must hold.
 # See Open questions in capabilities/emergency-declaration-and-coordination.md.
 Feature: Emergency declaration and coordination
 

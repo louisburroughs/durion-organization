@@ -12,6 +12,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - mgmt:catalog/capability/common-need-identification
   - mgmt:catalog/contract/common-need-identification
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
 ---
 
 # Responsibility cover planning
@@ -46,7 +47,7 @@ The member who would cover is a Technical Team member; no role in the graph stan
 
 Candidate, from the graph: mode **AI-led and human-approved**, with an **AI-assisted** secondary mode; provider **in-house**. Reason given there: "AI can find single-holder responsibilities and access and propose cover; members must agree to take on each cover arrangement."
 
-Two things follow from the mode and its reason and are kept apart here. The member who would cover agrees to take the cover on (the reason's own words). A role holder approves before anything takes effect (the mode's rule); *Proposed:* the TMLU steward, as the accountable role. No source says what that approval covers beyond the member's agreement (Open questions 3).
+The covering member's agreement to take the cover on (with the absent or single-holder member's, where that member is party to it) is the approval of a cover arrangement; no role holder approves it as well (Technical decisions from the steward survey, Team Management 4). The arrangement is recorded in the team's own record, a disagreement goes to the team, and a cover gap is recorded once, in one act, and passed to Membership & hiring. Which role records it stays parked (Management open question 7).
 
 ## Starts when
 
@@ -72,9 +73,11 @@ Settled by a source:
 - **Critical accounts held by one person.** Emergency access to them is held in Workplace technology & support (graph relation; `mgmt:capability/break-glass-access-custody`), not here.
 - **A company-wide view of key-person dependency.** There is none: each team manages its own (Technical and Management domain maps, Decisions from review).
 
+- **A member disagrees with a proposed cover arrangement.** The disagreement goes to the team (Team Management 4).
+
 Not settled; each is an open question:
 
-- The member asked to cover does not agree, and no other member can cover.
+- The member asked to cover does not agree, the team does not settle it, and no other member can cover: whether that is by itself a cover gap that needs a new member.
 - What counts as a "long" absence.
 - How notice of a leave reaches the team without passing personal or medical detail (`tech:journey/long-absence-cover`, stage 1, gap).
 - The knowledge handover when a member leaves (`tech:journey/member-resignation`, stage 4, gap: no Technical Team capability names it).
@@ -110,7 +113,7 @@ Which member holds which responsibility, and which member agrees to cover, are f
 
 1. **No context-map row carries what crosses the team boundary.** Notice of a member's long absence in from Payroll & benefits, and break-glass access for critical accounts with Workplace technology & support, rest on the graph's relations and the journeys only. No cross-domain contract was written.
 2. **Where the view of tool and sandbox access held by one member comes from** is not recorded: no graph relation names Tools-development sandboxes or any other source, and nothing says who gives the covering member the access.
-3. **What the TMLU steward's approval covers**, beyond the covering member's own agreement, and whether it is wanted at all. It rests on the graph's candidate mode only.
+3. *Closed (Team Management 4, 7 December 2026):* the covering member's agreement is the approval; no role holder approves as well. Where the decision's wording leaves it unclear whether a cover arrangement is recorded in Responsibilities & TMLUs or in Project management, this entry keeps the team's own record in Responsibilities & TMLUs, as before.
 4. **What counts as a long absence**: no source gives a length.
 5. **How notice of a leave reaches the team** without personal or medical detail (journey gap).
 6. **What happens when the member asked does not agree** and nobody else can cover: whether that is by itself a cover gap that needs a new member is not recorded.

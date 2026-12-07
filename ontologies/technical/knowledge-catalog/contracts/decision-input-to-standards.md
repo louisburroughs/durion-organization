@@ -16,6 +16,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 3)
 ---
 
 # Decision input to standards: capability contract

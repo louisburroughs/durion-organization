@@ -27,36 +27,39 @@ operations:
     purpose: "Link a recorded architecture decision to the recorded business decision it implements."
     kind: command
     when_to_use: >-
-      Use it once an architecture decision is in an architecture decision record held in Architecture
-      decision practice (ADRs) and the business decision it implements can be found. An AI agent may make
-      the link with no person present; the Reference architect reviews a sample afterwards.
+      Use it once an architecture decision is in an architecture decision record of the Technical Team held
+      in Architecture decision practice (ADRs). Link it to the business decision it implements, recorded
+      with a stable id (a domain map's Decisions from review row, a team decision record or a DDR), or mark
+      it "no business decision" with a reason. An AI agent may do this with no person present; the
+      Reference architect reviews a sample afterwards.
     when_not_to_use: >-
-      Never for a decision that is not recorded, for a business decision that cannot be found, or for a
-      Product Team's records. A link changes, approves or rejects neither decision and binds no team.
+      Never for a decision that is not recorded, for a business decision with no stable id or that cannot
+      be found, or for a Product Team's records (the Product Team links its own). A link changes, approves
+      or rejects neither decision and binds no team.
     inputs:
       - fact: "A recorded architecture decision"
         from: "tech:subdomain/architecture-decision-practice-adrs"
         personal_data: false
         required: always
-        note: "The Technical Team's own records. A Product Team's records: contract open question 1."
+        note: "The Technical Team's own records only (steward survey, Architecture & Standards 2)."
       - fact: "The recorded business decision"
         from: "open"
         personal_data: false
-        required: always
-        note: "Contract open question 2: what counts as the record of a business decision is not defined."
+        required: conditional
+        note: "Any record with a stable id: a domain map's Decisions from review row, a team decision record or a DDR (steward survey, Architecture & Standards 1). Where it sits varies, so no single source node is named. Not needed when the decision implements none (Architecture & Standards 3)."
     outputs:
       - fact: "Decision link"
         to: "tech:subdomain/architecture-decision-practice-adrs"
         personal_data: false
+      - fact: "\"No business decision\" mark"
+        to: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6]
     errors:
       - "tech.not-found.architecture-decision-record-not-found"
       - "tech.not-found.business-decision-not-found"
       - "tech.declined.decision-link-changes-no-decision"
-      - "tech.undecided.product-team-decision-records-route"
-      - "tech.undecided.business-decision-record-not-defined"
-      - "tech.undecided.adr-without-business-decision"
     permission: "tech:permission/business-decision-traceability/record-decision-link"
     callers:
       roles:
@@ -70,7 +73,7 @@ operations:
       moment: after_effect
       what_is_approved: "That a sample of the links made since the last review resolves to the business decision each architecture decision implements; never either decision."
     open: true
-    open_note: "Contract open questions 1 to 4: Product Teams' records, what counts as a business decision record, an architecture decision with no business decision, the sample size and what follows a wrong link."
+    open_note: "Contract open question 2: the sample size and what follows a wrong link. Product Teams' records, what counts as a business decision record and a decision with no business decision are decided (steward survey, Architecture & Standards 1 to 3)."
 
   - id: "tech:operation/business-decision-traceability/check-decision-links"
     purpose: "Check which architecture decision records carry a link that resolves, and report those that are not linked."
@@ -105,7 +108,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: the sample size and what follows a review that finds a link wrong."
+    open_note: "Contract open question 2: the sample size and what follows a review that finds a link wrong."
 
   - id: "tech:operation/business-decision-traceability/read-decision-link"
     purpose: "Read the link of one architecture decision record and the business decision it resolves to."
@@ -142,6 +145,6 @@ events: []
 
 open_questions:
   - "No event: no context-map row carries decision records or links across a domain boundary; Technical standards reads links inside the domain's shared kernel."
-  - "No operation reads a Product Team's architecture decision records: no row carries them into the Technical Team (contract open question 1)."
-  - "No operation withdraws or corrects a link the review finds wrong (contract open question 4)."
+  - "No operation reads a Product Team's architecture decision records: decided that this capability links only the Technical Team's own (steward survey, Architecture & Standards 2)."
+  - "No operation withdraws or corrects a link the review finds wrong (contract open question 2)."
   - "No review of the personal-data flags by Data Management & Security has been done."

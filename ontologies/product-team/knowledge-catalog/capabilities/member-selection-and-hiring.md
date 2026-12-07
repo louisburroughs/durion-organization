@@ -12,6 +12,10 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/business-support/domain-models/domain-map.md
   - bss:rag/research-note-selection-and-applicant-records
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 4)
 ---
 
 # Member selection and hiring
@@ -32,7 +36,9 @@ All candidates from the graph; none is agreed.
 - **Contributing:** Consensus facilitator (facilitation of the team's selection decision). The graph also lists the Team finance steward (check of the planned hire against the team's operating budget); that check is the team's own, made at stage 2 in Operating budget planning before the vacancy is opened, and is no condition of the selection or of the hand-over: there is no budget confirmation (decision of 5 December 2026, Management domain map, Decisions from review).
 - **In the hiring journey, stage 6, from another team:** People-practice trainer (Business Support Team), through Hiring and interviewing training and materials.
 
-The coordinator is accountable for the selection being carried through; the choice is the team's.
+The coordinator is accountable for the selection being carried through; the choice is the team's. The selection is always collective: it is never delegated to one member, the coordinator included (steward survey, Management 1, 7 December 2026).
+
+Business Support equips the team before each hiring stage (aligned materials, training, preliminary screening, recruiting-partner sourcing) and takes no part in the selection; its roles are not roles of the selection. Recruiting-partner services reach the team in Membership & hiring. Any reference check the team makes is part of its own selection, not of Business Support's screening (steward survey, Management 4).
 
 ## How it is done
 
@@ -48,13 +54,15 @@ The capability is used at two stages and fills two slots of the common shape: th
 
 The team has selected a candidate by consensus and the selected hire is handed over to the Management Team for employment (journey stage 7: New-hire intake and Employment agreements), or the team has selected nobody. There is no budget condition on the hand-over (decision of 5 December 2026).
 
+The hand-over carries no applicant record. It triggers a direct transfer of the selected person's applicant record from Business Support's Candidate screening support to Human Resources in the Management Team; the record never passes through the team's hand-over (steward survey, Management 3, 7 December 2026). Nothing crosses to Talent acquisition earlier, when the vacancy opens.
+
 The journey's outcome, "the selected person is employed by Durion and is a member of the team", is reached after this capability ends and depends on Management Team capabilities.
 
 ## Exceptions
 
 - **No consensus on a candidate.** Nobody is selected ([`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)). The matter then goes first to Business Support's consensus facilitation and then, if still unresolved, by escalation to the Management Team (Governance). The outcome is not the team's selection: it only returns the matter to the team, as direction, and the team must then reach consensus on a candidate itself before anyone is handed over for employment (decisions of 5 December 2026, Management domain map, Decisions from review; [Consensus decision-making](consensus-decision-making.md), Exceptions). How facilitation and escalation work, what happens if the team still cannot reach consensus, and whether the team may keep looking instead, are not recorded.
 - **Business Support's screening and the team's view differ.** Screening is preliminary and at the team's request; the team makes the hiring decision.
-- **The hire does not fit corporate personnel and budget procedures.** The delegation holds only within those procedures. They are not yet defined (domain map, open question 3), so what happens is undecided.
+- **The selected hire is declined at intake, or withdraws.** The journey returns to the selection (stage 6), and to sourcing (stage 4) if no candidate is left. Corporate personnel procedures bind at intake only once published as conditions of employment, so a decline at intake rests only on a published condition (steward survey, Management 2, 7 December 2026; decision of 4 December 2026). A result of "does not fit" from the team's budget check is not this capability's: it ends the hiring journey before the vacancy is opened, and the team may start again from the need.
 - **The member comes from the Technical Team or by exchange.** Not this capability: see the candidate capabilities Technical Team member selection and Member exchange.
 - **A new team's first members, or a team that has lost most of its people.** Not this capability: Product portfolio management forms or rebuilds the membership (domain map, Decisions from review).
 
@@ -90,7 +98,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 
 ## Open questions
 
-1. **Corporate personnel and budget procedures are not defined** (domain map, open question 3). No scenario covers a hire that does not fit them, or who says that it does not.
+1. **Corporate personnel and budget procedures are not defined** (domain map, open question 3). Settled for this capability: they bind at intake only once published as conditions, and a decline at intake returns the journey to the selection (steward survey, Management 2). Still open: their content, which is parked as policy content.
 2. **Boundary of the capability.** The graph description says "selecting and hiring", and the journey uses it at stage 6 (the selection) and stage 7 (the hand-over); the offer, the employment agreement and intake sit with the Management Team (stage 7). Does "hiring" here mean more than the selection decision and the hand-over? In particular, who makes the offer to the selected candidate? *Decided (4 December 2026):* the Management Team makes the offer, in Talent acquisition, on the team's selection (Product Team domain map, Decisions from review; `mgmt:capability/offer-of-employment`, candidate). *Decided (4 December 2026):* the Management Team may decline to employ a person the team has selected only where a published condition of employment is not met ([hire approval on published conditions only](../../../management/knowledge-catalog/policies/hire-approval-on-published-conditions.md)).
 3. **Who interviews.** No source says whether every member, or members the team chooses, interview candidates, or what record of the interviews the team keeps and for how long. Retention of candidate records depends on Business Support's Records management & retention and on law (see the missing-evidence notes).
 4. **AI assistance in comparing candidates.** The graph's mode reason says automated hiring decisions "may be restricted by law (jurisdiction to check)". No source is in the RAG. Until checked, the specification keeps the decision with the members and says nothing about what AI may do.

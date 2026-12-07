@@ -9,9 +9,11 @@
 #          People Enablement: "Candidate screening support"; Decisions from review: background check, 4 December 2026);
 #          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", stages 5 to 7);
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: hire approval; who makes the offer, 4 December 2026)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1, Team Management 3)
 # Not specified because undecided: a member's personal
-#          stake in a candidate; screening of the team's own candidates by a member of the team; whether the team interviews;
-#          lawful selection criteria and what AI may do. See Open questions in capabilities/member-selection.md.
+#          stake in a candidate; lawful selection criteria and what AI may do. See Open questions in capabilities/member-selection.md.
+# Decided 7 December 2026 (steward survey, Team Management 3): the team interviews and selects by consensus, the member
+#          who screened takes part as an ordinary member, and only the team hands its selected hire over.
 # Decided 5 December 2026 (Management domain map, Decisions from review): a selection the team cannot reach by consensus
 #          goes to Business Support's consensus facilitation first, then by escalation to the Management Team; the outcome
 #          only returns the matter to the team and is not its selection. Not specified because undecided: how facilitation
@@ -25,7 +27,7 @@ Feature: Member selection
     And candidates for the vacancy
 
   Scenario: The team selects its new member
-    Given the team has considered the candidates
+    Given the team has interviewed the candidates
     When the team reaches consensus on one candidate
     Then that candidate is the team's selection
     And the Business Support membership coordinator records the selection
@@ -37,6 +39,20 @@ Feature: Member selection
     When the team reaches consensus on a candidate
     Then the selection is the team's decision
     And the screening result does not decide it
+
+  # Steward survey, Team Management 3 (7 December 2026).
+  Scenario: The member who screened takes part as an ordinary member
+    Given a member of the team screened the candidates in Candidate screening support
+    When the team interviews the candidates and seeks consensus on one of them
+    Then that member takes part in the interviews and the selection like any other member
+    And the screening that member did does not decide the selection
+
+  # Steward survey, Team Management 1 (7 December 2026).
+  Scenario: The candidates come from application intake whether or not screening was asked for
+    Given the team did not ask for preliminary screening
+    When the team takes up the candidates for its vacancy
+    Then the candidates are those received in application intake, with an applicant record from their first application
+    And no screening result is among them
 
   Scenario: Nobody is selected without consensus
     Given the team has considered the candidates

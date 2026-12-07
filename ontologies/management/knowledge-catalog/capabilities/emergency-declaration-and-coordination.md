@@ -14,6 +14,10 @@ sources:
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
   - mgmt:catalog/contract/insurance-programme-management
+  - ontologies/management/domain-models/domain-map.md (Decisions from review, "In an emergency that cannot wait for the Management Team's consensus, who takes the binding decisions?", 7 December 2026)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
 ---
 
 # Emergency declaration and coordination
@@ -38,7 +42,8 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`).
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), "risk picture and insurer notification during the emergency".
-- Named on journey stages without a graph edge to the capability: Chief executive officer (`mgmt:role/chief-executive-officer`; *Declaring and coordinating an emergency*, stage 2). Whether the CEO declares is an open question.
+- Named on journey stages without a graph edge to the capability: Chief executive officer (`mgmt:role/chief-executive-officer`; *Declaring and coordinating an emergency*, stage 2).
+- Decided on 7 December 2026 (steward survey Risk & Compliance 1; Management domain map, Decisions from review): Enterprise risk declares, coordinates and closes the emergency; the binding decisions are taken by the CEO (`mgmt:role/chief-executive-officer`) or the CTO (`mgmt:role/chief-technology-officer`), by the emergency's domain, and if one is unavailable the other acts. Which candidate role in Enterprise risk declares and closes is a role question (domain map, open question 7). Who decides when an emergency touches both domains is not decided.
 
 ## How it is done
 
@@ -52,7 +57,7 @@ Candidate. Mode: human-only, with AI-assisted as a secondary mode. Provider: in-
 ## Ends when
 
 - In *Making an insurance claim*: notice of the loss or incident has reached the Enterprise risk officer, so that Insurance programme management can decide whether the insurer is notified (stage 1 to stage 2).
-- In general: the emergency is closed, the binding decisions taken during it are recorded, and lessons reach the continuity plan and the risk register (outcome of *Declaring and coordinating an emergency*, a candidate journey). How it is closed is not defined (gap, stage 6).
+- In general: the emergency is closed in Enterprise risk and returned to the teams, the binding decisions taken during it are recorded and stop binding, and they are reviewed afterwards (decided 7 December 2026, steward survey Risk & Compliance 1); lessons reach the continuity plan and the risk register (outcome of *Declaring and coordinating an emergency*, a candidate journey). Where the review afterwards sits is not decided (gap, stage 7).
 
 ## Exceptions
 
@@ -62,6 +67,10 @@ Settled by a recorded decision:
 - What Durion says outside during the emergency is not approved here, but in Brand & corporate communications ([policy](../policies/outside-communications-in-the-corporations-name.md), point 3).
 - Emergency access is not held or used here, but in Workplace technology & support ([policy](../policies/cross-team-emergencies-declared-in-enterprise-risk.md), point 5).
 - The defence of a claim arising from the emergency is not directed here ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), point 1).
+- A binding decision is taken by the CEO or the CTO, by the emergency's domain, or by the other if one is unavailable; it binds for the emergency's duration only and is reviewed afterwards (steward survey Risk & Compliance 1; domain map, Decisions from review, 7 December 2026).
+- A binding decision cannot require the Technical Team to run anything in production (domain map, decision on keeping a product running when its team cannot; steward survey, Risk & Compliance, already decided).
+- A referral does not wait for the referring team's consensus: any member holding the incident role may refer. Security operations & incident response may also refer a security case. Nobody waits for the Privacy officer's notification assessment. The first referral opens the case and a later referral of the same situation joins it. The Technical Team refers only incidents in its own tooling (steward survey Risk & Compliance 2).
+- A possibly insured loss is taken in by Insurance programme management from any incident or team, not only from a declared emergency (steward survey Risk & Compliance 3).
 
 Following from the capability's candidate mode (not a decision):
 
@@ -69,9 +78,10 @@ Following from the capability's candidate mode (not a decision):
 
 Not settled; each is an open question:
 
-- The criteria for declaring, and who may declare (gap, *Declaring and coordinating an emergency*, stage 2).
-- How the emergency is closed and its decisions recorded (gap, same journey, stage 6).
-- What the binding decisions may cover.
+- The criteria for declaring (parked as policy content in the steward survey).
+- Who takes the binding decisions when an emergency touches both the CEO's and the CTO's domain.
+- What the binding decisions may cover, beyond their duration and the Technical Team's production limit.
+- Where the review of the binding decisions afterwards sits.
 
 ## Rules it depends on
 
@@ -96,12 +106,12 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who may declare an emergency: the Continuity and emergency coordinator, the CEO, or the Management Team by consensus. Governance defines the reserved authority; nothing is recorded (gap, *Declaring and coordinating an emergency*, stage 2).
-2. The criteria for "crosses teams or cannot wait for consensus" (same gap).
-3. How an emergency is closed and returned to the teams, and how its binding decisions are recorded (gap, same journey, stage 6).
-4. What the binding decisions may cover, and how they sit with a team's consensus and its autonomy over its own product.
-5. What a notice of a loss from a declared emergency must hold for Insurance programme management, and whether every declared emergency is checked for a loss that may be insured.
-6. A Management domain may refer an incident (journey trigger), but no agreed message between Management domains carries a referral to Enterprise risk.
+1. *Settled in part (7 December 2026, steward survey Risk & Compliance 1):* Enterprise risk declares and closes; the CEO or the CTO takes the binding decisions by the emergency's domain. Still open: who decides when an emergency touches both domains, and which role in Enterprise risk declares (domain map, open questions 6 and 7).
+2. The criteria for "crosses teams or cannot wait for consensus" (parked as policy content in the steward survey).
+3. *Settled in part (same decision):* the emergency is closed in Enterprise risk, and its binding decisions stop binding then and are reviewed afterwards. Still open: where the review sits (gap, stage 7), and what a closure must record.
+4. What the binding decisions may cover beyond their duration and the Technical Team's production limit, and how they sit with a team's autonomy over its own product.
+5. What a notice of a loss from a declared emergency must hold for Insurance programme management. Every possibly insured loss, from any incident or team, is taken in by Insurance programme management (steward survey Risk & Compliance 3).
+6. *Settled in principle (steward survey Risk & Compliance 2):* the owning team refers through its Consensus decisions & escalation subdomain; for a Management domain that is the Management Team's own Consensus decisions & escalation, but no context-map row carries it yet.
 7. What the AI-assisted secondary mode may do (summaries, a log of decisions) and with which limits.
 8. Whether the record of an emergency may hold facts about people (those affected, those involved), and under which privacy rule. Needs a requirement from `bss-data-management-security`.
 9. Whether a law, an insurance policy or a customer contract requires notice within a time when an emergency is declared (US federal, Delaware, the states involved, which are not listed; Canada). No source is in the RAG; no law is stated.

@@ -53,7 +53,8 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 ## Starts when
 
-- A Product Team's post-incident review points to a gap in shared reliability practice, and the lesson has been taken in (`tech:journey/incident-practice-learning`, trigger, stage 3 "Intake of the lesson" and stage 4 "Revision of practice or tooling"). The journey records the gap "No agreed message carries post-incident findings from a Product Team to the Technical Team; sharing is voluntary" (open question 3).
+- A Product Team's post-incident review points to a gap in shared reliability practice, and the lesson has been taken in (`tech:journey/incident-practice-learning`, trigger, stage 3 "Intake of the lesson" and stage 4 "Revision of practice or tooling"). The lesson comes in directly to Incident practice guidance as an input, in the same subdomain; Product Team innovation intake is not on this route (decision, Delivery Practices & Tooling 3).
+- A Product Team writes or keeps up its runbooks (`pt:journey/on-call-arrangement`, stage 2; decision, Delivery Practices & Tooling 2).
 - A Product Team prepares a product for production or asks for help with its reliability (`tech:journey/reliability-practice-adoption`, trigger, stages 1 and 2).
 - A Product Team sets its own reliability targets and looks for the practices on offer (`pt:journey/reliability-review`, stage 2).
 
@@ -68,12 +69,12 @@ Settled by a recorded decision or a catalog rule:
 - **Provided, not run.** The Technical Team runs nothing in production; Product Teams build, deploy and run their own products (Technical domain map, purpose and scope decisions "DevOps, CI/CD & reliability" and "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). "The Technical Team runs nothing for the team" (Product Team context map, section 4). The team sets its own targets and procedures and operates them itself (`tech:journey/reliability-practice-adoption`, stage 3 and outcome).
 - **Offered, not required.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; Decisions from review, "Who approves technical standards?"). An offered practice binds no team.
 - **A drafted practice is not an offered one.** A person decides whether what AI drafts is offered (graph mode and reason; candidate).
+- **Runbook practice sits here**, not in Incident practice guidance, which points to it (decision, Delivery Practices & Tooling 2).
+- **Route to the Product Teams.** Reliability practice reaches SRE and DevOps on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1).
+- **Lessons from incidents** come in through Incident practice guidance as a direct input, not through Product Team innovation intake (decision, Delivery Practices & Tooling 3).
 
 Not settled; each is an open question:
 
-- The line with Incident practice guidance on runbooks (open question 1).
-- Which route carries reliability practices to SRE (open question 2).
-- How a lesson from a team's post-incident review reaches this capability (open question 3).
 - How a team's own targets relate to the service levels it has promised customers (open question 4).
 - What is checked before a practice is offered, and the Observability tooling engineer's part (open question 5).
 
@@ -90,6 +91,7 @@ Not settled; each is an open question:
 | `tech:journey/incident-practice-learning`, Improving practice from reliability incidents | 4, Revision of practice or tooling |
 | `tech:journey/reliability-practice-adoption`, Adopting reliability practice | 2, Guidance on targets and runbooks |
 | `pt:journey/reliability-review`, Reviewing the product's reliability | 2, Setting of the team's own reliability targets |
+| `pt:journey/on-call-arrangement`, Arranging on-call cover and runbooks | 2, Writing and upkeep of runbooks (decided, Delivery Practices & Tooling 2; the graph still names Incident practice guidance) |
 
 The specification and contract are written for the first; the others were read for triggers.
 
@@ -99,7 +101,7 @@ The specification and contract are written for the first; the others were read f
 
 ## Contract
 
-[`../contracts/reliability-practice-guidance.md`](../contracts/reliability-practice-guidance.md) (draft). No cross-domain contract is written: the existing [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](../contracts/reliability-observability-practices-to-sre-observability-practices-tooling.md) carries "observability practices & tooling", and whether that row carries reliability practices is open (open question 2).
+[`../contracts/reliability-practice-guidance.md`](../contracts/reliability-practice-guidance.md) (draft). Reliability practice reaches the Product Teams on the row the cross-domain contract [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](../contracts/reliability-observability-practices-to-sre-observability-practices-tooling.md) realizes, renamed "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1).
 
 ## Personal data
 
@@ -107,9 +109,9 @@ None is held here. The capability offers practices and runs nothing, so no custo
 
 ## Open questions
 
-1. **For the steward: the line with Incident practice guidance on runbooks.** This capability "Define[s] and demonstrate[s] ... operating procedures (runbooks)" (graph), while `pt:journey/on-call-arrangement`, stage 2 (runbooks) uses Incident practice guidance (`tech:catalog/capability/incident-practice-guidance`, open question 6). The answer would change which capability that stage uses and which practice a revision in stage 4 of this journey goes into.
-2. **Route to SRE.** The only row from Reliability & observability practices to SRE carries "observability practices & tooling". Whether reliability practices (targets, runbooks) travel on it, or need their own row, is not recorded. Needs agreement from `pt-product-development`.
-3. **Lessons coming in.** No agreed message carries post-incident findings from a Product Team to the Technical Team (journey gap, stage 3; `pt.undecided.incident-lessons-to-technical-team-not-agreed`). Within the Technical Team, no context-map row carries a lesson from Product Team innovation intake (Experimentation & Innovation) to this subdomain either.
+1. *Closed* (Delivery Practices & Tooling 2): the runbook practice sits here; Incident practice guidance points to it.
+2. *Closed* (Delivery Practices & Tooling 1): the row to SRE and DevOps becomes "reliability and observability practices & tooling". Still needs agreement from `pt-product-development`, and the two context maps still use the old wording.
+3. *Closed* (Delivery Practices & Tooling 3): a lesson goes directly into Incident practice guidance as an input. The Product Team's side of that message (`pt.undecided.incident-lessons-to-technical-team-not-agreed`) and its context-map row are still to be added.
 4. **Targets and customer commitments.** "Who sets a product's service-level targets in relation to customer commitments is not stated" (`tech:journey/reliability-practice-adoption`, stage 2, gap); "How the team agrees its own reliability targets is not decided" (`pt:journey/reliability-review`, stage 2, gap). A practice offered here says nothing about either until it is decided.
 5. **What is checked before a practice is offered**, and whether the Observability tooling engineer's view of the measurement tooling is needed first.
 6. **Hand-over to adoption.** Stage 5 offers the revision through Adoption documentation and Adoption support (Packaging & dissemination); no context-map row carries a practice from this subdomain there.

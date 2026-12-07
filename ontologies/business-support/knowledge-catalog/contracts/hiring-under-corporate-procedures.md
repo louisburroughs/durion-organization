@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
 ---
 
 # Hiring under corporate procedures: capability contract
@@ -57,6 +58,7 @@ Promises the Business Support Team that the person it selected for itself, and n
 3. Carrying the hire through never offers and never employs: the offer and the hire approval sit in Talent acquisition and the employment agreement in the Management Team ("Carrying the hire through does not offer or employ").
 4. A person whose hire is declined on a published condition of employment is not placed in the team; this capability takes the decline as given and tests nothing itself ("A hire declined on a published condition does not place the person in the team").
 5. A person handed back as an employee of Durion is placed in the Business Support Team and passes to onboarding by the team ("The new employee is placed in the team").
+6. Only the team hands its selected hire over, through this capability; Candidate screening support never hands a Business Support Team hire over from the applicant record ("Only the team hands its selected hire over"; steward survey, Team Management 3, 7 December 2026).
 
 ## Error behaviour
 

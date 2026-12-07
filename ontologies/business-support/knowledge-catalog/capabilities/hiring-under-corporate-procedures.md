@@ -14,6 +14,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - mgmt:catalog/contract/new-hire-intake
   - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
 ---
 
 # Hiring under corporate procedures
@@ -57,6 +58,7 @@ Settled by a recorded decision:
 - **A published condition of employment is not met.** The Management Team declines the hire on that condition, and on no other ground ([hire approval on published conditions only](../../../management/knowledge-catalog/policies/hire-approval-on-published-conditions.md)). The person is not placed in the team. What the team then does with its vacancy is open.
 - **The offer.** The Management Team makes it, in Talent acquisition, on the team's selection; this capability never makes an offer (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?", 4 December 2026).
 
+- **Only the team hands its selected hire over.** For the Business Support Team's own hires the hand-over to Talent acquisition is made by the team, through this capability, and never by Candidate screening support from the applicant record, even where the team asked for screening (steward survey, Team Management 3, 7 December 2026).
 - **No budget condition on the hand-over.** The budget check is the team's own check at stage 2, before the vacancy is opened, and nobody confirms or approves the budget for a hire; a budget confirmation is a condition of neither the vacancy nor the hand-over (decision of 5 December 2026, Management domain map, Decisions from review).
 - **No selection by consensus.** Nobody is handed over. A selection the team cannot reach by consensus goes to Business Support's consensus facilitation first, then by escalation to the Management Team; the outcome only returns the matter to the team, and nobody is handed over for employment on the outcome of an escalation alone (decisions of 5 December 2026; [Consensus decision-making](consensus-decision-making.md), Exceptions).
 
@@ -100,7 +102,7 @@ Who the selected person is, and how the hire ended, are the team's own records, 
 2. **Corporate personnel and budget procedures are not defined** (operating model, "To define"; Hiring within corporate procedures, open questions). No scenario covers a hire that does not fit them.
 3. Settled; no longer open: no budget confirmation is a condition of the hand-over, because there is none (decision of 5 December 2026, Management domain map, Decisions from review). The team's own budget check is at stage 2 of `bss:journey/member-hiring`, and its result binds the opening of the vacancy, not the hand-over. The number is kept so that references to the questions below still hold.
 4. **Independence of the checks on Business Support's own hires.** The Management Team's hire approval applies to "each hire a team has selected". Whether the three check capabilities are used for the other teams' own hires is parked in the Management domain map (open question 8, last item).
-5. **Preliminary screening of the team's own candidates.** `bss:journey/member-hiring` (stage 5) has Candidate screening support screen candidates for the Business Support Team itself. How the applicant record of the selected person then reaches Human Resources is open for every team (New-hire intake entry, open question 4).
+5. **Preliminary screening of the team's own candidates.** `bss:journey/member-hiring` (stage 5) has Candidate screening support screen candidates for the Business Support Team itself, on request. Settled: only the team hands its selected hire over (steward survey, Team Management 3). Still open: how the applicant record of the selected person then reaches Human Resources, open for every team (New-hire intake entry, open question 4).
 6. **After a decline or a withdrawal.** What the team does with its vacancy and its selection is not recorded (Management domain map, open question 9).
 7. **Who tells the selected person and the candidates not selected** what happens next is not recorded.
 8. **Role question, parked:** who holds the Business Support membership coordinator role is a role question for the Management domain map's open questions.

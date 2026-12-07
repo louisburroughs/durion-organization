@@ -116,13 +116,12 @@ operations:
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "mgmt.not-permitted.termination-reserved-to-management-team"
       - "mgmt.not-ready.termination-case-not-prepared"
       - "mgmt.not-ready.notices-and-consultation-not-done"
       - "mgmt.not-ready.original-tmlu-not-obtained"
-      - "mgmt.undecided.termination-decider-not-named"
       - "mgmt.undecided.termination-grounds-and-process"
     permission: "mgmt:permission/termination-decision/record-termination-decision"
     callers:
@@ -130,8 +129,8 @@ operations:
         - "mgmt:role/employment-and-separation-officer"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Who decides is not named and the capability has no accountable role (contract open question 2). The calling role records a decision made by whoever decides; it is not thereby the decider."
+    open: false
+    open_note: "Settled by steward survey Human Resources 1: the CEO and the CTO decide together by consensus (the board for a C-level executive), and the calling role records their decision on their behalf; it is not thereby the decider."
 
   - id: "mgmt:operation/termination-decision/read-termination-decision"
     purpose: "Read whether a termination decision is recorded for an employee, and what it is."
@@ -162,7 +161,7 @@ operations:
     open: false
 
 open_questions:
-  - "No operation makes the decision: it is made by people, and who they are is not named (contract open question 2). record-termination-decision records it."
+  - "No operation makes the decision: the CEO and the CTO make it together (the board for a C-level executive; contract guarantee 7). record-termination-decision records it."
   - "No event is defined. The original TMLU crosses from Governance (another domain) on a context-map row that has no cross-domain contract; Governance owns what is exposed."
   - "The hand-over to termination execution stays inside Employment & separation; no cross-domain contract is needed."
   - "No operation tells the person's team anything: what the team is told is open (contract Outputs)."

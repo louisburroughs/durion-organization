@@ -154,18 +154,23 @@ operations:
         personal_data: false
         required: always
         note: ""
+      - fact: "Confirmation that a hardening closes the cause"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        required: conditional
+        note: "While a security incident is open, before a hardening change is released (Product Development 2)."
     outputs:
       - fact: "A release"
         to: "pt:subdomain/devops"
         personal_data: false
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2, 3, 5]
     guarantees: [1, 3, 4]
     errors:
       - "pt.not-ready.security-change-not-approved"
       - "pt.not-found.security-change-not-found"
       - "pt.declined.choice-departs-from-approved-standard"
       - "pt.not-permitted.deployment-sits-in-devops"
-      - "pt.undecided.hardening-confirmation-by-security-operations"
+      - "pt.not-ready.hardening-not-confirmed-by-security-operations"
     permission: "pt:permission/secure-coding/approve-security-change"
     callers:
       roles:
@@ -177,8 +182,8 @@ operations:
       approver_role: "pt:role/product-engineer"
       moment: before_effect
       what_is_approved: "The drafted security change."
-    open: true
-    open_note: "Contract open question 1: whether Security operations & incident response confirms a hardening change before release."
+    open: false
+    open_note: "Settled 7 December 2026 (Product Development 2): while the incident is open, Security operations & incident response confirms a hardening before release."
 
   - id: "pt:operation/secure-coding/decline-security-change"
     purpose: "Decline a drafted security change, so that it does not stand."
@@ -253,5 +258,4 @@ events: []
 
 open_questions:
   - "No event is written: the capability emits nothing across a domain boundary on a cross-domain contract; a security question back to Security policy & risk has no row."
-  - "Whether Security operations & incident response confirms a hardening change is open (contract open question 1)."
   - "Which changes after a security incident sit here rather than in Live product maintenance is open (contract open question 4)."

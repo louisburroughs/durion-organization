@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
 ---
 
 # Secure coding: capability contract
@@ -37,6 +38,8 @@ Promises the Product Team, and whoever relies on its product being secure, that 
 | Results of the security checks | What the scanners in the delivery pipelines found in a change | Delivery engineer (graph contributing edge, "Security checks in the delivery pipelines"); DevOps (same domain) | no | when a change is checked |
 | Standards' decision on an exception | Granted or refused | Standards, through Architecture and framework selection (`pt:catalog/contract/architecture-and-framework-selection`) | no | when a change departs from an approved standard |
 | The approval | That the Product engineer approves or declines the drafted change | Product engineer | no | always, before a change takes effect |
+| Confirmation that a hardening closes the cause | That the hardening change closes the security incident's cause | Security operations & incident response, Business Support Team (decided 7 December 2026, Product Development 2; the message is not yet on a context-map row) | no | while a security incident is open, before a hardening change is released |
+| Fixes found in the joint review | The fixes the joint post-incident review calls for | Post-incident review, SRE (same domain) | no | after the joint review |
 | Rated security-test findings; vulnerability notices | Findings or vulnerabilities to fix | Security policy & risk; Security operations & incident response. Open: no context-map row carries either into Product engineering (open question 5) | Open: assumed no | Open |
 
 ## Outputs
@@ -53,17 +56,18 @@ Promises the Product Team, and whoever relies on its product being secure, that 
 2. Before a change is checked against a security policy: the policy is approved and published (scenario "The product is built to the published security policies as they are"; made true by `bss:capability/security-policy-and-standards` through the cross-domain contract). Not yet true for any policy in the repository.
 3. Before a departure from an approved standard stands: Standards has granted the exception (scenario "A change that departs from an approved standard waits for Standards"; Product Team domain map, Decisions from review; made true through `pt:capability/architecture-and-framework-selection`).
 4. In this journey, before a hardening change is drafted: Incident response has handed the fixes the contained incident calls for to Product engineering (scenario "The product is hardened after a contained security incident..."; `pt:catalog/contract/incident-response`).
+5. While the security incident is open, before a hardening change is released: Security operations & incident response has confirmed that it closes the incident's cause (scenarios "The product is hardened after a contained security incident..." and "A hardening change Security operations has not confirmed is not released while the incident is open"; decided 7 December 2026, Product Development 2).
 
 ## Guarantees
 
 1. The product never changes on a security change the Product engineer has not approved; a declined draft does not stand (scenario "A security change to the product stands only once the Product engineer has approved it").
 2. A change is checked against the published security policies as published; the team keeps no version of its own and treats no unapproved policy as binding (scenario "The product is built to the published security policies as they are"; `bss:catalog/policy/security-policies-published-once-for-every-team`, points 3 and 4).
 3. A change that departs from an approved standard does not stand without a granted exception; the departure leaves this capability only as a request to Standards through Architecture and framework selection, and the team never decides the exception (scenario "A change that departs from an approved standard waits for Standards").
-4. An approved change leaves this capability only as a release to DevOps; nothing is deployed here (scenario "The product is hardened after a contained security incident and the hardening is deployed in DevOps").
+4. An approved change leaves this capability only as a release to DevOps; nothing is deployed here; while a security incident is open, a hardening change leaves only once Security operations & incident response has confirmed it closes the cause; fixes found in the joint post-incident review are built here in a stage of their own (scenarios "The product is hardened after a contained security incident and the hardening is deployed in DevOps", "A hardening change Security operations has not confirmed is not released while the incident is open" and "Fixes found in the joint post-incident review are built through Secure coding"; Product Development 2).
 5. A security question no published policy covers is not answered with an assumed rule; it is taken to Security policy & risk (scenario "A security question no published policy covers is not answered with an invented rule").
 6. It sets no security policy and decides no standard or exception (bss policy, points 1 and 3; capability entry, Exceptions; no scenario).
 
-It promises nothing about what makes the product "hardened", whether Security operations & incident response confirms a hardening change, or how changes after an incident are divided with Live product maintenance (open questions 1 and 4).
+It promises nothing about what makes the product "hardened", or how changes after an incident are divided with Live product maintenance (open question 4).
 
 ## Error behaviour
 
@@ -83,7 +87,7 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | The team is asked to decide an exception to an approved standard itself | `pt.not-permitted.matter-reserved-outside-team` (existing) | No exception is decided here (guarantee 3) | Ask Standards through Architecture and framework selection |
 | An interim exception to a published security policy is wanted | `bss.undecided.security-policy-exception-route` (existing) | The policy applies as published | Stop and raise the open question (open question 3) |
 | The capability is asked to deploy a change itself | `pt.not-permitted.deployment-sits-in-devops` (existing) | Nothing is deployed here (guarantee 4) | Pass the release to Release deployment in DevOps |
-| A hardening change is to be released and it must be known whether Security operations & incident response confirms it first | `pt.undecided.hardening-confirmation-by-security-operations` | Open; the change stands only on the Product engineer's approval | Stop and raise the open question (open question 1) |
+| A hardening change is to be released while the security incident is open and Security operations & incident response has not confirmed it closes the cause (precondition 5) | `pt.not-ready.hardening-not-confirmed-by-security-operations` | Nothing is passed to DevOps (guarantee 4) | Ask Security operations & incident response for confirmation |
 | Rated security-test findings are to arrive in Product engineering | `bss.undecided.security-test-findings-handover-message` (existing) | Open | Stop and raise the open question (open question 5) |
 | A vulnerability notice is to arrive from Security operations & incident response | `pt.undecided.vulnerability-notice-handover-not-agreed` (existing) | Open; fixes handed from SRE are still used | Stop and raise the open question (open question 5) |
 
@@ -104,7 +108,7 @@ Edges within `pt:journey/security-incident-product-side` only.
 | `pt:capability/secure-coding` | parallel_with | `pt:capability/backup-and-restore-operation` | Both at stage 5; no source orders recovery and hardening |
 | `pt:capability/secure-coding` | precedes | `pt:capability/post-incident-review` | Stage 5 before stage 7; mere order, no precondition of the review names a hardening change |
 
-Not reported: an edge with `bss:capability/security-incident-response`. Whether it confirms a hardening change is open (open question 1).
+Not yet in the graph (decided 7 December 2026, Product Development 2): `pt:capability/secure-coding` requires `bss:capability/security-incident-response` (precondition 5, confirmation of a hardening while the incident is open), and `pt:capability/post-incident-review` precedes `pt:capability/secure-coding` in a new stage of `pt:journey/security-incident-product-side` after the joint review.
 
 ## Links
 
@@ -118,7 +122,7 @@ Not reported: an edge with `bss:capability/security-incident-response`. Whether 
 
 Question 1 is for the steward; the rest are parked.
 
-1. Whether Security operations & incident response must confirm that a hardening change closes the incident's cause before it is released, or only learns of it in the joint review. Would change the outcome of the scenario "The product is hardened after a contained security incident..." and guarantee 4.
+1. Settled on 7 December 2026 (Product Development 2): Security operations & incident response confirms a hardening before release while the incident is open (precondition 5). Needs agreement from `bss-data-management-security`; no context-map row yet carries the confirmation.
 2. No security policy content and no approved standard is written, so preconditions 2 and 3 cannot yet be checked.
 3. Whether an interim exception to a published security policy can be asked for, and who grants it.
 4. Where hardening ends and Live product maintenance begins; and whether a security standard from Security policy & risk binds before Standards approves it.

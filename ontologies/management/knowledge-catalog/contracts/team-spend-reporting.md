@@ -16,18 +16,20 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 17)
 ---
 
 # Team spend reporting: capability contract
 
-Promises each team that the expense and company-card spend that belongs to it is reported back to it against its budget, in agreement with the team's books, as information only. It never approves, refuses or changes a team's budget or spending, and never changes the books. Written for `bss:journey/budget-planning-advice`, stage 2; the capability's other journeys were not examined (capability entry, "Used by").
+Promises each team that the supplier, expense and company-card spend that belongs to it is reported back to it against its budget in one report, in agreement with the team's books, as information only, and that Business Support's Financial Advisory receives the same report (Finance & Investor Relations 1). It never approves, refuses or changes a team's budget or spending, and never changes the books. Written for `bss:journey/budget-planning-advice`, stage 2; the capability's other journeys were not examined (capability entry, "Used by").
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's accounts in the books | That the team has its own accounts (domain map: "per-team and consolidated accounts") | Accounting & financial reporting (same domain) | no | always |
-| The team's recorded spend | Expense and company-card spend that belongs to the team, as recorded in its books. Open: whether supplier spend is included (entry, open question 1) | Accounting & financial reporting (same domain); the spend arises in Payables | Open; flagged yes until decided: a claim belongs to an employee and a card to a card holder (entry, open question 5). Held in Payables and in the books | when a report is issued |
+| The team's recorded spend | Supplier, expense and company-card spend that belongs to the team, as recorded in its books (Finance & Investor Relations 1) | Accounting & financial reporting (same domain); the spend arises in Payables | Only the minimum needed (Finance & Investor Relations other 17); flagged yes until Data Management & Security reviews it (entry, open question 5). Held in Payables and in the books | when a report is issued |
 | The team's budget | The budget the spend is set against. Open: no agreed message carries it (entry, open question 2) | Open (each team's own budget subdomain holds it) | no | when a report is issued |
 | The period the report covers | Open (entry, open question 3) | Open | no | always |
 | A team's wish to read its spend report | That the team the report is about reads it; an input fact, not a request that is approved | The team's own budget subdomain (Team budget & P&L in a Product Team); candidate role Team finance steward | no | when a report is read |
@@ -36,9 +38,9 @@ Promises each team that the expense and company-card spend that belongs to it is
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The spend report | The team's expense and company-card spend for the period covered, set against its budget | Team budget & P&L (Product Team); Team budget & profit-share allocation (Business Support Team; Technical Team) (context-map rows) | Open; flagged yes until decided (entry, open question 5) |
-| The Management Team's own spend report | The same, for the Management Team | Team budget & profit-share allocation (Management Team; graph). Open: no context-map row carries it (entry, open question 6) | Open; flagged yes until decided |
-| The recorded spend, for the review of a draft budget | Open: no context-map row carries the spend report to Business Support's Financial Advisory (entry, open question 4) | Open | Open |
+| The spend report | The team's supplier, expense and company-card spend for the period covered, set against its budget, in one report | Team budget & P&L (Product Team); Team budget & profit-share allocation (Business Support Team; Technical Team) (context-map rows) | Aggregates or the minimum needed (Finance & Investor Relations other 17); flagged yes until reviewed (entry, open question 5) |
+| The Management Team's own spend report | The same, for the Management Team | Team budget & profit-share allocation (Management Team; graph). Open: no context-map row carries it (entry, open question 6) | As above |
+| The same spend report, to Financial Advisory | The report the team receives (Finance & Investor Relations 1) | Business Support's Financial Advisory (Pricing, budgeting & expense advisory, to be confirmed). No context-map row carries it yet (entry, open question 4) | As above |
 
 ## Preconditions
 
@@ -49,12 +51,14 @@ Promises each team that the expense and company-card spend that belongs to it is
 
 ## Guarantees
 
-1. The expense and company-card spend that belongs to a team is reported back to that team against its budget ("A team's expense and company-card spend is reported back to it against its budget"; policy, points 1 and 2).
+1. The supplier, expense and company-card spend that belongs to a team is reported back to that team against its budget, in one report ("A team's supplier, expense and company-card spend is reported back to it against its budget"; policy, points 1, 2 and 5).
 2. The spend in the report is the spend recorded in the team's books ("The spend report agrees with the team's books").
 3. Every team is reported its own spend: a Product Team, the Business Support Team and the Technical Team ("Every team is reported its own spend"; policy, point 3).
 4. The report is information. It never approves or refuses a team's spending, and what to do about the spend remains the team's decision ("The spend report is information and decides nothing for the team"; policy, point 4).
 5. Issuing or reading a report never changes the books or a team's budget ("The spend report agrees with the team's books"; "The spend report is information and decides nothing for the team").
 6. A team that drafts or revises its operating budget has the spend report issued to it to hand, and the decision on the budget remains the team's ("A team drafting its budget has its recorded spend to hand").
+7. Business Support's Financial Advisory receives the same report as the team ("The same spend report goes to Financial Advisory"; policy, point 6).
+8. The report carries only aggregates or the minimum personal data needed ("The spend report passes on only aggregates or the minimum needed"; policy, point 7).
 
 ## Error behaviour
 
@@ -66,11 +70,11 @@ Codes are defined in [`errors.md`](errors.md). No scenario covers any of these; 
 | The team's budget is not available to set the spend against | `mgmt.undecided.team-budget-not-available-for-spend-report` | Nothing is shown as a budget that the team has not set (guarantees 2 and 5). Open: whether spend is then reported without a comparison | Stops and raises the open question (entry, open question 2) |
 | A report is to be issued or read for a period no rule defines, or for a period that is not closed | `mgmt.undecided.spend-reporting-period` | Open | Stops and raises the open question (entry, open question 3) |
 | A team asks for its spend report and none has been issued for that period | `mgmt.not-found.spend-report-not-issued` | Nothing is returned as a report; the books are unchanged | Asks again once the report has been issued |
-| A team's spend report is asked for by someone other than that team | `mgmt.undecided.spend-report-readers` | The team's own report stays available to it; nothing is given on an unrecorded link | Stops and raises the open question (entry, open question 4) |
+| A team's spend report is asked for by someone other than that team or Business Support's Financial Advisory | `mgmt.undecided.spend-report-readers` | The team's own report stays available to it and to Financial Advisory; nothing is given on an unrecorded link | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
-- `mgmt:catalog/policy/spend-reported-back-to-each-team`: guarantees 1, 3 and 4.
+- `mgmt:catalog/policy/spend-reported-back-to-each-team`: guarantees 1, 3, 4, 7 and 8.
 - "Every payment is recorded" (Management context map; no catalog entry yet): precondition 2 and guarantee 2.
 
 ## Related capabilities
@@ -94,10 +98,10 @@ Edges to other capabilities of the journey *Advising a team on its budget* (`bss
 
 ## Open questions
 
-1. Whether supplier spend is in the report (entry, open question 1). The guarantees name expense and company-card spend only, as the decision and the context-map rows do.
+1. Supplier spend is in the report (Finance & Investor Relations 1). The context-map rows still name expense and company-card spend only, and the graph has Team purchase payment only `precedes` this capability; both need updating.
 2. Precondition 3 has no source that makes it true: no agreed message carries a team's agreed budget to the Management Team (entry, open question 2). The code `mgmt.undecided.team-budget-not-available-for-spend-report` marks it.
 3. The schedule and the period, and spend of a period that is not closed (entry, open question 3). The funding envelope contract's `mgmt.not-ready.period-not-closed` is not reused here because no source says a spend report waits for the close.
-4. Who besides the team may read its report, and how the recorded spend reaches Business Support's review of a draft budget (entry, open question 4). `bss:catalog/contract/budget-planning-advice` takes the draft budget and the product results as inputs, not the spend report.
-5. Whether the report shows which person claimed or spent (entry, open question 5). The personal-data cells follow from the answer.
+4. Financial Advisory receives the report (Finance & Investor Relations 1), but no context-map row or cross-domain contract carries it yet, and `bss:catalog/contract/budget-planning-advice` takes the draft budget and the product results as inputs, not the spend report.
+5. Whether the minimum personal data in a report ever includes who claimed or spent (entry, open question 5). The personal-data cells stay flagged until it is reviewed.
 6. The Management Team's own report crosses from Finance & Investor Relations to Team Management with no context-map row (entry, open question 6).
 7. Precondition 1 names a capability with no catalog entry yet (Team and consolidated bookkeeping); its code here is the one the funding envelope contract already uses.

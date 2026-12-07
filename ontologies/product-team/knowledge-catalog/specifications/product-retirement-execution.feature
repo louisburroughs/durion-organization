@@ -12,10 +12,12 @@
 #          ontologies/product-team/domain-models/journey-map.md ("Retiring a product");
 #          ontologies/business-support/domain-models/journey-map.md ("Ending and transfer of contracts on product
 #          retirement, sale or spin-off", stage 6);
-#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode)
+#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10, 12 and 13)
 # The step "an accountable person gives the notice" rests on the graph's candidate mode and its reason.
-# Not specified because undecided: what a customer notice holds and when it is given; which steps are done here and
-#          which in Customer off-boarding, Customer environment closure, Pricing & subscriptions and DevOps; what shows
+# Not specified because undecided: what a customer notice holds and when it is given; which steps other than the
+#          switch-off are done here and which in Customer off-boarding, Customer environment closure, Pricing &
+#          subscriptions and DevOps (Legal 12, Business Support, is carried by its own agent); what shows
 #          that the retirement is complete and who confirms it; a customer who disputes the ending; what happens to the
 #          team afterwards; a retirement decision changed after execution has begun.
 Feature: Product retirement execution
@@ -27,9 +29,36 @@ Feature: Product retirement execution
     And the customer contracts to be ended are listed in the customer contract register
     When the Retirement coordinator carries out the retirement
     Then an accountable person gives the product's customers notice
-    And each customer's data is returned or deleted under the data rules from Records management & retention
-    And the product's customer contracts are ended
-    And the product is switched off
+    And each customer's data is returned or deleted under the approved data rules from Records management & retention
+    And the product's customer contracts are ended on their prepared, approved and signed notices
+    And the switch-off is ordered after the harvest, and Production infrastructure operation switches the product off
+
+  Scenario: The retirement plan is held here and Work planning only schedules it
+    Given the Management Team has decided to retire the product
+    When the Retirement coordinator sets out the retirement plan
+    Then the retirement plan is held in Product retirement execution
+    And Work planning schedules the plan's steps and holds no plan of its own
+
+  Scenario: A contract is not ended without its signed notice
+    Given the Management Team has decided to retire the product
+    And the notice ending a customer contract has not been prepared, approved and signed
+    When the contract is to be ended
+    Then the contract is not ended
+    And the other steps of the retirement go ahead without waiting
+
+  Scenario: Data waits for approved data rules and nothing else waits for them
+    Given the Management Team has decided to retire the product
+    And the data rules for the product's customer data are not yet approved
+    When the retirement is carried out
+    Then no customer data is returned or deleted
+    And customers are still given notice and the other steps go ahead
+
+  Scenario: The harvest comes before records are disposed of and the product is switched off
+    Given the Management Team has decided to retire the product
+    And the harvest of the product's innovations and reusable knowledge has not been done
+    When the product's records are to be disposed of or the product switched off
+    Then no disposal and no switch-off is ordered
+    And they are ordered once the harvest has been handed over
 
   Scenario: Nothing is carried out without the Management Team's decision
     Given the Management Team has not decided to retire the product

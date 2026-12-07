@@ -15,6 +15,7 @@ sources:
   - tech:catalog/contract/ontology-coverage-measurement
   - tech:catalog/contract/ontology-consistency-checking
   - pt:catalog/contract/automated-testing
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9)
 ---
 
 # Pipeline ontology checks
@@ -51,11 +52,12 @@ Settled by recorded decisions:
 
 - The Technical Team runs no team's pipeline and nothing in production; Product Teams run their own pipelines (Technical domain map, purpose, Delivery Practices & Tooling and scope decisions; [policy](../policies/tools-development-sandboxes-are-non-production.md)).
 - The checks change nothing in a team's ontology and require nothing of the team; the team stays accountable for its ontology and adopts the checks by its own choice ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md)).
+- **A failed check is a finding.** The Product Team weighs it and sets whether a failed check blocks its own pipeline; it is a non-conformance only where an approved standard requires the check (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 2).
+- **Both routes are intended.** The tools reach Catalog stewardship & change control on the row "ontology validation tooling"; the packaged pipeline steps reach DevOps through CI/CD practices & pipeline tooling on the row "pipeline tooling, CI checks" (decided 7 December 2026, Knowledge Engineering 3).
+- **Findings come back only by the team's choice.** A team's findings feed the Technical Team's practice assessment only when the team chooses to share them, on the row "ontology validation tooling" (decided 7 December 2026, Knowledge Engineering 9).
 
 Not settled; each is an open question:
 
-- How a failed ontology check bears on the team's release decision (`pt:journey/pre-release-ontology-check`, stage 6, gap) (Open questions, 2).
-- Which route the checks take to a Product Team: through CI/CD practices & pipeline tooling's row "pipeline tooling, CI checks" to DevOps, or through this subdomain's row "ontology validation tooling" to Catalog stewardship & change control (Open questions, 1).
 - What coverage means, which the coverage checks depend on (`tech:catalog/contract/ontology-coverage-measurement`, open question 1).
 
 ## Rules it depends on
@@ -84,10 +86,10 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. The route to Product Teams. The Technical context map carries "ontology checks" to CI/CD practices & pipeline tooling, which reaches DevOps with "pipeline tooling, CI checks"; this subdomain also reaches Catalog stewardship & change control with "ontology validation tooling". In `pt:journey/feature-delivery`, stage 6, the checks are run by the Product engineer and the Delivery engineer, and in `tech:journey/pipeline-ontology-check-integration`, stage 3, by the Delivery engineer and the Catalog steward. Which row carries the checks to a team is not recorded.
-2. How a failed check bears on a team's release decision (`pt:journey/pre-release-ontology-check`, stage 6, gap), and whether a team's pipeline stops on a failed check. Nothing here promises either.
+1. The route to Product Teams. Decided 7 December 2026 (Knowledge Engineering 3): both routes, the tools on "ontology validation tooling" to Catalog stewardship & change control and the packaged pipeline steps on "pipeline tooling, CI checks" to DevOps (Exceptions).
+2. How a failed check bears on a team's release decision. Decided 7 December 2026 (Knowledge Engineering 2): a finding the team weighs; the team sets whether it blocks its own pipeline; a non-conformance only where an approved standard requires the check (Exceptions).
 3. The line between this capability (packaging the measurements as checks) and Ontology check integration (packaging checks as pipeline steps, AI-led and human-approved, in CI/CD practices & pipeline tooling) is not drawn beyond the graph descriptions. Needs agreement from `tech-delivery-practices-tooling`.
 4. Whether the Product Team's Automated testing includes the pipeline ontology checks (`pt:catalog/contract/automated-testing`, open question 5). Needs agreement from `pt-product-development`.
 5. How teams running a faulty check are warned: the journey map records that no validation-tooling fault notification capability exists (`tech:journey/ontology-quality-tool-fault`, stage 3, gap).
 6. Which checks guide 6 of the product-ontology guidelines (Proposed) expects at which moment (every change, every build, before a release) is a guideline, not a decision; which of them are packaged here is not recorded.
-7. Whether a team's findings come back to the Technical Team (`tech:journey/ontology-practice-assessment`, stage 1, gap).
+7. Whether a team's findings come back to the Technical Team. Decided 7 December 2026 (Knowledge Engineering 9): only when the team chooses to share them, on "ontology validation tooling" (Exceptions).

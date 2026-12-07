@@ -11,19 +11,20 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/context-map.md
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 4)
 ---
 
 # Service level performance reporting
 
 Measuring how each service performs against its published service level and reporting the result. This entry is limited to what the journey *Responding to a capacity shortfall* uses of it: the result being to hand when a shortfall is detected.
 
-The graph marks this capability `basis: proposal`: it was proposed by the domain agent and is not named in the domain map.
+The graph marks this capability `basis: proposal`: it was proposed by the domain agent and is not named in the domain map. The steward survey decided that it is wanted: "Reporting on how well Business Support meets its service levels sits in Service catalog & service levels, beside defining them, and feeds stage 1 of the shortfall journey" (decisions-steward-survey.md, Service Management 4).
 
 ## Where it sits
 
-Subdomain **Service usage & demand reporting**, in the Business Support Team's **Service Management** domain. (A subdomain says where the responsibility sits; it does not act.) The domain map gives the subdomain's responsibility as "What each team uses, reported transparently, to plan Business Support's capacity (not to charge teams)"; it does not mention service level performance (open question 1).
+Subdomain **Service catalog & service levels**, in the Business Support Team's **Service Management** domain, beside Service level definition (decisions-steward-survey.md, Service Management 4). (A subdomain says where the responsibility sits; it does not act.) The domain map gives the subdomain's responsibility as "The published list of services, how to request them, the service levels teams can expect, and the limits within which a team may buy a service from outside instead". The graph still places the capability in Service usage & demand reporting; moving it there is listed for the graph.
 
-The graph relates the capability to Service catalog & service levels ("definition of the service levels measured"), in the same domain, where the shared model is "Service, service level, request, usage" (context map, section 2), and to Shared services management in the Management Team ("destination of performance against the service agreements").
+The graph relates the capability to the other subdomain of the domain, where the shared model is "Service, service level, request, usage" (context map, section 2), and to Shared services management in the Management Team ("destination of performance against the service agreements").
 
 ## Roles
 
@@ -89,7 +90,7 @@ The sources describe performance by service ("how each service performs"), not b
 
 ## Open questions
 
-1. **Whether the capability is wanted, and where.** It is a proposal (`basis: proposal`); the domain map's wording for the subdomain covers usage only. Service level definition, which sets the levels, sits in the other subdomain of the domain.
+1. **Closed (Service Management 4):** the capability is wanted and sits in Service catalog & service levels, beside Service level definition, feeding stage 1 of the shortfall journey. Still open: whether its accountable role changes from the Service demand analyst to the Service catalog owner (the decision names the subdomain, not a role; parked with the role questions).
 2. **No service level has a value, and Service level definition has no catalog entry.** Until a level is published, nothing can be measured against it.
 3. **What is measured.** The graph's reason speaks of "request timestamps". What a service level promises (a time to respond, a time to finish, something else), per service, is not recorded, so neither is the measurement.
 4. **The period a report covers, and how often performance is measured.** Not recorded. The usage report's "reporting period" is also undefined.

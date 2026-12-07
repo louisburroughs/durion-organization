@@ -7,8 +7,10 @@
 #          Service Management to Product Teams; section 4, Product Teams),
 #          ontologies/business-support/domain-models/journey-map.md (Keeping people-practice materials current, stages 4 and 5),
 #          ontologies/business-support/knowledge-graph/graph.yaml (the capability's description and mode)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging
-# Limited to the journey bss:journey/people-practice-materials-upkeep, stage 5.
+# Limited to the journey bss:journey/people-practice-materials-upkeep, stage 5, except the last scenario,
+# which carries the steward survey decision Service Management 6 (bss:journey/service-change-or-retirement).
 # Not covered, because undecided: where publishing and versioning the materials themselves sits;
 # whether a revision of the materials changes the listing when the service stays the same; how a team
 # reaches the released materials from the listing; how teams are told of a change; a declined catalog change.
@@ -42,3 +44,12 @@ Feature: Service catalog publication
     When a team finds the service in the service catalog
     Then the team needs nobody's approval to use what the listing says
     And the listing states no charge to the team
+
+  Scenario: A service change or withdrawal not accepted in the service agreements leaves the listing as it is
+    Given the Business Support Team has decided by consensus to change or withdraw a listed service
+    And the Management Team's agreement owner does not accept the change in the service agreements
+    When a team looks for the service in the service catalog
+    Then the team finds the listing as it was last published, under the agreement still in force
+    And the disagreement goes to escalation in Governance, which returns it to the two sides without deciding
+    And a change that would move a responsibility assigned by a decision from review goes to the steward first
+    And nothing is withdrawn before the steward decides

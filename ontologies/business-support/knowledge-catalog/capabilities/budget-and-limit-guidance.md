@@ -13,6 +13,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/product-team/knowledge-graph/graph.yaml
   - bss:catalog/policy/procurement-advice-is-advisory
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
 ---
 
 # Budget and limit guidance
@@ -45,7 +46,7 @@ Candidate, from the graph: mode **AI-autonomous**, with **deterministic** as sec
 
 ## Starts when
 
-A team asks how planned buying fits within its budget and the outside-buying limits. In `pt:journey/operating-budget-setting` (stage 3, "Budget advice from Business Support") that is while the team gathers what its next operating budget must cover, before the budget is drafted at stage 4.
+A team asks how planned buying fits within its budget and the outside-buying limits. In `pt:journey/operating-budget-setting` (stage 3, "Budget advice from Business Support") that is while the team gathers what its next operating budget must cover, before the budget is drafted at stage 4. In `bss:journey/purchase-advice` the guidance is its own stage, after the comparison of vendor quotes, not part of the comparison (decisions-steward-survey.md, Procurement Advisory 2).
 
 ## Ends when
 
@@ -53,10 +54,10 @@ The team has been shown, as guidance, how what it plans to buy fits within its b
 
 ## Exceptions
 
-- **The outside-buying limits have no values.** They are set by the Management Team and published in the service catalog; none is defined yet (Management glossary, "Delegated limits"). Until they are, no purchase is presented as within or above a limit.
+- **The outside-buying limits have no values.** They are set by the Management Team and published in the service catalog; none is defined yet (Management glossary, "Delegated limits"). Until they are, no purchase is presented as within or above a limit: the guidance on limits is recorded as "not given, values missing" and the journey goes on (decisions-steward-survey.md, Procurement Advisory 2). The team is not held up.
 - **The planned buying does not fit the budget.** The guidance says so, and the team is pointed to funding, phasing or cost alternatives, which Financial Advisory sets out (`bss:capability/funding-and-phasing-options`). Source: glossary, "Plan that does not fit" (it names a purchase); policy "When a plan does not fit, alternatives are set out, not a refusal"; `bss:journey/over-limit-purchase-advice`, stages 1 and 2.
 - **The planned buying is above an outside-buying limit.** What follows is not recorded (Open questions, 4).
-- **No budget exists to guide within.** In this journey the guidance comes at stage 3 and the budget is drafted at stage 4 (Open questions, 1).
+- **No budget exists to guide within.** The guidance on the budget is recorded as "not given, values missing" and the journey goes on; the stage is not skipped and does not wait (Procurement Advisory 2). In `pt:journey/operating-budget-setting` the guidance comes at stage 3 and the budget is drafted at stage 4; whether the current period's agreed budget counts as a budget to guide within while the next is set is still open (Open questions, 1).
 - **The team decides against the guidance.** A decision that is the team's to take stands; the Management Team's limits stay in force (rules below).
 - **The review afterwards finds the guidance wrong.** What follows is not recorded (Open questions, 6).
 
@@ -73,7 +74,7 @@ Not rule entries, but recorded in the domain map: teams are not charged for the 
 
 - `pt:journey/operating-budget-setting`, "Setting the team's operating budget", **stage 3**, "Budget advice from Business Support", with Budget planning advice, Expense advice and Funding and phasing options.
 - Other Product Team journeys: `pt:journey/budget-revision` (stage 2), `pt:journey/price-and-plan-change` (3), `pt:journey/pricing-limit-change` (2).
-- Business Support journeys: `bss:journey/purchase-advice` (5), `bss:journey/over-limit-purchase-advice` (1), `bss:journey/outside-buying-clarification` (3), `bss:journey/expense-advice` (2), `bss:journey/buying-rule-change-propagation` (2), `bss:journey/delegated-limits-publication` (4).
+- Business Support journeys: `bss:journey/purchase-advice` (5 in the graph; to follow the comparison at 6 under Procurement Advisory 2), `bss:journey/over-limit-purchase-advice` (1), `bss:journey/outside-buying-clarification` (3), `bss:journey/expense-advice` (2), `bss:journey/buying-rule-change-propagation` (2), `bss:journey/delegated-limits-publication` (4).
 - Management Team journey: `mgmt:journey/delegated-limit-setting` (1). Technical Team journey: `tech:journey/operating-budget-cycle` (2).
 
 Only the first was examined for this draft.
@@ -88,7 +89,7 @@ Only the first was examined for this draft.
 
 ## Open questions
 
-1. **Which budget the guidance works within when the budget is being set.** In this journey the guidance is at stage 3 and the operating budget is drafted at stage 4 and agreed at stage 5. Whether the guidance here works within the current period's agreed budget, a draft that does not exist yet, or only against the outside-buying limits is not recorded. No scenario is written for a budget fit in this journey beyond what holds for any budget.
+1. **Which budget the guidance works within when the budget is being set.** In this journey the guidance is at stage 3 and the operating budget is drafted at stage 4 and agreed at stage 5. Where no budget exists, the budget part is recorded as "not given, values missing" and the journey goes on (Procurement Advisory 2). Whether the current period's agreed budget counts as the budget to guide within while the next is being set is not recorded.
 2. **Who gives it in this stage.** The graph makes the Sourcing advisor accountable; the journey's stage 3 names the Pricing and budget advisor and the Team finance steward only. Whether the Sourcing advisor takes part in the stage, or the guidance reaches the team through Financial Advisory's advice, is not recorded.
 3. **Where the guidance arrives in the team.** The context-map row lands in Purchasing & outside services; the budget is drafted in Team budget & P&L. No row runs from Sourcing & purchasing advice to Team budget & P&L. Needs agreement from `pt-finance`.
 4. **A planned purchase above an outside-buying limit.** The domain map says buying outside is allowed "within limits" and records what happens above the limit for contract signature only. Whether such a purchase goes to the Management Team, is split, or cannot be made is not recorded. Needs agreement from `mgmt-shared-operations` and `pt-finance`.

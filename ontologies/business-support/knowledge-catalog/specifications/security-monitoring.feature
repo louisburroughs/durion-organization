@@ -6,11 +6,25 @@
 #          Security policy & risk, candidate); role bss:role/security-incident-responder (description);
 #          Business Support domain map (Security operations & incident response); Business Support context
 #          map ("security policies"); bss:journey/security-incident-response, stages 1 and 2;
-#          graph node bss:capability/out-of-hours-security-response (description)
+#          graph node bss:capability/out-of-hours-security-response (description);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1, 5)
 # rules: bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
-# Not covered, because undecided: which systems and accounts are watched and how their events arrive; what
-# "needs action" means; personal data in monitoring. See Open questions in capabilities/security-monitoring.md.
+# Not covered, because undecided: which security events each holder sends; what "needs action" means;
+# personal data in monitoring. See Open questions in capabilities/security-monitoring.md.
 Feature: Security monitoring
+
+  Scenario: Products, corporate systems and AI agent activity are watched from the events their holders send
+    Given a Product Team runs its product, Workplace technology & support runs the corporate systems, and a team runs an AI agent
+    And the Technical Team's trail tooling records the agent's trail
+    When a holder's own observability forwards an agreed security event
+    Then Security monitoring watches that event
+    And the holder keeps running its own system, and nothing beyond the agreed events crosses
+
+  Scenario: An alert starts triage, not incident response
+    Given an alert has been raised
+    When it reaches Security operations & incident response
+    Then triage starts in Security incident response
+    And incident response starts only once triage confirms an incident
 
   Scenario: A security event that needs action raises an alert for the Security incident responder
     Given detection rules and AI triage watch Durion's systems and accounts

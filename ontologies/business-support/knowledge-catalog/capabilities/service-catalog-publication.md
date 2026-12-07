@@ -11,6 +11,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/context-map.md
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6)
 ---
 
 # Service catalog publication
@@ -53,6 +54,7 @@ Settled by a recorded source:
 - **A change that is not approved.** It is not published; the catalog teams see stays as it was (graph, reason for the mode).
 - **A charge.** No listing states a charge to a team: "Business Support is funded by an agreed percentage of total company profits, so teams are **not charged** for services" (domain map, Service Management; Scope decisions, "Funding").
 - **A gate.** Finding or using a listed service needs nobody's approval: every interface to a Product Team is "a service they request or a published constraint with help to meet it" (context map, section 4; design principle 2).
+- **A change or withdrawal of a service that the Management Team's agreement owner does not accept** (from `bss:journey/service-change-or-retirement`, outside this entry's journey). The current agreement stays in force, so the listing stays as last published; the disagreement goes to escalation (Governance), which returns the matter to the two sides rather than deciding; and a change that would move a responsibility assigned by a decision from review goes to the steward first, with nothing withdrawn before the steward decides (decisions-steward-survey.md, Service Management 6).
 
 Not settled; each is an open question:
 

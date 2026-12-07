@@ -4,10 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/signature-routing]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, mgmt:catalog/contract/above-limit-contract-signature]
-# Decisions applied (survey knock-on, 7 December 2026):
-#   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)
-#   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, mgmt:catalog/contract/above-limit-contract-signature, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)"]
 ---
 
 # Signature routing
@@ -36,7 +33,12 @@ A final contract has been prepared for signature (`bss:journey/contract-request-
 ## Ends when
 
 - The contract is above the delegated signature limit: it has been sent to the Management Team (Governance) for signature (context maps, "contracts above delegated limits"). What then comes back, by the Management Team's own contract, is the signed contract or a return with reasons ([Above-limit contract signature](../../../management/knowledge-catalog/contracts/above-limit-contract-signature.md), guarantee 1).
-- The contract is within the limit: the team that asked knows that it is, and that it is signed under the delegated authority and not by the Management Team. Who signs it is open (open question 1).
+- The contract is within the limit: the team that asked knows that it is, and it is signed under the delegated authority, not by the Management Team, by a Contract support role on Governance's list of signatories (decided 7 December 2026, Legal 1).
+
+## Decided by the steward survey (7 December 2026)
+
+- **One check, here** (Legal 1). The one check against the delegated signature limit sits in this capability. Sales & customer contracts and Purchasing & outside services (Product Team) call it rather than keep their own; it reads the limit Governance sets and the service catalog publishes. Within the limit, a Contract support role on Governance's list of signatories signs. A sale's terminations and assignments do not pass this check: they go straight to Management Team signature.
+- **Required results on record** (Legal 2). Only legal obligations and Business Support's published security and privacy policies are conditions of signature, applied by contract type; vendor security applies to vendors only; sanctions screening follows Compliance's programme; trade advice is used only where Contract support sees a trade question. This capability checks only that each result the contract's type requires is on record; it does not judge the result.
 
 ## Exceptions
 
@@ -51,7 +53,7 @@ Settled by a recorded source:
 Not settled; each is an open question:
 
 - The limits have no values, so no contract can be tested against one.
-- Which subdomain and role hold the delegated authority within the limits.
+- Which results each contract type requires before signature (Legal 2 decides the kinds, not the list per type).
 - What "value and type" of a contract mean, and who states them.
 - Whether a renewal, an amendment, a notice, a termination or an assignment is tested against the same limits as a new contract.
 - The Management Team returns a contract with reasons.
@@ -83,10 +85,10 @@ The RAG holds no source on what makes a signature bind the corporation (Delaware
 
 ## Open questions
 
-1. **Where does the delegated authority within the limits sit?** The Business Support graph gives a Business Support role, the Delegated contract signatory, "signing external contracts that fall within delegated limits". The Management policy says "A team signs within its limit", and the Product Team's graph holds its own capability, Contract signature routing (`pt:capability/contract-signature-routing`), which "gets each customer contract signed under delegated authority when within limits, and by the Management Team when above them". The domain map does not say (gap in `bss:journey/contract-request-to-signature`, stage 7). The answer decides whether signing within the limits is part of this capability and who owns it.
-2. **Two routes carry a contract above the limits to Governance:** the Business Support row ("contracts above delegated limits") and the Product Team's own two-way Governance row ("contracts above delegated limits ... in"). Stage 6 of the journey uses both this capability and the Product Team's. Which route a customer contract takes, or whether both checks run, is not recorded.
+1. *Closed by Legal 1 (7 December 2026):* within the limits a Contract support role on Governance's list of signatories signs. Which candidate role that is (the Delegated contract signatory in the graph) stays a role question. The Management policy's "A team signs within its limit" now states an old position (listed for the Management Team).
+2. *Closed by Legal 1:* there is one check, in this capability; the Product Team's Contract signature routing (`pt:capability/contract-signature-routing`) and Purchasing & outside services call it. Whether the Product Team's own Governance row for contracts above delegated limits stays is for the context maps.
 3. The delegated signature limit has no value, and what it is measured in (the contract's value, its type, its term) is not defined; the graph says "value and type".
-4. Whether renewals, amendments, notices, terminations and assignments follow the same limits as new contracts (policy, open question 4). Five of the journeys that use this capability are of those kinds.
+4. Whether renewals, amendments, notices, terminations and assignments follow the same limits as new contracts (policy, open question 4). Five of the journeys that use this capability are of those kinds. Legal 1 settles one case only: a sale's terminations and assignments go straight to Management Team signature.
 5. The signer above the limits is named only as "the Management Team"; which role signs is an open role question (journey gap, stage 7).
 6. What a team may do when the Management Team returns a contract with reasons (Management contract, error behaviour: open).
 7. Whether a contract held in the Management Team's Procurement is tested against a delegated limit at all (Management error vocabulary, `mgmt.undecided.purchase-contract-and-signature`).

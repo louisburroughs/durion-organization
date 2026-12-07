@@ -18,6 +18,8 @@ sources:
   - mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
   - pt:catalog/contract/on-call-and-operating-procedures
   - pt:catalog/contract/reliability-monitoring
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
 ---
 
 # Incident response
@@ -41,7 +43,7 @@ The graph relates the capability to four other subdomains:
 
 All roles are candidates from the graph. None is agreed.
 
-- **Accountable:** Incident coordinator (`pt:role/incident-coordinator`), "held in rotation without authority over members".
+- **Accountable:** Incident coordinator (`pt:role/incident-coordinator`), "held in rotation without authority over members". During a product incident the Incident coordinator decides a roll-back and the Delivery engineer carries it out (decided 7 December 2026, Product Development 1).
 - **Contributing:** Site reliability engineer (technical diagnosis and resolution of the incident); Support specialist (customer-facing communication during the incident); Product engineer (code fixes during the incident).
 - **Named on journey stages, without a graph edge to the capability:** Delivery engineer (`pt:journey/product-incident`, stage 4; `pt:journey/production-release`, stage 6); Team governance liaison (`pt:journey/emergency-referral`, stage 1); Security incident responder, Business Support Team (`pt:journey/security-incident-product-side`, stage 1; `mgmt:journey/cross-team-emergency`, stage 1).
 
@@ -72,7 +74,9 @@ Drawn from the triggers and stages of the journeys that use the capability (cand
 
 Settled by a recorded decision or a catalog rule:
 
-- **Security involved.** The incident is handled jointly with Business Support's Security operations & incident response, below the level of a declared emergency (domain map, SRE row; [security incidents are coordinated below the level of a declared emergency](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md), point 1).
+- **Security involved.** The incident is handled jointly with Business Support's Security operations & incident response, below the level of a declared emergency (domain map, SRE row; [security incidents are coordinated below the level of a declared emergency](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md), point 1). Incident response carries a confirmed report into triage and triggers Security incident response in Business Support (decided 7 December 2026, Product Development 2; needs agreement from `bss-data-management-security`).
+- **Roll-back during an incident.** The Incident coordinator decides it; the Delivery engineer carries it out through Release planning and rollback (Product Development 1).
+- **Binding decisions of a declared emergency** reach the Incident coordinator through Consensus decisions & escalation and prevail over the team's own incident handling (Product Development 1; needs agreement from `pt-management`).
 - **Crosses teams or cannot wait for consensus.** The team does not declare an emergency. Declaring and coordinating it, and the binding decisions, are reserved to the Management Team, in Enterprise risk; the team keeps handling its own product incidents below that level (Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?"; [emergencies that cross teams are declared and coordinated in Enterprise risk](../../../management/knowledge-catalog/policies/cross-team-emergencies-declared-in-enterprise-risk.md), points 1 to 3). Here the incident is passed on for referral; the referral itself sits in Consensus decisions & escalation (`pt:capability/emergency-referral-and-response`; graph edge).
 - **Not declared.** A referral the Management Team does not declare an emergency leaves the incident with the team, below that level (`mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 3).
 - **Outside messages in a declared emergency** are approved in Brand & corporate communications; the team still delivers messages to its own customers (same decision; [communications in the corporation's name](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), point 3).
@@ -126,7 +130,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `mgmt:jo
 
 1. **Classification of incidents** (security, data loss, AI agent, cross-team) is not defined. For the steward: it decides which journey an incident leaves into, so it would change the stages of `pt:journey/product-incident`.
 2. **The criteria for passing an incident on for referral** ("crosses teams or cannot wait for consensus") are not set; they are the same undefined criteria as the declaration's.
-3. **Which Product Team subdomain refers.** The context maps carry the referral from Consensus decisions & escalation; the graph relates both this capability and Enterprise risk's emergency capability to SRE; and no context-map row carries an incident from SRE to Consensus decisions & escalation (Management cross-domain contract, open question 1). Needs agreement from `pt-management`.
+3. **Which Product Team subdomain refers.** The context maps carry the referral from Consensus decisions & escalation; the graph relates both this capability and Enterprise risk's emergency capability to SRE; and no context-map row carries an incident from SRE to Consensus decisions & escalation (Management cross-domain contract, open question 1). Needs agreement from `pt-management`. Product Development 1 (7 December 2026) settles the return path: a declared emergency's binding decisions reach the Incident coordinator through Consensus decisions & escalation; the row from SRE is still missing.
 4. **Containment.** Which side decides steps that take the product offline, and whether the team may contain a security incident before Security operations takes part. Needs agreement from `bss-data-management-security`.
 5. **Customer-facing communication** during an incident: the Support specialist contributes (graph), but no context-map row carries incident status from SRE to Customer support; only reports flow the other way.
 6. **What the incident record holds about people** (customers who reported, members on call, people affected) is not recorded; the flags have not been reviewed by Data Management & Security.

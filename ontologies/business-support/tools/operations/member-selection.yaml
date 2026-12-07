@@ -57,8 +57,8 @@ operations:
         - "bss:role/bss-consensus-steward"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 3: whether the team must have interviewed the candidates is not recorded."
+    open: false
+    open_note: "Closed by the steward survey, Team Management 3 (7 December 2026): the team interviews the candidates before it selects (contract precondition 2)."
 
   - id: "bss:operation/member-selection/list-candidates"
     purpose: "List the candidates for the vacancy with what the team learned of them and any requested screening result, for the members' own deliberation."
@@ -73,7 +73,7 @@ operations:
         from: "external party: candidate"
         personal_data: true
         required: always
-        note: "How candidates reach the team is Open (contract open question 1). Held in Membership & hiring, the team's own records."
+        note: "Through application intake, with the applicant record from the first application, for every open role (steward survey, Team Management 1). Held in Membership & hiring, the team's own records, once taken up."
       - fact: "The result of preliminary screening; never a background check"
         from: "bss:subdomain/candidate-screening-support"
         personal_data: true
@@ -84,11 +84,10 @@ operations:
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [2, 5]
+    guarantees: [2, 5, 6]
     errors:
       - "bss.not-ready.own-vacancy-not-opened"
       - "bss.not-ready.own-no-candidates-for-vacancy"
-      - "bss.undecided.own-candidates-screened-by-team-member"
     permission: "bss:permission/member-selection/list-candidates"
     callers:
       roles:
@@ -97,7 +96,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: whether a member who screened the team's own candidates takes part. Open question 5: lawful selection criteria have no rule in a catalog (US federal first, then the states involved, not listed; Canada differs by province)."
+    open_note: "Contract open question 2 is settled (steward survey, Team Management 3): a member who screened takes part as an ordinary member. Still open, open question 5: lawful selection criteria have no rule in a catalog (US federal first, then the states involved, not listed; Canada differs by province)."
 
   - id: "bss:operation/member-selection/record-team-selection"
     purpose: "Record the candidate the team reached consensus on as the team's selection, or that nobody was selected."
@@ -127,7 +126,7 @@ operations:
         to: "bss:subdomain/membership-hiring"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "bss.not-ready.own-vacancy-not-opened"
       - "bss.not-ready.own-no-candidates-for-vacancy"

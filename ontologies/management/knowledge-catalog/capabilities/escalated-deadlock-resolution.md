@@ -31,7 +31,7 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 Candidates from the graph; none is agreed.
 
-- Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
+- Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`). The resolution itself is the Management Team's consensus (Strategy & Governance 6); a CEO or CTO who is party to the matter steps aside.
 - Contributing: Management Team consensus facilitator (framing of the escalated decision with the conflict-of-interest rule applied); Chief technology officer (technical judgement on escalated technical deadlocks); Governance rules steward (record of the resolution against the operating rules).
 - On the other side, in the journey: the Team governance liaison (Product Team), the Business Support consensus steward and the Consensus facilitator (Technical Team) escalate; the Consensus facilitator and the Conflict coach (Business Support Team) report the steps already taken.
 
@@ -41,27 +41,28 @@ Candidate. Mode: human-only, with an AI-assisted secondary mode. Provider: in-ho
 
 ## Starts when
 
-A Product, Business Support or Technical Team escalates a decision it could not reach by consensus (context map: "escalated deadlocks in" from Product Teams; own hiring decisions "escalated when consensus is still not reached after facilitation" from the Business Support and Technical Teams). In `mgmt:journey/escalated-deadlock-resolution` this is stage 6, after the escalation (stage 3), the consultation on the steps already taken (stage 4) and the check for conflicts of interest (stage 5).
+A Product, Business Support or Technical Team escalates a decision it could not reach by consensus (context map: "escalated deadlocks in" from Product Teams; own hiring decisions "escalated when consensus is still not reached after facilitation" from the Business Support and Technical Teams). Before it escalates, the team has tried direct discussion and Business Support's consensus facilitation (conflict coaching only where it applies), and any member may escalate once facilitation has failed; a service complaint between teams uses the same route (Strategy & Governance 7). In `mgmt:journey/escalated-deadlock-resolution` this is stage 6, after the escalation (stage 3), the consultation on the steps already taken (stage 4) and the check for conflicts of interest (stage 5).
 
 ## Ends when
 
-The outcome has been returned to the team that escalated. For a hiring decision the outcome is direction to the team, which must then reach consensus itself (decision of 5 December 2026). The journey's outcome adds that the matter is recorded and that the team carries out the outcome; recording is stage 7 ([Team decision recording](team-decision-recording.md) and the team's own decision record).
+The outcome has been returned to the team that escalated. The outcome is direction that returns the matter to the team, which must then reach consensus itself; it binds the team only on a reserved matter (Strategy & Governance 6; for hiring, the decision of 5 December 2026). The journey's outcome adds that the matter is recorded; recording is stage 7 ([Team decision recording](team-decision-recording.md) and the team's own decision record).
 
 ## Exceptions
 
 Settled by a recorded decision:
 
-- On escalation the Management Team talks with Business Support first and learns only which earlier steps have been taken, never the content of coaching.
-- A hiring decision is taken up only when consensus is still not reached after Business Support's consensus facilitation.
-- The outcome of an escalated hiring decision never stands as the team's decision: no vacancy is opened and nobody is handed over for employment on it alone.
+- On escalation the Management Team talks with Business Support first and learns only which earlier steps have been taken, never the content of coaching. Escalated deadlock resolution itself asks Business Support for them (Strategy & Governance 7). A content-free fact of Business Support's suitability check is kept and shown on escalation, and the team supplies the steps Business Support never saw, such as direct discussion (Strategy & Governance other 17).
+- A matter is taken up only when direct discussion and consensus facilitation have been tried and consensus is still not reached; for a hiring decision, after Business Support's consensus facilitation (Strategy & Governance 7).
+- A reserved matter is referred to the Management Team, not escalated as a deadlock (Strategy & Governance 7).
+- The resolution is the Management Team's consensus. Before it decides, the Management Team applies the conflict-of-interest check (Strategy & Governance 3); a CEO or CTO who is party to the matter steps aside for the other (Strategy & Governance 6).
+- If the Management Team cannot agree on the resolution, its own-deadlock route applies ([Own-deadlock handling](own-deadlock-handling.md)), and the escalating team is told when the matter stalls (Strategy & Governance 6).
+- The outcome never stands as the team's decision unless the matter is reserved: for a hiring decision no vacancy is opened and nobody is handed over for employment on it alone.
 
 Not settled; each is an open question:
 
-- What the outcome is for the team when the matter is not a hiring decision.
-- Whether a failed consensus has become a persistent deadlock: the criteria and the escalation procedure are not defined.
-- A person who would take part in the resolution has a personal stake in the matter: what the conflict-of-interest rule requires is not recorded.
-- The team reaches consensus itself after escalating, or still cannot after the matter is returned to it.
-- The Management Team itself cannot agree on the resolution.
+- How long a matter may stall before the escalating team is told (policy content).
+- What the conflict-of-interest rule requires of a person with a personal stake who is not a CEO or CTO party to the matter: its content is not recorded.
+- The team still cannot reach consensus after the matter is returned to it.
 
 ## Rules it depends on
 
@@ -87,13 +88,13 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What the resolution is for the team when the matter is not a hiring decision: a decision that binds the team, or direction that returns the matter to its own consensus, as decided for hiring. The journey says the Management Team "resolves it and returns it to the team" and that "the team carries out the outcome"; the decision of 5 December 2026 covers hiring decisions only. For the steward: it changes the specification's outcome.
-2. Which role gives the resolution, and how: the graph names the Chief executive officer as accountable (candidate) and the Chief technology officer for technical deadlocks, while the journey's stage 6 also uses the Management Team's Consensus decision-making and Own-deadlock handling. Whether the resolution is the Management Team's consensus or belongs to the list of decisions of the CEO or the CTO is not recorded (Management domain map, open question 6, tabled). For the steward: it changes the capability's owner.
-3. The escalation procedure and the criteria for persistent deadlock (Product Team domain map, open question 2; operating model, "To define").
-4. Which steps must come first for a matter that is not a hiring decision (facilitation, conflict coaching, escalation readiness guidance).
-5. What an escalated decision may hold, and how a matter that rests on a member's TMLU, on candidates or on coaching is put without content that must stay where it is held.
-6. Whether the check for conflicts of interest (stage 5) is a condition of the resolution, and what the rule requires of a person with a personal stake; the rule's content is not recorded.
-7. What happens when the team resolves the matter itself after escalating, and when it still cannot reach consensus after a hiring decision is returned to it.
-8. No context-map row carries the outcome back to any team, and none carries the escalation of a Business Support or Technical Team matter that is not a hiring decision. Reported as hand-overs with no row.
-9. Four journeys of the Business Support Team use this capability for matters that are not a team's failed consensus (a service complaint, an unfulfilled commitment). Whether those are escalated deadlocks is not recorded.
-10. Whether the operating model's "action to protect team autonomy and performance" after repeated deadlock is part of this capability or of Product portfolio management (team failure determination) is not recorded.
+Settled on 7 December 2026: the outcome for a matter that is not a hiring decision is direction, binding only on a reserved matter (Strategy & Governance 6); the resolution is the Management Team's consensus (Strategy & Governance 6); the steps required before escalation and who may escalate (Strategy & Governance 7); the conflict-of-interest check comes before the resolution (Strategy & Governance 3); a service complaint between teams uses this route (Strategy & Governance 7).
+
+1. The graph still names the Chief executive officer as accountable (candidate role). The resolution is the Management Team's consensus; which role is accountable for running it is a role question, parked.
+2. The criteria for persistent deadlock beyond "facilitation has failed", and how long a stall may last before the escalating team is told (policy content).
+3. What an escalated decision may hold, and how a matter that rests on a member's TMLU, on candidates or on coaching is put without content that must stay where it is held.
+4. What the conflict-of-interest rule requires of a person with a personal stake; the rule's content is not recorded.
+5. What happens when the team resolves the matter itself after escalating, and when it still cannot reach consensus after the matter is returned to it.
+6. No context-map row carries the outcome back to any team, and none carries the escalation of a Business Support or Technical Team matter that is not a hiring decision. Reported as hand-overs with no row.
+7. Whether an unfulfilled commitment (a Business Support journey) is an escalated deadlock is not recorded.
+8. Whether the operating model's "action to protect team autonomy and performance" after repeated deadlock is part of this capability or of Product portfolio management (team failure determination) is not recorded.

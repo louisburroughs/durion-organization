@@ -38,26 +38,25 @@ operations:
         required: conditional
         note: "For a revision or a retirement."
       - fact: "The published security policies"
-        from: "open"
+        from: "bss:subdomain/security-policy-risk"
         personal_data: false
-        required: open
-        note: "No context-map row carries them to Standards (contract, open question 3)."
+        required: always
+        note: "The check against them is required before a decision (Shared Operations 2); no context-map row yet carries them to Standards (contract, open question 3)."
       - fact: "Regulatory requirements"
         from: "mgmt:subdomain/compliance"
         personal_data: false
-        required: conditional
-        note: "When a proposal bears on an obligation."
+        required: always
+        note: "The check against Compliance's obligations is required before a decision (Shared Operations 2)."
     outputs:
       - fact: "The review of the proposal, awaiting a decision"
         to: "mgmt:role/standards-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [3, 5, 6]
+    guarantees: [3, 5, 6, 8]
     errors:
       - "tech.not-ready.standard-proposal-not-approved"
       - "mgmt.not-found.standard-not-published"
       - "bss.undecided.security-policy-handover-message"
-      - "mgmt.undecided.standard-review-consultation"
       - "mgmt.undecided.security-standard-binding-route"
       - "tech.undecided.standard-proposal-content-not-defined"
       - "tech.undecided.standard-proposal-resubmission-after-decline"
@@ -74,13 +73,13 @@ operations:
       moment: before_effect
       what_is_approved: "The review and its recommendation; nothing is approved, returned or published until the Standards steward decides."
     open: true
-    open_note: "Who is consulted, how security policies reach Standards, and whether a security standard binds only once approved here are open (contract open questions 2 to 4)."
+    open_note: "Consultation is settled (no separate consultation; Shared Operations 2). How security policies reach Standards, and whether a security standard binds only once approved here, are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/technical-standards-approval/approve-standard"
     purpose: "Approve a proposed standard, revision or retirement, so that it passes to Standards publication and versioning."
     kind: command
     when_to_use: >-
-      Use it when a person holding the approving role has read the review of a proposal and approves it.
+      Use it to record that the Management Team has approved a proposal by consensus, with the CTO's agreement, after the check against security policies and obligations.
     when_not_to_use: >-
       Never called by an AI agent. It publishes nothing itself, decides no exception and changes no published security policy.
     inputs:
@@ -88,11 +87,16 @@ operations:
         from: "mgmt:subdomain/standards"
         personal_data: false
         required: always
-      - fact: "Technical judgement"
+      - fact: "The CTO's agreement"
         from: "mgmt:role/chief-technology-officer"
         personal_data: false
-        required: open
-        note: "Whether the CTO's agreement is a condition of approval is open (contract, open question 1)."
+        required: always
+        note: "A condition of approval (Shared Operations 1)."
+      - fact: "The Management Team's decision"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+        note: "Reached by consensus (Shared Operations 1)."
     outputs:
       - fact: "The approved standard, revision or retirement"
         to: "mgmt:subdomain/standards"
@@ -103,14 +107,13 @@ operations:
       - fact: "The decision record"
         to: "mgmt:subdomain/standards"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 4, 5, 6, 7]
+    preconditions: [1, 2, 3, 5]
+    guarantees: [1, 3, 4, 5, 6, 7]
     errors:
       - "mgmt.not-found.standard-proposal-not-received"
       - "mgmt.not-found.standard-not-published"
       - "mgmt.not-ready.standard-decision-not-made"
       - "mgmt.not-permitted.security-policy-changed-only-in-security-policy-risk"
-      - "mgmt.undecided.standard-approval-authority"
       - "mgmt.undecided.security-standard-binding-route"
       - "mgmt.undecided.working-standard-drafting-route"
     permission: "mgmt:permission/technical-standards-approval/approve-standard"
@@ -123,9 +126,9 @@ operations:
       required: true
       approver_role: "mgmt:role/standards-steward"
       moment: before_effect
-      what_is_approved: "That the proposed standard, revision or retirement is approved and passes to publication."
+      what_is_approved: "That the Management Team, by consensus with the CTO's agreement, approved the proposed standard, revision or retirement, which passes to publication."
     open: true
-    open_note: "Who approves (Management Team consensus or the CEO or the CTO) and when an approved standard starts to bind are open (contract open questions 1 and 9)."
+    open_note: "Who approves is settled (Management Team consensus with the CTO's agreement; Shared Operations 1); which role records a consensus decision, and when an approved standard starts to bind, are open (contract open questions 1 and 9)."
 
   - id: "mgmt:operation/technical-standards-approval/decline-proposal"
     purpose: "Return a proposed standard or revision to the Technical Team with reasons, or refuse a proposed retirement."
@@ -146,14 +149,13 @@ operations:
       - fact: "The decision record"
         to: "mgmt:subdomain/standards"
         personal_data: false
-    preconditions: [1, 3]
+    preconditions: [1, 3, 5]
     guarantees: [2, 4, 7]
     errors:
       - "mgmt.not-found.standard-proposal-not-received"
       - "mgmt.not-ready.standard-decision-not-made"
       - "mgmt.declined.standard-proposal-returned"
       - "mgmt.declined.standard-retirement-not-approved"
-      - "mgmt.undecided.standard-approval-authority"
       - "mgmt.undecided.retirement-decision-link-not-agreed"
     permission: "mgmt:permission/technical-standards-approval/decline-proposal"
     callers:
@@ -220,4 +222,4 @@ events:
 open_questions:
   - "The proposal arrives as an input fact; the Technical Team's event ids (tech:event/standards-proposal-drafting/...) are not mirrored here because consumed events are not written."
   - "The retirement row is one-way into the Management Team; no event carries a retirement decision back, and an approved retirement reaches teams through Standards publication and versioning."
-  - "No operation records the CTO's technical judgement: whether it is a condition of approval is open."
+  - "The CTO's agreement is a condition of approval (Shared Operations 1); it is an input of approve-standard, and no operation of its own records it."

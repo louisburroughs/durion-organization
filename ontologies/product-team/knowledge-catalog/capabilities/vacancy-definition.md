@@ -14,6 +14,8 @@ sources:
   - mgmt:catalog/specification/common-vacancy-definition
   - mgmt:catalog/contract/common-vacancy-definition
   - mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)
 ---
 
 # Vacancy definition
@@ -92,8 +94,8 @@ None, as the slot's entry says: a vacancy describes a role, not a person.
 
 The slot's open questions apply and are not repeated. The Product Team's own:
 
-1. **Who approves the role description.** The filler's reason says "the team approves it"; the accountable candidate role is the Membership coordinator; the team's decision to open the vacancy is already a consensus decision. Whether the approval is one role's, or the team's and so a second consensus in the stage, is not recorded (slot entry, Differences, 3, and open question 4). The decision of 5 December 2026 names one consensus before selection, the one to open the vacancy.
-2. **Of whom the opening is "asked".** The graph description says the team is "asking for the vacancy to be opened"; the Management Team's Hiring procedures contract has the procedures "used, not started" (slot entry, open question 1). The context-map rule that interfaces to Product Teams are never routine approval gates bears on the answer; it is not decided here.
+1. Settled; no longer open: **who approves the role description.** The role description is agreed inside the team's consensus to open the vacancy, not by one role and not by a second consensus (steward survey, Management 1, 7 December 2026; decision of 5 December 2026). Still open: the graph's mode reason ("the team approves it") and the slot's files say this in their own words until they are brought into line.
+2. Settled; no longer open: **of whom the opening is "asked".** Nothing crosses to Talent acquisition when the vacancy opens: the team opens it within the published procedures, which are used, not started, and nobody approves it (steward survey, Management 3, 7 December 2026). The graph description's "asking for the vacancy to be opened" now states an old position; the change is listed for the graph.
 3. **"Vacancy" and "role description" are not in the Product Team glossary.** The Management glossary holds both; this entry uses them in that sense.
 4. **This review.** The graph marks the filler as "not yet reviewed by the team's domain agent". This entry binds it as the graph has it; the description, the mode and the owner role are unchanged and stay candidates.
 5. **Role question, parked:** who holds the Membership coordinator role is a role question for the Management domain map's open questions.

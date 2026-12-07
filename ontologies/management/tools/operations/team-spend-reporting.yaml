@@ -22,11 +22,12 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "mgmt:operation/team-spend-reporting/issue-spend-report"
-    purpose: "Issue a team's spend report: its expense and company-card spend for the period covered, set against its budget, from the team's books."
+    purpose: "Issue a team's spend report: its supplier, expense and company-card spend for the period covered, set against its budget, from the team's books, to the team and to Financial Advisory."
     kind: command
     when_to_use: >-
       Use it on the reporting schedule, for every team that has accounts in the books, to report
-      back the expense and company-card spend that belongs to the team.
+      back the supplier, expense and company-card spend that belongs to the team in one report,
+      sent to the team and to Business Support's Financial Advisory.
     when_not_to_use: >-
       It never approves, refuses or changes a team's budget or spending, and it changes nothing
       in the books. Do not use it to show spend the books do not hold, or a budget the team has
@@ -40,7 +41,7 @@ operations:
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
         required: always
-        note: "Flagged until decided: whether it shows which person claimed or spent (contract open question 5). Open: whether supplier spend is included (open question 1)."
+        note: "Supplier, expense and card spend (Finance & Investor Relations 1). Only the minimum personal data needed (Finance & Investor Relations other 17); flagged until Data Management & Security reviews it (contract open question 5)."
       - fact: "The team's budget"
         from: "open"
         personal_data: false
@@ -64,8 +65,11 @@ operations:
       - fact: "The Management Team's own spend report"
         to: "mgmt:subdomain/team-budget"
         personal_data: true
+      - fact: "The same spend report, to Financial Advisory"
+        to: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 7, 8]
     errors:
       - "mgmt.not-ready.team-accounts-not-opened"
       - "mgmt.undecided.team-budget-not-available-for-spend-report"
@@ -77,7 +81,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 to 3, 5 and 6: supplier spend, where the team's budget comes from, the schedule and the period, whether the report names a person, and the Management Team's own report (no context-map row) are not decided."
+    open_note: "Contract open questions 2, 3, 5 and 6: where the team's budget comes from, the schedule and the period, whether the minimum personal data ever names a person, and the Management Team's own report (no context-map row) are not decided. Supplier spend and the copy to Financial Advisory are decided (Finance & Investor Relations 1); the Financial Advisory subdomain is to be confirmed when its context-map row is added."
 
   - id: "mgmt:operation/team-spend-reporting/read-spend-report"
     purpose: "Read a team's issued spend report."
@@ -114,8 +118,11 @@ operations:
       - fact: "The Management Team's own spend report"
         to: "mgmt:subdomain/team-budget"
         personal_data: true
+      - fact: "The same spend report, to Financial Advisory"
+        to: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: true
     preconditions: [4]
-    guarantees: [2, 4, 5, 6]
+    guarantees: [2, 4, 5, 6, 7, 8]
     errors:
       - "mgmt.not-found.spend-report-not-issued"
       - "mgmt.undecided.spend-report-readers"
@@ -128,15 +135,16 @@ operations:
         - "bss:role/bss-budget-steward"
         - "tech:role/team-budget-steward"
         - "mgmt:role/management-budget-steward"
+        - "bss:role/pricing-and-budget-advisor"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: who besides the team a report is about may read it is not decided, so Business Support's Pricing and budget advisor and Product economics analyst are not listed as callers. Each steward reads its own team's report only."
+    open_note: "Financial Advisory receives the same report (Finance & Investor Relations 1), so the Pricing and budget advisor is a caller; no context-map row carries it yet. Each steward reads its own team's report only; readers beyond the team and Financial Advisory stay undecided (contract open question 4). The period is open (open question 3)."
 
 events:
   - id: "mgmt:event/team-spend-reporting/spend-report"
     direction: emits
-    fact: "A Product Team's expense and company-card spend for the period covered, set against its budget, as information"
+    fact: "A Product Team's supplier, expense and company-card spend for the period covered, set against its budget, as information"
     personal_data: true
     cross_domain_contract: "mgmt:catalog/contract/payables-to-team-budget-pl-spend-against-budget"
     counterpart: "pt:subdomain/team-budget-pl"
@@ -145,7 +153,7 @@ events:
 open_questions:
   - "No event carries the spend report to the Business Support Team or the Technical Team: the context-map rows exist, but no cross-domain contract has been written for them."
   - "No event or contract carries the Management Team's own spend report to its Team budget & profit-share allocation subdomain: no context-map row exists."
-  - "No operation gives the spend report to Business Support's Financial Advisory for budget advice: no context-map row carries it (contract open question 4)."
+  - "The spend report goes to Business Support's Financial Advisory (Finance & Investor Relations 1), but no context-map row or cross-domain contract carries it yet, so no event is defined for it."
   - "Whether issue-spend-report may run on its schedule with no person present is not decided; the mode is deterministic and the design keeps a person in the session."
   - "The personal-data flags are set to true as a precaution until it is decided whether a report shows which person claimed or spent; Data Management & Security has not reviewed them."
   - "No operation takes in a team's budget: how it reaches Payables is open, so the comparison cannot be designed beyond 'the budget the team has set'."

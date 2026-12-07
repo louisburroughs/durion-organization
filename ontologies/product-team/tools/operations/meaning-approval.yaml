@@ -5,8 +5,10 @@
 #
 # The mode is AI-assisted: AI prepares consistency checks and evidence
 # summaries; a person approves or declines. No AI agent may call a command.
-# Who approves (the Catalog steward alone or the team by consensus) is open,
-# so the calling role below is the graph's accountable role, a candidate.
+# Who approves was decided on 7 December 2026 (steward survey, Product
+# Ontology 1): the first model by the team's consensus, ordinary entries under
+# the decision rights the team agreed in Ontology bundle setup. The calling
+# role below is the graph's accountable role, a candidate.
 
 id: "pt:tools/operations/meaning-approval"
 status: draft
@@ -120,8 +122,13 @@ operations:
       - fact: "The team's agreement of the model"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
-        required: open
-        note: "Whether it is needed, and no context-map row carries it (contract open question 2)."
+        required: conditional
+        note: "For the first model (Product Ontology 1). No context-map row carries it yet (contract open question 2)."
+      - fact: "The team's decision rights"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: conditional
+        note: "For an ordinary entry; agreed once by consensus in Ontology bundle setup (Product Ontology 1)."
     outputs:
       - fact: "The approved entry"
         to: "pt:subdomain/catalog-stewardship-change-control"
@@ -129,23 +136,21 @@ operations:
       - fact: "The approved entry"
         to: "pt:subdomain/contracts-mcp-tool-catalog"
         personal_data: false
-    preconditions: [1, 2]
+    preconditions: [1, 2, 3]
     guarantees: [1, 2, 3, 5, 6, 7]
     errors:
       - "pt.not-found.proposed-entry-not-found"
       - "pt.not-ready.rule-source-not-cited"
       - "pt.not-ready.external-constraint-jurisdiction-not-recorded"
       - "pt.not-permitted.meaning-approved-by-ai"
-      - "pt.undecided.approver-of-meaning-not-defined"
-      - "pt.undecided.model-agreement-before-meaning-approval"
     permission: "pt:permission/meaning-approval/approve-proposed-entry"
     callers:
       roles:
         - "pt:role/catalog-steward"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Who approves (the Catalog steward alone or the team by consensus) and whether the team's agreement of the model comes first are open (contract open questions 1 and 2)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 1): the first model by the team's consensus, ordinary entries under the team's decision rights. Error codes for missing decision rights and a first model not agreed are still to be defined (survey knock-on notes)."
 
   - id: "pt:operation/meaning-approval/decline-proposed-entry"
     purpose: "Decline a proposed entry; it is not part of the approved catalog and earlier meaning is unchanged."
@@ -173,15 +178,14 @@ operations:
       - "pt.declined.proposed-entry-not-accepted"
       - "pt.not-found.proposed-entry-not-found"
       - "pt.not-permitted.meaning-approved-by-ai"
-      - "pt.undecided.approver-of-meaning-not-defined"
     permission: "pt:permission/meaning-approval/decline-proposed-entry"
     callers:
       roles:
         - "pt:role/catalog-steward"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Who decides is open (contract open question 1)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 1): decided as the approval is."
 
 open_questions:
   - "No event: the approved entry stays inside the Product Ontology domain (Catalog stewardship & change control and Contracts & MCP tool catalog); no cross-domain contract carries it."

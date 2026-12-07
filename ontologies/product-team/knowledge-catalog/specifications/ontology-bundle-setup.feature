@@ -4,11 +4,12 @@
 # capability: pt:capability/ontology-bundle-setup
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, relations);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 4);
-#          guidelines/product-ontology/03-knowledge-authority.md (stewardship and intellectual capital, Established)
+#          guidelines/product-ontology/03-knowledge-authority.md (stewardship and intellectual capital, Established);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1 and 15)
 # rules: pt:catalog/invariant/consensus-not-voting, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
-# Not covered, because undecided: whether a domain steward approves meaning alone or the team decides by
-# consensus; whether a steward is recorded as a role or a named member; licence advice from Business Support;
-# whether a prefix must be unique across products. See Open questions in capabilities/ontology-bundle-setup.md.
+# Not covered, because undecided: whether a steward is recorded as a role or a named member; licence advice from
+# Business Support at setup; whether a prefix must be unique across products. See Open questions in
+# capabilities/ontology-bundle-setup.md.
 Feature: Ontology bundle setup
 
   Scenario: The bundle is set up on the team's own decisions
@@ -34,3 +35,15 @@ Feature: Ontology bundle setup
     When the bundle's licence is recorded
     Then the licence treats the curated catalog as Durion's proprietary intellectual capital
     And no intellectual property is assigned or licensed to others by it
+
+  Scenario: The decision rights say what needs the team's consensus
+    Given the team agrees its decision rights by consensus
+    When the bundle records them
+    Then they require the team's consensus for the first model, the context map and each agent tool exposure
+    And they say how ordinary entries are approved in Catalog stewardship & change control
+
+  Scenario: Setup records no IP notice
+    Given the bundle is set up
+    And the existing knowledge has not yet been inventoried
+    When the bundle's licence is recorded
+    Then no notice of the bundle as Durion IP is recorded at setup

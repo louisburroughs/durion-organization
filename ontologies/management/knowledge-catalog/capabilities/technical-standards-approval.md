@@ -17,6 +17,8 @@ sources:
   - tech:catalog/contract/security-policy-incorporation
   - mgmt:catalog/contract/standards-publication-and-versioning
   - bss:catalog/policy/security-policies-published-once-for-every-team
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
 ---
 
 # Technical standards approval
@@ -45,7 +47,9 @@ Candidates from the graph; none is agreed.
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can check a proposed standard for conflicts and impact, but approval binds every team, so a role holder decides each one.
 
-So the work has two parts: a review of the proposal prepared with AI help (conflicts and impact), and the decision, which has effect only when the accountable role has made it.
+So the work has two parts: a review of the proposal prepared with AI help (conflicts and impact), and the decision, which has effect only when it has been made.
+
+The decision is taken in Standards by Management Team consensus with the CTO's agreement, and Standards records it with its reasons (decisions-steward-survey.md, Shared Operations 1). Before it is taken, the proposal is checked against Business Support's security policies and Compliance's obligations; Product Teams are heard through the Technical Team's proposal, which records their comments, and Standards runs no consultation of its own (Shared Operations 2).
 
 ## Starts when
 
@@ -69,11 +73,12 @@ Settled by the sources:
 - A revision or retirement names a standard that is not approved and published: nothing is decided (`mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
 - A proposal that is not approved binds no team (domain map, Standards row).
 - A proposal asks Standards to change, restate or keep its own version of a published security policy: Standards does not; security policies are published once, in Security policy & risk (`bss:catalog/policy/security-policies-published-once-for-every-team`, points 1, 3 and 4).
+- The Management Team has not reached consensus, or the CTO does not agree: nothing is approved (decisions-steward-survey.md, Shared Operations 1).
+- The check against Business Support's security policies and Compliance's obligations has not been made: nothing is decided (Shared Operations 2).
+- A Product Team asks Standards to consult it separately: Standards runs no consultation of its own; the team's comments reach Standards in the Technical Team's proposal (Shared Operations 2).
 
 Not settled; each is an open question:
 
-- Who approves: whether a standard's approval is a Management Team consensus decision or sits with the CEO or the CTO, and whether the CTO must agree.
-- Who is consulted during the review, and whether Product Teams comment before approval.
 - A security standard written in Security policy & risk: whether it binds as Business Support's policy or only once incorporated and approved here.
 - A returned proposal is redrafted and sent again.
 
@@ -106,9 +111,9 @@ Laws: none is stated here. Where a standard must meet a regulatory obligation, t
 
 ## Open questions
 
-1. **Who approves.** Whether approval is a Management Team consensus decision or sits on the CEO/CTO list is open (domain map, open question 6; `mgmt:journey/technical-standard-approval`, stage 4 gap). The graph names the Standards steward as accountable and the CTO as contributing; whether a standard can be approved without the CTO's agreement is not recorded.
-2. **How a proposal is reviewed.** Who is consulted, and whether Product Teams comment before approval, is not set (`mgmt:journey/technical-standard-approval`, stage 2 gap).
-3. **The check against security policy and obligations.** The Management journey has it as a step (stage 3) only by inference; no capability names it, and no context-map row carries Business Support's security policies to Standards (`bss:catalog/policy/security-policies-published-once-for-every-team`, open question 3).
+1. **Who approves.** Decided (decisions-steward-survey.md, Shared Operations 1): Management Team consensus with the CTO's agreement, recorded in Standards with its reasons. Still open: the graph names the Standards steward as accountable and the CTO only as contributing; which role holds the decision record for a consensus decision is a role question.
+2. **How a proposal is reviewed.** Decided (Shared Operations 2): no separate consultation; Product Teams are heard through the Technical Team's proposal, which records their comments.
+3. **The check against security policy and obligations.** Decided (Shared Operations 2): the check is required before Standards decides. Still open: no context-map row carries Business Support's security policies to Standards (`bss:catalog/policy/security-policies-published-once-for-every-team`, open question 3), and whether the check is a stage of its own in `mgmt:journey/technical-standard-approval` (stage 3) is for the graph.
 4. **Security standards.** Whether a security standard written in Security policy & risk binds as a security policy, or only once incorporated into a technical standard approved here (same policy, open question 2; `bss:journey/security-policy-lifecycle`, stage 4).
 5. **After a return.** Whether a returned proposal may be redrafted and sent again (`tech.undecided.standard-proposal-resubmission-after-decline`).
 6. **What a proposal holds,** including whether a retirement names a successor (`tech:catalog/contract/standards-proposal-drafting`, open question 4).

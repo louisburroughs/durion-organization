@@ -63,11 +63,11 @@ operations:
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
         required: always
-      - fact: "That consensus facilitation has been tried"
+      - fact: "That direct discussion and consensus facilitation have been tried"
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
-        required: conditional
-        note: "When the matter is a hiring decision; open otherwise."
+        required: always
+        note: "For every escalated matter (Strategy & Governance 7). The team supplies the steps Business Support never saw (Strategy & Governance other 17)."
     outputs:
       - fact: "The steps already taken, as learned"
         to: "mgmt:subdomain/governance"
@@ -86,8 +86,8 @@ operations:
         - "mgmt:role/governance-rules-steward"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Which steps must come first for a matter that is not a hiring decision is open (entry, open question 4). The graph's secondary mode lets AI summarize the steps; under the primary mode no agent calls this."
+    open: false
+    note: "Escalated deadlock resolution asks Business Support for the steps already taken (Strategy & Governance 7). The graph's secondary mode lets AI summarize the steps; under the primary mode no agent calls this."
 
   - id: "mgmt:operation/escalated-deadlock-resolution/record-resolution"
     purpose: "Record the resolution a person holding an accountable role has given on an escalated decision."

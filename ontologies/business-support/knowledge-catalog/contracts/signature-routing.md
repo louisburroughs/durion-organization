@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/signature-routing
 graph_nodes: [bss:capability/signature-routing]
-sources: [bss:catalog/capability/signature-routing, bss:catalog/specification/signature-routing, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, mgmt:catalog/contract/above-limit-contract-signature, bss:catalog/contract/contract-support-to-governance-contracts-above-delegated-limits, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md]
+sources: [bss:catalog/capability/signature-routing, bss:catalog/specification/signature-routing, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, mgmt:catalog/contract/above-limit-contract-signature, bss:catalog/contract/contract-support-to-governance-contracts-above-delegated-limits, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)"]
 ---
 
 # Signature routing: capability contract
@@ -21,6 +21,8 @@ Promises a team whose final contract is ready for signature a plain answer to on
 | The final contract | The contract as prepared and negotiated, ready for signature | Contract counsel (graph, "Preparation of the final contract for signature"); the team that asked | Open: yes where the counterparty or a named signatory is a person (entry, open question 9) | always |
 | The contract's value and type | The facts the limit is compared with | Open: who states them, and what they are (entry, open question 3) | no | always |
 | The delegated signature limit | The limit as published in the service catalog | Service catalog & service levels (`bss:capability/delegated-limits-publication`); set in Governance (Management Team) | no | always. Open: it has no value |
+| The required results on record | For each result the contract's type requires (legal obligations; Business Support's security and privacy policies; vendor security for a vendor; sanctions screening as Compliance's programme sets; trade advice where Contract support saw a trade question): that it is on record | The capabilities that produce them; the result itself is not judged here (Legal 2) | no | always. Open: the list per contract type |
+| Governance's list of signatories | Who may sign for the corporation | Governance (Management Team; `mgmt:capability/signing-authority-register`) | yes: named signatories. Read, not kept | for a contract within the limit (Legal 1) |
 | The signature decision | That the contract was signed for the corporation, or returned with reasons | Governance (Management Team; [Above-limit contract signature](../../../management/knowledge-catalog/contracts/above-limit-contract-signature.md), outputs) | yes: who signed. Held in Governance | for a contract that was sent on |
 
 ## Outputs
@@ -37,15 +39,19 @@ Promises a team whose final contract is ready for signature a plain answer to on
 1. A final contract has been prepared for signature, and its value and type are stated (entry, "Starts when"; scenarios, Given "a final contract has been prepared for signature").
 2. The delegated signature limit has been set by the Management Team and published in the service catalog (`bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team`, point 4; `bss:capability/delegated-limits-publication`; specification, Background). Open: the limit has no value.
 3. For sending a contract on: the check found it above the limit (scenario "A contract above the delegated signature limit goes to the Management Team for signature").
+4. Each result the contract's type requires before signature is on record (Legal 2; scenario "The check confirms that each required result is on record and does not judge it"). Open: the list per contract type.
+5. The contract is not a termination or an assignment for a product's sale; those go straight to Management Team signature (Legal 1; scenario "A sale's terminations and assignments go straight to Management Team signature").
 
 ## Guarantees
 
 1. A contract found above the delegated signature limit is sent to the Management Team for signature, and the team that asked is told (scenario "A contract above the delegated signature limit goes to the Management Team for signature").
-2. A contract found within the limit is not sent to the Management Team, and the team that asked is told that it is signed under the delegated authority (scenario "A contract within the delegated signature limit is not sent to the Management Team"). Open: who signs it.
+2. A contract found within the limit is not sent to the Management Team, and the team that asked is told that it is signed under the delegated authority, by a person holding a Contract support role on Governance's list of signatories (Legal 1; scenarios "A contract within the delegated signature limit is not sent to the Management Team" and "Within the limit a Contract support role on Governance's list of signatories signs").
 3. The result says only whether the contract is within the limit or above it. The check gives no legal advice and decides nothing about the deal (scenario "The check compares the contract with the published limit and judges nothing else").
 4. The check and the sending sign nothing and bind nobody (scenario "The check and the sending bind nobody").
 5. No limit is assumed: where no value is published for the limit, no result is given (entry, "How it is done"; no scenario, because the case is undecided).
 6. What comes back from Governance for a contract that was sent on, signed or returned with reasons, is recorded and made known to the team that asked (entry, "Ends when"; rests on the Management contract's guarantee 1; no scenario of its own).
+7. There is one check against the delegated signature limit: Sales & customer contracts and Purchasing & outside services call this one and keep none of their own (Legal 1; scenario "A Product Team's contract is checked by the one check in Contract support").
+8. A contract with a required result missing is neither signed nor sent on, and the team that asked is told which result is missing; the check never judges a result (Legal 2; scenario "A contract with a required result missing is not routed for signature").
 
 ## Error behaviour
 
@@ -56,7 +62,8 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | The contract cannot be tested because the delegated signature limit has no value | `bss.undecided.delegated-limit-values` | No result is given and nothing is assumed about the limit (guarantee 5) | Stops and raises the open question |
 | No final contract has been prepared, or its value and type are not stated | `bss.not-ready.contract-not-ready-for-signature-routing` (*new*) | Nothing is checked or sent on. *Proposed shape:* no scenario covers it | Has the final contract prepared and its value and type stated, then asks again |
 | A contract found within the limit is to be sent to the Management Team | `bss.declined.within-limit-contract-not-sent-for-management-signature` (*new*) | Nothing is sent on (guarantee 2). The Management Team's own contract answers the same case with `mgmt.declined.contract-within-delegated-limit` | Has it signed under the delegated authority |
-| A contract found within the limit is to be signed and no source says which subdomain and role hold the delegated authority | `bss.undecided.delegated-signature-authority-holder` (*new*) | Nothing is signed on an assumption | Stops and raises the open question (entry, open question 1) |
+| A contract found within the limit is to be signed by a person not on Governance's list of signatories, or not holding a Contract support role | `bss.not-permitted.signing-outside-signature-authority` | Nothing is signed (guarantee 2; Legal 1) | Takes the contract to a Contract support role holder on the list |
+| A result the contract's type requires is not on record | Code needed: see the survey knock-on notes for `bss-legal` (proposed *not-ready* class) | Nothing is signed or sent on (guarantee 8) | Has the required result put on record, then asks again |
 | The contract is a renewal, an amendment, a notice, a termination or an assignment, and no source says whether the same limits apply | `bss.undecided.signature-limit-for-contract-change-or-ending` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
 | The result of the check is to be treated as a signature, or this capability is asked to bind the corporation | `bss.not-permitted.signing-outside-signature-authority` | Nobody is bound (guarantee 4) | Takes the contract to a person who may sign it |
 | A routing result is asked for and none is recorded for the contract | `bss.not-found.no-signature-routing-result` (*new*) | Nothing is returned | Checks whether the contract was put forward for routing |
@@ -85,7 +92,7 @@ Only edges to capabilities of `bss:journey/contract-request-to-signature`.
 | `bss:capability/signature-routing` | precedes | `mgmt:capability/shared-vendor-contract-ownership` | As above |
 | `bss:capability/signature-routing` | precedes | `mgmt:capability/corporate-records-keeping` | As above |
 
-No edge is reported to `pt:capability/contract-signature-routing` or `mgmt:capability/signing-authority-register`, which share stage 6: whether the Product Team's routing and this one are the same check, two checks or alternatives is open (entry, open questions 1 and 2), and no source says this capability reads the list of who may sign.
+After Legal 1, two edges follow that the graph does not yet hold (listed in the survey knock-on notes for `bss-legal`): `pt:capability/contract-signature-routing` requires this capability (the Product Team's routing calls the one check), and this capability requires `mgmt:capability/signing-authority-register` (the signer within the limit must be on Governance's list).
 
 ## Links
 
@@ -97,11 +104,12 @@ No edge is reported to `pt:capability/contract-signature-routing` or `mgmt:capab
 
 ## Open questions
 
-1. Where the delegated authority within the limits sits, and so whether signing within the limits is part of this capability (entry, open question 1). Guarantee 2 stops at telling the team.
-2. Two routes carry a contract above the limits to Governance, this one and the Product Team's own (entry, open question 2).
+1. *Closed by Legal 1:* within the limits a Contract support role on Governance's list of signatories signs. No operation of the tool design signs yet (the capability's mode is deterministic; a signing step is human).
+2. *Closed by Legal 1:* one check, here; the Product Team's routing calls it. Whether the Product Team's own Governance row stays is for the context maps.
 3. Requests arrive from subdomains with no row to Contract support for them: the Product Team's Purchasing & outside services, the Management Team's Procurement (its row names drafting only), other Business Support domains (People Enablement, Marketing & Analytics Enablement) and the Technical Team.
 4. The limit has no value, and "value and type" are not defined (entry, open question 3).
 5. Whether renewals, amendments and endings follow the same limits (entry, open question 4).
 6. No context-map row in section 1 carries the published limit from Service catalog & service levels to Contract support; the `requires` edge rests on the graph's `relates_to` edge and the policy.
 7. Guarantees 5 and 6 have no scenario; guarantee 6 rests on another team's contract.
 8. Personal data in a final contract, and whether the routing record is kept (entry, open questions 8 and 9).
+9. Which results each contract type requires before signature (Legal 2 names the kinds, not the list per type).

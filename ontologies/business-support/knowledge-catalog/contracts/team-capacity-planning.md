@@ -15,11 +15,13 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9)
 ---
 
 # Team capacity planning: capability contract
 
-Promises the Business Support Team an approved balance of its available capacity against expected demand for its services, in which a shortfall is shown and made known as a possible staffing need; and promises its members that no balance changes their workload before it is approved and that a shortfall alone opens no vacancy. It sits in **Project management** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
+Promises the Business Support Team a balance, agreed by its consensus, of its available capacity against expected demand for its services, in which a shortfall is shown and made known as a possible staffing need; and promises its members that no balance changes their workload before it is approved and that a shortfall alone opens no vacancy. It sits in **Project management** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 

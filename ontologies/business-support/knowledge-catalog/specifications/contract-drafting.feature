@@ -5,7 +5,10 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (Contract support; Scope decisions, Contract
 #          signature; Decisions from review, legal advice by a third-party expert service),
 #          ontologies/business-support/domain-models/context-map.md (sections 1, 3 and 4),
-#          ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Roles named here are candidate roles from the graph; none is agreed.

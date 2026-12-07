@@ -4,11 +4,12 @@
 # capability: mgmt:capability/termination-execution
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation),
 #          ontologies/management/knowledge-graph/graph.yaml (mode reason; edge to Payroll & benefits),
-#          ontologies/management/domain-models/journey-map.md (termination; collective-separation)
+#          ontologies/management/domain-models/journey-map.md (termination; collective-separation),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
 # Not covered, because undecided: whether access is revoked before the person is told; what the
 # person's team is told; when the employment ends and what is owed by then (the law is not in the
-# RAG); settlement after a resignation or a death, which two journeys place here.
+# RAG).
 # See Open questions in capabilities/termination-execution.md.
 Feature: Termination execution
 
@@ -24,14 +25,20 @@ Feature: Termination execution
     Then nothing is carried out
     And the person is still an employee of Durion
 
-  Scenario: Final pay and benefits are settled in Payroll & benefits
+  Scenario: Termination execution hands over no final pay
     Given a decision to terminate an employee's employment is recorded
     When the termination is carried out
-    Then the settlement of the employee's final pay and benefits is passed to Payroll & benefits
-    And carrying out the termination pays nothing itself
+    Then termination execution pays nothing and hands no final pay to Payroll & benefits
+    And final pay is handed over by offboarding, as for every leaver
+
+  Scenario: Settlement after a resignation or a death is not asked of termination execution
+    Given an employee has resigned, is retiring or has died
+    And no termination has been decided
+    When the settlement of final pay is to start
+    Then termination execution carries out nothing
+    And the settlement starts from offboarding
 
   Scenario: A person whose termination is carried out is passed on to offboarding
     Given an employee has been told that the employment is ended
-    And the settlement of final pay and benefits has been passed to Payroll & benefits
     When the termination is recorded as carried out
     Then the person is passed on to offboarding

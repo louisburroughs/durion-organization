@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
 ---
 
 # Delegated limits publication: capability contract
@@ -49,7 +50,7 @@ Promises whoever checks a contract against the delegated signature limit that th
 1. A published limit is the limit as the Management Team set it ("A limit the Management Team has set is published in the service catalog as it was set"; graph, reason for the mode, candidate).
 2. The limits are published in the one service catalog every team uses, not in a list of their own (same scenario; domain map, Decisions from review, "Who sets the limits ...?").
 3. A published limit is available to read, and reading it needs nobody's approval ("The delegated signature limit is there to read when a contract is checked against it"; context map, section 4 and design principle 2).
-4. Publishing decides nothing about whether a contract is within a limit or who signs it (same scenario; `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team`).
+4. Publishing decides nothing about whether a contract is within a limit or who signs it (same scenario; `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team`). The one check of a contract against the delegated signature limit sits in Contract support's Signature routing, which the other capabilities call; it reads the one limit published here, and routing a contract above the limit to Management Team signature is not an approval (decisions-steward-survey.md, Service Management 7, as amended in review; same as Legal 1).
 5. Business Support never sets, changes or waives a limit by publishing it or otherwise ("Business Support does not set, change or waive a limit"; policy, points 1 and 2).
 6. No separate limit for service credits and refunds is published; they fall under the published team pricing limit ("No separate limit is published for service credits and refunds"; policy, point 3).
 7. Nothing is published as a limit that the Management Team has not set: no value is assumed where none is defined (precondition 1; entry, open question 1). No scenario: what the catalog shows meanwhile is undecided.
@@ -84,11 +85,11 @@ Edges inside `bss:journey/contract-request-to-signature` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Signature routing (`bss:capability/signature-routing`) | requires | Delegated limits publication | It checks "a contract against the delegated signature limits"; the limit it checks against is the published one (graph description; graph edge to Contract support, "application of the delegated signature limits"; stage 6). Its contract is being written in the same run; to be confirmed against it |
+| Signature routing (`bss:capability/signature-routing`) | requires | Delegated limits publication | It checks "a contract against the delegated signature limits"; the limit it checks against is the published one (graph description; graph edge to Contract support, "application of the delegated signature limits"; stage 6). It holds the one limit check the other capabilities call (decisions-steward-survey.md, Service Management 7) |
 | Delegated limits publication | parallel_with | Signing authority register (`mgmt:capability/signing-authority-register`) | Both are read in stage 6; one says how far delegated authority reaches and the other who may sign, and neither contract takes the other's result as a precondition |
 | Delegated limits publication | precedes | Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`) | Stage 6 comes before stage 7. Not `requires`: that contract's precondition 1 rests on Delegated limit setting, not on publication |
 
-No edge to Contract signature routing (`pt:capability/contract-signature-routing`), which shares stage 6: the graph has no edge from this capability to Sales & customer contracts, and no context-map row carries the limits there (open question 1). Delegated limit setting (`mgmt:capability/delegated-limit-setting`) makes precondition 1 true but is not used by this journey, so no edge is reported.
+No edge to Contract signature routing (`pt:capability/contract-signature-routing`), which shares stage 6: it calls Signature routing for the limit check rather than reading the published limit itself (decisions-steward-survey.md, Service Management 7), so it needs no edge to this capability. Delegated limit setting (`mgmt:capability/delegated-limit-setting`) makes precondition 1 true but is not used by this journey, so no edge is reported.
 
 ## Links
 
@@ -100,7 +101,7 @@ No edge to Contract signature routing (`pt:capability/contract-signature-routing
 
 ## Open questions
 
-1. No context-map row carries the published limits to Contract support (Legal), or to the Product Team's Sales & customer contracts, Pricing & subscriptions or Customer success & accounts; the graph names all but the first of the Product Team ones only as relations. No cross-domain contract was written for them.
+1. No context-map row carries the published limits to Contract support (Legal), whose Signature routing reads the delegated signature limit for the one check (Service Management 7; the row is listed for the context map), or to the Product Team's Pricing & subscriptions or Customer success & accounts; the graph names those only as relations. No cross-domain contract was written for them. The Product Team's Sales & customer contracts calls Signature routing for the limit check (same decision) and needs no row for the delegated signature limit.
 2. The row "limits: outside buying, signature, pricing" from Governance has no cross-domain contract; Governance owns what is exposed. Needs agreement from `mgmt-strategy-governance`.
 3. The check of explanatory wording: who checks, and whether a limit is published before it (entry, open question 5). No input is required and no guarantee is written for it.
 4. The Management context map also sends limits to Product Teams directly, and names a "spending" limit (entry, open questions 3 and 4).

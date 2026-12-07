@@ -16,6 +16,9 @@ sources:
   - mgmt:catalog/contract/product-succession-and-retirement
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)
 ---
 
 # Product retirement execution
@@ -23,6 +26,8 @@ sources:
 Carrying out a retirement the Management Team has decided: giving customers notice, returning or deleting their data, ending contracts and switching the product off.
 
 In the journey *Ending and transfer of contracts on product retirement, sale or spin-off* (stage 6, Carrying out of the retirement or transfer) it is where the notices and terminations Business Support has prepared, and that have been signed where a signature is needed, are carried out for a product that is retired. For a product that is sold, spun off or transferred, the same stage uses Product handover instead.
+
+It holds the retirement plan and orders the product's switch-off; Production infrastructure operation, in DevOps, carries the switch-off out, and Work planning only schedules the plan's steps (decisions from the steward survey, Product Evolution 13). The harvest of innovations and reusable knowledge comes before records are disposed of and before the product is switched off (Product Evolution 10).
 
 ## Where it sits
 
@@ -62,6 +67,9 @@ Settled by a recorded decision or by the sources:
 - **Employment is to end, a member is to move, or intellectual property is to be assigned with the retirement.** None is done here ([only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md); [IP assignment is reserved](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md)).
 - **The product is sold, spun off or transferred, not retired.** Not this capability: Product handover is used (stage 6 of the Business Support journey names both; the graph's description covers a retirement only).
 - **Customer notice or the ending of a contract.** An accountable person gives the notice and ends the contract; no AI agent does either by itself (the graph's reason for the mode; candidate).
+- **A contract is to be ended and its notice is not prepared, approved and signed.** The contract is not ended. Ending a contract waits for the notice Contract support prepared, approved and signed where a signature is needed (Product Evolution 12).
+- **Customer data is to be returned or deleted and the data rules are not approved.** No data is returned or deleted. The other steps of the retirement go ahead without waiting for the signed documents or the approved rules (Product Evolution 12).
+- **The product is to be switched off, or records disposed of, before the harvest.** Neither is ordered until the harvest of innovations and reusable knowledge (Innovation capture and Innovation sharing, Local innovation) is done (Product Evolution 10).
 
 Not settled; each is an open question:
 
@@ -98,7 +106,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. **No agreed message carries the retirement.** No context-map row carries the retirement decision to Product succession & continuity (the row "proposals ⇄ venture, succession & failure decisions" ends in New product & ontology proposals), the prepared notices and terminations from Contract support, the data rules from Records management & retention (the row ends in Customer success & accounts), the end of billing to Revenue collection & billing operations, or the report of completion to Product portfolio management. Inside the team, no row links Product succession & continuity with Customer success & accounts, Sales & customer contracts, Pricing & subscriptions or DevOps.
-2. **Coordinating or doing.** The graph's description says the capability gives notice, returns or deletes data, ends contracts and switches off. The decision on off-boarding puts each customer's off-boarding in Customer success & accounts, the closing of the environment in DevOps and the ending of the subscription in Pricing & subscriptions, and `pt:journey/product-retirement` uses separate capabilities for those (stages 4, 5 and 7). Whether this capability does the steps or plans them, has them done where they sit and records them is not recorded.
+2. **Coordinating or doing.** *Partly settled (Product Evolution 13):* this capability holds the retirement plan and orders the switch-off, which Production infrastructure operation in DevOps carries out; Work planning schedules steps only. Business Support's decision Legal 12 (`ontologies/business-support/domain-models/decisions-steward-survey.md`) says it plans and records the steps that Customer success & accounts, DevOps and Pricing & subscriptions carry out, and who confirms completion; that decision is carried by its own domain agent, and this entry still describes the graph's wording elsewhere.
 3. **Customer notice.** What it must hold, how long before the product ends it must be given, and by which channel are not defined; they depend on the contracts and on where the customers are. No legal point is stated here: no source in the RAG covers what US federal or state law (states not listed) or Canadian federal or provincial law requires on ending a subscription service or on notice to consumers or business customers.
 4. **Return or deletion of customer data.** Which data is returned, kept or deleted comes from the data rules; the rules themselves, the form of a return, the time allowed and the evidence kept are not recorded here. No legal point is stated: no source in the RAG covers US federal or state (states not listed) or Canadian privacy law on deletion or return of personal data at the end of a service.
 5. **What "complete" means and who confirms it.** The parts are named by the graph's description; whether the Retirement coordinator's confirmation is enough, or the team agrees completion by consensus, and what the Portfolio steward is given, are not recorded.

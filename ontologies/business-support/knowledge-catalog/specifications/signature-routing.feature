@@ -6,14 +6,17 @@
 #          signature; Decisions from review, who sets the limits),
 #          ontologies/business-support/domain-models/context-map.md (section 4, Management Team, "contracts above
 #          delegated limits"), ontologies/management/domain-models/context-map.md,
-#          ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
 # Roles named here are candidate roles from the graph; none is agreed.
 # Every scenario assumes a published delegated signature limit. None has a value yet, so none can be run today.
-# Not covered, because undecided: who signs within the limits; a contract tested with no limit value; renewals,
-# amendments, notices, terminations and assignments; a contract the Management Team returns with reasons; a
-# limit that changes before signature. See Open questions in capabilities/signature-routing.md.
+# Not covered, because undecided: a contract tested with no limit value; renewals, amendments, notices, and
+# terminations and assignments other than a sale's; a contract the Management Team returns with reasons; a
+# limit that changes before signature; which results each contract type requires. See Open questions in
+# capabilities/signature-routing.md.
 Feature: Signature routing
   A contract is checked against the delegated signature limits, and one above them goes to the Management Team for signature.
 
@@ -32,6 +35,36 @@ Feature: Signature routing
     When the check finds the contract within the delegated signature limit
     Then the contract is not sent to the Management Team
     And the team that asked is told that the contract is signed under the delegated authority
+
+  Scenario: Within the limit a Contract support role on Governance's list of signatories signs
+    Given a final contract has been found within the delegated signature limit
+    When the contract is signed under the delegated authority
+    Then it is signed by a person holding a Contract support role on Governance's list of signatories
+    And nobody who is not on that list signs it for the corporation
+
+  Scenario: A Product Team's contract is checked by the one check in Contract support
+    Given Sales & customer contracts or Purchasing & outside services has a final contract ready for signature
+    When it asks for the contract to be checked against the delegated signature limit
+    Then the check is made here, against the limit Governance set and the service catalog published
+    And the Product Team keeps no second check of its own
+
+  Scenario: A sale's terminations and assignments go straight to Management Team signature
+    Given a termination or an assignment prepared for a product's sale
+    When it is ready for signature
+    Then it is sent to the Management Team for signature
+    And it is not checked against the delegated signature limit
+
+  Scenario: The check confirms that each required result is on record and does not judge it
+    Given a final contract whose type requires a result before signature
+    When the contract is put forward for signature routing
+    Then the check confirms only that each required result is on record
+    And it does not judge the result or ask for checks the contract's type does not require
+
+  Scenario: A contract with a required result missing is not routed for signature
+    Given a final contract whose type requires a result that is not on record
+    When the contract is put forward for signature routing
+    Then it is neither signed under the delegated authority nor sent to the Management Team
+    And the team that asked is told which result is missing
 
   Scenario: The check compares the contract with the published limit and judges nothing else
     Given a final contract has been prepared for signature

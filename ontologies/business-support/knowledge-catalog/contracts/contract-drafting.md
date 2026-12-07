@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/contract-drafting
 graph_nodes: [bss:capability/contract-drafting]
-sources: [bss:catalog/capability/contract-drafting, bss:catalog/specification/contract-drafting, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md]
+sources: [bss:catalog/capability/contract-drafting, bss:catalog/specification/contract-drafting, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)"]
 ---
 
 # Contract drafting: capability contract
@@ -20,7 +20,9 @@ Promises a team that asks for a contract for a deal, partnership or purchase a d
 | --- | --- | --- | --- | --- |
 | The contract request and the deal facts | What the contract is for, with whom, and the commercial terms the team wants | The team that asks: Sales & customer contracts (Product Team; row "contract drafts for deals"), Procurement (Management Team; row "Contract drafting for vendors every product depends on"). In `mgmt:journey/product-sale-or-spin-off`: Open (open questions 1 and 2) | Open: yes where the counterparty or a named signatory is a person (entry, open question 7) | always |
 | The regulatory terms | The terms the contract must carry | Regulatory & compliance advisory (context map, section 1, "regulatory terms") | no | when the contract must carry them |
-| The vendor contract facts | What sourcing advice established about the vendor and the purchase | Sourcing & purchasing advice (context map, section 1, "vendor contracts", both ways) | no | for a vendor contract |
+| The purchase requirements | What the team requires of the purchase, as it brings them with its contract request; not redefined at drafting | The team that asks, with its contract request (Legal 5); not directly from Sourcing & purchasing advice | no | for a vendor contract |
+| The agreed terms | The terms agreed in negotiation, for the final draft | The team that asked, from negotiation (`bss:capability/contract-negotiation-support`; Legal 5) | Open, as above | for a final draft |
+| A standard template | An approved template or clause to start from | Contract support (`bss:capability/contract-template-maintenance`) | no | never required (Legal 4) |
 | The outside service's drafted contract | The contract as drafted, in the service's own terms | External party: the third-party expert service | Open, as above | always |
 
 ## Outputs
@@ -38,6 +40,8 @@ Promises a team that asks for a contract for a deal, partnership or purchase a d
 2. The third-party expert service can be instructed (`bss:catalog/policy/legal-advice-from-third-party-expert-service`). Open: which capability puts the service in place.
 3. Before a draft is handed over: the Contract counsel has approved it (scenario "A draft reaches the team only after the Contract counsel has approved it").
 4. Where the contract must carry regulatory terms: Regulatory & compliance advisory has supplied them (scenario "A draft carries the regulatory terms and makes the IP clauses known").
+5. No standard template is a precondition: a draft may start from one or without one (Legal 4; scenario "A contract is drafted where no standard template fits").
+6. For a final draft: the team has brought the terms agreed in negotiation (Legal 5; scenario "The final draft follows negotiation").
 
 ## Guarantees
 
@@ -47,6 +51,9 @@ Promises a team that asks for a contract for a deal, partnership or purchase a d
 4. The draft carries the regulatory terms supplied, and the clauses that decide who owns intellectual property are made known to Intellectual property support (scenario "A draft carries the regulatory terms and makes the IP clauses known").
 5. A contract with a vendor every product depends on is drafted for Procurement, and the contract and the relationship stay with Procurement (scenario "The contract with a vendor every product depends on is drafted for Procurement").
 6. It decides nothing about the deal: whether to enter it, with whom and on what commercial terms stays with the team that asked (entry, Exceptions; no scenario of its own).
+7. Drafting and negotiation alternate: a first draft is handed over before negotiation, and a final draft on the agreed terms after it (Legal 5; scenario "The final draft follows negotiation").
+8. Purchase requirements are taken as the team brought them with its contract request and are not redefined at drafting (Legal 5; scenario "Purchase requirements reach drafting only with the team's request").
+9. For a vendor every product depends on, the draft goes to Procurement, which holds and files the one contract; until Procurement publishes its rule for what counts as shared, the draft goes to the requesting team, which files the contract (Legal other 19; scenario "The contract with a vendor every product depends on is drafted for Procurement").
 
 ## Error behaviour
 
@@ -79,7 +86,7 @@ Only edges to capabilities of `mgmt:journey/product-sale-or-spin-off`.
 | `bss:capability/ip-assignment-preparation` | precedes | `bss:capability/contract-drafting` | Stage 2 before stage 3. Order only, and questioned (the IP clauses of a draft are an input to the assignment) |
 | `bss:capability/contract-drafting` | precedes | `mgmt:capability/above-limit-contract-signature` | Stage 3 before stage 4, "Board approval and signature". Not reported as `requires` from this side: that capability's contract is being written in the same run |
 
-No edge is reported to `bss:capability/contract-negotiation-support` or `bss:capability/contract-ending-and-transfer-support`: the three share stage 3, and the journeys that use drafting and negotiation order them differently (entry, open question 5).
+No edge is reported to `bss:capability/contract-ending-and-transfer-support`, which shares stage 3. Legal 5 settles the order with negotiation: drafting and negotiation alternate, so neither simply precedes the other; the graph change this needs is in the survey knock-on notes for `bss-legal`.
 
 ## Links
 
@@ -94,7 +101,7 @@ No edge is reported to `bss:capability/contract-negotiation-support` or `bss:cap
 1. Whether this capability covers the transaction contracts of a product's sale or spin-off (entry, open question 1). Until it is settled, the sale journey's use of it rests on the stage alone.
 2. Requests arrive from domains with no row for them: Product portfolio management or Governance for a sale, the Technical Team, the Product Team's Purchasing & outside services, and other Business Support domains (People Enablement's recruiting-partner engagement hands a drafting request over).
 3. Whether the third-party expert service is the context map's "External law firms" party.
-4. Order of drafting and negotiation (entry, open question 5).
+4. *Closed by Legal 5:* drafting and negotiation alternate (guarantee 7).
 5. What the Contract counsel's approval covers (entry, open question 6); guarantee 2 says only that it comes first.
 6. Personal data in a draft and what may go to the outside service (entry, open question 7).
 7. What happens when the service cannot deliver, the draft is not accepted, or the request is withdrawn.

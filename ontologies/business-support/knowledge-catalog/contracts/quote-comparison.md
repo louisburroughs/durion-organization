@@ -17,6 +17,9 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
 ---
 
 # Quote comparison: capability contract
@@ -29,14 +32,16 @@ Promises a team that asks for it a comparison, on a like-for-like basis, of the 
 | --- | --- | --- | --- | --- |
 | Request for a comparison | That a team asks for help comparing vendor quotes (entry, "Starts when") | Purchasing & outside services (Product Team), over the row "sourcing and vendor advice", which both maps show one-way, out to the team (Open question 3) | no | always |
 | The vendors' quotes | The quotes the team obtained from vendors for the purchase (graph: "source of the quotes") | Purchasing & outside services (Product Team); the Team purchasing coordinator | Open: whether a quote may name a vendor's contact, or a vendor who is one person, is not recorded (Open question 6) | always |
-| The purchase requirements | What the purchase must provide, as the team settled them | Purchasing & outside services (Product Team); drafted with Purchase requirements definition (`bss:capability/purchase-requirements-definition`, same subdomain) where the team asked for that help | no | Open: whether they are the basis of the comparison is not recorded (Open question 1) |
-| The quote-comparison template | The standing template the comparison is laid out to (graph, Procurement guidance curator's contribution) | Sourcing & purchasing advice. Not written (Open question 1) | no | Open |
+| The purchase requirements | What the purchase must provide, as the team settled them; the basis of the comparison (decisions-steward-survey.md, Procurement Advisory 1) | Purchasing & outside services (Product Team); drafted with Purchase requirements definition (`bss:capability/purchase-requirements-definition`, same subdomain) where the team asked for that help | no | always |
+| The short fixed set of elements | The elements every quote is compared on (Procurement Advisory 1). Which elements they are is not yet listed (Open question 1) | Sourcing & purchasing advice | no | always |
+| The quote-comparison template | The standing template the comparison is laid out to (graph, Procurement guidance curator's contribution). Not written; not a precondition (Procurement Advisory 1) | Sourcing & purchasing advice | no | conditional: used when published |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Quote comparison | The quotes the team provided, set side by side on a like-for-like basis; help the team may use or set aside | Purchasing & outside services (Product Team) | Open (Open question 6) |
+| Quote comparison | The quotes the team provided, set side by side against the team's purchase requirements and the fixed set of elements; a quote that does not fit is shown as it is with its gaps flagged and advice to query the vendor; help the team may use or set aside | Purchasing & outside services (Product Team) | Open (Open question 6) |
+| Correction notice | That a comparison already handed over was found wrong, with the corrected comparison, sent even after the team has ordered (Procurement Advisory 3) | Purchasing & outside services (Product Team) | Open (Open question 6) |
 | Compared quotes | The same comparison, for guidance on the team's choice of vendor | Vendor management advice (same domain), row "vendors chosen"; what passes and when is Open (Open question 7) | Open (Open question 6) |
 | Record of the comparison | Open (entry, open question 7) | Open | Open |
 
@@ -44,10 +49,11 @@ Promises a team that asks for it a comparison, on a like-for-like basis, of the 
 
 1. The team has asked for the comparison. Nothing requires a team to ask (policy `procurement-advice-is-advisory`; context map, "Enable, don't gate").
 2. The team has provided the quotes it obtained (specification, Background).
+3. The team has settled its purchase requirements, which are the basis of the comparison (Procurement Advisory 1; scenario "The comparison is built on the team's purchase requirements and a short fixed set of elements"). The team may settle them itself or with Purchase requirements definition. No published template is a precondition.
 
 ## Guarantees
 
-1. The team receives a comparison of the quotes it provided, on a like-for-like basis. Scenario: "A team receives a like-for-like comparison of the quotes it provided". What the basis is made of is Open (Open question 1).
+1. The team receives a comparison of the quotes it provided, on a like-for-like basis. Scenario: "A team receives a like-for-like comparison of the quotes it provided". The basis is the team's purchase requirements and a short fixed set of elements (guarantee 6); which elements is Open (Open question 1).
 2. Which quote the team takes and which vendor it chooses stay with the team, which places its own order; no approval from Business Support is needed. Scenario: "The team chooses and buys; the comparison chooses nothing and approves nothing".
 3. It chooses no vendor, accepts and refuses no quote, places no order, pays nothing and charges the team nothing for the comparison. Same scenario; domain map, scope decisions "Procurement" and "Funding".
 4. Where the team chooses on a ground the comparison does not show, the vendor is the one the team chose. Scenario: "The team sets the comparison aside and its own choice stands".

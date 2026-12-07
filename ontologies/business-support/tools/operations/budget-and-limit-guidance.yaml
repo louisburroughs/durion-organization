@@ -33,7 +33,8 @@ operations:
     when_not_to_use: >-
       It changes nothing, approves nothing and explains nothing; for the explanation use the
       issue operation. It never sets, changes or waives a limit. While the limits have no
-      values, or the budget to check against is not settled, stop and raise the question.
+      values, or no budget exists, it returns "values missing" for that part and does not
+      stop the journey (steward survey, Procurement Advisory 2).
     inputs:
       - fact: "Planned buying: what the team plans to buy from outside and what it expects it to cost"
         from: "pt:subdomain/purchasing-outside-services"
@@ -43,25 +44,24 @@ operations:
       - fact: "The team's budget: what of the team's budget the buying must fit"
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
-        required: open
-        note: "Over the row 'team budgets', whose contract is open; meanwhile the team states it itself. Which budget while the budget is being set is contract open question 1."
+        required: conditional
+        note: "Over the row 'team budgets', whose contract is open; meanwhile the team states it itself. When missing, the budget part is 'values missing' (contract guarantee 7). Whether the current period's budget counts while the next is set is contract open question 1."
       - fact: "The published outside-buying limits"
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
-        required: always
-        note: "No context-map row carries them to this subdomain (contract open question 5). They have no values yet."
+        required: conditional
+        note: "No context-map row carries them to this subdomain (contract open question 5). They have no values yet; the limits part is then 'values missing' (contract guarantee 6)."
     outputs:
-      - fact: "Fit within the budget: that the planned buying fits or does not fit"
+      - fact: "Fit within the budget: that the planned buying fits or does not fit, or that the budget is missing"
         to: "bss:role/sourcing-advisor"
         personal_data: false
-      - fact: "Fit within the limits: that the planned buying is within the published outside-buying limits or above one"
+      - fact: "Fit within the limits: that the planned buying is within the published outside-buying limits or above one, or that the limits have no values"
         to: "bss:role/sourcing-advisor"
         personal_data: false
-    preconditions: [2, 3, 4]
-    guarantees: [4]
+    preconditions: [2]
+    guarantees: [4, 6, 7]
     errors:
       - "bss.not-ready.planned-buying-not-stated"
-      - "bss.undecided.delegated-limit-values"
       - "bss.undecided.team-budget-handover-to-sourcing"
       - "bss.undecided.budget-to-guide-within"
     permission: "bss:permission/budget-and-limit-guidance/check-fit-within-budget-and-limits"
@@ -71,7 +71,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 5: which budget is checked against while the budget is being set, and how the published limits reach this subdomain. The limits have no values. Whether a team's own role may run the check itself is not recorded."
+    open_note: "Contract open questions 1 and 5: whether the current period's budget counts while the next is being set, and how the published limits reach this subdomain. Missing limits or budget no longer stop it (Procurement Advisory 2). Whether a team's own role may run the check itself is not recorded."
 
   - id: "bss:operation/budget-and-limit-guidance/issue-budget-and-limit-guidance"
     purpose: "Give a team guidance on how its planned buying fits within its budget and the published outside-buying limits."
@@ -100,14 +100,17 @@ operations:
       - fact: "The team's budget: what of the team's budget the buying must fit"
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
-        required: open
-        note: "Over the row 'team budgets', whose contract is open; meanwhile the team states it itself."
+        required: conditional
+        note: "Over the row 'team budgets', whose contract is open; meanwhile the team states it itself. When missing, the budget part is 'not given, values missing' (contract guarantee 7)."
       - fact: "The published outside-buying limits"
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
-        required: always
-        note: "They have no values yet; the operation then stops with the undecided error."
+        required: conditional
+        note: "They have no values yet; the limits part is then 'not given, values missing' and the journey goes on (contract guarantee 6; Procurement Advisory 2)."
     outputs:
+      - fact: "Guidance not given, values missing: that the guidance on the limits, the budget or both was not given because the values are missing"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
       - fact: "Guidance on fit within the budget, including that the planned buying does not fit when it does not"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
@@ -120,11 +123,10 @@ operations:
       - fact: "Record of the guidance (open: whether, where and for how long it is recorded is not decided)"
         to: "open"
         personal_data: false
-    preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4, 5]
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "bss.not-ready.planned-buying-not-stated"
-      - "bss.undecided.delegated-limit-values"
       - "bss.undecided.team-budget-handover-to-sourcing"
       - "bss.undecided.budget-to-guide-within"
       - "bss.undecided.purchase-above-outside-buying-limit"
@@ -141,7 +143,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the guidance given on fit within the budget and the published limits was sound; never the team's purchase, order, budget or decision."
     open: true
-    open_note: "Contract open questions 1 to 4: which budget is used while the budget is being set, what follows above a limit, who gives the guidance in this stage and where it arrives, and whether the review comes before or after the team receives it."
+    open_note: "Contract open questions 1 to 4: whether the current period's budget counts while the next is being set (a missing budget or limits give 'not given, values missing', Procurement Advisory 2), what follows above a limit, who gives the guidance in this stage and where it arrives, and whether the review comes before or after the team receives it."
 
   - id: "bss:operation/budget-and-limit-guidance/list-budget-and-limit-guidance"
     purpose: "List the budget and limit guidance given, for the review afterwards."
@@ -190,7 +192,7 @@ events:
 open_questions:
   - "No operation for the team to make the request: the request and the planned buying arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team (cross-domain contract, open question 1)."
   - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on. Whether the guidance should instead be reviewed before the team receives it is for the steward (contract open question 4)."
-  - "The outside-buying limits have no values, so the check and the guidance on limits cannot be carried out yet."
+  - "The outside-buying limits have no values, so the guidance on limits is recorded as 'not given, values missing' until they do (Procurement Advisory 2)."
   - "No operation covers planned buying above a limit beyond stating it: no source says what follows (contract open question 2)."
   - "No hand-over operation or event to Funding and phasing options: no context-map row carries a referral from Sourcing & purchasing advice to Pricing, budgeting & expense advisory, and asking for alternatives is the team's choice."
   - "No operation corrects guidance that the review finds wrong, and none keeps the plain-language guide: the first is not recorded and the second is the Procurement guidance curator's contribution, with no contract line behind it."

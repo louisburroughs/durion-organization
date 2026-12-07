@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/contract-drafting]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)"]
 ---
 
 # Contract drafting
@@ -35,7 +35,14 @@ In `mgmt:journey/product-sale-or-spin-off`, stage 3, "Negotiation and transactio
 
 ## Ends when
 
-A draft contract, drafted by the third-party expert service and approved by the Contract counsel, has been handed to the team that asked. The draft is not signed. In `bss:journey/contract-request-to-signature` negotiation, the check against the delegated signature limits, signature and filing follow as separate stages.
+A draft contract, drafted by the third-party expert service and approved by the Contract counsel, has been handed to the team that asked. The draft is not signed. Drafting and negotiation alternate (decided 7 December 2026, Legal 5): a first draft comes before negotiation, and the final draft, on the agreed terms, after it; the check against the delegated signature limits, signature and filing follow the final draft.
+
+## Decided by the steward survey (7 December 2026)
+
+- **Drafting and negotiation alternate** (Legal 5): first draft before negotiation, final draft after it.
+- **Purchase requirements reach drafting only with the team's contract request** (Legal 5) and are not redefined at drafting; they do not pass directly from Sourcing & purchasing advice.
+- **Templates are a drafting aid** (Legal 4): keeping standard contract templates is part of drafting in Contract support, and no template is a precondition of drafting. A draft may start from a template or without one.
+- **Shared vendors** (Legal other 19): for a vendor every product depends on, Procurement holds and files the one contract and Contract support drafts it; until Procurement publishes its rule for "shared", the requesting team files the contract.
 
 ## Exceptions
 
@@ -90,10 +97,10 @@ The RAG holds no source on contract law, in the US (the states involved are not 
 2. No context-map row carries a draft to Product portfolio management or Governance for a sale or spin-off; the Management rows with Contract support are "contracts above delegated limits" (Governance) and "Contract drafting for vendors every product depends on" (Procurement). The Management contract for the sale records the same gap.
 3. The Technical Team's journeys use this capability and the Technical Team's context-map rows with Business Support hold no contract-drafting link. The Product Team's Purchasing & outside services has none either: the one Product Team row, "contract drafts for deals", is with Sales & customer contracts.
 4. Is the third-party expert service the context map's "External law firms" party ("External law firms | Contract support | specialist drafting | Two-way")?
-5. Order of drafting and negotiation: `bss:journey/contract-request-to-signature` drafts (stage 4) before negotiating (stage 5); `pt:journey/lead-to-signed-contract` negotiates (stage 3) before drafting (stage 4); the sale journey puts both in stage 3.
+5. *Closed by Legal 5:* drafting and negotiation alternate, a first draft before negotiation and the final draft after it. The journeys' stage orders (`bss:journey/contract-request-to-signature` drafts at stage 4 before negotiating at 5; `pt:journey/lead-to-signed-contract` negotiates at 3 before drafting at 4) are listed for the graph.
 6. What the Contract counsel's approval covers (that the draft matches the deal facts and is in Durion's terms, or also its legal soundness) is not recorded.
 7. A draft may hold personal data (for example, the identity of a counterparty who is a person, or named signatories). Which subdomain holds it, and what may go to the outside service, is not recorded.
-8. Whether a draft starts from a standard template (`bss:capability/contract-template-maintenance`, a proposal) and what happens when none fits.
+8. *Closed by Legal 4:* a draft may start from a standard template (`bss:capability/contract-template-maintenance`); where none fits, drafting goes on without one.
 9. What happens when the outside service cannot deliver, and whether any time limit applies.
 10. Whether drafts are kept, where and for how long. The signed copy goes to "the register that holds it"; the Product Team keeps the register of signed customer contracts (Management domain map, Decisions from review).
 11. A sale or spin-off is negotiated in confidence (graph, mode reason of the Management capability). Who in Business Support may know of it, and when, is not recorded; the disclosure policy sits in Governance.
