@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
 ---
 
 # Team work planning: capability contract
@@ -73,6 +74,7 @@ Promises the Technical Team's members that the team's work plan covers the team'
 8. When something the plan counts on cannot be met in time, the team replans; a gap that remains is reported to Team risk reporting. When it is the team's method or tooling for a mandatory change, Shared services management is told at once and decides what gives way; the team does not decide it ("Something the plan counts on cannot be met in time"; "Method or tooling for a mandatory change cannot be ready in time"; Team Management 14).
 9. Unmatched work returned from Commitment matching is replanned; what replanning does not cover goes to the team, then to Staffing needs planning ("Unmatched work is replanned, then goes to the team and to Staffing needs planning"; Team Management 5).
 10. Priorities the affected members agreed in a clash between domains are taken into the plan directly, without a further consensus decision (Team Management 1; no scenario).
+11. The plan keeps the share of capacity the agreed research agenda reserves for scouted work, which the researcher may use alone; when consensus on a new research agenda fails, the plan goes on from the previous agenda, which stands while the matter takes the escalation route (Experimentation & Innovation 12). The size of the share is policy content, not recorded.
 
 ## Error behaviour
 

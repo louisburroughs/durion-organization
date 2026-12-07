@@ -62,3 +62,17 @@ Feature: Escalation to Management
     And the team's members have not judged that consensus has failed
     When the draft is ready
     Then nothing is taken to the Management Team
+
+  Scenario: A persistent mentor shortfall is reported, not escalated
+    Given a mentor shortfall persists against the measure the team has set
+    And the team has not failed to reach consensus on it
+    When the shortfall is to be taken to the Management Team
+    Then it is not escalated
+    And it reaches the Management Team through Advancement and transfer reporting
+
+  Scenario: A failed consensus on a new research agenda takes the same route
+    Given the Technical Team has not reached consensus on a new research agenda
+    When the matter is taken further
+    Then the previous agenda stands meanwhile
+    And Business Support's consensus facilitation advises first, then Governance gives a new perspective
+    And the matter returns to the team, which must agree itself

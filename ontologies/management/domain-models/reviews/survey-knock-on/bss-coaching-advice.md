@@ -117,16 +117,16 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 
 | Decision | From (team, subdomain) | To (team, subdomain or external party) | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| CA 4 | Business Support, Service catalog & service levels | Business Support, Consensus facilitation & escalation support | Requests for consensus facilitation (service request intake) | Customer–supplier, between domains |
-| CA 4 | Business Support, Service catalog & service levels | Business Support, Conflict coaching & advice | Requests for conflict coaching | Customer–supplier, between domains |
-| CA 4 | Business Support, Service catalog & service levels | Business Support, TMLU facilitation | Requests for TMLU facilitation | Customer–supplier, between domains |
-| CA 1, 4 | Business Support, Consensus facilitation & escalation support | Product Team, Consensus decisions & escalation | Consensus facilitation, every matter; "help has ended" back (Two-way; both maps) | Open host service |
-| CA 1 | Business Support, Consensus facilitation & escalation support | Technical, Management and Business Support Teams, Consensus decisions & escalation (and the Management Team's own) | Widen the existing hiring-decision rows to every matter | Open host service (applied: technical) |
-| CA 6 | Business Support, TMLU facilitation | Business Support, Responsibilities & TMLUs (Team Management) | TMLU needs, negotiation and reviews for the team's own members | Customer–supplier, between domains |
-| CA 6 | Business Support, Team & individual coaching | External, Training & coaching providers | Outside coach bought by the Business Support Team for its own case (existing row; note the buyer) | Anti-corruption layer |
-| CA 9 | Product, Technical and Management Teams, Project management | Business Support, Team & individual coaching | Request for a walk (widen the existing Two-way walk rows) | Open host service (applied: technical) |
-| CA 11 | Business Support, Data Management & Security (Security policy & risk / Privacy & data protection) | Business Support, Team & individual coaching | Rule on what may be shown or shared | Published language (constraint) |
-| CA 11 | Management, the subdomain that owns `people-risk-reported-in-aggregate-only` (to confirm) | Business Support, Team & individual coaching | Aggregate-only policy for anonymised patterns | Published language (constraint) |
+| CA 4 | Business Support, Service catalog & service levels | Business Support, Consensus facilitation & escalation support | Requests for consensus facilitation (service request intake) | Customer–supplier, between domains (applied) |
+| CA 4 | Business Support, Service catalog & service levels | Business Support, Conflict coaching & advice | Requests for conflict coaching | Customer–supplier, between domains (applied) |
+| CA 4 | Business Support, Service catalog & service levels | Business Support, TMLU facilitation | Requests for TMLU facilitation | Customer–supplier, between domains (applied) |
+| CA 1, 4 | Business Support, Consensus facilitation & escalation support | Product Team, Consensus decisions & escalation | Consensus facilitation, every matter; "help has ended" back (Two-way; both maps) | Open host service (applied: business-support) |
+| CA 1 | Business Support, Consensus facilitation & escalation support | Technical, Management and Business Support Teams, Consensus decisions & escalation (and the Management Team's own) | Widen the existing hiring-decision rows to every matter | Open host service (applied: technical) (applied: business-support) |
+| CA 6 | Business Support, TMLU facilitation | Business Support, Responsibilities & TMLUs (Team Management) | TMLU needs, negotiation and reviews for the team's own members | Customer–supplier, between domains (applied) |
+| CA 6 | Business Support, Team & individual coaching | External, Training & coaching providers | Outside coach bought by the Business Support Team for its own case (existing row; note the buyer) | Anti-corruption layer (applied) |
+| CA 9 | Product, Technical and Management Teams, Project management | Business Support, Team & individual coaching | Request for a walk (widen the existing Two-way walk rows) | Open host service (applied: technical) (applied: business-support) |
+| CA 11 | Business Support, Data Management & Security (Security policy & risk / Privacy & data protection) | Business Support, Team & individual coaching | Rule on what may be shown or shared | Published language (constraint) (not applied: the source names two possible subdomains, Security policy & risk or Privacy & data protection) |
+| CA 11 | Management, the subdomain that owns `people-risk-reported-in-aggregate-only` (to confirm) | Business Support, Team & individual coaching | Aggregate-only policy for anonymised patterns | Published language (constraint) (applied: business-support) |
 
 ## Domain map
 
@@ -146,16 +146,16 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 | CA 4 | `pt-management` | product-team/tools/operations/facilitation-and-mediation-requests.yaml and its contract | A person asks and AI only drafts. The team's operation is the request. Close the team's record when Business Support reports help ended |
 | CA 3 | `pt-management` | product-team/knowledge-catalog/contracts/tmlu-review.md | "The team or a member" asks for coaching. Change to: only the member; the team may suggest |
 | CA 12 | `pt-management` | product-team tmlu-record-keeping (entry, contract, tool) | Consensus before recording; legal hold needs no TMLU-steward approval |
-| CA 8 | `pt-management`, `tech-team-management`, `mgmt-team-management` | Their catalog and tool files citing `bss:catalog/*/tmlu-commitment-mediation` | Cite `disagreement-mediation` instead |
+| CA 8 | `pt-management`, `tech-team-management`, `mgmt-team-management` | Their catalog and tool files citing `bss:catalog/*/tmlu-commitment-mediation` | Cite `disagreement-mediation` instead (not applied by mgmt-team-management: no Team Management file cites it, nothing to change) |
 | CA 4 | `bss-service-management` | Service catalog and service request intake files | List consensus facilitation, conflict coaching, TMLU facilitation and walks as catalog services. Route requests. Offer facilitation to a new team at start-up |
 | CA 12 | `bss-team-management` | business-support tmlu-record-keeping files; `own-tmlu-legal-hold-not-approved` | Legal hold needs no TMLU-steward approval |
 | CA 6 | `bss-team-management` | business-support contracts escalation-to-management-team.md and consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated.md, and tools/operations/escalation-to-management-team.yaml | Stop using `bss.undecided.consensus-facilitation-of-own-team` |
 | CA 9, 10 | `bss-team-management` | business-support cross-team-improvement-sharing and team-process-improvement | Offer includes "in use". Walk optional. `requires` becomes `triggers` |
 | CA 5 | `bss-team-management`, `tech-team-management` | responsibility-allocation files | Needs identification precedes allocation |
 | CA 12, 10 | `tech-team-management` | technical tmlu-record-keeping and cross-team-improvement-sharing | As for the other teams |
-| CA 10 | `mgmt-team-management` | management/tools/operations/team-process-improvement.yaml (`list-process-changes`) | Remove `bss:role/improvement-walk-host` as a caller: only offered changes reach a walk |
-| CA 13 | `mgmt-team-management` | New `mgmt:capability/member-tmlu-record-keeping` | Entry, specification, contract and tool design |
-| CA 9, 10 | `mgmt-team-management` | management cross-team-improvement-sharing | Offer includes "in use". `requires` becomes `triggers` |
+| CA 10 | `mgmt-team-management` | management/tools/operations/team-process-improvement.yaml (`list-process-changes`) | Remove `bss:role/improvement-walk-host` as a caller: only offered changes reach a walk (applied) |
+| CA 13 | `mgmt-team-management` | New `mgmt:capability/member-tmlu-record-keeping` | Entry, specification, contract and tool design (not applied: the node is not yet in the graph and no decision sets its mode, provider or owning role, which the entry and tool design need; Legal other 20 and FA 19 tie the capability to ratification of the members' TMLUs, which CA 13 does not state in those words) |
+| CA 9, 10 | `mgmt-team-management` | management cross-team-improvement-sharing | Offer includes "in use". `requires` becomes `triggers` (applied; the graph edge itself is the steward's) |
 | CA 7 | `mgmt-strategy-governance` | TMLU procedures (tmlu-procedure-stewardship) | The review interval stays Governance's procedure content |
 | CA 11 | `bss-data-management-security` | New policy in business-support/knowledge-catalog/policies/ | Write the one rule on what may be shown at a walk or shared as a pattern |
 | CA 11 | `mgmt-human-resources` | management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md; retention-risk-review contract | The policy now binds anonymised pattern sharing |

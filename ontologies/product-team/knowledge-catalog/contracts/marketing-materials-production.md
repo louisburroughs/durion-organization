@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
 ---
 
 # Marketing materials production: capability contract
@@ -32,6 +34,7 @@ Promises whoever releases or uses the team's marketing material (campaigns, sale
 | The published language | The approved catalog, as the product's language | Catalog stewardship & change control (`pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning`) | no | always, for any description of what the product does |
 | The team's positioning | Who the product is for and how it is described, as the team agreed it | Marketing (`pt:capability/product-positioning`, same subdomain) | no | Open: whether it is a condition is not recorded (open question 5) |
 | Marketing methods and templates | Shared methods and templates, with the constraints Business Support has built into them | Marketing methods & training, Business Support Team (row "marketing methods, training") | no | when the team uses them; not a condition (Business Support policy) |
+| Superseded-constraint flag | That a method or template the team used carries a superseded constraint; the method stays available | Marketing methods & training, Business Support Team (`bss:catalog/contract/marketing-compliance-guidance`, guarantee 5; Marketing & Analytics Enablement 3) | no | when a method or template is flagged |
 | Corporate brand usage rules | The rules for using the corporate brand | Brand & corporate communications, Management Team. Open: no context-map row carries them (open question 3) | no | Open |
 | The approval of the piece | That the accountable role, having checked the piece, approves or declines it | Product marketer (candidate role) | no | always, before release |
 
@@ -54,8 +57,9 @@ Promises whoever releases or uses the team's marketing material (campaigns, sale
 3. A declined piece does not stand; a piece approved earlier for the same need stays as it was ("A declined piece does not stand").
 4. What a piece says the product does comes only from the approved catalog; evidence, proposals and drafts are not described as the product's behaviour ("Material describes the product only in the published language"; cross-domain contract).
 5. The material is the team's own: Business Support provides methods, templates and training and does not produce it ("The team produces its own material with Business Support's methods"; Business Support policy).
+6. When a method or template the team used is flagged as carrying a superseded constraint, the team re-checks its own material made with it, in Marketing material compliance check (steward survey, Marketing & Analytics Enablement 3 and 8; no scenario here, see `pt:catalog/specification/marketing-material-compliance-check`).
 
-It promises nothing about a check against advertising or marketing-consent rules beyond the accountable role's approval, about the disclosure gate, about the corporate brand's rules, or about finding material in circulation (open questions 1 to 4).
+The check against advertising and marketing-consent rules sits in Marketing material compliance check (Marketing & Analytics Enablement 8); which rules apply is open. It promises nothing about the disclosure gate, about the corporate brand's rules, or about finding material in circulation (open questions 1 to 4).
 
 ## Error behaviour
 
@@ -104,7 +108,7 @@ Edges within `bss:journey/marketing-method-lifecycle` only.
 
 ## Open questions
 
-1. Who checks material against advertising and marketing-consent rules before release; the rules themselves (US federal and state first, then Canada) are not in the RAG.
+1. Settled in part (steward survey, Marketing & Analytics Enablement 8): the team checks its own material in Marketing material compliance check, using Business Support's guidance. Still open: the rules themselves (US federal and state first, then Canada) are not in the RAG.
 2. Whether the team's own marketing material passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance`.
 3. How far the corporate brand's usage rules bind product material. Needs agreement from `mgmt-strategy-governance`.
 4. How material in circulation is tracked so that it can be found and corrected after a change of meaning.

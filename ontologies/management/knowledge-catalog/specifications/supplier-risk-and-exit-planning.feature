@@ -7,7 +7,8 @@
 #          such as the billing provider?"; "Who runs workplace technology and buys for the corporation?"),
 #          ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on,
 #          stage 2; Exiting or replacing a critical vendor, stages 1 and 4),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5, Shared Operations 6)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5, Shared Operations 6),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13 and 15)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The Corporate buyer's acceptance rests on the capability's candidate mode. The CTO's agreement, the risk
 # appetite, the exit decided by Management Team consensus after the continuity check, and the check as a
@@ -76,3 +77,15 @@ Feature: Supplier risk and exit planning
     When the risk of losing that vendor is put to Procurement
     Then no supplier risk assessment or exit plan is prepared in Procurement
     And the Product Team manages its own vendor
+
+  Scenario: Supplier-risk findings feed the Technical Team's watch
+    Given a supplier risk finding concerns the vendor of a shared component
+    When the finding is made in Procurement
+    Then it is fed into the Technical Team's recommended component watch
+    And any changed recommendation is approved in Build-or-buy evaluation, not in Procurement
+
+  Scenario: An exit plan keeps the old contract until every product has switched
+    Given an exit plan replaces a vendor every product depends on
+    When the switch-over is planned
+    Then the new contract is signed before any product switches
+    And the old contract ends only when every product has switched or has an agreed fallback

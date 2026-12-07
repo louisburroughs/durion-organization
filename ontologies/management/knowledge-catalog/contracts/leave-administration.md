@@ -22,6 +22,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 16)
 ---
 
 # Leave administration: capability contract
@@ -120,3 +121,4 @@ Promises an employee that their leave requested, taken and remaining is recorded
 4. Five hand-overs cross a team boundary with no context-map row: the notice of a long absence to Responsibilities & TMLUs in each of the four teams, and the notice of leave for planning to each team's work coordination (`mgmt:journey/leave-request`, stage 3). Reported, not invented.
 5. Payroll processing's contract covers only the set-up of a new employee, so it has no input for leave taken or for the balance at separation; the `precedes` edge is reported from this side only.
 6. The Technical Team's contract for responsibility cover planning names its input as "never the reason"; nothing on the Management side decides what the notice holds.
+7. The team is also to be told when a member does not return, never the reason; on a non-return the team's cover stands until it reallocates by consensus (Product Team Management 16). Whether that notice goes from leave administration or from Employment & separation, where the non-return is recorded, is not settled, so no output is written for it here.

@@ -82,14 +82,16 @@ Promises a departing customer that the end of its subscription is carried out by
 7. The reasons a customer gives for leaving are recorded and passed to Customer feedback & discovery ("The reasons a customer gives for leaving reach Customer feedback & discovery"). A reason that names a contact stays as given in the off-boarding record, is passed on with the contact removed, and the Customer success partner is told it was held back ("Leaving reasons that name a contact are passed on with the contact removed"; Business Support's privacy policy, which governs off-boarding directly; steward survey, Customer Experience 8).
 8. It stops and resumes no service for non-payment, and decides no service credit or refund (capability entry, Exceptions; no scenario).
 9. A product retirement is off-boarded one customer at a time: one case per customer, and each environment closure called for and approved on that customer's case, never by one approval for the set ("A product retirement opens one off-boarding case per customer"; "In a retirement each customer's environment closure is called for and approved per customer"; Customer Experience 9).
+10. A customer non-renewal recorded in the customer contract register goes to off-boarding; a written notice is prepared and signed only where the contract requires one ("A customer non-renewal goes to off-boarding"; steward survey, Legal 9).
+11. A subscription stopped for non-payment is off-boarded only once Revenue collection & billing operations has ended it after the set period; off-boarding sets no period and ends no stopped subscription itself ("A subscription stopped past the set period is off-boarded"; steward survey, Finance & Investor Relations 6). The period is not yet set.
 
 ## Error behaviour
 
-`pt.declined.customer-data-under-legal-hold`, `pt.not-ready.product-retirement-not-decided`, `pt.not-found.customer-contract-not-in-register`, `pt.not-permitted.matter-reserved-outside-team` and `pt.undecided.retirement-step-ownership` exist; the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`pt.declined.customer-data-under-legal-hold`, `pt.not-ready.product-retirement-not-decided`, `pt.not-found.customer-contract-not-in-register`, `pt.not-permitted.matter-reserved-outside-team` and `pt.undecided.retirement-step-ownership` exist; the other codes are new with this contract and are proposed in the notes. `pt.undecided.off-boarding-after-non-payment` is no longer used here: a subscription stopped past the set period is ended in Revenue collection & billing operations and then off-boarded (steward survey, Finance & Investor Relations 6). The Business Support code for a departure from a binding part is proposed in Business Support's notes (steward survey, Legal 13). No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| An off-boarding is asked for and the customer has not cancelled, does not fail to renew, and no retirement is decided | `pt.not-ready.no-subscription-ending` | No case is prepared and nothing changes for the customer | Records the cancellation or non-renewal first |
+| An off-boarding is asked for and the customer has not cancelled, does not fail to renew, no stopped subscription has been ended after the set period, and no retirement is decided | `pt.not-ready.no-subscription-ending` | No case is prepared and nothing changes for the customer (guarantee 11) | Records the cancellation or non-renewal first; for a stopped subscription, waits for Revenue collection & billing operations to end it |
 | Every customer of a product is to be off-boarded and the Management Team has not decided the retirement | `pt.not-ready.product-retirement-not-decided` | No customer is off-boarded on that ground (guarantee 6) | Waits for the Management Team's decision |
 | Off-boarding is asked to decide a retirement | `pt.not-permitted.matter-reserved-outside-team` | Nothing is decided here (guarantee 6) | Takes it to Product portfolio management (Management Team) |
 | A case is to be prepared and the off-boarding process has not been supplied to the team | `pt.not-ready.off-boarding-process-not-published` | No case is prepared on an assumed process (guarantee 1). Open: what the team does meanwhile | Asks Contract support (Business Support Team) for the process |
@@ -102,7 +104,7 @@ Promises a departing customer that the end of its subscription is carried out by
 | Off-boarding is asked to end the subscription, close the environment or stop billing itself, to stop or resume service for non-payment, or to decide a credit or refund | `pt.not-permitted.off-boarding-step-done-where-it-sits` | None of it is done here (guarantees 4 and 8) | Takes each to where it sits: Pricing & subscriptions, DevOps, Revenue collection & billing operations, or the credit and refund decision in Customer success & accounts |
 | An off-boarding is looked for and none exists for the customer | `pt.not-found.off-boarding-not-found` | Nothing is changed | Checks whether an ending was recorded |
 | A call or a confirmation is to cross to another domain and no agreed message carries it | `pt.undecided.off-boarding-handover-not-agreed` | Nothing passes on an unrecorded link | Stops and raises the open question (open question 2) |
-| A subscription stopped for non-payment is to pass to off-boarding and no rule says when | `pt.undecided.off-boarding-after-non-payment` | No customer is off-boarded on an assumed period | Stops and raises the open question (open question 3) |
+| The team would depart from a binding part of the off-boarding process (its data rules, legal holds or contract obligations) | bss.not-permitted.departure-from-binding-off-boarding-part (proposed; not yet in errors.md) | The binding part is kept (guarantee 1) | Carries out the binding part; departs only from a part that does not bind, with a recorded reason |
 | It must be said what is returned, in what form or by when, or what notice the customer is owed, and no rule says | `pt.undecided.customer-data-return-terms` | Nothing is returned or deleted on an assumed term | Stops and raises the open question (open question 4) |
 | It must be said whether a step of a retirement other than the per-customer off-boarding case and environment closure is done here or in Product retirement execution | `pt.undecided.retirement-step-ownership` | Open: nothing is done twice or assumed done | Stops and raises the open question (open question 5) |
 | One approval is offered to cover the environment closures of several customers of a retired product | pt.not-permitted.retirement-closures-approved-as-a-set (proposed; not yet in errors.md) | No closure is called for on it (guarantee 9) | Has each customer's case approved on its own |
@@ -110,7 +112,7 @@ Promises a departing customer that the end of its subscription is carried out by
 
 ## Rules enforced
 
-- `pt:catalog/policy/team-carries-out-customer-off-boarding`: preconditions 2 and 3, guarantees 1 and 4.
+- `pt:catalog/policy/team-carries-out-customer-off-boarding`: preconditions 2 and 3, guarantees 1 and 4. Which parts of the published process bind the team rests on the steward survey (Legal 13).
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: precondition 3 and guarantee 3.
 - `mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team`: precondition 1 and guarantee 6.
 - `pt:catalog/policy/team-keeps-its-customer-contract-register`: the input "What the contract obliges at the end" is read from the register.
@@ -143,7 +145,7 @@ Not reported: an edge with Product handover (`pt:capability/product-handover`). 
 
 1. The off-boarding process, the data rules and the tools are not in the repository or not built; what the team does when a subscription ends before they exist, and whether the tools are a condition of off-boarding at all.
 2. No context-map row links Customer success & accounts with DevOps, Pricing & subscriptions, Sales & customer contracts or Product succession & continuity for off-boarding, and none carries the stopping of billing to Revenue collection & billing operations; whether billing stops on the billing data that already crosses from Pricing & subscriptions, or on a separate call, is not recorded.
-3. When a subscription stopped for non-payment ends and passes to off-boarding.
+3. Settled (steward survey, Finance & Investor Relations 6): a subscription stopped past a set period ends and is off-boarded here. Still open: the period itself, which is not set.
 4. What is returned, in what form and by when; what is kept and deleted, with what evidence; what notice or period of access the customer is owed. No legal point is stated; US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it and no source is in the RAG.
 5. Which steps of a retirement are done here and which in Product retirement execution. Partly settled (Customer Experience 9): one case per customer here, each environment closure called for and approved per customer.
 6. Whether the stopping of billing and the recording of reasons are conditions of completion; a customer may give no reasons.
@@ -151,3 +153,5 @@ Not reported: an edge with Product handover (`pt:capability/product-handover`). 
 8. Whether a case has one approval or one for each irreversible step. Settled for a retirement (Customer Experience 9): each customer's case is approved on its own.
 9. Whether customer user accounts inside a product fall under Identity & access management or the Product Team alone, and how deletion reaches backups (journey gaps).
 10. Guarantee 8 has no scenario.
+11. Where a team records the reason it departs from a part of the process that does not bind it (steward survey, Legal 13, does not say); the off-boarding case is *Proposed*.
+12. Whether a non-renewal's notice, where the contract requires one, is prepared before the case is approved (Legal 9 says only that it is prepared and signed where required).

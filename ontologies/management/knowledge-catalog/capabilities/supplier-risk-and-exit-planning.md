@@ -15,6 +15,8 @@ sources:
   - tech:catalog/contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
 ---
 
 # Supplier risk and exit planning
@@ -67,6 +69,8 @@ Settled by a recorded decision:
 - The assessed risk is above the risk appetite: it is not accepted (Shared Operations 5).
 - An exit plan is taken as the decision to exit. It is not one: the Management Team decides an exit by consensus, after Enterprise risk has checked the continuity plan (Shared Operations 5).
 - The contract with a newly selected vendor is to be signed and no supplier risk assessment has been accepted: it is not signed; the check is a condition of signature, and a failed check returns the matter to selection (Shared Operations 6).
+- Findings on a shared component's vendor are fed into the Technical Team's recommended component watch (`tech:capability/recommended-component-watch`), whose finding triggers Build-or-buy evaluation, where a changed recommendation is approved (Technical decisions, Architecture & Standards 13).
+- In an exit plan for replacing a vendor every product depends on, the new contract is signed before any switch-over, and the old one ends only when every product has switched or has an agreed fallback; each team approves its own release by consensus (Architecture & Standards 15).
 
 Following from the capability's candidate mode (not a decision):
 

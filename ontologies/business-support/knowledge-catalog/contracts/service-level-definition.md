@@ -93,6 +93,7 @@ Edges inside `bss:journey/method-library-review` only.
 | --- | --- | --- | --- |
 | Demand and capacity planning (`bss:capability/demand-and-capacity-planning`) | precedes | Service level definition | Stage 3 comes before stage 4; the graph names demand evidence as a contribution to the review of service levels. Not `requires`: no source makes the capacity plan a condition of a level (open question 5) |
 | Service level definition | parallel_with | Service catalog publication (`bss:capability/service-catalog-publication`) | Both are named in stage 4; service levels are "published with the service catalog" (glossary, "Service level"). No source orders them within the stage |
+| Service level definition | requires | Marketing method library (`bss:capability/marketing-method-library`) and Analytics method library (`bss:capability/analytics-method-library`) | Precondition 2: the level rests on an approved method library review (Marketing & Analytics Enablement 13). Not yet in the graph; listed in the Marketing & Analytics Enablement pass 1 notes, agreed by `bss-service-management` |
 
 ## Links
 
@@ -105,9 +106,11 @@ Edges inside `bss:journey/method-library-review` only.
 ## Open questions
 
 1. What a service level promises and its values (entry, open question 1).
-2. Whether a level may be published for a service with no service agreement in force (entry, open question 2). Precondition 3 stands until decided.
+2. Whether a level may be published for a service other than the method offer with no service agreement in force (entry, open question 2), and who marks a provisional level no longer provisional, on what notice from Shared services management.
 3. Whether a change made in this journey must first go through the Management Team's service agreement lifecycle (entry, open question 3).
 4. The reviewed offer reaches Service catalog & service levels from Marketing & Analytics Enablement, another domain, and no context-map row carries it; between domains only agreed messages cross.
 5. Whether the capacity planned in stage 3 binds the service level or only informs it (entry, open question 7).
 6. The Management row carries "service agreements" and the Technical row "service catalog"; neither names service levels. Whether those teams read the published levels through those rows is not recorded.
 7. How teams are told of a change (entry, open question 5); no operation announces one.
+8. Which Technical Team subdomain drafts its service levels, and whether the Service catalog owner sets them as for Business Support's (entry, open question 11; Shared Operations 10 needs agreement from `tech-experimentation-innovation`).
+9. The code for a method library review not approved (guarantee 7) is not yet in `errors.md`.

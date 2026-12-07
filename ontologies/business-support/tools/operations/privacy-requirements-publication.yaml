@@ -29,10 +29,10 @@ operations:
       Do not use it to check a team's plan, which is a data protection impact check.
     inputs:
       - fact: "The legal requirements"
-        from: "bss:subdomain/regulatory-compliance-advisory"
+        from: "mgmt:subdomain/compliance"
         personal_data: false
         required: always
-        note: "Which capability hands them over is open (contract open question 4)."
+        note: "Read from Compliance's obligations register, the single source (Business Support steward survey, Legal 14)."
       - fact: "Privacy obligations"
         from: "mgmt:subdomain/compliance"
         personal_data: false
@@ -69,7 +69,7 @@ operations:
       moment: before_effect
       what_is_approved: "The privacy requirements, before they are published and bind every team."
     open: true
-    open_note: "Which capability hands over the legal requirements and how this fits with the Management Team's obligations register are open (contract open question 4); no privacy requirement is written yet (open question 3)."
+    open_note: "The legal requirements are read from Compliance's obligations register (Legal 14); no privacy requirement is written yet (contract open question 3)."
 
   - id: "bss:operation/privacy-requirements-publication/approve-privacy-requirements"
     purpose: "Approve proposed privacy requirements so that they are published once, for every team."
@@ -141,12 +141,11 @@ operations:
         to: "bss:role/privacy-officer"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [2, 5]
+    guarantees: [2, 5, 7, 8]
     errors:
       - "bss.not-found.no-privacy-requirement-published"
       - "bss.undecided.candidate-privacy-requirements"
       - "bss.declined.privacy-publication-is-not-a-check"
-      - "bss.undecided.privacy-check-of-materials"
       - "bss.undecided.privacy-requirement-exception"
     permission: "bss:permission/privacy-requirements-publication/propose-requirement-explanation"
     callers:
@@ -160,7 +159,7 @@ operations:
       moment: before_effect
       what_is_approved: "The explanation, before it is passed to the team or role that asked."
     open: true
-    open_note: "Whether the journey's privacy step is this explanation or a check of the materials by the Privacy officer is open (contract open question 1); no privacy requirement is written yet (open question 3)."
+    open_note: "Decided (People Enablement 4): the journey's privacy step is this explanation, on request, and the trainer's own check of a release at approval; the confirmation of privacy constraints in a new or changed method follows Marketing & Analytics Enablement 2 (guarantee 8). No privacy requirement is written yet (contract open question 3)."
 
   - id: "bss:operation/privacy-requirements-publication/approve-requirement-explanation"
     purpose: "Approve a proposed explanation so that it is passed to the team or role that asked, with the offer of help to meet the requirements."

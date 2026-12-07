@@ -102,14 +102,14 @@ operations:
       - fact: "The impact report"
         to: "pt:role/product-marketer"
         personal_data: false
-      - fact: "The report for re-prioritization, in this journey"
-        to: "pt:role/roadmap-steward"
+      - fact: "The report for a proposed change"
+        to: "pt:role/catalog-steward"
         personal_data: false
       - fact: "The changed entries, for help content"
         to: "pt:subdomain/customer-onboarding-education"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3, 4, 5, 6]
+    guarantees: [2, 3, 4, 5, 6, 7]
     errors:
       - "pt.not-found.impact-report-not-found"
       - "pt.not-permitted.tracing-changes-nothing"
@@ -125,7 +125,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the report reached the roles it should have reached."
     open: true
-    open_note: "Contract open question 4: no context-map row carries the report out of Product Ontology to Product roadmap & improvement or Product engineering, and the rows to Marketing and Customer onboarding & education carry the published language."
+    open_note: "Contract open question 4: no context-map row carries the report out of Product Ontology to Product engineering, and the rows to Marketing and Customer onboarding & education carry the published language. The report no longer goes to the Roadmap steward for re-prioritization (Product Evolution 3)."
 
   - id: "pt:operation/change-impact-tracing/read-impact-report"
     purpose: "Give the impact report of a change, and whether the Catalog steward has reviewed it yet."
@@ -171,7 +171,7 @@ operations:
 events: []
 
 open_questions:
-  - "Whether stage 2 of pt:journey/external-change-into-roadmap uses this capability for an imposed change that changes no catalog meaning (contract open question 1)."
+  - "Decided 7 December 2026 (Product Evolution 3): an imposed change is assessed in Product engineering, not here; stage 2 of pt:journey/external-change-into-roadmap still uses this capability in the graph."
   - "No operation records the outcome of the review afterwards or reissues a report: what follows a missed link is not recorded (contract open question 2)."
   - "No event is declared: no cross-domain contract carries the impact report."
   - "The secondary mode (deterministic) has no operation of its own: which part of tracing is plain rule-following is not recorded."

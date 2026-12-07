@@ -193,6 +193,11 @@ operations:
         personal_data: false
         required: conditional
         note: "For the cycle's plan (Team Management 1). Whether a replanning within the cycle needs it is open (contract open question 1)."
+      - fact: "The share of capacity the agreed research agenda reserves for scouted work"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "Kept in the plan for the researcher to use alone; when consensus on a new agenda fails, the previous agenda stands (Experimentation & Innovation 12). Its size is policy content, not recorded."
     outputs:
       - fact: "The team's own work across experiments, methods and tooling, chosen and ordered"
         to: "tech:subdomain/project-management"

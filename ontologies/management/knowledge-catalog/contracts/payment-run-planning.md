@@ -100,7 +100,7 @@ No edge is reported to payroll tax withholding (stages 3 and 5) or to team and c
 ## Open questions
 
 1. The release sits in Treasury controls administration, with a role separate from scheduling and paying (Finance & Investor Relations 4). Whether two authorizations are needed is the bank mandate's content, kept in Governance and not recorded here.
-2. How a payroll is funded and paid, and what crosses between Payroll & benefits and Capital planning (entry, open question 2). The two payroll rows of Inputs and Outputs are proposed kinds of fact with no context-map row behind them.
+2. *Settled* (Human Resources 14): Capital planning approves the payroll funding, Treasury controls administration releases it, Payroll & benefits runs the payroll and Payables pays; payroll taxes are remitted on time even when a payment fails. Still open: the context-map row between Payroll & benefits and Capital planning, and which capability remits payroll taxes when a payment fails (Payroll tax withholding is Human Resources').
 3. When runs are made and what one run carries (entry, open question 3).
 4. Which payments wait when the payments due do not fit, and what "within the cash plan" is measured against (entry, open questions 4 and 5).
 5. Who may approve a run and what follows a decline (entry, open question 6).

@@ -100,10 +100,10 @@ Only edges to capabilities of `bss:journey/people-practice-materials-upkeep`.
 
 ## Open questions
 
-1. What the privacy step of the materials-upkeep journey is: use of the published requirements with explanation and help (what this contract promises), or a check of the materials by the Privacy officer, which no capability covers (entry, open question 1). The stage also precedes the revision it is said to check.
+1. Decided (People Enablement 4): the privacy step of the materials-upkeep journey is use of the published requirements with help on request, and the trainer's check of a release at approval (guarantee 7). The stage still precedes the revision it is named after; that is a journey question.
 2. No context-map row carries the requirements or an explanation to People-practice training & materials, Candidate screening support, the Technical Team, or any Product Team subdomain other than Knowledge acquisition & practitioner research (entry, open question 2). No cross-domain contract was written for those.
 3. No privacy requirement is written yet, so precondition 3 cannot hold today for any matter (entry, open question 3).
-4. How this publication fits with the Management Team's obligations register, and which capability hands over the legal requirements (entry, open question 4).
+4. Decided (Legal 14): the obligations register is the single source and Privacy & data protection reads it (Inputs). The context-map row "legal requirements" now states an old position (entry, open question 4).
 5. What the Privacy officer's approval covers and whether anything more is needed before a requirement binds every team (entry, open question 6).
 6. Whether a team may ask for an exception and what happens when it disagrees (entry, open question 8).
 7. Where the requirements are published, how a change is versioned and how teams are told (entry, open question 7).

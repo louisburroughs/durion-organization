@@ -127,7 +127,7 @@ Sanctions and export screening and Vendor security requirements are in the same 
 
 1. Decided (Shared Operations 6): an accepted assessment is a condition of signature.
 2. Decided (Shared Operations 5): the Management Team decides an exit by consensus after Enterprise risk checks the continuity plan. Still open: no context-map row carries the risk appetite or the continuity check to Procurement.
-3. Supplier risk reaches Enterprise risk, and a request for replacement vendors reaches the Technical Team, with no context-map row (entry, open questions 5 and 6).
+3. Supplier risk reaches Enterprise risk, and a request for replacement vendors and the findings for the recommended component watch (Architecture & Standards 13) reach the Technical Team, with no context-map row (entry, open questions 5 and 6).
 4. Guarantees 1 to 3 rest on a candidate mode; the CTO's agreement for a vendor every product depends on is decided (Shared Operations 5).
 5. Precondition 3 (assessment before plan) is a proposed order; no source states it.
 6. What depends on a vendor, and where that fact comes from, is not recorded.

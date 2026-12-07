@@ -57,11 +57,11 @@ For the programme and the classification both maps and the graph agree on Produc
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The product's classification | How the team has classified its own product under the published programme, and for which product | no | When the team has classified, or reclassified, its product (`pt:journey/product-trade-classification`, stage 5). Open: whether a programme change obliges reclassification |
+| The product's classification | How the team has classified its own product, naming the product and the programme version it was made under; Compliance records it as given (steward survey, Business Support, Legal 15) | no | When the team has classified, or reclassified, its product (`pt:journey/product-trade-classification`, stage 5). Open: whether a programme change obliges reclassification |
 
 ## Permitted interactions
 
-Kind of interface: a **published constraint with help to meet it**. The programme is published once for every Product Team; the guidance and Business Support's advice are the help. Holding a classification is not an approval of it; whether Compliance reviews it is open (open question 2), and a review must not become a routine approval gate unless a recorded decision says so (context-map design rule 3).
+Kind of interface: a **published constraint with help to meet it**. The programme is published once for every Product Team; the guidance and Business Support's advice are the help. Holding a classification is not an approval of it: Compliance records it as given, without review (steward survey, Business Support, Legal 15).
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
@@ -86,8 +86,7 @@ Codes are raised by the capability contract `mgmt:catalog/contract/trade-complia
 | --- | --- | --- |
 | The programme or guidance is asked for and no version is published | `mgmt.not-ready.trade-programme-not-published` | Waits for a published version |
 | The team asks Compliance to classify its product | `mgmt.declined.product-classified-by-its-team` | Classifies its own product, with the guidance and, if it wishes, Business Support's advice |
-| The classification is handed back without naming the product, or not under a published version | `mgmt.not-ready.classification-not-identified` | Completes the hand-back and hands it back again |
-| It must be known whether Compliance reviews the classification | `mgmt.undecided.classification-review-by-compliance` | Stops and raises the open question |
+| The classification is handed back without naming the product or the programme version, or not under a published version | `mgmt.not-ready.classification-not-identified` | Completes the hand-back and hands it back again |
 
 ## Links
 
@@ -99,7 +98,7 @@ Codes are raised by the capability contract `mgmt:catalog/contract/trade-complia
 ## Open questions
 
 1. One context-map row is realized by two contracts (screening; programme and classification). Whether the row should be split in the maps, or the two contracts merged, is for the steward.
-2. Whether Compliance reviews a team's classification or records it as given (`pt:journey/product-trade-classification`, stage 5 gap).
+2. *Decided 7 December 2026 (steward survey, Business Support, Legal 15):* Compliance records a team's classification as given, naming the product and the programme version.
 3. What the programme covers and what the guidance contains (capability entry, open questions 1 and 3).
 4. Whether a programme change obliges each team to reclassify, and by when (capability entry, open question 7).
 5. Business Support's advice to Compliance and to a team has no context-map row (`bss:catalog/contract/trade-compliance-advice`, open question 1).

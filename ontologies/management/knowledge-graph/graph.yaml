@@ -5773,7 +5773,7 @@ nodes:
         - name: "Authorization decision"
           roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
         - name: "Funding envelope"
-          roles: ["mgmt:role/treasurer"]
+          roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Forming of the first members"
           roles: ["mgmt:role/portfolio-steward", "tech:role/talent-pathway-steward", "mgmt:role/people-and-pay-framework-steward"]
         - name: "Handover of the venture to its team"
@@ -19782,11 +19782,6 @@ edges:
     props:
       stage: 6
   - from: mgmt:journey/capital-raise
-    to: mgmt:capability/regulatory-filings-and-inspections
-    type: uses
-    props:
-      stage: 6
-  - from: mgmt:journey/capital-raise
     to: mgmt:capability/treasury-controls-administration
     type: uses
     props:
@@ -20143,11 +20138,6 @@ edges:
       stage: 4
   - from: mgmt:journey/product-billing-setup
     to: mgmt:capability/billing-provider-management
-    type: uses
-    props:
-      stage: 5
-  - from: mgmt:journey/product-billing-setup
-    to: mgmt:capability/sales-tax-oversight
     type: uses
     props:
       stage: 5
@@ -32404,18 +32394,6 @@ edges:
       basis: "ontologies/management/domain-models/journey-map.md"
       note: "Order only: stage 5 before stage 6; no source says a filing can only follow an agreed term sheet."
   - from: mgmt:capability/offering-filings
-    to: mgmt:capability/regulatory-filings-and-inspections
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md"
-      note: "Both in stage 6; how they divide the filing is not recorded."
-  - from: mgmt:capability/offering-filings
-    to: mgmt:capability/treasury-controls-administration
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md"
-      note: "Order only: stage 6 before stage 7."
-  - from: mgmt:capability/offering-filings
     to: mgmt:capability/investor-reporting
     type: precedes
     props:
@@ -33543,24 +33521,12 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
       note: "Order of the journey only (stage 5, then stage 6); whether a signed contract is a precondition is open."
-  - from: mgmt:capability/product-succession-and-retirement
-    to: mgmt:capability/refund-and-credit-issuance
-    type: precedes
-    props:
-      basis: "Management journey map, Financial wind-down of a retired, sold or transferred product"
-      note: "Order only: stage 1 before stage 2; the retirement decision is not the decision on a credit or refund."
   - from: mgmt:capability/product-sale-and-spin-off
     to: mgmt:capability/refund-and-credit-issuance
     type: precedes
     props:
       basis: "Management journey map, Financial wind-down of a retired, sold or transferred product"
       note: "Order only: stage 1 before stage 2."
-  - from: mgmt:capability/refund-and-credit-issuance
-    to: mgmt:capability/billing-service-configuration
-    type: parallel_with
-    props:
-      basis: "Management journey map, same journey, stage 2"
-      note: "Both in stage 2; no source says whether billing ends before or after the final credits and refunds."
   - from: mgmt:capability/refund-and-credit-issuance
     to: pt:capability/product-retirement-execution
     type: parallel_with
@@ -33628,29 +33594,11 @@ edges:
       basis: "Management journey map, same journey"
       note: "Order only: stage 5 before stage 6."
   - from: mgmt:capability/accounting-policy-maintenance
-    to: mgmt:capability/provision-and-liability-accounting
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (period-close, stage 3)"
-      note: "Both are used in stage 3; whether a provision needs a published policy first is open, so no requires."
-  - from: mgmt:capability/accounting-policy-maintenance
-    to: mgmt:capability/fixed-asset-accounting
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (period-close, stage 3)"
-      note: "Both are used in stage 3."
-  - from: mgmt:capability/accounting-policy-maintenance
     to: mgmt:capability/period-close
     type: precedes
     props:
       basis: "ontologies/management/domain-models/journey-map.md (period-close)"
       note: "Order only: stage 3 before stage 5."
-  - from: mgmt:capability/financial-fraud-controls
-    to: mgmt:capability/period-close
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (period-close, stage 5)"
-      note: "Both are used in stage 5; whether the lock waits on the controls is open."
   - from: mgmt:capability/team-and-consolidated-bookkeeping
     to: mgmt:capability/financial-fraud-controls
     type: precedes
@@ -34297,18 +34245,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (Arranging the outside audit); ontologies/management/knowledge-catalog/contracts/board-reporting.md"
       note: "Order of the journey (stage 1, then stage 3); board reporting takes the auditor's findings as an input when the auditor has reported, not as a numbered precondition."
-  - from: mgmt:capability/sales-tax-oversight
-    to: mgmt:capability/billing-provider-management
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Setting up a product or plan in central billing, stage 5)"
-      note: "Both are in stage 5 of the journey; no source says which waits for the other."
-  - from: mgmt:capability/finance-system-configuration
-    to: mgmt:capability/sales-tax-oversight
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Setting up a product or plan in central billing, stages 4 and 5)"
-      note: "Order only: stage 4 (mapping of the plan's revenue in the finance system) before stage 5."
   - from: mgmt:capability/budget-spend-tracking
     to: bss:capability/credit-and-refund-advice
     type: precedes
@@ -36394,12 +36330,6 @@ edges:
     type: uses
     props:
       stage: 3
-  - from: mgmt:capability/role-competency-definition
-    to: mgmt:capability/role-and-pay-frameworks
-    type: requires
-    props:
-      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)"
-      note: "Competencies are published with each role, so a role is published only with its competencies."
   - from: mgmt:journey/long-absence
     to: pt:capability/long-absence-cover
     type: uses
@@ -36477,8 +36407,104 @@ edges:
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)"
       note: "At a product's end, product retirement execution hands the final invoices to Payables."
-  - from: mgmt:capability/team-purchase-payment
-    to: mgmt:capability/team-spend-reporting
+  - from: mgmt:capability/team-spend-reporting
+    to: mgmt:capability/team-purchase-payment
     type: requires
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)"
+      note: "Payables sends one spend report, which includes the team's supplier spend."
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: mgmt:capability/role-competency-definition
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)"
+      note: "Competencies are published with each role, so a role is published only with its competencies."
+  - from: mgmt:capability/company-card-administration
+    to: pt:capability/product-retirement-execution
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)"
+      note: "At a product's end, product retirement execution hands the paying cards to company card administration."
+  - from: mgmt:capability/non-payment-service-stop
+    to: pt:capability/customer-off-boarding
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)"
+      note: "A subscription stopped past a set period ends, and Customer success & accounts carries out off-boarding."
+  - from: mgmt:capability/non-payment-service-stop
+    to: pt:capability/billing-integration-operation
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)"
+      note: "Revenue collection sets the stop or resumption, and the product's billing integration applies it automatically and reports back."
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:capability/refund-and-credit-issuance
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)"
+      note: "At a wind-down, billing ends after refunds."
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: mgmt:capability/product-succession-and-retirement
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)"
+      note: "At a wind-down, unused prepayments are refunded by rule under the retirement decision."
+  - from: mgmt:capability/period-close
+    to: mgmt:capability/financial-fraud-controls
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)"
+      note: "A period locks only when every alert is cleared or carried forward with a reason."
+  - from: mgmt:capability/company-card-administration
+    to: mgmt:capability/financial-fraud-controls
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)"
+      note: "A held payment or claim is released by a role other than the requester."
+  - from: mgmt:capability/employee-expense-reimbursement
+    to: mgmt:capability/financial-fraud-controls
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)"
+      note: "A held payment or claim is released by a role other than the requester."
+  - from: mgmt:capability/provision-and-liability-accounting
+    to: mgmt:capability/accounting-policy-maintenance
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)"
+      note: "Entries require a policy in force."
+  - from: mgmt:capability/fixed-asset-accounting
+    to: mgmt:capability/accounting-policy-maintenance
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)"
+      note: "Entries require a policy in force."
+  - from: mgmt:capability/accounting-policy-maintenance
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)"
+      note: "A material accounting policy needs the Management Team's consensus."
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:capability/financial-statement-preparation
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 12)"
+      note: "Filings that need final figures require board-approved statements from Financial statement preparation."
+  - from: mgmt:journey/product-billing-setup
+    to: mgmt:capability/billing-service-configuration
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:capability/offering-filings
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)"
+      note: "Offering filings are submitted after the compliance gate clears them."
+  - from: mgmt:capability/offering-filings
+    to: mgmt:capability/treasury-controls-administration
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)"
+      note: "New investor relations hands the investor to Existing investor relations after the capital is received; filing timing follows the law, not the receipt."

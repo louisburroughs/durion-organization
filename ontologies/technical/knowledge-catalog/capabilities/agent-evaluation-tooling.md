@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
 ---
 
 # Agent evaluation tooling
@@ -67,7 +68,7 @@ Settled by a recorded decision, a domain or context map, the graph (candidate) o
 
 Not settled; each is an open question:
 
-- How the tooling reaches a Product Team (Open questions 1).
+- How a Product Team's request reaches this subdomain, and the context-map row for the decided route out (Open questions 1).
 - Whether evaluation tooling must be revised or re-approved for a replacement model (Open questions 2).
 
 ## Rules it depends on
@@ -96,7 +97,7 @@ None is needed to build the tooling. When a Product Team runs it on its own agen
 
 ## Open questions
 
-1. **Route to the Product Team.** The graph relates the capability to the Product Team's SRE and the journey places it beside the Product engineer, but no context-map row in either team carries agent evaluation tooling to a Product Team, nor a Product Team's request into Automation & agent tooling. Needs agreement from `pt-product-development`.
+1. **Route to the Product Team.** Decided: the tooling reaches SRE and Product engineering on its own context-map row; for a model change the team uses fitting tooling when offered, otherwise its own tests with the gap recorded (Product Team decisions-steward-survey, Product Development 5). Still open: the row is not yet in either context map, and no row carries a Product Team's request into Automation & agent tooling.
 2. **Replacement model.** Whether existing evaluation tooling serves a replacement model as it is, or must be revised and approved again, is not recorded.
 3. **Criteria while no requirement is approved.** Decided: the Product Team supplies the criteria from its catalog and approved standards; proposed requirements are not criteria (decisions-steward-survey, AI & Agent Engineering 5). The graph's trigger for `tech:journey/agent-evaluation-tooling-release` still says "Approved or proposed AI agent requirements".
 4. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Since the Product Team supplies the criteria (decisions-steward-survey, AI & Agent Engineering 5), the Agent methods engineer approves no criteria here.

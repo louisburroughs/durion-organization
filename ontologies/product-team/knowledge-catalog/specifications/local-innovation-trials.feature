@@ -10,10 +10,10 @@
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its description, mode and mode reason);
 #          pt:catalog/contract/innovation-sharing (guarantee 2); pt:catalog/contract/new-product-idea-referral (guarantee 2);
 #          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team;
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6)
-# Not specified because undecided: whether a trial runs on the live product or in a non-production sandbox, and
-#          whether it may use customer data; whether the Innovation liaison or the team
-#          chooses what is tried, and what "small scale" bounds; whether a trial must come before sharing or referral;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6);
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
+# Not specified because undecided: whether the Innovation liaison or the team
+#          chooses what is tried, and what "small scale" bounds;
 #          what happens to an innovation whose trial shows no value. See Open questions in
 #          capabilities/local-innovation-trials.md.
 Feature: Local innovation trials

@@ -9,11 +9,12 @@
 #          and releasing payment runs, stages 2 to 4),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
 #          mgmt:catalog/contract/cash-flow-and-treasury-management,
-#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
-# Covers scheduling a payment run within the cash plan and its approval. The release under the bank
-# mandate sits in Treasury controls administration.
-# Not covered, because undecided: whether the bank mandate requires two authorizations; how a payroll
-# is funded and paid and what crosses between Payroll & benefits and Capital planning; when runs are
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
+# Covers scheduling a payment run within the cash plan and its approval, and approving a payroll's
+# funding. The release under the bank mandate sits in Treasury controls administration.
+# Not covered, because undecided: whether the bank mandate requires two authorizations; whether the
+# payroll due is a total; which capability remits payroll taxes when a payment fails; when runs are
 # made; which payments wait when the payments due do not fit; what follows a declined run.
 # See Open questions in capabilities/payment-run-planning.md.
 Feature: Payment run planning
@@ -54,3 +55,10 @@ Feature: Payment run planning
     When the payment run is to be passed on to be executed
     Then nothing is passed on as a payment run to execute
     And the payments due and the cash plan are not changed
+
+  Scenario: A payroll's funding is approved here and released under the bank mandate
+    Given Payroll & benefits has calculated the payroll due for a pay period
+    And an approved cash forecast exists as the cash plan
+    When the payroll funding is approved within the cash plan
+    Then the approved funding passes to Treasury controls administration for release under the bank mandate
+    And Payables pays the payroll once the funding is released

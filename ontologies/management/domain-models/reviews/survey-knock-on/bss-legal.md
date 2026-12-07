@@ -114,17 +114,17 @@ Decisions are from `ontologies/business-support/domain-models/decisions-steward-
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| Legal 1 | Sales & customer contracts (Product Team) | Contract support | A contract for the signature-limit check, and signature within the limit | Service (customer–supplier) |
-| Legal 1 | Purchasing & outside services (Product Team) | Contract support | A vendor contract for the signature-limit check, and signature within the limit | Service (customer–supplier) |
-| Legal 1 | Governance (Management Team) | Contract support | The list of signatories within the delegated limits | Published constraint |
-| Legal 1 | Contract support | Governance (Management Team) | A sale's terminations and assignments, sent straight to Management Team signature | Service |
-| Legal 7 | Contract support | Disputes & claims (Management Team) | An obligation question that became a dispute, passed whole | Published message |
-| Legal 8 | Contract support | Customer success & accounts (Product Team) | Widen the existing row to cover advice on customer renewals | Service |
-| Legal 11 | Purchasing & outside services (Product Team) | Contract support | A request for support with a single team vendor's exit | Service |
-| Legal 11 | Contract support | Open (the subdomain that recovers vendor data) | The data-return obligations of an ending vendor contract | Published message |
-| Legal 14 | Regulatory & compliance advisory | Compliance (Management Team) | Changes in the law, passed for the obligations register | Published message |
-| Legal 14 | Compliance (Management Team) | Regulatory & compliance advisory | The obligations register, the single source, read for the template assessment and training | Published constraint |
-| Legal 16 | Intellectual property support | Product portfolio management (Management Team) | Durion's IP record, kept for it | Service |
+| Legal 1 | Sales & customer contracts (Product Team) | Contract support | A contract for the signature-limit check, and signature within the limit | Service (customer–supplier) (applied: business-support) |
+| Legal 1 | Purchasing & outside services (Product Team) | Contract support | A vendor contract for the signature-limit check, and signature within the limit | Service (customer–supplier) (applied: business-support) |
+| Legal 1 | Governance (Management Team) | Contract support | The list of signatories within the delegated limits | Published constraint (applied: business-support) |
+| Legal 1 | Contract support | Governance (Management Team) | A sale's terminations and assignments, sent straight to Management Team signature | Service (applied: business-support) |
+| Legal 7 | Contract support | Disputes & claims (Management Team) | An obligation question that became a dispute, passed whole | Published message (applied: business-support) |
+| Legal 8 | Contract support | Customer success & accounts (Product Team) | Widen the existing row to cover advice on customer renewals | Service (applied: business-support) |
+| Legal 11 | Purchasing & outside services (Product Team) | Contract support | A request for support with a single team vendor's exit | Service (applied: business-support) |
+| Legal 11 | Contract support | Open (the subdomain that recovers vendor data) | The data-return obligations of an ending vendor contract | Published message (not applied: business-support, the receiving subdomain is open) |
+| Legal 14 | Regulatory & compliance advisory | Compliance (Management Team) | Changes in the law, passed for the obligations register | Published message (applied: business-support) |
+| Legal 14 | Compliance (Management Team) | Regulatory & compliance advisory | The obligations register, the single source, read for the template assessment and training | Published constraint (applied: business-support) |
+| Legal 16 | Intellectual property support | Product portfolio management (Management Team) | Durion's IP record, kept for it | Service (applied: business-support) |
 
 ## Domain map
 

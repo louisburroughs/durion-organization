@@ -17,6 +17,7 @@ sources:
   - tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them
   - tech:catalog/capability/semantic-model-registration
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
 ---
 
 # Registry and data catalog alignment
@@ -101,8 +102,8 @@ None intended. Alignment compares entries that describe assets and models; where
 
 1. **Which side changes on a disagreement.** Decided 7 December 2026 (Knowledge Engineering 5): neither side automatically; the difference is listed and the model's governing team is told (Exceptions). How the governing team is told has no context-map row of its own; the existing row to the governing team's Domain modeling & context mapping ("shared model registry") is the nearest.
 2. **Knowledge formats.** The registry's knowledge format is not recorded, nor is the data catalog's (`bss.undecided.data-catalog-format`; Business Support entry, open question 2).
-3. **The Data steward's part.** The graph mode reason says "a role holder approves each one"; the accountable role is the Semantic registry curator. Whether a change that touches the data catalog also needs the Data steward is not recorded; Data catalog maintenance records entries without prior approval and the Data steward samples them afterwards (`bss:catalog/contract/data-catalog-maintenance`, guarantee 1).
+3. **The Data steward's part.** The graph mode reason says "a role holder approves each one"; the accountable role is the Semantic registry curator. Decided 7 December 2026 (Data Management & Security 17): the Data steward approves changes on the catalog side, and the registry's side follows the owning record. Still open: whether that approval covers every catalog entry or only changes that settle a disagreement (`bss-data-management-security`'s open point); Data catalog maintenance records entries without prior approval and the Data steward samples them afterwards (`bss:catalog/contract/data-catalog-maintenance`, guarantee 1).
 4. **Assets with no registered model.** Whether stage 4 aligns anything for a business data asset that has no model in the registry (Semantic model registration, open question 1).
-5. **The cross-domain contract** for the two-way row "data catalog, stewardship" is not written; what crosses each way and which side owns which part is not recorded (`bss:catalog/contract/data-catalog-maintenance`, open question 5). Needs agreement from `bss-data-management-security`.
+5. **The cross-domain contract** for the two-way row "data catalog, stewardship" is not written. Which side owns which part is decided (Data Management & Security 17: the catalog owns business data assets, the registry owns models and refers to data assets); what crosses each way, and how licence and decision records are held, are not recorded (licence and decision records need agreement from `bss-legal`, `tech-architecture-standards` and this domain) (`bss:catalog/contract/data-catalog-maintenance`, open question 5). Needs agreement from `bss-data-management-security`.
 6. **Review points** of the home journey's cycle are not recorded.
 7. **Role question, parked:** who holds the Semantic registry curator role belongs in the Management domain map's open questions.

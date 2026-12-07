@@ -14,6 +14,8 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/contract/responsibility-allocation
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 17)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -107,10 +109,10 @@ Not reported: an edge to `pt:capability/revenue-and-cost-forecasting`, `pt:capab
 
 ## Open questions
 
-1. What stage 2 of `pt:journey/operating-budget-setting` takes from this capability (the people the planned work needs, their cost, or a check of capacity), from which role, and over which link. Guarantee 7 and the last output and error rows wait on it. How people are costed is already open in [`operating-budget-planning`](operating-budget-planning.md) (open question 3) and needs agreement from `pt-finance`, `mgmt-human-resources` and `mgmt-finance-investor-relations`.
+1. Settled in part: what the matching yields feeds Revenue and cost forecasting, not the budget directly (steward survey, Finance 6). Still open: what exactly passes (the people the planned work needs, their cost, or a check of capacity), from which role, and over which link. The last error row waits on it. How people are costed is already open in [`operating-budget-planning`](operating-budget-planning.md) (open question 3) and needs agreement from `pt-finance`, `mgmt-human-resources` and `mgmt-finance-investor-relations`.
 2. What a member's capacity is, how it is measured and where it is read from.
 3. What follows for planned work that no member's commitment covers.
-4. Whether the member's acceptance is the approval the mode asks for, or the Work coordinator also approves, and on what grounds an approval could be withheld from a match the member accepted. Guarantee 1 takes both, as a proposal.
+4. Whether the member's acceptance is the approval the mode asks for, or the Work coordinator also approves, and on what grounds an approval could be withheld from a match the member accepted. Guarantee 1 takes both, as a proposal; guarantee 8 reads Finance 7 (plans stand on the accountable role's approval) as keeping the Work coordinator's approval. The Technical Team decided for its own matching that the member's agreement is the approval (Technical steward survey, Team Management 4); whether the Product Team follows it is not decided.
 5. What an AI agent may read of a TMLU to compare.
 6. How notice of a leave or a long absence reaches the team for planning (`mgmt:journey/leave-request`, stage 3); no context-map row carries it.
 7. Where a match is recorded, and for how long.

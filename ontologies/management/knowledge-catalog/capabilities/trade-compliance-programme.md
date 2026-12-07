@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
   - mgmt:catalog/capability/sanctions-and-export-screening
   - bss:catalog/capability/trade-compliance-advice
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)
 ---
 
 # Trade-compliance programme
@@ -54,10 +55,10 @@ Settled by a recorded decision:
 
 - Compliance is asked to classify a team's product. It does not: the team classifies its own product; Compliance gives guidance and Business Support advises ([policy](../policies/trade-compliance-programme-and-screening-sit-in-compliance.md), points 2 and 3).
 - Advice is offered as if it were the programme. Advice is advice; the programme is Compliance's (same policy, point 3).
+- A team member hands back the team's classification. Compliance records it as given, without review, naming the product and the programme version; a team member's classification question enters advice at stage 1 (steward survey, Business Support, Legal 15).
 
 Not settled; each is an open question:
 
-- Whether Compliance reviews a team's classification or records it as given (gap, `pt:journey/product-trade-classification`, stage 5).
 - What the programme covers: which restrictions, which parties and which transactions (open question 1).
 - Outside counsel does not deliver, or cannot say how a rule applies (open question 4).
 
@@ -83,7 +84,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. Which sanctions and export restrictions the programme covers, and which parties and transactions are screened under it. No source records them (US federal first; then Canada; other countries where Durion sells). Until it is stated, screening stops on `mgmt.undecided.screening-scope-not-defined`.
-2. Whether Compliance reviews a team's classification or records it as given (`pt:journey/product-trade-classification`, stage 5 gap). Its answer changes this capability's outcome for a classification.
+2. *Decided 7 December 2026 (steward survey, Business Support, Legal 15):* Compliance records a team's classification as given, naming the product and the programme version (`pt:journey/product-trade-classification`, stage 5 gap closed).
 3. What the classification guidance contains, and what a team must describe about its product (the Product Team's open point on which product changes trigger reclassification, stage 2 gap, depends on it).
 4. How outside counsel is engaged for this work, and what Compliance does when counsel does not deliver or cannot say.
 5. How Business Support's trade-compliance advice reaches Compliance: no context-map row carries it (Business Support's trade compliance advice contract, open question 1). Needs agreement from `bss-legal`.

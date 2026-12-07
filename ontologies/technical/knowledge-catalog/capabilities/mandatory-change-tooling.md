@@ -17,6 +17,8 @@ sources:
   - mgmt:catalog/capability/mandatory-cross-team-change-coordination
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
 ---
 
 # Mandatory change tooling

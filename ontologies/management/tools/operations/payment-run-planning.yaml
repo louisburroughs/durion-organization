@@ -72,10 +72,10 @@ operations:
         required: conditional
         note: "Every payment due, tax included, comes through Payables (Finance & Investor Relations 4). Flagged with care: totals or payment by payment is open."
       - fact: "The payroll due for the pay period"
-        from: "open"
+        from: "mgmt:subdomain/payroll-benefits"
         personal_data: false
-        required: open
-        note: "Open: no context-map row carries it from Payroll & benefits; proposed as a total only."
+        required: conditional
+        note: "When the run is for a payroll: Capital planning approves its funding (Human Resources 14). No context-map row carries it yet; proposed as a total only."
     outputs:
       - fact: "The prepared payment run, awaiting approval"
         to: "mgmt:role/treasurer"
@@ -86,7 +86,6 @@ operations:
       - "mgmt.not-ready.cash-forecast-not-approved"
       - "mgmt.not-ready.payments-due-not-supplied"
       - "mgmt.undecided.payments-held-outside-cash-plan"
-      - "mgmt.undecided.payroll-payment-route-not-defined"
       - "mgmt.undecided.payment-run-schedule-not-defined"
     permission: "mgmt:permission/payment-run-planning/propose-payment-run"
     callers:
@@ -100,7 +99,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the prepared run stands as a payment run to execute."
     open: true
-    open_note: "When runs are made, what one run carries, how a payroll enters a run and which payments wait are open (contract open questions 2, 3 and 4)."
+    open_note: "A payroll's funding is approved here (Human Resources 14). When runs are made, what one run carries and which payments wait are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/payment-run-planning/approve-payment-run"
     purpose: "Approve a prepared payment run that fits within the cash plan, so that it is passed to Payables to execute."

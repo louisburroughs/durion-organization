@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/03-knowledge-authority.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
 ---
 
 # Approved knowledge publishing: capability contract
@@ -41,7 +42,7 @@ Promises Customer support, Marketing and Customer onboarding & education that th
 ## Preconditions
 
 1. The entry's meaning has been approved in the catalog (scenarios "An approved entry becomes part of the published language" and "An entry that is not approved is not published"; guidelines rule 2).
-2. The version of the approved entry has been recorded in the catalog version history (scenario "An approved entry becomes part of the published language"; `pt:journey/meaning-approval`, stage 5 before stage 6; open question 3).
+2. The version of the approved entry has been recorded in the catalog version history at approval, before publishing, in every journey (scenario "An approved entry becomes part of the published language"; `pt:journey/meaning-approval`, stage 5 before stage 6; Product Evolution 16).
 
 ## Guarantees
 

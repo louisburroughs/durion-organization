@@ -36,6 +36,7 @@ Promises the Business Support Team that its calculated share of total company pr
 | The team's members for the period | Who is a member of the team and so shares in the allocation | Membership & hiring (same domain). Open: what applies to a person who joined or left during the period (open question 4) | yes; held in Membership & hiring | always |
 | The allocation proposal | A proposed division of the share among the members | Business Support budget steward | yes; held in Team budget & profit-share allocation | always |
 | The team's consensus decision on the allocation | That the team has reached consensus on the allocation, or has not | Consensus decisions & escalation (`bss:capability/consensus-decision-making`); convened by the Business Support consensus steward | no | always, before an allocation stands |
+| The effect of a profit-rule change | The effect on the team's profit participation of a change to the profit rules, explained before the change's effective date on a modelled figure that states the date | Product economics & profit participation (Financial Advisory; steward survey, Financial Advisory 11). Open: no context-map row carries it to this subdomain (open question 2) | no | when a profit-rule change is to apply |
 
 ## Outputs
 
@@ -43,7 +44,7 @@ Promises the Business Support Team that its calculated share of total company pr
 | --- | --- | --- | --- |
 | The allocation proposal, put to the team | A proposed division of the share, for the team's consensus decision | Consensus decisions & escalation; the team's members | yes |
 | The agreed allocation | Which member is allocated which part of the team's share for the period | Team budget & profit-share allocation, the team's own records; the team's members | yes; held in Team budget & profit-share allocation |
-| The agreed allocation, for payout | The same, with the allocating team named | Open: Payroll & benefits (Management Team) by the graph and the journey; no context-map row carries it (open question 1) | yes |
+| The agreed allocation, for payout | The same, with the allocating team named and the team's recorded decision (Team decision log) | Bonus payout, Payroll & benefits (Management Team), by the one route every team's allocation takes (Management steward survey, Human Resources 13). No context-map row carries it yet (open question 1) | yes |
 
 ## Preconditions
 

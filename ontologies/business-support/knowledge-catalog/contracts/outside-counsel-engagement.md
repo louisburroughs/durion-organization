@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/outside-counsel-engagement
 graph_nodes: [bss:capability/outside-counsel-engagement]
-sources: [bss:catalog/capability/outside-counsel-engagement, bss:catalog/specification/outside-counsel-engagement, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)"]
+sources: [bss:catalog/capability/outside-counsel-engagement, bss:catalog/specification/outside-counsel-engagement, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2)"]
 ---
 
 # Outside counsel engagement: capability contract
@@ -20,7 +20,8 @@ Promises whoever needs expertise the Legal domain does not hold that an external
 | --- | --- | --- | --- | --- |
 | The specialist need | The question or draft that needs expertise the Legal domain does not hold | Regulatory & compliance advisory; Contract support (specialist drafting); Intellectual property support (specialist IP advice and filings) (graph, contributing roles) | Open: yes where the question identifies a person (entry, open question 7) | always |
 | The chosen remedy | That the Business Support Team chose outside help for a capacity shortfall | Team Management (`bss:journey/capacity-shortfall-response`, stage 3). Open: no context-map row carries it (entry, open question 3) | no | in the capacity journey |
-| The outside-buying limit | The limit as published in the service catalog | Service catalog & service levels; set by the Management Team | no | Open: whether and how the fee is tested (entry, open question 2). It has no value |
+| The outside-buying limit | The limit as published in the service catalog | Service catalog & service levels; set by the Management Team | no | In a capacity shortfall, tested at the purchase stage before the engagement (Service Management 1). It has no value |
+| The completed purchase | That Business Support bought the firm's services from its own team budget, within its limits, through the purchase stage (sourcing advice, contract, signature routing) | Team budget & profit-share allocation (Business Support); the purchase stage of `bss:journey/capacity-shortfall-response` (Service Management 1) | no | in a capacity shortfall |
 | The firm's advice | The specialist advice or drafting, in the firm's own terms | External party: external law firms (context map, section 3) | Open, as the need | always |
 
 ## Outputs
@@ -37,7 +38,8 @@ Promises whoever needs expertise the Legal domain does not hold that an external
 2. The need is not counsel for a dispute or litigation (scenario "Counsel for a dispute or litigation is not instructed here").
 3. Before anything is put to a firm: a person holding the Regulatory advisor role instructs it (scenario "An external law firm is instructed only by a person holding the role").
 4. In the capacity journey: the Business Support Team has chosen outside help as the remedy, by consensus (`bss:capability/consensus-decision-making`; scenario "In a capacity shortfall outside counsel follows the team's choice of remedy"). It does not apply where the capability is used in another journey.
-5. Open: that the engagement fits a budget and the outside-buying limit. No source says whose budget, or what the limit is (entry, open question 2).
+5. In a capacity shortfall: Business Support has bought the firm's services itself, from its own team budget (Team budget & profit-share allocation) and within its limits, through a purchase stage (sourcing advice, contract, signature routing) before the engagement (Service Management 1; scenario "In a capacity shortfall Business Support buys outside counsel from its own budget before the engagement"). In other journeys, whose budget and against which limit stays open (entry, open question 2); the limit has no value.
+6. The engagement is started by a person holding the role of the capability that owns the service (the Regulatory advisor); the Business Support work coordinator only coordinates (Service Management 2; scenario "The owning role starts the engagement and the work coordinator only coordinates").
 
 ## Guarantees
 
@@ -48,6 +50,7 @@ Promises whoever needs expertise the Legal domain does not hold that an external
 5. In a capacity shortfall it follows the team's choice of remedy and does not make it (scenario "In a capacity shortfall outside counsel follows the team's choice of remedy").
 6. It pays nobody and sets, changes or waives no limit: payment sits in the Management Team's Payables and the limits are the Management Team's (entry, "Ends when" and Exceptions; no scenario of its own).
 7. In a capacity shortfall outside counsel may take more of the work, but never stands in for the Business Support roles: a person holding a Business Support role still instructs it and approves its work, and cover for that role is the team's own capacity planning (Legal 17; scenario "In a capacity shortfall outside counsel takes more of the work and never stands in for the roles").
+8. In a capacity shortfall, a firm that does not deliver returns the matter to the team's choice of remedy (stage 3 of `bss:journey/capacity-shortfall-response`); no advice is written in its place (Service Management 2; scenario "A firm that does not deliver returns the matter to the choice of remedy").
 
 ## Error behaviour
 
@@ -58,9 +61,9 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | The need is not stated clearly enough to brief a firm | `bss.not-ready.specialist-need-not-stated` (*new*) | Nothing is put to a firm. *Proposed shape:* no scenario covers it | States the question or draft and what is asked, then asks again |
 | The need is for counsel on a dispute or litigation | `bss.declined.dispute-counsel-instructed-from-disputes-claims` (*new*) | No firm is instructed here (guarantee 4) | Takes the need to the Management Team's Disputes & claims |
 | A brief is to go to a firm and no person holding the role has instructed it | `bss.not-permitted.law-firm-instructed-without-role-holder` (*new*) | Nothing has been put to the firm (guarantee 3) | Takes the brief to a person holding the Regulatory advisor role |
-| The firm does not deliver its advice | `bss.provider-unavailable.external-law-firm-not-delivered` (*new*) | No advice is passed on, and none is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 9) |
+| The firm does not deliver its advice | `bss.provider-unavailable.external-law-firm-not-delivered` (*new*) | No advice is passed on, and none is written in its place (guarantee 2). In a capacity shortfall the matter returns to the choice of remedy (guarantee 8); elsewhere, open | In a capacity shortfall, the team chooses a remedy again (stage 3); elsewhere, open (entry, open question 9) |
 | Translated advice is asked for and none is recorded for the need | `bss.not-found.no-specialist-advice-recorded` (*new*) | Nothing is returned | Checks whether a firm was briefed |
-| It must be known who buys the firm's services, from which budget, and who signs the engagement | `bss.undecided.outside-counsel-buying-and-budget` (*new*) | No firm is engaged on an assumption | Stops and raises the open question (entry, open question 2) |
+| Outside a capacity shortfall, it must be known who buys the firm's services, from which budget, and who signs the engagement | `bss.undecided.outside-counsel-buying-and-budget` (*new*) | No firm is engaged on an assumption. In a capacity shortfall this is decided (precondition 5) | Stops and raises the open question (entry, open question 2) |
 | The fee cannot be tested against the outside-buying limit because the limit has no value | `bss.undecided.delegated-limit-values` | Nothing is assumed about the limit | Stops and raises the open question |
 | The brief would carry a person's identity to the firm | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
 | Outside help is asked for to stand in for the Legal domain's own roles in a capacity shortfall | Code needed: see the survey knock-on notes for `bss-legal` (proposed *declined* class, replacing `bss.undecided.outside-counsel-as-capacity-remedy`) | No instruction or approval moves to the firm (guarantee 7) | Keeps instruction and approval with a Business Support role; finds cover in Team capacity planning |

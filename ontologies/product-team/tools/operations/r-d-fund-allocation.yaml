@@ -32,8 +32,9 @@ operations:
       funding and capacity in a roadmap round.
     when_not_to_use: >-
       A proposal is not the R&D fund. Do not use it to split the profit share,
-      to order the roadmap or to change the operating budget. Whether a trial
-      is funded from the R&D share is not decided.
+      to order the roadmap or to change the operating budget. Before a profit
+      share exists, a trial is funded from the operating budget, not here
+      (Product Evolution 6).
     inputs:
       - fact: "The R&D portion: the part of the period's profit participation the team agreed for R&D"
         from: "pt:subdomain/profit-participation-allocation"
@@ -55,12 +56,12 @@ operations:
         to: "pt:role/profit-participation-steward"
         personal_data: false
     preconditions: [1, 3]
-    guarantees: [2, 3, 6]
+    guarantees: [2, 3, 6, 7]
     errors:
       - "pt.not-ready.profit-share-split-not-agreed"
       - "pt.not-ready.r-d-work-not-named"
+      - "pt.not-found.r-d-fund-not-found"
       - "pt.undecided.r-d-commitment-beyond-r-d-portion"
-      - "pt.undecided.innovation-trial-funding-source"
       - "pt.undecided.profit-share-split-without-distributable-profit"
     permission: "pt:permission/r-d-fund-allocation/propose-r-d-commitment"
     callers:
@@ -70,7 +71,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3, 4 and 5: the funding source of an innovation trial, a commitment larger than the R&D portion, and what named R&D work is."
+    open_note: "Contract open questions 4 and 5: a commitment larger than the R&D portion, and what named R&D work is. The funding source of a trial is settled (Product Evolution 6)."
 
   - id: "pt:operation/r-d-fund-allocation/record-r-d-commitment"
     purpose: "Record the commitment of the R&D fund to named R&D work that the team has agreed, and make it available to Product roadmap & improvement."

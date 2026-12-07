@@ -15,6 +15,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 ---
 
 # Strategic theme setting: capability contract
@@ -25,12 +27,12 @@ Promises those who follow the corporate strategy (Product portfolio management, 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Decision rights and approvals | The authority within which strategy is set. Open: its content (entry, open question 3) | Governance | no | always |
-| Investor feedback | What investors expect of the strategy | Existing investor relations | no | when there is any. Open: whether it can name an investor |
-| Strategic account input | What large clients and key accounts say that bears on strategy | External party: large clients and key accounts, through an anti-corruption layer | no | when there is any |
+| Decision rights and approvals | The authority within which strategy is set: Management Team consensus; the themes are not in the board's reserved set (Strategy & Governance 1) | Governance | no | always |
+| Investor feedback | What investors expect of the strategy, as themes; it binds only through an agreement, a board seat or a vote (Strategy & Governance 2) | Existing investor relations only | no | when there is any |
+| Strategic account input | What large clients and key accounts say that bears on strategy | The key account's Product Team only (Strategy & Governance 2); which Product Team subdomain sends it is for `pt-customer-experience` | no | when there is any |
 | Alliances and joint plans | What strategic partners plan with Durion | External party: strategic partners, through an anti-corruption layer | no | when there is any |
 | Market intelligence | What industry analysts and associations report | External party: industry analysts and associations, through an anti-corruption layer | no | when there is any |
-| The Management Team's agreement | That the team has agreed the themes and goals by consensus | Consensus decisions & escalation (Management Team) | no | always, before the themes and goals are set |
+| The Management Team's agreement | That the team has agreed the themes and goals, with the vision and mission folded into them, by consensus | Consensus decisions & escalation (Management Team) | no | always, before the themes and goals are set |
 
 ## Outputs
 
@@ -45,7 +47,7 @@ Whether the three outputs are one fact worded three ways is open (entry, open qu
 ## Preconditions
 
 1. Governance has granted the decision rights within which strategy is set (context map, Governance to Strategy; specification, "The themes and goals are set within the authority Governance grants").
-2. Before themes and goals are set or passed on: the Management Team has agreed them by consensus (`mgmt:capability/consensus-decision-making`; domain map, Consensus decisions & escalation; specification, first scenario). Open: whether the decision instead belongs to the CEO or the CTO (entry, open question 1).
+2. Before themes and goals are set or passed on: the Management Team has agreed them by consensus (`mgmt:capability/consensus-decision-making`; domain map, Consensus decisions & escalation; specification, first scenario; Strategy & Governance 1). The board oversees and does not approve them.
 
 ## Guarantees
 
@@ -53,6 +55,8 @@ Whether the three outputs are one fact worded three ways is open (entry, open qu
 2. Analysis, options and drafts are never given or passed on as the corporate themes and goals ("A draft is not the corporate themes and goals").
 3. The themes and goals rest on the decision rights Governance grants ("The themes and goals are set within the authority Governance grants").
 4. Drafting is informed by investor feedback, strategic partners, key accounts and market intelligence, and the choice remains the Management Team's ("The themes and goals are informed by investors, partners, key accounts and the market").
+5. An input reaches theme setting only through the domain that owns the relationship: investors through Existing investor relations, a key account through its Product Team; an investor's expectation binds only through an agreement, a board seat or a vote ("Inputs reach theme setting only through the owning domain"; Strategy & Governance 2).
+6. The vision and mission are set as part of the themes and goals, not separately (Strategy & Governance 2). No scenario beyond the first.
 
 ## Error behaviour
 

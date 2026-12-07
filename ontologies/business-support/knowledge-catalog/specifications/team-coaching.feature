@@ -4,7 +4,8 @@
 # capability: bss:capability/team-coaching
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for bss:journey/new-member-onboarding, stage 2. The Business Support Team's own
-# coaching and what crosses the wall follow the steward survey, Coaching & Advice 2, 4 and 6.
+# coaching and what crosses the wall follow the steward survey, Coaching & Advice 2, 4 and 6;
+# coaching on request and not built into every introduction, Team Management 16.
 # No scenario covers what else is kept of an engagement, or what AI may be given of what the
 # team says: both are open questions in the capability entry.
 Feature: Team coaching
@@ -41,6 +42,7 @@ Feature: Team coaching
     When the introduction goes on
     Then nothing waits for coaching
     And no approval from Team & individual coaching is needed
+    And coaching is not built into the introduction; it is offered on request
 
   Scenario: A person coaches and AI only helps to prepare
     Given a team has asked for team coaching
