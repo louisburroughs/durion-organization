@@ -3,6 +3,9 @@
 # bss:journey/new-team-self-management-start, stage 5.
 # Kept visible: facilitation is a service a team asks for and never a gate. No operation stores
 # anything that was said in a facilitated discussion, and none records the team's decision.
+# The request itself is the team's own operation (pt:operation/facilitation-and-mediation-requests/
+# request-help), made by a person and reaching Business Support through Service request intake
+# (steward survey, Coaching & Advice 4); this file records its receipt and reports when help ends.
 
 id: "bss:tools/operations/consensus-facilitation"
 status: draft

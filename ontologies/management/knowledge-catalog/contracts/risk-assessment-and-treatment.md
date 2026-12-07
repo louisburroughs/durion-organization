@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
 ---
 
 # Risk assessment and treatment: capability contract
@@ -41,7 +43,8 @@ Promises the domain or team that owns a risk that the risk is assessed and ranke
 | The agreed treatment | The treatment as agreed with the owner | Enterprise risk (the register); the owning domain or team | no |
 | An obligation a treatment creates | An obligation or control to be published | Compliance (context map, "Obligations; control status") | no |
 | The risk's current state | Treated, transferred, accepted within appetite or closed (journey outcome) | Enterprise risk (the register) | no |
-| Risk input to delegated limits | Open: what it is (entry, open question 1) | Governance. Open: no context-map row | no |
+| Risk input to delegated limits | The assessment, against the appetite, of a candidate limit that has first been entered in the register (steward survey Risk & Compliance 6; domain map, Decisions from review, 7 December 2026). Open: its form (entry, open question 1) | Governance. Open: no context-map row | no |
+| The conditions the risk position requires of hires | Conditions of employment the risk position calls for | Insurance programme management (same subdomain), which passes them to Talent acquisition with insurers' conditions (steward survey Risk & Compliance 3) | no |
 
 ## Preconditions
 

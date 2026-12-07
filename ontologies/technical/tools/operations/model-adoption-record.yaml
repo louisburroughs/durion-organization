@@ -33,8 +33,10 @@ operations:
       rule, with no judgement.
     when_not_to_use: >-
       Never for an adoption the team has not approved, for a recommended component or packaged
-      innovation (those go to the recommendation and adoption register), or for a decision not to adopt.
-      It approves, requires or changes nothing in the model or the team's ontology.
+      innovation (those go to the recommendation and adoption register), or for a decision not to adopt
+      (recorded, with its reason, only when the team chooses to share it, and never as an adoption;
+      Knowledge Engineering 6). It approves, requires or changes nothing in the model or the team's
+      ontology.
     inputs:
       - fact: "An adopted model"
         from: "pt:subdomain/domain-modeling-context-mapping"
@@ -57,7 +59,6 @@ operations:
       - "tech.declined.recommended-item-adoption-sits-in-one-register"
       - "tech.undecided.registered-model-versioning-not-defined"
       - "tech.declined.outside-model-adoption-record"
-      - "tech.undecided.decision-not-to-adopt-recording-not-defined"
     permission: "tech:permission/model-adoption-record/record-adoption"
     callers:
       roles:

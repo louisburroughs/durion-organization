@@ -13,6 +13,7 @@ sources:
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/adoption-documentation
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 6)
 ---
 
 # Adoption support

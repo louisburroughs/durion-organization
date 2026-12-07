@@ -43,12 +43,17 @@ operations:
         personal_data: true
         required: open
         note: "Open: whether the decision record holds it at all (contract open question 5). Held in Profit participation allocation. No context-map row carries it."
+      - fact: "A decision taken outside the team that binds it, such as a declared emergency's binding decision, with its sender"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When one is received (steward survey, Management 7). Recorded as received, not as the team's consensus."
     outputs:
       - fact: "The drafted decision entry, awaiting confirmation of its wording"
         to: "pt:role/consensus-facilitator"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 5]
     errors:
       - "pt.not-ready.no-consensus-decision-to-record"
       - "pt.undecided.named-member-allocation-in-decision-entry"

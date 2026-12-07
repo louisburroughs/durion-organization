@@ -11,6 +11,10 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
 ---
 
 # Opportunity assessment

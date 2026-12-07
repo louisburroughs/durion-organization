@@ -29,30 +29,30 @@ operations:
     when_to_use: >-
       Use it when the cost drivers of a team's product are to be analysed; in this journey,
       after a team has asked for pricing advice and before pricing options are prepared. It
-      works from the team books and actuals as the Management Team keeps them. Nothing is
-      available as the analysis until the proposal is approved.
+      works from the product-level P&L view for a closed period. Until the method and the
+      definition of a cost driver are agreed, it states the interim method and labels the
+      analysis provisional. Nothing is available as the analysis until the proposal is approved.
     when_not_to_use: >-
       Do not use it to give anything to a team or to an advisor: that follows the approve
       operation. It never records or corrects anything in the books, and never says what a
-      team should spend, budget or charge. Where the product has no actual figures, the period
-      is not settled, or nothing defines a cost driver, it stops with the undecided error
-      instead of assuming one.
+      team should spend, budget or charge. Where no view exists for a closed period, or the
+      product has no actual figures, it stops instead of assuming one.
     inputs:
       - fact: "Team books and actuals: the team's books and actuals as the Management Team keeps them"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
         required: always
         note: "Whether what is handed over shows one person's pay is not recorded (contract open question 6); if it does, this flag changes."
-      - fact: "Product-level P&L view: the product's results with costs assigned by the cost allocation method"
+      - fact: "Product-level P&L view for a closed period: the product's results with costs assigned by the cost allocation method"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
-        required: open
-        note: "The graph names only the books as the source (contract open question 2)."
-      - fact: "The product and the period analysed"
-        from: "open"
+        required: always
+        note: "The standing basis of the analysis (survey decision, Financial Advisory 1)."
+      - fact: "The product and the closed period analysed"
+        from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "Who states the period, and whether it must be closed, is open (contract open question 1)."
+        note: "The period is the view's (survey decision, Financial Advisory 1)."
     outputs:
       - fact: "Proposed cost driver analysis: the drivers found and their measured effect, awaiting review"
         to: "bss:role/product-economics-analyst"

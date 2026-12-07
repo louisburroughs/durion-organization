@@ -111,9 +111,9 @@ operations:
       required: true
       approver_role: "mgmt:role/standards-steward"
       moment: before_effect
-      what_is_approved: "That the working standard meets the requirement and may pass to publication, or that existing standards already meet it."
+      what_is_approved: "That the Management Team, by consensus with the CTO's agreement, found that the working standard meets the requirement and may pass to publication, or that existing standards already meet it."
     open: true
-    open_note: "What the approval covers and whether the CTO must agree are open (entry, open questions 3 and 9)."
+    open_note: "The CTO's agreement is required (Shared Operations 1). What the approval covers, and whether the approval stays here if the Technical Team proposes the working standard, are open (entry, open questions 2 and 9)."
 
   - id: "mgmt:operation/regulatory-requirements-translation/check-requirement-coverage"
     purpose: "Show which approved working standards or existing standards meet a given regulatory requirement."

@@ -15,6 +15,9 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
 ---
 
 # Existing knowledge inventory: capability contract

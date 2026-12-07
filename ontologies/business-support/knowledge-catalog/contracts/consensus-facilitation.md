@@ -100,6 +100,6 @@ No edge to the capabilities of stages 1 to 4 or 6 is reported: only the order of
 4. Partly closed: Business Support reports when its help ends and notes no outcome (steward survey, Coaching & Advice 2 and 4); what else is kept is open (entry, open question 4).
 5. What AI may be given of what the team says (entry, open question 6; policy, open question 4).
 6. What intake, service usage and usage reports may record of a request for a confidential service (existing undecided codes of Service Management).
-7. The criteria for persistent deadlock and the escalation procedure, and whether the hiring route holds for other matters (entry, open question 5).
+7. The criteria for persistent deadlock and the escalation procedure (entry, open question 5). The route holds for every matter (steward survey, Coaching & Advice 1).
 8. Whether a facilitated team discussion is behind the confidentiality wall in the same way as coaching (entry, open question 8).
 9. The other journeys that use this capability are not covered where they differ (entry, open question 7).

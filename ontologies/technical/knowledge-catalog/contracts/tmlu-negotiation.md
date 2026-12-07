@@ -20,6 +20,9 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
 ---
 
 # TMLU negotiation: capability contract
@@ -34,8 +37,8 @@ Promises a Technical Team member and the team that the member's commitments are 
 | The member's allocated responsibilities | Which responsibilities the member has agreed to take | Responsibilities & TMLUs (`tech:capability/responsibility-allocation`) | yes; the team's own record | when a first TMLU is negotiated; Open otherwise |
 | The commitments the member proposes | What the member proposes to contribute | The member concerned, in person (no role in the graph stands for a member) | yes; held in the team's own TMLU records | always |
 | The team's side of the negotiation | What the team's members expect of the commitments | The team's members, with the Consensus facilitator (graph, "Facilitation of the team's side of each negotiation") | yes | always |
-| Facilitation of the conversation | That a TMLU facilitator supports the negotiation | TMLU facilitation, Business Support Team (graph, "facilitation of TMLU conversations on request"). No context-map row (open question 3) | no | when the team asks for it |
-| The TMLU procedures | The procedures a TMLU follows | Governance, Management Team (Management domain map). Not in a catalog; no context-map row brings them to the team (open question 4) | no | Open |
+| Facilitation of the conversation | That a TMLU facilitator supports the negotiation | TMLU facilitation, Business Support Team (graph, "facilitation of TMLU conversations on request"). Decided to serve the Technical Team, with a row in both maps (Team Management 9); the row is not yet added (open question 3) | no | when the team asks for it |
+| The TMLU procedures | The procedures a TMLU follows | Governance, Management Team, which records them in the Management catalog and tells the team's Responsibilities & TMLUs directly (Team Management 10). Not yet in a catalog; the row is not yet added (open question 4) | no | once in force; a first TMLU may be negotiated and agreed before then (Team Management 9) |
 | The development plan | Open: whether and how it bears on the first TMLU (open question 2) | Onboarding & capability assessment | yes | Open |
 
 ## Outputs
@@ -43,7 +46,7 @@ Promises a Technical Team member and the team that the member's commitments are 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The negotiated commitments | What the member and the team have negotiated as the member's commitments | Responsibilities & TMLUs (the team's own TMLU records; TMLU steward) | yes; never leaves the team's own records |
-| That the negotiation has concluded | A fact about the negotiation, never its content | Consensus decisions & escalation (Consensus facilitator), for the team's agreement (`tech:journey/first-tmlu-agreement`, stage 3) | yes |
+| That the negotiation has concluded | A fact about the negotiation, never its content | The member and affected colleagues, for their agreement; Consensus decisions & escalation only for a dispute (Team Management 1) | yes |
 
 ## Preconditions
 

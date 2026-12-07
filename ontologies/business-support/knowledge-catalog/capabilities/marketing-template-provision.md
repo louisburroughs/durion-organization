@@ -62,16 +62,21 @@ Settled by recorded text:
 - Business Support is asked to adapt a template for a team's product, or to produce the team's marketing material or campaign: it declines; the team adapts the template and produces its own marketing ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)).
 - A team adapts a published template for its own product without approval from Business Support: methods, templates and training are published once and each team produces its own marketing with them (Business Support context map, section 2, open host service; design principles 1 and 2). The product brand the team adapts to stays with the team (Management domain map, Brand & corporate communications row).
 
+Settled by decision (Business Support, `decisions-steward-survey.md`):
+
+- **Check before publication** (Marketing & Analytics Enablement 1): a new or changed template is published only after its advertising, consent and privacy check passes; an unchecked or failed template is not published.
+- **A built-in rule changes** (Marketing & Analytics Enablement 3): the template stays available, flagged as carrying a superseded constraint; teams are told and each re-checks its own material.
+- **Retirement** (Marketing & Analytics Enablement 4): a scheduled review may mark a template to keep, revise or retire; a retired template stays readable, marked retired, for a notice period.
+- **Publication and review by this capability** (Marketing & Analytics Enablement 5): this capability publishes templates at lifecycle stage 5 and reviews them at review stage 2; templates cross on the rows "marketing methods, training".
+- **Corporate brand rules** (Marketing & Analytics Enablement 9): a template may carry them as advice; they bind only if approved as a standard. Needs agreement from `mgmt-strategy-governance`.
+
 Resting on the graph's mode (candidate):
 
 - A drafted or revised template has not been approved by the Marketing methods steward: it is not published, and the last approved release stays the published one.
 
 Not settled; each is an open question:
 
-- A published template is to be retired, or teams still using it are to be told.
-- A template is updated after a change in marketing rules and the teams using it are to be told.
-- A template is to carry the corporate brand's usage rules.
-- A template is to be published before it has been through the advertising, consent and privacy stage.
+- By which route teams using a flagged, updated or retired template are told, and how long the notice period is.
 - A draft template is to be tried with a team before it is published.
 
 ## Rules it depends on

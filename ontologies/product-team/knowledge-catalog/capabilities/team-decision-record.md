@@ -10,6 +10,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # Team decision record
@@ -98,7 +99,7 @@ Whether an entry holds personal data depends on the decision. A bonus structure 
 5. **No context-map row carries the retention schedule or a legal hold** from Records management & retention (Business Support Team) to Consensus decisions & escalation, in either team's context map.
 6. **No context-map row carries a recorded decision** from Consensus decisions & escalation to Profit participation allocation (Finance domain). The only row out of this subdomain inside the team is "team decisions" to Product roadmap & improvement.
 7. **One recording or two.** Whether the outcome recorded in Consensus decision-making and the entry here are one act or two is not settled (review notes, `../../domain-models/reviews/member-hiring-phase-8.md`; the same question is open in the Business Support Team).
-8. **Matters left undecided, escalated or returned with direction.** Whether the record also shows that a matter is undecided, was taken to the Management Team, or came back with direction is not recorded; the emergency journey uses this capability to record "the decisions taken", which are the Management Team's binding decisions and not the team's own.
+8. **Matters left undecided, escalated or returned with direction.** Settled for received decisions: the record holds the Management Team's binding decisions in a declared emergency, marked as received (steward survey, Management 7). Still open: whether it shows that a matter is undecided, was taken to the Management Team, or came back with direction.
 9. **A member's personal stake.** The journey's stage 3 carries the gap "How a member's own interest in a bonus allocation is handled is not stated beyond the conflict-of-interest rule." The rule comes from the Management Team (context map: "Code of conduct and conflict-of-interest rule", into the Product Team) and its content is not in a catalog. Whether the decision record shows a declared interest, or that a member stood aside, is not recorded.
 10. **"Within limits set by the Management Team."** The graph description names such decisions; no source says whether the entry must state the limit the decision was taken within, or whether anyone outside the team reads the record (the context map's row "limits, contract signature, escalations" does not say).
 11. **Does payout rest on the record?** Stage 4 sends the bonus allocations for payout. No source says whether Bonus payout (Management Team) relies on the recorded decision or only on the allocations sent by Bonus structure design.

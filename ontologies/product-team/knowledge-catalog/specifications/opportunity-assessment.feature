@@ -28,8 +28,26 @@ Feature: Opportunity assessment
     When the opportunity assessment is asked for to support a venture proposal
     Then the opportunity assessment does not support the proposal
 
+  Scenario: An assessment without evidence of customer needs is not approved
+    Given the case for a new product idea has been assembled
+    And it carries no evidence of customer needs, from discovery research or from feedback already held, with its basis stated
+    When the opportunity assessment is to be approved
+    Then it is not approved and supports no venture proposal
+
+  Scenario: A market study is used where one exists but is not a condition
+    Given the case for a new product idea carries evidence of customer needs with its basis stated
+    And Marketing has made no study of the new market
+    When the Venture proposer approves the opportunity assessment
+    Then the opportunity assessment can support a venture proposal
+
+  Scenario: An idea from a customer need or a scope review is assessed without a referral
+    Given an idea for a new product came from a customer need or a scope review
+    And the idea has been taken up in New product & ontology proposals without passing through New product idea referral
+    When its case is assembled
+    Then the opportunity assessment can be prepared for it
+
   Scenario: An idea within the existing product's scope is not assessed as a new product
-    Given a new product idea has been referred to New product & ontology proposals
+    Given a new product idea has been taken up in New product & ontology proposals
     When the assessment finds that the idea falls within the existing product's scope
     Then no opportunity assessment for a venture proposal is approved for the idea
 

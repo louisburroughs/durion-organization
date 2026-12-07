@@ -5,12 +5,14 @@
 # sources: ontologies/technical/domain-models/domain-map.md (Decisions from review, "Who approves technical standards?" and
 #          "Who owns AI governance for product AI agents?"),
 #          ontologies/technical/domain-models/journey-map.md (Providing agent evaluation tooling),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; relations)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; relations),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 5;
+#          Architecture & Standards 4)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team,
 #        pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
-# Not covered, because undecided: how the draft reaches Technical standards; how the security and privacy policies
-# reach Automation & agent tooling; whether a draft may serve as evaluation criteria before approval; the line with
-# AI agent standards proposal. See Open questions in capabilities/agent-requirements-drafting.md.
+# Not covered, because undecided: the context-map row by which the draft reaches Technical standards; how the security
+# and privacy policies reach Automation & agent tooling. See Open questions in
+# capabilities/agent-requirements-drafting.md.
 Feature: Agent requirements drafting
 
   Scenario: A draft no person has confirmed goes nowhere

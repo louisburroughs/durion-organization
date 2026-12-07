@@ -13,6 +13,8 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/financial-advice-is-advisory
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
 ---
 
 # Revenue and cost forecasting

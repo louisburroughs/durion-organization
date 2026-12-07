@@ -8,22 +8,41 @@
 #          ontologies/technical/domain-models/context-map.md (open host service to Product Teams; "CI/CD practices &
 #          pipeline tooling | pipeline tooling, CI checks | Out to the team"),
 #          ontologies/technical/domain-models/journey-map.md (Developing and releasing pipeline tooling, stage 3),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and its reason)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and its reason),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
-# Not covered, because undecided: the release and versioning practice for pipeline tooling, and whether a release
-# waits for validation beyond the originating team and for packaging; how needs, experiment results and the built
-# release travel between this subdomain and the Experimentation & Innovation and Architecture & Standards domains;
-# which role approves a release; whether a check for an approved standard may be made mandatory in team pipelines.
+# Not covered, because undecided: how needs, experiment results and sandboxes travel between this subdomain and the
+# Experimentation & Innovation and Architecture & Standards domains; whether a check for an approved standard may be
+# made mandatory in team pipelines.
 # See Open questions in capabilities/pipeline-tooling-provision.md.
 Feature: Pipeline tooling provision
 
   Scenario: An approved release of pipeline tooling is available to every Product Team
     Given a release of pipeline tooling and its practice has been built and tested in a tools-development sandbox
-    And the Pipeline tooling engineer has approved the release
+    And a Pipeline tooling engineer other than its builder has approved the release
     When the release is made available
     Then every Product Team can take the release into the pipeline it runs itself
     And the release says which practice it carries out
+
+  Scenario: A release is approved by a Pipeline tooling engineer other than its builder
+    Given a release of pipeline tooling has been built by a Pipeline tooling engineer
+    When that same engineer is asked to approve it
+    Then the approval is declined and the release is available to no Product Team
+    And the release waits for approval by another Pipeline tooling engineer
+
+  Scenario: A release reaches the teams directly, versioned, without waiting for validation or packaging
+    Given a release of pipeline tooling has been approved by a Pipeline tooling engineer other than its builder
+    And it carries a Semantic Versioning version number
+    When the release is made available
+    Then CI/CD practices & pipeline tooling offers it directly to the Product Teams' DevOps on the row "pipeline tooling, CI checks"
+    And it does not wait for validation beyond the originating team or for packaging in Packaging & dissemination
+
+  Scenario: A release without a version number is not made available
+    Given a release of pipeline tooling has been approved
+    And it carries no Semantic Versioning version number
+    When it is to be made available
+    Then it is available to no Product Team until it is versioned
 
   Scenario: Tooling drafted with AI help reaches no team until a person approves it
     Given a release of pipeline tooling has been drafted with AI help

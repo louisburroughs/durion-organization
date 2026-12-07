@@ -105,7 +105,7 @@ No edge is reported to `mgmt:capability/delegated-limit-setting` (stage 2) or to
 - Rules: [`../policies/financial-advice-is-advisory.md`](../policies/financial-advice-is-advisory.md); [`books-kept-per-team-and-consolidated`](../../../management/knowledge-catalog/policies/books-kept-per-team-and-consolidated.md)
 - Decisions: Business Support domain map, Decisions from review, "Who handles finance transactions?"; scope decision "Funding" (no charges to teams)
 - Related contracts: [`product-p-l-reporting.md`](product-p-l-reporting.md); [`pricing-advice.md`](pricing-advice.md)
-- Cross-domain contracts it relies on: none exists and none was written. The row "team books & actuals" (Accounting & financial reporting → Product economics & profit participation) has no cross-domain contract; the Management Team owns what is exposed. The use by Pricing, budgeting & expense advisory is inside the Financial Advisory domain (a shared model). No context-map row carries the analysis to a team, so no contract could be written for it (Open question 3).
+- Cross-domain contracts it relies on: none exists and none was written. The row "team books & actuals" (Accounting & financial reporting → Product economics & profit participation) has no cross-domain contract; the Management Team owns what is exposed. The use by Pricing, budgeting & expense advisory is inside the Financial Advisory domain (a shared model). The analysis reaches a team in the message "team P&L explained" (Financial Advisory 3); its cross-domain contract still ends in Profit participation allocation and is to be changed to Team budget & P&L.
 
 ## Open questions
 

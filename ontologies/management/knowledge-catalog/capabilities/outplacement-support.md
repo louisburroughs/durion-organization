@@ -11,6 +11,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/invariant/only-management-ends-employment
   - mgmt:catalog/capability/collective-separation-measures
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
 ---
 
 # Outplacement support
@@ -49,11 +51,12 @@ Settled by recorded decisions:
 
 - Arranging help decides nothing about the separation: the decision to terminate employment is reserved to the Management Team and is its own capability ([Only the Management Team ends employment](../invariants/only-management-ends-employment.md)).
 - The provider is not contracted here: buying for the corporation and managing its vendors sit in Procurement (Management domain map).
+- Outplacement is offered to anyone Durion separates, not only to those separated in a collective measure (steward survey Human Resources 4).
+- The outplacement provider is chosen in Organizational well-being; Procurement sources, contracts and holds the contract; the provider is engaged in advance, so one is in place before any departure (steward survey Human Resources 18).
 
 Not settled; each is an open question:
 
-- Which departing employees are offered the help: only those separated in a collective measure, or others too.
-- No outplacement provider is contracted when a departure is established.
+- Whether a person who resigns or retires counts as someone Durion separates.
 - The provider does not deliver, or is late.
 - The departing employee does not take up the help.
 - Whose budget carries the cost.
@@ -80,8 +83,8 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who is offered outplacement help, on what conditions and for how long: nothing is recorded. The graph says "departing employees" without limit; the two journeys that use the capability are both collective. For the steward.
-2. Whether an outplacement provider is added to the context map as an external party, connected to Employment & separation, bought through Procurement and subject to Business Support's vendor security requirements. No context-map row links Employment & separation and Procurement either. Needs agreement from `mgmt-shared-operations` and `bss-data-management-security`.
+1. Partly closed (steward survey Human Resources 4): outplacement is offered to anyone Durion separates. On what conditions and for how long is not recorded.
+2. The provider is chosen in Organizational well-being and contracted and held in Procurement, engaged in advance (steward survey Human Resources 18). Whether it is added to the context map as an external party, and the rows between Organizational well-being, Procurement and Employment & separation, are listed in the knock-on notes; Business Support's vendor security requirements still need agreement from `bss-data-management-security`.
 3. Which facts about a departing employee are handed to the provider, on what basis (the person's agreement or otherwise), and which privacy and retention rules cover them. No source in the RAG; listed as evidence needed in the run notes (US federal and state; Canada).
 4. What the provider reports back to Durion, if anything, about a person's use of the help.
 5. Whose budget carries the cost, and whether a spending limit applies. Needs agreement from `mgmt-team-management` and `mgmt-finance-investor-relations`.

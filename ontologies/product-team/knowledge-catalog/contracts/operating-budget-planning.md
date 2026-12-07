@@ -113,6 +113,10 @@ Failures of the advice itself are defined by `bss:catalog/contract/budget-planni
 | `pt:capability/operating-budget-planning` | precedes | `bss:capability/role-and-pay-framework-alignment` | Stage 2 before stage 3 |
 | `pt:capability/operating-budget-planning` | precedes | `mgmt:capability/conditions-of-employment-publication` | Stage 2 before stage 3 |
 
+| `pt:capability/operating-budget-planning` | requires | `pt:capability/revenue-and-cost-forecasting` | Precondition 4: the draft is made from the forecast alone (Finance 6). Not yet in the graph |
+| `pt:capability/operating-budget-planning` | precedes | `bss:capability/budget-and-limit-guidance` | Guarantee 8: the guidance comes on the draft (Finance 5). Not yet in the graph |
+| `pt:capability/operating-budget-planning` | triggers | `mgmt:capability/team-and-consolidated-bookkeeping` | Guarantee 10: the agreed budget is sent to the books (Finance 8). Not yet in the graph |
+
 Removed by the decision of 5 December 2026 (the need is not agreed by a consensus of its own before the check): the row in which this capability `requires` `pt:capability/consensus-decision-making`. No typed edge is reported to `bss:capability/budget-planning-advice` (same stage). The advice starts on the team's separate request, so it is not triggered; it works on this capability's draft, so the two are not parallel; and no source says the check cannot end without it. Left to Business Support's contract.
 
 ## Links
@@ -137,3 +141,5 @@ Removed by the decision of 5 December 2026 (the need is not agreed by a consensu
 9. **What "the existing budget" covers:** whether a budget the team later changes by consensus for another reason, or the agreed budget of a later period, counts for a new check. Not recorded (common contract, open question 10; see also question 6).
 10. **How the binding result is held to:** where the result is recorded, for how long a result of "fits" stands, and where it is noticed that a vacancy was opened without one. Not recorded; nobody approves or confirms the check (common contract, open question 11).
 11. Guarantee 6 rests on a recorded decision only; whether it is to be written as a policy or an invariant in a catalog is not decided.
+12. **Which capability holds the one limit check** against the value published in the service catalog (Finance 11) is not recorded, and the limits themselves are not defined. Needs agreement from `mgmt-strategy-governance` and `bss-service-management`.
+13. **No context-map row or cross-domain contract** carries the agreed budget to Accounting & financial reporting (Finance 8) or a funding request to Product portfolio management (Finance 9) yet; both are listed for the context-map cartographer.

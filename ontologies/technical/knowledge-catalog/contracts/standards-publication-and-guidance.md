@@ -82,7 +82,7 @@ New codes are reported in the run notes; the others exist in a team's `errors.md
 | A proposal is to be shown as binding, or without the advice marking | `tech.declined.standard-proposal-binds-no-team` (existing, Technical) | It is not shown that way (guarantee 3) | Shows it as advice, or waits for Standards' decision |
 | Guidance is asked to require more than the approved standard, or to approve or gate a team's choice | `tech.declined.standard-guidance-adds-no-requirement` | Nothing is required or approved (guarantees 2 and 6) | The team decides within the approved standard; for an exception, asks Standards |
 | Guidance or an answer is asked for and none exists | `tech.not-found.standard-guidance-not-found` | Nothing is returned | Checks which standard is meant, or asks for guidance |
-| The approved text is asked to be published here | `mgmt.not-ready.standard-not-approved` (existing, Management) is not used; the request is declined as `tech.declined.standard-guidance-adds-no-requirement` (existing, Technical) | Nothing is published here as the approved text (guarantee 7) | Reads the approved text from Standards' publication |
+| The approved text is asked to be published here | `tech.declined.standard-guidance-adds-no-requirement` (existing, Technical; a closer code is listed in the survey knock-on notes) | Nothing is published here as the approved text (guarantee 7) | Reads the approved text from Standards' publication |
 | Advice is to be marked "returned" and no returned proposal exists | `tech.not-found.standard-proposal-not-found` (existing, Technical) | Nothing is marked (precondition 5) | Checks which proposal is meant |
 | A team's question is to be taken in and no row carries it to Technical standards | `tech.undecided.standards-question-route-not-defined` | Nothing is answered on an assumed route | Stops and raises the open question (entry, open question 2) |
 | A proposal is to be shown to teams before submission and it is not decided whether they are consulted | `tech.undecided.standards-consultation-before-submission` (existing, Technical) | Nothing is shown on an assumed rule | Stops and raises the open question (entry, open question 3) |
@@ -103,8 +103,10 @@ Edges to other capabilities of `tech:journey/technical-standard-proposal`. Repor
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Standards publication and guidance | requires | Technical standards approval (`mgmt:capability/technical-standards-approval`) | Precondition 1: guidance is given only for a standard Standards has approved (stage 5 before stages 6 and 8; Technical domain map, Decisions from review "Who approves technical standards?") |
+| Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`) | precedes | Standards publication and guidance | Standards publishes the approved text; guidance follows it (steward survey, Architecture & Standards 5). Stage 6 before stage 8 |
+| Standards check definition (`tech:capability/standards-check-definition`) | precedes | Standards publication and guidance | Guidance names the testable checks (precondition 1; steward survey, Architecture & Standards 5). Stage 7 before stage 8. Not `requires`: whether every standard has a testable check is not recorded |
 
-Not reported: an edge with Standards publication and versioning (same stage 6), because which of the two publishes the approved text is undecided (entry, open question 1); an edge with Standards check definition (stage 7), because this capability is used both before it (stage 6) and after it (stage 8) and no source shows either giving the other anything; an edge with Architecture and framework selection (stage 8), because the team's choice starts from its own need, not from guidance (`pt:catalog/contract/architecture-and-framework-selection`, Inputs, "when they exist").
+Not reported: an edge with Architecture and framework selection (stage 8), because the team's choice starts from its own need, not from guidance (`pt:catalog/contract/architecture-and-framework-selection`, Inputs, "when they exist").
 
 ## Links
 
@@ -116,7 +118,7 @@ Not reported: an edge with Standards publication and versioning (same stage 6), 
 
 ## Open questions
 
-1. The boundary with Standards' publication (entry, open question 1).
+1. The boundary with Standards' publication: decided (Architecture & Standards 5); stage 6 of the journey and the graph description to follow (entry, open question 1).
 2. How a team's question reaches Technical standards (entry, open question 2): precondition 3.
 3. When a proposal is shown to teams (entry, open question 3): precondition 2.
 4. What follows a review that finds guidance wrong (entry, open question 4).

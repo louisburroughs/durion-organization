@@ -85,13 +85,13 @@ No catalog entry yet states the decision "each team improves its own processes; 
 
 ## Personal data
 
-None by design: the capability deals in process changes. Whether a change that shows a member's work may be shown is open (open question 3). None is stored in this repository.
+None by design: the capability deals in process changes. Nothing that identifies a member is shown at a walk unless that member agrees (steward survey, Team Management 14). None is stored in this repository.
 
 ## Open questions
 
 1. **No context-map row** carries the team's improvements from Project management to Team & individual coaching for a walk, or the improvements brought back the other way; both cross a domain boundary inside Business Support. The other teams' context maps link their own Project management with Business Support for the walks; Business Support's map links only Team & individual coaching with them.
-2. **Whether showing needs the team's consensus.** No source says whether the team decides together which of its process changes are shown, or the work coordinator offers any carried-out change. No scenario covers it.
-3. **What may be shown.** Whether a process change that touches confidential coaching or conflict-coaching work, or that shows an individual member's work, may be shown to other teams is not recorded.
+2. Settled; no longer open: showing needs no consensus of its own; the work coordinator offers carried-out changes (steward survey, Team Management 4, 7 December 2026).
+3. Settled; no longer open: only the process is shown, with no coaching content and nothing that identifies a member unless that member agrees (steward survey, Team Management 14, 7 December 2026). Still open: how a member's agreement is asked for and recorded.
 4. **Cadence and form of walks** (`bss:journey/kaizen-gemba-walk` gaps): not decided; they belong to Team & individual coaching, not here.
 5. **AI preparing and recording.** The graph's mode reason says AI "can only prepare and record", while the mode is human-only; whether an AI agent may prepare the team's material or record what was brought back is not decided.
 6. **Role question, parked:** who holds the Business Support work coordinator role is a role question for the Management domain map's open questions.

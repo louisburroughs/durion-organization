@@ -39,11 +39,16 @@ operations:
         personal_data: false
         required: conditional
         note: "When a framework changes."
-      - fact: "Explanation of a changed employment obligation"
-        from: "open"
+      - fact: "Published obligations register"
+        from: "mgmt:subdomain/compliance"
         personal_data: false
-        required: open
-        note: "Held in Regulatory & compliance advisory; no context-map row carries it to this subdomain."
+        required: conditional
+        note: "Read directly when an employment obligation changes (steward survey People Enablement 3)."
+      - fact: "Explanation of a changed employment obligation"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "Only when the trainer asks; revision does not wait for it (People Enablement 3). No context-map row yet."
       - fact: "Outside programmes and materials"
         from: "external party: training provider"
         personal_data: false
@@ -54,7 +59,7 @@ operations:
         to: "bss:role/people-practice-trainer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [3, 5]
+    guarantees: [3, 5, 7]
     errors:
       - "bss.not-ready.frameworks-not-published"
       - "bss.undecided.changed-obligation-content-for-materials"
@@ -72,7 +77,7 @@ operations:
       moment: before_effect
       what_is_approved: "The release of the onboarding and feedback materials, before any team can pick it up."
     open: true
-    open_note: "What the materials must say after a change in employment law is open, as is how the explanation reaches this subdomain (contract open question 2); the boundary with the Technical Team's onboarding is not drawn (contract open question 3)."
+    open_note: "What the materials must say after a change in employment law is open (contract open question 2); the boundary with the Technical Team's onboarding is not drawn (contract open question 3). How the change and the explanation reach this subdomain is decided (People Enablement 3)."
 
   - id: "bss:operation/onboarding-and-feedback-materials/approve-materials-release"
     purpose: "Approve a proposed release so that it becomes the current onboarding and feedback materials."
