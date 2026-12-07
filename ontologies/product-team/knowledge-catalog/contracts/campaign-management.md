@@ -30,7 +30,10 @@ Promises the team that no campaign runs and nothing is spent on one until the ac
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The marketing fund committed | The marketing portion of the profit share the team committed | Profit participation allocation (row "marketing fund"; Profit participation steward, graph edge) | no | Open: whether a campaign may be funded otherwise, for example before there is a profit share (open question 1) |
+| The marketing fund committed | The marketing portion of the profit share, committed when the team agrees the profit-share split by consensus, and what remains of it | Profit participation allocation (row "marketing fund"; Profit participation steward, graph edge) | no | when the campaign is paid from the fund (steward survey, Go-to-Market 13) |
+| The agreed operating budget | The team's agreed budget, which may fund campaigns until a profit share exists | Team budget & P&L (Finance, inside the team). Open: no context-map row to Marketing | no | when no profit share exists yet (Go-to-Market 13) |
+| The published prices and plans | The prices and plans the team agreed and published | Pricing & subscriptions (same domain, shared kernel) | no | always (Go-to-Market 14) |
+| The team's sales channels | The channels the team chose | Sales & customer contracts (`pt:capability/sales-channel-selection`; same domain) | no | always (Go-to-Market 14) |
 | The team's marketing goals | Goals and agreed measures | Marketing (`pt:capability/marketing-goal-setting`, same subdomain) | no | when the campaign answers agreed goals (journey trigger) |
 | Approved material | Pieces of marketing material approved for release | Marketing (`pt:capability/marketing-materials-production`, same subdomain) | no | always, for any piece the campaign uses |
 | Insights on what works | Marketing effectiveness insights | Business analytics (row "insights"; Business analyst, graph edge) | no | when available |
@@ -62,12 +65,14 @@ Promises the team that no campaign runs and nothing is spent on one until the ac
 4. A campaign uses only approved material ("A campaign uses only approved material").
 5. The campaign is the team's own: Business Support provides methods, templates and training and does not run it ("The team runs its own campaigns with Business Support's methods"; Business Support policy).
 6. A campaign review stands only once the accountable role has approved it (graph mode: a role approves; Proposed shape, no scenario).
+7. A plan's spend is approved only against a stated source: the committed marketing fund, against which a purchase paid from it is checked, or, until a profit share exists, the agreed operating budget ("A campaign is funded from the operating budget before a profit share exists"; "A purchase paid from the marketing fund is checked against the fund"; Go-to-Market 13).
+8. A campaign plan uses the published prices and plans and the team's chosen sales channels as they stand ("A campaign uses the published prices and channels"; Go-to-Market 14).
 
-It promises nothing about where the money comes from beyond the approved spend, whether the team must agree a plan by consensus, compliance with advertising or marketing-consent rules, or prospect data (open questions 1 to 3 and 7).
+It promises nothing about whether the team must agree a plan by consensus, compliance with advertising or marketing-consent rules, or prospect data (open questions 2, 3 and 7).
 
 ## Error behaviour
 
-Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist.
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist. `pt.not-ready.campaign-funding-not-available` and `pt.declined.campaign-spend-beyond-marketing-fund` are new with the steward-survey decisions and replace the undecided funding code.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -79,7 +84,8 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A campaign review is to be relied on and has not been approved | `pt.not-ready.campaign-review-not-approved` (*new*) | Nothing is given as the campaign's review (guarantee 6) | Take the review to the accountable role's check |
 | A campaign is looked for and none is recorded | `pt.not-found.campaign-not-found` (*new*) | Nothing is returned | Prepare a campaign plan |
 | Business Support is asked to run the campaign | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods (guarantee 5) | Run the campaign itself; may ask for training or help applying a method |
-| It must be known where a campaign's money comes from when there is no committed marketing fund | `pt.undecided.campaign-funding-without-profit-share` (*new*) | No spend is approved on an assumed source | Stop and raise the open question (open question 1) |
+| Spend is to be approved and there is neither a committed marketing fund nor, before a profit share exists, an agreed operating budget to fund it | `pt.not-ready.campaign-funding-not-available` | No spend is approved (guarantee 7) | Wait for the team's agreed budget or its consensus on the profit-share split |
+| A purchase paid from the marketing fund would exceed what remains of the fund | `pt.declined.campaign-spend-beyond-marketing-fund` | Nothing is spent beyond the fund (guarantee 7) | Propose a smaller spend, or take more funding to the team |
 | It must be known whether the plan needs the team's consensus | `pt.undecided.campaign-plan-consensus` (*new*) | The plan is not treated as the team's decision on a guess | Stop and raise the open question (open question 2) |
 | It must be known which advertising and marketing-consent rules the campaign must meet, or who checks it | `pt.undecided.marketing-compliance-check-before-release` (*new*) | No campaign is presented as having passed such a check | Stop and raise the open question (open question 3) |
 | It must be known how far the corporate brand's rules or the disclosure gate apply | `pt.undecided.corporate-brand-rules-for-product-marketing` (*new*); `pt.undecided.product-marketing-disclosure-gate` (*new*) | Nothing is applied or set aside on a guess | Stop and raise the open question (open question 6) |

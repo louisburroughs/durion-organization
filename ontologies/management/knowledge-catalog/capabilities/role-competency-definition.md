@@ -49,15 +49,20 @@ The role has a competency definition, approved by the accountable role, that is 
 
 ## Exceptions
 
-Settled by the graph's candidate mode (nothing else is settled):
+Settled by the graph's candidate mode:
 
 - Drafted competencies are not approved: they do not stand as the role's competencies.
 
+Settled by recorded decisions (steward survey Human Resources 12):
+
+- Competencies are published with each role, as part of the role and pay frameworks in Talent acquisition.
+- A team may request a role that is not published; the Management Team decides. How fast it is answered is not decided.
+- The Technical Team's skills framework is read here and must fit the competencies; where they differ, the competencies prevail.
+- Announcements follow publication and name nobody.
+
 Not settled by any recorded decision; each is an open question:
 
-- A team asks for a role that is not published. Whether a team may ask at all, and how fast it is answered, is not decided.
 - The need a team describes fits an existing published role. The journey's outcome says the team is told which role fits; how "fits" is judged, and what the team may do if it disagrees, is not recorded.
-- The competencies and the Technical Team's technical skills framework say different things. Whether the Management Team must agree that framework or only be informed is not decided (gap in `tech:journey/technical-skills-framework-upkeep`, stage 5).
 - A role's competencies change while a vacancy for the role is open or screening is under way (see also `mgmt.undecided.vacancy-withdrawn-or-changed`).
 - A published role has no competencies defined yet.
 
@@ -87,12 +92,12 @@ Not settled by any recorded decision; each is an open question:
 
 ## Open questions
 
-1. Whether a team may request a role that is not published, and how fast a request is answered (gap on `mgmt:journey/new-role-request`, stage 4; Role and pay frameworks, open question 4). Until it is decided, no scenario covers a team's request or the matching of its need, and stages 2 and 3 of that journey rest on a candidate only.
+1. Partly closed (steward survey Human Resources 12): a team may request a role and the Management Team decides. How fast a request is answered is open (gap on `mgmt:journey/new-role-request`, stage 4).
 2. How a described need is matched against existing roles: what "fits" means, and whether the team or the Management Team has the last word on it. A match that the team does not accept touches "hiring decisions stay with the teams" (Management domain map, Human Resources).
-3. Whether role competencies are part of what the domain map calls "the role and pay frameworks". The graph says so ("as part of the role frameworks teams hire within"); the domain map and the policy name roles and base pay only. If they are, the context-map row to Business Support ("Role and pay frameworks out") carries them and the cross-domain contract for that row needs the competencies added to its Exposed table; if not, no row carries them.
-4. Whether a role may be published before its competencies are approved. The journey *Defining and publishing roles and base pay* gives as its outcome that every role has both; no decision says so.
+3. **Closed** (steward survey Human Resources 12): competencies are published with each role. The context-map row to Business Support ("Role and pay frameworks out") carries them, and the cross-domain contract for that row needs the competencies added to its Exposed table; the policy [Published roles and base pay](../policies/published-roles-and-base-pay.md) still names roles and base pay only.
+4. **Closed** (steward survey Human Resources 12): a role is published with its competencies.
 5. Whether a team's role description and Business Support's screening criteria must stay within the published competencies (Business Support, Screening criteria definition, open question 2, which asks for agreement from this domain). Not decided; nothing here assumes it.
-6. Whether the Management Team must agree the Technical Team's technical skills framework, or only be informed; and which of the two prevails where they differ.
+6. **Closed** (steward survey Human Resources 12): the skills framework is read and must fit the competencies.
 7. What a competency definition holds (skills, levels, responsibilities, qualifications) is not recorded.
 8. Whether the Management Team agrees competencies by consensus, as the publication journey has for the frameworks (stage 5), or the accountable role's approval is enough.
 9. No context-map row carries the competencies to the Technical Team's Onboarding & capability assessment or Advancement & transfer pathways, or to Business Support's Candidate screening support, and none carries a team's request for a role to Talent acquisition.

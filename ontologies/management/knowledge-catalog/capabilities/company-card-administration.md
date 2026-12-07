@@ -14,6 +14,8 @@ sources:
   - mgmt:catalog/policy/signing-authority-kept-in-governance
   - mgmt:catalog/contract/team-spend-reporting
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
 ---
 
 # Company card administration
@@ -101,3 +103,5 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 7. How the card issuer is paid (in a payment run, or by the bank directly), and under whose release.
 8. Whether card spend and expense claims are handled as one process.
 9. Outside rules (card scheme and issuer terms; US federal tax treatment of card spend; then Canada) have no source in the RAG.
+10. **Settled (Finance & Investor Relations 8, 7 December 2026):** each card records the vendors it pays; at a product's end, product retirement execution in the Product Team hands over the cards that pay the vendors it ends, and they are withdrawn here. No context-map row carries the hand-over yet.
+11. **Settled (Finance & Investor Relations 9):** a financial fraud control may hold card spend but never reject it, and a role other than the requester releases it. How a lost or stolen card reaches the controls (question 6) is still open.

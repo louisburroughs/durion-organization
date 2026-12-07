@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/mediation-suitability-screening
 graph_nodes: [bss:capability/mediation-suitability-screening]
-sources: [bss:catalog/capability/mediation-suitability-screening, bss:catalog/specification/mediation-suitability-screening, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/disagreement-mediation, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/mediation-suitability-screening, bss:catalog/specification/mediation-suitability-screening, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/disagreement-mediation, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3)]
 ---
 
 # Conflict coaching suitability check: capability contract
@@ -18,7 +18,7 @@ Promises people who ask for conflict coaching that the Conflict coach checks, be
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for conflict coaching | That people in a disagreement want conflict coaching (`bss:catalog/contract/disagreement-mediation`, Inputs) | The people who ask, through their team's Consensus decisions & escalation | yes: it shows that named people are in a disagreement | always |
+| Request for conflict coaching | That a person in a disagreement wants conflict coaching; any member may ask alone (`bss:catalog/contract/disagreement-mediation`, Inputs; steward survey, Coaching & Advice 3) | The person who asks, through Service request intake | yes: it shows that named people are in a disagreement | always |
 | What the people say about the matter | What each person says, as far as the Conflict coach needs it to judge the kind of matter | The people; it stays in the engagement, in Conflict coaching & advice | yes | always |
 | Where complaints are received | The routes the Management Team has decided: Human Resources; Governance for a complaint about a Management Team member; Human Resources for a report about Governance | Management domain map, Decisions from review. No context-map row carries it (open question 4) | no | always |
 
@@ -28,9 +28,9 @@ Promises people who ask for conflict coaching that the Conflict coach checks, be
 | --- | --- | --- | --- |
 | The kind of matter | Whether the matter is a disagreement coaching and advice can help with, or a conduct or wage complaint | `bss:role/mediator`, and the people who asked; it stays in the engagement. What is kept of it is open (open question 7) | yes: about a named person, and sensitive where it is a complaint |
 | That the person is to be told the complaint route | That complaint route signposting applies | Team & individual coaching (`bss:capability/complaint-route-signposting`, a candidate with no contract yet) | yes |
-| That conflict coaching was not the applicable step | A fact for the escalation process history | `bss:role/consensus-facilitator` (graph). Open: whether it may be recorded at all (open question 1) | yes |
 
-A complaint is **not** an output: nothing is reported to Human Resources or to Governance by this capability. The person reports, or does not.
+
+That conflict coaching was not the applicable step is **not** an output: the process history the Management Team learns on escalation lists the steps taken and nothing of their content or result (steward survey, Coaching & Advice 2). A complaint is **not** an output: nothing is reported to Human Resources or to Governance by this capability. The person reports, or does not.
 
 ## Preconditions
 

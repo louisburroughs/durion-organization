@@ -50,7 +50,7 @@ Promises a graduate hire whose placement in the Technical Team was proposed and 
 ## Preconditions
 
 1. The person is an employee of Durion and has been handed to the Technical Team (`mgmt:catalog/policy/hiring-within-corporate-procedures`; `mgmt:catalog/contract/technical-team-placement`, precondition 1; specification, "Nobody is received who has not been handed to the team as an employee").
-2. The person is placed in the Technical Team as a new hire (`mgmt:capability/technical-team-placement`, guarantees 1 and 4; `tech:journey/graduate-intake`, stage 2; specification, first scenario). Open: whether the team's own selection is also needed (entry, open question 3), and what the capability does before a placement, in stage 1 of `mgmt:journey/technical-team-placement` (entry, open question 1).
+2. The person's placement in the Technical Team as a new hire has been proposed (`mgmt:capability/technical-team-placement`, guarantees 1 and 4; `tech:journey/graduate-intake`, stage 2; specification, first scenario), and the Technical Team has admitted the person by consensus (specification, "A graduate not admitted by the team is not received"; Talent Development 7). Intake takes no part in identifying whom to place.
 3. The new hire is a graduate hire. Open: what makes one (entry, open question 4); until it is defined, a new hire whose kind is in doubt stops on `tech.undecided.graduate-hire-not-defined`.
 
 ## Guarantees
@@ -59,13 +59,16 @@ Promises a graduate hire whose placement in the Technical Team was proposed and 
 2. An initial assessment is scheduled for a received graduate hire with the Capability assessor (same scenario). The schedule is no assessment: intake judges nobody's capabilities ("Scheduling an assessment assesses nobody").
 3. Nobody is received who has not been handed to the Technical Team as an employee ("Nobody is received who has not been handed to the team as an employee").
 4. Intake hires nobody, selects nobody and places nobody, and never makes, changes or ends an employment or a placement ("Intake leaves hiring, placement and employment where they are").
+5. Nobody is received whom the Technical Team has not admitted by consensus ("A graduate not admitted by the team is not received"; Talent Development 7).
+6. Nothing about a graduate is told to a research partner unless the Management Team has agreed the partnership and a research agreement is in place; what is told comes from Talent Development's own facts ("Nothing goes to a research partner without an agreed partnership and a research agreement"; Talent Development 11).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A graduate is put to intake who has not been handed to the Technical Team as an employee | `tech.not-ready.person-not-handed-over` (existing code) | The graduate is not received (guarantee 3) | Waits for the hand-over from Talent acquisition; hiring stays within corporate procedures |
-| The graduate arrives by placement without the team's own selection, or by the team's selection without a placement, and no rule says which is needed | `tech.undecided.placement-or-own-selection` (existing code) | Open | Stops and raises the open question (entry, open question 3) |
+| The graduate's placement has been proposed and the Technical Team has not admitted the graduate by consensus | code to add: tech.not-ready.person-not-admitted-by-team | The graduate is not received (guarantee 5) | Leaves the admission to the team's consensus in Membership & hiring |
+| Feedback on a graduate is to go to a research partner and the Management Team has not agreed the partnership, or no research agreement is in place | code to add: tech.not-ready.research-partnership-not-agreed | Nothing is told (guarantee 6) | Leaves the partnership to Research partnership coordination and the Management Team's agreement |
 | A new hire is put to intake and it is in doubt whether the person is a graduate hire | `tech.undecided.graduate-hire-not-defined` | Nothing is recorded under graduate intake; New-hire onboarding is not affected | Stops and raises the open question (entry, open question 4) |
 | Intake is to be recorded as ended and no Onboarding guide is assigned or no initial assessment is scheduled | `tech.not-ready.guide-or-initial-assessment-not-arranged` | The graduate hire is not passed on as received (guarantees 1 and 2) | Assigns a guide, or schedules the assessment with the Capability assessor |
 | Intake is asked to hire, select or place a graduate, to assess the graduate, or to change anything of the employment | `tech.declined.outside-graduate-intake` | Nothing changes (guarantee 4) | Goes to hiring within corporate procedures, to Talent acquisition for a placement, or to Capability assessment |

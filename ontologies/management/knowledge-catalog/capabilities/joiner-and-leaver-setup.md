@@ -91,5 +91,5 @@ Not settled; each is an open question:
 5. "The access their role needs": whether "role" means the published role or the responsibilities the person holds in the team is not stated. The Business Support journey says "the access their responsibilities need" and records as a gap who in a manager-less team asks for or confirms a member's access.
 6. Who is told that the new employee is equipped (Talent acquisition for the hand-over at stage 9, the team's own onboarding, or both), and whether the hand-over waits for it.
 7. What happens when the new employee is not equipped by the first day, and what happens to the device and the accounts when the hire does not go ahead.
-8. Setting up company software is a stage of its own in *Equipping a new joiner* (`mgmt:capability/company-software-administration`) but that capability is not listed in stage 8 of this journey.
-9. The leaver side of this capability has no specification or contract yet.
+8. Setting up company software is a stage of its own in *Equipping a new joiner* (`mgmt:capability/company-software-administration`) but that capability is not listed in stage 8 of this journey. Shared Operations 13 puts the standard bundle in joiner and leaver setup; whether company software administration installs it is not recorded.
+9. The leaver side of this capability has only the order of steps from Shared Operations 14. Where the legal hold check sits, how its clearance reaches Workplace technology & support, and where the leaver signal comes from are not recorded (needs `mgmt-risk-compliance`).

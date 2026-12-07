@@ -6,13 +6,13 @@
 #          Decisions from review on customer data lost without a security breach),
 #          ontologies/business-support/domain-models/journey-map.md (Recovering from customer data loss
 #          without a security breach, stage 3), graph node bss:capability/business-data-ownership-assignment
-#          (description, mode and mode reason, candidate), bss:catalog/capability/data-loss-recovery-support
+#          (description, mode and mode reason, candidate), bss:catalog/capability/data-loss-recovery-support,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
 # rules: bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
 # Scope: naming an owner and a steward for a catalogued business data asset, and giving the recorded
 # ownership when Data loss recovery support establishes whose lost data is
 # (bss:journey/non-breach-customer-data-loss, stage 3).
-# Not covered, because undecided: whether customer data inside a product is a business data asset owned
-# here; what an owner and a steward are; what happens when nobody accepts accountability. See Open
+# Not covered, because undecided: what an owner and a steward are; what happens when nobody accepts accountability. See Open
 # questions in capabilities/business-data-ownership-assignment.md.
 Feature: Business data ownership assignment
 
@@ -45,3 +45,8 @@ Feature: Business data ownership assignment
     Given a business data asset belongs to a product whose Product Team keeps the product ontology
     When an owner and a steward are named for the asset
     Then the product ontology stays with its Product Team
+
+  Scenario: Customer data inside a product is recorded as the Product Team's
+    Given customer data is held inside a product
+    When its ownership is recorded
+    Then the owner recorded is the Product Team whose product holds it
