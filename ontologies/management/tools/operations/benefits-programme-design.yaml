@@ -22,8 +22,9 @@ operations:
       is carried into benefits, when a plan comes up for renewal, or when a retention review calls
       for a change.
     when_not_to_use: >-
-      Do not use it to hand over personal data about any employee: what may be given to an adviser
-      is open. Do not use it to engage or contract an adviser or a provider; buying sits in Procurement.
+      Do not use it to hand over personal data about any employee: an adviser receives aggregates
+      only (steward survey Human Resources 17). Do not use it to contract an adviser or a provider;
+      Procurement contracts and holds the contract (steward survey Human Resources 18).
     inputs:
       - fact: "What the programme is to achieve"
         from: "mgmt:role/well-being-and-safety-coordinator"
@@ -50,10 +51,9 @@ operations:
         to: "external party: benefits and wellness provider"
         personal_data: false
     preconditions: []
-    guarantees: [5]
+    guarantees: [5, 8]
     errors:
       - "mgmt.undecided.benefits-adviser-not-defined"
-      - "mgmt.undecided.workforce-facts-for-benefits-design"
       - "mgmt.undecided.benefits-obligations-by-work-location"
       - "mgmt.provider-unavailable.benefits-options-not-delivered"
     permission: "mgmt:permission/benefits-programme-design/hand-over-design-brief"
@@ -68,7 +68,7 @@ operations:
       moment: before_effect
       what_is_approved: "What goes to the benefits adviser, and that it holds no personal data."
     open: true
-    open_note: "Who the adviser is, how one is engaged and what may be given to one are open (contract open questions 4 and 5)."
+    open_note: "An adviser receives aggregates only and is engaged in advance through Procurement (steward survey Human Resources 17 and 18). Who the adviser is in kind is open (entry open question 2), and no context-map row links Organizational well-being and Procurement."
 
   - id: "mgmt:operation/benefits-programme-design/record-adviser-options"
     purpose: "Record the options the benefits adviser hands back."
@@ -166,8 +166,8 @@ operations:
       - fact: "The approved benefits programme: the benefit plans on offer"
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 6, 7]
     errors:
       - "mgmt.not-ready.benefits-programme-not-approved"
       - "mgmt.declined.benefits-programme-not-approved"
@@ -218,5 +218,6 @@ open_questions:
   - "The benefits provider is an external party on the context map, but no contract covers an external-party row (contract open question 1), so no event is defined for the hand-over or the hand-back."
   - "Whether a benefits adviser or broker is the context map's 'Benefits & wellness providers' or a further party is not recorded; the operations use that party's kind."
   - "The plans on offer pass to Payroll & benefits inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced."
-  - "Engaging the adviser and contracting providers sit in Procurement, and no context-map row links it to Organizational well-being; no operation here buys anything."
-  - "No operation hands personal data to an adviser. If the steward decides that facts about individual employees may be given, hand-over-design-brief changes and its personal-data flag with it."
+  - "Organizational well-being chooses providers; Procurement sources, contracts and holds the contract (steward survey Human Resources 18). No context-map row links Procurement to Organizational well-being, so no operation hands the choice over yet; no operation here buys anything."
+  - "No operation hands personal data to an adviser: advisers receive aggregates only (steward survey Human Resources 17)."
+  - "No error code covers a plan without a plan document or named fiduciaries, or a failed renewal (contract precondition 3 and guarantee 7)."

@@ -6,11 +6,12 @@
 #          well-being; Payroll & benefits), ontologies/management/domain-models/context-map.md
 #          (Benefits & wellness providers and Organizational well-being),
 #          ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode and
-#          provider), mgmt:catalog/contract/benefits-administration (precondition 2, guarantee 2)
+#          provider), mgmt:catalog/contract/benefits-administration (precondition 2, guarantee 2),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17, Human Resources 18)
 # rules: mgmt:catalog/policy/benefits-notices-to-a-new-employee
-# Not covered, because undecided: which plans are offered and to whom; what an adviser may be given
-# about the workforce; whether the Management Team's consensus or a budget approval is needed; how
-# Procurement and Compliance join; a programme changed or ended while employees are enrolled.
+# Not covered, because undecided: which plans are offered and to whom; whether the Management Team's
+# consensus or a budget approval is needed; how Compliance joins; a programme changed or ended while
+# employees are enrolled.
 # See Open questions in capabilities/benefits-programme-design.md.
 Feature: Benefits programme design
 
@@ -36,3 +37,25 @@ Feature: Benefits programme design
     When the design is complete
     Then no employee has been enrolled in a plan by the design
     And enrolment remains benefits administration in Payroll & benefits
+
+  Scenario: Well-being chooses the provider and Procurement contracts it
+    Given Organizational well-being has chosen a benefits provider
+    When the provider is to be engaged
+    Then Procurement sources and contracts the provider and holds the contract
+    And the provider is engaged in advance of any need
+
+  Scenario: A plan is offered only with a plan document and named fiduciaries
+    Given a benefits programme has been approved
+    And one of its plans has no plan document or no named fiduciaries
+    When the plans are to be offered
+    Then that plan is not offered
+
+  Scenario: A failed renewal extends the current plans
+    Given a benefit plan is on offer
+    When its renewal fails
+    Then the current plan is extended and stays on offer
+
+  Scenario: Benefits advisers receive aggregates only
+    Given a benefits adviser prepares options
+    When facts about the workforce are given to the adviser
+    Then they are given in aggregate only

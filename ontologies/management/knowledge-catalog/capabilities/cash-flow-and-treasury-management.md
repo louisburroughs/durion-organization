@@ -52,7 +52,7 @@ Settled by a recorded decision, a map or the candidate mode:
 Not settled; each is an open question:
 
 - A movement of cash is asked for. The graph says a role holder approves any movement of cash; Capital planning operates the bank controls under the authority Governance records (context map), but who may release a movement, and whether two authorizations are needed, is not recorded (gap in `mgmt:journey/cash-and-payment-run-cycle`, stage 4).
-- The forecast shows a shortfall. One journey escalates it to credit facility management and to risk appetite reporting (`mgmt:journey/cash-and-payment-run-cycle`, stage 6); no rule says when a shortfall is escalated or what follows.
+- The forecast shows a shortfall below the risk appetite: what follows is not stated. (A shortfall above it triggers the immediate report: Finance & Investor Relations 4, Open questions 4.)
 - The actuals are for a period that is not closed. The graph's role edge says "actuals from the closed books"; whether a forecast may use figures of an open period is not recorded.
 - The approver declines the forecast: what the planning round does meanwhile is not recorded.
 

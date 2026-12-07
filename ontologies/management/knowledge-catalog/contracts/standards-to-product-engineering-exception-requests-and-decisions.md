@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Standards row; Decisions from review, "Who proposes retiring an approved standard, and who decides an exception to one?")
   - mgmt:catalog/capability/standards-exception-and-non-conformance-handling
   - mgmt:catalog/contract/standards-exception-and-non-conformance-handling
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
 ---
 
 # Exception requests and decisions: cross-domain contract
@@ -45,7 +46,7 @@ Standards subdomain, Shared Operations domain, Management Team: it owns what an 
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The decision on the request | Exception granted or refused | no | Once Standards has decided, after the Technical Team's advice (capability contract, guarantees 1 and 2) |
+| The decision on the request | Exception granted or refused; the standard applies meanwhile, and the risk of a granted exception is entered in the enterprise risk register (Shared Operations 3) | no | Once Standards has decided, after the Technical Team's advice (capability contract, guarantees 1 and 2) |
 
 ## Required
 
@@ -78,7 +79,8 @@ Who in the team makes the request is a parked role question (Management domain m
 | The Technical Team's advice is not in | `mgmt.not-ready.exception-advice-not-received` | Waits for the decision |
 | The standard named is not an approved, published standard | `mgmt.not-found.standard-not-published` | Checks which standard is meant; an unpublished standard does not bind it |
 | The exception is refused | `mgmt.declined.exception-refused` | Meets the approved standard |
-| The standard embeds a security policy or a legal obligation | `mgmt.undecided.exception-to-policy-or-obligation-route` | Waits; the open question is raised |
+| The shortfall is against a Business Support security policy | mgmt.not-permitted.security-policy-exception-outside-standards (new, to be defined in errors.md) | Asks Business Support's Security policy & risk for an exception (Shared Operations 3) |
+| The shortfall is against a legal obligation | mgmt.not-permitted.legal-obligation-not-excepted (new, to be defined in errors.md) | Meets the obligation; it cannot be excepted (Shared Operations 3) |
 
 ## Links
 

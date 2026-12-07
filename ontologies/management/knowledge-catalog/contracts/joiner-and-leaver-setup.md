@@ -35,7 +35,7 @@ Promises that, on the signal that a selected person has been taken on, the new e
 | The approval of payroll, finance or billing access | That access to the payroll, finance or billing system is approved; no other access needs a per-joiner approval (Shared Operations 13) | Identity & access management (Business Support Team), where it is granted | yes; held in Identity & access management | only for payroll, finance or billing access |
 | That a missing licence is bought | That the licence the standard bundle needs has been bought | Corporate purchasing (Procurement, same domain) (Shared Operations 13) | no | when a licence is missing |
 | The leaver signal | That a person is leaving | Open: no context-map row carries it (entry, open question 7) | yes | for a departure |
-| That the legal hold check has cleared | That no legal hold stops accounts being closed, licences released or the device wiped (Shared Operations 14) | Open: where the legal hold check sits is for `mgmt-risk-compliance`; no context-map row carries it | no | for a departure, before closing, releasing or wiping |
+| That the legal hold check has cleared | That no legal hold stops accounts being closed, licences released or the device wiped (Shared Operations 14) | Records management & retention (Business Support Team; `bss:capability/legal-hold-handling`, as in the equipment disposal contract). Open: no context-map row carries it | no | for a departure, before closing, releasing or wiping |
 
 ## Outputs
 
@@ -107,4 +107,4 @@ Stage 9 uses New-hire intake again for the hand-over to the team; no edge back t
 3. The hand-overs across a domain or team boundary (see Links). Next step: write the cross-domain contract for the access hand-over between Workplace technology & support and Identity & access management, once its context-map row (being added with the decision of 4 December 2026) is in both teams' maps. The joiner signal and the security and access policies still have no context-map row.
 4. Who is told that the new employee is equipped, and whether the hand-over to the team waits for it (entry, open question 6).
 5. How "personal data stays inside this domain" (Human Resources) fits a joiner signal that names a person to Shared Operations and, from there, to Business Support. Runs into the parked point in the Management domain map, open question 8, second item.
-6. The leaver side (Shared Operations 14): where the legal hold check sits and how its clearance reaches here, where the leaver signal comes from, and the cross-domain contract for revoking access. Needs `mgmt-risk-compliance` and `bss-data-management-security`.
+6. The leaver side (Shared Operations 14): how the legal hold clearance reaches here from Records management & retention, where the leaver signal comes from, and the cross-domain contract for revoking access. Needs `bss-data-management-security` and `mgmt-human-resources` (the leaver signal).

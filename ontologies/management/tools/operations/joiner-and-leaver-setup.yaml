@@ -180,10 +180,10 @@ operations:
         required: always
         note: "Open: no context-map row carries it (contract open question 6)."
       - fact: "That the legal hold check has cleared"
-        from: "open"
+        from: "bss:capability/legal-hold-handling"
         personal_data: false
         required: conditional
-        note: "Before anything is closed, released or wiped (Shared Operations 14). Where the check sits is for mgmt-risk-compliance."
+        note: "Before anything is closed, released or wiped (Shared Operations 14). No context-map row carries it."
     outputs:
       - fact: "The request to revoke a leaver's access"
         to: "bss:subdomain/identity-access-management"

@@ -84,8 +84,11 @@ operations:
       - fact: "Financial records"
         to: "mgmt:subdomain/tax-statutory-filings"
         personal_data: false
+      - fact: "The board-approved financial statements"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 6]
     errors:
       - "mgmt.not-found.financial-statements-not-prepared"
       - "mgmt.not-ready.period-not-closed"
@@ -101,7 +104,7 @@ operations:
       moment: before_effect
       what_is_approved: "That these statements, drawn from the closed books, are the company's financial statements for the period."
     open: true
-    open_note: "Whether anyone beyond the accountable role holder approves is open (contract open question 4)."
+    open_note: "Whether anyone beyond the accountable role holder approves is open (contract open question 4). Board-approved statements go to Tax & statutory filings (Finance & Investor Relations 12); how the board's approval reaches this operation is not recorded."
 
   - id: "mgmt:operation/financial-statement-preparation/decline-financial-statements"
     purpose: "Decline drafted statements."

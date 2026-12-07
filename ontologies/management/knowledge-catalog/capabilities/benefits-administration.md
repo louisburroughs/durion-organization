@@ -10,6 +10,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
 ---
 
 # Benefits administration
@@ -43,7 +44,13 @@ In this journey: the new employee is enrolled, with the benefits provider, in th
 
 ## Exceptions
 
-None is settled by a recorded decision; each is an open question.
+Settled by a recorded decision (steward survey Human Resources 18):
+
+- A plan is administered only if it is offered, and a plan is offered only with a plan document and named fiduciaries.
+- A renewal that fails extends the current plans: enrolments in them continue.
+- Providers are chosen in Organizational well-being, contracted by Procurement, which holds the contract, and engaged in advance.
+
+Not settled; each is an open question:
 
 - No benefit plan is on offer yet: none is recorded in this repository.
 - The new employee makes no choice, or chooses no plan.
@@ -80,5 +87,5 @@ No catalog policy or invariant covers benefits yet. Recorded statements this cap
 3. Outside evidence is missing: which benefits or contributions an employer must provide or offer, and what an employer must tell a new employee about them, in the US and then in Canada. The points are listed as evidence needed in the run notes.
 4. How "personal data stays inside this domain" fits enrolment data passing to an outside benefits provider, and which privacy and vendor security requirements cover the provider (Privacy & data protection and vendor security sit in Business Support). Needs agreement from `bss-data-management-security`. Runs into the parked point in the Management domain map, open question 8.
 5. Whether the enrolment must be complete before the new employee is handed to the team (journey outcome: "on payroll and benefits"), given that an employee may have time to choose.
-6. The same benefits providers connect to three subdomains (Organizational well-being, Talent retention, Payroll & benefits); which of them holds the provider relationship for enrolment problems is a role question. Procurement manages the vendor.
+6. The same benefits providers connect to three subdomains (Organizational well-being, Talent retention, Payroll & benefits); which of them holds the provider relationship for enrolment problems is a role question. Organizational well-being chooses the provider and Procurement holds the contract (steward survey Human Resources 18).
 7. No state model is written: the states of an enrolment are not recorded.

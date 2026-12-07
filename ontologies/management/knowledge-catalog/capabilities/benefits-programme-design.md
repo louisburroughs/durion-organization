@@ -12,6 +12,8 @@ sources:
   - mgmt:catalog/capability/benefits-administration
   - mgmt:catalog/policy/benefits-notices-to-a-new-employee
   - mgmt:rag/research-note-employee-records-and-benefits
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
 ---
 
 # Benefits programme design
@@ -48,7 +50,15 @@ A benefits programme is chosen and approved, and its plans are the benefit plans
 
 ## Exceptions
 
-None of these is settled by a recorded decision; each is an open question.
+Settled by recorded decisions:
+
+- Organizational well-being chooses the benefits providers; Procurement sources and contracts them and holds the contract (steward survey Human Resources 18).
+- Providers are engaged in advance, not when a need arises (steward survey Human Resources 18).
+- A plan is offered only once it has a plan document and named fiduciaries (steward survey Human Resources 18).
+- A renewal that fails extends the current plans; employees are not left without them (steward survey Human Resources 18).
+- Benefits advisers receive aggregates only (steward survey Human Resources 17).
+
+Not settled; each is an open question:
 
 - The benefits adviser does not deliver options, or is late.
 - The approver declines the proposed programme.
@@ -91,10 +101,10 @@ Still missing: state and provincial benefit mandates, and the rules for designin
 
 1. Which benefit plans Durion has or intends is not recorded, and neither is who is eligible for them.
 2. Who the third-party provider is in kind. The graph's reason names "a benefits broker or adviser"; the context map has one external party, "Benefits & wellness providers", connected to Organizational well-being, Talent retention and Payroll & benefits. Whether an adviser is that party or a further one is not recorded.
-3. What may be given to an adviser or a provider for design. Plan options usually rest on facts about the workforce; "personal data stays inside this domain" is recorded, and Organizational well-being sends aggregates only to Enterprise risk. Whether design uses aggregates only, and which privacy and vendor security requirements cover the adviser (they sit in Business Support), is not recorded. Needs agreement from `bss-data-management-security`. Runs into the parked point in the Management domain map, open question 8.
+3. Partly closed (steward survey Human Resources 17): benefits advisers receive aggregates only. Which privacy and vendor security requirements cover the adviser (they sit in Business Support), is not recorded. Needs agreement from `bss-data-management-security`. Runs into the parked point in the Management domain map, open question 8.
 4. Where the choice is agreed. The graph has a role holder choose and approve; the journey this entry was written for has the Management Team agree the people strategy and plan first (stage 5). Whether a benefits programme, which commits the corporation's money, also needs the Management Team's consensus decision or a larger-item approval is not recorded.
 5. How the cost of a programme is set against a budget, and whose: no source says. Needs agreement from `mgmt-finance-investor-relations` and `mgmt-team-management` before anything is proposed.
-6. How Procurement joins: `mgmt:journey/benefits-programme-renewal` uses vendor sourcing and selection and contracting, and no context-map row links Organizational well-being and Procurement.
+6. Partly closed (steward survey Human Resources 18): Organizational well-being chooses providers and Procurement sources, contracts and holds the contract. No context-map row links Organizational well-being and Procurement yet.
 7. How Compliance's benefits obligations reach the design: the context-map row from Compliance to Organizational well-being carries health and safety obligations only.
 8. Whether the same programme is offered to every employee in every team, and what differs by US state, by Canadian province or by country. The US states where people work are not listed.
 9. How the people strategy is carried into the programme (journey stage 6): no source says what it can change.

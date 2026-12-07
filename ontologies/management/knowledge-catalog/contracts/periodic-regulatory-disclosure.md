@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
 ---
 
 # Periodic regulatory disclosure: capability contract
@@ -43,8 +44,9 @@ Promises the corporation that a periodic disclosure prepared by the outside secu
 | --- | --- | --- | --- |
 | The instruction to prepare a disclosure | What is to be disclosed and the information for it | Outside securities service (third-party expert service) | Open (entry, open question 5) |
 | The prepared disclosure, for approval | The disclosure as handed back | Investor relations officer | Open |
-| The periodic disclosure submitted | The approved disclosure (context map: "Periodic disclosures") | Securities regulators (external party, through an anti-corruption layer). Open: who submits (entry, open question 2) | Open |
+| The periodic disclosure submitted | The approved disclosure (context map: "Periodic disclosures") | Securities regulators (external party, through an anti-corruption layer), submitted by Existing investor relations (Finance & Investor Relations 14) | Open |
 | That the prepared disclosure does not stand | That it was declined | Existing investor relations | no |
+| A regulator inquiry | Any inquiry from the regulator about a disclosure, passed on unanswered (Finance & Investor Relations 14) | Compliance (Risk & Compliance) | Open |
 
 ## Preconditions
 
@@ -62,6 +64,7 @@ Promises the corporation that a periodic disclosure prepared by the outside secu
 5. A declined disclosure does not stand and nothing is submitted ("A declined disclosure does not stand").
 6. Nothing here states what the law requires of a periodic disclosure: the judgement is the outside service's, and no duty is assumed where none is recorded (entry, Exceptions and open question 1; no scenario).
 7. Preparing and submitting a disclosure changes neither the books nor the investor record (no scenario; mirrors investor reporting contract, guarantee 5).
+8. Existing investor relations submits the disclosure itself, after outside counsel prepares it and the compliance gate clears it; it answers no regulator inquiry, which Compliance takes over ("A regulator inquiry about a disclosure goes to Compliance"; Finance & Investor Relations 14).
 
 ## Error behaviour
 
@@ -77,9 +80,8 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The accountable role holder declines the disclosure | `mgmt.declined.periodic-disclosure-not-approved` (*new*) | The prepared disclosure does not stand (guarantee 5) | Instructs the outside service again |
 | A disclosure is asked about, approved, declined or submitted and none exists for the date | `mgmt.not-found.periodic-disclosure-not-found` (*new*) | Nothing is returned or changed | Starts with the instruction |
 | A disclosure is to be submitted and has not passed the disclosure gate | `mgmt.not-ready.communication-not-cleared-at-disclosure-gate` | Nothing is submitted (guarantee 3) | Takes it through the disclosure gate |
-| It must be settled whether this capability, Compliance's regulatory filings or the outside service submits, or answers the regulator | `mgmt.undecided.periodic-disclosure-submission-route` (*new*) | Nothing is submitted twice or by an unrecorded route | Stops and raises the open question (entry, open question 2) |
 | A signature for the company is needed and nothing records who signs | `mgmt.undecided.periodic-disclosure-signatory` (*new*) | Nothing is signed or submitted on an assumed authority | Stops and raises the open question (entry, open question 4) |
-| The regulator questions or does not accept the disclosure | `mgmt.undecided.regulator-response-to-periodic-disclosure` (*new*) | Open | Stops and raises the open question (entry, open question 8) |
+| The regulator questions or does not accept the disclosure | Code to be added (see the knock-on notes for this domain) | Nothing is answered here (guarantee 8) | Passes the inquiry to Compliance, which takes it over |
 | The figures are for a period that is not closed | `mgmt.undecided.open-period-figures-in-periodic-disclosure` (*new*) | Open: no rule says whether they may be disclosed | Stops and raises the open question (entry, open question 6) |
 | The disclosure depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question |
 
@@ -114,7 +116,7 @@ Edges to other capabilities of the journey *Reporting to investors and sharehold
 ## Open questions
 
 1. Precondition 1 has no content: no source states that any periodic disclosure is due (entry, open question 1). `mgmt.undecided.periodic-disclosure-requirements` marks it.
-2. Who submits and who answers the regulator (entry, open question 2).
+2. Settled: Existing investor relations submits, after outside counsel prepares and the compliance gate clears; Compliance answers the regulator (Finance & Investor Relations 14). Which disclosures are due stays parked as policy content (survey, Parked).
 3. How the outside securities service is engaged (entry, open question 3).
 4. Who signs, and whether anyone beyond the accountable role holder approves (entry, open question 4). No operation records a signature.
 5. The personal-data cells marked Open follow from entry open question 5.

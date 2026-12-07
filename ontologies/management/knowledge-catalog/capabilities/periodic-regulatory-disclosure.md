@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/offering-filings
   - mgmt:catalog/contract/investor-reporting
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; candidate roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
 ---
 
 # Periodic regulatory disclosure
@@ -91,11 +92,11 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. Whether any periodic disclosure to a securities regulator is due from Durion Software Solutions, which, to which regulator (US federal, the states involved, later a Canadian province) and when. No obligation is published and no source is in the RAG. Until it is answered, every operation that needs it stops.
-2. How the work divides with Compliance's regulatory filings and inspections (which submits routine filings and keeps the history of dealings with regulators) and whether the outside service submits on Durion's behalf.
+2. **Settled (Finance & Investor Relations 14, 7 December 2026):** Existing investor relations submits periodic disclosures, after outside counsel prepares them and the compliance gate clears them; the outside service does not submit.
 3. How the outside securities service is engaged: no context-map row links External legal counsel, or any other outside expert, to Existing investor relations.
 4. Who signs a disclosure for the company, and whether anyone beyond the accountable role holder approves (the graph: "may have to sign by law (jurisdiction to check)").
 5. What a disclosure holds about investors, directors and officers, and so what personal data it carries.
 6. Whether the financial content is the approved financial statements or other financial information, and whether figures for a period that is not closed may be disclosed.
 7. How a disclosure reaches the disclosure gate and what the gate tests (open in the gate's own entries).
-8. What follows when a regulator questions, or does not accept, a disclosure, and whether that is then a government inquiry led from Compliance.
+8. **Settled (Finance & Investor Relations 14):** Compliance takes over any regulator inquiry about a disclosure.
 9. Whether an event between reporting dates can require a disclosure (the capability is named "periodic"; nothing covers the other case).

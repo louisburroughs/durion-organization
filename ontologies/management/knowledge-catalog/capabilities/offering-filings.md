@@ -11,6 +11,8 @@ sources:
   - ontologies/management/knowledge-catalog/glossary.md (Investor record, Prospective investor)
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
 ---
 
 # Offering filings
@@ -89,10 +91,10 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **How an offering filing is divided between this capability and Compliance's Regulatory filings and inspections.** The context map connects securities regulators to New investor relations for offering filings and to Compliance for regulators and government agencies in general; the journey uses both capabilities in stage 6. Which one submits, and which one answers the regulator afterwards, is not recorded. See the run notes, conflicts.
+1. **Settled (Finance & Investor Relations 14, 7 December 2026):** New investor relations submits offering filings after outside counsel prepares them and the compliance gate clears them; every outward raise document passes the gate; Compliance takes over any regulator inquiry. Stage 6 drops Regulatory filings and inspections unless another notice falls due (a graph change, listed in the knock-on notes).
 2. Which filings an offering needs, with which regulators, and by when. No source in the RAG; the states where investors are located are not listed.
 3. How the outside legal service is engaged and instructed: the context map links External legal counsel to Governance, Compliance and Disputes & claims only.
-4. When an investor counts as committed (an agreed term sheet, signed financing documents, capital received). The handover rests on it; the journey places the handover at stage 8, after the capital is received.
+4. **Settled (Finance & Investor Relations 15):** an investor is committed once the financing documents are signed; the handover follows the receipt of the capital (stage 8 after 7); filing timing follows the law, not the receipt; if capital falls short the investor stays with New investor relations.
 5. What is handed over, and what the investor record holds.
 6. Whether a filing names persons, and which safeguards then apply.
 7. Whether anyone beyond the accountable role holder approves a filing (the board, the CEO, a person on the signing list), and who signs it for the company.

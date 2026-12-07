@@ -72,7 +72,7 @@ operations:
         required: conditional
         note: "From the workforce, by anonymous survey (steward survey Human Resources 17). Open: what is asked, of whom and how often."
       - fact: "Patterns from coaching"
-        from: "bss:subdomain/conflict-coaching-advice"
+        from: "bss:subdomain/team-individual-coaching"
         personal_data: false
         required: conditional
         note: "Only after a privacy check (steward survey Human Resources 17). No context-map row names it."
@@ -96,7 +96,7 @@ operations:
         to: "mgmt:subdomain/organizational-well-being"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6, 7]
     errors:
       - "mgmt.undecided.engagement-measurement-method"
       - "mgmt.undecided.engagement-privacy-limits-not-set"
@@ -114,7 +114,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, the results: that what is recorded is what was gathered, within the set privacy limits."
     open: true
-    open_note: "Whether what is held is tied to a person is open, so the output is flagged as personal data until it is decided (contract Outputs, first row; entry open question 1)."
+    open_note: "Answers come from anonymous surveys (steward survey Human Resources 17). The output stays flagged as personal data because exit feedback and coaching patterns are aggregates whose level is not set (entry open question 4); what the survey asks is open (entry open question 1)."
 
   - id: "mgmt:operation/engagement-measurement/hand-over-engagement-signals"
     purpose: "Share the engagement signals gathered with Talent retention."
@@ -124,8 +124,8 @@ operations:
       informed by them.
     when_not_to_use: >-
       Never use it to pass anything outside Human Resources, or to tell a team about its own
-      members. Until it is decided what Talent retention may receive, it shares aggregates only,
-      and no aggregate for a group so small that it could show one person.
+      members. It shares aggregates only (steward survey Human Resources 17), and no aggregate
+      for a group so small that it could show one person.
     inputs:
       - fact: "Engagement signals"
         from: "mgmt:subdomain/organizational-well-being"
@@ -136,11 +136,10 @@ operations:
         to: "mgmt:subdomain/talent-retention"
         personal_data: false
     preconditions: [2]
-    guarantees: [1, 4]
+    guarantees: [1, 4, 6]
     errors:
       - "mgmt.not-found.engagement-signals-not-gathered"
       - "mgmt.undecided.engagement-signal-aggregation-level"
-      - "mgmt.undecided.engagement-signals-shared-within-human-resources"
       - "mgmt.undecided.engagement-signals-to-a-team"
     permission: "mgmt:permission/engagement-measurement/hand-over-engagement-signals"
     callers:
@@ -154,7 +153,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was shared was aggregate and pointed to no one person."
     open: true
-    open_note: "Whether Talent retention may receive anything that is not aggregate, and the level of aggregation, are open (entry open questions 4 and 5)."
+    open_note: "Talent retention receives aggregates only (steward survey Human Resources 17); the level of aggregation is open (entry open question 4)."
 
   - id: "mgmt:operation/engagement-measurement/read-engagement-signals"
     purpose: "Read engagement signals in aggregate, for work inside Human Resources that uses them."

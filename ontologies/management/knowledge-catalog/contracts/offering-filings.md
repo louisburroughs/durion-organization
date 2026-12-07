@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
 ---
 
 # Offering filings: capability contract
@@ -34,7 +36,8 @@ Promises the corporation that an offering filing prepared by the outside legal s
 | The prepared filing | What the outside legal service hands back | Outside legal service (third-party expert service). Open: how it is engaged (entry, open question 3) | Open (entry, open question 6) | always |
 | The approval or the decline of the filing | The accountable role holder's decision | Investor relations officer | no | always, before a filing is submitted |
 | That the filing is cleared for release | That it has passed the disclosure gate | Governance and Compliance (context map, section 3) | no | always, before a filing is submitted |
-| That an investor has committed | Open: what makes an investor committed (entry, open question 4) | New investor relations | yes | before a handover |
+| That an investor has committed | The financing documents are signed (Finance & Investor Relations 15) | New investor relations (term sheet negotiation) | yes | before a handover |
+| That the investor's capital has been received | The receipt of the capital in full (Finance & Investor Relations 15) | Capital planning (treasury controls administration; same domain) | no | before a handover |
 
 ## Outputs
 
@@ -42,7 +45,8 @@ Promises the corporation that an offering filing prepared by the outside legal s
 | --- | --- | --- | --- |
 | The instruction to prepare a filing | What is to be filed and the information for it | Outside legal service (third-party expert service) | Open (entry, open question 6) |
 | The prepared filing, for approval | The filing as handed back | Investor relations officer | Open |
-| The offering filing submitted | The approved filing | Securities regulators (external party, through an anti-corruption layer; context map: "Offering filings"). Open: whether Compliance's capability submits (entry, open question 1) | Open |
+| The offering filing submitted | The approved filing, submitted here (Finance & Investor Relations 14) | Securities regulators (external party, through an anti-corruption layer; context map: "Offering filings") | Open |
+| A regulator inquiry | Any inquiry from the regulator about a filing, passed on unanswered (Finance & Investor Relations 14) | Compliance (Risk & Compliance) | Open |
 | The investor handover | A committed investor and the investor record (context map: "Investor handover once committed") | Existing investor relations (same domain) | yes |
 
 ## Preconditions
@@ -51,7 +55,8 @@ Promises the corporation that an offering filing prepared by the outside legal s
 2. For instructing the outside legal service: the securities and offering rules that apply are known from Compliance (context map, Compliance to New investor relations). Open: nothing records them.
 3. For submitting: the outside legal service has handed back a prepared filing and the accountable role holder has approved it ("An offering filing is submitted once the accountable role holder has approved it", Givens).
 4. For submitting: the filing has passed the disclosure gate (disclosure gate policy, points 2 and 3).
-5. For a handover: the investor has committed ("A committed investor is handed over to existing investor relations", Given).
+5. For a handover: the investor has committed by signing the financing documents, and the investor's capital has been received ("An investor is handed over only after the capital is received"; Finance & Investor Relations 15).
+6. For instructing the outside legal service and for submitting: the outside counsel has prepared the filing and the compliance gate has cleared it (Finance & Investor Relations 14).
 
 ## Guarantees
 
@@ -61,6 +66,8 @@ Promises the corporation that an offering filing prepared by the outside legal s
 4. A committed investor is handed over to Existing investor relations with the investor record, which continues from first contact ("A committed investor is handed over to existing investor relations").
 5. A prospective investor who has not committed is not handed over ("An investor who has not committed is not handed over").
 6. Nothing here states what the law requires of an offering: the legal judgement is the outside legal service's, and the rules are Compliance's (entry, Rules it depends on; no scenario).
+7. New investor relations submits the offering filing itself, after outside counsel prepares it and the compliance gate clears it; it answers no regulator inquiry, which Compliance takes over ("A regulator inquiry goes to Compliance"; Finance & Investor Relations 14).
+8. An investor counts as committed once the financing documents are signed; the investor is handed to Existing investor relations only after the capital is received, and stays with New investor relations if capital falls short. The filing's timing follows the law, not the receipt (Finance & Investor Relations 15).
 
 ## Error behaviour
 
@@ -75,10 +82,9 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The accountable role holder declines the filing | `mgmt.declined.offering-filing-not-approved` (*new*) | The prepared filing does not stand | Instructs the outside legal service again |
 | A filing is asked for and none exists for the offering | `mgmt.not-found.offering-filing-not-found` (*new*) | Nothing is returned as a filing | Starts with the instruction |
 | A filing is to be submitted and has not passed the disclosure gate | `mgmt.not-ready.communication-not-cleared-at-disclosure-gate` | Nothing is submitted | Takes it through the disclosure gate |
-| It must be settled whether this capability or Compliance's regulatory filings submits, or answers the regulator | `mgmt.undecided.offering-filing-submission-route` (*new*) | Nothing is submitted twice or by an unrecorded route | Stops and raises the open question (entry, open question 1) |
-| The regulator questions or does not accept the filing | `mgmt.undecided.regulator-response-to-offering-filing` (*new*) | Open | Stops and raises the open question |
-| An investor is to be handed over and has not committed | `mgmt.not-ready.investor-not-committed` (*new*) | The prospective investor stays with New investor relations (guarantee 5) | Waits for the commitment |
-| It must be settled when an investor counts as committed | `mgmt.undecided.investor-commitment-not-defined` (*new*) | Nobody is handed over on an assumption | Stops and raises the open question (entry, open question 4) |
+| The regulator questions or does not accept the filing | Code to be added (see the knock-on notes for this domain) | Nothing is answered here (guarantee 7) | Passes the inquiry to Compliance, which takes it over |
+| An investor is to be handed over and has not signed the financing documents | `mgmt.not-ready.investor-not-committed` | The prospective investor stays with New investor relations (guarantee 5) | Waits for the signing |
+| An investor is to be handed over and the capital has not been received, or has fallen short | `mgmt.undecided.capital-receipt-not-matched` | The investor stays with New investor relations (guarantee 8) | Waits for the receipt; follows up the shortfall |
 
 ## Rules enforced
 
@@ -93,9 +99,11 @@ Edges to other capabilities of the journey *Raising capital from new investors* 
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Offering filings | parallel_with | Regulatory filings and inspections (`mgmt:capability/regulatory-filings-and-inspections`) | Both are in stage 6; no source says which waits for the other or how they divide the filing |
+| Offering filings | parallel_with | Regulatory filings and inspections (`mgmt:capability/regulatory-filings-and-inspections`) | Both are in stage 6. *Proposed after Finance & Investor Relations 14* (the graph is not changed here): this edge goes, and stage 6 drops Regulatory filings and inspections unless another notice falls due |
+| Offering filings | requires | Outbound disclosure compliance check (`mgmt:capability/outbound-disclosure-compliance-check`) | *Proposed after Finance & Investor Relations 14*: the gate clears the filing before it is submitted (precondition 6) |
 | Offering filings | precedes | Treasury controls administration (`mgmt:capability/treasury-controls-administration`) | Order only: stage 6 before stage 7 |
-| Offering filings | precedes | Investor reporting (`mgmt:capability/investor-reporting`) | Order only: stage 6 before stage 8. The investor handover reaches Existing investor relations, but the journey places it after the capital is received |
+| Offering filings | requires | Treasury controls administration (`mgmt:capability/treasury-controls-administration`) | *Proposed after Finance & Investor Relations 15*: the handover (stage 8) requires the capital received (stage 7) |
+| Offering filings | precedes | Investor reporting (`mgmt:capability/investor-reporting`) | Order only: stage 6 before stage 8. The handover follows the receipt of the capital (Finance & Investor Relations 15) |
 
 The edge from Term sheet negotiation (`precedes`) is in that capability's contract. No edge is reported to Financial statement preparation: the Financial controller supplies "financial information", and no source says it is the statements.
 
@@ -109,9 +117,9 @@ The edge from Term sheet negotiation (`precedes`) is in that capability's contra
 
 ## Open questions
 
-1. How the filing is divided with Compliance's regulatory filings (entry, open question 1).
+1. Settled: New investor relations submits; Compliance takes over any regulator inquiry (Finance & Investor Relations 14).
 2. Precondition 2 has no content: no source states the securities and offering rules (entry, open question 2).
-3. How the outside legal service is engaged (entry, open question 3).
-4. When an investor counts as committed, and whether the handover belongs to stage 6 or stage 8 (entry, open question 4).
+3. How the outside legal service is engaged (entry, open question 3); for disputes and inquiries, outside counsel is instructed by Disputes & claims through Procurement (Risk & Compliance 14), and whether the same route serves an offering is not recorded.
+4. Settled: committed on signing; handover after receipt, in stage 8 (Finance & Investor Relations 15). What follows a shortfall that is never made good is not recorded.
 5. Who approves and signs beyond the accountable role holder (entry, open question 7).
 6. The personal-data cells marked Open follow from entry open question 6.

@@ -9,9 +9,9 @@
 #          ontologies/management/domain-models/journey-map.md (Raising capital from new investors, stage 6),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode, provider and role contributions)
 # rules: mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-# Not covered, because undecided: which filings an offering needs and by when; how the filing is divided
-# with Compliance's regulatory filings; how the outside legal service is engaged; when an investor counts
-# as committed; a regulator's question or rejection; who signs. See Open questions in
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14, 15)
+# Not covered, because undecided: which filings an offering needs and by when; how the outside legal
+# service is engaged; a shortfall never made good; who signs. See Open questions in
 # capabilities/offering-filings.md.
 Feature: Offering filings
 
@@ -33,7 +33,8 @@ Feature: Offering filings
     Then the financial information in it is what the Financial controller supplied
 
   Scenario: A committed investor is handed over to existing investor relations
-    Given an investor has committed
+    Given an investor has committed by signing the financing documents
+    And the investor's capital has been received
     When the investor is handed over
     Then the investor is with Existing investor relations
     And the investor record continues from first contact
@@ -42,3 +43,23 @@ Feature: Offering filings
     Given a prospective investor has not committed
     When investors are handed over to Existing investor relations
     Then that prospective investor stays with New investor relations
+
+  Scenario: An investor is handed over only after the capital is received
+    Given an investor has signed the financing documents
+    And the investor's capital has not arrived, or has fallen short
+    When investors are handed over to Existing investor relations
+    Then that investor stays with New investor relations
+
+  Scenario: The filing is submitted here after outside counsel prepares it and the gate clears it
+    Given outside counsel has prepared an offering filing
+    And the compliance gate has cleared it
+    And the Investor relations officer has approved it
+    When it is submitted
+    Then New investor relations submits it to the securities regulators
+    And its timing follows the law, not the receipt of the capital
+
+  Scenario: A regulator inquiry goes to Compliance
+    Given a securities regulator questions an offering filing
+    When the inquiry reaches New investor relations
+    Then it is not answered here
+    And Compliance takes it over
