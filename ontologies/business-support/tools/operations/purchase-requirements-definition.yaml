@@ -34,8 +34,9 @@ operations:
       Do not use it when the team has not asked. It never sends a request to a vendor, chooses
       a vendor, places an order or pays, and never sets, changes or waives a security
       requirement. The drafts bind nobody: the team may change or set them aside. Where the
-      need is a technical component, or the asker is not a Product Team, stop and raise the
-      question. It does not compare quotes or set out sourcing options.
+      need is a technical component, point the team to a service request to the Technical
+      Team and take no build-or-buy decision. Where the asker is not a Product Team, stop and
+      raise the question. It does not compare quotes or set out sourcing options.
     inputs:
       - fact: "Request for help: that a team asks for help defining its purchase requirements"
         from: "pt:subdomain/purchasing-outside-services"
@@ -64,17 +65,19 @@ operations:
       - fact: "Draft request to vendors: a request the team can send to the vendors it chooses"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
+      - fact: "Pointer to the Technical Team: where the need is a technical component, a service request for its build-or-buy evaluation and vendor and licence assessment"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
       - fact: "Record of the help (open: whether, where and for how long it is recorded is not decided)"
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "bss.not-ready.purchase-need-not-stated"
       - "bss.declined.vendor-request-stays-with-team"
       - "bss.undecided.request-without-vendor-security-requirements"
       - "bss.undecided.requirements-definition-at-contract-drafting"
-      - "bss.undecided.build-or-buy-routing-of-buying-request"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/purchase-requirements-definition/issue-purchase-requirements-drafts"
     callers:
@@ -88,7 +91,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the draft requirements and the draft request handed to the team were sound; never the team's requirements, request, choice of vendor or purchase."
     open: true
-    open_note: "Contract open questions 1, 3, 4 and 5: whether the capability is used at the drafting of a contract at all, which teams may ask, a request drafted when no vendor security requirements are published, and a need that is a technical component."
+    open_note: "Contract open questions 1, 3 and 4: whether the capability is used at the drafting of a contract at all, which teams may ask, and a request drafted when no vendor security requirements are published. A technical component is settled (Procurement Advisory 4)."
 
   - id: "bss:operation/purchase-requirements-definition/hand-over-vendor-contract-facts"
     purpose: "Make known to Contract support what the purchase requirements establish, for the drafting of a vendor contract."

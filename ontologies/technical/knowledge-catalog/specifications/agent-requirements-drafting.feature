@@ -40,3 +40,17 @@ Feature: Agent requirements drafting
     When the draft is made available
     Then it sets no team's autonomy level and judges no team's agent
     And each Product Team owns and oversees its own agent
+
+  Scenario: A confirmed draft is handed on through AI agent standards proposal, not submitted from here
+    Given the Agent tooling engineer has confirmed a draft of the AI agent requirements
+    When the draft is to go forward for approval
+    Then AI agent standards proposal hands the finished draft to Technical standards
+    And Technical standards submits it to Standards
+    And nothing is submitted to Standards from Agent requirements drafting
+
+  Scenario: A draft is not used as evaluation criteria
+    Given the Agent tooling engineer has confirmed a draft of the AI agent requirements
+    And Standards has not approved them
+    When a Product Team runs agent evaluation tooling on its agent
+    Then the draft is not offered as criteria to evaluate against
+    And the criteria come from the Product Team's own catalog and approved standards

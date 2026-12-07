@@ -20,11 +20,17 @@ sources:
   - tech:catalog/contract/member-transfer-handover
   - tech:catalog/contract/mentor-capacity-monitoring
   - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6)
 ---
 
 # Advancement and transfer reporting
 
 Reports advancement and transfer outcomes to the Management Team, including members who are ready but have remained unselected for a long time, so the team is seen to be neither second-class nor a holding area. It reports; it decides no advancement, no transfer and no pay, and it requires no team to select anybody.
+
+Decided 7 December 2026 (Technical steward survey): a report names members only where employment changes, that is for an advancement or a transfer, and gives counts otherwise (Talent Development 5); it also carries a persistent mentor shortfall that Mentor capacity monitoring states (Talent Development 6).
 
 ## Where it sits
 
@@ -39,7 +45,7 @@ Candidates from the graph; none is agreed.
 - **Accountable:** Talent pathway steward (`tech:role/talent-pathway-steward`), who approves each report (graph mode reason).
 - **Contributing:** none in the graph.
 - **On the receiving side:** Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`); in `tech:journey/advancement-and-transfer-reporting`, stage 3, also the Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`).
-- **In `tech:journey/mentor-capacity`, stage 5,** "Report of a persistent shortfall to the Management Team": the Talent pathway steward and the Consensus facilitator (`tech:role/consensus-facilitator`). The stage also uses Escalation to management (`tech:capability/escalation-to-management`, Team Management).
+- **In `tech:journey/mentor-capacity`, stage 5,** "Report of a persistent shortfall to the Management Team": the Talent pathway steward and the Consensus facilitator (`tech:role/consensus-facilitator`). The stage also uses Escalation to management (`tech:capability/escalation-to-management`, Team Management); decided that escalation follows only a failed consensus, not a persistent shortfall as such (Talent Development 6).
 
 ## How it is done
 

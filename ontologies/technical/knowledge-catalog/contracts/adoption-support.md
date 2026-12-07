@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 6)
 ---
 
 # Adoption support: capability contract
@@ -34,6 +35,7 @@ Promises a Product Team that wants a recommended or packaged item that it can se
 | The team's request | That a team asks to see the item or for help adopting it | Product engineering, a Product Team (context-map row "packaged reusable assets"). An input fact, not a request to approve | no | always |
 | The team's decision to adopt | That the team has decided, by its own consensus, to adopt the item | The Product Team (`tech:journey/innovation-adoption-by-a-team`, stage 2) | no | for help during implementation |
 | Demonstrations drawn from the original experiments | What the experiments showed, for a demonstration | Technology researcher (`tech:role/technology-researcher`), contributing role in the graph | no | when the item came from an experiment |
+| The honesty confirmation | That the demonstration honestly shows the value of the item | Packaging & dissemination (steward survey decision, Experimentation & Innovation 6). Open: which role confirms (entry, open question 8) | no | always, before a demonstration is shown |
 
 ## Outputs
 
@@ -49,6 +51,7 @@ Promises a Product Team that wants a recommended or packaged item that it can se
 2. A team has asked to see the item or for help (first scenario; `tech:journey/innovation-adoption-by-a-team`, trigger). Open: the team is not a Product Team (entry, open question 4).
 3. For help during implementation: the team has decided by its own consensus to adopt the item (third scenario; `tech:journey/innovation-adoption-by-a-team`, stages 2 and 3).
 4. For help to be read: it is recorded (guarantees 1 and 3).
+5. For a demonstration: the item is a tool or a method, not an architecture, and Packaging & dissemination has confirmed that the demonstration honestly shows its value ("A demonstration is shown only once it is confirmed to show the value honestly"; "An architecture is shown in Architecture demonstration, not here"; steward survey decision, Experimentation & Innovation 6).
 
 ## Guarantees
 

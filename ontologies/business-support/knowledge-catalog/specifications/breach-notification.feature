@@ -8,15 +8,18 @@
 #          communications during a declared emergency), ontologies/business-support/domain-models/
 #          journey-map.md (Advising a team when a vendor fails to deliver, stage 2; Notifying a personal
 #          data breach, trigger and outcome), graph node bss:capability/breach-notification
-#          (description, mode, provider and mode reason, relates_to edges, candidate)
+#          (description, mode, provider and mode reason, relates_to edges, candidate);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management &
+#          Security 7)
 # rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name,
+#        mgmt:catalog/policy/compliance-leads-every-government-inquiry,
 #        bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
 # Scope: assessing notification duties for a security or data incident at a team's vendor
-# (bss:journey/vendor-failure-advice, stage 2).
-# Not covered, because undecided: which jurisdictions apply; who notifies for a breach at a vendor;
-# who approves a notice outside a declared emergency; who delivers notices to authorities; what may
-# go to the outside expertise about people. No scenario states a law. See Open questions in
-# capabilities/breach-notification.md.
+# (bss:journey/vendor-failure-advice, stage 2), and the approval and delivery of notices decided on
+# 7 December 2026.
+# Not covered, because undecided: which jurisdictions apply; who notifies under a vendor's or a
+# customer's contract; whether the disclosure gate applies; what may go to the outside expertise
+# about people. No scenario states a law. See Open questions in capabilities/breach-notification.md.
 Feature: Breach notification
 
   Scenario: The assessment starts from the triggers Security incident response hands on

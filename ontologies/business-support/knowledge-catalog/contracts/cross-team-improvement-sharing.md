@@ -15,6 +15,8 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Cross-team improvement sharing: capability contract
@@ -33,7 +35,7 @@ Promises the Business Support Team that it shows at kaizen and gemba walks only 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| An improvement to show | A process change the team adopted and carried out, offered to show at a walk | Team & individual coaching (Improvement walk host). No context-map row (open question 1) | Open (open question 3) |
+| An improvement to show | A process change the team adopted and carried out, offered to show at a walk: the process only, with no coaching content and nothing that identifies a member unless that member agrees (steward survey, Team Management 14) | Team & individual coaching (Improvement walk host). No context-map row (open question 1) | no, unless a member has agreed to be identified |
 | An improvement brought back from a walk | A process improvement another team showed at a walk, recorded as a starting point for a proposal | Project management (`bss:capability/team-process-improvement`, input of the same name) | no |
 
 ## Preconditions
@@ -48,6 +50,8 @@ Promises the Business Support Team that it shows at kaizen and gemba walks only 
 2. An improvement brought back is passed to Team process improvement as a starting point for a proposal; it changes nothing in the team's way of working until the team adopts a change by consensus, never by a vote or a tie-breaker ("An improvement brought back is a starting point, not a change"; `bss:journey/kaizen-gemba-walk`, stage 4 gap; `pt:catalog/invariant/consensus-not-voting`).
 3. No other team, walk host or central function decides what the Business Support Team adopts, and the team decides nothing for another team ("No other team or central function decides what the team adopts"; domain map, Decisions from review, "There is no central quality function"; `bss:journey/kaizen-gemba-walk`, outcome).
 4. No AI agent shows an improvement or chooses what to bring back for the team; members take part in person ("No AI agent takes part in a walk for the team"; graph mode human-only). Whether an AI agent may prepare or record, as the graph's mode reason allows, is open (open question 4).
+5. What is shown at a walk is the process only: no coaching or conflict-coaching content is shown, and nothing that identifies a member unless that member agrees ("A walk shows only the process"; steward survey, Team Management 14).
+6. Offering a carried-out change to show needs no consensus of its own; the work coordinator offers it ("Offering a change to show needs no consensus of its own"; steward survey, Team Management 4).
 
 ## Error behaviour
 

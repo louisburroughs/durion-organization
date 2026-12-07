@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/dispute-case-support]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-supports-disputes-run-by-the-management-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/outside-counsel-engagement, bss:catalog/capability/contract-obligation-advice]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-supports-disputes-run-by-the-management-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/outside-counsel-engagement, bss:catalog/capability/contract-obligation-advice, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)"]
 ---
 
 # Dispute case support
@@ -39,7 +39,8 @@ Candidate, from the graph: **AI-assisted**, **third-party**. "Legal analysis for
 ## Starts when
 
 - "Disputes & claims opens a dispute or claim, or a team refers a customer dispute" (`bss:journey/dispute-case-support`, trigger).
-- In `mgmt:journey/lawsuit-defence`: at stage 2, "Intake and recording of the claim", where the journey names the Regulatory advisor beside the Disputes and claims coordinator; and at stage 6, "Direction of the defence", where it names the Contract counsel and the Records manager beside the coordinator.
+- A question about what a contract obliges becomes a dispute: it passes whole to Disputes & claims, and Contract support's work on it continues only here, as dispute case support (decided 7 December 2026, Legal 7).
+- In `mgmt:journey/lawsuit-defence`: at stage 2, "Intake and recording of the claim", where the journey names the Regulatory advisor beside the Disputes and claims coordinator; and at stage 6, "Direction of the defence", where it names the Contract counsel and the Records manager beside the coordinator. Which role is named at stage 6 is parked as a role question (Legal 7, modified).
 
 ## Ends when
 

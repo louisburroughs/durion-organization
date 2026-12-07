@@ -84,10 +84,11 @@ operations:
       - fact: "The prepared change, awaiting approval"
         to: "mgmt:role/financial-controller"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4, 5]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [2, 3, 4, 5, 6]
     errors:
       - "mgmt.not-ready.finance-system-change-not-stated"
+      - "mgmt.not-ready.capital-allocation-not-decided"
       - "mgmt.not-permitted.funding-envelope-set-by-configuration"
       - "mgmt.not-permitted.finance-platform-work-not-configuration"
       - "mgmt.not-ready.finance-platform-work-not-done"
@@ -104,7 +105,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the change does what was stated and nothing else, before it takes effect."
     open: true
-    open_note: "What is configured for an envelope, and whether a change is needed in every planning round, are open (contract open question 3)."
+    open_note: "A change is prepared only after the allocation is approved and when an envelope needs new accounts or forms (Finance & Investor Relations 3). What is configured for an envelope is open (contract open question 3)."
 
   - id: "mgmt:operation/finance-system-configuration/approve-configuration-change"
     purpose: "Approve a prepared change so that it takes effect in the finance system."

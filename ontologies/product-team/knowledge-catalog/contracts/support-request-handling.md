@@ -79,7 +79,7 @@ It promises nothing about who tells customers or individuals of a breach, throug
 
 ## Error behaviour
 
-`pt.not-found.support-request-not-found`, `pt.not-permitted.breach-notification-decision-sits-in-privacy`, `pt.undecided.breach-notice-route-to-customers`, `pt.undecided.support-case-limits-for-ai` and `pt.undecided.privacy-request-routing-from-support` are new with this contract and proposed in the notes. The others exist (Product Team, Business Support and Management error vocabularies). No scenario covers the `undecided` rows; they stop and raise the open question.
+`pt.not-found.support-request-not-found`, `pt.not-permitted.breach-notification-decision-sits-in-privacy`, `pt.undecided.breach-notice-route-to-customers` and `pt.undecided.privacy-request-routing-from-support` are new with this contract and proposed in the notes. The others exist (Product Team, Business Support and Management error vocabularies). The code marked "proposed; not yet in errors.md" carries the steward survey decision (Customer Experience 6) and replaces `pt.undecided.support-case-limits-for-ai` in this contract. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -92,7 +92,7 @@ It promises nothing about who tells customers or individuals of a breach, throug
 | A message is to be delivered as an emergency message and no emergency is declared | `mgmt.not-ready.emergency-not-declared` | The team's own customer messages stay the team's | Handles it as an ordinary message of the team |
 | A message is to be delivered as the emergency message and Brand & corporate communications has not approved it | `mgmt.not-ready.communication-not-approved` | It is not delivered as the emergency message (guarantee 5) | Waits for the approved message |
 | The team needs to adapt or add to the approved emergency message | `mgmt.undecided.emergency-message-adaptation` | The approved message is not changed by assumption | Stops and raises the open question (open question 7) |
-| Whether a case is within the limits AI may answer on its own, or is escalated, disputed or sensitive, depends on a limit not recorded | `pt.undecided.support-case-limits-for-ai` | The case is not answered by AI alone on an assumed limit | The Support specialist takes it and raises the open question (open question 4) |
+| AI is to answer a request and the team has agreed no support service design, or the request is outside the limits it sets (precondition 5) | pt.not-ready.support-service-design-not-agreed (proposed; not yet in errors.md) | The request is not answered by AI alone (guarantee 3) | The Support specialist takes it |
 | A support request concerns an individual's personal data (for example, asks what is held about a person) | `pt.undecided.privacy-request-routing-from-support` | It is not answered as an ordinary request on an assumed rule | Stops and raises the open question (open question 5) |
 
 ## Rules enforced
@@ -101,7 +101,7 @@ It promises nothing about who tells customers or individuals of a breach, throug
 - `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: named for the personal-data rows; no requirement for support requests or breach notices is published.
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: the recorded resolution is a record the team keeps itself; no period is recorded (open question 6).
 - Guarantee 4 rests on Business Support's breach notification contract (guarantee 2), not on a catalog rule of this team.
-- Guarantee 3 rests on the graph's candidate mode only.
+- Guarantee 3 rests on the graph's candidate mode and on the steward survey decision that the agreed support service design governs request handling (Customer Experience 6); guarantees 7 and 8 rest on Customer Experience 5 and 4.
 
 ## Related capabilities
 
@@ -126,7 +126,7 @@ Not reported: an edge with Contract obligation advice (`bss:capability/contract-
 1. Whether customers are told of a breach through Customer support or through Customer success & accounts: the journey map uses this capability at stage 3 but names the Customer success partner.
 2. No context-map row carries a breach notice, or the decision to notify, from Privacy & data protection (Business Support) to a Product Team subdomain.
 3. Who tells the individuals when Durion serves a business customer, and who approves a notice outside a declared emergency (breach journey gaps at stages 3 and 4).
-4. The set limits within which AI answers, and what makes a case escalated, disputed or sensitive.
+4. Settled as to where (steward survey, Customer Experience 6): the agreed support service design sets the AI limits and what makes a case escalated, disputed or sensitive; until it is agreed, a person handles every request. The limits a team agrees are not recorded.
 5. How a request about an individual's personal data reaches Business Support's privacy request handling; no capability or row carries it.
 6. What is kept about a support request, who may read it and for how long. What the law requires (US federal and the states involved, not listed; Canada federal and provincial) has no source in the RAG.
 7. Whether the team may adapt an approved emergency message (Management cross-domain contract, open question 3).

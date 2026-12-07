@@ -25,19 +25,26 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/standards-publication-and-guidance/publish-standard-guidance"
-    purpose: "Publish guidance to the teams on meeting an approved, published standard."
+    purpose: "Publish guidance to the teams on meeting an approved, published standard, naming its testable checks."
     kind: command
     when_to_use: >-
-      Use it once Standards has approved and published a standard, so that the Product Teams have help to
-      meet it. An AI agent may publish it with no person present; the Standards proposer reviews it afterwards.
+      Use it once Standards has approved and published a standard and its testable checks are defined, so
+      that the Product Teams have help to meet it. An AI agent may publish it with no person present; the
+      Standards proposer reviews it afterwards.
     when_not_to_use: >-
-      Never for a standard Standards has not approved or published, and never to publish the approved text
-      while the boundary with Standards is undecided. Guidance adds no requirement and approves no choice.
+      Never for a standard Standards has not approved or published, and never to publish the approved text,
+      which Standards publishes (steward survey, Architecture & Standards 5). Guidance adds no requirement
+      and approves no choice.
     inputs:
       - fact: "The approved standard"
         from: "mgmt:subdomain/standards"
         personal_data: false
         required: always
+      - fact: "The testable checks for the standard"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+        note: "From Standards check definition (steward survey, Architecture & Standards 5)."
       - fact: "Reference architectures and patterns as help"
         from: "tech:subdomain/reference-architectures-patterns"
         personal_data: false

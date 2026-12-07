@@ -29,7 +29,8 @@ Promises the team that every artifact its product already holds is listed with i
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The decision to build | That the team has decided by consensus to build the ontology of the product it runs | Consensus decisions & escalation (journey trigger, stage 1) | no | always |
-| The existing artifacts | The product's documents, code, decision records, stories, contracts, tool artifacts and agent configuration, by where they are held | Product engineering. Open: no context-map row carries them here (open question 1) | open (open question 3) | always |
+| The existing artifacts | The product's documents, code, decision records, stories, contracts, tool artifacts and agent configuration, by where they are held | Product engineering. Open: no context-map row carries them here (open question 1) | some may; such an artifact is listed by kind only (Product Ontology 4) | always |
+| Technical Team drafts | Drafts produced from the product's code and stories, labelled as proposals | Technical Team (Ontology engineering methods; `tech:capability/reverse-engineer-existing-product`), at the team's request (Product Ontology 17). Open: no row lands here | no | when the team asks for them |
 | The proposed ontology, for a new venture | The proposed ontology and the proposing team's findings | New product & ontology proposals. Open: the row "proposed ontology" lands in Domain modeling & context mapping (open question 2) | no | in `pt:journey/initial-ontology-establishment` only |
 | The target of each artifact | The concept kind and folder an artifact becomes, or "asset", or "leave where it is and link" | Domain modeler (graph contributing role) | no | always |
 | Generated artifacts | Which artifacts are generated, from what source, by which generator | Product engineer (graph contributing role) | no | when an artifact is generated |
@@ -42,6 +43,9 @@ Promises the team that every artifact its product already holds is listed with i
 | --- | --- | --- | --- |
 | The inventory | Each artifact with its kind, target, confirmed authority, confirmed currency and whether it is generated (source and generator) | Knowledge acquisition & practitioner research; read by the Domain modeler and the Catalog steward | no |
 | Currency judgements | The artifacts confirmed stale or historical, to be marked as superseded or historical | Catalog stewardship & change control (graph relation; journey stage 6) | no |
+| Personal-data material, by kind | The artifacts that hold personal data, listed by kind only | Research privacy safeguards (same subdomain; Product Ontology 4) | no (kind only) |
+| Gaps for the steward | Conflicts between stories and code | Catalog steward, Catalog stewardship & change control (Product Ontology 17) | no |
+| The approved inventory, for IP recording | That the inventory is complete, so the bundle can be recorded as Durion IP by notice | Intellectual property support, Business Support (`bss:capability/ip-recording`; Product Ontology 15). Open: no row | no |
 
 ## Preconditions
 
@@ -57,6 +61,9 @@ Promises the team that every artifact its product already holds is listed with i
 4. An artifact confirmed stale or historical is passed to Catalog stewardship & change control to be marked, and is never brought in as current (scenario "What is not current is passed on to be marked, not brought in as current").
 5. The inventory approves no meaning and makes no rule: nothing in an artifact becomes approved knowledge through it (scenario "Listing an artifact as accepted meaning does not approve it into the catalog"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`).
 6. Nothing in the inventory stands before the Practitioner researcher approves it (graph mode; candidate).
+7. An artifact holding personal data is listed by kind only, its content is not copied into the inventory, and it is passed to Research privacy safeguards (scenario "An artifact holding personal data is listed by kind and passed to the safeguards"; Product Ontology 4).
+8. A Technical Team draft is taken in only as a labelled proposal the team has reviewed; screen and endpoint stories are recorded as evidence, and each conflict between a story and the code is listed as a gap for the Catalog steward (scenarios "Drafts from the Technical Team are labelled proposals the team reviews" and "Screen and endpoint stories become evidence and conflicts with code are gaps"; Product Ontology 17).
+9. Once approved, the inventory is handed on so the bundle can be recorded as Durion IP by notice, updated whenever its origin changes (scenario "The bundle's IP notice follows the inventory"; Product Ontology 15). The recording itself is Business Support's.
 
 ## Error behaviour
 

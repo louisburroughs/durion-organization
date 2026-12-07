@@ -7,7 +7,8 @@
 #          (mgmt:journey/lawsuit-defence), ontologies/business-support/domain-models/domain-map.md (Decisions from
 #          review: the Legal domain does not run disputes and litigation; Disputes & claims; legal advice by a
 #          third-party expert service; who may request a legal hold),
-#          ontologies/management/domain-models/domain-map.md (Decisions from review: who owns disputes and litigation)
+#          ontologies/management/domain-models/domain-map.md (Decisions from review: who owns disputes and litigation),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)
 # rules: bss:catalog/policy/legal-supports-disputes-run-by-the-management-team,
 #        bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/who-may-request-a-legal-hold

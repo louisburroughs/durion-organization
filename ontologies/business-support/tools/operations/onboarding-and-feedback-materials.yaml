@@ -84,18 +84,23 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed release and
-      agrees that it matches the published frameworks. Declining leaves the last approved
-      release current.
+      agrees that it matches the published frameworks and the published privacy
+      requirements. The approved release is published with its version, and teams and
+      screeners are told what changed. Declining leaves the last approved release current.
     when_not_to_use: >-
       An AI agent never calls it. It approves materials only, never how a team onboards a
-      member or gives feedback. It tells no team that the materials changed: no capability
-      covers that notice yet.
+      member or gives feedback.
     inputs:
       - fact: "A proposed release of the onboarding and feedback materials awaiting approval"
         from: "bss:subdomain/people-practice-training-materials"
         personal_data: false
         required: always
         note: ""
+      - fact: "Published privacy requirements"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "Checked at approval where published; while none is published the release goes ahead (steward survey People Enablement 4)."
     outputs:
       - fact: "Current onboarding and feedback materials"
         to: "pt:subdomain/membership-hiring"
@@ -103,8 +108,14 @@ operations:
       - fact: "Practices for coaching to reinforce"
         to: "bss:subdomain/team-individual-coaching"
         personal_data: false
+      - fact: "Notice of what changed"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Notice of what changed"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
     preconditions: [1, 3]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 6, 8, 9]
     errors:
       - "bss.not-ready.frameworks-not-published"
       - "bss.declined.materials-release-not-accepted"
@@ -121,7 +132,7 @@ operations:
       moment: before_effect
       what_is_approved: "The release of the onboarding and feedback materials, before any team can pick it up."
     open: true
-    open_note: "Which release applies to a team that is mid-training or mid-onboarding when a revision is approved is not decided (contract open question 6). How teams are told is not covered (contract open question 4)."
+    open_note: "Which release applies to a team that is mid-training or mid-onboarding when a revision is approved is not decided (contract open question 6). Teams and screeners are told what changed on approval (People Enablement 5)."
 
   - id: "bss:operation/onboarding-and-feedback-materials/read-current-materials"
     purpose: "Pick up the current released onboarding and feedback materials."
@@ -207,7 +218,7 @@ events: []
 
 open_questions:
   - "No event is written: the cross-domain contract for the row 'people-practice training' (bss:catalog/contract/people-practice-training-materials-to-membership-hiring-training) exposes hiring and interviewing only; it is to be extended to onboarding and feedback before an event can refer to it."
-  - "The notice of a changed framework, procedure or obligation has no agreed message, so no operation receives it (contract open question 1)."
-  - "No operation tells teams that the materials changed: no capability covers it (contract open question 4)."
+  - "The notice of a changed framework or procedure has no agreed message, so no operation receives it (contract open question 1). A changed obligation is read from Compliance's published register (People Enablement 3)."
+  - "No operation marks a current release 'under revision' when an obligation it rests on changes (contract guarantee 7; People Enablement 5). Adding one needs its permission assembled; listed in the survey knock-on notes."
   - "No cross-domain contract carries the published frameworks in from Talent acquisition (the Management Team's to write)."
   - "The practices pass to Team & individual coaching, another domain, on the context-map row 'people-practice coaching' (both ways); no cross-domain contract exists for that row and no event is defined."

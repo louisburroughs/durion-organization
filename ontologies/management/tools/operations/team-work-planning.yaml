@@ -93,13 +93,14 @@ operations:
     open_note: "Contract open questions 1 and 3: which subject an executive's outcome falls under, and work in another domain. Open question 5: whether matching comes before approval."
 
   - id: "mgmt:operation/team-work-planning/approve-work-plan"
-    purpose: "Approve a drafted or revised plan so that it becomes the Management Team's current work plan."
+    purpose: "Record that the members have approved a drafted or revised plan by consensus, so that it becomes the Management Team's current work plan."
     kind: command
     when_to_use: >-
-      Use it when the members agree the drafted or revised plan's priorities, so that it binds them and progress can be
-      tracked against it.
+      Use it when the members have reached consensus on the drafted or revised plan's priorities, so that it binds them
+      and progress can be tracked against it.
     when_not_to_use: >-
       Never called by an AI agent.
+      Never use it on the work coordinator's own judgement, after a vote or a tie-breaker, or without the members' consensus.
       It approves the plan only: it does not make, change or approve a decision of the team, and it allocates no responsibility.
     inputs:
       - fact: "The proposed plan of the team's work, with the work that carries an outcome out"
@@ -107,11 +108,11 @@ operations:
         personal_data: true
         required: always
         note: ""
-      - fact: "That the draft or revised plan is approved"
-        from: "mgmt:role/management-work-coordinator"
+      - fact: "That the members have approved the draft or revised plan by consensus"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: whether the members approve by consensus or one role approves for them (contract open question 2)."
+        note: "Steward survey decision, Team Management 3."
     outputs:
       - fact: "Which work the team plans, when, and which member is planned to do it"
         to: "mgmt:subdomain/project-management"
@@ -120,7 +121,6 @@ operations:
     guarantees: [1, 2, 3]
     errors:
       - "mgmt.not-ready.team-work-plan-not-approved"
-      - "mgmt.undecided.team-work-plan-approval-by-members"
     permission: "mgmt:permission/team-work-planning/approve-work-plan"
     callers:
       roles:
@@ -131,9 +131,9 @@ operations:
       required: true
       approver_role: "mgmt:role/management-work-coordinator"
       moment: before_effect
-      what_is_approved: "That the plan becomes the team's current work plan and binds its members."
-    open: true
-    open_note: "Contract open question 2: how the members approve their plan; the approver here is the capability's candidate owner."
+      what_is_approved: "That the members' consensus on the plan is recorded, so that the plan becomes the team's current work plan; the role records the consensus and does not approve for the members."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/team-work-planning/read-work-plan"
     purpose: "Read the Management Team's current work plan."

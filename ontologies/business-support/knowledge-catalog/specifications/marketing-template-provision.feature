@@ -2,7 +2,13 @@
 # status: draft
 # steward: TBD
 # capability: bss:capability/marketing-template-provision
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
 # Roles named here are candidate roles from the graph; none is agreed.
+# No scenario states how long a retired template stays readable: the notice period is not recorded.
 Feature: Marketing template provision
   Reusable marketing templates are approved and published once, and each
   team adapts them for its own product and produces its own marketing.

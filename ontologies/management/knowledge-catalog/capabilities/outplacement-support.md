@@ -89,5 +89,5 @@ Not settled; each is an open question:
 4. What the provider reports back to Durion, if anything, about a person's use of the help.
 5. Whose budget carries the cost, and whether a spending limit applies. Needs agreement from `mgmt-team-management` and `mgmt-finance-investor-relations`.
 6. Whether the help can start before the employment ends (for example during a notice period): not recorded.
-7. How this capability and Well-being programmes (`mgmt:capability/well-being-programmes`) divide the support in stage 7: the graph gives Organizational well-being "support for the people affected during the transition" and nothing more.
+7. How this capability and Well-being programmes (`mgmt:capability/well-being-programmes`) divide the support in stage 7: well-being event support sits in Organizational well-being, starts at the announcement and covers leavers and those who stay, delivered by outside providers (steward survey Human Resources 4 and 18); outplacement here is help to find the next work.
 8. Whether outplacement help is ever a duty under law or under an agreement with the people affected: no source; evidence needed.

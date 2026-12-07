@@ -22,52 +22,46 @@ realization: manual
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
 
 operations:
-  - id: "bss:operation/consensus-facilitation/request-consensus-facilitation"
-    purpose: "Ask Business Support to facilitate a team's discussion of a decision it must reach by consensus."
+  - id: "bss:operation/consensus-facilitation/record-facilitation-request"
+    purpose: "Record the receipt of a team's request for consensus facilitation that reached Business Support through Service request intake."
     kind: command
     when_to_use: >-
-      Use it when a team wants help reaching consensus on a collective decision, for example
-      a newly formed team making its first decisions, or a team that could not reach
-      consensus on a hiring decision and must try facilitation before it escalates.
+      Use it when a request a team, or any one of its members, made through the team's own
+      request operation reaches the Consensus facilitator from Service request intake. A new
+      team's acceptance of the facilitation offered at start-up is such a request.
     when_not_to_use: >-
-      A team that does not want facilitation does not need it: nothing waits for it. Do not
-      use it for a disagreement between people; that is conflict coaching. Do not use it to
-      ask the facilitator to decide the matter.
+      It is not the request: the team asks through its own operation, and AI may only draft
+      that request. It waits for no first TMLU and approves nothing. Do not use it for a
+      disagreement between people (conflict coaching) or to ask the facilitator to decide.
     inputs:
       - fact: "Request for consensus facilitation"
-        from: "pt:subdomain/consensus-decisions-escalation"
+        from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: always
-        note: "An input fact, not something approved. No context-map row carries it from a Product Team (contract open question 1); what intake may record is open (contract open question 6)."
+        note: "The team's own request, passed on by Service request intake (steward survey, Coaching & Advice 3 and 4). What intake may record is open (contract open question 6)."
       - fact: "The matter to decide"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: always
         note: "As the team words it; personal data depends on the matter."
-      - fact: "That the matter is a hiring decision"
-        from: "pt:subdomain/consensus-decisions-escalation"
-        personal_data: false
-        required: conditional
-        note: "When the facilitation follows a failed hiring consensus."
     outputs:
       - fact: "That the request for consensus facilitation was received"
         to: "bss:role/consensus-facilitator"
         personal_data: true
-    preconditions: [2]
-    guarantees: [6]
+    preconditions: [1, 2]
+    guarantees: [6, 7, 9, 10]
     errors:
       - "bss.undecided.consensus-facilitation-for-team-without-link"
-      - "bss.undecided.consensus-facilitation-of-own-team"
       - "bss.undecided.confidential-request-record"
       - "bss.undecided.service-request-withdrawn-or-changed"
-    permission: "bss:permission/consensus-facilitation/request-consensus-facilitation"
+    permission: "bss:permission/consensus-facilitation/record-facilitation-request"
     callers:
       roles:
-        - "pt:role/consensus-facilitator"
+        - "bss:role/consensus-facilitator"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the request from a Product Team, its routing is not recorded, and whether a new team asks or is offered facilitation is open (contract open questions 1, 2 and 3). Callers in the other teams are not defined (contract open question 9)."
+    open_note: "The context-map rows are decided but not yet recorded (contract open question 1); what intake may record of a confidential service is open (contract open question 6). Callers in the other teams are not defined (contract open question 9)."
 
   - id: "bss:operation/consensus-facilitation/propose-discussion-plan"
     purpose: "Prepare an agenda and a summary of the options for a facilitated discussion, for the facilitator to use or leave."

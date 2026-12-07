@@ -56,10 +56,11 @@ Promises a Technical Team member and the team that the member's commitments are 
 ## Guarantees
 
 1. The member's commitments are negotiated between the member and the team, and the negotiated commitments are ready for the team's agreement ("A new member's first TMLU is negotiated between the member and the team").
-2. Nothing stands as the member's TMLU on the negotiation alone: the team's agreement and the recording follow, in Consensus decision-making and TMLU record keeping (same scenario; `tech:journey/first-tmlu-agreement`, stages 3 and 4).
+2. Nothing stands as the member's TMLU on the negotiation alone: the agreement of those affected (the member and affected colleagues) and the recording in TMLU record keeping follow; whole-team consensus in Consensus decision-making is needed only for a dispute (same scenario; `tech:journey/first-tmlu-agreement`, stages 3 and 4; Team Management 1).
 3. Where the team asks, Business Support's TMLU facilitator supports the conversation; the negotiated commitments are held in the Technical Team's own TMLU records and Business Support holds no TMLU record ("Facilitation is given on request and the record stays with the team").
 4. No AI agent proposes, negotiates or accepts a commitment ("No AI agent takes part in a negotiation").
 5. Only a fact about the negotiation leaves Responsibilities & TMLUs, never its content (capability entry, Exceptions; `pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 4, which is *Proposed* there).
+6. A first TMLU may be negotiated and agreed while no TMLU procedures are in force; Governance takes no part in it ("A first TMLU is negotiated before the TMLU procedures are in force"; Team Management 9 and 10).
 
 ## Error behaviour
 

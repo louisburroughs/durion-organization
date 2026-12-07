@@ -57,14 +57,12 @@ operations:
       - fact: "Proposed cost driver analysis: the drivers found and their measured effect, awaiting review"
         to: "bss:role/product-economics-analyst"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [3, 4]
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 6]
     errors:
       - "bss.not-ready.team-books-and-actuals-not-received"
+      - "bss.not-found.no-p-l-view-built"
       - "bss.undecided.no-product-results-baseline"
-      - "bss.undecided.cost-driver-analysis-period"
-      - "bss.undecided.cost-allocation-method-not-defined"
-      - "bss.undecided.cost-driver-definition"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/cost-driver-analysis/propose-cost-driver-analysis"
     callers:
@@ -77,8 +75,8 @@ operations:
       approver_role: "bss:role/product-economics-analyst"
       moment: before_effect
       what_is_approved: "The drivers found, their measured effect and the causal claims made about them, before any of it is available as the analysis."
-    open: true
-    open_note: "What the analysis is built from, the period it covers and what counts as a cost driver are open (contract open questions 1, 2 and 4)."
+    open: false
+    open_note: ""
 
   - id: "bss:operation/cost-driver-analysis/approve-cost-driver-analysis"
     purpose: "A person confirms the proposed cost driver analysis, and with that it is available to ground pricing, expense and budget advice."
@@ -90,8 +88,8 @@ operations:
       analysis is prepared again.
     when_not_to_use: >-
       It is never an approval or a refusal of a team's price, budget or spending. It does not
-      hand the analysis to a team: no recorded link carries it there. An AI agent may not
-      call it.
+      itself send the analysis to a team: the analysis reaches the team in Product results
+      explanation's message "team P&L explained". An AI agent may not call it.
     inputs:
       - fact: "Proposed cost driver analysis: the drivers found and their measured effect"
         from: "bss:subdomain/product-economics-profit-participation"
@@ -102,17 +100,16 @@ operations:
       - fact: "Cost driver analysis: what drives the product's costs and how much each driver moves them, as reviewed"
         to: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
-      - fact: "The analysis for the team (open: no context-map row carries it; contract open question 3)"
-        to: "open"
+      - fact: "Cost driver analysis, as reviewed, for the explanation to the team in 'team P&L explained'"
+        to: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
       - fact: "Record of the analysis (open: whether, where and for how long it is recorded is not decided; contract open question 7)"
         to: "open"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "bss.declined.cost-driver-analysis-not-accepted"
-      - "bss.undecided.cost-driver-analysis-handover-to-team"
     permission: "bss:permission/cost-driver-analysis/approve-cost-driver-analysis"
     callers:
       roles:

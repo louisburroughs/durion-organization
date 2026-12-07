@@ -5,10 +5,11 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation;
 #          Procurement), ontologies/management/knowledge-graph/graph.yaml (mode reason; edges to
 #          Procurement and Organizational well-being), ontologies/management/domain-models/journey-map.md
-#          (collective-separation, stage 7)
+#          (collective-separation, stage 7),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4, 18)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: which departing employees are offered the help; what happens when
-# no provider is contracted, when the provider does not deliver or when the person does not take the
+# Not covered, because undecided: whether a resignation or a retirement counts as a separation by
+# Durion; what happens when the provider does not deliver or when the person does not take the
 # help up; which facts are handed to the provider; whose budget carries the cost.
 # See Open questions in capabilities/outplacement-support.md.
 Feature: Outplacement support

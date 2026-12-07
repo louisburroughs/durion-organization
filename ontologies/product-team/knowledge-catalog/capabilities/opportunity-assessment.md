@@ -39,21 +39,22 @@ Candidate. Mode: AI-led and human-approved, with AI-assisted as secondary mode. 
 
 ## Starts when
 
-A new product idea has been referred to New product & ontology proposals (context map: "Local innovation | New product & ontology proposals | new product ideas"; `pt:journey/new-product-proposal`, stage 1, "Referral of the idea"). The journey's trigger also names a customer need or a scope review as the origin of an idea; how such an idea arrives without a referral is open (open question 1).
+A new product idea has been taken up in New product & ontology proposals: an idea from a local innovation through New product idea referral (context map: "Local innovation | New product & ontology proposals | new product ideas"; `pt:journey/new-product-proposal`, stage 1), and an idea from a customer need or a scope review straight (decisions from the steward survey, Product Evolution 7).
 
 ## Ends when
 
-The opportunity assessment is approved by the accountable role and can support a proposal, or the idea is found to fall within the existing product's scope and goes no further here.
+The opportunity assessment is approved by the accountable role and can support a proposal, or the idea is found to fall within the existing product's scope and goes no further here. An assessment is approved only if it carries evidence of customer needs, from discovery research or feedback already held, with its basis stated; a market study is used where one exists but is not a condition (Product Evolution 8). Research into a new product idea, including among non-customers, sits in Customer feedback & discovery under the Research privacy safeguards widened to cover it, and Marketing studies the new market (Product Evolution 9). The Venture proposer approves alone; the team's consensus is needed to submit the proposal (Product Evolution 1).
 
 ## Exceptions
 
-Settled by the domain map:
+Settled by the domain map and the steward survey:
+
+- The claims about who the product serves cannot be evidenced: the assessment is not approved and supports no proposal (Product Evolution 8).
 
 - The idea falls within the existing product's scope. Improving the product within its existing scope sits in Product roadmap & improvement (domain map, Product Evolution), so the idea is not a new product idea and no assessment for a proposal is approved. How the idea then reaches the roadmap is open: no context-map row runs from New product & ontology proposals to Product roadmap & improvement.
 
 Not settled; each is an open question:
 
-- The claims about who the product serves cannot be evidenced.
 - The idea is found to belong to another Product Team's product.
 - The assessment is still being prepared when the team wants to submit a proposal.
 
@@ -78,10 +79,10 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. How an idea that does not come from Local innovation (a customer need, a scope review) reaches this capability: only the row from Local innovation exists.
-2. What an assessment must contain beyond who the product serves and why it falls outside the existing scope. The incubation criteria are open (domain map, open question 5).
-3. No context-map row carries customer needs from Customer feedback & discovery, or usage analysis from Business analytics, into New product & ontology proposals; the graph's contributing roles imply both.
-4. Whether evidence of customer needs may identify a customer or a person. *Proposed:* the assessment states needs by kind and names no person; the evidence stays where it is held.
+1. *Settled (Product Evolution 7):* an idea from a customer need or a scope review comes straight to New product & ontology proposals. Only the row from Local innovation exists in the context map.
+2. What an assessment must contain beyond who the product serves, why it falls outside the existing scope and evidence of customer needs with its basis (Product Evolution 8). The incubation criteria are open (domain map, open question 5).
+3. No context-map row carries customer needs from Customer feedback & discovery, the market study from Marketing, or usage analysis from Business analytics, into New product & ontology proposals; the graph's contributing roles and Product Evolution 8 and 9 imply them.
+4. Whether evidence of customer needs may identify a customer or a person. *Proposed:* the assessment states needs by kind and names no person; the evidence stays where it is held, under the Research privacy safeguards widened by Product Evolution 9.
 5. Whether the Product marketer contributes (named in the journey stage, not in the graph's edges to this capability).
 6. What happens to an idea found to be within the existing scope, or within another team's product.
 7. Whether the team must agree the assessment by consensus, or only the proposal it supports (context map: "The roadmap and proposals are collective decisions").

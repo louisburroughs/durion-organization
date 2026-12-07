@@ -87,7 +87,8 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `bss:journey/marketing-method-lifecycle`, stage 2, "Drafting of the method or template".
+- `bss:journey/marketing-method-lifecycle`, stage 2, "Drafting of the method or template", and stage 5, "Publication of the method in the shared library" (stage 5 decided, Marketing & Analytics Enablement 5; not yet in the graph).
+- `bss:journey/method-library-review`, stage 2, "Review of methods, templates, standards and training" (decided, Marketing & Analytics Enablement 5; not yet in the graph).
 - `bss:journey/marketing-rule-change-update`, stage 3, "Update of methods and templates".
 - `pt:journey/marketing-campaign`, stage 2, "Campaign planning".
 
@@ -101,12 +102,12 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Where a template is published.** `bss:journey/marketing-method-lifecycle` uses this capability at drafting (stage 2) and only the Marketing method library at publication (stage 5). Whether templates are published through the library or by this capability is not recorded (the same question is open for research methods in `bss:catalog/capability/market-and-competitor-research-methods`, open question 3).
-2. Retirement: no capability covers versioning, deprecation notice or retirement of a template, and how teams still using a retired template are told is open (gap in `bss:journey/marketing-method-lifecycle`, stage 7).
-3. How teams using a template are reached when it is updated after a change in marketing rules is not set out (gap in `bss:journey/marketing-rule-change-update`, stage 4), and no register links templates to the obligations they carry (same journey, stage 2).
-4. **Whether templates cross on the context-map rows.** The rows to Product Teams and to the Management Team read "marketing methods, training"; the domain-coupling row reads "Methods, templates and training are published once". Whether the rows carry templates is not stated (also open question 5 of `bss:catalog/contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training`). The graph links this capability only to a Product Team's Marketing.
-5. How far templates carry the corporate brand's usage rules is not decided (gap in `bss:journey/marketing-method-lifecycle`, stage 4; needs agreement from `mgmt-strategy-governance`).
-6. Whether a template must pass the advertising, consent and privacy stage (stage 3, Marketing compliance guidance) before it is published, or only may: the journey orders the stages, but no rule states the order.
+1. Settled (Marketing & Analytics Enablement 5): this capability publishes templates at stage 5 of `bss:journey/marketing-method-lifecycle` and reviews them at stage 2 of `bss:journey/method-library-review`; the graph's journey stages do not show it there yet. (Whether research methods are published through the library is still open in `bss:catalog/capability/market-and-competitor-research-methods`, open question 3.)
+2. Retirement (decided, Marketing & Analytics Enablement 4): the notice period's length and who marks a template to retire are not recorded.
+3. Teams using a flagged or updated template are told (Marketing & Analytics Enablement 3), but by which route is not set out (gap in `bss:journey/marketing-rule-change-update`, stage 4), and no register links templates to the obligations they carry (same journey, stage 2).
+4. Settled (Marketing & Analytics Enablement 5): templates cross on the rows "marketing methods, training" to Product Teams and to the Management Team. The context-map rows' wording does not yet name templates, and the graph links this capability only to a Product Team's Marketing.
+5. Settled (Marketing & Analytics Enablement 9): the corporate brand's usage rules are advice for templates unless approved as a standard.
+6. Settled (Marketing & Analytics Enablement 1): a template must pass the advertising, consent and privacy stage before it is published.
 7. How a draft template is tried with a team before publication is not described (gap in `bss:journey/marketing-method-lifecycle`, stage 2).
 8. How a template need reaches this subdomain from Service request intake: no context-map row carries it (`bss:journey/marketing-method-lifecycle`, stage 1).
 9. What the "report of adaptation difficulties" from training holds and whether it names anyone is not recorded; it is treated here as feedback about a template, never about an individual.

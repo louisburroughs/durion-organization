@@ -113,7 +113,7 @@ Not reported: an edge with Architecture and framework selection (stage 8), becau
 - Capability entry: [`../capabilities/standards-publication-and-guidance.md`](../capabilities/standards-publication-and-guidance.md)
 - Specification: [`../specifications/standards-publication-and-guidance.feature`](../specifications/standards-publication-and-guidance.feature)
 - Rules: none in a catalog.
-- Decisions: Technical domain map, Decisions from review, "Who approves technical standards?" and "Who proposes retiring an approved standard, and who decides an exception to one?"
+- Decisions: Technical domain map, Decisions from review, "Who approves technical standards?" and "Who proposes retiring an approved standard, and who decides an exception to one?"; steward survey, Architecture & Standards 5.
 - Cross-domain contracts it relies on: [`technical-standards-to-product-engineering-technical-standards`](technical-standards-to-product-engineering-technical-standards.md) (written with this contract); [`technical-standards-to-standards-proposed-and-approved-standards`](technical-standards-to-standards-proposed-and-approved-standards.md) (the approved standard comes back on it); Management's [`standards-to-product-engineering-approved-standards`](../../../management/knowledge-catalog/contracts/standards-to-product-engineering-approved-standards.md) (the approved text on Standards' own row).
 
 ## Open questions
