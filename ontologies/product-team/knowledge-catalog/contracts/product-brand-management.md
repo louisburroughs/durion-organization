@@ -82,7 +82,6 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The corporate brand is to be changed in the team | `pt.not-permitted.corporate-brand-changed-in-team` (*new*) | The corporate brand is unchanged (guarantee 3) | Ask Brand & corporate communications for the change |
 | The product brand is to be assigned to another party in the team | `pt.not-permitted.product-brand-assigns-no-intellectual-property` (*new*) | Nothing is assigned (guarantee 4) | Take it to Intellectual property support, which prepares it for the Management Team's approval |
 | Business Support is asked to shape the product brand | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods (guarantee 5) | Shape the brand itself; may ask for training or help applying a method |
-| It must be known how far the corporate brand's usage rules bind the product brand | `pt.undecided.corporate-brand-rules-for-product-marketing` | No corporate rule is applied or set aside on a guess | Stop and raise the open question (open question 1) |
 | Material names both the corporation and the product, and it must be known which brand's rules govern it | `mgmt.undecided.corporate-and-product-brand-boundary` | Nothing is checked on an assumed boundary | Stop and raise the open question (open question 1) |
 | A request for a corporate brand change, notice of a new brand for IP recording, or a referred press enquiry is to cross between Marketing and another team, and no context-map row carries it | `pt.undecided.product-brand-handover-not-agreed` (*new*) | Nothing passes on an unrecorded link | Stop and raise the open question (open questions 1, 2 and 4) |
 | Material carrying the product brand is to leave the company and it is not known whether it passes the disclosure gate | `pt.undecided.product-marketing-disclosure-gate` | Nothing is released as having passed the gate | Stop and raise the open question (open question 3) |
@@ -90,6 +89,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting`: precondition 2, guarantee 1 and the consensus and vote rows.
+- Steward survey, Go-to-Market 12: guarantees 1 and 6.
 - `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, points 1 and 2: guarantee 3 (the corporate brand sits in Brand & corporate communications; the product brand stays with the team).
 - `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, points 1 to 4: guarantee 4.
 - `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 5.
@@ -103,9 +103,9 @@ Edges within `pt:journey/product-positioning` only.
 | --- | --- | --- | --- |
 | `pt:capability/product-positioning` | precedes | `pt:capability/product-brand-management` | Stage 3 (drafting of the positioning) before stage 4. Not `requires`: no source makes the positioning a condition of shaping the brand |
 | `pt:capability/product-brand-management` | parallel_with | `mgmt:capability/corporate-brand-stewardship` | Same stage (4); the brand is shaped beside the corporate brand; no agreed message links them |
-| `pt:capability/product-brand-management` | parallel_with | `mgmt:capability/brand-usage-rules` | Same stage (4); how far the rules bind is open |
+| `pt:capability/product-brand-management` | parallel_with | `mgmt:capability/brand-usage-rules` | Same stage (4); the rules do not bind the product brand (Go-to-Market 12) |
 | `pt:capability/product-brand-management` | requires | `pt:capability/consensus-decision-making` | Precondition 2: the product brand stands only on the team's consensus (stage 5; journey outcome) |
-| `pt:capability/product-brand-management` | precedes | `pt:capability/team-decision-record` | Stage 4 before stage 5, where the agreement is recorded |
+| `pt:capability/product-brand-management` | requires | `pt:capability/team-decision-record` | Precondition 2: the brand stands only once the consensus is recorded there (Go-to-Market 12). Replaces `precedes`; not yet in the graph |
 
 ## Links
 
@@ -117,7 +117,7 @@ Edges within `pt:journey/product-positioning` only.
 
 ## Open questions
 
-1. How far the corporate brand's usage rules bind a product brand shaped beside it, and which brand's rules govern material naming both. The Management Team's draft contract for Brand usage rules applies no corporate rule to product-brand material; the Product Team's contracts treat it as undecided. No context-map row. Needs agreement from `mgmt-strategy-governance`.
+1. Settled in part (Go-to-Market 12): corporate brand rules do not bind a product brand. Still open: which brand's rules govern material naming both, and the context-map row for a corporate brand change request. Needs agreement from `mgmt-strategy-governance`.
 2. Whether a new product brand must be notified to Intellectual property support for recording (gap on `bss:journey/ip-recording`, stage 1). Needs agreement from `bss-legal`.
 3. Whether material carrying the product brand passes Governance's disclosure gate when it leaves the company. Needs agreement from `mgmt-strategy-governance`.
 4. Where in the team a press enquiry about the product brand, referred by Media relations, is answered, and on which link; the referral carries the journalist's identity.

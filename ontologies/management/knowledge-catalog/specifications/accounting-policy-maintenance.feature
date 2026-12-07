@@ -8,9 +8,9 @@
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/period-close stage 3;
 #          mgmt:journey/finance-system-change stage 1)
 # rules: mgmt:catalog/policy/books-kept-per-team-and-consolidated
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 # Not covered, because undecided: which accounting standards the books follow; the revenue recognition
-# policy; who agrees a policy besides the accountable role holder; what a changed policy does to a closed
-# period; whether the cost allocation method is an accounting policy.
+# policy; what makes a policy material; what a changed policy does to a closed period.
 # See Open questions in capabilities/accounting-policy-maintenance.md.
 Feature: Accounting policy maintenance
 
@@ -37,3 +37,20 @@ Feature: Accounting policy maintenance
     When the policy is published
     Then the configuration of the finance system is unchanged by the publication
     And the change to the configuration is made and approved as a configuration change
+
+  Scenario: A material policy needs the Management Team's consensus
+    Given a draft of a material accounting policy has been prepared
+    And the Management Team has not agreed it by consensus
+    When the Financial controller is to set it
+    Then it is not set
+    And once agreed and set, it goes to the outside auditor
+
+  Scenario: The cost allocation method is set here and applied by Business Support
+    Given Business Support has advised on the cost allocation method
+    When the method is set as an accounting policy in Accounting & financial reporting
+    Then Business Support applies the method as set
+
+  Scenario: An entry requires a policy in force
+    Given no accounting policy is in force for a matter
+    When an entry for that matter is to be recorded
+    Then the entry is not recorded

@@ -6,14 +6,14 @@
 #          Decisions from review on customer data lost without a security breach),
 #          ontologies/business-support/domain-models/journey-map.md (Resolving a business data quality
 #          problem, stages 1, 3 and 5), graph node bss:capability/data-quality-management (description,
-#          mode and mode reason, candidate), bss:catalog/contract/business-data-ownership-assignment
+#          mode and mode reason, candidate), bss:catalog/contract/business-data-ownership-assignment,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
 # rules: bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
 # Scope: approving quality expectations for business data, assessing a reported quality problem and
 # putting it to the data's owner, and following up once the owner has fixed it at source
 # (bss:journey/data-quality-issue, stages 1, 3 and 5).
-# Not covered, because undecided: whether an expectation binds a Product Team; what follows when the
-# owner does not fix; how a problem is reported and how users of the data are told; problems in
-# corporate data held by the Management Team; a suspected security breach. See Open questions in
+# Not covered, because undecided: how a problem is reported and how users of the data are told; to whom
+# an unfixed problem is reported; a suspected security breach. See Open questions in
 # capabilities/data-quality-management.md.
 Feature: Data quality management
 

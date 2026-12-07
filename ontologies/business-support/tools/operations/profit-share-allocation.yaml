@@ -100,7 +100,7 @@ operations:
         to: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "bss.not-ready.own-profit-share-allocation-not-agreed"
       - "bss.declined.own-consensus-not-reached"

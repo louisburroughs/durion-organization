@@ -13,6 +13,7 @@ sources:
   - bss:catalog/contract/member-departure-handover
   - mgmt:catalog/contract/leave-administration
   - pt:catalog/policy/team-manages-its-own-key-person-dependency
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9)
 ---
 
 # Responsibility cover planning
@@ -67,6 +68,7 @@ Settled by a source:
 - **No cover without the covering member's agreement** (graph mode reason, a candidate).
 - **Emergency access is not held here.** Break-glass access is held by the Management Team, in Workplace technology & support (domain map, Decisions from review; [policy](../policies/emergency-access-not-held-in-identity-access-management.md)).
 - **A dependency left without cover is a risk the team reports**, through Team risk reporting, to the Management Team's enterprise risk register (`bss:journey/key-person-cover-planning`, stage 4). This capability reports nothing itself.
+- **No present member can cover.** The team checks its own budget, then decides by consensus between a staffing need passed to Membership & hiring and outside help within its limits (steward survey, Team Management 9, 7 December 2026). This capability makes neither decision; it shows that no present member can cover.
 
 Not settled; each is an open question:
 

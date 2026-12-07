@@ -64,8 +64,9 @@ operations:
       before a release.
     when_not_to_use: >-
       It approves and corrects nothing: a correction goes through Catalog
-      change control. How a failed check bears on the release decision is not
-      decided, and the findings are only findings.
+      change control. Its findings go into the pre-release report for the
+      team's release decision; they block only under an approved standard or
+      a check the team adopted.
     inputs:
       - fact: "The bundle's entries"
         from: "pt:subdomain/catalog-stewardship-change-control"
@@ -80,13 +81,15 @@ operations:
       - fact: "The check findings"
         to: "pt:role/catalog-steward"
         personal_data: false
+      - fact: "The check findings"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 6]
+    guarantees: [2, 3, 6, 8]
     errors:
       - "pt.declined.bundle-checks-failed"
       - "pt.provider-unavailable.validation-tooling-unavailable"
       - "pt.not-found.bundle-check-result-not-found"
-      - "tech.undecided.ontology-check-failure-effect-not-defined"
       - "pt.undecided.scheduled-check-period-not-set"
     permission: "pt:permission/bundle-indexing-and-competency-testing/check-bundle"
     callers:

@@ -103,12 +103,12 @@ Only capabilities of `pt:journey/existing-product-ontology-build` are listed.
 - Capability entry: [`../capabilities/bundle-indexing-and-competency-testing.md`](../capabilities/bundle-indexing-and-competency-testing.md)
 - Specification: [`../specifications/bundle-indexing-and-competency-testing.feature`](../specifications/bundle-indexing-and-competency-testing.feature)
 - Rules: [`../../../technical/knowledge-catalog/policies/product-teams-stay-accountable-for-their-ontologies.md`](../../../technical/knowledge-catalog/policies/product-teams-stay-accountable-for-their-ontologies.md)
-- Decisions: none.
+- Decisions: steward survey, Product Ontology 10 and 11 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: [`tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling`](../../../technical/knowledge-catalog/contracts/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling.md) (owned by the Technical Team; this capability is on the receiving side).
 
 ## Open questions
 
-1. How a failed check bears on the team's release decision (gap on stage 6 of the pre-release check).
+1. *Decided* (Product Ontology 10 and 11): guarantees 7 and 8; the findings go into Catalog change control's pre-release report.
 2. The schedule of the scheduled checks; none is set.
 3. Running the checks in the product's pipeline, and the notice that a release is being prepared, cross between DevOps and Catalog stewardship & change control with no context-map row.
 4. Unanswered questions from Customer support have no row into Catalog stewardship & change control, and whether one may carry a customer's details is not recorded.
