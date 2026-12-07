@@ -67,7 +67,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 | The validation tooling cannot be run on a graph change | `pt.provider-unavailable.graph-validation-tooling-unavailable` (*new*) | No result of checks is given; the change is not put for approval as checked | Restore the tooling and check again |
 | The checks find a fault in a graph change | `pt.undecided.graph-validation-fault-handling` (*new*) | The result is recorded with the change; nothing else is assumed | Stop and raise the open question (open question 3) |
 | A node or edge of a type not agreed for product graphs is to be added | `pt.undecided.product-graph-types-not-agreed` (*new*) | It is not added on an assumed type | Stop and raise the open question with the Technical Team (open question 1) |
-| A draft or candidate entry is to become a node and whether the graph holds unapproved entries is needed | `pt.undecided.unapproved-entries-in-graph` (*new*) | It is not added on an assumption | Stop and raise the open question (open question 2) |
+| A concept whose meaning is not approved is to become a concept node | `pt.not-ready.proposed-entry-not-approved` | No concept node is added (precondition 1) | Put the meaning for approval first |
 
 ## Rules enforced
 
@@ -81,7 +81,7 @@ Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a gr
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/knowledge-graph-authoring` | requires | `tech:capability/ontology-consistency-checking` | Precondition 2: the checks are run with the tooling that capability provides (graph relation "source of graph validation and consistency checks") |
-| `pt:capability/meaning-approval` | precedes | `pt:capability/knowledge-graph-authoring` | Stage 16 before stage 17. Not `requires`: whether the graph holds only approved entries is open (open question 2) |
+| `pt:capability/knowledge-graph-authoring` | requires | `pt:capability/meaning-approval` | Stage 16 before stage 17; concept nodes wait for approved meaning (Product Ontology 2). Proposed change from `precedes`; graph not yet changed |
 | `pt:capability/knowledge-graph-authoring` | precedes | `pt:capability/contract-definition` | Stage 17 before stage 18. Order only |
 
 ## Links
@@ -95,7 +95,7 @@ Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a gr
 ## Open questions
 
 1. Node and edge types for product graphs not agreed (entry, open question 1).
-2. Whether the graph holds only approved entries (entry, open question 2).
+2. *Decided* (Product Ontology 2): concept nodes wait for approved meaning (precondition 1). Candidate capabilities and roles as graph nodes are not covered by the decision.
 3. What follows a fault found by the checks (entry, open question 3).
 4. Whether a mismatch between graph edges and file links stops a change (entry, open question 4).
 5. Placement in Catalog stewardship & change control with an accountable role from Domain modeling (entry, open question 5).

@@ -70,11 +70,21 @@ operations:
         personal_data: false
         required: conditional
         note: "When a facility is recorded as in place."
-      - fact: "The approval to borrow"
-        from: "open"
+      - fact: "The Management Team's agreement to borrow"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
-        required: open
-        note: "Open: who may approve borrowing is not recorded (contract Inputs)."
+        required: conditional
+        note: "When a facility is recorded as in place (Finance & Investor Relations 2)."
+      - fact: "The board's approval to borrow"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "When a facility is recorded as in place; brought back through Board reporting (Finance & Investor Relations 2)."
+      - fact: "Legal support of the facility documents"
+        from: "external party: outside legal counsel"
+        personal_data: false
+        required: conditional
+        note: "When a facility is arranged; the route by which counsel is instructed is not recorded."
     outputs:
       - fact: "The credit facilities in place and the borrowing capacity available under each"
         to: "mgmt:subdomain/capital-planning"
@@ -82,11 +92,12 @@ operations:
       - fact: "That a facility is renewed or closed"
         to: "mgmt:subdomain/capital-planning"
         personal_data: false
-    preconditions: [1]
+    preconditions: [1, 4]
     guarantees: [3, 4, 7]
     errors:
       - "mgmt.not-permitted.facility-signatory-not-authorized"
-      - "mgmt.undecided.borrowing-approval-not-defined"
+      - "mgmt.not-ready.board-decision-not-given"
+      - "mgmt.declined.board-approval-not-given"
       - "mgmt.not-found.credit-facility-not-recorded"
     permission: "mgmt:permission/credit-facility-management/record-facility"
     callers:
@@ -94,8 +105,13 @@ operations:
         - "mgmt:role/treasurer"
       ai_agent: none
       on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/board-member"
+      moment: before_effect
+      what_is_approved: "The borrowing the Management Team agreed by consensus, put through Board reporting."
     open: true
-    open_note: "Who may approve borrowing is not recorded (contract open question 1); no approval block is written until it is. The link from Governance has no cross-domain contract."
+    open_note: "Approval settled by Finance & Investor Relations 2. Still open: what follows a board refusal, an error code for borrowing without consensus, and the route to outside counsel; the link from Governance has no cross-domain contract."
 
   - id: "mgmt:operation/credit-facility-management/propose-covenant-report"
     purpose: "Draft a covenant report for a facility from the financial figures supplied."
@@ -219,7 +235,7 @@ operations:
 events: []
 
 open_questions:
-  - "No operation arranges a facility or approves borrowing: who may approve borrowing is not recorded (mgmt.undecided.borrowing-approval-not-defined)."
+  - "No operation arranges a facility or approves borrowing: borrowing is agreed by Management Team consensus and approved by the board (Finance & Investor Relations 2), outside this capability."
   - "The interface with banks and lenders is external and goes through an anti-corruption layer; no event is defined for it because it is not a link between domains."
   - "The links from Governance (signing authority) and to the disclosure gate have no cross-domain contract, so their facts are input facts only."
   - "Whether a covenant at risk is reported to Enterprise risk as financial exposure is open; no operation reports it."

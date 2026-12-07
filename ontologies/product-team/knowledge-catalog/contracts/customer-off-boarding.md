@@ -141,9 +141,9 @@ Not reported: an edge with Product handover (`pt:capability/product-handover`). 
 2. No context-map row links Customer success & accounts with DevOps, Pricing & subscriptions, Sales & customer contracts or Product succession & continuity for off-boarding, and none carries the stopping of billing to Revenue collection & billing operations; whether billing stops on the billing data that already crosses from Pricing & subscriptions, or on a separate call, is not recorded.
 3. When a subscription stopped for non-payment ends and passes to off-boarding.
 4. What is returned, in what form and by when; what is kept and deleted, with what evidence; what notice or period of access the customer is owed. No legal point is stated; US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it and no source is in the RAG.
-5. Which steps of a retirement are done here and which in Product retirement execution.
+5. Which steps of a retirement are done here and which in Product retirement execution. Partly settled (Customer Experience 9): one case per customer here, each environment closure called for and approved per customer.
 6. Whether the stopping of billing and the recording of reasons are conditions of completion; a customer may give no reasons.
 7. A withdrawn cancellation, a customer who does not answer on data return, and a credit or refund due at the ending.
-8. Whether a case has one approval or one for each irreversible step, and who approves the cases of a retirement.
+8. Whether a case has one approval or one for each irreversible step. Settled for a retirement (Customer Experience 9): each customer's case is approved on its own.
 9. Whether customer user accounts inside a product fall under Identity & access management or the Product Team alone, and how deletion reaches backups (journey gaps).
 10. Guarantee 8 has no scenario.

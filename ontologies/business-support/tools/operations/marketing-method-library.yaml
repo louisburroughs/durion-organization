@@ -76,18 +76,19 @@ operations:
       moment: before_effect
       what_is_approved: "The new or revised marketing method, before any team can pick it up."
     open: true
-    open_note: "Whether the advertising, consent and privacy stage is a condition of publication (contract open question 5), retirement (open question 1), the corporate brand's usage rules (open question 4) and the sharing of a team's practice (open question 7) are open."
+    open_note: "The sharing of a team's product-specific or sensitive practice is open (contract open question 4). The check before publication, a superseded constraint and the corporate brand's rules are decided (Marketing & Analytics Enablement 1, 3 and 9)."
 
   - id: "bss:operation/marketing-method-library/approve-method-release"
     purpose: "Approve a proposed marketing method so that it is published in the shared library."
     kind: command
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed method and
-      judges it sound. Declining leaves what was last published as it is.
+      judges it sound, and the method's advertising, consent and privacy check has passed.
+      Declining leaves what was last published as it is.
     when_not_to_use: >-
       An AI agent never calls it. It approves a method only, never a team's marketing,
       a campaign or a corporate communication, and it is not an approval a team needs
-      before using a published method.
+      before using a published method. It never publishes a method whose check has not passed.
     inputs:
       - fact: "Proposed release awaiting approval"
         from: "bss:subdomain/marketing-methods-training"
@@ -105,7 +106,7 @@ operations:
     guarantees: [1, 2]
     errors:
       - "bss.declined.marketing-method-draft-not-accepted"
-      - "bss.undecided.method-check-before-publication"
+      - "bss.not-ready.marketing-constraints-not-approved"
     permission: "bss:permission/marketing-method-library/approve-method-release"
     callers:
       roles:
@@ -118,7 +119,7 @@ operations:
       moment: before_effect
       what_is_approved: "The new or revised marketing method, before any team can pick it up."
     open: true
-    open_note: "How a published method is listed in the service catalog has no context-map row (contract open question 6)."
+    open_note: "How a published method is listed in the service catalog has no context-map row (contract open question 3)."
 
   - id: "bss:operation/marketing-method-library/read-published-method"
     purpose: "Pick up a published shared marketing method."
@@ -145,7 +146,7 @@ operations:
         to: "mgmt:subdomain/brand-corporate-communications"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6, 7]
     errors:
       - "bss.not-found.no-marketing-method-published"
       - "bss.not-ready.marketing-method-not-approved"

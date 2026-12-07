@@ -187,7 +187,8 @@ events:
     operation: "bss:operation/preliminary-candidate-screening/approve-screening-result"
 
 open_questions:
-  - "The team's request is an input, not an operation: under this mode every command needs approval before effect, and an approved request would read as a gate on the team. How a request is recorded is open."
+  - "The team's request is an input, not an operation: under this mode every command needs approval before effect, and an approved request would read as a gate on the team. It comes straight to Candidate screening support, not through Service request intake (steward survey People Enablement 1); how it is recorded there is still open."
+  - "No cross-domain contract or event carries 'screening delivered' to Service usage recording (People Enablement 1); the context-map row is to be added."
   - "No operation covers a team challenging a result or its reasons, or asking about candidates who did not pass: no rule exists for either (bss.undecided.screening-result-challenge, bss.undecided.candidates-not-passed)."
   - "Screening criteria: source, agreement and any equal-employment check are open (contract open question 2)."
   - "Whether a reference check is part of screening is open (contract open question 1)."

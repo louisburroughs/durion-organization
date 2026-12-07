@@ -19,6 +19,9 @@ sources:
   - bss:catalog/capability/team-process-improvement
   - tech:catalog/capability/team-process-improvement
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 13)
 ---
 
 # Team process improvement
@@ -66,6 +69,8 @@ Settled by a source:
 - **Only the team's own processes; no central quality function.** Domain map, Decisions from review. Another team's processes are that team's; no one outside the team approves the team's process changes.
 - **Who does what is changed in Responsibilities & TMLUs, not here.** Graph relation and contributing role; `pt:journey/team-process-improvement`, stage 3 ([Responsibility allocation](responsibility-allocation.md)).
 - **The walks are not run here.** Domain map, Decisions from review.
+- **The team's consensus is a precondition of a process change**, not only a step that comes before it in order: a process change binds the team (steward survey, Management 6, 7 December 2026).
+- **Coaching content is never part of what is passed on to show at a walk.** The coaching confidentiality policy governs this capability as well as Cross-team improvement sharing (steward survey, Management 13).
 
 Not settled; each is an open question:
 
@@ -77,6 +82,7 @@ Not settled; each is an open question:
 - [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team catalog).
 - [Retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support catalog): reaches the process changes the team keeps itself. No period is set for them (open question 6).
 - "Each team improves its own processes ... There is no central quality function" (domain map, Decisions from review): no catalog rule entry (open question 7).
+- [Coaching content stays behind the confidentiality wall](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md) (Business Support catalog; steward survey, Management 13).
 
 ## Used by
 
@@ -97,7 +103,7 @@ A process change names no one in itself. A review of how the team works can turn
 
 ## Open questions
 
-1. **What the team may show:** whether every agreed process change is available to show at a walk, or the team decides by consensus which ones (also an open question in [Cross-team improvement sharing](cross-team-improvement-sharing.md)).
+1. Settled; no longer open: **what the team may show.** Any agreed process change may be offered to show at a walk without a further consensus (steward survey, Management 6; [Cross-team improvement sharing](cross-team-improvement-sharing.md)).
 2. Whether a review of how the team works may concern an individual member's work, and what an AI agent may read to surface patterns.
 3. How often the team reviews how it works; the walk journey's stage 1 gap says "How often walks happen is not decided".
 4. Whether "no change needed" is a recorded outcome.

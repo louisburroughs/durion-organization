@@ -40,13 +40,13 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "When a report is made; reports from people, customers or vendors have no row (contract Inputs). Personal data is open."
+        note: "When a report is made. A customer's report out of hours comes straight here (Data Management & Security 5), but no row carries it yet; reports from people or vendors have no row (contract Inputs). Personal data is open."
     outputs:
       - fact: "The security alert"
         to: "bss:role/security-incident-responder"
         personal_data: true
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 7]
     errors:
       - "bss.undecided.security-incident-classification"
       - "bss.undecided.out-of-hours-reachability"
@@ -58,7 +58,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: not_applicable
     open: true
-    open_note: "Working hours, who is reachable and how fast are open (contract open question 1)."
+    open_note: "Decided that an on-call rotation of roles answers and that customer reports out of hours come straight here (Data Management & Security 5). Still open: working hours, which roles hold the rotation and how fast (contract open question 1)."
 
   - id: "bss:operation/out-of-hours-security-response/notify-out-of-hours-responder"
     purpose: "Bring in the reachable Security incident responder for an alert or report outside working hours."

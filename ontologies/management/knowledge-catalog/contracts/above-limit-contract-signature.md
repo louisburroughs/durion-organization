@@ -62,10 +62,11 @@ Promises a team whose contract exceeds its delegated signature limit that the co
 4. A returned contract binds nobody and carries its reasons ("A contract that is not signed is returned to the team with reasons").
 5. The signature of a sale's transaction contracts does not by itself pass the product's intellectual property; that still needs an approved assignment ("The transaction contracts of a product sale are signed by someone who may bind the company"; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`).
 6. The signature moves no ownership of the contract: what Durion owes a customer after signature stays with the Product Team (policy, point 5). No scenario.
+7. A company-level transaction or a product sale or spin-off is not signed without the board's resolution and any required vote, certified; a failed vote or signature ends it as abandoned, with reasons in the corporate records ("A transaction is not signed without the board's resolution"; "A failed vote ends the transaction as abandoned").
 
 ## Error behaviour
 
-Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); `bss.undecided.delegated-limit-values` and `mgmt.undecided.transaction-signatory-not-named` exist, the others are new with this contract.
+Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); `bss.undecided.delegated-limit-values`, `mgmt.undecided.transaction-signatory-not-named`, `mgmt.not-ready.board-decision-not-given`, `mgmt.not-ready.vote-outcome-not-certified` and `mgmt.withdrawn.product-sale-abandoned` exist, the others are new with this contract. `mgmt.undecided.board-approval-before-signature` is no longer used (Strategy & Governance 9).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -77,8 +78,10 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | The signatory decides not to sign | `mgmt.declined.contract-returned-with-reasons` | The contract is returned with reasons and binds nobody (guarantee 4) | Open: what the team may then do (entry, Exceptions) |
 | A signature decision is asked about and none is recorded for the contract | `mgmt.not-found.signature-decision-not-found` | Nothing is returned | Checks whether the contract was passed on |
 | No rule says who on the list signs this kind of contract | `mgmt.undecided.above-limit-signatory-not-named` | Nothing is signed | Stops and raises the open question (entry, open question 2). For a sale's transaction contracts the existing `mgmt.undecided.transaction-signatory-not-named` names the same gap |
-| It must be known what the review tests, or whether risk or trade-compliance input is a condition of signature | `mgmt.undecided.above-limit-review-criteria` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
-| It must be known whether the board approves the sale or spin-off of a product before signature | `mgmt.undecided.board-approval-before-signature` | Nothing is signed on an assumption | Stops and raises the open question (entry, open question 3) |
+| It must be known what the review tests, or whether risk or trade-compliance input other than the vendor-choice checks is a condition of signature | `mgmt.undecided.above-limit-review-criteria` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
+| A transaction's contracts are to be signed and the board has not resolved on it | `mgmt.not-ready.board-decision-not-given` | Nothing is signed (precondition 5) | Waits for the board's resolution (Board reporting) |
+| A transaction's contracts are to be signed and a required vote has not been certified | `mgmt.not-ready.vote-outcome-not-certified` | Nothing is signed (precondition 5) | Waits for the certified outcome |
+| The vote fails or the signature does not take place | `mgmt.withdrawn.product-sale-abandoned` | The transaction ends as abandoned, with reasons in the corporate records (guarantee 7) | The prepared items are withdrawn. The code names the product sale; a company-level transaction needs its own code (survey knock-on notes) |
 | The other party withdraws before signature | `mgmt.withdrawn.counterparty-withdrew-before-signature` | Nothing is signed. Open: what else follows | Open |
 
 ## Rules enforced

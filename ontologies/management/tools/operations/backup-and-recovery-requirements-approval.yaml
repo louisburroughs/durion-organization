@@ -15,12 +15,12 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "mgmt:operation/backup-and-recovery-requirements-approval/propose-assessment"
-    purpose: "Draft an assessment of proposed product backup and recovery requirements for completeness and cost, for the Standards steward."
+    purpose: "Draft an assessment of proposed product backup and recovery requirements for completeness and cost, with the check against security policies and obligations, and pass it to Technical standards approval for the Management Team's decision."
     kind: command
     when_to_use: >-
       Use it when the Technical Team has put forward backup and recovery requirements through Technical standards.
     when_not_to_use: >-
-      It approves and returns nothing, and binds no team. It does not touch the corporate continuity plan or any product's backups.
+      It approves and returns nothing, and binds no team; the decision is the Management Team's, by consensus with the CTO's agreement, in Technical standards approval. It does not touch the corporate continuity plan or any product's backups.
     inputs:
       - fact: "The proposed backup and recovery requirements"
         from: "tech:subdomain/technical-standards"
@@ -31,6 +31,11 @@ operations:
         personal_data: false
         required: open
         note: "No context-map row carries them to Standards (contract, Inputs)."
+      - fact: "The published security policies and obligations"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "With Compliance's obligations; the check is required before the decision (Shared Operations 2). No context-map row yet carries the security policies to Standards."
       - fact: "The approved backup and recovery requirements in force"
         from: "mgmt:subdomain/standards"
         personal_data: false
@@ -38,15 +43,14 @@ operations:
         note: "For a revision."
     outputs:
       - fact: "The drafted assessment"
-        to: "mgmt:role/standards-steward"
+        to: "mgmt:capability/technical-standards-approval"
         personal_data: false
-    preconditions: [1, 3]
-    guarantees: [3, 6]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 6, 7]
     errors:
       - "mgmt.not-ready.backup-recovery-requirements-not-proposed"
       - "mgmt.not-found.standard-not-published"
-      - "mgmt.undecided.standards-proposal-review-route"
-      - "mgmt.undecided.security-and-obligations-check-in-approval"
+      - "mgmt.not-ready.requirements-decision-not-made"
     permission: "mgmt:permission/backup-and-recovery-requirements-approval/propose-assessment"
     callers:
       roles:
@@ -57,97 +61,9 @@ operations:
       required: true
       approver_role: "mgmt:role/standards-steward"
       moment: before_effect
-      what_is_approved: "The drafted assessment, before it is used to approve or return the proposal."
-    open: true
-    open_note: "Who is consulted, and whether the security and obligations check is part of the assessment, are open (contract open questions 2 and 3)."
-
-  - id: "mgmt:operation/backup-and-recovery-requirements-approval/approve-requirements"
-    purpose: "Approve proposed backup and recovery requirements, passing them to Standards publication and versioning to bind every Product Team."
-    kind: command
-    when_to_use: >-
-      Use it when the Standards steward has read the drafted assessment and decided to approve the requirements.
-    when_not_to_use: >-
-      Never called by an AI agent. It publishes nothing itself, runs no backup and does not set the corporate continuity plan.
-    inputs:
-      - fact: "The proposed backup and recovery requirements"
-        from: "tech:subdomain/technical-standards"
-        personal_data: false
-        required: always
-      - fact: "The drafted assessment"
-        from: "mgmt:subdomain/standards"
-        personal_data: false
-        required: always
-      - fact: "Technical judgement"
-        from: "mgmt:role/chief-technology-officer"
-        personal_data: false
-        required: open
-        note: "Whether the CTO's agreement is a condition of approval is open (contract open question 4)."
-    outputs:
-      - fact: "The approved backup and recovery requirements"
-        to: "mgmt:subdomain/standards"
-        personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 3, 4, 5, 6]
-    errors:
-      - "mgmt.not-ready.requirements-decision-not-made"
-      - "mgmt.not-permitted.continuity-plan-not-set-in-standards"
-      - "mgmt.undecided.requirements-approval-boundary-with-technical-standards"
-      - "mgmt.undecided.standards-approval-authority"
-      - "mgmt.undecided.standard-version-and-transition-rules"
-    permission: "mgmt:permission/backup-and-recovery-requirements-approval/approve-requirements"
-    callers:
-      roles:
-        - "mgmt:role/standards-steward"
-      ai_agent: none
-      on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "mgmt:role/standards-steward"
-      moment: before_effect
-      what_is_approved: "That the proposed requirements are approved as a standard every Product Team meets."
-    open: true
-    open_note: "Whether the decision is taken here or in Technical standards approval, and who decides, are open (contract open questions 1 and 4)."
-
-  - id: "mgmt:operation/backup-and-recovery-requirements-approval/decline-requirements"
-    purpose: "Return proposed backup and recovery requirements to the Technical Team with reasons."
-    kind: command
-    when_to_use: >-
-      Use it when the Standards steward has read the drafted assessment and decided not to approve the requirements.
-    when_not_to_use: >-
-      Never called by an AI agent. Nothing of a returned proposal passes to publication or binds a team.
-    inputs:
-      - fact: "The proposed backup and recovery requirements"
-        from: "tech:subdomain/technical-standards"
-        personal_data: false
-        required: always
-      - fact: "The drafted assessment"
-        from: "mgmt:subdomain/standards"
-        personal_data: false
-        required: always
-    outputs:
-      - fact: "The return of a proposal"
-        to: "tech:subdomain/technical-standards"
-        personal_data: false
-    preconditions: [1, 2]
-    guarantees: [2, 3]
-    errors:
-      - "mgmt.declined.backup-recovery-requirements-returned"
-      - "mgmt.not-ready.requirements-decision-not-made"
-      - "mgmt.undecided.requirements-decision-route-to-technical-team"
-      - "tech.undecided.standard-proposal-resubmission-after-decline"
-    permission: "mgmt:permission/backup-and-recovery-requirements-approval/decline-requirements"
-    callers:
-      roles:
-        - "mgmt:role/standards-steward"
-      ai_agent: none
-      on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "mgmt:role/standards-steward"
-      moment: before_effect
-      what_is_approved: "The return of the proposal and the reasons given."
-    open: true
-    open_note: "No context-map row carries the return to the Technical Team; whether it may be put forward again is open (contract open questions 5 and 8)."
+      what_is_approved: "The drafted assessment, before it passes to Technical standards approval for the decision."
+    open: false
+    open_note: "Settled by Shared Operations 1 and 2: this is a review step, the check against security policies and obligations is part of it, and Standards runs no consultation of its own. The approve and decline operations moved to Technical standards approval."
 
   - id: "mgmt:operation/backup-and-recovery-requirements-approval/check-requirements"
     purpose: "Show which approved backup and recovery requirements apply, so that the corporate continuity plan or a product's backups can be checked against them."
@@ -184,6 +100,7 @@ operations:
     open_note: "No row carries the requirements to Enterprise risk, and the Product Team rows end in Product engineering (contract open questions 6 and 7)."
 
 open_questions:
-  - "No event is defined: approved requirements pass to Standards publication and versioning in the same subdomain, which publishes them to teams."
+  - "No event is defined: the assessment passes to Technical standards approval in the same subdomain, and approved requirements reach teams through Standards publication and versioning."
   - "The proposal arrives on a row the Technical Team owns; it is an input fact here, not a consumed event."
-  - "No context-map row carries the return to the Technical Team or the requirements to Enterprise risk, so no event announces either."
+  - "No context-map row carries the requirements to Enterprise risk, so no event announces them."
+  - "The approve-requirements and decline-requirements operations were removed (Shared Operations 1): the decision, and the return with reasons, are made in Technical standards approval. permissions.yaml and access-capabilities.yaml need regenerating."

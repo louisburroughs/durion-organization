@@ -31,7 +31,7 @@ Candidate, from the graph: **AI-assisted**, **in-house**. "Criteria are agreed i
 
 ## Starts when
 
-A team with an open role has asked Business Support to screen candidates for it, and the role's requirements are available from the team.
+A team with an open role has asked Business Support to screen candidates for it, and the role's requirements are available from the team. The request comes straight to Candidate screening support, not through Service request intake (decided 7 December 2026, steward survey People Enablement 1).
 
 ## Ends when
 

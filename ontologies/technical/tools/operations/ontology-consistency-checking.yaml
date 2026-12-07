@@ -128,8 +128,8 @@ operations:
       - fact: "The consistency report"
         to: "pt:role/catalog-steward"
         personal_data: false
-    preconditions: [1, 2, 4]
-    guarantees: [1, 3, 4, 6]
+    preconditions: [1, 2, 4, 6]
+    guarantees: [1, 3, 4, 6, 7, 8]
     errors:
       - "tech.not-ready.consistency-checks-not-published"
       - "tech.not-found.ontology-to-check-not-found"
@@ -137,7 +137,6 @@ operations:
       - "tech.undecided.consistency-criteria-not-defined"
       - "tech.undecided.product-graph-schema-not-agreed"
       - "tech.undecided.ontology-preservation-measure-not-defined"
-      - "tech.undecided.consistency-results-sharing-not-defined"
       - "tech.undecided.migration-method-input-not-agreed"
       - "tech.declined.outside-ontology-consistency-checking"
     permission: "tech:permission/ontology-consistency-checking/check-ontology-consistency"
@@ -148,7 +147,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The criteria, the product graph's types, what the checks read and where results may go are open (contract open questions 1, 3, 5 and 6)."
+    open_note: "The criteria, the product graph's types, what the checks read and whether results go to Technology portability & migration methods are open (contract open questions 1, 3, 5 and 6). Sharing for the practice assessment and the transfer check's timing are settled (Knowledge Engineering 9 and 12)."
 
   - id: "tech:operation/ontology-consistency-checking/check-meaning-contradictions"
     purpose: "Have an AI agent flag possible contradictions in meaning between entries of a named product ontology, as flags for the Catalog steward."

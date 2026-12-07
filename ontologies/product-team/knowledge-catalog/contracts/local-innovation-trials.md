@@ -104,8 +104,8 @@ Report only; proposed, not in a graph. Edges to capabilities of `tech:journey/in
 ## Open questions
 
 1. Whether a trial runs on the live product (graph mode reason) or in a non-production sandbox (SRE's contribution; journey stage 3), and whether it may touch customers or customer data.
-2. Whether a trial is funded from the R&D share or the operating budget.
-3. Which rows carry a sandbox from SRE and funding from Profit participation allocation into Local innovation: none exists.
+2. *Settled (Product Evolution 6):* from the R&D share once a profit share exists, committed when the team agrees the split; until then from the operating budget.
+3. Which rows carry a sandbox from SRE and funding from Profit participation allocation (or, before a profit share exists, Team budget & P&L) into Local innovation: none exists.
 4. Whether the Innovation liaison or the team by consensus chooses what is tried, and what "small scale" bounds.
 5. Whether a trial must come before sharing or referral.
 6. What a trial result holds, and whether it may name members or hold customer information. *Proposed:* it names no person and no customer.

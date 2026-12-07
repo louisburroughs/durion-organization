@@ -37,19 +37,20 @@ Privacy & data protection reads privacy obligations from Compliance's register (
 
 ## Preconditions
 
-1. A law, regulation or binding obligation affecting Durion has been enacted, amended or newly applies, or Compliance has published a new version of the obligations register (journey `bss:journey/legal-obligation-tracking`, trigger; scenario "A change in the law is taken into the view and passed to Compliance").
+1. A law, regulation or binding obligation affecting Durion has been enacted, amended or newly applies (journey `bss:journey/legal-obligation-tracking`, trigger; scenario "A change in the law is assessed and passed to Compliance").
 2. The third-party expert service can be instructed (`bss:catalog/policy/legal-advice-from-third-party-expert-service`). Open: which capability puts the service in place.
-3. Before a change stands in the view or is passed on: the Regulatory advisor has approved it (scenario "A change to the view stands only after the Regulatory advisor has approved it").
+3. Before an assessment is passed on: the Regulatory advisor has approved it (scenario "An assessment is passed on only after the Regulatory advisor has approved it").
 
 ## Guarantees
 
-1. The view of the legal obligations that bind Durion is current: an approved change is in it, with the jurisdiction it comes from. Where the answer depends on a US state that is not recorded, that is named as an open point and no state is chosen (scenario "A change in the law is taken into the view and passed to Compliance"; repository jurisdiction convention).
-2. Whether and how a change binds Durion is what the third-party expert service said, and no change stands in the view or is passed on until the Regulatory advisor has approved it (scenario "A change to the view stands only after the Regulatory advisor has approved it").
-3. Each approved new or changed obligation is passed to Compliance, with where it comes from (scenario "A change in the law is taken into the view and passed to Compliance").
-4. Tracking never publishes or changes the obligations register: the register holds only what Compliance has published (scenario "Tracking does not publish or change the obligations register").
-5. A legal requirement of privacy law is handed to Privacy & data protection with its jurisdiction; no privacy requirement is set or published here (scenario "Legal requirements for privacy go to Privacy & data protection, where privacy requirements are set").
-6. Contract support has the regulatory terms the templates must carry; no template or clause is changed here (scenario "Changes in the law are collected for the upkeep of contract templates and change no template").
+1. An approved change names the jurisdiction it comes from. Where the answer depends on a US state that is not recorded, that is named as an open point and no state is chosen (scenario "A change in the law is assessed and passed to Compliance"; repository jurisdiction convention).
+2. Whether and how a change binds Durion is what the third-party expert service said, and nothing is passed on until the Regulatory advisor has approved it (scenario "An assessment is passed on only after the Regulatory advisor has approved it").
+3. Each approved new or changed obligation is passed to Compliance, with where it comes from (scenario "A change in the law is assessed and passed to Compliance").
+4. Tracking keeps no view or register of its own and never publishes or changes the obligations register; the register is the single source, and any mandatory change is declared by Compliance (Legal 14; scenario "Tracking keeps no view or register of its own").
+5. A change in privacy law goes to Compliance, and Privacy & data protection reads it from the register; no privacy requirement is set or published here (Legal 14; scenario "A change in privacy law reaches Privacy & data protection through the register").
+6. Contract support has the assessment a template carrying regulatory terms waits for; no template or clause is changed here (Legal 4; scenario "A template carrying regulatory terms waits for the assessment of the law change behind it").
 7. It promises nothing about completeness: the repository does not record which laws bind Durion or which states are involved (entry, Evidence; no scenario).
+8. Advice on an obligation is given only on request; the obligation binds whether or not advice was asked (Legal 6; scenario "An obligation binds whether or not advice was asked").
 
 ## Error behaviour
 
@@ -58,7 +59,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A change is put forward without saying what changed or where it comes from | `bss.not-ready.obligation-change-not-identified` (*new*) | Nothing is handed to the outside service. *Proposed shape:* no scenario covers it | Says what changed and where it comes from, then asks again |
-| The view is relied on for a change the Regulatory advisor has not approved | `bss.not-ready.obligation-view-change-not-approved` (*new*) | The view does not hold the change; nothing has been passed on (guarantee 2) | Waits; asks the Regulatory advisor |
+| An assessment the Regulatory advisor has not approved is relied on | `bss.not-ready.obligation-view-change-not-approved` (*new*) | Nothing has been passed on (guarantee 2). The code's name still says "view"; a rename is listed in the survey knock-on notes | Waits; asks the Regulatory advisor |
 | The Regulatory advisor does not accept the service's assessment or the proposed change | `bss.declined.obligation-view-change-not-accepted` (*new*) | The change does not stand and is not passed on. Open: what happens next | The Regulatory advisor has it assessed again or goes back to the service |
 | This capability is asked to publish or change the obligations register | `bss.not-permitted.obligations-register-published-in-compliance` (*new*) | The register is unchanged (guarantee 4) | Takes it to Compliance |
 | This capability is asked to set or publish a privacy requirement, or to change a template | `bss.not-permitted.obligation-tracking-changes-only-the-view` (*new*) | Nothing but the view is changed (guarantees 5 and 6) | Takes it to Privacy & data protection or Contract support |

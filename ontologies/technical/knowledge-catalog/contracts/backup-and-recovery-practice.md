@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
 ---
 
 # Backup and recovery practice: capability contract
@@ -39,7 +40,7 @@ Promises every Product Team that a backup and recovery practice and its tooling 
 | Check definitions for the approved requirements | The requirements in testable form | Technical standards (`tech:catalog/contract/standards-check-definition`). Open: no context-map row to this subdomain (entry, open questions 4 and 5) | no | Open |
 | A recovery demonstration | That backing up, restoring and recovering with the practice was demonstrated in a tools-development sandbox | Reliability & observability practices (graph mode reason "demonstrate recovery") | no | Open: whether before acceptance (entry, open question 7) |
 | The acceptance or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
-| That the offered practices are asked for | A Product Team looks for the backup and recovery practices on offer | SRE and DevOps, Product Teams. Open: by which row (entry, open question 3) | no | when a team asks |
+| That the offered practices are asked for | A Product Team looks for the backup and recovery practices on offer | SRE and DevOps, Product Teams, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1) | no | when a team asks |
 
 ## Outputs
 
@@ -47,7 +48,7 @@ Promises every Product Team that a backup and recovery practice and its tooling 
 | --- | --- | --- | --- |
 | The drafted practice, awaiting acceptance | The draft and its tooling | Reliability practice engineer | no |
 | A recorded recovery demonstration | That a recovery was demonstrated with the practice in a named tools-development sandbox, and whether it worked | Reliability & observability practices | no |
-| An offered backup and recovery practice | A practice and its tooling a Product Team may use to meet the approved requirements in its own product | Product Teams. Open: by which route (entry, open question 3); read in Backup and restore operation (DevOps) and Recovery exercising (SRE, `pt:catalog/contract/recovery-exercising`, Inputs, "Recovery exercise practice and tooling") | no |
+| An offered backup and recovery practice | A practice and its tooling a Product Team may use to meet the approved requirements in its own product | Product Teams' SRE and DevOps, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1); read in Backup and restore operation (DevOps) and Recovery exercising (SRE, `pt:catalog/contract/recovery-exercising`, Inputs, "Recovery exercise practice and tooling") | no |
 | That a practice is offered to no team | That the draft was declined or is not accepted | Whoever drafted or asked for it | no |
 
 ## Preconditions
@@ -62,7 +63,7 @@ Promises every Product Team that a backup and recovery practice and its tooling 
 
 1. A practice is offered only once the Reliability practice engineer has accepted it (scenario "A backup and recovery practice is offered only once the Reliability practice engineer has accepted it").
 2. A drafted practice that is not accepted, or is declined, is offered to no team, and the practices already offered are unchanged (scenario "A drafted practice that is not accepted, or is declined, is offered to no team").
-3. An accepted practice and its tooling are offered to every Product Team, as a service published once (first scenario; Technical context map, domain coupling, open host service). The route is open (entry, open question 3).
+3. An accepted practice and its tooling are offered to every Product Team, as a service published once (first scenario; Technical context map, domain coupling, open host service), on the row "reliability and observability practices & tooling" to SRE and DevOps; the backup and recovery requirements themselves travel the standards path, not this row (decision, Delivery Practices & Tooling 1).
 4. Provided, not run: the Technical Team backs up, restores and rehearses no product, runs no tooling in a team's pipeline and records no product's recovery result (scenario "A Product Team backs up, restores and rehearses its own product"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Product Team context map, section 4).
 5. Recovery is demonstrated only in the Technical Team's tools-development sandboxes, never in production or in a Product Team's sandbox (same scenario; same policy, points 1 and 2).
 6. An offered practice binds no team and adds nothing to the approved requirements; only the requirements approved in Standards bind (scenario "An offered practice binds no team and adds nothing to the approved requirements"; Technical domain map, purpose and Decisions from review; `mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk`, point 2).
@@ -86,7 +87,6 @@ All `tech.` codes are new and proposed in this run's notes, except those marked 
 | The capability is asked to back up, restore or rehearse a product, run tooling in a team's pipeline or record a product's recovery result | `tech.declined.product-backup-and-recovery-stays-with-team` (existing) | Nothing is done in any product (guarantee 4) | Takes it to the Product Team that owns the product (Backup and restore operation; Recovery exercising) |
 | The capability is asked to require a team to use a practice, or to treat it as adding to the approved requirements | `tech.declined.backup-recovery-practice-is-not-a-requirement` | No team is required to use it (guarantee 6) | A requirement comes only from Standards, proposed through Technical standards |
 | A practice is asked to set a retention period for backups or to lift or override a legal hold | `tech.declined.backup-retention-is-set-in-records-management` | Nothing is set or lifted here (guarantee 7) | Takes it to Records management & retention (Business Support Team) |
-| A practice is to be offered to SRE or DevOps and it is not recorded which context-map row carries it | `tech.undecided.backup-recovery-practice-route-to-product-team` | The practice stays accepted and unoffered on any unrecorded route | Stops and raises the open question (entry, open question 3) |
 | The approved requirements or their check definitions are to be drawn on and no row carries them to this subdomain | `tech.undecided.approved-backup-requirements-route-to-practice` | Nothing is drawn on an assumed route | Stops and raises the open question (entry, open question 4) |
 | It is needed whether backup and restore tooling is provided here or in Monitoring tooling provision | `tech.undecided.observability-tooling-split` (existing) | Nothing is offered on an assumed split | Stops and raises the open question (entry, open question 6) |
 | It is needed what is checked, and whether a recovery is demonstrated, before a practice is accepted | `tech.undecided.backup-recovery-practice-checks-before-acceptance` | Nothing is accepted on an assumed check | Stops and raises the open question (entry, open question 7) |

@@ -156,7 +156,7 @@ operations:
     open: true
     open_note: "Contract open question 1: the content of the corporate rules is not recorded. Settled (Finance 1): the structure stands until the team agrees a new one, and a rebuilt team keeps it. No approval block is written: the team's consensus is the decision, and no single role approves it."
 
-  - id: "pt:operation/bonus-structure-design/work-out-bonus-allocations"
+  - id: "pt:operation/bonus-structure-design/propose-bonus-allocations"
     purpose: "Works out by rule the per-member bonus allocations that follow from the standing structure and the agreed bonus portion, and keeps them in Profit participation allocation's own record."
     kind: command
     when_to_use: >-
@@ -249,39 +249,6 @@ operations:
     open: true
     open_note: "Contract open question 7 and the cross-domain contract's questions 2 and 3: the period and the date by which allocations must arrive are not recorded. Settled (Finance 3 and 4): only a failing item comes back, with reasons; nil is reported as nothing allocated."
 
-  - id: "pt:operation/bonus-structure-design/receive-failing-item"
-    purpose: "Receives an allocation Payroll & benefits returned because it failed a check of facts, with the reasons."
-    kind: command
-    when_to_use: >-
-      Use it when Payroll & benefits returns an item: a person who is not a
-      current employee or not a member of the team, or a total above the
-      bonus portion.
-    when_not_to_use: >-
-      It is not an approval or a refusal of the team's choice; no role
-      approves it (Finance 3). It changes no other allocation.
-    inputs:
-      - fact: "The failing item, with reasons"
-        from: "mgmt:subdomain/payroll-benefits"
-        personal_data: true
-        required: always
-        note: "No context-map row carries it back yet: the link is one-way today. Payroll's checks need agreement from mgmt-human-resources."
-    outputs:
-      - fact: "The failing item, with reasons, for correction"
-        to: "pt:role/profit-participation-steward"
-        personal_data: true
-    preconditions: [4]
-    guarantees: [9]
-    errors:
-      - "pt.undecided.bonus-coverage-on-membership-change"
-    permission: "pt:permission/bonus-structure-design/receive-failing-item"
-    callers:
-      roles:
-        - "pt:role/profit-participation-steward"
-      ai_agent: with_person
-      on_behalf_of: required
-    open: true
-    open_note: "No cross-domain contract or context-map row carries the failing item back from Payroll & benefits yet; Payroll's code is defined by the Management Team."
-
 events:
   - id: "pt:event/bonus-structure-design/bonus-allocations-agreed"
     direction: emits
@@ -301,9 +268,9 @@ events:
 open_questions:
   - "The content of the corporate bonus rules is not recorded and no context-map row brings them from Governance into Profit participation allocation (contract open question 1)."
   - "No operation carries an approval block: the mode is AI-assisted and the decision is the team's consensus on the structure; the allocations follow by rule (Finance 1)."
-  - "A member's bonus is personal data in four operations and one event; the flags have not been reviewed by Data Management & Security, and privacy requirements for the hand-over to Payroll & benefits are not written."
+  - "A member's bonus is personal data in three operations and one event; the flags have not been reviewed by Data Management & Security, and privacy requirements for the hand-over to Payroll & benefits are not written."
   - "Whether a bonus structure names members is Open (contract open question 5); it is marked as not personal data here and must be reviewed once that is answered."
   - "Guarantees 3, 7 and 10 (never changes a TMLU; the team pays no bonus itself; promises nothing about payment) have no error code for an attempt to do otherwise."
-  - "The failing item returned by Payroll & benefits (Finance 3) has no cross-domain contract and no context-map row back yet; receive-failing-item has no event until it does."
+  - "The failing item returned by Payroll & benefits (Finance 3) has no cross-domain contract and no context-map row back yet, so no operation records it (a record-returned-bonus-item operation would follow once the link exists; guarantee 9)."
   - "The graph has no role id for a team member as such, so the members who take part in the design appear only through the candidate roles."
-  - "The permission id for work-out-bonus-allocations keeps the earlier name (propose-bonus-allocations); receive-failing-item has a new permission id. permissions.yaml is reassembled in pass 2."
+  - "propose-bonus-allocations keeps its id: under Finance 1 it works out the allocations by rule and proposes nothing to a consensus."

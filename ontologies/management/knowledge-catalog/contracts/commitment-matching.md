@@ -40,22 +40,22 @@ Promises the Management Team that planned work is matched to a member only when 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The proposed commitment match | Which planned work is proposed for which member | Management Team work coordinator; the member, for confirmation | yes |
-| The commitment match | Which planned work is matched to which member, confirmed and approved | Project management (the team's plan; Progress tracking) | yes; held in Project management |
-| Unmatched work | Which planned work no member's commitments cover; it names no person | Management Team work coordinator. Open: what follows (entry, open question 3) | no |
+| The commitment match | Which planned work is matched to which member, confirmed by the member | Project management (the team's plan; Progress tracking) | yes; held in Project management |
+| Unmatched work | Which planned work no member's commitments cover; it names no person | Responsibilities & TMLUs (Responsibility allocation), same domain; then, if reallocation does not close it, Membership & hiring (steward survey decision, Team Management 5) | no |
 
 ## Preconditions
 
 1. Planned work to match exists, drafted or revised in Project management (specification, Background; made true by `mgmt:capability/team-work-planning`).
-2. The Management Team's allocation of responsibilities is recorded (specification, Background; made true by `mgmt:capability/responsibility-allocation`).
+2. The Management Team's allocation of responsibilities is recorded (specification, Background; made true by `mgmt:capability/responsibility-allocation`). After a departure, the new allocation is recorded (steward survey decision, Team Management 5).
 3. Before a match stands: the member has confirmed taking the work on ("Planned work is matched to a member who confirms it"; "A match the member has not confirmed does not stand"; graph mode reason, candidate).
-4. Before a match is passed on: a person holding the approving role has approved it (graph mode; approver *Proposed*).
+4. *Removed by the steward survey decision (Team Management 3):* the member's confirmation is the only approval; no second approval is needed before a match is passed on. The number is kept so that the tool design's references stay stable.
 
 ## Guarantees
 
-1. Each piece of planned work considered is matched to a member who confirmed taking it on, with the match approved, or is reported as unmatched ("Planned work is matched to a member who confirms it"; "Work no member's commitments cover is reported, not allocated").
-2. A proposed match binds no member and changes nothing in the plan until preconditions 3 and 4 hold ("A match the member has not confirmed does not stand"; graph mode).
-3. When a member departs, each open commitment passed on for replanning is matched to a remaining member who confirmed it, or is reported as unmatched ("A departing member's open commitments are matched to the members who remain"; `mgmt:catalog/contract/member-departure-handover`, guarantee 2; journey stage 5).
-4. Matching allocates no responsibility and changes neither the allocation of responsibilities nor any TMLU ("Work no member's commitments cover is reported, not allocated"; domain map, Project management and Responsibilities & TMLUs; `mgmt:catalog/contract/team-work-planning`, guarantee 5).
+1. Each piece of planned work considered is matched to a member who confirmed taking it on, or is reported as unmatched ("Planned work is matched to a member who confirms it"; "Work no member's commitments cover goes back to Responsibility allocation").
+2. A proposed match binds no member and changes nothing in the plan until precondition 3 holds; no approval other than the member's is asked for ("A match the member has not confirmed does not stand"; graph mode; steward survey decision, Team Management 3).
+3. When a member departs, the open commitments passed on for replanning are matched only once the new allocation is recorded; each is then matched to a remaining member who confirmed it, or is reported as unmatched ("A departing member's open commitments are matched only after the new allocation"; "A departing member's open commitments are matched to the members who remain"; `mgmt:catalog/contract/member-departure-handover`, guarantee 2; steward survey decision, Team Management 5).
+4. Matching allocates no responsibility and changes neither the allocation of responsibilities nor any TMLU; unmatched work goes back to Responsibility allocation ("Work no member's commitments cover goes back to Responsibility allocation"; domain map, Project management and Responsibilities & TMLUs; `mgmt:catalog/contract/team-work-planning`, guarantee 5; steward survey decision, Team Management 5).
 5. Matching holds no reason for a member's absence or departure, and no content of a TMLU (entry, Exceptions and Personal data; no scenario).
 
 ## Error behaviour

@@ -9,9 +9,10 @@
 #          trigger and stage 1);
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its description, mode and mode reason);
 #          pt:catalog/contract/innovation-sharing (guarantee 2); pt:catalog/contract/new-product-idea-referral (guarantee 2);
-#          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+#          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6)
 # Not specified because undecided: whether a trial runs on the live product or in a non-production sandbox, and
-#          whether it may use customer data; which fund pays for a trial; whether the Innovation liaison or the team
+#          whether it may use customer data; whether the Innovation liaison or the team
 #          chooses what is tried, and what "small scale" bounds; whether a trial must come before sharing or referral;
 #          what happens to an innovation whose trial shows no value. See Open questions in
 #          capabilities/local-innovation-trials.md.
@@ -24,6 +25,18 @@ Feature: Local innovation trials
     When the trial has been run and the Innovation liaison judges whether it showed value
     Then the trial result is recorded with the innovation in Local innovation
     And Innovation sharing and New product idea referral can take the trial result into account
+
+  Scenario: A trial is funded from the R&D share once a profit share exists
+    Given the product has a profit share
+    And the team has agreed by consensus a split whose R&D share covers the trial
+    When the Innovation liaison's chosen trial is recorded
+    Then the trial is funded from the R&D share
+    And no separate consensus is asked for the trial
+
+  Scenario: Until a profit share exists, a trial is funded from the operating budget
+    Given the product has no profit share yet
+    When the Innovation liaison's chosen trial is recorded
+    Then the trial is funded from the team's operating budget
 
   Scenario: An assessment drafted by AI is not a trial result
     Given a trial of an innovation has been run

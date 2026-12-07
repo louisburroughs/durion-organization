@@ -66,12 +66,14 @@ Promises the Product Team, and DevOps which deploys its releases, that every bui
 ## Guarantees
 
 1. Every built change is tested in the pipeline against the product's approved contracts and catalog rules, and the result is recorded for it (scenarios "A built change is tested against the product's contracts before release" and "A mandatory change is tested in the team's own product like any other change").
-2. A change whose tests fail is not passed to DevOps as a release; it returns to Product engineering (scenario "A change whose tests fail is not released"; glossary, *Release*).
+2. A change whose tests fail is never passed to DevOps as a release, by anyone; it returns to Product engineering, and a broken test is fixed as a change of its own (scenarios "A change whose tests fail is not released" and "A broken test is fixed as a change of its own"; glossary, *Release*; Product Development 7).
 3. A drafted test is not run as one of the product's tests until the Product engineer has approved it; a declined draft is not used (scenario "A drafted test is used only once the Product engineer has approved it").
 4. No test checks a drafted, unapproved contract (scenario "Tests are written to approved contracts, not drafts").
 5. Testing deploys nothing, changes no contract or catalog entry and approves no release for deployment (capability entry, Exceptions; `pt:catalog/contract/release-deployment`, precondition 1). No scenario.
+6. Tests run on synthetic or masked data; customer or production personal data only under a granted exception (scenario "Tests run on synthetic or masked data"; Product Development 15).
+7. A model change is tested with evaluation tooling fit for the new model when the Technical Team offers it, otherwise with the team's own tests, and the missing evaluation is recorded as a gap; the team does not wait for tooling (scenario "A model change is tested with fitting evaluation tooling when offered, otherwise with the team's own tests"; Product Development 5).
 
-It promises nothing about releasing over a failed test, which data tests may use, or whether test results show a mandatory change done (open questions 1 to 3).
+It promises nothing about whether test results show a mandatory change done (open question 3).
 
 ## Error behaviour
 
@@ -87,8 +89,9 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | A drafted test is looked for and none exists | `pt.not-found.test-not-found` | Nothing is changed | Have it drafted |
 | A test is to check a contract or catalog rule that has not been approved (precondition 2) | `pt.not-ready.contract-under-test-not-approved` | No test is made to check the draft (guarantee 4) | Wait for the contract's approval, or take it to catalog change |
 | The capability is asked to deploy a change itself | `pt.not-permitted.deployment-sits-in-devops` (existing) | Nothing is deployed here (guarantee 5) | Pass the release to Release deployment in DevOps |
-| A change whose tests fail is to be released anyway | `pt.undecided.release-over-failed-test` | It is not released on an assumed exception (guarantee 2) | Stop and raise the open question (open question 1) |
-| Tests are to use customer or production data | `pt.undecided.test-data-from-customer-or-production` | No such data is used on an assumption | Stop and raise the open question with Data Management & Security (open question 2) |
+| A change whose tests fail is to be released anyway | `pt.declined.change-failed-automated-tests` | It is not released (guarantee 2) | Correct the change, or fix a broken test as its own change |
+| A change is to go to DevOps and the Product engineer has not approved it (precondition 4) | `pt.not-ready.change-not-approved-by-product-engineer` | It is not passed to DevOps | Take the change to the Product engineer |
+| Tests are to use customer or production personal data and no exception is granted (precondition 5) | `pt.not-permitted.production-data-in-development-store` | No such data is used (guarantee 6) | Use synthetic or masked data, or ask Security policy & risk for an exception |
 | It is needed whether the team must run the Technical Team's tooling or tests for a mandatory change, or whether results show the change done | `tech.undecided.mandatory-change-tooling-use-binding` (existing), `tech.undecided.mandatory-change-completion-evidence` (existing) | The product's own tests run; nothing more is assumed | Stop and raise the open question (open question 3) |
 | The pipeline tooling is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | No result is recorded; nothing is passed on as verified | Try again |
 

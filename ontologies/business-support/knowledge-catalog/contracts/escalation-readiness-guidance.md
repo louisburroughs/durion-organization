@@ -38,17 +38,18 @@ Whether to take a step, and whether to escalate, are **not** outputs of this cap
 ## Preconditions
 
 1. A team that cannot reach consensus on a matter has asked which resolution steps remain (scenario "A team that asks learns which of the named steps remain"; entry, "Starts when"). Open: when a failed consensus is a persistent deadlock (open question 1); the team's own statement is taken.
-2. The team has said which steps it has taken (same scenario). *Proposed* shape: no source says where the guidance learns it (open question 3).
+2. The team has said which steps it has taken (same scenario). The team's own account is the source (steward survey, Coaching & Advice 2).
 
 ## Guarantees
 
 1. The team learns which of the steps the recorded sources name remain open, and nothing else is presented as a step (scenario "A team that asks learns which of the named steps remain").
-2. For a hiring decision on which no facilitated discussion has taken place, consensus facilitation is named as a step that remains before escalation to the Management Team (scenario "For a hiring decision, consensus facilitation is named before escalation"; domain map, Decisions from review, 5 December 2026).
+2. For any matter on which no facilitated discussion has taken place, consensus facilitation is named as the step that remains before escalation to Governance (scenario "For any matter, consensus facilitation is named before escalation"; steward survey, Coaching & Advice 1).
 3. The guidance decides nothing: whether to take a step and whether to escalate stay the team's, and the guidance escalates nothing (scenario "A team that asks learns which of the named steps remain"; graph, `relates_to` `pt:subdomain/consensus-decisions-escalation`).
-4. Guidance is never a condition: a team that has not asked may escalate, nothing waits for guidance, and no approval from Consensus facilitation & escalation support is needed (scenario "Guidance is never a condition of an escalation"; context map, design principle 2). Guarantee 2 states a decided order; it is not an approval.
+4. Guidance is never a condition: a team that has not asked may escalate, nothing waits for guidance, and no approval from Consensus facilitation & escalation support is needed (scenario "Guidance is never a condition of an escalation"; context map, design principle 2; steward survey, Coaching & Advice 1). Guarantee 2 states a decided route; it is not an approval.
 5. Nothing that was said in conflict coaching or in a facilitated discussion is used in, or passed on with, the guidance; it names only steps (scenario "The guidance names steps and never what was said").
 6. A team that asks to talk it through with a person is taken up by the Consensus facilitator, who decides nothing for the team (scenario "A team that wants a person is taken up by the Consensus facilitator"; graph, secondary mode).
-7. Where the recorded sources name no step for the kind of matter, the guidance says so and invents none (entry, Exceptions; no scenario).
+7. Direct discussion, renegotiation and conflict coaching are named as information only; none is presented as required (scenario "Other earlier steps are information only"; steward survey, Coaching & Advice 1).
+8. Nothing Coaching & Advice holds about an engagement is told to the team before an escalation; the guidance uses the team's own account (scenario "A fact about an engagement of some members is not told to the team"; steward survey, Coaching & Advice 2).
 
 ## Error behaviour
 

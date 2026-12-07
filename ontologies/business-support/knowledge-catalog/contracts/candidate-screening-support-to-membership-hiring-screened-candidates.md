@@ -11,7 +11,7 @@ context_map_link:
   carries: screened candidates
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/candidate-screening-support, pt:subdomain/membership-hiring]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/preliminary-candidate-screening, bss:catalog/specification/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, pt:catalog/capability/member-selection-and-hiring]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/preliminary-candidate-screening, bss:catalog/specification/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, pt:catalog/capability/member-selection-and-hiring, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1)]
 ---
 
 # Candidate screening support to Membership & hiring, screened candidates: cross-domain contract
@@ -23,7 +23,7 @@ Promises a Product Team that asks for it a preliminary screening of the candidat
 - Business Support context map, section 4, Product Teams: "Candidate screening support | screened candidates | Two-way" (`ontologies/business-support/domain-models/context-map.md`).
 - Product Team context map, Business Support Team: "Membership & hiring | screened candidates | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
 
-The two maps word it the same. Neither says what travels in each direction of "Two-way"; this contract reads it as the request in and the result back (*Proposed:* a reading, from the capability entry's "Starts when" and "Ends when").
+The two maps word it the same. Neither says what travels in each direction of "Two-way"; this contract reads it as the request in and the result back. The request comes straight to Candidate screening support, not through Service request intake, and the service desk holds no candidate data (decided 7 December 2026, steward survey People Enablement 1).
 
 ## Owner
 

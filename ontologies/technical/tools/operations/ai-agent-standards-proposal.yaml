@@ -3,7 +3,7 @@
 # Written from tech:catalog/contract/ai-agent-standards-proposal, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: mode is AI-assisted, so an AI agent drafts only in a session a person drives, and only a
+# Kept visible: mode is AI-assisted, so an AI agent helps only in a session a person drives, and only a
 # person holding the Standards proposer role approves or declines. No operation approves, publishes or
 # binds AI standards, or oversees, halts or changes a product's agent.
 
@@ -93,7 +93,7 @@ operations:
         to: "mgmt:subdomain/standards"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6]
     errors:
       - "tech.not-found.standard-proposal-draft-not-found"
       - "tech.not-ready.standard-proposal-not-approved"
@@ -117,14 +117,14 @@ operations:
     open_note: "Contract open questions 3, 4 and 6: content, consultation first, resubmission after a return."
 
   - id: "tech:operation/ai-agent-standards-proposal/decline-agent-requirements-draft"
-    purpose: "Decline drafted AI agent requirements, so that nothing is submitted to Standards."
+    purpose: "Decline handed-over AI agent requirements, so that nothing is submitted to Standards."
     kind: command
     when_to_use: >-
       Use it when a person holding the Standards proposer role does not own the draft as a proposal.
     when_not_to_use: >-
       Never called by an AI agent. It withdraws nothing already submitted and changes no AI standard in force.
     inputs:
-      - fact: "Drafted AI agent requirements"
+      - fact: "Handed-over AI agent requirements"
         from: "tech:subdomain/technical-standards"
         personal_data: false
         required: always
@@ -133,7 +133,7 @@ operations:
         personal_data: false
         required: always
     outputs:
-      - fact: "Drafted AI agent requirements"
+      - fact: "Handed-over AI agent requirements"
         to: "tech:subdomain/technical-standards"
         personal_data: false
     preconditions: [1]
@@ -203,8 +203,8 @@ events:
     operation: "tech:operation/ai-agent-standards-proposal/approve-agent-requirements-proposal"
 
 open_questions:
-  - "The hand-off with Agent requirements drafting is not stated; no operation receives its draft (contract open question 1)."
-  - "No row carries agent tooling or method knowledge into Technical standards (contract open question 2)."
-  - "The Management side (mgmt:capability/ai-agent-standards-approval) has no contract or event id yet; the two sides' ids are to be aligned by the main session."
+  - "The draft now comes from Agent requirements drafting (steward survey, Architecture & Standards 4); no context-map row or event carries it into Technical standards yet."
+  - "Whether Domain agent methods feeds this capability directly is not recorded (contract open question 2)."
+  - "The Management side decides in Standards' one approval capability (Architecture & Standards 4); which node that is (mgmt:capability/ai-agent-standards-approval or mgmt:capability/technical-standards-approval) is for mgmt-shared-operations, and the event ids are to be aligned by the main session."
   - "Other journeys use this capability; those uses are outside this design."
   - "No review of the personal-data flags by Data Management & Security has been done."

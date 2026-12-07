@@ -47,19 +47,22 @@ Promises every Product Team that uses it that a released generator version turns
 | --- | --- | --- | --- |
 | A generator version awaiting release | A version written with AI and tested in a sandbox; it goes nowhere yet | MCP generator maintainer | no |
 | The released generator version | The version Product Teams may run to generate their own MCP tool catalog | Contracts & MCP tool catalog (Product Team), by the "MCP generators" row; CI/CD practices & pipeline tooling, by the "tool-catalog refresh" row | no |
-| That no version is released | That the release was declined | MCP generator maintainer | no |
+| That no version is released | That the release was declined, the permission-mapping test failed, or the approval was withdrawn after a failed validation or packaging | MCP generator maintainer | no |
+| The register entry of a released version | The generator version released, for the one register with the teams that adopt it | Reusable frameworks & components (decisions-steward-survey, AI & Agent Engineering 1). Open: no context-map row yet | no |
+| The referral of an over-granting mapping | That a version's mapping grants more than `permissions.yaml` allows | Business Support's Data Management & Security (decisions-steward-survey, AI & Agent Engineering 3). Open: no context-map row yet | no |
+| The report of operations left out | Which operations the generator left out for lacking documentation or a `permissions.yaml` entry | The Product Team running the generator, in its own pipeline (decisions-steward-survey, AI & Agent Engineering 4) | no |
 
 ## Preconditions
 
 1. To write a version: the input formats are given by API documentation & contract tooling (context-map row; `tech:journey/mcp-generator-release`, stage 1 before stage 2).
 2. To test a version: a tools-development sandbox is ready (sandbox policy; same journey, stage 4).
 3. To release: a version exists and has been tested in a tools-development sandbox (specification, first scenario, Given; same journey, stage 4 before stage 5).
-4. To release: Open. Whether the permission mapping must first be checked against Business Support's security policy is not decided (same journey, stage 3, gap).
+4. To release: the version's permission mapping has passed the test against the permission-mapping rules of an approved standard (decisions-steward-survey, AI & Agent Engineering 3; specification, "Release waits on the permission-mapping test against the approved standard"). Open: no such standard is approved yet.
 
 ## Guarantees
 
 1. A released version turns a product's `OpenAPI.yaml` and `permissions.yaml` into the product's MCP tool catalog, each tool described from the API documentation and carrying the permission `permissions.yaml` lists for its operation ("A released generator turns a product's OpenAPI.yaml and permissions.yaml into its MCP tool catalog"; guide 5 and rule 8, Established).
-2. No tool carries a permission the generator assumed; for an operation with no `permissions.yaml` entry, whether the run stops or leaves the operation out is open ("No tool is given an assumed permission"; guide 5, "Enforce authorization at execution time", Established).
+2. No tool carries a permission the generator assumed; an operation lacking documentation or a `permissions.yaml` entry is left out of the catalog and reported, and the generator does not stop the team's delivery ("No tool is given an assumed permission"; "An operation lacking documentation or a permissions entry is left out and reported without stopping delivery"; guide 5, "Enforce authorization at execution time", Established; decisions-steward-survey, AI & Agent Engineering 4).
 3. A version is released to Product Teams only once the MCP generator maintainer has approved it; a declined version is not released ("A generator version reaches Product Teams only once the MCP generator maintainer approves its release"; graph mode reason).
 4. The Product Team runs the generator and owns the resulting catalog; the Technical Team runs it for no product and in no production environment, decides nothing about which tools a product's agent is given, and requires no team to use the release ("The team, not the Technical Team, runs the generator and owns the catalog"; Technical domain map, purpose and scope decision; graph relation to Contracts & MCP tool catalog; sandbox policy).
 5. A generated catalog is not access control: the product checks authorization when a tool is called ("A generated catalog is not access control"; guide 5, Established).
