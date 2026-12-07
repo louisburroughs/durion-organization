@@ -205,6 +205,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | How do the charter's executive positions fit the teams? | **The ontology's CEO and CTO are the founder roles Durion starts with.** The charter's other C-suite positions (CPO, COO, CFO, CRO, CSO) are held as **regular team members**, not as managers (6 December 2026). |
 | Is Durion a product company or a services company? | **No conflict: a preference.** Durion prefers owning repeatable products, as the charter says, and services revenue (managed services, hosting, integration) is allowed (6 December 2026). |
 | Where is Durion registered besides Delaware? | **South Carolina**, as in the C-corp playbook (6 December 2026). |
+| For a vendor every product depends on, who accepts the risk assessment and exit plan, and who decides to exit? (7 December 2026) | **Procurement prepares both, and the CTO must agree.** Procurement accepts the vendor's risk only within the risk appetite; a risk above appetite is not accepted but treated, for example by leaving the vendor, or the board changes the appetite. The Management Team decides an exit by consensus, and the exit waits until Enterprise risk has checked the continuity plan against that vendor (steward survey Shared Operations 5). |
 
 ## Responsibilities confirmed in review
 
@@ -229,7 +230,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 3. Which Management subdomain uses Business Support's analytics methods. The context map places it in Strategy until decided.
 4. Whether there are pay adjustment bands for employees in high-wage areas of the US. To be decided once Durion has products.
 5. How the Management Team's share of corporate profits is set and who agrees it. Tabled for now.
-6. Which other decisions belong to the CEO or the CTO, beyond the outcome of a complaint about a member below C-level. Tabled for now.
+6. Which other decisions belong to the CEO or the CTO, beyond the outcome of a complaint about a member below C-level and the CTO's agreement to a shared vendor's risk assessment and exit plan (7 December 2026). Tabled for now.
 7. Roles: who does the work inside a subdomain. Candidate roles are proposed in each team's role map (for example the [Management role map](role-map.md)), but none is agreed, so these stay open. Role questions raised so far: who in a team takes a member's resignation; how a complaint passes from intake to investigation; who supplies chargeback evidence; who in a team asks Standards for an exception, reports its AI agents' risk and takes model-provider notices; who carries out a legal hold on records a team holds; who feeds adoptions into the Technical Team's register.
 8. Parked from the first phase 5 slice (*Hiring a team member*); none changes the journey, and each waits until contracts or tools need it:
    - How Compliance's obligations register and the published conditions of employment relate when a condition is required by law: whether the register is the single source and the condition cites it, or the condition is published only in Talent acquisition. Touches `mgmt:capability/obligations-register-publication` and `mgmt:capability/conditions-of-employment-publication`.
