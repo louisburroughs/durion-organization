@@ -76,7 +76,8 @@ operations:
     when_to_use: >-
       Use it when the member who is to take a responsibility on has accepted it and the team has reached consensus
       on the allocation; the result is the allocation of responsibilities the team's other capabilities read.
-      Use it also to report a responsibility no member takes on.
+      In a departure this is where who takes each responsibility is decided; the handover only lists and carries out.
+      Use it also to pass a responsibility reallocation has not closed to Membership & hiring.
     when_not_to_use: >-
       Do not use it without the member's acceptance and the team's consensus, or to settle a disagreement by vote.
       It never administers a leave, states a membership need, opens a vacancy or plans work.

@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/06-quality.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 4 and 9)
 ---
 
 # Ontology freshness measurement: capability contract

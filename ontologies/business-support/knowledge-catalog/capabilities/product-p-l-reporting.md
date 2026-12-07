@@ -12,6 +12,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
 ---
 
 # Product P&L reporting

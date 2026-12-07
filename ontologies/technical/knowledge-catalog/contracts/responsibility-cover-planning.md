@@ -49,14 +49,14 @@ Promises the Technical Team that each responsibility, piece of knowledge or tool
 
 1. Each single-holder dependency found ends with a recorded cover arrangement or a recorded cover gap ("A single-holder dependency gets a second member able to cover it"; "A cover gap no present member can cover is passed on as one that needs a new member"; `tech:journey/single-holder-cover-review`, outcome).
 2. No cover arrangement is recorded until the member who would cover has agreed to take it on ("No cover arrangement takes effect without the covering member's agreement"; graph mode reason, a candidate).
-3. Nothing is recorded, as a cover arrangement or as a cover gap, until the TMLU steward has approved it ("A single-holder dependency gets a second member able to cover it"; "A cover gap no present member can cover is passed on as one that needs a new member"; graph mode, a candidate).
-4. A cover gap no present member can cover is passed to Membership & hiring as a cover gap that needs a new member. Passing it states no staffing need, opens no vacancy and decides nothing: the need, the team's own budget check and the consensus on opening a vacancy follow, in that order ("A cover gap no present member can cover is passed on as one that needs a new member"; Management domain map, Decisions from review, 5 December 2026).
+3. The members' agreement is the approval of a cover arrangement: no role holder approves it as well, and a disagreement goes to the team ("A single-holder dependency gets a second member able to cover it"; "A disagreement over a proposed cover arrangement goes to the team"; Team Management 4).
+4. A cover gap no present member can cover is recorded once and, in the same act, passed to Membership & hiring as a cover gap that needs a new member (Team Management 4). Passing it states no staffing need, opens no vacancy and decides nothing: the need, the team's own budget check and the consensus on opening a vacancy follow, in that order ("A cover gap no present member can cover is passed on as one that needs a new member"; Management domain map, Decisions from review, 5 December 2026).
 5. In a long absence the absent member's responsibilities are reallocated and covered in the team, and the capability never administers the leave or holds the reason for the absence ("In a long absence the team covers the responsibilities and does not administer the leave"; Technical domain map, Decisions from review, "Where does a team member's long absence sit?").
 6. It holds no emergency access to critical accounts: that is held in Workplace technology & support (entry, Exceptions; graph relation).
 
 ## Error behaviour
 
-Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md); the five below are new with this contract.
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md); the four below were new with this contract. `tech.not-ready.cover-not-approved` is no longer used here (Team Management 4).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

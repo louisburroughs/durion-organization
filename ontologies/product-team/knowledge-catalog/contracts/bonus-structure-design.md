@@ -36,7 +36,8 @@ Promises a Product Team that its standing bonus structure is its own, set by con
 | The allocation of responsibilities | Which member holds which responsibility. How it enters a structure is Open (question 5) | Responsibilities & TMLUs (`pt:capability/responsibility-allocation`); TMLU steward | yes; held in the team's own records, in Responsibilities & TMLUs | Open |
 | The bonus portion of the profit share | The part of the team's profit participation the team has agreed to allocate to bonuses | Profit participation allocation (`pt:capability/profit-share-allocation`) | no | when allocations are calculated |
 | The team's consensus decision on the structure | That the team reached consensus on a draft structure | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | no | when a structure is recorded |
-| The team's consensus decision on the allocations | That the team reached consensus on the allocations | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | no | when allocations are sent (question 3) |
+| The team's consensus decision on a changed split | Only when a correction to sent allocations would change the split of the profit share (Finance 4); allocations under the standing structure need no consensus of their own (Finance 1) | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | no | when a correction changes the split |
+| A failing item returned by Payroll & benefits | The allocation that failed Payroll's check of facts (current employee, member of the team, total within the bonus portion), with reasons (Finance 3) | Payroll & benefits (Management Team). The context-map row "bonus allocations" is one-way today | yes | when Payroll's check fails |
 
 ## Outputs
 
@@ -44,9 +45,9 @@ Promises a Product Team that its standing bonus structure is its own, set by con
 | --- | --- | --- | --- |
 | A draft bonus structure | A proposal for the team's consensus decision; it changes nothing | Consensus decisions & escalation; the team's members | Open: depends on whether a structure names members (question 5) |
 | The team's bonus structure | The structure the team agreed by consensus | Responsibilities & TMLUs (context-map link "bonus structure"); Profit participation allocation keeps it | Open: as above |
-| Draft bonus allocations | What each member covered by the structure would receive from the bonus portion | Consensus decisions & escalation; the team's members | yes; a member's bonus. Held in Profit participation allocation |
-| The agreed bonus allocations | The bonus each member is to be paid | Payroll & benefits (Management Team; context-map link "bonus allocations"); Payroll and benefits administrator | yes; held in Profit participation allocation, and in Payroll & benefits once handed over |
-| No structure, or no allocations | That nothing is set or sent | The team | no |
+| The bonus allocations | The bonus each member is to be paid, worked out by rule from the standing structure and the bonus portion (Finance 1) | Profit participation allocation's own record of per-member allocations; then Payroll & benefits (Management Team; context-map link "bonus allocations"); Payroll and benefits administrator | yes; held in Profit participation allocation's record, and in Payroll & benefits once handed over. Never in the team decision record (Finance 4) |
+| "Nothing allocated" | That no allocation results for the period; the bonus portion is held (Finance 4) | Payroll & benefits | no |
+| No structure | That no new structure is set | The team | no |
 
 ## Preconditions
 

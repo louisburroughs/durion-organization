@@ -91,12 +91,12 @@ No edge to Pattern catalog curation (same stage): no source shows either giving 
 - Specification: [`../specifications/decision-input-to-standards.feature`](../specifications/decision-input-to-standards.feature)
 - Rules: none in a catalog.
 - Decisions: Technical domain map, Decisions from review, "Who approves technical standards?"
-- Cross-domain contracts it relies on: none. The row "decisions" is inside Architecture & Standards (shared kernel).
+- Cross-domain contracts it relies on: none yet. The row "decisions" is inside Architecture & Standards (shared kernel). The row carrying a Product Team's shared records (steward survey, Architecture & Standards 2) is not yet in the context maps, and no cross-domain contract is written for it.
 
 ## Open questions
 
 1. What makes a decision recurring or significant (entry, open question 1): precondition 2.
-2. Whose recorded decisions are read, and how a Product Team's records reach the Technical Team (entry, open question 2): precondition 3.
+2. Decided: whose records are read (Architecture & Standards 2). How a Product Team shares, and the cross-domain contract for the new row, are not recorded.
 3. What the input holds (entry, open question 3).
 4. What follows a review that finds input wrong (entry, open question 4).
-5. Guarantees 1 to 4 rest on the graph's candidate description and mode and on draft domain and context maps.
+5. Guarantees 1 to 4 rest on the graph's candidate description and mode and on draft domain and context maps; guarantees 5 and 6 on Board decisions of 7 December 2026.

@@ -92,6 +92,6 @@ Promises an employee that a termination is carried out only on a recorded decisi
 
 1. No law on the end of employment is stated: final pay and when it is due, notices to the person, and continuation of benefits, in the US (federal and each state where a person works) and in Canada (federal and provincial), have no source in the RAG.
 2. Guarantee 4 rests on the order of candidate journeys, not on a recorded decision.
-3. The existing payroll processing and benefits administration contracts were written for a new employee; neither yet covers final pay or the ending of benefits. The `triggers` edges rest on the graph edge and the journey stage only.
-4. Which of this capability and offboarding gives the leaver signal and hands over final pay (entry, open question 2): the Outputs table gives no leaver signal here.
-5. Settlement after a resignation or a death (entry, open question 1).
+3. The existing payroll processing and benefits administration contracts were written for a new employee; neither yet covers final pay or the ending of benefits. The `triggers` edges are to be removed (guarantee 3).
+4. Settled by steward survey Human Resources 2: offboarding gives the leaver signal and hands over final pay (guarantee 3).
+5. Settled by steward survey Human Resources 2: settlement after a resignation or a death starts from offboarding (guarantee 3).

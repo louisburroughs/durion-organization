@@ -55,11 +55,12 @@ Settled by a recorded rule:
 - A contract within the limit is not signed by the Management Team's above-limit signature; it is signed under the delegation ([Above-limit contract signature contract](../../../management/knowledge-catalog/contracts/above-limit-contract-signature.md), error for a contract within the limit).
 - The Management Team may return a contract unsigned with reasons; a returned contract binds nobody (same contract, guarantee 4).
 - Routing signs nothing. Only a person signs, and above the limit only a person on the list of who may bind the company ([signing authority rule](../../../management/knowledge-catalog/policies/signing-authority-kept-in-governance.md)).
+- The check against the delegated limit for a customer contract is made here, not in Business Support's Signature routing, which only checks the draft and returns it (steward survey, Go-to-Market 1).
+- No contract is signed while the customer's trade-screening result is pending; a blocked result binds, and the contract is not signed (steward survey, Go-to-Market 2).
 
 Not settled; each is an open question:
 
 - The delegated signature limit has no value, so no contract can be tested against it today (domain map, open question 1).
-- Who holds the delegated authority within the limit.
 - The customer withdraws before signature.
 - What the team may do with a contract the Management Team returned.
 

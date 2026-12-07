@@ -57,16 +57,15 @@ Promises the Business Support Team a balance, agreed by its consensus, of its av
 | --- | --- | --- | --- |
 | No view of expected demand exists | `bss.not-ready.demand-view-missing` | No balance is drafted | Ask for the view of demand (Demand and capacity planning), then ask again |
 | The team's available capacity is not set out | `bss.not-ready.team-capacity-not-set-out` | No balance is drafted | Set it out in Project management, then ask again |
-| A balance is asked for and the drafted one is not approved | `bss.not-ready.capacity-balance-not-approved` | The draft does not stand (guarantee 3) | Take the draft to approval |
-| The draft is declined at approval | `bss.declined.capacity-balance-not-accepted` | The draft does not stand; any earlier approved balance still does | Change the draft and propose it again |
+| A balance is asked for and the drafted one has not been agreed by the team | `bss.not-ready.capacity-balance-not-approved` | The draft does not stand (guarantee 3) | Take the draft to the team's consensus decision |
+| The team does not agree the draft | `bss.declined.capacity-balance-not-accepted` | The draft does not stand; any earlier agreed balance still does | Change the draft and propose it again |
 | No rule says how capacity and demand are measured, or when a difference is a shortfall | `bss.undecided.capacity-shortfall-measure` | Open | Stops and raises the open question (entry, open questions 1 and 2) |
-| It is not decided whether the approval is the work coordinator's or the team's by consensus | `bss.undecided.capacity-balance-approver` | Open | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
-- `pt:catalog/invariant/consensus-not-voting` (point 1, as far as the Business Support domain map and the operating model extend it to this team): guarantee 4.
+- `pt:catalog/invariant/consensus-not-voting` (point 1, as far as the Business Support domain map and the operating model extend it to this team): guarantees 3, 4 and 5.
 
-No policy or invariant in a catalog states the approval (guarantee 3); it rests on the graph's candidate mode.
+No policy or invariant in a catalog states that the balance is agreed by consensus (guarantee 3) or that outside help follows the budget check (guarantee 5); they rest on the steward survey, Team Management 4 and 9.
 
 ## Related capabilities
 

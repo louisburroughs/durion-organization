@@ -112,9 +112,9 @@ Not reported: an edge with `tech:capability/incident-practice-guidance` (stage 4
 
 ## Open questions
 
-Question 1 is for the steward; the rest are parked.
+Question 1 was for the steward; the rest are parked.
 
-1. Who approves a roll-back during a product incident: the Incident coordinator, who commands the incident and decides its trade-offs, or the Delivery engineer, who owns this capability. Would change the outcome of the scenario "A roll-back returns production to the prepared way back" and precondition 4.
+1. Settled on 7 December 2026 (Product Development 1): during a product incident the Incident coordinator decides a roll-back and the Delivery engineer carries it out (precondition 4).
 2. Who approves a release and how a higher-risk release is agreed (gap, `pt:journey/production-release`, stage 1); whether accepting the deployment risk here is the approval Release deployment needs.
 3. Notice of a release to customers themselves (gap, `pt:journey/production-release`, stage 3).
 4. No context-map row carries notice of a release from DevOps to Customer support, or planned work from Project management to DevOps.

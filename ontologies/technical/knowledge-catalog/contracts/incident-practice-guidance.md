@@ -83,8 +83,6 @@ All `tech.` codes are new and are proposed in this run's notes; the `pt.` codes 
 | The capability is asked to require a team to use a practice, or to treat one as binding | `tech.declined.incident-practice-is-not-a-requirement` | No team is required to use it (guarantee 5) | A requirement on every team comes only from a standard approved in Standards, proposed through Technical standards |
 | It is needed what this capability does during one team's live incident beyond offering its practices | `tech.undecided.incident-practice-help-during-an-incident` | The offered practices stay available; nothing is done in the product (guarantee 4) | Stops and raises the open question (open question 1) |
 | A practice would say how an incident is classified (security, data loss, AI agent, cross-team) | `pt.undecided.incident-classification` (existing) | No classification is offered on an assumption | Stops and raises the open question (open question 2) |
-| A practice is to be offered to SRE and it is not recorded which context-map row carries incident practices | `tech.undecided.incident-practice-route-to-sre` | The practice stays accepted and unoffered on any unrecorded route | Stops and raises the open question (open question 3) |
-| A lesson from a team's post-incident review is to come in and no context-map row carries it | `pt.undecided.incident-lessons-to-technical-team-not-agreed` (existing) | Nothing is taken in on an unrecorded link | Stops and raises the open question (open question 4) |
 | A practice would cover security incidents or customer data lost without a breach, and it is not recorded on what agreement with Business Support | `tech.undecided.incident-practice-security-and-data-loss-scope` | Nothing is offered for those incidents on an assumption; guarantee 6 holds | Stops and raises the open question (open question 5) |
 
 ## Rules enforced
@@ -102,7 +100,9 @@ Edges to other capabilities of `pt:journey/product-incident`. Report only; propo
 | --- | --- | --- | --- |
 | Incident practice guidance | parallel_with | Incident response (`pt:capability/incident-response`) | Both in stage 4. Incident response's contract lists no input from this capability, and a team uses a practice by choice (guarantee 5), so no `requires` is shown |
 
-Not reported: an edge with Release planning and rollback (stage 4) or Post-incident review (stage 7): no source shows this capability giving them anything or taking anything from them. The lesson from Post-incident review to this capability (`tech:journey/incident-practice-learning`) has no context-map row (open question 4).
+In `tech:journey/incident-practice-learning`, proposed from the decisions: Post-incident review (`pt:capability/post-incident-review`) `triggers` Incident practice guidance when a team shares a lesson (stage 1 to stage 3), and Incident practice guidance `precedes` Reliability practice guidance (stage 3 before stage 4), in place of Product Team innovation intake (decision, Delivery Practices & Tooling 3).
+
+Not reported: an edge with Release planning and rollback (stage 4) or Post-incident review (stage 7) of `pt:journey/product-incident`: no source shows this capability giving them anything or taking anything from them.
 
 ## Links
 
