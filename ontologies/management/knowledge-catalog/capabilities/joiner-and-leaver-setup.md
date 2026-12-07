@@ -12,13 +12,16 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md (Granting, changing and removing a person's access, stages 1 and 2)
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 18)
 ---
 
 # Joiner and leaver setup
 
 Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave.
 
-**Scope of this draft.** Written for the journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`), so it covers only the **joiner side: a new employee being set up**. The leaver side (recovering devices and closing accounts) belongs to other journeys and is not described here.
+**Scope of this draft.** Written for the journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`), so it covers mainly the **joiner side: a new employee being set up**. Of the leaver side (recovering devices and closing accounts), which belongs to other journeys, only the order of steps set by decision (Shared Operations 14) is described here.
 
 ## Where it sits
 
@@ -48,7 +51,14 @@ The new employee has a working device, accounts with the access their role needs
 
 ## Exceptions
 
-None of these is settled by a recorded decision; each is an open question.
+Settled by a recorded decision:
+
+- No per-joiner approval is asked for the company software: a standard bundle is installed. Only payroll, finance or billing access needs an approval, granted in Business Support's Identity & access management (decisions-steward-survey.md, Shared Operations 13).
+- A licence the bundle needs is missing: a corporate purchase is started and the set-up waits for it (Shared Operations 13).
+- A person leaves: access is revoked at once; no account is closed, licence released or device wiped until the legal hold check clears; and an account only the leaver held goes into break-glass custody in Workplace technology & support first (Shared Operations 14).
+- A routine confirmation of a fact, such as equipment received or returned, stands on the role holder's confirmation alone (Shared Operations other 18).
+
+Not settled; each is an open question:
 
 - The signal comes too late for the new employee to be equipped by the first day, or the device or the access is not ready by then.
 - The hire does not go ahead after the setup has started (the selected person withdraws, or employment eligibility is not verified before or at the start of work).

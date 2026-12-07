@@ -11,7 +11,7 @@ context_map_link:
   carries: coaching
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/team-individual-coaching, pt:subdomain/responsibilities-tmlus]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/individual-management-coaching, bss:catalog/specification/individual-management-coaching, bss:catalog/contract/individual-management-coaching, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/contract/tmlu-review]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/individual-management-coaching, bss:catalog/specification/individual-management-coaching, bss:catalog/contract/individual-management-coaching, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/contract/tmlu-review, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)]
 ---
 
 # Team & individual coaching to Responsibilities & TMLUs, coaching: cross-domain contract
@@ -34,13 +34,14 @@ Team & individual coaching (Business Support Team, Coaching & Advice) owns the c
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | Individual management coaching | Coaching of a member on self-management | no | When the member asks |
-| That the coaching was given | A fact about the engagement, never anything said | yes: it is about a named member; held in Team & individual coaching. Whether it may be told to the team is open | Open: when an engagement has ended is not recorded |
+| That the coaching was given | A fact about the engagement, never anything said. Not told to the team; the member may tell it (steward survey, Coaching & Advice 2) | yes: it is about a named member; held in Team & individual coaching | Open: when an engagement has ended is not recorded |
+| That the help has ended | That Business Support's help has ended, so the record of the member's request closes; nothing of the content (steward survey, Coaching & Advice 4) | yes: it is about a named member; to the member who asked | When the help ends |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request for individual coaching | That a member wants coaching on self-management | yes: it shows that a named member asked. Whether the team may make it on the member's behalf is open | To start |
+| Request for individual coaching | That a member wants coaching on self-management | yes: it shows that a named member asked. Only the member makes it; the team or its TMLU steward may only suggest it (steward survey, Coaching & Advice 3). It comes through Service request intake (steward survey, Coaching & Advice 4) | To start |
 | What the member says in coaching | What the member brings to the coaching | yes; stays in the engagement, in Team & individual coaching | During the coaching |
 
 Nothing of the TMLU, of the review or of its result is required.
@@ -71,8 +72,8 @@ This is a **service the member requests**. It is never a routine approval gate: 
 | No member has asked for coaching | `bss.not-ready.individual-coaching-not-requested` | The member asks, or the team carries on without coaching |
 | The coach is asked to decide a solution for the member | `bss.declined.solutions-stay-with-colleague` | The member decides |
 | Somebody asks what was said in coaching | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | On escalation, the Management Team asks for the steps already taken |
-| The team asks for coaching on a member's behalf | `bss.undecided.individual-coaching-asked-for-someone-else` | Raises the open question; the member may ask |
-| The team asks whether the member is being coached | `bss.undecided.individual-coaching-fact-told-to-team` | Raises the open question |
+| The team, or its TMLU steward, asks for coaching on a member's behalf | `bss.not-ready.individual-coaching-not-requested` | The team may suggest coaching to the member; the member may ask (steward survey, Coaching & Advice 3) |
+| The team asks whether the member is being coached | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | The member may tell the team themselves (steward survey, Coaching & Advice 2) |
 
 ## Links
 
@@ -83,9 +84,9 @@ This is a **service the member requests**. It is never a routine approval gate: 
 
 ## Open questions
 
-1. How the request crosses: through Service catalog & service levels ("Coaching is requested like any other service") or directly to the coach, to protect confidentiality.
-2. Whether the team, or its TMLU steward, may ask for a member's coaching, and with what agreement of the member. The Product Team's TMLU review contract names "the team or a member" as asking.
-3. Whether the fact that a member was coached may cross to the team, as an "agreed outcome" or otherwise.
+1. Closed: the request crosses through Service request intake, as a catalog service (steward survey, Coaching & Advice 4).
+2. Closed: only the member starts individual coaching; the team or its TMLU steward may only suggest it (steward survey, Coaching & Advice 3). The Product Team's TMLU review contract, which names "the team or a member" as asking, needs the same change (its owner's).
+3. Closed: the fact that a member was coached is not told to the team; the member may tell it (steward survey, Coaching & Advice 2).
 4. Team coaching crosses the same link; its contract (`bss:catalog/contract/team-coaching`) was written for the Business Support Team's own onboarding and does not use this row.
 5. No event is defined: nothing about an individual's coaching is announced across the boundary.
 6. The Product Team's `pt:capability/facilitation-and-mediation-requests` asks whether requests for individual and team coaching sit there (its open question 4); this contract does not decide it.

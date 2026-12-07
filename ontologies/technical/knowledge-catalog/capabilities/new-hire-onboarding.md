@@ -13,11 +13,15 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - mgmt:catalog/contract/new-hire-intake
   - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
 ---
 
 # New-hire onboarding
 
 Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment.
+
+Decided 7 December 2026 (Technical steward survey): the order is employment, then placement proposed, then the Technical Team admits the person by consensus, then graduate intake and onboarding; a developing employee is proposed by themselves or their team, with their consent (Talent Development 7). Granting a newly placed person access to the lab sits in Identity & access management; the person joins an existing tools-development sandbox, and the request is part of Sandbox provisioning (Talent Development other 14).
 
 ## Where it sits
 
@@ -37,19 +41,23 @@ Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-
 
 ## Starts when
 
-The Management Team hands a new hire to the Technical Team as an employee for onboarding (`mgmt:journey/new-hire-employment`, stage 9; `mgmt:catalog/contract/new-hire-intake`, guarantee 6), or places a developing employee in the Technical Team (both context maps: "new hires placed"; "New hires and developing employees placed in the Technical Team").
+The Management Team hands a new hire to the Technical Team as an employee for onboarding (`mgmt:journey/new-hire-employment`, stage 9; `mgmt:catalog/contract/new-hire-intake`, guarantee 6), or a developing employee is proposed for the Technical Team by themselves or their team, with their consent (both context maps: "new hires placed"; "New hires and developing employees placed in the Technical Team"); in either case only once the Technical Team has admitted the person by consensus (Talent Development 7). The graph has no admission stage before onboarding yet.
 
 ## Ends when
 
-The person works in the Technical Team's lab environment (graph description; `tech:journey/new-hire-onboarding-and-assessment`, stage 3) and passes on to capability assessment in the same subdomain (stage 4). The lab environment is the Technical Team's own non-production tools-development sandboxes (Technical domain map, scope decision "Production operations").
+The person works in an existing sandbox of the Technical Team's lab environment (graph description; `tech:journey/new-hire-onboarding-and-assessment`, stage 3; Talent Development other 14) and passes on to capability assessment in the same subdomain (stage 4). The lab environment is the Technical Team's own non-production tools-development sandboxes (Technical domain map, scope decision "Production operations").
 
 Whether onboarding ends there or only when a development plan and a mentor are in place is open: see Open questions, 2.
 
 ## Exceptions
 
-None of these is settled by a recorded decision; each is an open question.
+Settled by a recorded decision (Technical steward survey, 7 December 2026):
 
-- The person arrives by the Management Team's placement without the Technical Team's own selection, or by the team's own selection without a placement (gap in `tech:journey/new-hire-onboarding-and-assessment`, stage 1, and in `mgmt:journey/technical-team-placement`, stage 2).
+- A person whose placement has been proposed but whom the Technical Team has not admitted by consensus is not onboarded and is not a member (Talent Development 7). Needs agreement from `tech-team-management` and `mgmt-human-resources`.
+- Lab access is not granted here: it is granted in Identity & access management on a request made as part of Sandbox provisioning, and the person joins an existing sandbox (Talent Development other 14). Needs agreement from `bss-data-management-security`.
+
+Not settled; each is an open question:
+
 - The person is handed over before devices and accounts are provided (`mgmt:journey/new-hire-employment`, stage 8 comes before stage 9; nothing says whether onboarding waits).
 - No lab environment is ready for the person.
 - The person leaves, or the placement ends, before onboarding ends.
@@ -83,12 +91,12 @@ Settled by the domain map:
 
 ## Open questions
 
-1. Whether a person the Management Team places in the Technical Team also needs the team's own selection (Membership & hiring), or arrives by placement alone. The Technical domain map says the team selects and hires its own members; the Management domain map says Talent acquisition places new hires and developing employees in the Technical Team. Recorded as a gap in the Technical journey map (three journeys) and the Management journey map. Linked: whether this capability also onboards a member the Technical Team selected and hired itself (the graph description says "placed"; the Management journey lists the team's own hiring in stage 1 and this capability in stage 9, and the Technical Team has no separate new-member onboarding capability).
+1. *Closed (Talent Development 7):* placement alone does not make a member; the team admits by consensus after the placement is proposed, and onboarding follows. Still open: which capability in Membership & hiring records the admission (for `tech-team-management` to name), and the graph's admission stage and context-map row.
 2. When onboarding ends. The capability's description ends it when the person works in the lab environment; the Onboarding guide role's description runs "until a mentor and development plan are in place"; the graduate-intake journey's outcome has "an assessment scheduled and an onboarding guide assigned". No source settles it, so no state model was written.
 3. What the Management Team hands over at stage 9 (which facts about the person, in what form). `mgmt:catalog/contract/new-hire-intake` leaves the same point open on its side, and its cross-domain contract covers Product Teams only; no cross-domain contract carries the context-map row "new hires placed" to the Technical Team.
 4. How far "Personal data stays inside this domain" (Human Resources) reaches: which facts about a placed person the Technical Team may hold during onboarding, and where it holds them.
 5. Whether onboarding waits for devices and accounts (stage 8), and what the Onboarding guide does when they are missing on the first day.
-6. Hand-overs with no context-map row: the lab environment from Tools-development sandboxes (Experimentation & Innovation); onboarding materials from Business Support's people-practice training and materials; the onboarded person passing to Responsibilities & TMLUs (Team Management) for first responsibilities and a first TMLU. The Technical journey map shows each; no context map carries them.
-7. No time limit, checklist or content for onboarding is recorded anywhere, and the lab environment's access rules (Business Support's security policies apply to the Technical Team) are not linked to this capability.
+6. Hand-overs with no context-map row: the admission from Membership & hiring (Team Management); the lab environment from Tools-development sandboxes (Experimentation & Innovation); lab access from Identity & access management (Business Support; Talent Development other 14); onboarding materials from Business Support's people-practice training and materials; the onboarded person passing to Responsibilities & TMLUs (Team Management) for first responsibilities and a first TMLU. The Technical journey map shows each; no context map carries them.
+7. No time limit, checklist or content for onboarding is recorded anywhere. Lab access is granted in Identity & access management (Talent Development other 14); its rules are Business Support's.
 8. Whether anything is reported back to the Management Team when onboarding ends. Nothing is recorded.
 9. No outside evidence has been gathered. Whether any US federal or state rule, or a Canadian federal or provincial one, bears on what must happen on or before an employee's first day beyond what the Management Team's capabilities cover is not in the RAG (see the run notes, `evidence_needed`).

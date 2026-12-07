@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
 ---
 
 # Campaign management: capability contract

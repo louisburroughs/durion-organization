@@ -48,3 +48,22 @@ Feature: Data quality management
     When the Data steward approves the drafted follow-up
     Then the problem is recorded as fixed
     And the product ontology concerned, if any, has stayed with its Product Team
+
+  Scenario: A quality expectation is agreed with the owner and published as advice
+    Given a quality expectation for a business data asset has been drafted
+    When the Data steward has agreed it with the data's owner and approved it
+    Then it is published as advice
+    And nothing in it is enforced on the owning team
+
+  Scenario: An unfixed problem stays open and reported
+    Given a quality problem has been put to the data's owner
+    And the owner has not fixed it at source
+    When the problem is followed up
+    Then it stays open and is reported
+    And it is taken to facilitation only if the owner asks
+
+  Scenario: Corporate data is fixed in its owning subdomain
+    Given a quality problem is in business data a Management Team subdomain owns
+    When the Data steward approves the assessment
+    Then the problem is put to that subdomain to fix at source
+    And customer data inside a product is recorded as the Product Team's and put to that team

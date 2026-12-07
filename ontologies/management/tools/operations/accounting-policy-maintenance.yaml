@@ -30,8 +30,9 @@ operations:
       accountable role holder is driving.
     when_not_to_use: >-
       A draft is not a policy and nothing follows it. Do not use it to state which accounting
-      standards the books follow, the revenue recognition policy or the cost allocation
-      method as settled: those are not decided and the call stops.
+      standards the books follow or the revenue recognition policy as settled: those are
+      not decided and the call stops. The cost allocation method is drafted here, with
+      Business Support's advice (Finance & Investor Relations 10).
     inputs:
       - fact: "The matter that needs a policy, or the policy that needs to change"
         from: "mgmt:subdomain/accounting-financial-reporting"
@@ -47,16 +48,20 @@ operations:
         personal_data: false
         required: open
         note: "Not chosen (contract open question 1)."
+      - fact: "Business Support's advice on the cost allocation method"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: conditional
+        note: "When the method is set or changed (Finance & Investor Relations 10). No context-map row carries it yet."
     outputs:
       - fact: "The draft of the policy"
         to: "mgmt:role/financial-controller"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 5]
+    guarantees: [2, 5, 6]
     errors:
       - "mgmt.undecided.accounting-standards-not-chosen"
       - "mgmt.undecided.revenue-recognition-policy-not-defined"
-      - "mgmt.undecided.cost-allocation-method-owner"
       - "mgmt.not-ready.financial-reporting-obligations-not-published"
     permission: "mgmt:permission/accounting-policy-maintenance/propose-accounting-policy"
     callers:
@@ -65,7 +70,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The standards the books follow, the revenue recognition policy and the owner of the cost allocation method are open (contract open questions 1, 2 and 5)."
+    open_note: "The standards the books follow and the revenue recognition policy are open (contract open questions 1 and 2). The cost allocation method is settled as a policy here (Finance & Investor Relations 10)."
 
   - id: "mgmt:operation/accounting-policy-maintenance/publish-accounting-policy"
     purpose: "Set an accounting policy and publish it as the one the books follow."
@@ -81,16 +86,26 @@ operations:
         from: "mgmt:role/financial-controller"
         personal_data: false
         required: always
+      - fact: "The Management Team's consensus on a material policy"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "For a material policy only (Finance & Investor Relations 10). What makes a policy material is not stated."
     outputs:
       - fact: "The published accounting policy"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5]
+      - fact: "A material policy, for the outside auditor"
+        to: "external party: outside auditor"
+        personal_data: false
+      - fact: "The cost allocation method"
+        to: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 4, 5, 6, 7]
     errors:
       - "mgmt.not-ready.accounting-policy-not-set"
       - "mgmt.undecided.accounting-standards-not-chosen"
-      - "mgmt.undecided.accounting-policy-agreement-beyond-controller"
       - "mgmt.undecided.accounting-policy-change-and-closed-periods"
       - "mgmt.not-permitted.finance-system-change-by-policy-statement"
     permission: "mgmt:permission/accounting-policy-maintenance/publish-accounting-policy"
@@ -100,7 +115,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who agrees a policy besides the accountable role holder, from when a changed policy applies, and to whom it is published are open (contract open questions 3, 4 and 6)."
+    open_note: "Settled: a material policy needs the Management Team's consensus and goes to the outside auditor; the cost allocation method goes to Business Support (Finance & Investor Relations 10). Open: what makes a policy material, from when a changed policy applies, and the context-map rows for the auditor and Business Support (contract open questions 3 to 6)."
 
   - id: "mgmt:operation/accounting-policy-maintenance/record-finance-system-requirement"
     purpose: "State what the finance system must do to apply a published policy."

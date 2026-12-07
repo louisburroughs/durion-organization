@@ -20,11 +20,14 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
 ---
 
 # Graduate intake: capability contract
 
-Promises a graduate hire placed in the Technical Team, and the Management Team that placed the person, that the graduate hire enters onboarding with an Onboarding guide assigned and an initial assessment scheduled; and that intake hires nobody, places nobody, assesses nobody and changes nothing about the person's employment. The grouping of inputs and outputs is *Proposed*.
+Promises a graduate hire whose placement in the Technical Team was proposed and whom the team has admitted by consensus, and the Management Team that employs the person, that the graduate hire enters onboarding with an Onboarding guide assigned and an initial assessment scheduled; and that intake hires nobody, places nobody, assesses nobody and changes nothing about the person's employment. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -32,8 +35,8 @@ Promises a graduate hire placed in the Technical Team, and the Management Team t
 | --- | --- | --- | --- | --- |
 | The placed graduate hire | That the person is an employee of Durion, placed in the Technical Team as a new hire. Open: which further facts cross (placed-people contract, open question 3) | Talent acquisition (Management Team), by the context-map row "new hires placed"; held there | yes | always |
 | That the new hire is a graduate hire | That the person comes from a university or the research community. Open: what makes a hire a graduate hire, and where the fact comes from (entry, open question 4) | Open | yes | always |
-| The Technical Team's own selection of the graduate | Open: no rule says whether it is needed (entry, open question 3) | Open: Membership & hiring (Technical Team) | yes | Open |
-| Facts from a university or research partner | Open: the external-party row carries "graduate hires"; what it carries about a person, if anything, is not recorded (entry, open question 2) | External party: universities & research community, through an anti-corruption layer | Open | Open |
+| The team's admission | That the Technical Team has admitted the graduate by consensus, after the placement was proposed (Talent Development 7). No context-map row carries it into Onboarding & capability assessment yet | Membership & hiring (Technical Team) | yes | always |
+| Facts from a university | Open: the external-party row carries "graduate hires"; what it carries about a person, if anything, is not recorded (entry, open question 2). A university graduates are hired from is a separate kind of party from a research partner, handled in Talent Development (Experimentation & Innovation 11) | External party: universities, through an anti-corruption layer | Open | Open |
 | That a Capability assessor can take the initial assessment | That an assessment can be scheduled | Capability assessor (`tech:role/capability-assessor`; graph: "Entry assessment of graduate hires") | no | always |
 
 ## Outputs
@@ -42,7 +45,7 @@ Promises a graduate hire placed in the Technical Team, and the Management Team t
 | --- | --- | --- | --- |
 | The graduate hire, received into onboarding | That the graduate hire has entered onboarding, and which Onboarding guide is assigned | New-hire onboarding (`tech:capability/new-hire-onboarding`), same subdomain; Onboarding guide (`tech:role/onboarding-guide`). Held in Onboarding & capability assessment | yes |
 | The scheduled initial assessment | That an initial assessment is scheduled for the graduate hire; not an assessment | Capability assessment (`tech:capability/capability-assessment`), same subdomain; Capability assessor | yes |
-| Feedback to the university or research partner | Open: whether anything is told, and what may be shared without personal data (entry, open question 5) | Open | Open |
+| Feedback on graduates | Given from Talent Development's own facts. To a research partner only once the Management Team has agreed the partnership and a research agreement is in place (Talent Development 11). Open: what may be shared about a named graduate (entry, open question 5) | A university (external party, handled in Talent Development); a research partner, through Research partnership coordination (Experimentation & Innovation) | Open |
 
 ## Preconditions
 

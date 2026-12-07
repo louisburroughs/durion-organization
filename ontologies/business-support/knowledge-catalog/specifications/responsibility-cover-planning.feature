@@ -6,10 +6,12 @@
 #          review, key-person dependency and long absence), ontologies/management/domain-models/journey-map.md
 #          (long-absence, stage 3), ontologies/business-support/domain-models/journey-map.md
 #          (long-absence-cover; key-person-cover-planning), ontologies/business-support/knowledge-graph/graph.yaml
-#          (mode reason and relations of the capability), mgmt:catalog/contract/leave-administration
+#          (mode reason and relations of the capability), mgmt:catalog/contract/leave-administration;
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9)
 # rules: none in the Business Support catalog; the decisions are cited in capabilities/responsibility-cover-planning.md
-# Not covered, because undecided: a member who does not agree to cover when nobody else can, and what follows
-# when no present member can cover; what counts as a long absence; what the team is told of an absence;
+# Decided 7 December 2026 (steward survey, Team Management 9): when no present member can cover, the team makes its
+#          budget check and then decides by consensus between a staffing need and outside help.
+# Not covered, because undecided: what counts as a long absence; what the team is told of an absence;
 # the split with Member departure handover; how cover ends on return.
 Feature: Responsibility cover planning
 
@@ -40,3 +42,11 @@ Feature: Responsibility cover planning
     When the Business Support TMLU record keeper approves recording it as having no cover
     Then it is shown to the Business Support work coordinator as a dependency without cover
     And no vacancy is opened and no employment is changed by the recording
+
+  # Steward survey, Team Management 9 (7 December 2026).
+  Scenario: When no present member can cover, the team decides after its budget check
+    Given a responsibility no present member of the Business Support Team can cover
+    When the dependency without cover is recorded
+    Then the team makes its own budget check first
+    And the team decides by consensus between a staffing need passed to Membership & hiring and outside help within its limits
+    And the cover planning itself states no staffing need and buys no outside help

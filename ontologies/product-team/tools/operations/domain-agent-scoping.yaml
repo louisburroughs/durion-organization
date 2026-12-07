@@ -62,7 +62,6 @@ operations:
     errors:
       - "pt.not-ready.domain-model-not-agreed"
       - "pt.not-permitted.domain-agent-decides-no-meaning"
-      - "pt.undecided.ai-agent-standards-for-ontology-agents"
     permission: "pt:permission/domain-agent-scoping/propose-agent-contract"
     callers:
       roles:
@@ -76,7 +75,7 @@ operations:
       moment: before_effect
       what_is_approved: "The agent's scope and contract, with its escalation limits, through approve-agent-contract."
     open: true
-    open_note: "Whether the approved AI agent standards apply, and whether an agent may conduct practitioner interviews, are open (contract open questions 1 and 3)."
+    open_note: "Decided 7 December 2026: the approved AI agent standards cover the production agent and drafting agents follow guide 7 (Product Ontology 9); an AI-run research session always has a person present (Product Ontology 6). Still open: whether a drafting agent may conduct practitioner interviews at all (contract open question 3)."
 
   - id: "pt:operation/domain-agent-scoping/approve-agent-contract"
     purpose: "Approve one domain agent's scope and contract, with its escalation limits, so the agent may be set to work under it."

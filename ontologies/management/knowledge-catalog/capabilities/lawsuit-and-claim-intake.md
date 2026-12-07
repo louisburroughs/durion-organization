@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - bss:catalog/policy/who-may-request-a-legal-hold
   - mgmt:catalog/contract/corporate-records-keeping
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Lawsuit and claim intake
@@ -83,11 +84,11 @@ Not settled; each is an open question:
 ## Open questions
 
 1. No context-map row carries a lawsuit or claim served on the corporation from Governance to Disputes & claims; the graph and `mgmt:catalog/contract/corporate-records-keeping` (Outputs) both name the hand-over. Needs agreement from `mgmt-strategy-governance`.
-2. How a claim by an employee or former employee is shared with Employment & separation, and what personal data crosses. For the steward: it could add a stage or a capability to the journey. Needs agreement from `mgmt-human-resources`.
+2. How a claim by an employee or former employee is shared with Employment & separation, and what personal data crosses. *Decided in part 7 December 2026 (steward survey Risk & Compliance 15):* a context-map row runs from Employment & separation straight to Disputes & claims (as do rows from Customer success & accounts and Accounting & financial reporting); what passes back is not stated. Needs agreement from `mgmt-human-resources`.
 3. No context-map row carries the claim's exposure to Accounting & financial reporting for a provision (stage 4); Enterprise risk is in the same domain.
 4. Who asks for the legal hold to be released, and when (`mgmt:journey/legal-hold`, stage 4, gap).
 5. What a legal hold request must hold is not recorded (`bss:catalog/policy/who-may-request-a-legal-hold`, open question 3).
-6. Whether intake waits for the first legal reading from Business Support before the claim is confirmed (both are at stage 2).
+6. *Decided (steward survey Risk & Compliance 15):* intake runs beside the first legal reading from Business Support and does not wait for it (both are at stage 2).
 7. Whether a threatened claim, or a demand not yet made formally, is taken in, and whether a hold is requested for it.
 8. Whether the claims the corporation has against others pass through the same intake in every case (`mgmt:journey/supplier-or-third-party-claim` uses it; when a vendor issue becomes a claim is not defined).
 9. Who may read a claim record, which can identify the other party.

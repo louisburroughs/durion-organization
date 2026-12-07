@@ -17,6 +17,7 @@ sources:
   - tech:catalog/contract/shared-vendor-selection
   - pt:catalog/contract/billing-integration-operation
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
 ---
 
 # Standard billing integration
@@ -100,7 +101,7 @@ None is held here. The integration is a component; the Technical Team runs it no
 
 1. **What is checked before a change is approved.** Conformance to the billing requirements, to Business Support's security and privacy policies and to approved standards, and testing in a sandbox, are not recorded as conditions of approval.
 2. **Uptake of a release.** Whether a Product Team must take a new release, by when, and how teams are told. A change every team must make by a fixed date is tracked by the Management Team (Technical domain map, Decisions from review); whether a billing release is ever such a change is not recorded. The Product Team's contract asks the mirror question: "Which changes need the role's approval, in particular a new release of the standard billing integration taken in unchanged".
-3. **Before the contract is signed.** The journey orders contract ownership (stage 5) before operational set-up (stage 6); whether the integration may be drafted or tested against the provider's service before the contract is signed is not recorded.
+3. **Before the contract is signed.** The journey orders contract ownership (stage 5) before operational set-up (stage 6); whether the integration may be drafted or tested against the provider's service before the contract is signed is not recorded. For a replacement provider it was decided that the new contract is signed before any product switches over, and the old one ends only when every product has switched or has an agreed fallback (steward survey, Architecture & Standards 15); that gates the switch-over in each product, not work on the integration.
 4. **Billing and payment data.** Which facts the integration handles, whether any is held in the product, and which security and privacy policy applies. No source is in the RAG; the Product Team's contract records the same gap.
 5. **Links the graph has and the context maps do not:** Reusable frameworks & components to Revenue collection & billing operations. The context-map row to Product Teams ends in Product engineering; the Product Team's capability that runs the integration sits in DevOps.
 6. **A faulty release.** Component advisory and withdrawal (same subdomain, no entry yet) warns adopting teams and corrects or withdraws a component; how it applies to the billing integration, which every product embeds, is not written.

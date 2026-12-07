@@ -12,6 +12,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
   - mgmt:catalog/capability/role-and-pay-frameworks
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
 ---
 
 # Role competency definition

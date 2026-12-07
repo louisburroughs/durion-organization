@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Fraud-prevention strategy: capability contract
@@ -54,6 +55,7 @@ Promises the corporation that its strategy against financial fraud is set in Com
 5. Expenses and company cards are covered by the strategy and their fraud controls are operated in Accounting & financial reporting ("Expenses and company cards are covered by the strategy and controlled in Accounting & financial reporting"; policy, point 4).
 6. The fraud risk the strategy addresses is passed to Enterprise risk for the register ("The fraud risk the strategy addresses reaches the enterprise risk register"; graph edge).
 7. Nothing is invented where the strategy's content, its review interval or who agrees it is not recorded: the work stops on the open question (entry, open questions 1 and 2).
+8. Where suspected fraud implicates the Financial controller, it is not investigated in Accounting & financial reporting: the investigation is run under Compliance with an outside investigator ("Fraud implicating the Financial controller is investigated under Compliance"; steward survey Risk & Compliance 15). No capability in Compliance runs that investigation yet; this contract promises only where it is placed.
 
 ## Error behaviour
 
@@ -101,3 +103,4 @@ Edges to other capabilities of *Investigating suspected financial fraud* (`mgmt:
 4. Whether the strategy reaches Payables directly (entry, open question 4).
 5. Whether payroll is covered (entry, open question 5).
 6. Whether the strategy is an obligation in the obligations register (entry, open question 6).
+7. Steward survey Risk & Compliance 15 places an investigation implicating the Financial controller under Compliance with an outside investigator (guarantee 8). No capability, operation, outside-investigator anti-corruption layer or error code exists for it; they are listed in the steward-survey knock-on notes (entry, open question 9).

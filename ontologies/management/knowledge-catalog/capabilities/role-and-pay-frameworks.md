@@ -88,8 +88,8 @@ Other cases:
 1. Whether there are pay adjustment bands for employees in high-wage areas of the US (Management domain map, open question 4).
 2. Which pay data sources the benchmark uses, and which inflation measure the yearly adjustment uses and when.
 3. Which corporate headquarters applies in each country or region outside the US; none is named.
-4. Whether a team may request a role that is not published, and what a team does while it waits.
-5. Whether a published rate is a single figure or a range for a role. The domain map says "a known, published pay rate" and also "pay and reward decisions within the published pay rates"; the two readings differ and no scenario assumes either.
+4. Partly closed (steward survey Human Resources 12): a team may request a role and the Management Team decides. What a team does while it waits is open.
+5. Partly closed (steward survey Human Resources 11): each role has one published rate. Whether that rate is a yearly or an hourly figure is still not recorded.
 6. Who may see the published rates: the domain map says "the company intranet", and does not say whether candidates or the public see them. The answer may also depend on US state pay-transparency rules.
 7. Glossary: "role" is used in two senses (published role with a pay rate; role as a set of responsibilities in the role maps). A term is proposed in the phase 5 notes.
 8. Outside evidence is missing for pay-transparency, equal-pay and minimum-pay and overtime-classification rules (US federal and state first, then Canada): see the phase 5 notes.

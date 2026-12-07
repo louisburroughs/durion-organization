@@ -7,6 +7,7 @@
 #          ontologies/management/domain-models/context-map.md (Payables to Accounting & financial
 #          reporting, "Payments"), ontologies/management/knowledge-graph/graph.yaml (candidate mode and
 #          the edge from Employment & separation)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8, 9)
 # rules: mgmt:catalog/policy/spend-reported-back-to-each-team, mgmt:catalog/policy/books-kept-per-team-and-consolidated
 # Not covered, because undecided: who may hold a card and with what limit; who asks and whether the team
 # confirms; whether a leaver's withdrawal waits for approval; spend that cannot be matched; a lost or
@@ -37,3 +38,20 @@ Feature: Company card administration
     When the spend is settled and reconciled
     Then the spend is passed on for recording
     And the spend is in the books of that team
+
+  Scenario: Each card records the vendors it pays
+    Given a company card pays a vendor for a team
+    When the card's record is looked at
+    Then it shows the vendors the card pays
+
+  Scenario: The cards that pay a retired product's vendors are withdrawn
+    Given a product is being retired
+    And product retirement execution has ended its vendors and handed over the cards that pay them
+    When the cards are withdrawn
+    Then they can no longer be used
+
+  Scenario: Card spend held by a fraud control waits for release
+    Given a financial fraud control has held spend on a company card
+    When the spend is to be settled
+    Then it is not settled and not rejected
+    And it waits until a role other than the requester releases it

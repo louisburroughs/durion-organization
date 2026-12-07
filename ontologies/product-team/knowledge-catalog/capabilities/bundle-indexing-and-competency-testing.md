@@ -17,6 +17,8 @@ sources:
   - tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
   - tech:catalog/contract/pipeline-ontology-checks
   - pt:catalog/contract/catalog-change-control
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
 ---
 
 # Bundle indexing and competency testing
@@ -74,9 +76,13 @@ Settled by the sources:
 - **An AI-drafted competency question is used before approval.** It is not a competency question of the domain until a role holder approves it (graph, mode reason).
 - **A competency question cannot be answered.** It is a gap: it goes to the domain's open questions (guide 6; guide 8, step 21).
 
+Decided 7 December 2026 (steward survey):
+
+- A first build must pass its competency tests before the bundle becomes the product's working source; other failed checks and unanswered questions are findings for the team's release decision, weighed under its decision rights, blocking only under an approved standard or a check the team adopted into its own pipeline (Product Ontology 10).
+- The findings go to Catalog change control, which gathers them into one pre-release report for Release planning (Product Ontology 11).
+
 Not settled; each is an open question:
 
-- How a failed check bears on the team's release decision (gap on stage 6 of `pt:journey/pre-release-ontology-check`; open question 1).
 - The schedule of the scheduled checks (open question 2).
 - Whether an unanswered support question may carry a customer's details into a competency question (open question 4).
 
@@ -106,7 +112,7 @@ This entry was written for the first journey; the third describes the stages in 
 
 ## Open questions
 
-1. **How a failed check bears on the team's release decision** (journey gap; the same question as `tech.undecided.ontology-check-failure-effect-not-defined`). Would change the outcome of the checks scenario.
+1. **How a failed check bears on the team's release decision.** *Decided* (Product Ontology 10 and 11); see Exceptions.
 2. **The schedule.** The graph says checks run "on a schedule"; guide 8 asks for freshness checks on a schedule; no period is set.
 3. **Running the checks in the pipeline.** The graph relates the capability to DevOps for running the checks, and the packaged checks reach DevOps on the Technical Team's row; no context-map row runs between Catalog stewardship & change control and DevOps.
 4. **Unanswered support questions.** The graph makes Customer support the source of unanswered questions; no row runs from Customer support to Catalog stewardship & change control, and whether such a question may carry a customer's details is not recorded.

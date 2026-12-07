@@ -9,8 +9,9 @@
 #          pt:catalog/invariant/consensus-not-voting;
 #          mgmt:catalog/policy/outside-communications-in-the-corporations-name;
 #          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team;
-#          bss:catalog/policy/marketing-and-analytics-methods-and-training-only
-# Not specified because undecided: how far the corporate brand's usage rules bind a product brand; whether a new product
+#          bss:catalog/policy/marketing-and-analytics-methods-and-training-only;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)
+# Not specified because undecided: which brand's rules govern material naming both brands; whether a new product
 #          brand is notified for IP recording; whether brand material passes the disclosure gate; what a product brand
 #          consists of; where a referred press enquiry is answered. See Open questions in capabilities/product-brand-management.md.
 Feature: Product brand management
@@ -20,6 +21,7 @@ Feature: Product brand management
   Scenario: The product brand becomes the team's only by consensus
     Given the Product marketer has shaped a draft product brand beside the corporate brand
     When the team reaches consensus on the draft
+    And the consensus is recorded in the Team decision record
     Then the product brand stands as the team's product brand
     And Marketing can use it in its materials and campaigns
 
@@ -40,6 +42,11 @@ Feature: Product brand management
     When the team wants that change
     Then the team asks Brand & corporate communications for it
     And the corporate brand is not changed in the team
+
+  Scenario: The corporate brand's rules do not bind the product brand
+    Given the corporate brand has usage rules
+    When the Product marketer shapes the product brand
+    Then no corporate brand rule is applied to the product brand as a condition
 
   Scenario: Looking after the product brand assigns no intellectual property
     Given the team has a product brand

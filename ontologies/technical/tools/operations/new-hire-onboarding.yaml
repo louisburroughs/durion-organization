@@ -15,34 +15,38 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/new-hire-onboarding/record-handover-received"
-    purpose: "Record that a person placed in the Technical Team has been handed to the team for onboarding."
+    purpose: "Record that a person whose placement was proposed and whom the Technical Team admitted by consensus has been handed to the team for onboarding."
     kind: command
     when_to_use: >-
-      Use it when the Management Team hands a new hire to the Technical Team as an employee, or
-      places a developing employee in the team. The hand-over is an input fact, not a request to approve.
+      Use it when the Management Team has handed an employee to the Technical Team, the placement has
+      been proposed and the team has admitted the person by consensus. Each is an input fact, not a request to approve.
     when_not_to_use: >-
-      Do not use it for a person who is not yet employed or not placed in the team. It never
-      makes, changes or ends an employment or a placement.
+      Do not use it for a person who is not yet employed, whose placement has not been proposed or whom
+      the team has not admitted. It never makes, changes or ends an employment or a placement.
     inputs:
       - fact: "The employee, handed to the team"
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: true
         required: always
         note: "Open: which further facts are handed over (contract Inputs)."
-      - fact: "The placement in the Technical Team"
+      - fact: "The proposed placement in the Technical Team"
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: true
         required: always
-        note: "Whether as a new hire or as a developing employee. Open: whether the team's own selection is also needed."
+        note: "Whether as a new hire or as a developing employee; a developing employee is proposed by themselves or their team, with consent (Talent Development 7)."
+      - fact: "The team's admission"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Admission by the Technical Team's consensus (Talent Development 7). No context-map row carries it yet."
     outputs:
       - fact: "The person, received for onboarding"
         to: "tech:subdomain/onboarding-capability-assessment"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [6]
+    guarantees: [6, 7]
     errors:
       - "tech.not-ready.person-not-handed-over"
-      - "tech.undecided.placement-or-own-selection"
     permission: "tech:permission/new-hire-onboarding/record-handover-received"
     callers:
       roles:
@@ -50,21 +54,27 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What the Management Team hands over, what the Technical Team may hold about the person, and whether placement alone is enough are open (contract open questions 1 and 3)."
+    open_note: "What the Management Team hands over and what the Technical Team may hold about the person are open (contract open question 3). The code for a person not admitted (tech.not-ready.person-not-admitted-by-team) is still to be added to the error vocabulary; which capability records the admission is for tech-team-management to name."
 
   - id: "tech:operation/new-hire-onboarding/check-readiness"
-    purpose: "Check whether a lab environment, and devices and accounts, are ready for a person to be onboarded."
+    purpose: "Check whether an existing tools-development sandbox, lab access, and devices and accounts are ready for a person to be onboarded."
     kind: query
     when_to_use: >-
       Use it before the welcome, to see whether the person can start work in the lab environment.
     when_not_to_use: >-
-      Do not use it to provide a sandbox, a device or an account; those sit with other capabilities.
-      It changes nothing.
+      Do not use it to provide a sandbox, grant access, or provide a device or an account; those sit with
+      other capabilities. It changes nothing.
     inputs:
       - fact: "A lab environment for the person"
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
         required: always
+        note: "An existing sandbox the person joins; the request is part of Sandbox provisioning (Talent Development other 14)."
+      - fact: "Lab access for the person"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: always
+        note: "Granted in Identity & access management (Talent Development other 14). No context-map row carries it yet."
       - fact: "That devices and accounts are provided"
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
@@ -75,7 +85,7 @@ operations:
         to: "tech:role/onboarding-guide"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: []
+    guarantees: [8]
     errors:
       - "tech.not-ready.lab-environment-not-available"
       - "tech.undecided.devices-or-access-not-provided"
@@ -116,7 +126,7 @@ operations:
         to: "tech:subdomain/onboarding-capability-assessment"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 7, 8]
     errors:
       - "tech.not-ready.lab-environment-not-available"
       - "tech.withdrawn.person-left-during-onboarding"
@@ -150,7 +160,7 @@ operations:
         to: "tech:role/talent-pathway-steward"
         personal_data: true
       - fact: "The onboarded person, for first responsibilities and TMLU"
-        to: "open"
+        to: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1, 2, 3]
     guarantees: [5, 6]
@@ -170,7 +180,8 @@ events: []
 open_questions:
   - "No cross-domain contract carries the context-map row 'new hires placed' from Talent acquisition (Management Team) to Onboarding & capability assessment, so no event is defined; the hand-over is named as an input fact only. Talent acquisition owns what is exposed."
   - "The Management tool design's hand-over-employee operation sends 'The employee, handed back to the team' to pt:subdomain/membership-hiring only; nothing addresses it to the Technical Team."
-  - "Whether a placed person also needs the Technical Team's own selection is not decided; record-handover-received stops on tech.undecided.placement-or-own-selection until it is."
+  - "Decided that the Technical Team admits a person by consensus after the placement is proposed (Talent Development 7); the admission is an input fact from Membership & hiring with no context-map row yet."
+  - "Decided that lab access is granted in Identity & access management and the person joins an existing sandbox, the request being part of Sandbox provisioning (Talent Development other 14); no context-map row carries the access yet."
   - "The pass to capability assessment and to the Talent pathway steward stays inside Talent Development, whose subdomains may share a model; no cross-domain contract is needed for it."
   - "What the handling is when the person leaves during onboarding is open; tech.withdrawn.person-left-during-onboarding is listed where it can surface, with no operation to record it."
   - "The lab environment's access rules come from Business Support's security policies; no review of the personal-data flags by Data Management & Security has been done."

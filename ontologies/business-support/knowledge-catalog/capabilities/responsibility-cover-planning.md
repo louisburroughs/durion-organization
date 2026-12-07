@@ -75,7 +75,7 @@ Not settled; each is an open question:
 - Where this capability ends and Member departure handover starts in a long absence: that capability's description also covers "planning cover for a long absence".
 - What counts as a long absence.
 - How the team is told of an absence without learning private reasons (journey gap).
-- The member asked to cover does not agree, or no present member can cover.
+- The member asked to cover does not agree (when no present member can cover is settled above).
 - How cover ends when the member returns (journey gap).
 
 ## Rules it depends on
@@ -112,7 +112,7 @@ Which member carries which responsibility, and which member agrees to cover, are
 3. **What the record keeper's approval covers** beyond the covering member's agreement, and whether it is wanted at all.
 4. **What counts as a long absence**: no source gives a length.
 5. **What the team is told of an absence, by whom and when** (`bss:journey/long-absence-cover`, stage 1, gap; `mgmt.undecided.absence-notice-to-team`).
-6. **What happens when the member asked does not agree, or no present member can cover**: whether that becomes a staffing need, outside help within limits, or a reported risk only. The Technical Team's capability passes such a gap to Membership & hiring; the Business Support graph has no such relation.
+6. **What happens when the member asked does not agree.** When no present member can cover, it is settled: after its own budget check the team decides by consensus between a staffing need passed to Membership & hiring and outside help within its limits (steward survey, Team Management 9, 7 December 2026). The Business Support graph has no relation to Membership & hiring or Team budget & profit-share allocation for it yet.
 7. **How a cover arrangement shows in the covering member's TMLU** (`bss:journey/key-person-cover-planning`, stage 2, uses TMLU negotiation), and how cover is built through knowledge transfer (stage 3, gap).
 8. **How cover ends on the member's return** (`bss:journey/long-absence-cover`, stage 4, gap), or if the member does not return (`mgmt.undecided.no-return-from-long-absence`).
 9. **`mgmt:journey/long-absence`, stage 3, lists no Business Support role.**

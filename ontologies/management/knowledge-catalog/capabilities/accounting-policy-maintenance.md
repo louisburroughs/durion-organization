@@ -11,6 +11,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md (bss:journey/cost-allocation-method-upkeep)
   - ontologies/management/knowledge-catalog/glossary.md (The books; Closed period)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis proposal; roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 ---
 
 # Accounting policy maintenance
@@ -55,7 +56,7 @@ Not settled; each is an open question:
 - The revenue recognition policy (Open questions 2).
 - Whether anyone beyond the accountable role holder agrees a policy (Open questions 3).
 - A policy changes and a closed period was kept under the earlier one (Open questions 4).
-- The cost allocation method Business Support applies is asked for as a policy (Open questions 5).
+- The cost allocation method is set here as a policy and Business Support applies it (settled: Finance & Investor Relations 10).
 - No financial reporting obligation is published for the matter (Open questions 6).
 
 ## Rules it depends on
@@ -98,4 +99,4 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 5. **Settled (Finance & Investor Relations 10):** the cost allocation method is an accounting policy set here; Business Support advises on it and applies it. No context-map row yet carries the advice in or the method out.
 6. How Compliance's financial reporting obligations reach this capability: the context map carries only the fraud-prevention strategy from Compliance to Accounting & financial reporting.
 7. To whom the policies are published. The graph names Business Support's Product economics & profit participation as explaining team numbers "prepared under the policies"; no context-map row carries the policies to it, to the teams or to the outside auditor.
-8. Whether the policies for provisions, fixed assets and accruals are needed before stage 3 of the period close can be done at all (no source makes it a condition).
+8. **Settled (Finance & Investor Relations 10):** entries require a policy in force, so the policies for provisions and fixed assets are needed before those entries can be made.
