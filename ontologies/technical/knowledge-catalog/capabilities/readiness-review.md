@@ -79,12 +79,12 @@ Not settled; each is an open question:
 - The published criteria come from Advancement criteria definition (`tech:capability/advancement-criteria-definition`: "Defines and publishes clear criteria and paths by which a member advances"), which has no catalog entry. "Clear criteria and paths to advance" is the subdomain's responsibility in the Technical domain map; the operating model's "clear advancement and transfer criteria" is a *proposed* safeguard (evidence, not policy).
 - The criteria are measured against the [Technical skills framework](technical-skills-framework.md) (its graph description names "advancement criteria").
 
-No rule was written for this capability: no domain map, decision or operating-model line states how readiness is judged, by how many people, or how often.
+Who makes a finding, that it lapses and that the transfer journeys start at it are recorded decisions (Technical steward survey, Talent Development 3); no policy was written, and no source sets the period after which a finding lapses or how often a member is reviewed.
 
 ## Used by
 
-- `tech:journey/transfer-to-product-team`, "Transferring a member to a Product Team", stage 1, Readiness review for transfer. The specification and contract are written for this journey.
-- Also, in the graphs, not taken through phase 5: `tech:journey/transfer-to-business-support` (stage 1), `tech:journey/member-advancement` (stage 1), `tech:journey/unselected-ready-member` (stages 2 and 3) and `mgmt:journey/pay-change-after-advancement` (stage 1).
+- `tech:journey/transfer-to-product-team`, "Transferring a member to a Product Team", stage 1 in the graph, Readiness review for transfer. Decided that the journey starts at the finding (Talent Development 3), so the review comes before the journey; the graph is still to change. The specification and contract are written for this use.
+- Also, in the graphs, not taken through phase 5: `tech:journey/transfer-to-business-support` (stage 1 in the graph, the same change), `tech:journey/member-advancement` (stage 1), `tech:journey/unselected-ready-member` (stages 2 and 3) and `mgmt:journey/pay-change-after-advancement` (stage 1).
 
 ## Specification
 
@@ -96,13 +96,13 @@ No rule was written for this capability: no domain map, decision or operating-mo
 
 ## Personal data
 
-The evidence of a member's growth, and the finding that the member is or is not ready, are facts about an identifiable member. They are held where the work sits, in Advancement & transfer pathways (the evidence comes from Mentoring & skill growth), and never in this repository. What of the evidence a receiving team is later shown is a question for Transfer candidate availability (its open question 3).
+The evidence of a member's growth, and the finding that the member is or is not ready, are facts about an identifiable member. They are kept in the Technical Team's own record, where the work sits, in Advancement & transfer pathways (the evidence comes from Mentoring & skill growth), and never in this repository; the Management Team is not sent findings (Talent Development 5). What of the evidence a receiving team is later shown is a question for Transfer candidate availability (its open question 3).
 
 No law is stated here. Which rules bear on how an employer documents a judgement that leads to advancement, and on the employee's access to it (US federal law first, then the states involved, which are not listed; Canada differs federally and by province), has no source in the RAG.
 
 ## Open questions
 
-1. **The published criteria do not exist as a catalog entry.** Advancement criteria definition is a candidate capability with no entry; whether the criteria need Management Team approval and where they are published are not decided (gaps, `tech:journey/advancement-criteria-setting`, stages 4 and 5). Until criteria are published, no review can give a finding.
+1. **No criteria are published yet.** [Advancement criteria definition](advancement-criteria-definition.md) now has an entry; the criteria are agreed by the Technical Team by consensus without Management Team approval (Talent Development 1), but where they are published is not decided (gap, `tech:journey/advancement-criteria-setting`, stage 5). Until criteria are published, no review can give a finding.
 2. **Readiness to advance and readiness to transfer.** The description names both; the criteria capability's description says only "by which a member advances". Whether there are separate transfer criteria, or criteria per receiving team, is not recorded.
 3. **Who judges.** The graph has one accountable role and the Mentor contributing evidence; the mode reason says "accountable people". Whether the Mentor, the Talent pathway steward or the team by consensus takes part in the judgement is not recorded. For an advancement, who decides after the review is a gap (`tech:journey/member-advancement`, stage 2).
 4. **Who may ask for a review, and when:** the member, the Mentor, the Capability assessor, or a fixed point in the development plan. Not recorded; nor is what part the member takes.

@@ -49,6 +49,8 @@ Candidates from the graph; none is agreed.
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can review proposed guidelines against existing rules and decisions; a role holder approves because they bind every product ontology.
 
+Decided (decisions-steward-survey.md, Shared Operations 1 and 2): a guideline, like every standard, is decided in Standards by Management Team consensus with the CTO's agreement, and Standards records the decision with its reasons. Before the decision the proposal is checked against Business Support's security policies and Compliance's obligations; Product Teams are heard through the Technical Team's proposal, which records their comments, and Standards runs no consultation of its own.
+
 ## Starts when
 
 The Technical Team proposes a new or changed product-ontology guideline (journey trigger, `mgmt:journey/product-ontology-guideline-approval`). In `tech:journey/product-ontology-guideline-revision` (stage 4, "Submission for approval as a standard") the proposal is submitted to Standards; whether it arrives from Knowledge Engineering directly or through Technical standards is not stated (gap in that journey; open question 3).
@@ -63,10 +65,12 @@ Settled by the repository's own rules (repository guidance, not catalog rules):
 
 - An AI review of a proposed guideline is not an approval: a role holder decides (graph mode reason).
 - A guideline Standards has approved is not marked Established until the decision is recorded (`CLAUDE.md`, Product ontology guidelines).
+- Without the Management Team's consensus and the CTO's agreement, no guideline is approved (Shared Operations 1).
+- No guideline is decided before the check against Business Support's security policies and Compliance's obligations (Shared Operations 2).
+- The Product Teams' ontology stewards are heard through the comments the Technical Team's proposal records; Standards does not hold a hearing of its own (Shared Operations 2).
 
 Not settled; each is an open question:
 
-- A guideline reaches Standards and the Product Teams' ontology stewards have not been heard (journey gap, stage 2).
 - A guideline that did not start as a Technical Team proposal, for example rules 16 to 24, which `CLAUDE.md` says come from this repository's decisions rather than the operating model.
 - A proposal to retire a guideline.
 
@@ -93,10 +97,10 @@ No catalog policy or invariant states these rules yet; they are in the domain ma
 
 ## Open questions
 
-1. How the Product Teams' ontology stewards are heard before approval (journey gap, stage 2). No scenario states it.
+1. **How the Product Teams' ontology stewards are heard.** Decided (Shared Operations 2): through the Technical Team's proposal, which records their comments; no separate consultation.
 2. How a guideline decision in Standards reaches a "Decisions from review" table, and which table (journey gap, stage 3; `mgmt:catalog/capability/organization-ontology-stewardship`, open question 6). The only internal row between the two domains is "Governance | Standards | Approval of standards", which runs from Governance to Standards.
 3. How a proposed guideline reaches Standards: from Knowledge Engineering directly, or through Technical standards on the row "proposed ⇄ approved standards" (Technical context map). The Management context map has no row carrying proposals into Standards from either (gap, `tech:journey/product-ontology-guideline-revision`, stage 4).
-4. Whether the rules already tagged Established (1 to 10 and 15) count as approved by Standards; no approval of them is recorded.
+4. Whether the rules already tagged Established (1 to 10 and 15) count as approved by Standards; no approval of them is recorded. The survey option confirmed as Shared Operations 1 says that under it Established guideline rules bind only after one Standards decision; that decision has not been taken.
 5. Whether a guideline proposed from a repository decision rather than by the Technical Team (rules 16 to 24) needs a Technical Team proposal before Standards decides.
 6. Whether the Chief technology officer's judgement is required for every guideline, and whether the Management Team decides by consensus or the Standards steward decides alone (roles are candidates; park in the Management domain map's open questions).
 7. Whether consistency checks (`tech:capability/ontology-consistency-checking`, stage 2) must pass before Standards decides.

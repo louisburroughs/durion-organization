@@ -17,11 +17,15 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 10)
 ---
 
 # Team work planning: capability contract
 
-Promises the Business Support Team that it has one current work plan, that a draft or a revision changes nothing until it is approved, and that the plan allocates no responsibility and changes no TMLU commitment. It sits in **Project management** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 5. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the Business Support Team that it has one current work plan, that a draft or a revision changes nothing until the team has agreed it by consensus, and that the plan allocates no responsibility and changes no TMLU commitment. It sits in **Project management** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 5. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -30,15 +34,16 @@ Promises the Business Support Team that it has one current work plan, that a dra
 | The team's work items and expected demand | What work the team has to do and what demand it expects for its services | Open: `bss:journey/team-work-planning-cycle`, stage 1, names Service request intake, Team usage reporting and Team capacity planning; no context-map row brings them to Project management (open question 1) | no | always |
 | The allocation of responsibilities | Which member carries which responsibility | Responsibilities & TMLUs (`bss:capability/responsibility-allocation`, its second output) | yes; held in Responsibilities & TMLUs | always |
 | That a member's TMLU is recorded or revised | A fact about the record, never its content | Responsibilities & TMLUs (`bss:capability/tmlu-record-keeping`, fact about a record; `bss:catalog/contract/tmlu-negotiation`, second output) | yes | when a member is included or a TMLU changes |
-| The result of matching work to commitments | Which planned work is matched to a member who confirmed it, and which is unmatched | Project management (`bss:capability/work-to-commitment-matching`) | yes | Open: whether before or after the plan is approved (open question 4) |
+| The result of matching work to commitments | Which planned work is matched to a member who confirmed it, and which is unmatched | Project management (`bss:capability/work-to-commitment-matching`) | yes | after the plan is agreed: work is planned first, then matched (steward survey, Team Management 8); used when the plan is next revised |
 | That a member is leaving or absent | That the member will not be doing work for a time or any longer; never the reason | Responsibilities & TMLUs (`bss:capability/member-departure-handover`, third output). For a leave, Open | yes | when a departure or absence changes the plan |
-| The approval | That the draft or revised plan is approved for the team | Business Support work coordinator (*Proposed*; open question 2) | no | always, before a plan takes effect |
+| The team's agreement | That the team has agreed the draft or revised plan by consensus (steward survey, Team Management 4) | Consensus decisions & escalation (Consensus decision-making); the Business Support work coordinator confirms that the record matches what the team agreed | no | always, before a plan takes effect |
+| That spending diverges from the operating budget | That actual spending diverges from the agreed operating budget; never a member's own spending | Team budget & profit-share allocation (`bss:capability/budget-to-actuals-tracking`) | no | when the plan is adjusted for a divergence (steward survey, Team Management 10) |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The draft or revised plan | The proposed plan of the team's work | Business Support work coordinator, for approval | yes |
+| The draft or revised plan | The proposed plan of the team's work | The team, for its consensus (Consensus decisions & escalation) | yes |
 | The team's current work plan | Which work the team plans, and which member is planned to do it | Project management (Work-to-commitment matching; Progress tracking); the team's members | yes; held in Project management |
 | A divergence between work and commitments | That planned work and a member's commitments diverge; never the commitments' content | Responsibilities & TMLUs (Business Support TMLU record keeper, for TMLU review; `bss:journey/team-work-planning-cycle`, stage 5) | yes |
 

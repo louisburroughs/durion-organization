@@ -33,8 +33,9 @@ operations:
       version; it goes nowhere until the MCP generator maintainer approves its release.
     when_not_to_use: >-
       Never write to assumed input formats, never test outside a tools-development sandbox, and
-      never let a version assume a permission for an operation with no permissions entry. It
-      generates no product's catalog.
+      never let a version assume a permission for an operation with no permissions entry: such an
+      operation, or one lacking documentation, is left out and reported without stopping the team's
+      delivery. It generates no product's catalog.
     inputs:
       - fact: "The input formats"
         from: "tech:subdomain/api-documentation-contract-tooling"
@@ -59,7 +60,6 @@ operations:
     errors:
       - "tech.not-ready.generator-input-formats-not-given"
       - "tech.not-ready.tooling-sandbox-not-ready"
-      - "tech.undecided.missing-permission-entry-handling-not-defined"
       - "tech.declined.outside-mcp-tool-catalog-generation"
     permission: "tech:permission/mcp-tool-catalog-generation/propose-generator-version"
     callers:

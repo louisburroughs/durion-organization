@@ -94,5 +94,5 @@ Edges to capabilities of `bss:journey/member-hiring`.
 3. No context-map row gives the Business Support Team's own Membership & hiring sight of the record, or carries the end of its hiring; the cross-domain contract with Product Teams lists "End of the hiring" as *Proposed* only.
 4. The journey places this capability at stage 8 only; the record starts at stage 4 (entry, open question 1). The answer would change the journey's stages.
 5. What the record contains, and whether records of the impact of screening by group are kept (entry, open questions 5 and 6).
-6. Which system holds the record (entry, open question 4).
+6. Which system holds the record (entry, open question 4). Which subdomain holds it is decided: Candidate screening support (People Enablement 2).
 7. How long a record is kept is the retention schedule's question (`bss.undecided.candidate-record-retention-period`, non-hire record disposal): US federal and the states involved, which are not listed; Canada after.

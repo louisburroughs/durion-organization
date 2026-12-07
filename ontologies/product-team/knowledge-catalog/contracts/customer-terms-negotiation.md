@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
 ---
 
 # Customer terms negotiation: capability contract
@@ -66,7 +67,7 @@ Promises the Product Team that the commercial terms agreed with a customer rest 
 | Customer credit is asked for | `pt.declined.customer-credit-not-agreed` | No credit is agreed; payment is by card on file or prepayment (guarantee 5) | Offers card on file or prepayment |
 | A discount or non-standard term is asked for and no rule says whether it counts against the team pricing limit | `pt.undecided.negotiated-term-against-pricing-limit` | The term is not recorded as agreed on an assumption | Stops and raises the open question (entry, open question 1) |
 | The team pricing limit must be known and has no value | `bss.undecided.delegated-limit-values` | Nothing is assumed about the limit | Stops and raises the open question |
-| Terms are to be agreed and trade screening has not cleared the prospect | `pt.undecided.terms-before-screening-result` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
+| Terms are to be agreed and Compliance has returned a blocked result for the prospect | `pt.declined.prospect-blocked-by-screening` | No terms are recorded as agreed; the opportunity is closed (steward survey, Go-to-Market 2) | Ends the negotiation. A pending result does not stop it |
 | The customer withdraws from the negotiation | `pt.withdrawn.customer-withdrew-from-negotiation` | No terms are recorded as agreed. Open: what else follows | Open |
 | Business Support is asked to sign, or agreed terms are passed to it as signed | `bss.not-permitted.signing-outside-signature-authority` | Nobody is bound | Takes the final contract to the check against the delegated signature limits |
 
@@ -100,7 +101,7 @@ No edge is reported to Contract drafting (`bss:capability/contract-drafting`): t
 
 1. The order of negotiation and drafting differs between `bss:journey/contract-request-to-signature` (draft, then negotiate) and *Winning a customer* (negotiate, then draft).
 2. Discounts and non-standard terms against the team pricing limit (entry, open question 1). No guarantee covers them.
-3. Whether a trade-screening result is a condition of agreeing terms (entry, open question 3).
+3. Settled (steward survey, Go-to-Market 2): a trade-screening result is not a condition of agreeing terms; a blocked result ends the negotiation.
 4. No context-map row for negotiation support, or for a renewal or expansion passing from Customer success & accounts to Sales & customer contracts (entry, open question 5).
 5. Personal data: a customer who is a person, or a named contact; no privacy requirement is published to this subdomain.
 6. Whether agreed terms need the team's consensus in any case (for example terms outside the set plans and prices).

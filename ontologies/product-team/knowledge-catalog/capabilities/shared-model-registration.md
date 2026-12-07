@@ -17,6 +17,8 @@ sources:
   - mgmt:rag/organizational-operating-model
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
 ---
 
 # Shared model registration
@@ -68,14 +70,14 @@ Settled by a recorded decision or by the sources:
 - **A registered model's domain or meanings are not compatible with the product.** It is not adopted: reuse is "where the underlying domain and its meaning are compatible" (guide 2, "Reuse across products", Established; operating model). The method for judging is the Technical Team's (`tech:capability/model-reuse-compatibility-assessment`).
 - **AI has prepared an offer or an adoption that the Domain modeler has not approved.** Nothing is offered or adopted (graph mode reason).
 - **A model is to be offered that is not consistent with the team's approved catalog.** It is not offered (the Catalog steward's contribution in the graph: "Consistency of registered models with the approved catalog").
+- **A model is to be offered before its meaning is approved.** It is not offered: contributions to the shared model registry wait for approved meaning (steward survey, Product Ontology 2, decided 7 December 2026). Reuse of others' models may come earlier.
+- **Another product is to reuse a model this team governs.** The governing team authorizes reuse inside Durion, with Business Support's Intellectual property support advising; reuse inside Durion is not an assignment of IP (Product Ontology 15; needs agreement from `bss-legal`).
 
 Not settled; each is an open question:
 
-- Whether contributing a model to another team needs an IP step (1).
 - How the governing team consults the teams that reuse its model before a change (2).
 - What makes a model registrable (3).
 - Whether the Technical Team's generalization of a model's terms changes the model (4).
-- Whether, in the build journey, the team may offer a model before its meaning is approved (5).
 
 ## Rules it depends on
 

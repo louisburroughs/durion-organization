@@ -12,11 +12,14 @@ sources:
   - mgmt:catalog/policy/signing-authority-kept-in-governance
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
 ---
 
 # Term sheet negotiation
 
-Negotiates and agrees term sheets with prospective investors.
+Negotiates and agrees term sheets with prospective investors. The terms of a raise are agreed by the Management Team's consensus and then approved by the board through Board reporting; a signatory on Governance's list signs, and outside legal counsel supports the documents (Finance & Investor Relations 2, 7 December 2026). An investor counts as committed once the financing documents are signed (Finance & Investor Relations 15).
 
 ## Where it sits
 
@@ -28,7 +31,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
 - Contributing: Chief executive officer (representation of the company in negotiation with prospective investors); Treasurer (assessment of terms against the capital plan).
-- In `mgmt:journey/capital-raise`, stage 5 also names Business Support's Contract counsel; no capability covers that support (journey gap; Open questions 2).
+- In `mgmt:journey/capital-raise`, stage 5 also names Business Support's Contract counsel; by decision, outside legal counsel supports the financing documents instead (Finance & Investor Relations 2), so the stage's roles need correcting.
 
 ## How it is done
 

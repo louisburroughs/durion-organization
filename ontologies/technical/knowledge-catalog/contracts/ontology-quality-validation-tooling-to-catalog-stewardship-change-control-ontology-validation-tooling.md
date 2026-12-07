@@ -95,7 +95,7 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 
 ## Open questions
 
-1. **What comes back.** The row runs one way. "Product Teams run the tooling themselves; how results are shared back is not defined, and sharing would be by consent, not a gate" (gap, `tech:journey/ontology-practice-assessment`, stage 1). Needs agreement from `pt-product-ontology`.
+1. **What comes back.** Decided 7 December 2026 (Knowledge Engineering 9): a team's quality results and method experience come back on this row only when the team chooses to share them (Required). Both context maps still show the row one way, "Out to the team"; the return message is to be added to both. The Product Team side still needs agreement from `pt-product-ontology`.
 2. Which Product Team capability receives the tooling and runs it. Needs agreement from `pt-product-ontology`.
-3. Freshness measurement is carried by the same row; its contract now exists, and what counts as stale is open (`tech:catalog/contract/ontology-freshness-measurement`, open question 1), as is what follows a stale entry at release, which is the team's decision (open question 2 there). Coverage measurement's contract now exists; what coverage means is open (`tech:catalog/contract/ontology-coverage-measurement`, open question 1).
+3. Freshness measurement is carried by the same row; its contract now exists, and what counts as stale is open (`tech:catalog/contract/ontology-freshness-measurement`, open question 1), what follows a stale entry at release is decided: a finding the team weighs (Knowledge Engineering 2). Coverage measurement's contract now exists; what coverage means is open (`tech:catalog/contract/ontology-coverage-measurement`, open question 1).
 4. Needs agreement from `pt-product-ontology`: the Product Team side is stated only as its context map states it.

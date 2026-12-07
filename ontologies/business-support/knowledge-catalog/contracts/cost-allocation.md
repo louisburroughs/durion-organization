@@ -30,24 +30,24 @@ Promises whoever in Financial Advisory builds on allocated costs that shared and
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Cost allocation method | The one agreed method for assigning shared and direct costs to products (Business Support glossary, "Cost allocation method") | Product economics & profit participation (held there). Its content is Open, and who agrees it is Open (Open question 2) | no | always |
-| The costs to be assigned | Shared and direct costs as the team books and actuals record them (context-map row "team books & actuals") | Accounting & financial reporting (Management Team) | Open: payroll costs are recorded in each team's books (Management context map); whether what is handed over shows one person's pay is not recorded (Open question 4). Treated as "no" until then | always, for costs in the books |
-| The cost of the proposed yearly inflation adjustment | A planned cost, not yet in the books. Open: what it contains and whether the method applies to it (Open question 1) | Open: no context-map row carries it (Open question 1) | Open (Open question 4) | Open: only in the yearly pay adjustment |
-| Reporting standards | The standards teams report by (context-map row "reporting standards") | Business analytics methods & training (Business Support) | no | Open (entry, open question 8) |
-| The period the costs belong to | Open (entry, Exceptions) | Open | no | Open |
+| Cost allocation method | The one agreed method for assigning shared and direct costs to products (Business Support glossary, "Cost allocation method"); until it is agreed, an interim method stated in the output (Financial Advisory 2) | Product economics & profit participation (held there). Its agreed content is Open, and who agrees it is Open (Open question 2) | no | always |
+| The costs to be assigned | Shared and direct costs as the team books and actuals record them (context-map row "team books & actuals") | Accounting & financial reporting (Management Team) | Open: payroll costs are recorded in each team's books (Management context map); whether what is handed over shows one person's pay is not recorded (Open question 4). Treated as "no" until then | always; costs in the books only (Financial Advisory 1) |
+| Reporting standards | The standards teams report by (context-map row "reporting standards") | Business analytics methods & training (Business Support) | no | when agreed; until then the interim method applies (Financial Advisory 2) |
+| The closed period the costs belong to | The period, once closed in the Management Team's books (Financial Advisory 1) | Accounting & financial reporting (Management Team) | no | always |
+
+A planned cost, the cost of the proposed yearly inflation adjustment included, is not an input (Financial Advisory 1).
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Allocated costs | The costs handed over, assigned to products by the cost allocation method | Product economics & profit participation (held there; used by Product P&L reporting and checked for the profit participation calculation) | no (subject to Open question 4) |
-| The cost of the adjustment as it would fall on each product | Open (Open question 1) | Open: no context-map row carries it to a Management subdomain | Open |
+| Allocated costs | The costs handed over, assigned to products by the cost allocation method; while the interim method is used, the method is stated and the allocation is labelled provisional | Product economics & profit participation (held there; used by Product P&L reporting and checked for the profit participation calculation) | no (subject to Open question 4) |
 | Record of the allocation | Open (entry, open question 7) | Open | Open |
 
 ## Preconditions
 
-1. A cost allocation method has been agreed and is the same for every product (specification, Background; domain map, "consistent cost allocation"). Made true by the journey `bss:journey/cost-allocation-method-upkeep`, which is not complete: no method is agreed (journey maps, gap) and who agrees it is Open.
-2. The costs to be assigned have been received as the books record them (specification, Background; context maps, row "team books & actuals"). No capability of this journey makes it true. For the cost of the proposed adjustment, what makes it available is Open (Open question 1).
+1. A cost allocation method, or until one is agreed an interim method stated in the output, is the same for every product (domain map, "consistent cost allocation"; Financial Advisory 2). The agreed method is made true by the journey `bss:journey/cost-allocation-method-upkeep`, which is not complete: no method is agreed (journey maps, gap) and who agrees it is Open.
+2. The costs to be assigned have been received as the books record them for a period that has been closed (specification; context maps, row "team books & actuals"; Financial Advisory 1).
 
 ## Guarantees
 

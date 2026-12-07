@@ -141,7 +141,8 @@ operations:
       organizes.
     when_not_to_use: >-
       It runs no walk and sends nothing to another team itself; showing is done in Cross-team improvement
-      sharing. Whether the team decides which agreed changes it shows is open.
+      sharing. It needs no further consensus to pass on an agreed change (steward survey, Management 6),
+      and never passes on coaching content (Management 13).
     inputs:
       - fact: "The agreed process change"
         from: "pt:subdomain/project-management"
@@ -152,7 +153,7 @@ operations:
         to: "pt:subdomain/project-management"
         personal_data: false
     preconditions: [2]
-    guarantees: [4]
+    guarantees: [4, 6]
     errors:
       - "pt.not-found.process-change-not-found"
       - "pt.declined.outside-team-process-improvement"
@@ -162,8 +163,8 @@ operations:
         - "pt:role/work-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 1: whether every agreed change is available to show, or the team decides which."
+    open: false
+    open_note: "Settled by the steward survey (7 December 2026): every agreed change is available to show without a further consensus (Management 6); no coaching content is passed on (Management 13)."
 
 open_questions:
   - "Whether a review may concern an individual member's work, and what an AI agent may read (contract open question 2)."

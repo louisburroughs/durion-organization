@@ -56,7 +56,7 @@ operations:
         to: "bss:subdomain/candidate-screening-support"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 7]
     errors:
       - "bss.not-found.no-applicant-record-held"
       - "bss.undecided.candidate-privacy-requirements"
@@ -157,5 +157,5 @@ open_questions:
   - "No operation hands the selected candidate's details to Talent acquisition: no context-map row, capability or cross-domain contract carries them (contract open question 1)."
   - "No cross-domain contract carries privacy requirements, access control, the retention schedule or a legal hold into Candidate screening support; no event is defined (contract open question 2)."
   - "End of the hiring is a Proposed requirement in the cross-domain contract with Product Teams, and has no row at all for the Business Support Team's own hiring (contract open question 3)."
-  - "Which system holds applicant records is not decided."
+  - "Which system holds applicant records is not decided. The holder is Candidate screening support, which carries out Records management & retention's rules on them (steward survey People Enablement 2)."
   - "The capability is rule-driven (steps are logged as they happen), but the template can name only roles and AI agents as callers."

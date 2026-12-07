@@ -16,6 +16,10 @@ sources:
   - bss:catalog/policy/legal-advice-from-third-party-expert-service
   - bss:catalog/capability/legal-constraint-explanation
   - bss:catalog/capability/privacy-requirements-publication
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
 ---
 
 # Marketing compliance guidance
@@ -32,7 +36,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Marketing methods steward (`bss:role/marketing-methods-steward`).
 - Contributing: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`): "Coverage of the advertising and consent constraints in marketing training".
-- Beside it at stage 3 of `bss:journey/marketing-method-lifecycle`, "Building in advertising, consent and privacy constraints": the Regulatory advisor (`bss:role/regulatory-advisor`, accountable for Legal constraint explanation) and the Privacy officer (`bss:role/privacy-officer`, accountable for Privacy requirements publication). They supply the constraints; they are not roles of this capability.
+- Beside it at stage 3 of `bss:journey/marketing-method-lifecycle`, "Building in advertising, consent and privacy constraints": the Regulatory advisor (`bss:role/regulatory-advisor`, accountable for Legal constraint explanation) and the Privacy officer (`bss:role/privacy-officer`, accountable for Privacy requirements publication). They supply the constraints, and, when a constraint is new or changed, confirm what was built in: Privacy & data protection the privacy constraints, Regulatory & compliance advisory the advertising and consent constraints (decided, Marketing & Analytics Enablement 2; needs agreement from `bss-data-management-security` and `bss-legal`). They are not roles of this capability.
 
 ## How it is done
 

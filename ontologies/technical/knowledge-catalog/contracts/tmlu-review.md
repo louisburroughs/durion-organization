@@ -22,6 +22,10 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 12)
 ---
 
 # TMLU review: capability contract
@@ -33,10 +37,10 @@ Promises a Technical Team member and the team that the member's TMLU is reviewed
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The member's current TMLU | What the member and the team last agreed as the member's commitments | Responsibilities & TMLUs (the team's own TMLU records; `tech:capability/tmlu-record-keeping`) | yes; never leaves the team's own TMLU records | always |
-| The occasion for the review | That a scheduled review falls due, or that the member's responsibilities change (`tech:journey/tmlu-review-cycle`, trigger) | Responsibilities & TMLUs. The interval of a scheduled review is set by the TMLU procedures, Governance (Management Team), and is not stated; no context-map row brings it to the team (open question 7) | no | always |
+| The occasion for the review | That a scheduled review falls due, that the member's responsibilities change (`tech:journey/tmlu-review-cycle`, trigger), or that a member or the team has raised a shortfall (Team Management 12) | Responsibilities & TMLUs. The interval of a scheduled review is set by the TMLU procedures, Governance (Management Team), and is not stated; Governance tells the team's Responsibilities & TMLUs of the procedures directly (Team Management 10), a row not yet on the maps (open question 7) | no | always |
 | That the member's advancement has been recognised | A fact about the advancement, without the readiness evidence behind it. Open: who decides an advancement (open question 2) | Open; Advancement & transfer pathways (`tech:journey/member-advancement`, stage 2). No context-map row carries it (open question 9) | yes | when the review follows an advancement |
 | The responsibilities the member now holds | Which responsibilities the member has agreed to take | Responsibilities & TMLUs (`tech:capability/responsibility-allocation`, its contract's first output) | yes; the team's own record | when responsibilities have changed |
-| Evidence of delivered work against the member's commitments | What the member has delivered, set against the commitments | Project management (Work coordinator; graph edge of `tech:role/work-coordinator`) | yes | Open: no source says a review cannot be held without it |
+| Evidence of delivered work against the member's commitments | What the member has delivered, set against the commitments | Project management (graph edge of `tech:role/work-coordinator`; which role supplies it stays parked), only on request after a shortfall is raised (Team Management 12) | yes | when a shortfall has been raised; otherwise Open: no source says a review cannot be held without it |
 | Evidence of what was agreed, gathered | What an AI agent may gather to prepare the review | Open: what may be read is not decided (open question 8) | yes | Open |
 | The review conversation | That people have held the review, and what they found | The member concerned and the team's members who take part, in person (no role in the graph stands for a member). Who takes part is Open (open question 5) | yes; held in the team's own TMLU records | always, for a result |
 | Facilitation of the review | That a TMLU facilitator supports the review | TMLU facilitation, Business Support Team (`tech:journey/tmlu-review-cycle`, stages 1 and 2). No context-map row (open question 9); not a stage of the advancement journey | no | when the team asks for it |

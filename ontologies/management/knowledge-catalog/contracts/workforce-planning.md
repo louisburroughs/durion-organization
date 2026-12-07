@@ -29,7 +29,7 @@ Promises the Management Team a workforce plan for the company as a whole, stated
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Team capacity needs | The capacity the product and Product Team plans call for (context map: "Team capacity needs") | Product portfolio management | no | always |
-| The funding envelopes | The funding envelope set for each product and team, which the plan must fit (graph) | Capital planning. No context-map row carries it (open question 1) | no | always |
+| The signal of a collective measure | That a product retirement, sale, team change or company restructuring means many people will leave at once (steward survey Human Resources 3) | Product portfolio management; Strategy. No context-map row carries it to Talent acquisition | no | when a measure is signalled |
 | The people strategy | The people strategy for the company as a whole. Open: how the plan is drawn from it | Talent acquisition (People strategy) | no | Open |
 | The teams' own staffing intentions | What each team intends for its own membership; never a request for approval. Open: how it is gathered and in what form (entry, open question 1) | Membership & hiring in each team. No context-map row carries it | no | Open |
 | That the Management Team has agreed the plan | A recorded decision of the Management Team | Consensus decisions & escalation (Management Team) | no | before anything is carried into frameworks, procedures or collective measures |
@@ -38,7 +38,9 @@ Promises the Management Team a workforce plan for the company as a whole, stated
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The draft workforce plan, approved by the accountable role | Numbers and kinds of roles the company as a whole will need | Consensus decisions & escalation (Management Team), for the team's agreement | no |
+| The draft workforce plan | Numbers and kinds of roles the company as a whole will need | Consensus decisions & escalation (Management Team), for the team's agreement, the only approval (steward survey Human Resources 15) | no |
+| The gap left by a plan cut to fit | What the cut plan leaves out (steward survey Human Resources 15) | Capital planning. No context-map row carries it | no |
+| The sized collective measure | A measure sized in aggregate, in numbers and kinds of roles; no person named (steward survey Human Resources 3) | Collective separation measures (Employment & separation) | no |
 | The changes the agreed plan calls for in roles and procedures | A reason to set or revise the role and pay frameworks or the hiring procedures | Talent acquisition (Role and pay frameworks; Hiring procedures) | no |
 | The part of the agreed plan that leads to collective measures | Roles and numbers; never who is affected (entry, open question 7) | Employment & separation | no |
 | The agreed workforce plan, to be read | The workforce plan. Open: who may read it (entry, open question 8) | Open | no |
@@ -48,8 +50,8 @@ No input or output is about a named person. The plan is of roles; the people who
 ## Preconditions
 
 1. The team capacity needs have been supplied from Product portfolio management (Management context map, "Product portfolio management to Talent acquisition: Team capacity needs"; specification, "A workforce plan is drafted for the company as a whole").
-2. The funding envelopes are set (`mgmt:capability/capital-allocation`; graph, "source of the funding envelopes the plan must fit").
-3. For putting a plan to the Management Team: the People and pay framework steward has approved the draft (specification, "A draft stands as the workforce plan to be agreed only when the accountable role approves it").
+2. For sizing a collective measure: the signal of the measure has reached workforce planning (steward survey Human Resources 3; "The signal of a collective measure is sized in aggregate"). The funding envelopes are not a precondition (steward survey Human Resources 15).
+3. For putting a plan to the Management Team: a draft exists; no role holder's approval is needed first (steward survey Human Resources 15; "The Management Team's consensus is the only approval of the plan").
 4. For carrying a plan forward: the Management Team has agreed it (`mgmt:capability/consensus-decision-making`; journey stage 5; specification, "An agreed plan is carried into the role frameworks and hiring procedures").
 
 ## Guarantees

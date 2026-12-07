@@ -39,6 +39,7 @@ Promises Reusable frameworks & components, which keeps the one register, that ea
 | A recommendation report | The recommended packaged innovation, for the register to enter (`tech:catalog/contract/recommendation-and-adoption-register`, input "A recommendation … Packaging & dissemination, for packaged innovations") | Reusable frameworks & components. Open: no context-map row names it (entry, open question 3) | no |
 | An adoption report | The team that adopted a recommended packaged innovation, against that recommendation | Reusable frameworks & components. Open: same row question | no |
 | The report status of an item | Whether its recommendation and which adoptions have been passed to the register | Packaging & dissemination; Innovation disseminator | no |
+| An adoption report to the origin team | That the innovation the team shared was packaged and which teams adopted it | The origin team's Local innovation (Product Team), as an agreed message on the existing "innovations discovered locally" link (steward survey decision, Experimentation & Innovation 2). Open: the context-map rows do not yet name it | no |
 
 *Proposed:* "recommendation report" and "adoption report" are this entry's names for what is passed.
 
@@ -48,6 +49,7 @@ Promises Reusable frameworks & components, which keeps the one register, that ea
 2. To report a recommendation: the item, and that the Technical Team recommends it, are stated (first scenario, Given).
 3. To report an adoption: the register shows the item as recommended (second scenario, Given; third scenario).
 4. To report an adoption: a team has adopted the item, and the team is stated (second scenario, Given). Open: what shows it (entry, open question 4).
+5. To send an adoption report to the origin team: the packaged innovation started in a Product Team, and that team is recorded as its origin (sixth scenario, Given; steward survey decision, Experimentation & Innovation 2).
 
 ## Guarantees
 
@@ -59,6 +61,7 @@ Promises Reusable frameworks & components, which keeps the one register, that ea
 6. Reporting a recommendation or an adoption requires nothing of any team and approves or changes nothing in any product ("Reporting an adoption asks nothing of any team"; Technical domain map, purpose, "Demonstrate, don't police").
 7. What is passed names teams, never a person (second scenario; entry, Personal data).
 8. Nothing a product ships is passed as an adoption: that record stays with the Product Team (policy, point 3). No scenario states it.
+9. When an adoption of a packaged innovation that started in a Product Team is reported, the origin team is also sent an adoption report naming the adopting teams and no person; the report asks nothing of the origin team ("The team where an innovation started is told of its adoption"; steward survey decision, Experimentation & Innovation 2).
 
 It promises nothing about whether every adoption is reported: what shows an adoption is open (entry, open question 4).
 
@@ -112,3 +115,4 @@ No `requires` edge is reported: no precondition here is shown by a source to hol
 3. Which context-map row, if any, carries recommendation and adoption reports to Reusable frameworks & components (entry, open question 3).
 4. What shows an adoption, and how it reaches Packaging & dissemination (entry, open question 4). Until it is answered, precondition 4 cannot be checked by rule, although the candidate mode is deterministic.
 5. Whether changes and withdrawals of a recommendation pass through here (entry, open question 5).
+6. The adoption report to the origin team travels on the "innovations discovered locally" link (Experimentation & Innovation 2), whose rows in both teams' context maps run one way and do not name it yet; no cross-domain contract carries it (entry, open question 6).

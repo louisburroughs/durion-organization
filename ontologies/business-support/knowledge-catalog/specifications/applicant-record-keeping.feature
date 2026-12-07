@@ -3,6 +3,7 @@
 # steward: TBD
 # capability: bss:capability/applicant-record-keeping
 # Roles named here are candidate roles from the graph; none is agreed.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)
 Feature: Applicant record keeping
   For each role a team asks to have screened, the record of the applications
   received, the screening steps taken and their outcomes is kept in Candidate
@@ -37,3 +38,9 @@ Feature: Applicant record keeping
     Given a legal hold covers the applicant record of a role
     When the record is asked for under the hold
     Then the record is still kept and can be produced
+
+  Scenario: Candidate screening support holds the record and carries out the retention rules
+    Given an applicant record is kept for a role a team asked to have screened
+    When Records management & retention's retention schedule applies to the record
+    Then Candidate screening support carries out the rule as the record's holder
+    And the record is not moved to a restricted repository held by Records management & retention
