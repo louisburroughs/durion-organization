@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
 ---
 
 # Budget tracking: capability contract

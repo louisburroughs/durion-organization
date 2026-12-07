@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/capability/common-member-selection
   - mgmt:catalog/specification/common-member-selection
   - mgmt:catalog/contract/common-member-selection
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Member selection

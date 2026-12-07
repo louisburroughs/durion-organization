@@ -84,7 +84,8 @@ All codes are new and are proposed in this run's notes. No scenario covers the `
 | An entry is to be disposed of and a legal hold covers it | `tech.declined.register-entry-under-legal-hold` | The entry is kept (guarantee 6) | Waits until the hold is lifted |
 | An entry is to be disposed of and it is needed how long the register's entries are kept | `tech.undecided.register-retention-period` | Nothing is disposed of on an assumption | Stops and raises the open question (entry, open question 6) |
 | It is needed whether something is a recommendation the register holds (a release of a component, a reference architecture, a design system, the Technical Team's own tooling) | `tech.undecided.what-counts-as-a-recommendation` | Nothing is entered on an assumption | Stops and raises the open question (entry, open question 1) |
-| It is needed what makes an adoption count, or whether a team must report one | `tech.undecided.adoption-confirmation-source` | No adoption is recorded on an assumption | Stops and raises the open question (entry, open question 2) |
+| An adoption is to be recorded and no shipped-component record shows it | `tech.not-ready.adoption-report-incomplete` | Nothing is recorded (precondition 3; guarantee 9) | Waits for the product's shipped-component record to show the item |
+| A product's AI model dependencies are put forward for the register | `tech.declined.register-is-not-the-shipped-component-record` | They are not entered (guarantee 11) | Model provider watch reads them from the shipped-component record |
 | It is needed when, or against what, the register is reconciled with what products ship | `tech.undecided.register-reconciliation` | The register is not treated as complete | Stops and raises the open question (entry, open question 3) |
 | A reading is asked from outside the Technical Team and it is needed whether that team may read the register | `tech.undecided.register-access-from-other-teams` | Nothing is given on an assumption | Stops and raises the open question (entry, open question 4) |
 
@@ -100,7 +101,8 @@ Edges to other capabilities of `tech:journey/billing-service-sourcing-and-integr
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Recommendation and adoption register | parallel_with | Billing integration operation (`pt:capability/billing-integration-operation`) | Same stage (7); no source says the embedding is reported to the register or that either waits for the other (entry, open question 2) |
+| Shipped-component inventory (`pt:capability/shipped-component-inventory`) | precedes | Recommendation and adoption register | Adoption counts from the product's shipped-component record (steward survey, Architecture & Standards 9). Stage 7 of this journey would use it beside Billing integration operation |
+| Recommendation and adoption register | parallel_with | Billing integration operation (`pt:capability/billing-integration-operation`) | Same stage (7); the embedding reaches the register through the shipped-component record, not by a report |
 | Standard billing integration (`tech:capability/standard-billing-integration`) | precedes | Recommendation and adoption register | Order only: stage 5 before stage 7 |
 
 The order-only edge from Component maintenance and release is reported in that contract. No `requires` edge is reported: no precondition here is shown by a source to hold only because another capability of this journey produced it.
@@ -110,13 +112,13 @@ The order-only edge from Component maintenance and release is reported in that c
 - Capability entry: [`../capabilities/recommendation-and-adoption-register.md`](../capabilities/recommendation-and-adoption-register.md)
 - Specification: [`../specifications/recommendation-and-adoption-register.feature`](../specifications/recommendation-and-adoption-register.feature)
 - Rules: [`../policies/one-register-of-recommendations-and-adoptions.md`](../policies/one-register-of-recommendations-and-adoptions.md); [retention schedule and legal holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support)
-- Decisions: Technical domain map, Decisions from review, "How many registers does the Technical Team keep of what it has recommended and who adopted it?", "Who records the third-party and open-source components products ship?", "How far do legal holds and the retention schedule reach?"
+- Decisions: Technical domain map, Decisions from review, "How many registers does the Technical Team keep of what it has recommended and who adopted it?", "Who records the third-party and open-source components products ship?", "How far do legal holds and the retention schedule reach?"; steward survey, Architecture & Standards 9 and 10.
 - Cross-domain contracts it relies on: none. No context-map row carries an adoption into the register, the register out to another team, or the retention rules to it.
 
 ## Open questions
 
 1. What counts as a recommendation (entry, open question 1).
-2. What makes an adoption count, and whether a team is asked to report (entry, open question 2). Until it is answered, precondition 3 cannot be checked by rule, although the candidate mode is deterministic.
+2. Decided: adoption counts from shipped-component records, and no team is asked to report (Architecture & Standards 9). Precondition 3 can be checked by rule once a context-map row carries the records in (entry, open question 5).
 3. When and against what the register is reconciled (entry, open question 3).
 4. Who outside the Technical Team may read the register (entry, open question 4).
 5. The hand-overs with no context-map row (entry, open question 5).

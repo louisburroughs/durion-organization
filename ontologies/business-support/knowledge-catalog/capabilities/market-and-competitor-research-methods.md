@@ -52,14 +52,17 @@ Settled by recorded text:
 
 - Business Support is asked to make a team's market or competitor study, or the Management Team's market intelligence: it declines; the team still holds the methods ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md); graph mode reason, "supplies methods, not research").
 
+Settled by decision (Business Support, `decisions-steward-survey.md`):
+
+- **Corporate market intelligence** (Marketing & Analytics Enablement 12): the methods serve the Management Team's corporate market intelligence as well as Product Teams, with a new context-map row from Marketing methods & training to Strategy. Needs agreement from `mgmt-strategy-governance`.
+
 Resting on the graph's mode (candidate):
 
 - A drafted method has not been approved by the Marketing methods steward: it is not provided as a method.
 
 Not settled; each is an open question:
 
-- The methods are asked for corporate market intelligence, not for a product (see open question 1).
-- A method is to be revised or retired.
+- A method is to be revised or retired (whether the library review covers research methods depends on open question 3).
 - A method touches a legal limit on how competitors may be researched.
 
 ## Rules it depends on
@@ -85,8 +88,8 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether the capability serves the Management Team's corporate market intelligence. The graph description says "for their own product" and relates the capability to the Product Team's Marketing and Business analytics only; the Management journey map uses it at stage 1 of the strategy cycle, and `bss:journey/management-team-method-support` selects it for the Management Team. The domain map says the Management Team produces its own marketing and analytics with the methods, at team level. No scenario was written for the Management Team's use.
-2. No context-map row carries marketing methods to Strategy: the Management context map's row for "Marketing methods and training" goes to Brand & corporate communications. The Management domain map's open question 3 covers analytics methods only.
+1. Settled (Marketing & Analytics Enablement 12): the capability serves the Management Team's corporate market intelligence. The graph description ("for their own product") and its `relates_to` edges (Product Team subdomains only) do not yet say so.
+2. The new context-map row from Marketing methods & training to Strategy (Marketing & Analytics Enablement 12) is not yet in either team's context map, and no cross-domain contract is written for it.
 3. Whether the approved methods are published through the Marketing method library or by this capability: `bss:journey/marketing-method-lifecycle` names both at drafting (stage 2) and only the library at publication (stage 5).
 4. Revision and retirement: no capability covers versioning, deprecation notice or retirement of a method (gap in `bss:journey/marketing-method-lifecycle`, stage 7).
 5. Legal limits on researching competitors and on using market and customer data in research (United States federal and state law first, the states not listed; Canada after): the RAG holds no source, so none is stated and no scenario covers it. Stage 3 of `bss:journey/marketing-method-lifecycle` builds advertising, consent and privacy constraints into methods; whether that stage applies to research methods is not recorded.

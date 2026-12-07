@@ -17,11 +17,12 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
 ---
 
 # Work-to-commitment matching: capability contract
 
-Promises a Business Support Team member that no planned work is recorded as matched to the member unless the member has confirmed it against the member's own TMLU, and promises the team that work no commitment covers is shown, not hidden, and that matching changes no commitment. It sits in **Project management** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 5. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises a Business Support Team member that no planned work is recorded as matched to the member unless the member has accepted it within the plan the team agreed, that matching reads only facts about the member's commitments, never the TMLU's content, and promises the team that work no commitment covers is shown, not hidden, and that matching changes no commitment. It sits in **Project management** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 5. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
