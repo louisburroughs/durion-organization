@@ -13,12 +13,13 @@ Notes only. An intention counts only if it is in `principles/founder-intentions.
 - Company: Durion Software Solutions, short name Durion; Delaware C corporation registered in South Carolina; Positivity IP ownership still open (Management decisions, 6 December 2026).
 - **Principle ranking** (founder's own text at the bottom of `principles/principles.md`, "subject to change, done for AI training"): 3, 4, 9, 12, 5, 8, 6, 11, 10, 7, 1, 2, 15, 13, 14. Use it as the order of weight when two principles pull opposite ways, and say when it decides a question. Not an I-entry. Note: 9 (guardrails, corporate responsibility) outranks 11 (enable, don't gate); 3 (tripod, investors) is first.
 - **Principle 10 escalation wording** (founder's rewrite, in principles.md): "we seek advice; when advice doesn't settle it, we raise the matter to get a new perspective, not to force a decision." Escalation returns direction, it does not decide for a team (fits Management, 5 December 2026, hiring escalation). Not an I-entry.
+- Weighs investors highly on corporate risk: the board approves the risk appetite (I-7; principle 3).
 - Charter (draft) Article XIII: the governing body oversees "enterprise risk and fiduciary oversight"; Article XXXI: management keeps risk systems, which "should protect enterprise value without creating unnecessary barriers to innovation or execution". Evidence, not decided.
 
 ## Waiting on the founder
 
 Asked 7 December 2026 (risk appetite batch):
-- R1. Is the risk appetite set for investors (board approves) or by the Management Team under board oversight? Settles Finance & IR 19 (appetite part), S&G 5 input, journey gaps.
+- R1. Answered 7 December 2026: A, recorded as I-7 (board approves the appetite; Management Team drafts it in Governance from Enterprise risk's input). By my earlier leans this points R2 to B and R3 to A, but I don't revise until R2 to R4 are answered.
 - R2. Who accepts a residual risk above appetite on the corporation's behalf? Settles the risk-treatment gap, SO 5, part of DMS 11, S&G 18.
 - R3. Does a position above appetite go out of cycle, and to whom? Settles the cash-run question.
 - R4. May a team accept a risk that a Business Support security policy rules out, or only ask for an exception? Settles DMS 11, SO 3 overlap.

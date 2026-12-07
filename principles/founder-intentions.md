@@ -62,3 +62,12 @@ An intention is not a decision. A decision is made only when it is recorded in a
 - **Refines:** principle 4 (a measurable strategic advantage) and the charter's business model (Find, Research, Modernize, Replace).
 - **Settles:** Durion prefers to own repeatable products. Services revenue (managed services, hosting, integration) is allowed and is not a conflict to resolve.
 
+### I-7. The risk appetite is a commitment to investors
+
+- **Recorded:** 7 December 2026, from the founder's answer to the durion-founder agent's question R1, relayed by the calling session.
+- **Question:** Is the risk appetite a commitment the corporation makes to its investors, or a working limit the Management Team sets for itself? (A: the board approves it; B: the Management Team sets it by consensus under board oversight; C: Enterprise risk sets it.)
+- **Founder's words:** "a"
+- **Founder's intent (paraphrase of option A):** the board approves the risk appetite. The Management Team drafts it in Governance from Enterprise risk's input.
+- **Refines:** principle 3 (customers, investors and team members are the three even legs of the tripod).
+- **Settles:** the risk appetite part of steward survey Finance & Investor Relations 19 (owned by Strategy & Governance); where the appetite input to drafting delegated limits comes from (Strategy & Governance 5); the gap that no Governance capability sets the appetite (enterprise risk reporting journey, stage 4); and precondition 1 of risk appetite reporting. Enterprise risk supplies input and reports against the appetite; it does not set it.
+
