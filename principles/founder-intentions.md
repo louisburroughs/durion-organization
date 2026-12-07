@@ -106,3 +106,12 @@ An intention is not a decision. A decision is made only when it is recorded in a
 - **Intent (paraphrase of option C):** strategy and product direction: the CEO's answer settles it; technical matters: the CTO's answer settles it; people and hiring, finance and sales: direction only, and the team must still agree; reserved matters (such as debt, equity, a sale of the company) need both the CEO and the CTO.
 - **Refines:** I-4 (tie-breakers for the C-suite) and principle 10 (an escalation gives a new perspective, not a forced decision): the tie-breaker applies only in a founder's own areas.
 - **Settles:** steward survey Team Management 2 and the objection to it; the Management domain map row on the Management Team's own deadlocks ("which matters count as weighty enough"). It bears on Human Resources 1 (termination is a people matter) and Risk & Compliance 1 (emergencies follow their own rows).
+
+### I-12. A termination is decided by both founder roles together
+
+- **Recorded:** 7 December 2026, from The Board's answer to steward survey Human Resources 1, after escalation to the founder agents.
+- **Question:** Who holds a termination decision? (A: the CEO or the CTO, for any employee; B: the CEO or the CTO only for Management Team members below C-level; C: the CEO and the CTO together, by consensus, with advice and no tie-breaker; D: nobody named, a role question.)
+- **The Board's words:** "C"
+- **Intent (paraphrase of option C):** the CEO and the CTO decide a termination together, by consensus; if they cannot agree they seek advice, and neither breaks the tie. Employment & separation prepares and carries out the case. A C-level executive's termination goes to the board.
+- **Refines:** I-11 (people matters get no tie-breaker) and principle 10.
+- **Settles:** steward survey Human Resources 1 and its objection; adds the termination decision to the decisions held by the CEO and the CTO (Management open question 6).
