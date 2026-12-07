@@ -136,6 +136,7 @@ How the Technical Team runs itself. The same TMLU framework applies to every tea
 | Where does a hiring decision go when the team cannot reach consensus on it? (5 December 2026) | **The same route as a Product Team:** Business Support's consensus facilitation first (Consensus facilitation & escalation support), then escalation to the Management Team (Governance). Recorded in the Management domain map for all teams. |
 | Does the team have its own capability for each slot of the common hiring shape? (5 December 2026) | **Yes: every team fills every slot.** *Vacancy definition* added as candidate capabilities in Membership & hiring. Recorded in the Management domain map for all teams. |
 | Is placement in the team part of hiring a Technical Team member? (5 December 2026) | **No: hiring ends where the common shape ends.** Placement and workplace set-up are separate journeys (*Placing a person in the Technical Team*; *Onboarding and assessing a new hire placed in the Technical Team*). Recorded in the Management domain map for all teams. |
+| What are the answers to the steward survey's questions for this team? (7 December 2026) | **The agent teams' responses, as confirmed by The Board**, recorded question by question in [Decisions from review: steward survey](decisions-steward-survey.md). Each row there is a decision of this table. Their knock-on effects on catalog entries, specifications, contracts, tool designs and context maps are not yet carried through. |
 
 There are no open questions left from review.
 
