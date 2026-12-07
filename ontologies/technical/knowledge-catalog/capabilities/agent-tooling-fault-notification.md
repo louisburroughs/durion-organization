@@ -15,6 +15,8 @@ sources:
   - tech:catalog/capability/recommendation-and-adoption-register
   - tech:catalog/capability/component-advisory-and-withdrawal
   - pt:catalog/contract/post-incident-review
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
 ---
 
 # Agent tooling fault notification
@@ -27,7 +29,7 @@ Subdomain **Automation & agent tooling**, in the Technical Team's **AI & Agent E
 
 The graph relates it to three other subdomains:
 
-- **Reusable frameworks & components** (Architecture & Standards): "the one register of what the Technical Team recommended and who adopted it, which shows whom to warn". No context-map row runs between AI & Agent Engineering and that subdomain (Open questions 4).
+- **Reusable frameworks & components** (Architecture & Standards): "the one register of what the Technical Team recommended and who adopted it, which shows whom to warn". Every version of an agent framework, automation tool or model integration that AI & Agent Engineering releases is entered there, with the teams that adopted it (decisions-steward-survey, AI & Agent Engineering 1). No context-map row runs between AI & Agent Engineering and that subdomain (Open questions 4).
 - **Packaging & dissemination** (Experimentation & Innovation): "help for adopting teams to take up the corrected version". No context-map row runs from Automation & agent tooling to it (Open questions 4).
 - **Product engineering** (Product Team): "receipt of the warning and application of the correction in its product". Neither the Technical nor the Product Team context map has a row carrying a fault warning or a corrected version of agent tooling to a Product Team; the only Automation & agent tooling row to Product engineering carries the notice of a model change or end of support, which is Model provider watch's (Open questions 3).
 
@@ -51,7 +53,7 @@ Elsewhere the trigger is wider: "A Product Team, a test or a provider notice sho
 
 ## Ends when
 
-The Agent tooling engineer has confirmed the fault and approved the warning and the corrected version, and they have been sent to every team the register shows as having adopted the tooling; or the Agent tooling engineer has not confirmed the fault, or has declined the draft, and nothing is sent. Applying the correction is each team's, in its own product (graph relation to Product engineering). The journey goes on to input to revised AI agent requirements (stage 5, Agent requirements drafting).
+The Agent tooling engineer has confirmed the fault and approved the warning, with the risk and a workaround, and it has been sent at once to every team the register shows as having adopted the tooling; the corrected version follows once it is ready (decisions-steward-survey, AI & Agent Engineering 2). Or the Agent tooling engineer has not confirmed the fault, or has declined the draft, and nothing is sent. Applying the correction is each team's, in its own product (graph relation to Product engineering). The journey goes on to input to revised AI agent requirements (stage 5, Agent requirements drafting).
 
 ## Exceptions
 
@@ -60,15 +62,15 @@ Settled by a recorded decision, a domain or context map, the graph (candidate) o
 - **Nothing is sent before a person confirms and approves.** A drafted warning or corrected version reaches no team until the Agent tooling engineer has confirmed the fault and approved what is sent (graph mode reason).
 - **Only agent tooling the Technical Team recommended.** An agent framework, automation tool or model integration (graph description). A fault in a product's own agent is the Product Team's ("Each Product Team owns and oversees its own agent", Technical domain map, Decisions from review); a fault in a shared component is warned of in Component advisory and withdrawal ([entry](component-advisory-and-withdrawal.md)).
 - **The corrected version is built and tested only in the Technical Team's tools-development sandboxes, and changes no product.** ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1; Technical domain map, scope decision "Production operations"). The adopting team applies it (graph relation to Product engineering).
-- **The warning requires nothing of a team.** Only standards approved by the Management Team's Standards subdomain are binding (Technical domain map, purpose, "Demonstrate, don't police").
+- **The warning goes at once and does not wait for the corrected version.** It carries the risk and a workaround; the corrected version follows (decisions-steward-survey, AI & Agent Engineering 2).
+- **The warning requires nothing of a team.** Adopting teams are advised, not required, to take up the corrected version (decisions-steward-survey, AI & Agent Engineering 2). Only standards approved by the Management Team's Standards subdomain are binding (Technical domain map, purpose, "Demonstrate, don't police").
+- **A fault confirmed from an incident goes on to fault correction.** Incident learning hands a confirmed fault to `tech:journey/agent-tooling-fault-correction`, which warns the adopters (decisions-steward-survey, AI & Agent Engineering 2).
 - **It does not judge or oversee a team's agent, and does not replace the team's own risk report.** "Each Product Team owns and oversees its own agent"; "Each Product Team reports its own agents' risk to Enterprise risk" (Technical domain map, Decisions from review).
 - **Security handling is not done here.** Tracking a vulnerability and responding to a security incident moved to Business Support (Technical domain map, scope decision "Security, identity & compliance").
 
 Not settled; each is an open question:
 
-- Whether this journey's stage 4 hands the fault to `tech:journey/agent-tooling-fault-correction` or warns adopters itself (Open questions 2).
-- Whether a warning may go before a corrected version exists, or the recommendation is withdrawn instead (Open questions 5).
-- Whether agent tooling is held in the one register, and how adopters it does not show are reached (Open questions 6).
+- How adopters the register does not show are reached (Open questions 6).
 - Whether and how a fault with a security effect goes to Business Support (Open questions 8).
 - Which data from an incident may be used in a sandbox to reproduce the fault (Open questions 9).
 

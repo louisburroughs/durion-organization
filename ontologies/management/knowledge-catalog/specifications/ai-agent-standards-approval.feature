@@ -5,24 +5,35 @@
 # sources: ontologies/management/domain-models/domain-map.md (Standards row; Decisions from review, AI governance),
 #          ontologies/management/domain-models/journey-map.md (Approving a technical standard: trigger and outcome),
 #          ontologies/management/knowledge-graph/graph.yaml (description, candidate mode and roles),
-#          pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
-# Not covered, because undecided: how a proposal is reviewed and who is consulted; whether the security and
-# obligations check is a step of approval; whether approval is a consensus or a CEO/CTO decision; whether the
-# decision is taken here or in Technical standards approval; what follows a return.
+#          pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1, Shared Operations 2)
+# Decided (Shared Operations 1): this capability is a review step; the decision on AI agent requirements is taken
+# in Technical standards approval, by Management Team consensus with the CTO's agreement, and recorded with its reasons.
+# Decided (Shared Operations 2): the check against security policies and obligations comes before the decision;
+# there is no consultation of Standards' own.
+# Not covered, because undecided: what follows a return; what the requirements hold; whether a check of
+# something against approved requirements sits here.
 # See Open questions in capabilities/ai-agent-standards-approval.md.
 Feature: AI agent standards approval
 
-  Scenario: Proposed AI agent requirements are approved and pass to publication
+  Scenario: Proposed AI agent requirements are reviewed and passed to the decision
     Given the Technical Team has proposed AI agent requirements through Technical standards
-    When the Standards steward approves them
+    When the review of the proposal has been prepared
+    Then the review passes to Technical standards approval for the decision
+    And nothing is approved or returned in this review
+
+  Scenario: Approved AI agent requirements pass to publication
+    Given proposed AI agent requirements have been reviewed
+    When the Management Team approves them by consensus with the CTO's agreement in Technical standards approval
     Then they are approved AI agent requirements
     And they pass to Standards publication and versioning, to bind every Product Team's agent
 
-  Scenario: A proposal that is not approved is returned with reasons
-    Given the Technical Team has proposed AI agent requirements through Technical standards
-    When the Standards steward does not approve them
-    Then the proposal is returned to the Technical Team with reasons
-    And nothing passes to publication
+  Scenario: The review includes the check against security policies and obligations
+    Given proposed AI agent requirements are being reviewed
+    When the review is prepared
+    Then it records the check against Business Support's security policies and Compliance's obligations
+    And it records the Product Teams' comments the proposal carries
+    And Standards runs no consultation of its own
 
   Scenario: Proposed requirements bind no team before approval
     Given AI agent requirements have been proposed and not approved
@@ -35,7 +46,7 @@ Feature: AI agent standards approval
     Then the Product Team still owns and oversees its own agent within the approved requirements
     And Standards does not oversee the agent
 
-  Scenario: AI supports the review and a person decides
+  Scenario: AI supports the review and the decision is the Management Team's
     Given AI has prepared a review of proposed AI agent requirements
-    When no decision has been made by the Standards steward
+    When the Management Team has not decided in Technical standards approval
     Then the requirements are neither approved nor returned

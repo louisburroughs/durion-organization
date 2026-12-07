@@ -7,12 +7,14 @@
 #          reliability" and "Production operations"; Decisions from review "Who approves technical standards?"),
 #          ontologies/product-team/domain-models/context-map.md (section 4, "The Technical Team runs nothing for the team"),
 #          ontologies/product-team/domain-models/journey-map.md (Handling a product incident, stage 4),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; candidate roles)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; candidate roles),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 2),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
 # Not covered, because undecided: what the capability does during one team's live incident; incident
-# classification; the route that carries practices to SRE; lessons coming back from a team's review; how far
-# practices reach into security incidents and customer data loss; the line with Reliability practice guidance.
+# classification; how far practices reach into security incidents and customer data loss.
 # See Open questions in capabilities/incident-practice-guidance.md.
 Feature: Incident practice guidance
 

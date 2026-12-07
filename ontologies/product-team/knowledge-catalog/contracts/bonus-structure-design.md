@@ -51,11 +51,11 @@ Promises a Product Team that its standing bonus structure is its own, set by con
 
 ## Preconditions
 
-1. Those who take part in defining the structure are members of the Product Team (scenario "Only members of the team take part in defining its bonus structure"; policy `bonus-structure-within-corporate-rules`, point 3).
-2. The corporate rules a bonus structure must stay within are known to the team (journey stage 1; scenario "The team sets its bonus structure by consensus within corporate rules"). The rules are not recorded, so this cannot hold today (question 1).
+1. Those who take part in defining the structure are members of the Product Team (scenario "Only members of the team take part in defining its bonus structure"; policy `bonus-structure-within-corporate-rules`, point 3; Finance 1).
+2. The corporate rules a bonus structure must stay within, set in Governance (Finance 3), are known to the team (journey stage 1; scenario "The team sets a standing bonus structure by consensus within corporate rules"). Their content is not recorded, so this cannot hold today (question 1).
 3. To record a structure as the team's: the team has reached consensus on it (same scenario; made true by `pt:capability/consensus-decision-making`).
-4. To calculate allocations: the team has a bonus structure agreed by consensus, and has agreed the bonus portion of its profit share (scenario "Agreed bonus allocations are sent to Payroll & benefits to be paid"; made true by this capability and by `pt:capability/profit-share-allocation`; journey trigger).
-5. To send allocations: the team has agreed them by consensus (same scenario; journey stage 3; made true by `pt:capability/consensus-decision-making`). Whether this is needed each time is question 3.
+4. To work out allocations: the team has a standing bonus structure agreed by consensus (or, for a rebuilt team, the existing one), and has agreed the bonus portion of its profit share (scenarios "Allocations follow by rule from the standing structure and are sent to Payroll & benefits" and "A rebuilt team keeps the existing structure until it agrees a new one"; made true by this capability and by `pt:capability/profit-share-allocation`; journey trigger).
+5. To send allocations: precondition 4 holds. No consensus on the allocations themselves is needed (Finance 1). To send a correction before payment that changes the split of the profit share: the team has agreed the changed split by consensus (scenario "A correction before payment that changes the split returns to consensus"; Finance 4).
 
 ## Guarantees
 

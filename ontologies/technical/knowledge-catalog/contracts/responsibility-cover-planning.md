@@ -61,8 +61,7 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team's responsibilities and their holders are not recorded | `tech.not-ready.responsibilities-not-recorded` | No cover arrangement and no cover gap is recorded | Have the responsibilities allocated and recorded (Responsibility allocation), then start again |
-| The member who would cover has not agreed | `tech.not-ready.cover-not-agreed` | No cover arrangement is recorded; the dependency stays a single-holder one | Ask the member, or propose another member. What happens when nobody agrees is Open (open question 5) |
-| The TMLU steward has not approved the cover arrangement or the cover gap | `tech.not-ready.cover-not-approved` | Nothing is recorded or passed on | Put the proposal to the TMLU steward |
+| The member who would cover has not agreed | `tech.not-ready.cover-not-agreed` | No cover arrangement is recorded; the dependency stays a single-holder one | Ask the member, or propose another member; a disagreement goes to the team. What follows when the team does not settle it and nobody else can cover is Open (open question 5) |
 | Cover is asked for an absence and no source says whether it is a long absence | `tech.undecided.long-absence-not-defined` | Open: no length is defined | Stop and raise the open question (entry, open question 4) |
 | Notice of a leave would have to carry personal or medical detail to reach the team | `tech.undecided.absence-notice-route` | Open; no such detail is taken in | Stop and raise the open question (entry, open question 5) |
 
@@ -74,7 +73,7 @@ No policy or invariant in a catalog governs this capability. The guarantees rest
 - Technical and Management domain maps, Decisions from review, "Who holds the company-wide view of key-person dependency?": the capability as a whole (each team manages its own).
 - Management domain map, Decisions from review, 5 December 2026 (order of need, budget check and consensus to open): guarantee 4.
 
-No rule stands behind guarantees 2 and 3; they rest on the graph's mode and mode reason, which are candidates.
+Guarantees 2 and 3 rest on the Technical decisions from the steward survey, Team Management 4 (7 December 2026); no catalog rule stands behind them.
 
 ## Related capabilities
 
@@ -99,9 +98,9 @@ No edge to `tech:capability/mentor-capacity-monitoring`, the other capability of
 
 1. No context-map row links Responsibilities & TMLUs with Payroll & benefits (notice of a long absence) or with Workplace technology & support (break-glass access for critical accounts). Those rows of the tables above rest on the graph and the journeys only.
 2. Where the view of tool and sandbox access held by one member comes from, and who gives the covering member the access.
-3. What the TMLU steward's approval covers beyond the covering member's agreement, on what grounds it may be withheld, and whether it is wanted at all.
+3. *Closed (Team Management 4):* no role holder's approval; the members' agreement is the approval. Which role records it stays parked (Management open question 7).
 4. What counts as a long absence.
-5. What happens when the member asked does not agree and nobody else can cover.
+5. What happens when the member asked does not agree, the team does not settle it, and nobody else can cover.
 6. What makes a cover gap one that needs a new member rather than one closed by reallocation.
 7. Whether a cover arrangement revises the covering member's TMLU, and how the hand-back on return is recorded (`tech:journey/long-absence-cover`, stages 4 and 6).
 8. Leave law: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source on leave, or on what an employer may tell a team about a member's absence.

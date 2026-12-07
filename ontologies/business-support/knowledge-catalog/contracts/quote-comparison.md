@@ -72,11 +72,12 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The team has provided no quotes (precondition 2) | `bss.not-ready.quotes-not-provided` | Nothing is compared; nothing is decided for the team | Provides its quotes, then asks again |
 | The capability is asked to choose the vendor or the quote, or to approve or refuse the team's choice | `bss.declined.vendor-choice-stays-with-team` (existing) | No vendor is chosen, approved or refused (guarantees 2 and 3) | The team chooses its own vendor, within its limits |
 | The capability is asked to obtain a quote from a vendor, or to place the order | `bss.declined.vendor-request-stays-with-team` (existing) | No request is sent and no order placed (guarantees 3 and 5) | The team sends its own request and buys within its limits |
-| The team has stated no purchase requirements (precondition 3) | `bss.not-ready.purchase-requirements-not-stated` (new; listed for errors.md) | Nothing is compared; nothing is decided for the team | Settles its requirements, itself or with Purchase requirements definition, then asks again |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 5 |
 | It must be known whether a quote may be shared beyond the team, or holds personal data | `bss.undecided.quote-content-handling` | Nothing in a quote is passed beyond the comparison for the team that provided it | Open: Open question 6 |
 | The compared quotes are to pass to Vendor management advice | `bss.undecided.vendors-under-consideration-handover` (existing) | Nothing is passed on by an unrecorded rule | The team provides the comparison when it asks for selection guidance; the open question stays raised (Open question 7) |
 | A comparison is looked for and none has been given | `bss.not-found.no-quote-comparison-given` | Nothing is returned as a comparison | Asks for the comparison |
+
+The team has stated no purchase requirements (precondition 3): nothing is compared and the team settles its requirements, itself or with Purchase requirements definition, then asks again. Its code is not yet in `errors.md`; it is listed for adding there.
 
 No longer errors (decisions-steward-survey.md, Procurement Advisory 1 to 3): no published template (the comparison is issued; guarantee 6), a quote that does not fit (shown with gaps flagged; guarantee 7), budget and limits (not in the comparison; guarantee 8), and a comparison found wrong (corrected and the team notified; guarantee 9). The codes `bss.not-found.no-quote-comparison-template-published`, `bss.undecided.quote-not-comparable`, `bss.undecided.quote-comparison-against-budget-and-limits` and `bss.undecided.quote-comparison-found-wrong-at-review` are no longer used here.
 
@@ -91,9 +92,9 @@ Edges within `bss:journey/purchase-advice` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/purchase-requirements-definition` | precedes | `bss:capability/quote-comparison` | Stage 2 before stage 6. Not `requires`: whether the requirements are the basis of the comparison is Open, and the team may obtain quotes without that help |
-| `bss:capability/sourcing-options-advice` | precedes | `bss:capability/quote-comparison` | Stage 4 before stage 6 |
-| `bss:capability/budget-and-limit-guidance` | precedes | `bss:capability/quote-comparison` | Stage 5 before stage 6. No output of it is a precondition here (Open question 4) |
+| `bss:capability/quote-comparison` | requires | `bss:capability/purchase-requirements-definition` | The purchase requirements are the basis of the comparison (Procurement Advisory 1; precondition 3). The graph still has `precedes`; the change is listed for the graph. The team may also settle the requirements without that help |
+| `bss:capability/sourcing-options-advice` | precedes | `bss:capability/quote-comparison` | Stage 4 before the comparison |
+| `bss:capability/quote-comparison` | precedes | `bss:capability/budget-and-limit-guidance` | Budget and limit guidance is its own stage after the comparison (Procurement Advisory 2). The graph still has the opposite edge; the change is listed for the graph |
 | `bss:capability/quote-comparison` | precedes | `pt:capability/product-purchasing` | Stage 6 before stage 7. Not `requires`: the team may choose and order without the comparison |
 | `bss:capability/quote-comparison` | precedes | `pt:capability/consensus-decision-making` | Stage 6 before stage 7; as above |
 

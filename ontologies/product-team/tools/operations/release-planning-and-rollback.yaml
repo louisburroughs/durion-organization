@@ -191,7 +191,6 @@ operations:
       - "pt.not-ready.no-way-back-prepared"
       - "pt.not-found.release-not-found"
       - "pt.undecided.failed-deployment-state"
-      - "pt.undecided.roll-back-decision-in-incident"
     permission: "pt:permission/release-planning-and-rollback/propose-roll-back"
     callers:
       roles:
@@ -204,9 +203,9 @@ operations:
       required: true
       approver_role: "pt:role/delivery-engineer"
       moment: before_effect
-      what_is_approved: "That the release is rolled back to its prepared way back."
+      what_is_approved: "That the release is rolled back to its prepared way back. During a product incident the Incident coordinator's decision is the approval and the Delivery engineer carries it out (Product Development 1)."
     open: true
-    open_note: "Contract open question 1: during an incident the approver may be the Incident coordinator; the Delivery engineer is named here only as the owning role."
+    open_note: "Contract open question 6 and the failed-deployment state stay open; who decides a roll-back during an incident was settled 7 December 2026 (Product Development 1)."
 
   - id: "pt:operation/release-planning-and-rollback/approve-roll-back"
     purpose: "Approve a drafted roll-back, so that production returns to the version the way back leads to."
@@ -215,8 +214,8 @@ operations:
       Use it when the drafted roll-back has been read and is accepted. The
       Site reliability engineer then checks production health.
     when_not_to_use: >-
-      Never called by an AI agent. During a product incident, do not use it
-      until it is decided who approves a roll-back.
+      Never called by an AI agent. During a product incident, only on the
+      Incident coordinator's decision.
     inputs:
       - fact: "The drafted roll-back, awaiting approval"
         from: "pt:subdomain/devops"
@@ -224,10 +223,10 @@ operations:
         required: always
         note: ""
       - fact: "The approval of a roll-back"
-        from: "open"
+        from: "pt:role/incident-coordinator"
         personal_data: false
         required: always
-        note: "The Incident coordinator or the Delivery engineer during an incident; not recorded."
+        note: "During a product incident, the Incident coordinator decides and the Delivery engineer carries it out; otherwise the Delivery engineer approves (Product Development 1)."
     outputs:
       - fact: "The roll-back"
         to: "pt:subdomain/sre"
@@ -236,7 +235,6 @@ operations:
     guarantees: [3, 4]
     errors:
       - "pt.not-ready.roll-back-not-approved"
-      - "pt.undecided.roll-back-decision-in-incident"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
     permission: "pt:permission/release-planning-and-rollback/approve-roll-back"
     callers:

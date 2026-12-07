@@ -42,6 +42,7 @@ Promises a team that is negotiating contract terms with a customer, partner or v
 3. The decision on every term, and the relationship with the counterparty, stay with the team: this capability never accepts or refuses a term for it (scenario "The team leads the relationship and decides the terms").
 4. A position that a term runs against a legal constraint says why and offers an alternative the team could put to the counterparty (scenario "A term that meets a legal constraint comes with a way forward").
 5. Agreed terms bind nobody, and this capability never signs: a contract is signed only under delegated authority within the limits or by the Management Team above them (scenario "Agreed terms bind nobody until the contract is signed").
+6. Negotiation works from a first draft, and agreed terms go back to contract drafting for the final draft; nothing goes from negotiation straight to signature routing (Legal 5; scenario "Negotiation starts from a first draft and agreed terms go back for the final draft").
 
 ## Error behaviour
 

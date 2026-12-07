@@ -31,7 +31,7 @@ Subdomain **Product economics & profit participation**, in the **Financial Advis
 The graph relates the capability to two other places:
 
 - **Accounting & financial reporting** (Management Team, Finance & Investor Relations), the source of the team books and actuals. Both context maps carry the row: "team books & actuals", into Business Support (Business Support map); "Team books and actuals, so Business Support can explain each team's numbers" (Management map).
-- **Team budget & P&L** (Product Team, Finance), which the graph names as the destination of the explained P&L. The Product Team context map sends "team P&L explained, profit participation" to Profit participation allocation instead; see Open questions, 8.
+- **Team budget & P&L** (Product Team, Finance), the destination of the explained P&L. It was decided on 7 December 2026 (steward survey, Financial Advisory 3) that Financial Advisory's explanations reach a Product Team as one message, "team P&L explained", landing in Team budget & P&L, where Profit participation allocation and Pricing & subscriptions read it. The Product Team context map still ends the row in Profit participation allocation; that row is to be changed (needs agreement from `pt-finance` and `mgmt-finance-investor-relations`).
 
 Inside the Financial Advisory domain, the view passes to Pricing, budgeting & expense advisory over the row "product results" ("Advice is grounded in real product results"). The two subdomains share a model (context map, "Inside each domain": Product P&L, cost allocation, budget, pricing option).
 
@@ -48,7 +48,7 @@ Candidate, from the graph: mode **deterministic**, provider **in-house**. Reason
 
 ## Starts when
 
-In `bss:journey/budget-planning-advice` (stage 2, "Assembly of results, forecasts and recorded spend"): a team's request for budget advice has been taken in and the team's actual product results are needed for the review. Whether the view is otherwise built once for each closed period, on each request, or both is not recorded; see Open questions, 1.
+A period has been closed in the Management Team's books and the team books and actuals for it have been received. It was decided on 7 December 2026 (steward survey, Financial Advisory 1) that the view is built once for each closed period, from the books; it is not built on request, and it is the standing basis for cost driver analysis, which pricing advice in turn requires. In `bss:journey/budget-planning-advice` (stage 2, "Assembly of results, forecasts and recorded spend") the view already exists for the last closed period: the team assembles its product results, forecast and recorded spend and shares them with its advisor when it asks for advice (Financial Advisory 7).
 
 ## Ends when
 
@@ -57,8 +57,9 @@ The team's product-level P&L view exists in Product economics & profit participa
 ## Exceptions
 
 - **No team books and actuals have been received for the team** (for example a newly authorized product). No view is built. What stands in for product results then is not settled (the Budget planning advice entry already raises it, open question 5).
-- **The period is not closed.** The Management glossary says actuals are "final for a period once that period is closed". Whether a view may be built from a period that is still open is not recorded; see Open questions, 1.
-- **The cost allocation method, the reporting standards or the report definitions are not defined.** All three are named in recorded sources and none has content; see Open questions, 2 to 4.
+- **The period is not closed.** No view is built for it (decision, Financial Advisory 1). The Management glossary says actuals are "final for a period once that period is closed".
+- **The cost allocation method, the reporting standards or the report definitions are not defined.** All three are named in recorded sources and none has content. Until they are agreed, the view is still built, on an interim method stated in the view and labelled provisional (decision, Financial Advisory 2); see Open questions, 2 to 4.
+- **A planned cost** (for example a planned pay adjustment) is not in the books, so it is not in the view; planned costs go through Pricing, budgeting & expense advisory (decision, Financial Advisory 1).
 - **The team has no product** (the Technical, Business Support or Management Team asking for advice on its own budget). Not settled; see Open questions, 6.
 
 ## Rules it depends on

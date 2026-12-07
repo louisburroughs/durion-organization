@@ -110,15 +110,15 @@ Not reported: an edge with Release planning and rollback (stage 4) or Post-incid
 - Specification: [`../specifications/incident-practice-guidance.feature`](../specifications/incident-practice-guidance.feature)
 - Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`security-incidents-coordinated-below-declared-emergency`](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md)
 - Decisions: Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review, "Who approves technical standards?"
-- Cross-domain contracts it relies on: none. The existing [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](reliability-observability-practices-to-sre-observability-practices-tooling.md) carries "observability practices & tooling"; whether it also carries incident practices is open (open question 3). On the Product Team side: [`incident-response`](../../../product-team/knowledge-catalog/contracts/incident-response.md), [`post-incident-review`](../../../product-team/knowledge-catalog/contracts/post-incident-review.md), [`on-call-and-operating-procedures`](../../../product-team/knowledge-catalog/contracts/on-call-and-operating-procedures.md).
+- Cross-domain contracts it relies on: [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](reliability-observability-practices-to-sre-observability-practices-tooling.md), the row renamed "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1). On the Product Team side: [`incident-response`](../../../product-team/knowledge-catalog/contracts/incident-response.md), [`post-incident-review`](../../../product-team/knowledge-catalog/contracts/post-incident-review.md), [`on-call-and-operating-procedures`](../../../product-team/knowledge-catalog/contracts/on-call-and-operating-procedures.md).
 
 ## Open questions
 
 1. What this capability does during one team's live incident (entry, open question 1; for the steward).
 2. Whether incident classification is offered here as a practice (entry, open question 2; for the steward).
-3. Which context-map row carries incident practices to SRE (entry, open question 3). Needs agreement from `pt-product-development`.
-4. How lessons from a team's post-incident review come back (entry, open question 4).
+3. *Closed* (Delivery Practices & Tooling 1): the row renamed "reliability and observability practices & tooling". Still needs agreement from `pt-product-development`.
+4. *Closed* (Delivery Practices & Tooling 3): lessons come in here directly. The context-map row for the message is still to be added.
 5. How far practices reach into security incidents and customer data loss (entry, open question 5). Needs agreement from `bss-data-management-security`.
-6. The line with Reliability practice guidance (entry, open question 6).
+6. *Closed* (Delivery Practices & Tooling 2): runbook practice sits in Reliability practice guidance.
 7. What is checked before acceptance, and the Observability tooling engineer's part (entry, open question 7).
 8. Withdrawing a superseded practice (entry, open question 8).

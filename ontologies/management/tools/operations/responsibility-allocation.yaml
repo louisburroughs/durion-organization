@@ -101,19 +101,17 @@ operations:
       - fact: "Which member holds which responsibility, after the change"
         to: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
-      - fact: "Which responsibility no member has accepted; it names no person"
-        to: "mgmt:role/management-responsibilities-steward"
+      - fact: "Which responsibility no member has accepted after reallocation was tried; it names no person"
+        to: "mgmt:subdomain/membership-hiring"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "mgmt.not-ready.responsibilities-to-allocate-not-set-out"
       - "mgmt.not-ready.responsibility-not-accepted-by-member"
       - "mgmt.declined.consensus-not-reached"
       - "mgmt.declined.vote-or-tie-breaker"
       - "mgmt.not-permitted.leave-need-or-plan-outside-allocation"
-      - "mgmt.undecided.handover-and-allocation-division"
-      - "mgmt.undecided.no-member-accepts-responsibility"
       - "mgmt.undecided.allocation-touching-named-authority"
       - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "mgmt:permission/responsibility-allocation/record-allocation"
@@ -123,7 +121,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 4: whether the handover or this capability decides, and what follows when no member accepts."
+    open_note: "Contract open question 3: an allocation touching the CEO's or the CTO's named authority. Who decides in a departure and where an unclosed gap goes are settled (steward survey decisions, Team Management 5 and 6)."
 
   - id: "mgmt:operation/responsibility-allocation/read-allocation"
     purpose: "Read the Management Team's current allocation of responsibilities."
@@ -162,8 +160,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: everything the capability takes in and hands on stays inside the Team Management domain, and no context-map row touches Responsibilities & TMLUs."
+  - "No event is written: everything the capability takes in and hands on stays inside the Team Management domain, except the notice from Employment & separation that a member's responsibilities need cover for a time (steward survey decision, Team Management 11), which no context-map row or cross-domain contract carries yet."
   - "The member's acceptance has no caller role: the graph has no role for a member as such."
-  - "Whether the team's consensus on an allocation is also recorded in Team decision recording is open (contract open question 7)."
+  - "The team's consensus on an allocation is its decision record; there is no second record in Team decision recording (steward survey decision, Team Management 1)."
   - "The existing codes mgmt.not-ready.allocation-of-responsibilities-missing and mgmt.undecided.management-tmlu-not-ratified are reused with a wider meaning than errors.md gives them."
   - "The allocation is personal data about members; no review of the personal-data flags by Data Management & Security has been done."

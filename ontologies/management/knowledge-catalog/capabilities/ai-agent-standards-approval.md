@@ -14,13 +14,15 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
   - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
   - mgmt:catalog/capability/standards-publication-and-versioning
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
 ---
 
 # AI agent standards approval
 
 Reviews and approves the requirements the Technical Team proposes for how product AI agents behave, how much autonomy they have and how they are checked, as standards each Product Team's agent works within.
 
-It approves or returns a proposal; it does not draft the requirements, publish them or oversee any agent. The requirements are drafted and proposed in the Technical Team (`tech:capability/ai-agent-standards-proposal`); approved requirements are published in Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`); each Product Team owns and oversees its own agent within them (`pt:capability/production-ai-agent-oversight`).
+It is a review step: it reviews the proposal and passes the review to Technical standards approval (`mgmt:capability/technical-standards-approval`), where every standard, these requirements included, is decided by Management Team consensus with the CTO's agreement and recorded with its reasons (decisions-steward-survey.md, Shared Operations 1). It does not approve or return a proposal itself, draft the requirements, publish them or oversee any agent. The requirements are drafted and proposed in the Technical Team (`tech:capability/ai-agent-standards-proposal`); approved requirements are published in Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`); each Product Team owns and oversees its own agent within them (`pt:capability/production-ai-agent-oversight`).
 
 ## Where it sits
 
@@ -40,7 +42,7 @@ Candidates from the graph; none is agreed.
 
 Candidate. Mode: AI-assisted, with AI-led and human-approved as a secondary mode. Provider: in-house. Reason given in the graph: setting how much autonomy product agents have is an accountability judgement a person must make; AI only supports the review.
 
-So AI may prepare the review of a proposal (for example against the agent methods it builds on), and the decision to approve or return it is a person's.
+So AI may prepare the review of a proposal (for example against the agent methods it builds on), and the decision to approve or return it is the Management Team's, in Technical standards approval. The review includes the check against Business Support's security policies and Compliance's obligations and the Product Teams' comments the Technical Team's proposal records; Standards runs no consultation of its own (Shared Operations 2).
 
 ## Starts when
 
@@ -48,7 +50,7 @@ The Technical Team puts forward proposed AI agent requirements, new or revised, 
 
 ## Ends when
 
-One of two outcomes (`mgmt:journey/technical-standard-approval`, outcome):
+The review is passed to Technical standards approval for the decision (Shared Operations 1). The decision there has one of two outcomes (`mgmt:journey/technical-standard-approval`, outcome):
 
 - the requirements are approved and pass to Standards publication and versioning, to bind every Product Team's agent; or
 - the proposal is returned to the Technical Team with reasons.

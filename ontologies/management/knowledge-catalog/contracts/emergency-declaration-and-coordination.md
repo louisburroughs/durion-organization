@@ -61,6 +61,9 @@ Promises the teams, Brand & corporate communications and Insurance programme man
 5. No outside message is approved here; what is said outside is coordinated and approved in Brand & corporate communications ("What Durion says outside during a declared emergency is approved in Brand & corporate communications"; `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3).
 6. Every binding decision taken during a declared emergency is recorded with it and made known to the teams it binds ("Binding decisions taken during a declared emergency are recorded with it"; outcome of the candidate journey `mgmt:journey/cross-team-emergency`).
 7. Nothing here directs the defence of a claim, uses emergency (break-glass) access, or notifies an insurer or a regulator: those sit in Disputes & claims, Workplace technology & support, Insurance programme management and Compliance. No scenario; it follows from `mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims` point 1, `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk` point 5, and the journey stages that place notification elsewhere (`mgmt:journey/insurance-claim`, stage 2; `mgmt:journey/cross-team-emergency`, stage 5).
+8. A binding decision is recorded only as taken by the CEO or the CTO, by the emergency's domain, or by the other when the one whose domain it is is unavailable; the record shows who took it. It binds for the emergency's duration only, and it never requires the Technical Team to run anything in production ("A binding decision is taken by the CEO or the CTO, by the emergency's domain", "The other founder role acts when the one whose domain it is is unavailable", "A binding decision cannot require the Technical Team to run anything in production"; steward survey Risk & Compliance 1; domain map, Decisions from review, 7 December 2026).
+9. An emergency is closed only in Enterprise risk; at closure its binding decisions stop binding and are marked for review afterwards, and the teams are told the matter is back with them ("The emergency is closed in Enterprise risk and its binding decisions are reviewed afterwards"; same decision).
+10. A referral is received without the referring team's consensus when made by a member holding the incident role, and a security referral is received before any notification assessment by the Privacy officer; the first referral of a situation opens the case and a later one joins it, so one situation has one case ("A member holding the incident role refers without waiting for the team's consensus", "A security referral does not wait for the Privacy officer's notification assessment", "A second referral of the same situation joins the case the first one opened"; steward survey Risk & Compliance 2).
 
 ## Error behaviour
 
@@ -75,9 +78,8 @@ All codes are *new* unless marked, proposed in this run's notes and not yet in t
 | An outside message is to be approved here | `mgmt.not-permitted.outside-message-not-approved-in-enterprise-risk` | Nothing is approved (guarantee 5) | Takes it to Brand & corporate communications |
 | The defence of a claim is to be directed, or a settlement agreed, from here | `mgmt.not-permitted.defence-not-directed-from-enterprise-risk` (existing) | Nothing is directed or agreed (guarantee 7) | Takes it to Disputes & claims |
 | It must be known whether the incident crosses teams or cannot wait for consensus | `mgmt.undecided.emergency-declaration-criteria` | Nothing is declared on an assumed criterion | Stops and raises the open question (entry, open question 2) |
-| It must be known who may declare, or make a binding decision | `mgmt.undecided.emergency-declaring-authority` | Nothing is declared or decided | Stops and raises the open question (entry, open question 1) |
-| A binding decision would reach into what a team decides for itself | `mgmt.undecided.emergency-binding-decision-scope` | Nothing is recorded as binding | Stops and raises the open question (entry, open question 4) |
-| The emergency is to be closed and returned to the teams | `mgmt.undecided.emergency-closure` | The emergency stays declared | Stops and raises the open question (entry, open question 3) |
+| A binding decision is needed in an emergency that touches both the CEO's and the CTO's domain | `mgmt.undecided.emergency-declaring-authority` | Nothing is recorded as binding (guarantee 8) | Stops and raises the open question (entry, open question 1; domain map, open question 6) |
+| A binding decision would reach into what a team decides for itself, beyond the emergency's duration or the Technical Team's production limit | `mgmt.undecided.emergency-binding-decision-scope` | Nothing is recorded as binding | Stops and raises the open question (entry, open question 4) |
 | It must be known what a notice of a loss from the emergency holds | `mgmt.undecided.emergency-loss-notice-content` | The notice is given as known; nothing is added on an assumption | Stops and raises the open question (entry, open question 5) |
 | A Management domain refers an incident | `mgmt.undecided.emergency-referral-route-not-agreed` | The referral is kept as given, not treated as received over an agreed link | Stops and raises the open question (entry, open question 6) |
 | Facts about a person are to be recorded with the emergency | `mgmt.undecided.personal-data-in-emergency-record` | Open | Stops and raises the open question (entry, open question 8) |
@@ -110,11 +112,12 @@ Not reported as edges: Lawsuit and claim intake and Financial fraud investigatio
 
 ## Open questions
 
-1. Who may declare and make binding decisions (entry, open question 1).
+1. Who takes a binding decision when an emergency touches both domains, and which role in Enterprise risk declares (entry, open question 1). The rest was decided on 7 December 2026 (guarantee 8).
 2. The criteria for declaring (entry, open question 2).
-3. How the emergency is closed and returned to the teams (entry, open question 3). No operation closes it until this is set.
-4. What the binding decisions may cover (entry, open question 4).
+3. Where the review of the binding decisions afterwards sits, and what a closure must record (entry, open question 3). Closing in Enterprise risk was decided (guarantee 9), but no operation in the tool design closes an emergency yet.
+4. What the binding decisions may cover beyond their duration (entry, open question 4).
 5. What a notice of a loss must hold (entry, open question 5).
-6. A referral from a Management domain has no agreed message (entry, open question 6).
+6. A referral from a Management domain goes through the Management Team's Consensus decisions & escalation (steward survey Risk & Compliance 2), but no context-map row carries it yet (entry, open question 6).
 7. Personal data in the emergency record (entry, open question 8).
 8. Guarantee 7 has no scenario; guarantee 1 rests on a candidate mode and guarantee 6 on a candidate journey outcome.
+9. No error code yet for a binding decision offered by someone other than the CEO or the CTO, or for a referral of a situation already open (listed in the steward-survey knock-on notes for this domain).

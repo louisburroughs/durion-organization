@@ -34,8 +34,9 @@ operations:
       or diagnosing it for a team. The result is by rule and the same every time.
     when_not_to_use: >-
       It changes no entry, marks none as wrong and sets no review date: stale means check again. It
-      does not decide whether a stale entry holds a release, and passes no result to the Technical
-      Team. It never runs in production.
+      does not decide whether a stale entry holds a release (a finding the team weighs; Knowledge
+      Engineering 2), and passes no result to the Technical Team unless the team chooses to share it
+      (Knowledge Engineering 9). It never runs in production.
     inputs:
       - fact: "The ontology to measure"
         from: "pt:subdomain/catalog-stewardship-change-control"

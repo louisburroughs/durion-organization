@@ -12,6 +12,8 @@ sources:
   - mgmt:rag/organizational-operating-model
   - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
   - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
 ---
 
 # Delegated limit setting
@@ -24,7 +26,7 @@ No limit has a value yet: the operating model lists the values under "To define"
 
 Governance subdomain, Strategy & Governance domain, Management Team (Management domain map, Governance row; "Responsibilities confirmed in review": "Setting limits for outside buying, delegated contract signature and team pricing | Governance"). A subdomain says where the responsibility lives; it does not act.
 
-Publishing the limits does not sit here: Business Support publishes them in its service catalog, in Service catalog & service levels ([Business Support policy](../../../business-support/knowledge-catalog/policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md)).
+Publishing the limits does not sit here: Business Support publishes them once, in its service catalog, in Service catalog & service levels ([Business Support policy](../../../business-support/knowledge-catalog/policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md)). Governance's record of the limits governs where the two differ (Strategy & Governance 5).
 
 ## Roles
 

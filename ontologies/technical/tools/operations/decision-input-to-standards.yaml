@@ -37,7 +37,12 @@ operations:
         from: "tech:subdomain/architecture-decision-practice-adrs"
         personal_data: false
         required: always
-        note: "The Technical Team's own records. A Product Team's records: contract open question 2."
+        note: "The Technical Team's own records, linked or marked 'no business decision' (steward survey, Architecture & Standards 3)."
+      - fact: "Shared Product Team decision records"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: conditional
+        note: "Only records the Product Team has chosen to share (steward survey, Architecture & Standards 2); the context-map row is not yet added."
       - fact: "What makes a decision recurring or significant"
         from: "open"
         personal_data: false
@@ -48,12 +53,11 @@ operations:
         to: "tech:subdomain/technical-standards"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "tech.not-found.recorded-decision-not-found"
       - "tech.declined.decision-input-is-not-a-proposal"
       - "tech.undecided.decision-input-criteria-not-defined"
-      - "tech.undecided.product-team-decision-records-route"
     permission: "tech:permission/decision-input-to-standards/issue-decision-input"
     callers:
       roles:
@@ -67,7 +71,7 @@ operations:
       moment: after_effect
       what_is_approved: "That each input passed on since the last review rests on recorded decisions; never a standard."
     open: true
-    open_note: "Contract open questions 1, 2 and 4: the flagging criterion, Product Teams' records, and what follows a review that finds input wrong."
+    open_note: "Contract open questions 1, 2 and 4: the flagging criterion, how a Product Team shares its records, and what follows a review that finds input wrong. Whose records are read is decided (Architecture & Standards 2)."
 
   - id: "tech:operation/decision-input-to-standards/list-decision-input"
     purpose: "List the input to standards passed on, with what was passed on since the last review."
@@ -135,7 +139,7 @@ events: []
 
 open_questions:
   - "No event: the row 'decisions' is inside Architecture & Standards and needs no cross-domain contract."
-  - "No operation reads a Product Team's decision records: no row carries them into the Technical Team (contract open question 2)."
+  - "A Product Team's shared records arrive over a context-map row not yet added (steward survey, Architecture & Standards 2); no event is designed for it until the row and its cross-domain contract exist."
   - "No operation withdraws input the review finds wrong (contract open question 4)."
   - "Other journeys use this capability; those uses are outside this design."
   - "No review of the personal-data flags by Data Management & Security has been done."

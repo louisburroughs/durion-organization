@@ -23,18 +23,18 @@ operations:
     kind: command
     when_to_use: >-
       Use it at the journey's stage "Joiner signal and identity creation", when the joiner
-      signal and the accounts created in Workplace technology & support have reached Identity
-      & access management. It follows the rule and waits for no approval.
+      signal from Workplace technology & support has reached Identity & access management, at
+      or before the new-hire account stage. It follows the rule and waits for no approval.
     when_not_to_use: >-
       It grants no access: access is granted in access provisioning, under the access policy.
-      It creates no account, which sits in Workplace technology & support. Not for a service
-      or an AI agent: this design does not cover them.
+      It creates no account, which sits in Workplace technology & support and is linked to the
+      identity afterwards.
     inputs:
-      - fact: "The joiner signal and the accounts created"
+      - fact: "The joiner signal"
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
         required: always
-        note: "An input fact, not a request to be approved. Which facts the signal carries is not decided; no cross-domain contract is written for the context-map row."
+        note: "An input fact, not a request to be approved. The accounts are linked to the identity, not a precondition of it (Data Management & Security 2). Which facts the signal carries is not decided; no cross-domain contract is written for the context-map row."
       - fact: "Identity requirements for access to restricted records"
         from: "bss:subdomain/records-management-retention"
         personal_data: false

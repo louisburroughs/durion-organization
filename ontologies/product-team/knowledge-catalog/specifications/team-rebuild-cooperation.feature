@@ -7,8 +7,10 @@
 #          new Product Team, or rebuilds a team that has lost most of its people?" Product portfolio management);
 #          ontologies/product-team/domain-models/journey-map.md ("Forming or rebuilding a team's membership");
 #          ontologies/management/domain-models/journey-map.md ("Rebuilding a Product Team")
-# Not specified because undecided: the point at which membership decisions pass back to the team; whether the remaining
-#          members have a say in who is chosen; who holds the team's side when a new team has no members or most have
+# Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management 5): in a
+#          rebuild the remaining members are consulted and may object with reasons; Product portfolio management answers
+#          each objection on record and decides.
+# Not specified because undecided: the point at which membership decisions pass back to the team; who holds the team's side when a new team has no members or most have
 #          left; who makes hiring decisions before a new team has enough members to reach consensus; whether the team
 #          hires for itself while a formation or a rebuild is under way; what "lost most of its people" means.
 Feature: Team rebuild cooperation

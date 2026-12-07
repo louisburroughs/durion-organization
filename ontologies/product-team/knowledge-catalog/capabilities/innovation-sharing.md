@@ -15,6 +15,10 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - mgmt:rag/organizational-operating-model
   - mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
 ---
 
 # Innovation sharing
@@ -41,13 +45,15 @@ Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in 
 An innovation held in Local innovation is to be handed to the Technical Team (domain map, Local innovation: "Innovations discovered in the team, shared with the Technical Team to generalize and reuse"). Two occasions are recorded:
 
 - In the ordinary course, after the innovation has been captured (`pt:journey/local-innovation-sharing`, stage 5, "Handoff to the Technical Team").
-- When a product is retired, to harvest reusable knowledge and innovations (`pt:journey/product-retirement`, stage 8, "Harvest of reusable knowledge and innovations").
+- When a product is retired, to harvest reusable knowledge and innovations (`pt:journey/product-retirement`, stage 8, "Harvest of reusable knowledge and innovations"). The harvest comes before records are disposed of and before the product is switched off; it covers the innovations and the reusable knowledge (the product's ontology, lessons) that Innovation capture gathers, and the Technical Team receives it through its innovation intake or its shared semantic model registry (decisions from the steward survey, Product Evolution 10).
 
 Whether a local trial, or the recording of intellectual property, must come first is open (open questions 2 and 3).
 
 ## Ends when
 
-The Innovation liaison has approved the write-up and the innovation is with the Technical Team, in Technology research & experiments (Product Team context map, Technical Team: "Local innovation | innovations discovered locally | Out to the Technical Team"; Technical context map, Product Teams: "Technology research & experiments | innovations discovered locally | Into the Technical Team"); or the Innovation liaison has declined the write-up and nothing is handed over.
+The Innovation liaison has approved the write-up and the innovation is with the Technical Team, in Technology research & experiments (Product Team context map, Technical Team: "Local innovation | innovations discovered locally | Out to the Technical Team"); or the Innovation liaison has declined the write-up and nothing is handed over. Local innovation's journey ends at this hand-over to the Technical Team's journey *Generalizing and validating an innovation* (`tech:journey/innovation-generalization-and-validation`), which validates and generalizes the innovation and reports the outcome and the credit for the discovery back to Local innovation (Product Evolution 5).
+
+The Innovation liaison passes the innovation on alone; sharing does not wait for the team's consensus, which is needed only where a result commits the team (Product Evolution 1). When the product's team has lost most of its people, the remaining members speak for it in a harvest; if none remain, the role in Product portfolio management that holds the rebuild does, with the people arranged as cover (Product Evolution 11).
 
 ## Exceptions
 

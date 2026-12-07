@@ -27,7 +27,7 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a view of expected demand and the team's available capacity are both at hand and the team needs to know whether it can carry the work.
-      The draft does not stand until it is approved.
+      The draft does not stand until the team has agreed it by consensus.
     when_not_to_use: >-
       Do not use it to decide what to do about a shortfall, or to open a vacancy.
       It never changes a member's commitments or workload.
@@ -62,9 +62,9 @@ operations:
       required: true
       approver_role: "bss:role/bss-work-coordinator"
       moment: before_effect
-      what_is_approved: "The capacity balance, before it stands and before any shortfall is made known as a possible staffing need."
+      what_is_approved: "That the drafted capacity balance is the one to put to the team; the balance stands only by the team's consensus (steward survey, Team Management 4)."
     open: true
-    open_note: "Contract open questions 2 and 3: what capacity is measured from, and when a difference is a shortfall. Open question 4: the approver is the capability's candidate owner."
+    open_note: "Contract open questions 2 and 3: what capacity is measured from, and when a difference is a shortfall. Open question 4 is settled (steward survey, Team Management 4): the team agrees the balance by consensus."
 
   - id: "bss:operation/team-capacity-planning/approve-capacity-balance"
     purpose: "Approve a drafted capacity balance so that it stands and any shortfall is made known as a possible staffing need."

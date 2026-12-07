@@ -89,5 +89,6 @@ Edges to capabilities of `bss:journey/member-hiring` only.
 1. No context-map row carries the view of expected demand from Service usage & demand reporting to Project management, so no cross-domain contract was written and the tool design has no event.
 2. What available capacity is measured from, and which capability sets it out (precondition 2).
 3. How capacity and demand are measured, and when a difference is a shortfall or a lasting one.
-4. Whether the approval is the Business Support work coordinator's or the team's by consensus. The tool design names the capability's candidate owner as approver.
+4. Settled; no longer open: the balance is agreed by the team's consensus, and the work coordinator confirms that the record matches it (steward survey, Team Management 4). The tool design names the work coordinator as the role that confirms the record.
 5. The shortfall goes to Membership & hiring inside Team Management, where subdomains may share a model; no agreed message is defined.
+6. Guarantee 5 has no typed edge to Operating budget management (`bss:capability/operating-budget-management`) or to the outside-help capabilities in the graph; listed for the graph.

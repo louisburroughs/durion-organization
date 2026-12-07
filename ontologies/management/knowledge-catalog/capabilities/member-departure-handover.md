@@ -14,11 +14,14 @@ sources:
   - mgmt:catalog/contract/offboarding
   - mgmt:catalog/capability/responsibility-coverage-review
   - mgmt:catalog/invariant/only-management-ends-employment
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
 ---
 
 # Member departure handover
 
 Reallocating a departing or long-absent Management Team member's responsibilities, planning cover for a long absence, and handing over the knowledge and open commitments that go with them.
+
+Since the steward survey decision (Team Management 5), the handover **lists** the member's responsibilities and **carries out** the reallocation; who takes each responsibility is decided in [Responsibility allocation](responsibility-allocation.md), by the team's consensus. The graph description above still says "reallocating" and is to be reworded there.
 
 The capability rests on the domain map (graph `basis: map`): the Responsibilities & TMLUs row reads "Also reallocating responsibilities and planning cover in a member's long absence". Nothing in this entry is agreed until its steward approves it.
 

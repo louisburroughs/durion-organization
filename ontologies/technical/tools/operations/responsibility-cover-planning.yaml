@@ -66,7 +66,7 @@ operations:
       Use it to prepare a cover arrangement for the TMLU steward, for a single-holder dependency or for the
       responsibilities of a member on long absence.
     when_not_to_use: >-
-      It records nothing as agreed: the member who would cover must agree and the TMLU steward must approve.
+      It records nothing as agreed: the member who would cover must agree, and that agreement is the approval.
       Never use it to take in the reason for an absence, and not for an absence no source calls a long one.
     inputs:
       - fact: "The single-holder dependencies found"
@@ -100,19 +100,20 @@ operations:
       required: true
       approver_role: "tech:role/tmlu-steward"
       moment: before_effect
-      what_is_approved: "The proposed cover arrangement, once the member who would cover has agreed."
+      what_is_approved: "The proposed cover arrangement: the covering member's agreement is the approval (Team Management 4); the approver role only records it."
     open: true
     open_note: "What counts as a long absence and how its notice reaches the team are open (contract open questions 1 and 4)."
 
   - id: "tech:operation/responsibility-cover-planning/approve-cover-arrangement"
-    purpose: "Approve a proposed cover arrangement that the covering member has agreed to, so that it is recorded."
+    purpose: "Record a proposed cover arrangement the covering member has agreed to; that agreement is the approval."
     kind: command
     when_to_use: >-
-      Use it when a person holding the TMLU steward role confirms a proposed cover arrangement the covering
-      member has agreed to take on.
+      Use it when the covering member has agreed to take a proposed cover arrangement on, to record it.
+      A disagreement is referred to the team instead.
     when_not_to_use: >-
-      Never called by an AI agent, and never without the covering member's agreement. It does not revise a
-      TMLU, grant access to a tool, sandbox or account, or change the team's planned work.
+      Never called by an AI agent, and never without the covering member's agreement. No role holder approves
+      the arrangement besides the members. It does not revise a TMLU, grant access to a tool, sandbox or
+      account, or change the team's planned work.
     inputs:
       - fact: "The proposed cover arrangement"
         from: "tech:subdomain/responsibilities-tmlus"

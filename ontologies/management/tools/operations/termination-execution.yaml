@@ -88,49 +88,15 @@ operations:
     open: true
     open_note: "Whether access is revoked before the person is told is open (entry, open question 4), as is what happens when the person cannot be reached."
 
-  - id: "mgmt:operation/termination-execution/hand-over-final-pay-and-benefits"
-    purpose: "Pass a decided termination to Payroll & benefits for the settlement of final pay and benefits."
-    kind: command
-    when_to_use: >-
-      Use it when a decision to terminate is recorded and the settlement of the person's final pay
-      and benefits is to start.
-    when_not_to_use: >-
-      Do not use it to calculate or pay anything: the settlement sits in Payroll & benefits. Do not
-      use it after a resignation or a death until it is decided where that settlement starts.
-    inputs:
-      - fact: "The termination decision"
-        from: "mgmt:subdomain/employment-separation"
-        personal_data: true
-        required: always
-    outputs:
-      - fact: "The termination, passed on for the settlement of final pay and benefits"
-        to: "mgmt:subdomain/payroll-benefits"
-        personal_data: true
-    preconditions: [1]
-    guarantees: [1, 3, 5]
-    errors:
-      - "mgmt.not-ready.termination-not-decided"
-      - "mgmt.undecided.separation-obligations-by-work-location"
-      - "mgmt.undecided.settlement-without-termination-decision"
-    permission: "mgmt:permission/termination-execution/hand-over-final-pay-and-benefits"
-    callers:
-      roles:
-        - "mgmt:role/employment-and-separation-officer"
-        - "mgmt:role/payroll-and-benefits-administrator"
-      ai_agent: with_person
-      on_behalf_of: required
-    open: true
-    open_note: "The date the employment ends and what is owed by then are open (contract open question 1); whether this capability or offboarding hands over final pay is open (open question 4)."
-
   - id: "mgmt:operation/termination-execution/hand-over-to-offboarding"
     purpose: "Record that the termination has been carried out and pass the person on to offboarding."
     kind: command
     when_to_use: >-
-      Use it when the employee has been told by a person and the settlement of final pay and
-      benefits has been passed to Payroll & benefits.
+      Use it when the employee has been told by a person. Offboarding then hands over final pay
+      (steward survey Human Resources 2).
     when_not_to_use: >-
-      Do not use it before the employee has been told. It tells the person's team nothing and
-      closes nothing out: the close-out is offboarding.
+      Do not use it before the employee has been told. It tells the person's team nothing, hands
+      over no final pay and closes nothing out: final pay and the close-out are offboarding.
     inputs:
       - fact: "That the employee has been told"
         from: "mgmt:subdomain/employment-separation"
@@ -141,7 +107,7 @@ operations:
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 3, 4, 5]
     errors:
       - "mgmt.not-ready.termination-not-decided"
       - "mgmt.not-ready.employee-not-told"
@@ -157,6 +123,5 @@ operations:
 
 open_questions:
   - "No event is defined: the hand-overs to Payroll & benefits and to offboarding stay inside Human Resources (one domain, shared model)."
-  - "No operation gives a leaver signal to Workplace technology & support, although the graph has the Workplace technology administrator contributing device recovery and account closure here: that signal is designed in offboarding, and which capability gives it is open (contract open question 4)."
+  - "No operation gives a leaver signal or hands over final pay: offboarding does both for every leaver (steward survey Human Resources 2; contract guarantee 3). The hand-over-final-pay-and-benefits operation was removed."
   - "No operation carries a date, a time limit or a notice to the person: the law is not in the RAG and Compliance has published no obligation for it."
-  - "The payroll processing and benefits administration tool designs were written for a new employee and have no operation that receives a termination for settlement."
