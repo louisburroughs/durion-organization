@@ -100,7 +100,7 @@ operations:
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: false
     preconditions: [3]
-    guarantees: [4, 6]
+    guarantees: [4, 6, 8]
     errors:
       - "bss.not-ready.own-operating-budget-missing"
     permission: "bss:permission/operating-budget-management/propose-budget-change"
@@ -109,8 +109,8 @@ operations:
         - "bss:role/bss-budget-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 6: whether anything remains of a budget change in this journey, now that the hire must fit the existing budget, is for the steward."
+    open: false
+    open_note: "Settled: a change to the operating budget is agreed by the team's consensus, including when spending diverges (steward survey, Team Management 10). Contract open question 6 concerns the hiring journey only and does not block the operation."
 
   - id: "bss:operation/operating-budget-management/record-agreed-budget-change"
     purpose: "Record a change to the operating budget that the team has agreed by consensus."
@@ -131,7 +131,7 @@ operations:
         to: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: false
     preconditions: [3]
-    guarantees: [4, 6]
+    guarantees: [4, 6, 8]
     errors:
       - "bss.declined.own-consensus-not-reached"
     permission: "bss:permission/operating-budget-management/record-agreed-budget-change"
@@ -140,8 +140,8 @@ operations:
         - "bss:role/bss-budget-steward"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 6, as for propose-budget-change."
+    open: false
+    open_note: "Settled, as for propose-budget-change (steward survey, Team Management 10)."
 
 events: []
 
@@ -150,3 +150,4 @@ open_questions:
   - "The context-map row for spend reported against the team's budget (Management Team into Team budget & profit-share allocation) belongs to tracking spending, outside this journey."
   - "The operation record-vacancy-budget-confirmation was removed by the decision of 5 December 2026 (no budget confirmation), as was record-budget-confirmation in Hiring under corporate procedures. No operation records the result of the check: where it is recorded, and for how long a result of fits stands, is contract open question 3."
   - "Setting the operating budget and managing spending through the period (bss:journey/operating-budget-cycle) have no operation here."
+  - "Steward survey, Team Management 9, 11 and 12 (7 December 2026) are in the contract (guarantees 7, 9 and 10) but have no operation yet: the budget check before a staffing need or outside help, passing the agreed budget to the books as a fact the team owns (no context-map row to Bookkeeping, so no event), and confirming the team's own orders, claims and card spend (no capability holds it)."

@@ -34,3 +34,34 @@ Feature: Advancement outcome intake
     Given an advancement or transfer outcome about an employee has been received at intake
     When the outcome is passed on
     Then it passes only between Human Resources subdomains
+
+  Scenario Outline: Every agreed move between teams is received at intake
+    Given the member has agreed to a <move>
+    When the move is reported to Human Resources
+    Then the move is received at intake
+    And the published role the employee holds after the move is recorded
+
+    Examples:
+      | move                                   |
+      | Technical Team advancement or transfer |
+      | member exchange between teams          |
+      | move during a team's rebuild           |
+      | move to the Management Team            |
+
+  Scenario: Pay changes only if the role does
+    Given an agreed move leaves the employee in the same published role
+    When the move is received at intake
+    Then no pay change is passed into pay and reward decisions
+
+  Scenario: A move the member has not agreed to is not taken in
+    Given a move between teams is reported for an employee
+    And the employee has not agreed to the move
+    When the move is put to intake
+    Then nothing is recorded or passed on for the move
+
+  Scenario: A move withdrawn before it takes effect is not passed on
+    Given an agreed move has been received at intake
+    And the move is withdrawn before it takes effect
+    When the withdrawal is received
+    Then the move is not passed on
+    And what was passed on for it is withdrawn

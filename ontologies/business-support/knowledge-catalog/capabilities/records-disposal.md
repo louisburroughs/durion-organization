@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/records-disposal]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/retention-schedule-management, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/non-hire-record-disposal]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/retention-schedule-management, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/non-hire-record-disposal, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)"]
 ---
 
 # Records disposal
@@ -51,6 +51,9 @@ Settled by a recorded source:
 - **Nothing is disposed of before its published period has passed, and nothing on an assumed period** (Retention schedule management: a published period applies to every record of its kind; where none is published, "dispose of nothing on an assumed period").
 - **Disposal is evidenced** (graph description: "in a controlled, evidenced way").
 - **The disposal method is approved by a role before it is used** (graph, mode reason; candidate).
+- **Each disposal checks for holds again when it takes effect** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 14). Legal hold handling notifies every holder; a check made when the disposal was planned is not enough.
+- **Wiping workplace equipment is disposal of copies**, started by the retirement schedule once the records are preserved (Data Management & Security 14; needs agreement from `mgmt-shared-operations`).
+- **Records inside a product are disposed of by a named Product Team capability** (Data Management & Security 14; needs agreement from `pt-product-development`). Which capability is not named yet.
 
 Not settled; each is an open question:
 

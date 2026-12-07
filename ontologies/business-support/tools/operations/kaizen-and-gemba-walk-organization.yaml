@@ -123,10 +123,9 @@ operations:
         to: "bss:subdomain/project-management"
         personal_data: false
     preconditions: [1]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 6]
     errors:
       - "bss.not-ready.no-walk-due-or-improvement-offered"
-      - "bss.undecided.walk-participation-required"
     permission: "bss:permission/kaizen-and-gemba-walk-organization/issue-walk-invitation"
     callers:
       roles:
@@ -134,7 +133,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether a team must take part is open (contract open question 3); whether AI may send invitations with no person present is open (contract open question 5); no context-map row carries the invitation to the Business Support Team's own Project management (contract open question 1)."
+    open_note: "AI may send invitations for a walk a person set up (steward survey, Coaching & Advice 9), but the AI-assisted mode allows no unattended command, so a person stays with AI until the mode is reviewed; no context-map row carries the invitation to the Business Support Team's own Project management (contract open question 1)."
 
   - id: "bss:operation/kaizen-and-gemba-walk-organization/record-walk-held"
     purpose: "Record that a walk was held and which teams took part, and nothing of what any team adopts."
@@ -215,9 +214,8 @@ events:
     operation: "bss:operation/kaizen-and-gemba-walk-organization/issue-walk-invitation"
 
 open_questions:
-  - "How often walks happen is not decided; no walk is planned on an assumed cadence (contract open question 2)."
-  - "Whether a team must take part is not decided (contract open question 3)."
+  - "A team's offer or request starts a walk, and a walk is optional (steward survey, Coaching & Advice 9)."
   - "The form of a walk for a remote US workforce is not defined (contract open question 4)."
-  - "Whether AI may send invitations or settle logistics with no person present, and within which limits, is not decided (contract open question 5)."
+  - "AI may send invitations and settle logistics for a walk a person set up (steward survey, Coaching & Advice 9); the capability's AI-assisted mode does not allow it unattended, so the mode is to be reviewed (contract open question 5)."
   - "No context-map row carries the walks to the Business Support Team's own Project management, so no event goes there (contract open question 1)."
   - "Callers in the Product Teams and the Technical Team are not listed: their journeys are not covered."

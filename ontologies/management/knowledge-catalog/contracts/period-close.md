@@ -49,6 +49,7 @@ Promises everyone who plans or reports from the books that a period counts as cl
 1. The period has ended ("A period is closed once a role holder has approved the close", first Given).
 2. For a period to be closed: a close has been proposed for it (same scenario, second Given).
 3. For a period to be closed: a role holder has approved the proposed close (same scenario, When; rests on the capability's candidate mode).
+4. For a period to be closed: every fraud alert for it is cleared or carried forward with a reason ("A period locks only with every fraud alert cleared or carried forward"; Finance & Investor Relations 9).
 
 ## Guarantees
 
@@ -57,8 +58,9 @@ Promises everyone who plans or reports from the books that a period counts as cl
 3. A declined close does not stand; the period stays open and the close can be proposed again ("A declined close does not stand").
 4. The actuals of a closed period are not changed by an item that arrives afterwards ("The actuals of a closed period are not changed").
 5. Closing approves or refuses no spending of a team and changes no budget ("Closing the books decides nothing for a team").
-6. No team's accounts are closed for good, and no profit participation is settled, on an assumption when a product ends: neither is defined (entry, open questions 3 and 4; no scenario).
+6. When a product ends, its team's profit participation is settled to the end date, and late or unattributed money waits in a suspense account rather than reopening the team's closed accounts ("Profit participation of an ended product is settled to its end date"; Finance & Investor Relations 7). How a team's accounts are closed for good is not defined (entry, open question 4).
 7. No closed period is reopened here: whether one can be is not recorded (entry, open question 6; no scenario).
+8. No period locks with a fraud alert that is neither cleared nor carried forward with a reason; an alert carried forward keeps its reason (Finance & Investor Relations 9).
 
 ## Error behaviour
 

@@ -47,3 +47,11 @@ Feature: Reference architecture publication
     And departing from it needs no exception
     And only a standard approved in the Management Team's Standards subdomain would bind the team
     And no adoption is recorded by publishing it
+
+  Scenario: A retired reference architecture is withdrawn and its adopters are told
+    Given a published reference architecture is retired
+    When it is withdrawn
+    Then it is no longer published for Product Teams
+    And the teams the register shows as having adopted it are told
+    And its observability pattern is revised or withdrawn
+    And Reliability & observability practices is told

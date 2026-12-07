@@ -101,13 +101,12 @@ operations:
         to: "mgmt:subdomain/procurement"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 6]
+    guarantees: [1, 2, 3, 6, 7, 8]
     errors:
       - "mgmt.not-found.claim-not-found"
       - "mgmt.not-ready.counsel-instruction-not-confirmed"
       - "mgmt.not-permitted.dispute-counsel-instructed-outside-disputes-claims"
       - "mgmt.provider-unavailable.outside-counsel-not-delivering"
-      - "mgmt.undecided.counsel-bought-through-procurement"
       - "mgmt.undecided.purchase-need-handover-not-agreed"
       - "mgmt.undecided.purchase-contract-and-signature"
       - "mgmt.undecided.insurer-control-of-defence"
@@ -118,7 +117,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether the engagement goes to Procurement, who signs it and the insurer's say are open (contract open questions 1, 2 and 3)."
+    open_note: "The engagement goes to Corporate purchasing (steward survey Risk & Compliance 14), but no message carries the need there yet; who signs it and the policy's consent terms are open (contract open questions 1, 2 and 3)."
 
   - id: "mgmt:operation/outside-counsel-instruction/record-counsel-bill-review"
     purpose: "Record the Disputes and claims coordinator's review of a bill from counsel against the instruction and the work."

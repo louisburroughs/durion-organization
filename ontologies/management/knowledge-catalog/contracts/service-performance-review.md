@@ -47,7 +47,8 @@ No fact about a person is an input or an output.
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted service performance review | A review of the service against its agreement and published service levels, not yet approved | Shared services agreement owner | no |
-| The service performance review result | The approved review: how the service performed against its agreement and published service levels and, at a follow-up, whether the improvements agreed last time were made | Shared services management (for agreeing improvements and for Service agreement management). Open: Business Support's Service catalog & service levels and Team Management, the Technical Team's Team Management and Product Teams, where no row reaches (entry, open question 5) | no |
+| The service performance review result | The approved review: how the service performed against its agreement and published service levels, the improvements it proposes and, at a follow-up, whether the improvements adopted last time were made and which were declined | Shared services management (for Service agreement management); the providing team, over its own context-map row (Shared Operations 11; the row is not yet in the maps). Open: Product Teams (entry, open question 5) | no |
+| A lasting shortfall | That the service has fallen short of its agreement over more than one review | Service agreement management (`mgmt:capability/service-agreement-management`, same subdomain) (Shared Operations 11) | no |
 
 ## Preconditions
 

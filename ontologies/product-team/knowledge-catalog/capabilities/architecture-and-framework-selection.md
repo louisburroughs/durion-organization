@@ -73,12 +73,11 @@ Settled by a recorded decision or the context map:
 - **The team does not decide an exception.** "A team asks **Standards** for an exception, and Standards decides after the Technical Team's advice" (Product Team domain map, Decisions from review, "Who proposes retiring an approved standard, and who decides an exception to one?").
 - **Collective decisions are by consensus, never by vote** ([consensus, never voting](../invariants/consensus-not-voting.md)), where a choice is the team's collective one.
 - **Nothing is bought here.** Hosting and providers are bought and contracted in Purchasing & outside services (domain map, Finance); this capability chooses and records.
+- **Who agrees a choice, and the linked record.** Hosting and providers are an architecture choice made here, then bought through Purchasing & outside services; engineers decide choices inside the product; choices that change cost, vendors or the whole product need team consensus, and that consensus record is the linked business decision (decided 7 December 2026, Product Development 16; needs agreement from `tech-architecture-standards` and `pt-finance`).
 
 Not settled; each is an open question:
 
-- Which choices need the whole team's consensus and which the engineers make (gap on stage 3 of `pt:journey/architecture-decision`).
 - Whether the team may build to a departure while its request is with Standards.
-- Whether the choice of hosting and providers is an architecture choice recorded here (open question 1).
 
 ## Rules it depends on
 
