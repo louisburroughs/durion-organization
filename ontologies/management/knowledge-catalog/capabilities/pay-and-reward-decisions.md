@@ -11,6 +11,8 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/published-roles-and-base-pay
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
 ---
 
 # Pay and reward decisions
@@ -51,10 +53,14 @@ Settled by recorded decisions:
 - A decision would put an employee's pay outside the published pay rates: it is not made. Base pay stays the published rate for the role ([Published roles and base pay](../policies/published-roles-and-base-pay.md), point 6).
 - Earning more than base pay comes through profit sharing, team and corporate. Allocating a team's profit share is the team's own decision and is not a pay and reward decision; Payroll & benefits pays the bonuses teams allocate (Management domain map, Decisions from review, "How can team members earn more than base pay?"; Payroll & benefits row).
 - The person works in a high-wage area of the US: whether adjustment bands exist is not decided (Management domain map, open question 4). The published rate stays the South Carolina benchmark; the pay benchmark never says where a person works.
+- Each role has one published rate, applied by rule with no case approval (steward survey Human Resources 11). A pay decision for an employee applies the rate of the role held.
+- The yearly adjustment changes the frameworks in Talent acquisition ([Role and pay frameworks](role-and-pay-frameworks.md)) and is agreed by Management Team consensus once costed; it is not decided here (steward survey Human Resources 11).
+- Pay moves when a loaded rate takes effect, after the HR/payroll system change is tested (steward survey Human Resources 11; [HR/payroll system configuration](hr-payroll-system-configuration.md)).
+- After an agreed move between teams, pay changes only if the role does (steward survey Human Resources 10).
 
 Not settled; each is an open question:
 
-- The yearly inflation adjustment is due and no inflation measure or adjustment point is decided.
+- No inflation measure or adjustment point is decided for the yearly adjustment (Role and pay frameworks).
 - The published role the employee holds, or moves into, has no published rate.
 - The approver declines a proposed decision.
 
@@ -87,9 +93,9 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. **What a pay and reward decision can decide.** Every role has one known, published pay rate and base pay stays that rate, so for base pay the decision seems to have no room beyond applying the rate of the role held and the yearly adjustment. Whether "within the published pay rates" means a range per role, and what "reward" covers besides base pay (it is not profit sharing, which teams allocate), is not recorded. The graph's reason for the mode speaks of "each individual pay or reward decision", which presumes there is something individual to decide.
+1. Partly closed (steward survey Human Resources 11): each role has one published rate, applied by rule without case approval. The graph's mode reason ("each individual pay or reward decision still needs an accountable person's approval") now states an old position. What "reward" covers besides base pay is still not recorded.
 2. Which inflation measure the yearly adjustment uses, for which reference market, and when it is applied (policy open question; gap in `mgmt:journey/yearly-pay-rate-adjustment`, stage 1).
-3. Where the yearly adjustment is decided. The domain map places the adjustment in Talent retention; the published rates it changes are kept and published in Talent acquisition; and the candidate journey has the Management Team agree the adjusted rates by consensus (stage 3). Whether the adjustment of the published rates is one decision here, a change to the frameworks there, or both, is not stated.
+3. **Closed** (steward survey Human Resources 11): the yearly adjustment changes the frameworks in Talent acquisition and is agreed by Management Team consensus once costed. The domain map's Talent retention row ("including the yearly inflation adjustment") now states an old position.
 4. How the adjustment reaches each team's budget and P&L (gap in `mgmt:journey/yearly-pay-rate-adjustment`, stage 2). Needs agreement from `mgmt-finance-investor-relations`, `bss-financial-advisory` and `pt-finance` before anything is proposed.
 5. How engagement signals inform a decision that stays within published rates (the domain map says "informed by engagement signals"), and how individual data stays inside the domain when they do (gap in `mgmt:journey/engagement-and-retention-review`, stage 1).
 6. From what date a decision takes effect, and whether an employment agreement must be updated before payroll pays it (`mgmt:journey/pay-change-after-advancement` puts the update of the agreement after the decision).

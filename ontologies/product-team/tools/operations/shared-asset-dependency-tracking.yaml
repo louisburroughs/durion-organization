@@ -32,14 +32,14 @@ operations:
       with a generator or tooling release, or when an approved response has moved the product to another
       version.
     when_not_to_use: >-
-      Never for a shared model whose adoption has not been approved. It does not record the components
-      the product ships, and it changes no shared asset.
+      It does not record the components the product ships, and it changes no shared asset. Adoption in
+      Shared model registration comes first, as order only.
     inputs:
       - fact: "An adopted model"
         from: "pt:subdomain/domain-modeling-context-mapping"
         personal_data: false
         required: conditional
-        note: "For a shared-model dependency; approved in Shared model registration."
+        note: "For a shared-model dependency; adopted in Shared model registration first, as order only (Product Ontology 16)."
       - fact: "The generator and validation tooling versions used"
         from: "pt:role/contract-and-tool-curator"
         personal_data: false
@@ -52,7 +52,6 @@ operations:
     preconditions: [1]
     guarantees: [1, 4]
     errors:
-      - "pt.not-ready.shared-model-proposal-not-approved"
       - "pt.not-ready.dependency-response-not-approved"
       - "pt.undecided.shared-model-versioning-convention"
     permission: "pt:permission/shared-asset-dependency-tracking/record-asset-dependency"
@@ -83,11 +82,10 @@ operations:
         to: "pt:role/domain-modeler"
         personal_data: false
     preconditions: [2]
-    guarantees: [2]
+    guarantees: [2, 7, 8]
     errors:
       - "pt.not-found.shared-asset-dependency-not-found"
       - "pt.undecided.shared-asset-status-not-defined"
-      - "pt.undecided.ordinary-version-notice-not-defined"
     permission: "pt:permission/shared-asset-dependency-tracking/check-asset-notice"
     callers:
       roles:
@@ -97,7 +95,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Registry statuses and notices of ordinary new versions are not defined, and whether generator notices travel on the row 'MCP generators' is not recorded (contract open questions 1, 3 and 6)."
+    open_note: "Decided 7 December 2026 (Product Ontology 16): every new version, fault or withdrawal is notified and faulty or withdrawn models stay findable with a warning. Still open: the registry statuses, and whether generator notices travel on the row 'MCP generators' (contract open questions 1 and 6)."
 
   - id: "pt:operation/shared-asset-dependency-tracking/propose-dependency-response"
     purpose: "Propose how the team responds to a notice: move to a version, adapt the model, regenerate, or stay."
@@ -118,10 +116,9 @@ operations:
         to: "pt:role/domain-modeler"
         personal_data: false
     preconditions: [2]
-    guarantees: [3, 6]
+    guarantees: [3, 6, 8]
     errors:
       - "pt.not-found.shared-asset-dependency-not-found"
-      - "pt.undecided.withdrawn-asset-use-not-defined"
       - "pt.undecided.code-side-effects-handover"
     permission: "pt:permission/shared-asset-dependency-tracking/propose-dependency-response"
     callers:
@@ -137,7 +134,7 @@ operations:
       moment: before_effect
       what_is_approved: "The team's response to the notice."
     open: true
-    open_note: "Whether a withdrawn or faulty asset may still be used, and how code-side effects reach Product engineering, are open (contract open questions 4 and 5)."
+    open_note: "Decided 7 December 2026 (Product Ontology 16): the team decides when to act and records the risk if it stays. Still open: how code-side effects reach Product engineering (contract open question 5)."
 
   - id: "pt:operation/shared-asset-dependency-tracking/approve-dependency-response"
     purpose: "Approve a proposed response, so it is carried out and, for a changed generator, passed to Contracts & MCP tool catalog for regeneration."
@@ -251,4 +248,5 @@ events: []
 open_questions:
   - "No event: no cross-domain contract exists for the rows 'shared model registry; originating team governs' or 'MCP generators', and no row carries code-side effects to Product engineering (contract, Links)."
   - "What the dependency record owes a handover of the ontology is open (contract open question 7)."
+  - "No operation yet records the risk when the team stays on a faulty or withdrawn asset (guarantee 8, Product Ontology 16); to be added when the permissions are reassembled."
   - "The personal-data flags (none) assume shared assets and notices name no person; not reviewed by Data Management & Security."

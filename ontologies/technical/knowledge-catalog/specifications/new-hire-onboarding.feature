@@ -6,40 +6,58 @@
 #          "Production operations"), ontologies/technical/domain-models/context-map.md (Management Team,
 #          "new hires placed"), ontologies/technical/domain-models/journey-map.md,
 #          ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 9),
-#          ontologies/management/domain-models/domain-map.md (Human Resources)
+#          ontologies/management/domain-models/domain-map.md (Human Resources),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7 and other 14)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: whether a placed person also needs the Technical Team's own selection;
-# when onboarding ends (lab environment only, or development plan and mentor too); a hand-over before
-# devices and accounts are provided; no lab environment ready; a person who leaves during onboarding;
-# what the Management Team hands over about the person.
+# The order employment, placement proposed, admission by the team's consensus, then onboarding rests on
+# Talent Development 7; lab access and the existing sandbox rest on Talent Development other 14.
+# Not covered, because undecided: when onboarding ends; a hand-over before devices and accounts are
+# provided; no lab environment ready; a person who leaves during onboarding; what the Management Team
+# hands over about the person.
 # See Open questions in capabilities/new-hire-onboarding.md.
 Feature: New-hire onboarding
 
-  Scenario: A new hire handed to the Technical Team is welcomed and works in its lab environment
+  Scenario: A new hire admitted by the Technical Team is welcomed and works in its lab environment
     Given the Management Team has handed a new hire to the Technical Team as an employee
-    And the new hire is placed in the Technical Team
+    And the new hire's placement in the Technical Team has been proposed
+    And the Technical Team has admitted the new hire by consensus
     When the Onboarding guide welcomes the new hire
     Then the new hire is welcomed into the Technical Team
-    And the new hire works in the Technical Team's lab environment
+    And the new hire works in an existing tools-development sandbox of the Technical Team
 
-  Scenario: A developing employee placed in the Technical Team is welcomed in the same way
-    Given the Management Team has placed a developing employee in the Technical Team
+  Scenario: A developing employee admitted by the Technical Team is welcomed in the same way
+    Given a developing employee has been proposed for the Technical Team by themselves or by their team, with their consent
+    And the Technical Team has admitted the developing employee by consensus
     When the Onboarding guide welcomes the developing employee
     Then the developing employee is welcomed into the Technical Team
-    And the developing employee works in the Technical Team's lab environment
+    And the developing employee works in an existing tools-development sandbox of the Technical Team
+
+  Scenario: A person placed but not admitted is not onboarded
+    Given a person's placement in the Technical Team has been proposed
+    And the Technical Team has not admitted the person by consensus
+    When onboarding is asked for the person
+    Then onboarding does not start
+    And the person is not a member of the Technical Team
+
+  Scenario: Lab access is granted outside onboarding
+    Given a person admitted to the Technical Team is to start work in the lab environment
+    When the person needs access to a tools-development sandbox
+    Then the request is made as part of Sandbox provisioning
+    And the access is granted in Identity & access management
+    And no new sandbox is set up for the person
 
   Scenario: Onboarding gives no work in production
-    Given a person placed in the Technical Team is being onboarded
+    Given a person admitted to the Technical Team is being onboarded
     When the person starts work in the lab environment
     Then the work is in the Technical Team's own non-production tools-development sandboxes
     And the person is given no work in production
 
   Scenario: An onboarded person passes on to capability assessment
-    Given a person placed in the Technical Team works in its lab environment
+    Given a person admitted to the Technical Team works in its lab environment
     When the welcome and the introduction to the lab environment are complete
     Then the person passes on to capability assessment
 
   Scenario: Onboarding leaves the person's employment with the Management Team
-    Given a person placed in the Technical Team is being onboarded
+    Given a person admitted to the Technical Team is being onboarded
     When onboarding ends
     Then the person's employment and placement remain as the Management Team set them

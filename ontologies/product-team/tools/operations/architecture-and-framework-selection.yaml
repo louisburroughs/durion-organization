@@ -86,11 +86,16 @@ operations:
         personal_data: false
         required: always
         note: ""
-      - fact: "The team's agreement"
-        from: "pt:role/consensus-facilitator"
+      - fact: "The engineers' agreement"
+        from: "pt:role/product-engineer"
         personal_data: false
-        required: always
-        note: "Which choices need consensus is open (contract open question 2)."
+        required: conditional
+        note: "For a choice inside the product that changes neither cost, vendors nor the whole product (Product Development 16)."
+      - fact: "The team's consensus record"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "For a choice that changes cost, vendors or the whole product, hosting and providers among them; linked as the business decision the choice implements (Product Development 16)."
       - fact: "Standards' decision on an exception"
         from: "mgmt:subdomain/standards"
         personal_data: false
@@ -100,14 +105,16 @@ operations:
       - fact: "The recorded architecture decision"
         to: "pt:subdomain/product-engineering"
         personal_data: false
+      - fact: "The hosting or provider chosen, to buy"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
     preconditions: [1, 2, 4]
-    guarantees: [1, 4, 5]
+    guarantees: [1, 4, 5, 6, 7]
     errors:
       - "pt.not-ready.architecture-choice-not-agreed"
       - "pt.declined.consensus-not-reached"
       - "pt.declined.choice-departs-from-approved-standard"
       - "pt.not-ready.standards-exception-not-decided"
-      - "pt.undecided.architecture-choice-decision-scope"
       - "pt.undecided.approved-standards-not-written"
     permission: "pt:permission/architecture-and-framework-selection/record-architecture-decision"
     callers:
@@ -116,7 +123,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 3: who must agree a choice, and where the record is kept."
+    open_note: "Contract open question 3: where the record is kept. Who agrees a choice is settled (Product Development 16)."
 
   - id: "pt:operation/architecture-and-framework-selection/request-standards-exception"
     purpose: "Pass the team's request for an exception to an approved standard, with the need and its reason, to Standards."
@@ -229,5 +236,4 @@ events: []
 
 open_questions:
   - "No event is written: no cross-domain contract carries the row 'Requests for an exception to an approved standard; the decision back'; its meaning is Standards', so it is the Management Team's to write."
-  - "Which choices need the whole team's consensus is open (contract open question 2); the record operation names the Consensus facilitator as the source of agreement for every choice until that is decided."
-  - "Whether the choice of hosting and providers is made here is open (contract open question 4)."
+  - "The hand-over of a chosen hosting or provider to Purchasing & outside services has no context-map row yet (Product Development 16)."

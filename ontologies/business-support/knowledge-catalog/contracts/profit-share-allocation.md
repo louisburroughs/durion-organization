@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
 ---
 
 # Profit-share allocation: capability contract
@@ -59,6 +60,7 @@ Promises the Business Support Team that its calculated share of total company pr
 5. An allocation changes no base pay: each member's base pay stays the published rate for the role ("An allocation leaves base pay unchanged").
 6. Nobody, and no AI, agrees for a member or decides the division (graph, mode human-only and its reason; a candidate; no scenario).
 7. It promises nothing about the payout: paying, withholding and the charge to the team's books sit in the Management Team (journey stages 3 to 5).
+8. The profit share stays outside the team's operating budget, in its own allocation: the allocation neither draws on nor adds to the operating budget ("The profit share stays outside the operating budget"; steward survey, Team Management 11).
 
 ## Error behaviour
 

@@ -135,7 +135,7 @@ operations:
         required: always
     outputs:
       - fact: "A proposed adjustment, awaiting approval"
-        to: "tech:role/talent-pathway-steward"
+        to: "tech:role/mentor"
         personal_data: true
     preconditions: [4]
     guarantees: [3, 4, 6]
@@ -152,30 +152,31 @@ operations:
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "tech:role/talent-pathway-steward"
+      approver_role: "tech:role/mentor"
       moment: before_effect
-      what_is_approved: "The change to the member's learning approach, before it takes effect."
+      what_is_approved: "The change to the member's learning approach, agreed by the Mentor and the member, before it takes effect."
     open: true
-    open_note: "Who approves an adjustment is open (contract open question 1); the Talent pathway steward is named from the graph's contributing edge."
+    open_note: "Decided that the Mentor and the member agree an adjustment, with no other approval, and that a plan revision is agreed in Development planning (Talent Development 8). The member's agreement has no role in a graph."
 
   - id: "tech:operation/learning-effectiveness-review/approve-adjustment"
-    purpose: "Approve, or decline, a proposed adjustment to a member's learning approach."
+    purpose: "Record the Mentor's and the member's agreement to, or refusal of, a proposed adjustment to the member's learning approach."
     kind: command
     when_to_use: >-
-      Use it when an adjustment has been proposed on a finding that growth falls short. Declining leaves
-      the learning approach as it was.
+      Use it when an adjustment has been proposed on a finding that growth falls short and the Mentor and
+      the member have agreed or refused it. Refusal leaves the learning approach as it was.
     when_not_to_use: >-
-      Never called by an AI agent. It approves no development plan and no pairing on their own terms, and
-      no change of employment, role or pay.
+      Never called by an AI agent. A plan revision is agreed in Development planning, a new pairing in
+      Mentor matching. It changes no employment, role or pay.
     inputs:
       - fact: "A proposed adjustment, awaiting approval"
         from: "tech:subdomain/mentoring-skill-growth"
         personal_data: true
         required: always
       - fact: "Approval of an adjustment"
-        from: "tech:role/talent-pathway-steward"
+        from: "tech:role/mentor"
         personal_data: true
         required: always
+        note: "The Mentor's and the member's agreement (Talent Development 8); the member has no role in a graph."
     outputs:
       - fact: "The approved adjustment"
         to: "tech:role/mentor"
@@ -193,16 +194,16 @@ operations:
     permission: "tech:permission/learning-effectiveness-review/approve-adjustment"
     callers:
       roles:
-        - "tech:role/talent-pathway-steward"
+        - "tech:role/mentor"
       ai_agent: none
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "tech:role/talent-pathway-steward"
+      approver_role: "tech:role/mentor"
       moment: before_effect
-      what_is_approved: "The change to the member's learning approach, before it takes effect."
+      what_is_approved: "The change to the member's learning approach, agreed by the Mentor and the member, before it takes effect."
     open: true
-    open_note: "Contract open question 1: whether the Talent pathway steward, the Capability assessor or neither approves."
+    open_note: "Decided that the Mentor and the member agree (Talent Development 8). How the member's agreement is given and recorded is not designed."
 
   - id: "tech:operation/learning-effectiveness-review/read-progress-finding"
     purpose: "Read a member's progress finding and any approved adjustment."

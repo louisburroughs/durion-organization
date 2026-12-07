@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/anonymised-pattern-sharing
 graph_nodes: [bss:capability/anonymised-pattern-sharing]
-sources: [bss:catalog/capability/anonymised-pattern-sharing, bss:catalog/specification/anonymised-pattern-sharing, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/data-protection-impact-checks, mgmt:catalog/contract/retention-risk-review, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/anonymised-pattern-sharing, bss:catalog/specification/anonymised-pattern-sharing, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/data-protection-impact-checks, mgmt:catalog/contract/retention-risk-review, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, mgmt:catalog/policy/people-risk-reported-in-aggregate-only, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)]
 ---
 
 # Anonymised pattern sharing: capability contract
@@ -46,7 +46,8 @@ Nothing said in coaching, no engagement or case note, and no person's identity i
 2. A pattern the coach judges could identify a person or an engagement is not shared (scenario "A pattern that could point to a person is not shared").
 3. AI works only from what the coach has already stripped and judges nothing; the judgement of re-identification risk stays with the coach (scenario "AI helps word only what the coach has already stripped"; graph mode reason).
 4. Engagement and case notes stay in the subdomain that holds them; between Team & individual coaching and Conflict coaching & advice only patterns cross, both ways (scenario "A recurring theme becomes an anonymised pattern shared between the two kinds of coaching"; context map, sections 1 and 2).
-5. Whoever asks, including a review of engagement and retention, nothing said in coaching is passed on; only anonymised patterns, agreed outcomes and, on escalation, the list of steps already taken cross the confidentiality wall (scenario "A review of engagement and retention learns nothing that was said in coaching"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
+5. Whoever asks, including a review of engagement and retention, nothing said in coaching is passed on, and no outcome; only anonymised patterns and, on escalation to the Management Team, the list of steps already taken cross the confidentiality wall (scenario "A review of engagement and retention learns nothing that was said in coaching"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`; steward survey, Coaching & Advice 2).
+6. What a pattern may hold follows one rule in Business Support's security and privacy policies, the same for every team (customer, personal and confidential material withheld or redacted), and a pattern is also bound by the Management Team's aggregate-only policy ([`people-risk-reported-in-aggregate-only`](../../../management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md)) (steward survey, Coaching & Advice 11). The Business Support rule is not yet written.
 
 ## Error behaviour
 
@@ -66,6 +67,7 @@ Nothing said in coaching, no engagement or case note, and no person's identity i
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantees 1, 4 and 5; errors `bss.not-permitted.coaching-content-behind-confidentiality-wall` and `bss.not-permitted.engagement-notes-stay-in-subdomain`.
 - Graph mode reason for `bss:capability/anonymised-pattern-sharing` (candidate, not a catalog rule): guarantees 2 and 3; error `bss.declined.pattern-could-identify-person`. The error's name is *Proposed* shape.
 - Context-map design rule "Between domains, only agreed messages cross" (`CLAUDE.md`; Business Support context map, design principle 4): precondition 4; error `bss.undecided.anonymised-pattern-recipient`.
+- The Management Team's aggregate-only policy ([`people-risk-reported-in-aggregate-only`](../../../management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md)) and Business Support's security and privacy rule on what may be shown or shared (not yet written): guarantee 6 (steward survey, Coaching & Advice 11).
 
 ## Related capabilities
 

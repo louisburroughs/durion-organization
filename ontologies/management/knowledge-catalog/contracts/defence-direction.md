@@ -19,6 +19,9 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Defence direction: capability contract
@@ -33,9 +36,10 @@ Promises the corporation that the defence of a claim against it is conducted by 
 | That outside counsel is instructed | Which counsel acts for the corporation in the claim | Disputes & claims (`mgmt:capability/outside-counsel-instruction`) | no: the firm, not a person | always in this journey. Open: elsewhere (entry, open question 7) |
 | The decision on how the case is run | The direction the accountable role holder gives | Disputes and claims coordinator | no | before any direction is handed over |
 | Counsel's advice and report | Advice, representation and what has happened in the case | External legal counsel (external party, through Disputes & claims' anti-corruption layer; context map) | Open: depends on the case | as the case runs |
-| Legal advice and case support | Legal analysis, contract history and earlier advice the case needs | Business Support Team (context-map row "Legal advice and case support on disputes and litigation"; `bss:capability/dispute-case-support`) | Open | when asked for |
+| Legal advice and case support | Contract history and earlier advice the case needs; once counsel is instructed the case analysis is counsel's (steward survey Risk & Compliance 15) | Business Support Team (context-map row "Legal advice and case support on disputes and litigation"; `bss:capability/dispute-case-support`) | Open | when asked for |
 | The records the case needs | Company records under the legal hold, as produced | Records management & retention (Business Support; `bss:capability/records-production`). Open: no context-map row | Open: depends on the records | when the case calls for them |
-| The insurer's position | Whether the insurer accepts the claim and what it covers or asks for | Enterprise risk (`mgmt:capability/insurance-programme-management`, Outputs); same domain | no | Open: what it binds (entry, open question 2) |
+| The insurer's position | Whether the insurer accepts the claim and what it covers or asks for | Enterprise risk (`mgmt:capability/insurance-programme-management`, Outputs); same domain | no | when the claim is insured |
+| The consent check for an insured claim | What the policy's consent terms require of the defence | Enterprise risk (`mgmt:capability/insurance-programme-management`, guarantee 8; steward survey Risk & Compliance 14) | no | when the claim is insured, before a direction the terms cover |
 
 ## Outputs
 
@@ -60,6 +64,9 @@ Promises the corporation that the defence of a claim against it is conducted by 
 3. How the case is run is decided in Disputes & claims; what Business Support supplies supports the case and directs nothing ("Business Support's Legal domain supports the case and does not direct it"; policy, point 2).
 4. Nothing is agreed with the other party here: a settlement, a judgment or a withdrawal that would end the case is passed to dispute settlement and resolution ("Bringing the dispute to its end is passed to dispute settlement and resolution").
 5. No legal judgement is given here in place of counsel's: the capability records and passes on counsel's advice and makes none of its own. No scenario; it follows from the policy, point 6, and the graph's provider.
+6. Once counsel is instructed, the case rests on counsel's analysis; Business Support's Legal domain supplies history and earlier advice ("Once counsel is instructed the case rests on counsel's analysis"; steward survey Risk & Compliance 15).
+7. For an insured claim, a direction the policy's consent terms cover is given only after they have been checked through Insurance programme management, and follows them (steward survey Risk & Compliance 14). No scenario here; scenarios are in Outside counsel instruction and Dispute settlement and resolution.
+8. A decision to pursue, settle or withdraw is not taken here; it is passed on, and is decided in Disputes & claims within delegated limits, by the CEO above a limit, by the board for a material matter (steward survey Risk & Compliance 13; `mgmt:catalog/contract/dispute-settlement-and-resolution`, guarantee 6).
 
 ## Error behaviour
 
@@ -73,8 +80,8 @@ All codes are *new* unless marked, proposed in this run's notes and not yet in t
 | Someone outside Disputes & claims is to direct the defence | `mgmt.not-permitted.defence-directed-outside-disputes-claims` | No direction is handed over from elsewhere (guarantee 3) | Brings what they have to Disputes & claims |
 | Something is to be agreed with the other party as part of directing the defence | `mgmt.declined.settlement-not-agreed-in-defence-direction` | Nothing is agreed (guarantee 4) | Takes it to dispute settlement and resolution |
 | Outside counsel does not act or does not report | `mgmt.provider-unavailable.outside-counsel-not-delivering` | The record shows what was handed over and that nothing has come back | Open: takes it up under the engagement (Outside counsel instruction) |
-| It must be known who decides to settle, or at what level the board is involved | `mgmt.undecided.settlement-decision-authority` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
-| It must be known how much control the insurer takes over the defence | `mgmt.undecided.insurer-control-of-defence` (new with `mgmt:catalog/contract/insurance-programme-management`) | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
+| The delegated limit a decision is measured against is needed and not set | `mgmt.undecided.settlement-decision-authority` | Nothing is assumed (guarantee 8) | Stops and raises the open question (entry, open question 1) |
+| The claim is insured and the policy's consent terms are not recorded, so they cannot be checked (guarantee 7) | `mgmt.undecided.insurer-control-of-defence` (new with `mgmt:catalog/contract/insurance-programme-management`) | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
 | Records are needed for the case and no agreed link carries the request or the records | `mgmt.undecided.case-records-handover-not-agreed` | Nothing is taken over an assumed link | Stops and raises the open question (entry, open question 3) |
 | Provisions or costs are to reach Accounting & financial reporting and no agreed link carries them | `mgmt.undecided.claim-exposure-handover-to-accounting-not-agreed` (new with `mgmt:catalog/contract/lawsuit-and-claim-intake`) | Nothing is passed over an assumed link | Stops and raises the open question (entry, open question 4) |
 | A step in the case depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` (existing) | No state or province is assumed | Stops and raises the open question |
@@ -109,8 +116,8 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 
 ## Open questions
 
-1. Who decides to settle and the board's part (entry, open question 1). The contract passes the matter on and decides nothing.
-2. The insurer's control over the defence (entry, open question 2).
+1. *Decided (steward survey Risk & Compliance 13):* who decides to settle and the board's part (guarantee 8). The limits are not set (entry, open question 1). The contract passes the matter on and decides nothing.
+2. *Decided in principle (steward survey Risk & Compliance 14):* the defence of an insured claim follows the policy's consent terms (guarantee 7); the terms are not recorded (entry, open question 2).
 3. No context-map row for records for the case (entry, open question 3). The request for records stays open.
 4. No context-map row for provisions and costs (entry, open question 4).
 5. Which Business Support subdomain supplies the contract history (entry, open question 5).

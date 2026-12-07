@@ -16,6 +16,8 @@ sources:
   - pt:catalog/contract/evidence-handoff
   - pt:catalog/contract/support-issue-pattern-capture
   - pt:catalog/contract/catalog-version-history
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 ---
 
 # Rule correctness review
@@ -69,10 +71,13 @@ Settled by a source:
 - **Evidence stays evidence.** Practitioner findings and cases used in a review do not become rules through it ([evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md), points 1 to 3).
 - **Only approved rules.** The capability reviews "an approved rule" (graph description). A draft or proposal is judged in Meaning approval.
 
+Decided 7 December 2026 (steward survey):
+
+- The rule correctness review method from Ontology quality & validation tooling (`tech:capability/rule-correctness-review-method`) governs a review; the rule correction method is optional coaching; rules due for review are picked by the method's criteria; the team may review without the method and records that it did (Product Ontology 12).
+- A rule that cannot be put right without remodeling goes in as a scope change through Product roadmap & improvement (Product Ontology 13).
+
 Not settled; each is an open question:
 
-- Which Technical Team method applies at stage 2 of `pt:journey/catalog-error-correction` (1).
-- What selects a rule for a due review (2).
 - Where a confirmation is recorded (3).
 - How a suspected error reaches the review from Customer support (4).
 - Whether the evidence holds personal data (5).
@@ -103,12 +108,12 @@ The second journey was read for its trigger and outcome; the third only for its 
 
 ## Open questions
 
-1. **Which method at stage 2.** The domain-map decision supplies the method from **Ontology quality & validation tooling**, where `tech:capability/rule-correctness-review-method` sits and which `pt:journey/rule-correctness-review` uses; stage 2 of `pt:journey/catalog-error-correction` uses instead `tech:capability/ontology-rule-correction-method`, in **Ontology engineering methods** ("the method for correcting a catalog or graph entry found to be wrong"). Whether stage 2 should use the review method, the correction method or both is not recorded.
-2. **What selects a rule for review** (risk, age, use) is not decided (gap on stage 1 of `pt:journey/rule-correctness-review`).
+1. **Which method at stage 2.** The domain-map decision supplies the method from **Ontology quality & validation tooling**, where `tech:capability/rule-correctness-review-method` sits and which `pt:journey/rule-correctness-review` uses; stage 2 of `pt:journey/catalog-error-correction` uses instead `tech:capability/ontology-rule-correction-method`, in **Ontology engineering methods** ("the method for correcting a catalog or graph entry found to be wrong"). *Decided* (Product Ontology 12): the review method governs; the correction method is optional coaching.
+2. **What selects a rule for review.** *Decided* (Product Ontology 12): the method's criteria.
 3. **Where the outcome is recorded.** `pt:journey/rule-correctness-review` records it at stage 4 in Catalog version history and Model decision record, but Catalog version history records only approved meaning (`pt:catalog/contract/catalog-version-history`, guarantee 6); where a confirmation, which changes no meaning, is recorded is not defined.
 4. **No row from Customer support or Product engineering.** A suspected error reported by Customer support (stage 1 of `pt:journey/catalog-error-correction`) and a defect from Product engineering (stage 3 of `pt:journey/defect-resolution`) reach this subdomain on no context-map row (`pt:catalog/contract/support-issue-pattern-capture`, open question 1).
 5. **Personal data in the evidence.** A customer's question, an incident's details or a practitioner's account may hold personal data; whether the review may hold any, and where it is kept, is not defined. Practitioner findings are recorded "without practitioners' personal details" (Product Team glossary, "Findings").
-6. **Remodeling has no entry point.** The journey *Remodeling the domain for a change of scope* starts from a scope change in Product roadmap & improvement, not from a rule review; how a rule passed to remodeling enters it is not recorded.
+6. **Remodeling's entry point.** *Decided* (Product Ontology 13): the rule goes in as a scope change through Product roadmap & improvement, where *Remodeling the domain for a change of scope* starts. No context-map row carries it there yet.
 7. **Who judges.** The Catalog steward is the accountable role; whether the team, or the Domain modeler for the rule's fit with the model, shares the judgement is not recorded.
 8. **The roles are candidates.** Who holds "Catalog steward" is a role question, parked in the Management domain map's open questions.
 9. **The other journeys** were not examined beyond their stage names, trigger and outcome.

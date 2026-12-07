@@ -13,6 +13,8 @@ sources:
   - tech:catalog/capability/observability-pattern-adoption
   - tech:catalog/contract/observability-pattern-adoption
   - tech:catalog/capability/architecture-demonstration
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
 ---
 
 # Observability pattern design
@@ -32,8 +34,7 @@ The graph relates the capability to **Reliability & observability practices** (D
 Candidates from the graph; none is agreed.
 
 - **Accountable:** Reference architect (`tech:role/reference-architect`), who "checks they are workable for a team that runs it" (graph mode reason).
-- **Contributing:** none in the graph.
-- **Named on the journey stage, without a graph edge to the capability:** Observability tooling engineer (`tech:role/observability-tooling-engineer`), `tech:journey/reference-architecture-lifecycle`, stage 3, "Design of how to observe the architecture". Whether that role's view is needed before a pattern is approved is not recorded (Open questions 3).
+- **Contributing:** none in the graph yet. Decided (steward survey, Architecture & Standards 11): the Observability tooling engineer (`tech:role/observability-tooling-engineer`) is consulted before the pattern is approved, and the Reference architect approves it (needs agreement from `tech-delivery-practices-tooling`, recorded in the decision). The graph is to follow with a contributing `relates_to` edge.
 
 ## How it is done
 
@@ -43,7 +44,8 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 - A reference architecture is being prepared from a proven pattern and has been demonstrated (`tech:journey/reference-architecture-lifecycle`, stage 3, after stage 2 "Working demonstration of the architecture"). Whether the demonstration must be confirmed first is not recorded (Open questions 4).
 - A reference architecture is to gain an observability pattern (`tech:journey/monitoring-tooling-lifecycle`, trigger "A reference architecture gains an observability pattern", stage 1).
-- An existing pattern is to be revised. What starts a revision is not recorded (Open questions 6).
+- An existing pattern is to be revised. What starts a revision is not recorded (Open questions 6), except that the retirement of its reference architecture does (next).
+- The reference architecture the pattern belongs to is withdrawn as retired: the pattern is revised or withdrawn (`tech:journey/reference-architecture-lifecycle`, stage 6; steward survey, Architecture & Standards 12).
 
 ## Ends when
 
@@ -53,14 +55,16 @@ The Reference architect has approved the drafted observability pattern for the r
 
 Settled by a recorded decision, a domain or context map or a catalog rule:
 
-- **A person approves.** A pattern drafted with AI is made available only once the Reference architect approves it (graph mode reason; candidate).
+- **A person approves, after the Observability tooling engineer is heard.** A pattern drafted with AI is made available only once the Observability tooling engineer has been consulted and the Reference architect approves it (steward survey, Architecture & Standards 11; graph mode reason).
+- **Required for publication.** A reference architecture is published only with an approved observability pattern (Architecture & Standards 11).
+- **Revised or withdrawn at retirement.** When its reference architecture is retired, the pattern is revised or withdrawn, and Reliability & observability practices is told (Architecture & Standards 12).
 - **Described, not run.** The Technical Team runs nothing in production and runs only its own tools-development sandboxes ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1; Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"). A pattern says how a team can observe its running product; the team does the observing.
 - **A pattern binds no team.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; Decisions from review, "Who approves technical standards?").
 
 Not settled; each is an open question:
 
 - What an observability pattern contains (Open questions 1).
-- What "workable for a team that runs it" is checked against (Open questions 2), and whether the Observability tooling engineer's view is needed first (Open questions 3).
+- What "workable for a team that runs it" is checked against (Open questions 2).
 - Which personal data a pattern may tell a team to capture (Open questions 5).
 
 ## Rules it depends on
@@ -75,7 +79,7 @@ Not settled; each is an open question:
 
 | Journey | Stage |
 | --- | --- |
-| `tech:journey/reference-architecture-lifecycle`, Reference architecture from proven pattern to retirement | 3, Design of how to observe the architecture |
+| `tech:journey/reference-architecture-lifecycle`, Reference architecture from proven pattern to retirement | 3, Design of how to observe the architecture; 6, Retirement of a superseded architecture (Architecture & Standards 12; not yet in the graph) |
 | `tech:journey/monitoring-tooling-lifecycle`, Providing monitoring and observability tooling | 1 |
 
 The specification and contract are written for the first; the second was read for its trigger.
@@ -96,9 +100,9 @@ None is held here. A pattern describes how to observe an architecture; it names 
 
 1. **What a pattern contains.** The mode reason speaks of "signals and dashboards"; the glossary entry "Observability pattern" says what a pattern contains is not defined. No scenario states its content.
 2. **Workable.** What the Reference architect checks "workable for a team that runs it" against is not recorded.
-3. **The Observability tooling engineer's part.** The role is on stage 3 of the journey but has no graph edge to this capability. Whether its view is needed before approval, or it only receives the pattern in Observability pattern adoption, is not recorded. For the steward: the answer changes who approves in the specification's first scenario.
+3. **The Observability tooling engineer's part.** Decided (steward survey, Architecture & Standards 11): the role is consulted, and the Reference architect approves. The graph has no edge from the role to this capability yet (see the notes).
 4. **Demonstration first.** Whether a pattern is designed only once the architecture's demonstration is confirmed (Architecture demonstration), or may be drafted alongside it, is not recorded; the journey only orders stage 2 before stage 3.
 5. **Personal data in telemetry.** Which facts a pattern may tell a team to capture, and which security and privacy policy applies. Needs agreement from `bss-data-management-security`. No source is in the RAG.
-6. **Revision and retirement.** What starts a revision of a pattern, and what happens to a pattern when its reference architecture is retired (journey stage 6 is a recorded gap).
+6. **Revision and retirement.** Decided for retirement (steward survey, Architecture & Standards 12): the pattern is revised or withdrawn and Reliability & observability practices is told. Not recorded: what else starts a revision, and who decides between revising and withdrawing.
 7. **Binding observability requirements.** Whether any observability requirement is ever proposed as a standard is not recorded; until one is approved in Standards, a pattern binds nothing.
 8. **Role question, parked:** who holds the Reference architect role is for the Management domain map's open questions.

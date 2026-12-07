@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
 ---
 
 # Data quality management: capability contract
@@ -38,7 +39,9 @@ Promises Durion's teams that quality expectations for a business data asset stan
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved quality expectation | An expectation that stands for the asset | Data governance & stewardship (held there). Open: whether and how it reaches the owner, and whether it binds a Product Team (entry, open question 1) | no |
+| The approved quality expectation | An expectation agreed with the data's owner, published as advice; it binds no team (Data Management & Security 16) | Data governance & stewardship (held there) and the data's owner. Open: no context-map row carries it to the owner (entry, open question 3) | no |
+| The report of an unfixed problem | That a problem put to the owner is still not fixed at source | Held open and reported in Data governance & stewardship (Data Management & Security 16). Open: to whom it is reported | no |
+| A request for facilitation | That the owner has asked for help reaching agreement on a problem | Consensus facilitation & escalation support (Coaching & Advice), only if the owner asks (Data Management & Security 16). Open: no context-map row | no |
 | The drafted assessment of impact and cause | What the problem affects and what caused it, drafted for the Data steward's approval | Data steward (same subdomain) | Open (entry, open question 8) |
 | The approved assessment of impact and cause | What the problem affects and what caused it, approved by the Data steward | The data's recorded owner. Open: no context-map row carries it out of the domain (entry, open question 3) | Open (entry, open question 8) |
 | The hand-on to non-breach data loss | That the problem is customer data lost or corrupted inside a product without a breach | Data loss recovery support, Data steward (same subdomain) | Open (entry, open question 8) |
@@ -63,6 +66,9 @@ No data asset, data value, owner's identity or personal data is written into thi
 5. Where the assessment shows customer data inside a product lost or corrupted without a breach, the problem goes on to Data loss recovery support, and the loss stays with the Product Team ("Customer data lost or corrupted inside a product goes on as a non-breach data loss"; journey stage 3 gap; Business Support domain map, Decisions from review).
 6. No product ontology is taken over; a correction in a product's catalog stays with its Product Team ("Follow-up after the owner has fixed the problem at source"; `bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams`).
 7. A problem is recorded as fixed only once the owner has fixed it at source ("Follow-up after the owner has fixed the problem at source").
+8. A quality expectation is agreed with the data's owner and published as advice; it binds no team and nothing is enforced on a team by it ("A quality expectation is agreed with the owner and published as advice"; Data Management & Security 16).
+9. A problem the owner has not fixed stays open and is reported; it is taken to facilitation only if the owner asks ("An unfixed problem stays open and reported"; Data Management & Security 16).
+10. Customer data inside a product is recorded as the Product Team's, and its problems are put to that team; Management Team data is fixed in its owning Management subdomain ("Corporate data is fixed in its owning subdomain"; Data Management & Security 16).
 
 ## Error behaviour
 
@@ -76,18 +82,18 @@ No data asset, data value, owner's identity or personal data is written into thi
 | The capability is asked to fix the data itself | `bss.declined.data-fix-stays-with-owner` (*new*) | The data is not changed here (guarantee 3) | Puts the problem to the owner to fix at source |
 | A correction in a product's catalog is to be made or held here | `bss.declined.product-ontology-stays-with-team` (existing) | Nothing of the ontology is taken over (guarantee 6) | Leaves it to the team's Catalog stewardship & change control |
 | The problem is customer data lost inside a product and the capability is asked to own the loss or restore the data | `bss.declined.data-loss-restoration-stays-with-team` (existing) | Nothing is taken over (guarantee 5) | Goes on with Data loss recovery support; the team's SRE restores |
-| A problem is to be followed up as fixed and the owner has not reported it fixed | `bss.not-ready.quality-problem-not-fixed-at-source` (*new*) | The problem stays open (guarantee 7) | Waits for the owner; what follows if it is never fixed is open (entry, open question 2) |
+| A problem is to be followed up as fixed and the owner has not reported it fixed | `bss.not-ready.quality-problem-not-fixed-at-source` (*new*) | The problem stays open and is reported (guarantees 7 and 9) | Waits for the owner; the owner may ask for facilitation |
 | A problem is to be taken in from, or an assessment sent to, another team and no context-map row carries it | `bss.undecided.data-quality-problem-route` (*new*) | Nothing is sent or taken in on an unrecorded link | Stops and raises the open question (entry, open question 3) |
 | Users of the data are to be told and who they are, or the route, is not decided | `bss.undecided.data-quality-notice-recipients` (*new*) | No notice is sent | Stops and raises the open question (entry, open question 4) |
-| An approved expectation is to be applied as binding on a Product Team | `bss.undecided.quality-expectation-binding-on-team` (*new*) | Nothing is enforced on the team | Stops and raises the open question (entry, open question 1) |
-| The data's owner is a Management Team subdomain (corporate business data) and no fix route exists there | `bss.undecided.corporate-data-quality-fix-route` (*new*) | The problem stays open, assessed, not fixed here | Stops and raises the open question (entry, open question 6) |
+| An approved expectation is to be applied as binding on a team | `bss.declined.quality-expectation-is-advice` (*new*) | Nothing is enforced on the team (guarantee 8) | Uses the expectation as advice agreed with the owner |
 
 ## Rules enforced
 
 - `bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams`: guarantee 6 and its error.
 - Business Support and Product Team domain maps, Decisions from review (customer data lost or corrupted without a security breach): guarantee 5. Not yet a catalog policy.
 - The graph's mode (AI-led and human-approved, candidate) and mode reason: guarantees 1 and 2.
-- Context-map design rule (`CLAUDE.md`): Product Teams are customers; no routine approval gate. Behind `bss.undecided.quality-expectation-binding-on-team`.
+- Context-map design rule (`CLAUDE.md`): Product Teams are customers; no routine approval gate. Behind guarantee 8 and `bss.declined.quality-expectation-is-advice`.
+- Business Support decisions from the steward survey, Data Management & Security 16: guarantees 8 to 10.
 
 ## Related capabilities
 
@@ -108,16 +114,16 @@ Not reported: an edge from the stage 4 fixes back to the follow-up at stage 5, w
 - Capability entry: [`../capabilities/data-quality-management.md`](../capabilities/data-quality-management.md)
 - Specification: [`../specifications/data-quality-management.feature`](../specifications/data-quality-management.feature)
 - Rules: [`../policies/data-catalog-leaves-product-ontologies-with-their-teams.md`](../policies/data-catalog-leaves-product-ontologies-with-their-teams.md)
-- Decisions: Business Support domain map, Data governance & stewardship row ("data catalog and quality"); Decisions from review, the two rows on customer data lost or corrupted without a security breach.
+- Decisions: Business Support domain map, Data governance & stewardship row ("data catalog and quality"); Decisions from review, the two rows on customer data lost or corrupted without a security breach; Business Support decisions from the steward survey, Data Management & Security 16 (7 December 2026).
 - Cross-domain contracts it relies on: none. No context-map row carries a quality problem in, or an assessment, follow-up or notice out; the row "Help when customer data is lost or corrupted without a security breach" carries Data loss recovery support's help, not this capability's output.
 
 ## Open questions
 
-1. Whether a quality expectation can bind a Product Team, and how (entry, open question 1).
-2. What follows when the owner does not fix the problem (entry, open question 2).
+1. Decided (Data Management & Security 16): an expectation is advice agreed with the owner and binds no team (entry, open question 1).
+2. Decided (Data Management & Security 16): an unfixed problem stays open and reported, with facilitation if the owner asks. To whom it is reported is not recorded (entry, open question 2).
 3. The route for a problem in and the assessment and follow-up out (entry, open question 3).
 4. Who the users of the data are and how they are told (entry, open question 4).
 5. What starts an expectation and what it consists of (entry, open questions 5 and 9).
-6. Where corporate business data held by the Management Team is fixed (entry, open question 6).
+6. Decided (Data Management & Security 16): Management data is fixed in its owning subdomain; no context-map row carries the assessment there (entry, open question 6).
 7. A suspected security breach found during assessment (entry, open question 7).
 8. Personal data in a report's evidence (entry, open question 8).

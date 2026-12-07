@@ -12,6 +12,8 @@ sources:
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/vendor-sourcing-and-selection
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
 ---
 
 # Workplace technology planning
@@ -60,13 +62,15 @@ Settled by a recorded decision:
 
 - The requirements would be met by buying something: it is sourced and bought through Procurement, not in Workplace technology & support.
 - A statement of how the HR/payroll system, the finance system or the billing service is to be configured, or of its data, is not decided here: that sits with the subdomain that owns the system's configuration and data.
+- The owning function has not accepted the requirements, or the security and data check has not been made: nothing passes to sourcing. The owning function states and accepts an internal system's or device's requirements before sourcing, confirms access and keeps or disposes of its own records; Workplace technology & support runs the platform (decisions-steward-survey.md, Shared Operations 12). The check records its result, not the underlying personal data (Shared Operations other 17).
+- The plan changes, or no longer calls for the system, after the requirements are stated: sourcing stops (Shared Operations 12, option A).
+- When AI works with no person present it acts within the limits of the approved offering; a person confirms each irreversible or outward effect (Shared Operations 15). Requirements passing to sourcing are confirmed by the planner's approval and the owning function's acceptance.
 
 Not settled; each is an open question:
 
 - The system is not one of the three a decision names an owner for (HR/payroll, finance, billing): which function owns it.
 - The owning function's needs and the security policies, or the needs of two functions that share a system, cannot both be met.
 - The requirements cannot be met within the funding the plan was agreed with.
-- The plan changes, or no longer calls for the system, after the requirements are stated.
 - A system that is being replaced: whether the retirement of the old one (stage 6) is part of the requirements.
 
 ## Rules it depends on

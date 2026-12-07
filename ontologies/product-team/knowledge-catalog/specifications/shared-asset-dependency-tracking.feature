@@ -7,10 +7,13 @@
 #          relations to the Shared semantic model registry, MCP tool generation and Contracts & MCP tool catalog);
 #          ontologies/product-team/domain-models/journey-map.md (pt:journey/existing-product-ontology-build, stage 23;
 #          pt:journey/shared-asset-change-response); ontologies/technical/knowledge-graph/graph.yaml
-#          (tech:journey/shared-model-reuse, tech:journey/shared-model-version-update)
+#          (tech:journey/shared-model-reuse, tech:journey/shared-model-version-update);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
+# Decided 7 December 2026 (Product Ontology 16): every new version, fault or withdrawal of an adopted shared model is
+#          notified; faulty or withdrawn models stay findable with a warning; the team decides when to act and records
+#          the risk; recording the dependency after adoption is order only.
 # Not specified because undecided: registry statuses for faulty, superseded or withdrawn models; the versioning
-#          convention; how an ordinary new version is announced; whether a withdrawn or faulty asset may still be used
-#          and for how long; how code-side effects reach Product engineering.
+#          convention; how code-side effects reach Product engineering.
 Feature: Shared asset dependency tracking
   Recording which shared semantic models, generators and validation tooling versions the product ontology depends on,
   and acting when one of them is changed, withdrawn or found faulty.
@@ -43,3 +46,15 @@ Feature: Shared asset dependency tracking
     When the Domain modeler approves the response to a change in that generator
     Then the change is passed to Contracts & MCP tool catalog for the MCP catalog to be regenerated
     And the dependency record regenerates nothing itself
+
+  Scenario: Every new version, fault or withdrawal is put to the team
+    Given the dependency record holds a version of a shared semantic model the team adopted
+    When the governing team releases a new version of it, finds it faulty or withdraws it
+    Then the notice is matched to the dependency record
+    And it is put to the Domain modeler, an ordinary new version included
+
+  Scenario: A faulty or withdrawn model stays findable with a warning and the team records the risk
+    Given a shared semantic model the product depends on has been found faulty or withdrawn
+    When the team has not yet decided to act
+    Then the model stays findable in the dependency record with a warning
+    And if the team stays on it for now, the risk it accepts is recorded

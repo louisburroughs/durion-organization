@@ -17,6 +17,7 @@ sources:
   - pt:catalog/capability/analytics-data-preparation
   - pt:catalog/capability/catalog-error-correction
   - pt:catalog/capability/live-product-maintenance
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
 ---
 
 # Data quality management

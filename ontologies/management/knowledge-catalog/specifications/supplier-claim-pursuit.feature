@@ -8,10 +8,11 @@
 #          ontologies/management/domain-models/context-map.md (section 3, External legal counsel and Disputes &
 #          claims; Business Support Team and Disputes & claims),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/supplier-or-third-party-claim, stages 3 to 5),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13, 15)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# Not covered, because undecided: who decides whether a claim is worth pursuing; when outside counsel is needed;
-# when a supplier failure becomes a claim; how reports from Procurement, a Product Team or Accounting reach
+# Not covered, because undecided: the delegated limits and what makes a matter material; when outside counsel is
+# needed; when a supplier failure becomes a claim; how reports from Procurement or a Product Team reach
 # Disputes & claims; whether a team's own supplier claim is pursued here. See Open questions in
 # capabilities/supplier-claim-pursuit.md.
 Feature: Claim pursuit
@@ -48,3 +49,11 @@ Feature: Claim pursuit
     When the claim reaches recovery, a settlement or a decision to abandon it
     Then the matter is passed to dispute settlement and resolution
     And nothing is agreed with the other party as part of pursuing the claim
+
+  Scenario: A pursuit above a delegated limit is decided by the CEO
+    Given a claim by the corporation is recorded in Disputes & claims
+    And pursuing it is above the delegated limit set for Disputes & claims
+    And Governance has added such a decision to its list of CEO decisions
+    When the claim is to be pursued
+    Then the CEO decides whether it is pursued
+    And it is not pursued on a decision taken in Disputes & claims alone

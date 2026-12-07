@@ -18,6 +18,7 @@ sources:
   - bss:catalog/contract/consensus-decision-making
   - pt:catalog/invariant/consensus-not-voting
   - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
 ---
 
 # Profit-share allocation
@@ -57,6 +58,7 @@ The team has reached consensus on how its share is allocated among its members, 
 Settled by a source:
 
 - **No consensus.** A majority never decides and no vote or tie-breaker settles the matter; without consensus there is no allocation (`pt:catalog/invariant/consensus-not-voting`, as extended to this team; Consensus decision-making contract, guarantees 1 to 3).
+- **Outside the operating budget.** The profit share stays outside the team's operating budget, in its own allocation: it is neither part of the budget nor among the actuals compared with it (steward survey, Team Management 11, 7 December 2026).
 - **Base pay.** An allocation changes no base pay: base pay stays the published rate for the role, and more than base pay comes only through profit sharing (`mgmt:catalog/policy/profit-sharing-follows-team-membership`, point 1; `mgmt:catalog/policy/published-roles-and-base-pay`).
 
 Not settled; each is an open question:

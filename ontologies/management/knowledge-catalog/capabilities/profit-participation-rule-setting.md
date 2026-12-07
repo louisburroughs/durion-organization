@@ -12,6 +12,8 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/domain-map.md (open question 4)
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 ---
 
 # Profit participation rule-setting
@@ -85,7 +87,7 @@ Not settled; each is an open question:
 1. **The year of a move.** How profit share is apportioned in the year an employee moves between a team that shares in corporate profits and a Product Team is not decided in the profit participation rules (journey gap, stage 3). The recorded decisions say which profits a member of each team shares in, not what holds for a period spent in two teams. No scenario is written for it.
 2. **Approval of the other teams' rules.** Who approves the profit participation rules for the Product, Business Support and Technical Team shares is not stated (gap in `mgmt:journey/profit-participation-rule-change`, stage 3). Only the board's approval of the rules the Management Team is paid under is decided.
 3. **The Management Team's share.** How it is set and who agrees it is tabled (Management domain map, open question 5).
-4. **The rules themselves.** They are in no knowledge catalog. Distributable profit, cost allocation, losses, reserves, payout timing and funding for products that are not yet profitable are open (Product Team domain map, open question 4).
+4. **The rules themselves.** They are in no knowledge catalog. Distributable profit, losses, reserves, payout timing and funding for products that are not yet profitable are open (Product Team domain map, open question 4). Settled since: participation of a product that ends is settled to its end date (Finance & Investor Relations 7, 7 December 2026); the cost allocation method is an accounting policy of this subdomain (Finance & Investor Relations 10; see [Accounting policy maintenance](accounting-policy-maintenance.md)).
 5. **What this capability does in a single move.** The graph description is about defining and maintaining rules; the journey uses the capability at the moment one employee's eligibility changes. This entry reads that use as "the rule in force that applies to the move is made known", with no fact about the employee crossing into Finance & Investor Relations. Whether the journey instead means a rule decision per move is not stated.
 6. **How the rule reaches Payroll & benefits.** No context-map row carries profit participation rules or eligibility between Accounting & financial reporting and Payroll & benefits (the only row is "Payroll costs", the other way). Both are in the Management Team but in different domains, so only an agreed message may cross.
 7. **Receiving a change need and settling a disagreement.** No capability receives a request to change the rules, and where a team's disagreement with a rule or its application goes is open (gaps in `mgmt:journey/profit-participation-rule-change`, stage 1, and `bss:journey/profit-participation-query`, stage 5).

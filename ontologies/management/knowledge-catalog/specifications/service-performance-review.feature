@@ -4,10 +4,12 @@
 # capability: mgmt:capability/service-performance-review
 # sources: ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance, stages 1 to 6, trigger and outcome),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason),
-#          mgmt:catalog/contract/service-agreement-management, bss:catalog/contract/service-level-performance-reporting
-# Limited to mgmt:journey/service-performance-review, stages 3 and 6, and to Business Support services.
-# Not covered, because undecided: what follows a poor review; Technical Team services; publication to Product Teams;
-# a review with no satisfaction result; when a review falls due. See Open questions in capabilities/service-performance-review.md.
+#          mgmt:catalog/contract/service-agreement-management, bss:catalog/contract/service-level-performance-reporting,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10 and 11)
+# Limited to mgmt:journey/service-performance-review, stages 3 and 6.
+# Not covered, because undecided: what makes a shortfall lasting; which simple measures a Technical Team service is
+# reviewed on; publication to Product Teams; a review with no satisfaction result; when a review falls due.
+# See Open questions in capabilities/service-performance-review.md.
 Feature: Service performance review
 
   Scenario: A service's performance is reviewed against its agreement
@@ -41,3 +43,15 @@ Feature: Service performance review
     And the next review of the service falls due
     When the Shared services agreement owner approves the drafted review
     Then the review result shows whether each improvement agreed at the previous review was made
+
+  Scenario: An improvement is a proposal the providing team adopts or declines
+    Given an approved review result proposes an improvement to a service
+    When the providing team considers the improvement
+    Then the improvement binds the providing team only if it adopts it by its own consensus
+    And a decline is recorded and followed up at the next review
+
+  Scenario: A lasting shortfall feeds a change to the agreement
+    Given review results show that a service has fallen short of its agreement and the shortfall lasts
+    When the review is complete
+    Then the shortfall is passed to Service agreement management
+    And a change to the service agreement is put forward there

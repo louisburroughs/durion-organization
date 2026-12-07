@@ -22,6 +22,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
 ---
 
 # Reference architecture publication: capability contract
@@ -38,6 +40,8 @@ Promises every Product Team's Product engineering that a reference architecture 
 | The shared frameworks and components named | Which maintained frameworks and components the architecture names | Component maintainer (`tech:role/component-maintainer`), Reusable frameworks & components (same domain, shared kernel) | no | when the architecture names shared components |
 | The design system and accessibility elements | The design system and accessibility elements of the front-end layers | Design system steward (`tech:role/design-system-steward`), Design systems & UX practices (same domain, shared kernel) | no | when the architecture has front-end layers |
 | The Reference architect's decision | That the drafted architecture is proven, or a decline | Reference architect (`tech:role/reference-architect`) | no | always, before anything is published |
+| That an architecture is retired | Which published architecture is retired | Reference architectures & patterns, same subdomain. Open: who decides that an architecture is retired (entry, open question 3) | no | when an architecture is withdrawn (steward survey, Architecture & Standards 12) |
+| The adopting teams of the architecture | The teams the register shows as having adopted it | Reusable frameworks & components (Recommendation and adoption register, `list-adopting-teams`) | no | when an architecture is withdrawn |
 
 ## Outputs
 
@@ -46,6 +50,7 @@ Promises every Product Team's Product engineering that a reference architecture 
 | A drafted reference architecture, awaiting the Reference architect | The architecture assembled with AI from the proven work, with its observability pattern | Reference architect | no |
 | A published reference architecture | An architecture vouched for as proven, with its observability pattern, that teams can adopt by choice | Product engineering, every Product Team (context-map rows "reference architectures"; cross-domain contract, Exposed) | no |
 | That nothing is published | That the draft was declined or is not vouched for | Reference architect; recorded in Reference architectures & patterns | no |
+| That a reference architecture is withdrawn | Which architecture is no longer published, and why | The adopting teams' Product engineering; Reliability & observability practices (Delivery Practices & Tooling); Observability pattern design, same subdomain, to revise or withdraw the pattern (steward survey, Architecture & Standards 12) | no |
 
 ## Preconditions
 
@@ -54,6 +59,7 @@ Promises every Product Team's Product engineering that a reference architecture 
 3. The architecture's demonstration has been confirmed (third scenario; journey outcome "published, demonstrated"; made true by Architecture demonstration, guarantee 3).
 4. For publication: the Reference architect has vouched that it is proven (first scenario; graph mode reason). Open: what counts as proven (entry, open question 1).
 5. For an architecture to be read as published: it has been published (guarantee 1).
+6. For an architecture to be withdrawn: it has been published and is retired (steward survey, Architecture & Standards 12).
 
 ## Guarantees
 
@@ -63,7 +69,9 @@ Promises every Product Team's Product engineering that a reference architecture 
 4. A published architecture is advice: it requires nothing of any team, a team may adopt, adapt or not use it, departing from it needs no exception, and only a standard approved in Standards binds ("A published reference architecture is advice, and each team chooses its own architecture"; Technical domain map, purpose and Decisions from review; `pt:catalog/contract/architecture-and-framework-selection`, precondition 2).
 5. Publishing records no recommendation and no adoption in the register, and the Technical Team builds or runs nothing in a product (same scenario; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decision "Architecture & platform services").
 
-Not promised, because nothing recorded supports it: that a published architecture is withdrawn when superseded, or that adopting teams are told (entry, open question 3); what a published architecture contains (entry, open question 4); that it is entered in the register (entry, open question 5).
+6. A retired architecture is withdrawn here: it is no longer published; the teams the register shows as having adopted it are told; its observability pattern is revised or withdrawn; and Reliability & observability practices is told ("A retired reference architecture is withdrawn and its adopters are told"; steward survey, Architecture & Standards 12). Telling adopters requires nothing of them (guarantee 4).
+
+Guarantee 3 is decided (steward survey, Architecture & Standards 11). Not promised, because nothing recorded supports it: what makes an architecture retired (entry, open question 3); what a published architecture contains (entry, open question 4); that it is entered in the register as a recommendation (entry, open question 5).
 
 ## Error behaviour
 
@@ -71,7 +79,7 @@ Not promised, because nothing recorded supports it: that a published architectur
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A reference architecture is drafted, published or read and none is recorded by that name | `tech.not-found.reference-architecture-not-found` | Nothing changes | Checks which reference architecture is meant |
+| A reference architecture is drafted, published, withdrawn or read and none is recorded by that name | `tech.not-found.reference-architecture-not-found` | Nothing changes | Checks which reference architecture is meant |
 | An architecture is to be published and has no approved observability pattern (precondition 2) | `tech.not-ready.reference-architecture-observability-pattern-missing` | Nothing is published (guarantee 3) | Has the pattern designed and approved (Observability pattern design) |
 | An architecture is to be published and its demonstration has not been confirmed (precondition 3) | `tech.not-ready.demonstration-not-confirmed` (existing) | Nothing is published (guarantee 3) | Waits for the Reference architect's confirmation in Architecture demonstration |
 | An architecture is to be published, or is read as published, and the Reference architect has not vouched for it (precondition 4) | `tech.not-ready.reference-architecture-not-vouched` | Nothing is published (guarantee 2) | Puts the draft to the Reference architect |
@@ -81,7 +89,6 @@ Not promised, because nothing recorded supports it: that a published architectur
 | The capability is asked to require a team to adopt an architecture, to treat one as binding, to grant or require an exception for departing from it, or to record an adoption | `tech.declined.reference-architecture-is-not-a-requirement` | Nothing is required, granted or recorded (guarantees 4 and 5) | Requirements come only from standards approved in Standards; adoptions go to the Recommendation and adoption register |
 | The capability is asked to choose a product's architecture, or to build or run it in a product | `tech.declined.product-architecture-is-chosen-by-the-product-team` | Nothing is chosen, built or run (guarantees 4 and 5) | The Product Team chooses in Architecture and framework selection |
 | An architecture is to be vouched for and it is needed what counts as proven, or whether a sandbox demonstration is enough | `tech.undecided.proven-in-use-not-defined` (existing) | The draft stays a draft | Stops and raises the open question (entry, open question 1) |
-| A published architecture is to be withdrawn as superseded, or its adopting teams told | `tech.undecided.reference-architecture-retirement-not-defined` | Nothing is withdrawn; the architecture stays published | Stops and raises the open question (entry, open question 3) |
 | It is needed whether a published architecture is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` (existing) | Nothing is entered on an assumption | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
@@ -101,7 +108,8 @@ Edges to other capabilities of `tech:journey/reference-architecture-lifecycle`. 
 | Reference architecture publication | requires | Observability pattern design (`tech:capability/observability-pattern-design`) | Precondition 2 holds only because Observability pattern design approved a pattern (its guarantee 1) |
 | Reference architecture publication | requires | Architecture demonstration (`tech:capability/architecture-demonstration`) | Precondition 3 holds only because Architecture demonstration confirmed the demonstration (its guarantee 3) |
 | Reference architecture publication | precedes | Architecture and framework selection (`pt:capability/architecture-and-framework-selection`) | Order only: stage 4 before stage 5. Not `requires`: that contract takes reference architectures "when they exist" |
-| Reference architecture publication | precedes | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Order only: stage 4 before stage 5. Not `triggers`: whether a reference architecture is a recommendation is undecided |
+| Reference architecture publication | precedes | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Order only: stage 4 before stage 5. Not `triggers`: whether a reference architecture is a recommendation is undecided. At retirement (stage 6) this capability reads the adopting teams from the register (Architecture & Standards 12); no edge type states a later read without reversing the order, so none is added |
+| Reference architecture publication | triggers | Observability pattern design (`tech:capability/observability-pattern-design`) | A withdrawal starts the revision or withdrawal of the architecture's observability pattern (guarantee 6; Architecture & Standards 12) |
 
 Not reported: an edge from Pattern catalog curation (stage 1), since whether the architecture must draw on a catalogued pattern is open (entry, open question 6); and edges to Portability pattern capture, Sandbox provisioning and Observability pattern adoption, since no source shows them giving this capability anything directly.
 
@@ -116,8 +124,8 @@ Not reported: an edge from Pattern catalog curation (stage 1), since whether the
 ## Open questions
 
 1. What counts as proven, and whether a sandbox demonstration is enough (entry, open question 1): precondition 4.
-2. Whether an observability pattern and a confirmed demonstration are required before publication (entry, open question 2; for the steward): preconditions 2 and 3, guarantee 3.
-3. Retirement of a superseded architecture and telling adopting teams (entry, open question 3; for the steward).
+2. Decided: an approved observability pattern and a confirmed demonstration are required before publication (steward survey, Architecture & Standards 11): preconditions 2 and 3, guarantee 3.
+3. Retirement is decided (Architecture & Standards 12; guarantee 6). Open: what makes an architecture retired and who decides it, who decides between revising and withdrawing the pattern, and whether the context-map row "observability patterns" also carries the notice to Reliability & observability practices (entry, open question 3).
 4. What a published architecture contains (entry, open question 4).
 5. Whether it is a recommendation the register holds (entry, open question 5).
 6. Whether it must draw on catalogued patterns (entry, open question 6).

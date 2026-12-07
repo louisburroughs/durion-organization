@@ -13,6 +13,7 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - mgmt:catalog/policy/employment-and-payroll-records-kept
   - mgmt:catalog/capability/employee-record-keeping
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
 ---
 
 # Retention schedule management
@@ -56,6 +57,7 @@ Settled by a recorded decision, a context map or a catalog rule:
 - A period for records the law sets a minimum for is not shorter than that minimum. The repository holds minimums for employment and payroll records at US federal and Canada federal level only ([Employment and payroll records an employer must keep](../../../management/knowledge-catalog/policies/employment-and-payroll-records-kept.md), an external constraint, draft). That entry gives no figure; the periods are in its research notes, per rule.
 - A period for records that hold personal data follows the retention rules from Privacy & data protection (context map: "retention rules", "Retention follows privacy rules").
 - The schedule lifts no legal hold. A hold is a requested suspension of disposal (glossary, "Legal hold") and is handled in Legal hold handling (`bss:capability/legal-hold-handling`).
+- **How the schedule and holds reach each holder's disposal** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 14): Legal hold handling notifies every holder; each disposal checks for holds again when it takes effect; wiping workplace equipment is disposal of copies, started by the retirement schedule once the records are preserved; records inside a product are disposed of by a named Product Team capability ([Records disposal](records-disposal.md); needs agreement from `pt-product-development` and `mgmt-shared-operations`).
 
 Not settled; each is an open question:
 

@@ -31,6 +31,8 @@ Promises those who keep, close and read the books that each published accounting
 | The financial reporting obligations the policy must meet | Obligations as Compliance publishes them (graph edge: "source of the financial reporting obligations the policies must meet") | Compliance (Risk & Compliance). Open: no context-map row carries them to Accounting & financial reporting (entry, open question 6) | no | when an obligation bears on the matter |
 | The accounting standards the books follow | Open: not chosen (entry, open question 1) | Open | no | Open |
 | The draft of the policy | The proposed wording, with what was researched | Financial controller, assisted by AI (candidate mode) | no | always, before a policy is set |
+| Business Support's advice on the cost allocation method | Advice on the method, which Business Support then applies (Finance & Investor Relations 10) | Product economics & profit participation (Business Support Team) | no | when the method is set or changed |
+| The Management Team's consensus on a material policy | That the Management Team has agreed the policy (Finance & Investor Relations 10) | Consensus decisions & escalation (Team Management) | no | for a material policy, before it is set |
 | The wish to read a published policy | Which matter; an input fact, not a request that is approved | Subdomains of Finance & Investor Relations. Open: who else (entry, open question 7) | no | when a policy is read |
 
 ## Outputs
@@ -39,6 +41,8 @@ Promises those who keep, close and read the books that each published accounting
 | --- | --- | --- | --- |
 | The published accounting policy | The treatment the books follow for the matter, and from when. Open: from when a changed policy applies (entry, open question 4) | Accounting & financial reporting (held there). Open: to whom else it is published (entry, open question 7) | no |
 | What the finance system must do to apply the policy | The change needed, as finance system configuration takes it (`mgmt:journey/finance-system-change`, stage 1, "Statement of the change") | Accounting & financial reporting (finance system configuration; same subdomain) | no |
+| A material policy, for the outside auditor | The policy as set (Finance & Investor Relations 10) | Outside auditor (external party), through Governance's arrangement of the audit | no |
+| The cost allocation method | The method as set, for Business Support to apply (Finance & Investor Relations 10) | Product economics & profit participation (Business Support Team) | no |
 
 No input or output is a fact about a person.
 
@@ -47,6 +51,7 @@ No input or output is a fact about a person.
 1. A matter the books must treat is named (entry, Starts when; specification, "A published accounting policy is what the books follow", Given).
 2. The Financial controller, as accountable role holder, has set the policy before it is published (specification, "A drafted policy is not followed until the accountable role holder has set it"; rests on the capability's candidate mode).
 3. For reading: a policy is published for the matter asked about.
+4. For a material policy: the Management Team has agreed it by consensus before the Financial controller sets it ("A material policy needs the Management Team's consensus"; Finance & Investor Relations 10). What makes a policy material is not stated.
 
 ## Guarantees
 
@@ -55,6 +60,8 @@ No input or output is a fact about a person.
 3. A published policy that the finance system does not yet apply comes with a statement of what the system must do to apply it, available to finance system configuration ("A policy states what the finance system must do to apply it").
 4. Publishing a policy changes nothing in the finance system's configuration, data or platform ("Maintaining a policy does not change the finance system"; domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?").
 5. No policy states an accounting standard as the one the books follow until that choice is decided: the request stops (entry, open question 1; no scenario).
+6. The cost allocation method is an accounting policy set here; Business Support advises on it and applies it ("The cost allocation method is set here and applied by Business Support"; Finance & Investor Relations 10).
+7. A material policy is set only after the Management Team's consensus and is passed to the outside auditor; an entry in the books requires a policy in force for its matter (Finance & Investor Relations 10).
 
 ## Error behaviour
 
@@ -66,9 +73,8 @@ All codes are *new*, proposed in this run's notes. No scenario covers the `undec
 | A policy is to be published or relied on and the accountable role holder has not set it | `mgmt.not-ready.accounting-policy-not-set` | The draft is not followed (guarantee 2); the policy published before, if any, stands | Takes the draft to the Financial controller |
 | A policy must name the accounting standards the books follow | `mgmt.undecided.accounting-standards-not-chosen` | No standard is stated by guess (guarantee 5) | Stops and raises the open question (entry, open question 1) |
 | The revenue recognition policy is asked for or is to be set | `mgmt.undecided.revenue-recognition-policy-not-defined` | Nothing is stated about when revenue counts as earned | Stops and raises the open question (entry, open question 2) |
-| It is asked who besides the accountable role holder must agree a policy | `mgmt.undecided.accounting-policy-agreement-beyond-controller` | Open | Stops and raises the open question (entry, open question 3) |
+| A material policy is to be set and the Management Team has not agreed it by consensus | `mgmt.not-ready.accounting-policy-not-set` | The draft is not followed (guarantee 7) | Takes the draft to the Management Team for consensus. A code of its own is to be added (see the knock-on notes for this domain) |
 | A policy changes and a closed period was kept under the earlier one | `mgmt.undecided.accounting-policy-change-and-closed-periods` | The closed period's actuals are unchanged | Stops and raises the open question (entry, open question 4) |
-| The cost allocation method is to be set as an accounting policy | `mgmt.undecided.cost-allocation-method-owner` | Nothing is published as the method here | Stops and raises the open question (entry, open question 5) |
 | A policy must meet a financial reporting obligation and none is published for the matter | `mgmt.not-ready.financial-reporting-obligations-not-published` | No obligation is assumed | Asks Compliance for the published obligation. Open: over which link (entry, open question 6) |
 | A change to the finance system is asked for here | `mgmt.not-permitted.finance-system-change-by-policy-statement` | Nothing is changed in the finance system (guarantee 4) | Takes the statement to finance system configuration |
 
@@ -85,8 +91,9 @@ Edges to other capabilities of the journey *Closing the books for a period* (`mg
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Accounting policy maintenance | parallel_with | Provision and liability accounting (`mgmt:capability/provision-and-liability-accounting`) | Both are used in stage 3. Whether a provision can be recorded only under a published policy is open (entry, open question 8), so no `requires` is claimed |
-| Accounting policy maintenance | parallel_with | Fixed-asset accounting (`mgmt:capability/fixed-asset-accounting`) | Both are used in stage 3, for the same reason |
+| Provision and liability accounting (`mgmt:capability/provision-and-liability-accounting`) | requires | Accounting policy maintenance | *Proposed after Finance & Investor Relations 10*, replacing `parallel_with` (the graph is not changed here): an entry requires a policy in force |
+| Fixed-asset accounting (`mgmt:capability/fixed-asset-accounting`) | requires | Accounting policy maintenance | *Proposed after Finance & Investor Relations 10*, replacing `parallel_with`, for the same reason |
+| Accounting policy maintenance | requires | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | *Proposed after Finance & Investor Relations 10*: for a material policy only (precondition 4) |
 | Accounting policy maintenance | precedes | Period close (`mgmt:capability/period-close`) | Order only: stage 3 comes before stage 5 in the journey map |
 
 ## Links

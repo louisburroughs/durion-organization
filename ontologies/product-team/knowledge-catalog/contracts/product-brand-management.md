@@ -26,20 +26,21 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)
 ---
 
 # Product brand management: capability contract
 
-Promises the team, and whoever writes its materials and runs its campaigns, that a product brand they rely on has been agreed by the team by consensus and is the team's own work; that the corporate brand is not changed in the team; and that no intellectual property is assigned here. It sits in **Marketing** (Product Team, Go-to-Market). Written for `pt:journey/product-positioning`, stage 4, with the team's agreement at stage 5. The grouping of inputs and outputs and the terms "draft product brand" and "the team's product brand" are *Proposed*. It states no law.
+Promises the team, and whoever writes its materials and runs its campaigns, that a product brand they rely on has been agreed by the team by consensus, recorded in the Team decision record, and is the team's own work; that the corporate brand's rules do not bind it; that the corporate brand is not changed in the team; and that no intellectual property is assigned here. It sits in **Marketing** (Product Team, Go-to-Market). Written for `pt:journey/product-positioning`, stage 4, with the team's agreement at stage 5. The grouping of inputs and outputs and the terms "draft product brand" and "the team's product brand" are *Proposed*. It states no law.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's positioning, or its draft | Who the product is for and how it is described | Marketing (`pt:capability/product-positioning`, same subdomain) | no | Open: the journey puts the draft at stage 3, before the brand; no source makes it a condition (open question 5) |
-| The corporate brand and its usage rules | The Durion Software Solutions logos, design system, style guide and the rules for using them | Brand & corporate communications, Management Team (graph relation). Open: no context-map row carries them (open question 1) | no | Open |
+| The corporate brand and its usage rules | The Durion Software Solutions logos, design system, style guide and the rules for using them | Brand & corporate communications, Management Team (graph relation). Open: no context-map row carries them (open question 1) | no | for reference only; they do not bind a product brand (steward survey, Go-to-Market 12) |
 | Marketing methods | A shared method for brand work, and training | Marketing methods & training, Business Support Team (row "Marketing / marketing methods, training"; `bss:catalog/contract/marketing-methods-training-to-marketing-marketing-methods-training`) | no | when the team uses one; not a condition |
-| The team's consensus decision on the draft | That the team agreed the draft, or did not | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | no | before the product brand stands |
+| The team's consensus decision on the draft | That the team agreed the draft, or did not, as recorded in the Team decision record | Consensus decisions & escalation (`pt:capability/consensus-decision-making`; `pt:capability/team-decision-record`) | no | before the product brand stands |
 | A referred press enquiry about the product brand | What a journalist asks about the product brand | Brand & corporate communications (`mgmt:catalog/contract/media-relations`, output "The referred product-brand enquiry"). Open: no context-map row (open question 4) | yes: the journalist's identity and contact details, held in Brand & corporate communications | Open; not in this journey |
 
 ## Outputs

@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/06-quality.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
 ---
 
 # Bundle indexing and competency testing: capability contract
@@ -39,7 +41,7 @@ Promises the team that the bundle's indexes are generated from its entries on ev
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The bundle's indexes | One generated index per folder | Everyone who reads the bundle; Catalog steward (`pt:role/catalog-steward`) | no |
-| The check findings | What each format and ontology check found, or that it passed | Catalog steward; the team, for its release decision (pre-release check, stage 6) | no |
+| The check findings | What each format and ontology check found, or that it passed | Catalog steward; Catalog change control (`pt:capability/catalog-change-control`), which gathers them into the one pre-release report for Release planning and the team's release decision (Product Ontology 11) | no |
 | The domain's competency questions | The approved questions for each domain | Domain modeling & context mapping (Domain modeler) | no |
 | The competency test results | A recorded result for each approved question, and the gaps | Catalog steward; Domain modeler, for the domain's open questions | no |
 

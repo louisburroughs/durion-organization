@@ -7,10 +7,10 @@
 #          ontologies/management/domain-models/context-map.md (section 3, External legal counsel and Disputes &
 #          claims; Business Support Team and Disputes & claims),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stage 6),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13, 14, 15)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# Not covered, because undecided: who decides to settle and the board's part; how much control the insurer takes
-# over the defence; how records for the case are asked for and handed over; how costs and provisions reach the
+# Not covered, because undecided: the delegated limits; the policy's consent terms for an insured claim; how records for the case are asked for and handed over; how costs and provisions reach the
 # books; counsel that does not deliver. See Open questions in capabilities/defence-direction.md.
 Feature: Defence direction
 
@@ -38,3 +38,9 @@ Feature: Defence direction
     When the case reaches a settlement, a judgment or a withdrawal that would end it
     Then the matter is passed to dispute settlement and resolution
     And nothing is agreed with the other party as part of directing the defence
+
+  Scenario: Once counsel is instructed the case rests on counsel's analysis
+    Given outside counsel has been instructed for a claim
+    When the case needs legal analysis
+    Then the analysis is counsel's
+    And Business Support's Legal domain supplies the history and earlier advice

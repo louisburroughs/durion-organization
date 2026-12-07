@@ -75,10 +75,10 @@ operations:
         personal_data: false
         required: always
       - fact: "The yearly inflation adjustment of the published rates"
-        from: "open"
+        from: "mgmt:subdomain/talent-acquisition"
         personal_data: false
         required: conditional
-        note: "When the decision applies the yearly adjustment. Open: the measure, the adjustment point and where the rates are adjusted (contract open question 2)."
+        note: "When the decision applies the yearly adjustment: changed frameworks agreed by Management Team consensus once costed (steward survey Human Resources 11). Open: the measure and the adjustment point."
       - fact: "An advancement or transfer outcome"
         from: "mgmt:subdomain/talent-retention"
         personal_data: true
@@ -99,7 +99,7 @@ operations:
         to: "mgmt:role/reward-and-retention-specialist"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5, 6]
+    guarantees: [1, 2, 3, 5, 6, 7, 8]
     errors:
       - "mgmt.declined.pay-outside-published-rates"
       - "mgmt.not-found.role-not-published"
@@ -120,7 +120,7 @@ operations:
       moment: before_effect
       what_is_approved: "The pay and reward decision for the employee, within the published pay rates, before anything is passed to be paid."
     open: true
-    open_note: "What a decision can decide beyond the published rate of the role held is open (contract open question 1), as is where the yearly adjustment of the rates is decided (open question 2)."
+    open_note: "Each role's one published rate is applied by rule without case approval (steward survey Human Resources 11); the approval kept here follows the graph's candidate mode until the graph changes it. What 'reward' covers besides base pay is open (contract open question 1)."
 
   - id: "mgmt:operation/pay-and-reward-decisions/approve-pay-and-reward-decision"
     purpose: "Approve a proposed pay and reward decision and pass it to Payroll & benefits to be paid."

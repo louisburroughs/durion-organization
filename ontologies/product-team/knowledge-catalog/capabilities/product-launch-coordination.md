@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [pt:capability/product-launch-coordination]
 sources:
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -65,6 +66,13 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 ## Exceptions
 
+Settled by decision (steward survey, Go-to-Market 10):
+
+- **The launch decision** is the team's: it decides go or no-go by consensus, recorded in the Team decision record.
+- **Readiness.** Each area (sales, support, education) confirms its own readiness explicitly.
+- **An area is not ready.** The team decides by consensus to wait or to go without it.
+- **The launch review** is run by this capability, on stage 6 of the journey.
+
 Settled by the graph, the maps or the catalog:
 
 - **The judgement is a person's.** AI tracks the checklists and drafts the review; it does not decide that the launch goes (graph mode reason, candidate).
@@ -106,9 +114,9 @@ This draft was written for the first row; the second was read for triggers only.
 
 ## Open questions
 
-1. **Who makes the launch decision** (go or no-go). The graph calls it "a cross-domain go or no-go judgement needing coordination between people"; the authority table gives the team the marketing approach; no source says whether the Product marketer decides, or the team by consensus. For the steward: it changes the specification's outcome.
-2. **What counts as ready, and what follows when an area is not ready**: whether the launch waits, goes without that area, or returns to the roadmap. For the steward: it changes the specification's outcome.
-3. **The launch review is not on the journey's stage 6.** The graph description says this capability "reviews the launch afterwards", and the journey's outcome says the launch is reviewed, but stage 6 lists only Marketing effectiveness analysis and Improvement outcome review. For the steward: whether this capability belongs on stage 6 changes the journey's stages.
+1. Settled (Go-to-Market 10): the team decides go or no-go by consensus.
+2. Settled in part (Go-to-Market 10): each area confirms explicitly, and the team decides to wait or go without an area. Still open: whether the billing setup is a condition of readiness.
+3. Settled (Go-to-Market 10): this capability runs the review on stage 6. The graph's journey `pt:journey/product-launch` does not yet use it on stage 6.
 4. **No context-map rows** carry what is released and when from Product roadmap & improvement to Marketing; the readiness request and confirmation between Marketing and Customer support or Customer onboarding & education; or the launch review to Product roadmap & improvement. No cross-domain contract is written. Needs agreement from `pt-product-evolution` and `pt-customer-experience`.
 5. **Order of market launch and deployment.** Whether the market launch may happen before the release is deployed is not recorded. Needs agreement from `pt-product-development`.
 6. **Notice of the release to customers** is a gap on `pt:journey/production-release` stage 3 (`pt.undecided.release-notice-to-customers`); whether the market launch carries it is not recorded.

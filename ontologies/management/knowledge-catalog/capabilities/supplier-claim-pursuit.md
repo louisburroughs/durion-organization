@@ -14,6 +14,8 @@ sources:
   - mgmt:catalog/contract/outside-counsel-instruction
   - mgmt:catalog/contract/dispute-settlement-and-resolution
   - bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Claim pursuit
@@ -85,7 +87,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who decides whether a claim is worth pursuing, and how hard (journey gap, stage 3). For the steward: it sets who acts at stage 3 and the outcome of the decision scenario. The graph's mode reason says only "a role holder".
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* within delegated limits a Disputes and claims lead decides to pursue; above a limit the CEO, once Governance lists it; the board for material matters. Still open: the limits and what makes a matter material (journey gap, stage 3). A fraud finding that caused a loss comes straight from Accounting & financial reporting (Risk & Compliance 15); the context-map row is not yet added.
 2. When outside counsel is needed for a pursuit ("where needed", stage 4). For the steward: it decides whether every pursuit goes through Outside counsel instruction.
 3. No context-map row carries a report of a supplier failure, or the vendor relationship and performance record, from Procurement to Disputes & claims; nor a team's report from a Product Team's Purchasing & outside services; nor a fraud finding from Accounting & financial reporting. Needs agreement from `mgmt-shared-operations`, `pt-finance` and `mgmt-finance-investor-relations`.
 4. The Management context-map row from the Business Support Team carries legal advice and case support into Disputes & claims only; nothing carries what the claim needs to Business Support (`bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support`, open question 1). The graph names Contract support as the source of the supplier contract; the row names no subdomain. Needs agreement from `bss-legal`.

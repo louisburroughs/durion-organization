@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 ---
 
 # Provision and liability accounting: capability contract
@@ -90,6 +91,8 @@ Edges to other capabilities of the journey *Financial wind-down of a retired, so
 
 The pair with fixed-asset accounting (same stage) is reported from that contract.
 
+*Proposed after Finance & Investor Relations 10* (the graph is not changed here; see the knock-on notes): Provision and liability accounting `requires` Accounting policy maintenance (`mgmt:capability/accounting-policy-maintenance`), because an entry requires a policy in force (precondition 4). A material policy is in force only once agreed by Management Team consensus and passed to the outside auditor.
+
 ## Links
 
 - Capability entry: [`../capabilities/provision-and-liability-accounting.md`](../capabilities/provision-and-liability-accounting.md)
@@ -100,7 +103,7 @@ The pair with fixed-asset accounting (same stage) is reported from that contract
 
 ## Open questions
 
-1. The policy on provisions and contingent liabilities (entry, open question 1). Precondition 4 cannot be met until it is recorded; guarantee 5 holds meanwhile.
+1. The policy on provisions and contingent liabilities (entry, open question 1). Precondition 4 cannot be met until it is recorded; guarantee 5 holds meanwhile. Confirmed: entries require a policy in force (Finance & Investor Relations 10).
 2. The remaining obligations of a product at a wind-down (entry, open question 2).
 3. The missing rows from Disputes & claims, Compliance, Enterprise risk and the Product Teams (entry, open question 3).
 4. Who approves, and whether a large provision goes further (entry, open question 4).

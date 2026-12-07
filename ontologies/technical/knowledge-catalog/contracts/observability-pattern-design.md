@@ -18,6 +18,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
 ---
 
 # Observability pattern design: capability contract
@@ -30,7 +32,8 @@ Promises Reliability & observability practices, and Reference architecture publi
 | --- | --- | --- | --- | --- |
 | The reference architecture being prepared | The architecture, drawn from a proven pattern and demonstrated, that the pattern is to describe | Reference architectures & patterns, same subdomain (Pattern catalog curation; Architecture demonstration) | no | always |
 | The confirmed demonstration | That the architecture's demonstration honestly shows its value | Reference architectures & patterns (Architecture demonstration) | no | Open: whether it is needed before a pattern is drafted (entry, open question 4) |
-| The fit with observability tooling | The Observability tooling engineer's view of the drafted pattern | Observability tooling engineer (`tech:role/observability-tooling-engineer`; journey stage 3, no graph edge) | no | Open (entry, open question 3) |
+| The fit with observability tooling | The Observability tooling engineer's view of the drafted pattern | Observability tooling engineer (`tech:role/observability-tooling-engineer`; journey stage 3; no graph edge yet) | no | always, before the Reference architect approves (steward survey, Architecture & Standards 11) |
+| That the reference architecture is withdrawn | Which architecture was withdrawn as retired | Reference architectures & patterns, same subdomain (Reference architecture publication) | no | when the architecture is retired (Architecture & Standards 12) |
 | The Reference architect's decision | Approval of the drafted pattern as workable for a team that runs the architecture, or a decline | Reference architect (`tech:role/reference-architect`) | no | always, before a pattern is made available |
 
 ## Outputs
@@ -40,6 +43,7 @@ Promises Reliability & observability practices, and Reference architecture publi
 | A drafted observability pattern, awaiting approval | How a team could observe the architecture once running, drafted with AI | Reference architect | no |
 | An observability pattern | The approved pattern, recorded with the reference architecture it describes | Reliability & observability practices (context-map row "observability patterns"; cross-domain contract, Exposed); Reference architectures & patterns (Reference architecture publication) | no |
 | That no pattern is made available | That the draft was declined or is not approved | Reference architect; recorded in Reference architectures & patterns | no |
+| That a pattern is revised or withdrawn | That the pattern of a retired architecture was revised or withdrawn | Reliability & observability practices (context-map row "observability patterns"; whether the row carries it is open, entry, open question 6) | no |
 
 ## Preconditions
 
@@ -47,6 +51,7 @@ Promises Reliability & observability practices, and Reference architecture publi
 2. A drafted observability pattern exists for it (first and second scenarios, Given).
 3. For a pattern to be made available: the Reference architect has approved it as workable for a team that runs the architecture (first scenario; graph mode reason). Open: what "workable" is checked against (entry, open question 2).
 4. For a pattern to be read as made available: it has been approved (guarantee 1).
+5. For a pattern to be approved: the Observability tooling engineer has been consulted on it ("The Observability tooling engineer is consulted before the Reference architect approves"; steward survey, Architecture & Standards 11).
 
 ## Guarantees
 
@@ -55,7 +60,10 @@ Promises Reliability & observability practices, and Reference architecture publi
 3. Described, not run: the Technical Team installs, operates and monitors nothing in a product ("An observability pattern describes how to observe, and the Technical Team runs nothing"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decisions).
 4. A pattern binds no team; only a standard approved in Standards binds ("An observability pattern binds no team"; Technical domain map, purpose and Decisions from review, "Who approves technical standards?").
 
-Not promised, because nothing recorded supports it: what a pattern contains (entry, open question 1); which data it tells a team to capture (entry, open question 5); that a pattern is revised or withdrawn when its architecture changes or is retired (entry, open question 6).
+5. No pattern is approved before the Observability tooling engineer has been consulted, and the Reference architect is the one who approves (same scenario; Architecture & Standards 11). An approved pattern is what Reference architecture publication requires before publishing (same decision).
+6. When the reference architecture is withdrawn as retired, its pattern is revised or withdrawn, and Reliability & observability practices is told ("The pattern is revised or withdrawn when its reference architecture is retired"; Architecture & Standards 12).
+
+Not promised, because nothing recorded supports it: what a pattern contains (entry, open question 1); which data it tells a team to capture (entry, open question 5); what else starts a revision, and who decides between revising and withdrawing (entry, open question 6).
 
 ## Error behaviour
 
@@ -71,7 +79,7 @@ Not promised, because nothing recorded supports it: what a pattern contains (ent
 | The capability is asked to install, operate or monitor in a product | `tech.declined.observability-is-provided-not-run` (existing) | Nothing is done in the product (guarantee 3) | The Product Team's SRE does it |
 | The capability is asked to require a team to use a pattern, or to treat one as binding | `tech.declined.observability-pattern-is-not-a-requirement` | No team is required to use it (guarantee 4) | A requirement on every team comes only from a standard approved in Standards, proposed through Technical standards |
 | It is needed what a pattern must contain | `tech.undecided.observability-pattern-content-not-defined` | Nothing is treated as complete by assumption | Stops and raises the open question (entry, open question 1) |
-| A pattern is to be approved and it is needed what "workable" is checked against, or whether the Observability tooling engineer's view is needed first | `tech.undecided.observability-pattern-workability-criteria` | The draft stays a draft | Stops and raises the open question (entry, open questions 2 and 3) |
+| A pattern is to be approved and it is needed what "workable" is checked against | `tech.undecided.observability-pattern-workability-criteria` | The draft stays a draft | Stops and raises the open question (entry, open question 2). The Observability tooling engineer's part is decided (precondition 5); no code yet names a pattern put for approval before that consultation (see the notes) |
 | It is needed which personal data a pattern may tell a team to capture, or which security and privacy policy applies | `tech.undecided.telemetry-personal-data-handling` (existing) | Nothing is assumed about the data | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
@@ -89,7 +97,8 @@ Edges to other capabilities of `tech:journey/reference-architecture-lifecycle`. 
 | --- | --- | --- | --- |
 | Architecture demonstration (`tech:capability/architecture-demonstration`) | precedes | Observability pattern design | Order only: stage 2 before stage 3. Not `requires`: whether a confirmed demonstration is needed first is open (entry, open question 4) |
 | Observability pattern adoption (`tech:capability/observability-pattern-adoption`) | requires | Observability pattern design | Its precondition 1 holds only because this capability made a pattern available ("made true by `tech:capability/observability-pattern-design`"); same stage (3) |
-| Reference architecture publication (`tech:capability/reference-architecture-publication`) | requires | Observability pattern design | Its precondition 2: a reference architecture is published with its observability pattern (journey outcome; context-map row "Architectures include how to observe them"). Reported in that contract too |
+| Reference architecture publication (`tech:capability/reference-architecture-publication`) | requires | Observability pattern design | Its precondition 2: a reference architecture is published with its observability pattern (decided, steward survey, Architecture & Standards 11). Reported in that contract too |
+| Reference architecture publication | triggers | Observability pattern design | A withdrawal of a retired architecture starts the revision or withdrawal of its pattern (guarantee 6; Architecture & Standards 12). Reported in that contract too |
 
 No edge to Sandbox provisioning, Portability pattern capture, Pattern catalog curation, Architecture and framework selection or the Recommendation and adoption register: no source shows them giving this capability anything directly or taking anything from it.
 
@@ -105,7 +114,7 @@ No edge to Sandbox provisioning, Portability pattern capture, Pattern catalog cu
 
 1. What a pattern contains (entry, open question 1).
 2. What "workable" is checked against (entry, open question 2): precondition 3.
-3. The Observability tooling engineer's part before approval (entry, open question 3; for the steward).
+3. Decided: the Observability tooling engineer is consulted and the Reference architect approves (Architecture & Standards 11; precondition 5, guarantee 5). The graph has no edge from the role yet.
 4. Whether a confirmed demonstration is needed first (entry, open question 4): the second input.
 5. Personal data in telemetry, and which policy applies (entry, open question 5). No law is stated: what US law (federal and the states involved, not listed) and Canadian law allow product telemetry to capture has no source in the RAG.
-6. Revision of a pattern, and what happens to it when its architecture is retired (entry, open question 6).
+6. At retirement the pattern is revised or withdrawn (Architecture & Standards 12; guarantee 6). Open: what else starts a revision, who decides between revising and withdrawing, and whether the row "observability patterns" carries the notice (entry, open question 6).

@@ -19,6 +19,8 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/context-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
 ---
 
 # Budget-to-actuals tracking: capability contract
@@ -30,6 +32,7 @@ Promises the Business Support Team that the spend reported back to it is compare
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The spend report | The team's expense and company-card spend for the period covered, set against its budget (context-map row: "Expense and company-card spend reported against the team's budget") | Payables, Management Team (`mgmt:capability/team-spend-reporting`) | Open; flagged yes until decided: whether the report shows which person claimed or spent (Team spend reporting contract, open question 5). The record stays in Payables and in the books | always |
+| The team's other actuals from the books | All the team's actuals from the books beyond expense and card spend: payroll cost and supplier spend (steward survey, Team Management 11) | Accounting & financial reporting, Management Team (graph, "source of the team's actuals"). No context-map row yet (open question 3) | Open: payroll cost may show a person's pay if not aggregated; flagged yes until decided | always, once a route exists |
 | The team's operating budget | The budget the spend is compared with | Team budget & profit-share allocation (`bss:capability/operating-budget-management`); Business Support budget steward | no | always |
 | The period compared | Open (entry, open question 2) | Open | no | always |
 | What counts as a divergence | Open: no threshold, tolerance or measure is recorded (entry, open question 1) | Open | no | when a divergence is to be passed on |
@@ -55,13 +58,14 @@ Both outputs stay inside Team Management, where subdomains may share a model. No
 2. The spend compared is the spend the Management Team reported; the comparison adds and alters no spend (same scenario; Team spend reporting contract, guarantee 2).
 3. The comparison approves and refuses no spending of the team ("The comparison decides nothing for the team"; `mgmt:catalog/policy/spend-reported-back-to-each-team`).
 4. The comparison changes neither the operating budget nor the team's work plan ("The comparison decides nothing for the team").
-5. A divergence is passed on for the adjustment of the team's plans, and the team's current work plan stands until a revision is approved ("A divergence is passed on for the adjustment of the team's plans"; Team work planning contract, guarantee 2).
-6. After a divergence the operating budget changes only by the team's consensus ("A change to the budget after a divergence is the team's decision"; Operating budget management contract, guarantee 4).
+5. A divergence is passed on to Project management, where the work plan is adjusted under the team's usual planning agreement, and the team's current work plan stands until the team agrees a revision ("A divergence is passed on for the adjustment of the team's plans"; Team work planning contract, guarantee 2; steward survey, Team Management 10).
+6. After a divergence the operating budget changes only by the team's consensus, in Team budget & profit-share allocation ("A change to the budget after a divergence is the team's decision"; Operating budget management contract, guarantees 4 and 8; steward survey, Team Management 10).
 7. It promises nothing about when a divergence becomes a matter for the Management Team: no Durion rule says so (entry, Rules; no scenario).
+8. The actuals compared are all the team's actuals from the books (payroll cost, supplier, expense and card spend), and the profit share is not among them: it stays outside the operating budget, in its own allocation ("The actuals compared are all the team's actuals from the books"; steward survey, Team Management 11; only the expense and card spend have a route today, open question 3).
 
 ## Error behaviour
 
-All codes are new with this contract, except where marked (exists). No scenario covers them; the handling is *Proposed:* shape only, and the `undecided` ones stop and raise the open question.
+All codes are new with this contract, except where marked (exists). `bss.undecided.own-plan-adjustment-after-divergence` is no longer used: which plans are adjusted and who agrees is settled (steward survey, Team Management 10). No scenario covers them; the handling is *Proposed:* shape only, and the `undecided` ones stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -71,7 +75,6 @@ All codes are new with this contract, except where marked (exists). No scenario 
 | The comparison is asked to change the budget or the work plan, or to approve or refuse spending | `bss.declined.own-tracking-changes-no-budget-or-plan` | The budget and the work plan stay as they were (guarantees 3 and 4) | Take a budget change to Operating budget management and the team's consensus; take a plan revision to Team work planning |
 | A divergence is to be passed on and no rule says what counts as one | `bss.undecided.own-spend-divergence-not-defined` | The comparison stands; nothing is passed on as a divergence on the caller's assumption | Stops and raises the open question (entry, open question 1) |
 | The period to compare is not defined, or the report and the budget cover different periods | `bss.undecided.own-tracking-period-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
-| It matters which plans are adjusted after a divergence, or who agrees the adjustment | `bss.undecided.own-plan-adjustment-after-divergence` | The budget and the work plan stay as they were | Stops and raises the open question (entry, open question 5) |
 | The comparison is asked for another team's spend | `bss.undecided.own-tracking-of-another-teams-spend` | Only the Business Support Team's own spend is compared | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
@@ -88,9 +91,9 @@ Edges to capabilities of `bss:journey/operating-budget-cycle`.
 | --- | --- | --- | --- |
 | Budget-to-actuals tracking | requires | Team spend reporting (`mgmt:capability/team-spend-reporting`) | Precondition 2: the spend compared is the spend that capability reported (its guarantees 1 and 3; context-map row) |
 | Budget-to-actuals tracking | requires | Operating budget management (`bss:capability/operating-budget-management`) | Precondition 1: the budget the spend is compared with is set there (journey stages 1 and 2 before stage 4) |
-| Budget-to-actuals tracking | triggers | Team work planning (`bss:capability/team-work-planning`) | Stage 5, "Adjustment of plans where spending diverges": a divergence is the occasion for a revision of the plan (guarantee 5). That contract's inputs do not yet name a divergence from the budget |
+| Budget-to-actuals tracking | triggers | Team work planning (`bss:capability/team-work-planning`) | Stage 5, "Adjustment of plans where spending diverges": a divergence is the occasion for a revision of the plan (guarantee 5). That contract now names a spending divergence among its inputs (steward survey, Team Management 10) |
 
-Not reported: an edge to Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`), in the same stage 4. The spend report already rests on the books (Team spend reporting contract, precondition 2), and no context-map row brings the books to this subdomain (open question 3). Nor an edge to Consensus decision-making: the budget's agreement is a precondition of the budget, carried by Operating budget management.
+Not yet reported: an edge to Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`), in the same stage 4. All actuals now come from the books (steward survey, Team Management 11), so a `requires` edge is implied, but no context-map row brings the books to this subdomain (open question 3). Nor an edge to Consensus decision-making: the budget's agreement is a precondition of the budget, carried by Operating budget management.
 
 ## Links
 
@@ -104,9 +107,9 @@ Not reported: an edge to Team and consolidated bookkeeping (`mgmt:capability/tea
 
 1. What counts as a divergence (inputs; precondition 3; guarantee 5).
 2. The period compared, and whether the budget must be the agreed one for that period (precondition 1).
-3. Whether anything beyond the spend report is compared. The graph names Accounting & financial reporting as "source of the team's actuals"; no context-map row carries the team's books to this subdomain.
-4. How the team's agreed budget reaches the Management Team for the spend report (Team spend reporting contract, open question 2). No output here carries it, because no context-map row does.
-5. Which plans are adjusted after a divergence and who agrees (entry, open question 5). The Team work planning contract names no divergence from the budget among its inputs.
+3. Partly settled: all actuals from the books are compared, payroll cost, supplier, expense and card spend (steward survey, Team Management 11, 7 December 2026). Still open: no context-map row carries the books beyond expense and card spend to this subdomain, and whether payroll cost reaches the team aggregated or per person.
+4. Partly settled: the agreed budget goes to the books as a fact the team owns (steward survey, Team Management 11; Operating budget management contract, guarantee 9). How it gets there is open: no context-map row carries it.
+5. Settled; no longer open: the work plan is adjusted in Project management under the team's usual planning agreement, and the budget itself changes only by the team's consensus (steward survey, Team Management 10).
 6. Whether the comparison shows which person claimed or spent (personal-data cells).
 7. Whether Financial Advisory uses this capability for other teams' spend (`bss:journey/spend-variance-advice`, stage 1).
 8. Guarantee 7 has no scenario. The error rows have none either.

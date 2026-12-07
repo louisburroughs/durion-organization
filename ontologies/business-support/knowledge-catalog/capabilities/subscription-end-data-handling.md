@@ -15,6 +15,7 @@ sources:
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
   - pt:catalog/contract/product-retirement-execution
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 15)
 ---
 
 # Subscription-end data handling
@@ -59,13 +60,15 @@ Settled by a recorded decision, a context map or a catalog rule:
 - No data rule is supplied until the Records manager has approved it (graph mode reason, candidate).
 - Customer data a legal hold covers is not deleted while the hold applies, and customer data is kept for the period the retention schedule sets: both reach "customer data inside a product", and whoever holds the data carries the rule out ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)).
 - The privacy requirements for returning and deleting personal data come from Privacy & data protection and are not restated or changed here ([policy](../policies/privacy-requirements-published-once-for-every-team.md); graph edge).
+- **The off-boarding process and the data rules are drafted in parallel; only the process's data steps wait for approved rules** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 15). Drafting the rules does not hold up the rest of the process, and no data step runs on an unapproved rule.
+- **The rules and the privacy check reach Automation & agent tooling inside the process Contract support supplies** (Data Management & Security 15; needs agreement from `bss-legal` and `tech-ai-agent-engineering`). Records management & retention does not send the rules to the Technical Team separately.
 
 Not settled; each is an open question:
 
 - What the data rules contain. None is written, no retention period is published and no privacy requirement is published.
 - What happens where the customer contract's data-return and deletion terms and a data rule differ.
 - What applies to customer data when a product is succeeded or transferred to another team.
-- How the rules reach Product succession & continuity, Contract support and Automation & agent tooling: no context-map row carries them there.
+- How the rules reach Product succession & continuity and Contract support: no context-map row carries them there.
 - What evidence is kept, by whom, and whether it is checked.
 - What the law requires on the return and deletion of customer data: no source is in the RAG.
 
@@ -95,7 +98,7 @@ Not settled; each is an open question:
 2. **Succession and transfer.** The description covers the end of a subscription and the retirement of a product. The journey also covers a product succeeded or transferred to another team. Whether any customer data is returned, kept or deleted then, and under which rules, is not recorded.
 3. **The data rules do not exist.** No rule, no retention period for customer data and no privacy requirement for return or deletion is written. Whether the rules are written once for every product or per product (the graph mode reason says "per product") is not decided.
 4. **Contract terms against data rules.** The graph names Contract support as "source of the data-return and deletion terms the customer contract carries". Which prevails where a signed contract and a data rule differ is not recorded. Needs agreement from `bss-legal`.
-5. **Hand-overs with no context-map row.** The only row carries the data rules to Customer success & accounts. None carries them to Product succession & continuity (which the graph names for a retirement), to Contract support (whose process they feed), to Automation & agent tooling (whose tools apply them) or to Product portfolio management. None carries the list of customer data in scope in, or evidence back. Needs agreement from `pt-product-evolution`, `bss-legal`, `tech-ai-agent-engineering`.
+5. **Hand-overs with no context-map row.** The only row carries the data rules to Customer success & accounts. None carries them to Product succession & continuity (which the graph names for a retirement), to Contract support (whose process they feed; decided, Data Management & Security 15, that they reach Automation & agent tooling inside that process, so the row needed is to Contract support) or to Product portfolio management. None carries the list of customer data in scope in, or evidence back. Needs agreement from `pt-product-evolution`, `bss-legal`, `tech-ai-agent-engineering`.
 6. **Evidence.** What evidence of return, keeping and deletion is, who keeps it and for how long, and whether Records management & retention checks it, are not recorded (see also Records disposal, open question on evidence from a holder).
 7. **"Kept as a company record."** Which customer data becomes a company record, and where it is held once the product that held it is switched off, is not recorded. "Company record" is used in the domain map and defined nowhere.
 8. **What the law requires.** Which US federal and state laws (the states are not listed) and, later, Canadian federal or provincial laws govern the return and deletion of a customer's data, including personal data, at the end of a service is not in the RAG. No legal rule is stated here.

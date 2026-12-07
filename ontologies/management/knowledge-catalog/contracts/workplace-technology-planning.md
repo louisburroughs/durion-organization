@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
 ---
 
 # Workplace technology planning: capability contract
@@ -31,8 +33,10 @@ Promises that, once the workplace technology plan calls for a new or replacement
 | The state of the current systems | What exists and what state it is in, from the asset register | Workplace technology administrator (graph contribution, a candidate) | no | when a system is replaced |
 | Recurring problems and needs | What support requests show, by kind and never by person | Workplace support agent (graph contribution, a candidate) | no | when there are any |
 | Market and cost input | What the market offers and at what cost, by kind | Corporate buyer (graph contribution, a candidate) | no | Open |
-| The security policies | Published policies | Security policy & risk (Business Support Team). Open: no context-map row carries them to the Management Team | no | always |
+| The security policies | Published policies | Security policy & risk (Business Support Team), by their own context-map row (Shared Operations 12; the row is not yet in the maps) | no | always |
 | The approval or the decline of the drafted requirements | A role holder's decision | Workplace technology planner | no | always, before requirements stand (graph mode, a candidate) |
+| The owning function's acceptance | That the function that owns the system accepts the requirements (Shared Operations 12) | The owning function (as for its needs). Open: no context-map row carries it | no | always, before sourcing |
+| The security and data check | The result of checking the requirements against Business Support's security policies and the data the system will hold; the result only (Shared Operations 12 and other 17) | Open: where the check is made is not recorded | no | always, before sourcing |
 
 ## Outputs
 
@@ -50,6 +54,7 @@ No input or output is a fact about a person. Needs drawn from support requests a
 2. The function that owns the system has stated what it needs from it (journey map, stage 1; same scenario). Open: which function owns a system other than the HR/payroll system, the finance system and the billing service.
 3. Business Support's security policies are published (`mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`; same scenario). Open: their content is not in the repository.
 4. The Workplace technology planner has approved the drafted requirements ("Requirements do not stand before they are approved"; graph mode, a candidate). Needed for guarantee 1 only.
+5. For the requirements to pass to sourcing: the owning function has accepted them and the security and data check has been made (Shared Operations 12; "Requirements pass to sourcing only once the owning function accepts them, after a security and data check").
 
 ## Guarantees
 
@@ -58,6 +63,9 @@ No input or output is a fact about a person. Needs drawn from support requests a
 3. No system requirements stand before the Workplace technology planner has approved them, and declined requirements do not stand ("Requirements do not stand before they are approved").
 4. What the requirements call for is sourced and bought in Procurement; nothing is sourced or bought here ("What the requirements call for is bought through Procurement").
 5. It decides nothing about the configuration or the data of the HR/payroll system, the finance system or the billing service; such a need is recorded and left to the subdomain that owns them ("Requirements leave a system's configuration and data to its owner").
+6. No requirements pass to sourcing before the owning function has accepted them and the security and data check has been made; the check records its result only (precondition 5; Shared Operations 12 and other 17).
+7. When the plan changes, or no longer calls for the system, sourcing for it stops (Shared Operations 12, option A; "A plan change stops sourcing").
+8. Workplace technology & support runs the platform; the owning function confirms access and keeps or disposes of its own records, and nothing here decides them (Shared Operations 12).
 
 ## Error behaviour
 
@@ -74,7 +82,9 @@ No input or output is a fact about a person. Needs drawn from support requests a
 | It is asked to decide the configuration or the data of the HR/payroll system, the finance system or the billing service | `mgmt.not-permitted.system-configuration-or-data-change` (existing) | Nothing is decided here (guarantee 5) | Asks the subdomain that owns the system's configuration and data |
 | The needs conflict with each other or with the security policies | `mgmt.undecided.system-needs-in-conflict` | Open | Stops and raises the open question (entry, Exceptions) |
 | The requirements do not fit the funding the plan was agreed with | `mgmt.undecided.system-requirements-beyond-plan-funding` | Open | Stops and raises the open question (entry, open question 7) |
-| The plan changes, or no longer calls for the system, after the requirements are stated | `mgmt.undecided.plan-changed-after-system-requirements` | Open | Stops and raises the open question (entry, Exceptions) |
+| The requirements are to pass to sourcing and the owning function has not accepted them | mgmt.not-ready.owning-function-acceptance-not-given (new, to be defined in errors.md) | Nothing passes to sourcing (guarantee 6) | Puts the requirements to the owning function |
+| The requirements are to pass to sourcing and the security and data check has not been made | mgmt.not-ready.security-and-data-check-not-made (new, to be defined in errors.md) | Nothing passes to sourcing (guarantee 6) | Has the check made |
+| The plan changes, or no longer calls for the system, after the requirements are stated | mgmt.withdrawn.plan-changed-sourcing-stopped (new, to be defined in errors.md) | Sourcing for the system stops (guarantee 7) | Restates the requirements against the changed plan, if it still calls for the system |
 
 ## Rules enforced
 
@@ -89,7 +99,7 @@ Edges to other capabilities of the journey *Introducing, running and retiring an
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Workplace technology planning (`mgmt:capability/workplace-technology-planning`) | precedes | Vendor sourcing and selection (`mgmt:capability/vendor-sourcing-and-selection`) | Order of the journey: requirements at stage 1, sourcing and contracting at stage 2. The sourcing contract's precondition 1 is "a need for a purchase has been stated", and the glossary lets the workplace technology plan state one; whether approved system requirements are a condition of sourcing is not recorded, so no `requires` is reported |
+| Workplace technology planning (`mgmt:capability/workplace-technology-planning`) | precedes | Vendor sourcing and selection (`mgmt:capability/vendor-sourcing-and-selection`) | Order of the journey: requirements at stage 1, sourcing and contracting at stage 2. The sourcing contract's precondition 1 is "a need for a purchase has been stated", and the glossary lets the workplace technology plan state one; Shared Operations 12 makes the owning function's accepted requirements a condition of sourcing, so *Proposed:* Vendor sourcing and selection `requires` Workplace technology planning in place of this edge (reported in the knock-on notes; the graph is not changed here) |
 | Workplace technology planning | parallel_with | HR/payroll system configuration (`mgmt:capability/hr-payroll-system-configuration`) | Same stage, "Requirements with the owning function"; the owning function states its needs while the requirements are gathered |
 | Workplace technology planning | parallel_with | Finance system configuration (`mgmt:capability/finance-system-configuration`) | Same stage, for the same reason |
 
@@ -103,10 +113,10 @@ Edges to other capabilities of the journey *Introducing, running and retiring an
 
 ## Open questions
 
-1. What the stage produces, who approves it, and whether the owning function must accept it (entry, open question 1). It decides precondition 4 and guarantee 3.
+1. What the stage produces and who approves it (entry, open question 1). Decided that the owning function must accept it (Shared Operations 12); whether the Workplace technology planner's approval remains beside that acceptance is open, and decides precondition 4 and guarantee 3.
 2. How the owning function's needs reach Workplace technology & support (entry, open question 2).
 3. Which function owns any other internal system, and whether the billing service is in this journey (entry, open questions 3 and 4).
-4. Whether a security and data check belongs to this stage (entry, open question 5).
-5. Whether the plan must be agreed first, and what follows when requirements do not fit its funding or the plan changes (entry, open questions 6 and 7).
-6. Whether approved system requirements are a condition of sourcing; it decides whether the first edge above is `requires`.
+4. Decided (Shared Operations 12): a security and data check is made before sourcing. Where it is made (Workplace technology & support, or Business Support's Data Management & Security) is not recorded.
+5. Whether the plan must be agreed first, and what follows when requirements do not fit its funding (entry, open questions 6 and 7). A plan change stops sourcing (Shared Operations 12).
+6. Decided (Shared Operations 12): accepted requirements are a condition of sourcing, so the first edge above should become `requires` (reported in the knock-on notes).
 7. Whether the same contract holds for the capability's other uses (entry, open question 10).

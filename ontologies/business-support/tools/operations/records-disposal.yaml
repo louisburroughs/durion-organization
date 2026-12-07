@@ -49,12 +49,13 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [2, 3, 4, 7]
+    guarantees: [2, 3, 4, 7, 8, 9]
     errors:
       - "bss.not-found.no-retention-period-published"
       - "bss.not-ready.retention-period-not-passed"
       - "bss.declined.records-under-legal-hold"
       - "bss.not-ready.disposal-method-not-approved"
+      - "bss.not-ready.records-on-equipment-not-preserved"
       - "bss.not-found.record-holder-not-identified"
       - "bss.undecided.kept-records-of-a-retired-system"
       - "bss.undecided.records-disposal-handover-message"
@@ -66,7 +67,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No period and no method is written (contract open question 4); the Workplace technology administrator is listed although no context-map row carries this to the Management Team (open question 1)."
+    open_note: "Decided (Data Management & Security 14): every holder calls it again when a disposal takes effect, and equipment is wiped only once its records are preserved. No period and no method is written (contract open question 4); the Workplace technology administrator is listed although no context-map row carries this to the Management Team (open question 1)."
 
   - id: "bss:operation/records-disposal/approve-disposal-method"
     purpose: "Approve how records of a kind are to be disposed of, so that the method may be used."
@@ -143,7 +144,7 @@ operations:
         to: "bss:subdomain/records-management-retention"
         personal_data: false
     preconditions: [1, 2, 3, 4, 5]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 8]
     errors:
       - "bss.not-found.no-retention-period-published"
       - "bss.not-ready.retention-period-not-passed"

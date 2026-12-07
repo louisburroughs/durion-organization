@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/external-coach-engagement
 graph_nodes: [bss:capability/external-coach-engagement]
-sources: [bss:catalog/capability/external-coach-engagement, bss:catalog/specification/external-coach-engagement, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/contract/team-coaching, bss:catalog/contract/team-capacity-planning, bss:catalog/contract/consensus-decision-making, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+sources: [bss:catalog/capability/external-coach-engagement, bss:catalog/specification/external-coach-engagement, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/contract/team-coaching, bss:catalog/contract/team-capacity-planning, bss:catalog/contract/consensus-decision-making, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)]
 ---
 
 # External coach engagement: capability contract
@@ -19,7 +19,7 @@ Promises whoever has a coaching need that in-house coaching cannot meet that the
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The coaching need | What coaching is needed and why in-house coaching cannot meet it | Team & individual coaching, `bss:role/self-management-coach` (candidate). In the shortfall journey also the team's choice of remedy: Consensus decisions & escalation and Project management (Business Support Team), `bss:role/bss-work-coordinator`; what the choice hands over is open (open question 8) | Open: yes where it names the team or colleague to be coached; what of it may leave the engagement is open (open question 3) | always |
-| That a provider is under contract | That an outside coaching provider has been bought and its contract signed | Open: the buyer is not decided (open question 2). The contract is drafted in Contract support and signed under signature authority | no | always |
+| That a provider is under contract | That an outside coaching provider has been bought and its contract signed | For the Business Support Team's own coaching or TMLU facilitation, the team buys the outside coach within its limits (steward survey, Coaching & Advice 6); otherwise the buyer is not decided (open question 2). The contract is drafted in Contract support and signed under signature authority | no | always |
 | The provider's terms | The provider's own terms, methods and wording | External party: Training & coaching providers (context map, section 3) | no | always |
 | What the provider hands back | That outside coaching was given; anything more is open (open question 3) | External party: Training & coaching providers | Open | when the provider has coached |
 
@@ -57,7 +57,7 @@ The purchase, the contract and its signature are **not** outputs of this capabil
 | The engagement is asked to sign, or to stand for, the contract with the provider | `bss.not-permitted.signing-outside-signature-authority` (exists) | Nothing is signed | The contract goes to signature under delegated authority or to the Management Team |
 | An outside mediator is asked for | `bss.declined.outside-mediator-not-arranged` | No mediator is arranged | The team buys one itself within its limits, or asks for conflict coaching |
 | The provider does not deliver the coaching | `bss.provider-unavailable.outside-coaching-provider-not-delivered` | The need stays unmet; what follows is Open | Open: no source says (open question 9) |
-| It must be known who buys the outside coaching or whose budget pays | `bss.undecided.outside-coaching-buyer-and-budget` | Nothing is bought on the strength of this capability | Raises the open question (open question 2) |
+| It must be known who buys the outside coaching or whose budget pays, other than for the Business Support Team's own case (which the team buys within its limits; steward survey, Coaching & Advice 6) | `bss.undecided.outside-coaching-buyer-and-budget` | Nothing is bought on the strength of this capability | Raises the open question (open question 2) |
 | The fee or the contract must be tested against the outside-buying or signature limit | `bss.undecided.delegated-limit-values` (exists) | As that code states | Raises the open question |
 | Something of the need, or of what was said in coaching, is to be told to the provider, or the provider is to report back more than that coaching was given | `bss.undecided.outside-coaching-confidentiality-terms` | Nothing said in coaching is passed to or from the provider | Raises the open question (open question 3) |
 | Somebody outside the coaching asks what was said | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said is passed on | On escalation, asks for the steps already taken |
@@ -96,7 +96,7 @@ No edge to the capabilities of stages 1, 2 or 5 is reported: only the order of t
 ## Open questions
 
 1. Whether the capability covers a shortfall of coaching capacity or only a lack of expertise (entry, open question 1).
-2. Who buys and whose budget pays (entry, open question 2).
+2. Who buys and whose budget pays (entry, open question 2). Settled for the Business Support Team's own coaching and TMLU facilitation: the team buys within its limits (steward survey, Coaching & Advice 6).
 3. The confidentiality terms with the provider, what it may be told and what it may report back (entry, open question 3).
 4. Whether published service levels hold under an outside coach and whether teams are told (entry, open question 4).
 5. Whose agreement an outside coach needs and who chooses the provider (entry, open question 5).

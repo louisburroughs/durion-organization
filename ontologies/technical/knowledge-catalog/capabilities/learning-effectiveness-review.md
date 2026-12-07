@@ -18,6 +18,7 @@ sources:
   - mgmt:catalog/invariant/only-management-ends-employment
   - mgmt:catalog/policy/published-roles-and-base-pay
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 ---
 
 # Learning effectiveness review
@@ -35,14 +36,14 @@ Mentoring & skill growth subdomain, Talent Development domain, Technical Team. (
 Candidates from the graph; none is agreed.
 
 - Accountable: Capability assessor (`tech:role/capability-assessor`).
-- Contributing: Mentor (`tech:role/mentor`; "Evidence of skill growth from mentoring and experiments"); Talent pathway steward (`tech:role/talent-pathway-steward`; "Adjustment of mentoring approach and mentor matching").
+- Contributing: Mentor (`tech:role/mentor`; "Evidence of skill growth from mentoring and experiments"); Talent pathway steward (`tech:role/talent-pathway-steward`; "Adjustment of mentoring approach and mentor matching"). Decided that the Talent pathway steward does not approve an adjustment: the Mentor and the member agree it (Talent Development 8).
 - The member whose progress is checked takes part, but no role for the person in development is in any graph.
 
 ## How it is done
 
 Candidate. Mode: AI-assisted, with AI-led and human-approved as a secondary mode. Provider: in-house. Reason given in the graph: AI can compare progress against plans, but deciding why growth stalled and what to change needs confidential conversations with people.
 
-*Proposed:* the result for a member is a **progress finding**, the Capability assessor's judgement of whether the member is showing the growth set out in the plan; where the member is not, an **adjustment** to the learning approach (the mentoring approach, the choice of experiments, the pairing, training, or a revision of the plan) is proposed. Approval of an adjustment is read from the secondary mode.
+*Proposed:* the result for a member is a **progress finding**, the Capability assessor's judgement of whether the member is showing the growth set out in the plan; where the member is not, an **adjustment** to the learning approach (the mentoring approach, the choice of experiments, the pairing, training, or a revision of the plan) is proposed. The Mentor and the member agree an adjustment; a plan revision is agreed in Development planning (Talent Development 8).
 
 ## Starts when
 
@@ -51,14 +52,17 @@ Candidate. Mode: AI-assisted, with AI-led and human-approved as a secondary mode
 
 ## Ends when
 
-A progress finding is recorded for the member; where growth falls short, an adjustment has been approved or declined, and a revision of the plan, if needed, passes to Development planning (journey stage 5, "Revision of the development plan"; journey outcome "or the plan has been revised"). Where growth is shown, the evidence can feed a readiness review (journey outcome).
+A progress finding is recorded for the member; where growth falls short, an adjustment has been agreed or refused by the Mentor and the member, and a revision of the plan, if needed, passes to Development planning (journey stage 5, "Revision of the development plan"; journey outcome "or the plan has been revised"). Where growth is shown, the evidence can feed a readiness review (journey outcome).
 
 ## Exceptions
 
-Settled by the graph's candidate modes (no recorded decision settles them):
+Settled by the graph's candidate modes:
 
 - A comparison an AI agent prepares is not a progress finding until the Capability assessor has judged it.
-- An adjustment does not take effect until it is approved (secondary mode). Who approves is open (Open questions, 1).
+
+Settled by a recorded decision (Technical steward survey, 7 December 2026):
+
+- An adjustment does not take effect until the Mentor and the member have agreed it; no other role approves it, and a revision of the plan is agreed in Development planning (Talent Development 8).
 
 Settled by the catalog:
 
@@ -78,7 +82,7 @@ Not settled; each is an open question:
 - [Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md) and [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management Team, draft).
 - [Retention schedule and legal holds reach everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): progress findings are records Durion holds.
 - The safeguard "so the Technical Team is neither a second-class team nor a permanent holding area" (Technical domain map, Talent Development) has no catalog entry and no measure.
-- No rule on reviewing learning is stated in a domain map, a "Decisions from review" row or the operating model, so no policy or invariant was written.
+- Who agrees an adjustment is a recorded decision (Technical steward survey, Talent Development 8). No other rule on reviewing learning is stated, and no policy or invariant was written.
 
 ## Used by
 
@@ -104,7 +108,7 @@ A member's progress finding, the evidence it rests on, the reasons growth stalle
 
 ## Open questions
 
-1. Who approves an adjustment: the Talent pathway steward (whose graph contribution is "Adjustment of mentoring approach and mentor matching"), the Capability assessor (accountable), or, for a plan revision, only Development planning's own agreement. The tool design names the Talent pathway steward.
+1. *Closed (Talent Development 8):* the Mentor and the member agree an adjustment, and a plan revision is agreed in Development planning; the tool design now names the Mentor.
 2. What counts as showing the growth set out in a plan, and against what pace. No measure is recorded; the plan's content is itself open (`tech:catalog/capability/development-planning`, open question 4).
 3. When a check is due, and who may ask for one.
 4. Whether the periodic Capability assessment and this review are one check or two in stage 4, and which feeds which. The assessment contract takes a Mentor's observations for a periodic assessment and leaves when one is due open.

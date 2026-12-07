@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/external-coach-engagement]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/policy/procurement-advice-is-advisory]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)]
 ---
 
 # External coach engagement
@@ -77,7 +77,7 @@ This entry, its specification and its contract were written for the first of the
 ## Open questions
 
 1. Whether this capability covers a shortfall of coaching capacity, or only a need for expertise in-house coaching lacks. `bss:journey/capacity-shortfall-response` uses it for the first; the graph's reason gives the second.
-2. Who buys the outside coaching and whose budget pays: the Business Support Team from its own operating budget, the team coached, or the corporation through the Management Team's purchasing. Not decided (journey map gap). In a capacity shortfall the service is Business Support's own, and services are not charged to teams (domain map, Service Management).
+2. Who buys the outside coaching and whose budget pays: the Business Support Team from its own operating budget, the team coached, or the corporation through the Management Team's purchasing. Not decided in general (journey map gap). Decided for the Business Support Team's own coaching and TMLU facilitation: the team buys the outside coach within its limits (steward survey, Coaching & Advice 6). In a capacity shortfall the service is Business Support's own, and services are not charged to teams (domain map, Service Management).
 3. What confidentiality terms bind the provider, what of the need may be told to it, and what it may report back. Not defined. No law on the point is in the RAG (US federal and the states involved, which are not listed; Canada).
 4. Whether the service levels published for coaching hold when an outside coach gives it, and whether the teams are told that the coach is from outside. Not recorded; the shortfall journey's stage 2 has a gap on notice to teams.
 5. Whether the team or colleague to be coached must agree to an outside coach, and who chooses among providers.

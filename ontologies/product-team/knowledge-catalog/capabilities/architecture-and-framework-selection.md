@@ -13,6 +13,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - pt:catalog/invariant/consensus-not-voting
   - tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
 ---
 
 # Architecture and framework selection
@@ -121,10 +122,10 @@ Other teams' journeys (from their graphs; not examined for this draft):
 
 ## Open questions
 
-1. **Is the choice of hosting and providers an architecture choice?** Stage 1 of this journey, "Choice of hosting and providers", uses this capability with the team's purchasing capabilities. Whether the hosting choice is made and recorded here, or is only a purchase, is not recorded. For the steward: it decides whether this capability belongs in stage 1.
+1. **Is the choice of hosting and providers an architecture choice?** Stage 1 of this journey, "Choice of hosting and providers", uses this capability with the team's purchasing capabilities. Whether the hosting choice is made and recorded here, or is only a purchase, is not recorded. Settled on 7 December 2026 (Product Development 16): it is an architecture choice made here, then bought through Purchasing & outside services, so the capability belongs in stage 1.
 2. **The accountable role is not on stage 1.** The stage names the Delivery engineer and the Team purchasing coordinator; the Product engineer owns the capability.
 3. **No approved standard is written.** Without one, what a choice must stay within cannot be checked (Management Team, Standards; needs agreement from `mgmt-shared-operations`).
 4. **Where the architecture decision is recorded**: in the team's decision record (`pt:capability/team-decision-record`), in a separate architecture decision record kept with the Technical Team's ADR practice, or both. The Technical glossary defines "Architecture decision record" as "kept with the method of Architecture decision practice (ADRs)".
-5. **Which choices need consensus** and which the engineers make (journey gap). Until it is decided no scenario says who agrees a choice.
+5. **Which choices need consensus.** Settled on 7 December 2026 (Product Development 16): engineers decide choices inside the product; choices that change cost, vendors or the whole product need team consensus, whose record is the linked business decision. Where that record is kept stays with open question 4.
 6. **Building while an exception is pending**, and what a refused exception means for work already built.
 7. **No cross-domain contract** for the row carrying exception requests and decisions; the meaning of an exception is Standards', so it is the Management Team's to write.
