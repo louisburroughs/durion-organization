@@ -16,6 +16,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 18)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
 ---
 
 # Supplier payment
@@ -98,7 +100,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. **Release: settled.** Treasury controls administration releases the run; the role that pays is separate from scheduling and release (Finance & Investor Relations 4). The graph's contributor "Treasurer (scheduling and release of the payment runs)" now spans two capabilities that need separate roles; whether the Treasurer may also be a caller here is a role question. Whether two authorizations are needed is Governance's to record.
-2. Whether receipt of what was bought is confirmed before payment, and by whom (the graph gives the Corporate buyer "confirmation of the corporation's orders behind the invoices", which is not the same fact).
+2. **Receipt before payment: settled** (Shared Operations 9). The requester confirms receipt before payment, and invoice matching stays in Payables. The graph's Corporate buyer contribution ("confirmation of the corporation's orders behind the invoices") is not the same fact. Payment records go to Procurement's spend overview (Shared Operations 8).
 3. How this capability and supplier invoice processing divide the work: the journey *Managing cash and releasing payment runs* uses this capability, not invoice processing, to assemble the payments due, so the contract takes the matched invoice as an input and supplies the payment due. Whether that is right is not stated in the sources.
 4. Whether the payments due reach a run as totals or payment by payment (payment run planning entry, open question 7).
 5. Which accounts a payment for the corporation's own purchase is recorded in. Several journeys of the Business Support Team use this capability for outside services bought for that team or for a Product Team's matter; no source says to which team such a payment is charged.

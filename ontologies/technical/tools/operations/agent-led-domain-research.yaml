@@ -41,8 +41,8 @@ operations:
       - fact: "A revised ontology engineering method"
         from: "tech:subdomain/ontology-engineering-methods"
         personal_data: false
-        required: open
-        note: "No hand-off step is defined for a revision to reach Domain agent methods (contract open question 1)."
+        required: conditional
+        note: "To align a version: an agreed \"method revised\" message on the existing row \"knowledge-engineering method\" (Knowledge Engineering 11)."
       - fact: "The need for a new or revised method"
         from: "open"
         personal_data: false
@@ -56,7 +56,6 @@ operations:
     guarantees: [1, 2, 3]
     errors:
       - "tech.not-ready.knowledge-engineering-method-not-available"
-      - "tech.undecided.ontology-method-to-agent-methods-handoff-not-defined"
       - "tech.undecided.domain-research-method-trial-domain-not-defined"
       - "tech.declined.outside-agent-led-domain-research"
     permission: "tech:permission/agent-led-domain-research/propose-domain-research-method"
@@ -72,7 +71,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted version keeps findings cited, drawn from allowed sources, named by jurisdiction where binding, and apart from policy."
     open: true
-    open_note: "Contract open questions 1, 4 and 6: no hand-off of a revised ontology method, no recorded trial domain, and no row carrying a Product Team's need."
+    open_note: "Contract open questions 4 and 6: no recorded trial domain, and no row carrying a Product Team's need. Settled: a revised ontology method arrives as a \"method revised\" message (Knowledge Engineering 11)."
 
   - id: "tech:operation/agent-led-domain-research/approve-domain-research-method"
     purpose: "Approve a drafted version of the research method so that it is available to Product Teams."

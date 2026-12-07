@@ -114,7 +114,7 @@ Edges to other capabilities of `tech:journey/shared-vendor-reselection` only. Re
 
 ## Open questions
 
-1. Settled (Experimentation & Innovation 8): the method is offered, and it is supplied only after a trial. The two error codes the decision needs are not yet defined in `errors.md`.
+1. Settled (Experimentation & Innovation 8; Architecture & Standards 14; Shared Operations 4): the method is offered and binds only if approved as a standard; it is supplied only after a trial; the declaration, by Management Team consensus on a recorded decision, triggers it; a late method is reported to Shared services management; the evidence of the change is the team's own record. The error codes these decisions need are not yet defined in `errors.md`, and no context-map row carries the late-method notice.
 2. How the declaration reaches the Technical Team and how the method reaches the teams (entry, open questions 3 and 4): the first input's route and the second output are open.
 3. Whether the method waits for the replacement vendor and is matched with the tooling (entry, open questions 5 and 7): the second and fourth inputs are open.
 4. Guarantee 3 rests on the graph's candidate mode; guarantees 1, 2 and 4 on recorded decisions and draft catalog entries.

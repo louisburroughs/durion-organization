@@ -11,6 +11,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; basis: proposal; none agreed)
   - mgmt:catalog/capability/strategic-theme-setting
   - mgmt:catalog/contract/board-reporting
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 ---
 
 # Corporate performance measurement

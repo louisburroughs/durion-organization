@@ -111,6 +111,8 @@ The "Retire" rows list codes that no Management catalog or tool file uses any mo
 | HR 17 | Management | `mgmt.undecided.engagement-signals-shared-within-human-resources` | Retire: no longer used in the Management catalog or tools; cited only in a Technical review note |
 | HR 17 | Management | `mgmt.undecided.workforce-facts-for-benefits-design` | Retire: no longer used |
 | HR 11 | Management | `mgmt.declined.pay-and-reward-decision-not-approved`, `mgmt.not-ready.pay-and-reward-decision-not-approved` | Retire once the graph's mode for Pay and reward decisions changes; only the tool's approve and decline operations still use them |
+| Finance 3 (Product Team; pass 2) | Management | `mgmt.declined.bonus-allocation-item-failed-check` | A bonus allocation fails a fact check (person not a member of the allocating team, or the total over the team's bonus portion); the item is returned with its reasons and the rest is paid. Placeholder "Code to be added" in `bonus-payout.md` |
+| Finance 3 (Product Team; pass 2) | Management | `mgmt.undecided.bonus-corporate-rules-not-defined`, `mgmt.undecided.bonus-allocation-exceeds-bonus-portion` | Retire: no longer used in the Management catalog or tools (a Product Team review note and competency questions still cite them) |
 
 ## Context-map links implied
 

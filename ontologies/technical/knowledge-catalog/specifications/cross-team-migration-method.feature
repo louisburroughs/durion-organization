@@ -10,7 +10,9 @@
 #          ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component,
 #          stage 5; Supplying the method for a mandatory cross-team change),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8;
+#          Architecture & Standards 14),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 1 to 3);
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # The third scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a recorded
@@ -62,3 +64,9 @@ Feature: Cross-team migration method
     When a Product Team makes the change its own way
     Then nothing requires the team to follow the method
     And the team is still bound to make the change by the fixed date
+
+  Scenario: Shared services management is told of a late method
+    Given Shared services management has declared a change mandatory, with its fixed date
+    When the method cannot be ready by the fixed date
+    Then Shared services management is told that the method is late
+    And no untried or undecided method is supplied in its place

@@ -5056,14 +5056,13 @@ nodes:
       stages:
         - name: "Framing of the research question"
           roles: ["pt:role/domain-modeler", "pt:role/practitioner-researcher"]
-        - name: "Choice of research method"
-          roles: ["pt:role/practitioner-researcher", "tech:role/practitioner-research-methodologist"]
         - name: "Application of privacy requirements"
           roles: ["pt:role/practitioner-researcher", "bss:role/privacy-officer"]
           gap: "How a practitioner's consent is obtained and recorded is not defined; the applicable US state privacy law depends on where practitioners are, which is open."
+        - name: "Choice of research method"
+          roles: ["pt:role/practitioner-researcher", "tech:role/practitioner-research-methodologist"]
         - name: "Recruitment of practitioners"
           roles: ["pt:role/practitioner-researcher", "pt:role/customer-success-partner"]
-          gap: "No capability covers finding and recruiting practitioners (customers' staff or others) to interview or observe, or any incentive to them."
         - name: "Interviews and observation"
           roles: ["pt:role/practitioner-researcher"]
         - name: "Preparation of evidence with provenance"
@@ -5116,7 +5115,6 @@ nodes:
           roles: ["pt:role/catalog-steward", "tech:role/ontology-quality-toolsmith"]
         - name: "Approval of meaning"
           roles: ["pt:role/catalog-steward", "pt:role/domain-modeler"]
-          gap: "Whether the catalog steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team."
         - name: "Recording of the version"
           roles: ["pt:role/catalog-steward"]
         - name: "Publication to support, marketing and education"
@@ -5189,11 +5187,11 @@ nodes:
       stages:
         - name: "Receipt of the request"
           roles: ["pt:role/contract-and-tool-curator"]
+        - name: "Definition of the tool's permissions"
+          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
         - name: "Check against the approved AI standards"
           roles: ["pt:role/contract-and-tool-curator", "mgmt:role/standards-steward"]
           gap: "Until AI agent standards are approved, there is nothing to check the exposure against."
-        - name: "Definition of the tool's permissions"
-          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
         - name: "Decision on confirmation and halt controls"
           roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "tech:role/agent-tooling-engineer"]
           gap: "Which tool actions need human confirmation is not decided in the domain map."
@@ -5460,7 +5458,6 @@ nodes:
           roles: ["pt:role/practitioner-researcher", "pt:role/domain-modeler"]
         - name: "Team agreement of the model"
           roles: ["pt:role/consensus-facilitator", "pt:role/domain-modeler"]
-          gap: "The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it."
         - name: "Approval of first meaning"
           roles: ["pt:role/catalog-steward", "pt:role/domain-modeler"]
         - name: "Building of the knowledge graph"
@@ -5568,7 +5565,6 @@ nodes:
           roles: ["pt:role/domain-modeler", "pt:role/catalog-steward", "pt:role/support-specialist"]
         - name: "Report of findings for the team's release decision"
           roles: ["pt:role/catalog-steward", "pt:role/delivery-engineer"]
-          gap: "How a failed ontology check bears on the team's release decision is not decided."
   - id: pt:policy/team-selects-its-own-members
     type: Rule
     label: "The team selects its own members"
@@ -22106,27 +22102,27 @@ edges:
     to: tech:capability/practitioner-observation-method
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: pt:journey/practitioner-research-round
     to: tech:capability/agent-conducted-practitioner-interviews
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: pt:journey/practitioner-research-round
     to: pt:capability/research-privacy-safeguards
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: pt:journey/practitioner-research-round
     to: bss:capability/privacy-requirements-publication
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: pt:journey/practitioner-research-round
     to: tech:capability/practitioner-research-safeguards
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: pt:journey/practitioner-research-round
     to: pt:capability/practitioner-interviews-and-observation
     type: uses
@@ -22426,22 +22422,22 @@ edges:
     to: pt:capability/agent-tool-exposure
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: pt:journey/agent-tool-exposure-request
     to: mgmt:capability/ai-agent-standards-approval
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: pt:journey/agent-tool-exposure-request
     to: pt:capability/permissions-catalog-maintenance
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: pt:journey/agent-tool-exposure-request
     to: tech:capability/permissions-file-tooling
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: pt:journey/agent-tool-exposure-request
     to: tech:capability/agent-confirmation-and-halt-controls
     type: uses
@@ -29272,12 +29268,12 @@ edges:
     props:
       basis: "pt:catalog/contract/knowledge-graph-authoring precondition 2; graph relation 'Source of graph validation and consistency checks'"
       note: "A graph change is merged only after it is checked with the tooling that capability provides."
-  - from: pt:capability/meaning-approval
-    to: pt:capability/knowledge-graph-authoring
-    type: precedes
+  - from: pt:capability/knowledge-graph-authoring
+    to: pt:capability/meaning-approval
+    type: requires
     props:
-      basis: "pt:catalog/contract/knowledge-graph-authoring (Related capabilities, open question 2)"
-      note: "Stage 16 before stage 17; not requires, since whether the graph holds only approved entries is open."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)"
+      note: "Graph concept nodes wait for approved meaning."
   - from: pt:capability/knowledge-graph-authoring
     to: pt:capability/contract-definition
     type: precedes
@@ -29302,12 +29298,12 @@ edges:
     props:
       basis: "pt:catalog/contract/mcp-catalog-generation precondition 3; context-map row 'MCP generators'"
       note: "The generators come from the Technical Team's MCP tool catalog generation."
-  - from: pt:capability/consensus-decision-making
-    to: pt:capability/meaning-approval
-    type: precedes
+  - from: pt:capability/meaning-approval
+    to: pt:capability/consensus-decision-making
+    type: requires
     props:
-      basis: "pt:catalog/contract/meaning-approval (Related capabilities, open question 2)"
-      note: "Stage 15 before stage 16; not requires, since whether the team's agreement is a condition of approval is open."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)"
+      note: "The first model needs team consensus; ordinary entries are approved under the decision rights the team agreed by consensus."
   - from: pt:capability/catalog-version-history
     to: pt:capability/meaning-approval
     type: requires
@@ -29326,12 +29322,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/model-decision-record"
       note: "Both at stage 8 with no order given"
-  - from: pt:capability/model-decision-record
-    to: pt:capability/rule-classification-and-state-modeling
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/model-decision-record"
-      note: "Both at stage 13 with no order given; whether business-rule decisions are recorded here is open"
   - from: pt:capability/ontology-bundle-setup
     to: pt:capability/consensus-decision-making
     type: requires
@@ -29344,12 +29334,6 @@ edges:
     props:
       basis: "graph relation pt:capability/ontology-bundle-setup to pt:subdomain/responsibilities-tmlus; pt:catalog/contract/ontology-bundle-setup"
       note: "Precondition 2: the bundle records the stewardship allocated there"
-  - from: pt:capability/ontology-bundle-setup
-    to: bss:capability/ip-recording
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/ontology-bundle-setup"
-      note: "Both at stage 4 with no order given; no context-map row links them"
   - from: pt:capability/permissions-catalog-maintenance
     to: pt:capability/contract-definition
     type: requires
@@ -29392,12 +29376,6 @@ edges:
     props:
       basis: "ontologies/product-team/knowledge-catalog/contracts/rule-classification-and-state-modeling.md; pt:catalog/contract/rag-source-curation"
       note: "An external constraint or invariant with no held source is listed as needing evidence; stage 14 gathers evidence for unsupported rules, and RAG source curation takes 'Where evidence is short' from the Domain modeler."
-  - from: pt:capability/rule-classification-and-state-modeling
-    to: pt:capability/model-decision-record
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/existing-product-ontology-build stage 13)"
-      note: "Both at stage 13; whether rule decisions go to Model decision record is the stage's gap."
   - from: pt:capability/rule-classification-and-state-modeling
     to: tech:capability/rule-proposal-for-stewards
     type: parallel_with
@@ -30670,3 +30648,96 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: pt:capability/meaning-approval
+    to: pt:capability/ontology-bundle-setup
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)"
+      note: "The team agrees its decision rights once by consensus in Ontology bundle setup; approval uses those rights."
+  - from: pt:capability/agent-tool-exposure
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)"
+      note: "Agent tool exposures need team consensus."
+  - from: pt:capability/agent-tool-exposure
+    to: pt:capability/permissions-catalog-maintenance
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)"
+      note: "Permissions come first; exposure selects a subset for the product's agent."
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:capability/research-privacy-safeguards
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)"
+      note: "The inventory lists personal-data material by kind and passes it to Research privacy safeguards."
+  - from: pt:capability/existing-knowledge-inventory
+    to: bss:capability/ip-recording
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)"
+      note: "A product's ontology bundle is recorded as Durion IP by notice after the inventory."
+  - from: pt:journey/practitioner-research-round
+    to: pt:capability/practitioner-interviews-and-observation
+    type: uses
+    props:
+      stage: 4
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:capability/model-decision-record
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)"
+      note: "Each business rule's decision is held in Model decision record as a Domain Decision Record."
+  - from: pt:capability/mcp-catalog-generation
+    to: pt:capability/feature-implementation
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)"
+      note: "The MCP tool catalog is generated in the pipeline after implementation."
+  - from: pt:capability/support-issue-pattern-capture
+    to: pt:capability/catalog-change-control
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)"
+      note: "A recurring unanswered support question is a gap in the pre-release report."
+  - from: pt:capability/catalog-change-control
+    to: pt:capability/release-planning-and-rollback
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)"
+      note: "Catalog stewardship & change control gathers all findings into one pre-release report for Release planning."
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: pt:capability/catalog-change-control
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)"
+      note: "Check and competency-test findings go into the one pre-release report."
+  - from: pt:capability/rule-correctness-review
+    to: tech:capability/rule-correctness-review-method
+    type: relates_to
+    props:
+      role: "The method that governs a rule review (steward survey, Product Ontology 12)"
+  - from: pt:journey/catalog-error-correction
+    to: tech:capability/rule-correctness-review-method
+    type: uses
+    props:
+      stage: 2
+  - from: pt:capability/catalog-error-correction
+    to: pt:capability/support-request-handling
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)"
+      note: "Support request handling tells affected customers."
+  - from: pt:capability/change-impact-tracing
+    to: pt:capability/help-content-currency
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)"
+      note: "Help content currency finds affected content when the catalog changes ahead of behaviour."
+  - from: pt:capability/shared-model-registration
+    to: pt:capability/shared-asset-dependency-tracking
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)"
+      note: "Recording the dependency is order only."

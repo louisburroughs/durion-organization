@@ -111,9 +111,9 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 | PE 3 | pt-product-development | Product engineering capabilities | A capability that assesses an imposed change for the roadmap |
 | PE 13 | pt-product-development | production-infrastructure-operation (four files) | Carries out the switch-off ordered by Product retirement execution |
 | PE 20 | pt-product-development | billing integration operation | Billing with the one standard service, revenue collected centrally |
-| PE 2 | pt-product-ontology | strategic-domain-modeling | Drafts the outline of a proposed ontology, kept as a draft with the proposing team |
-| PE 3, 16 | pt-product-ontology | change-impact-tracing, approved-knowledge-publishing | Tracing may inform approval; version recorded at approval; in force from release |
-| PE 15 | pt-product-ontology | catalog-version-history | Whole history with holds passes on a transfer |
+| PE 2 | pt-product-ontology | strategic-domain-modeling | Drafts the outline of a proposed ontology, kept as a draft with the proposing team (applied) |
+| PE 3, 16 | pt-product-ontology | change-impact-tracing, approved-knowledge-publishing | Tracing may inform approval; version recorded at approval; in force from release (applied) |
+| PE 15 | pt-product-ontology | catalog-version-history | Whole history with holds passes on a transfer (applied) |
 | PE 6 | pt-finance | r-d-fund-allocation | Funding rule; retire pt.undecided.innovation-trial-funding-source |
 | PE 9 | pt-customer-experience | customer-discovery-research | Evidence of customer needs to New product & ontology proposals |
 | PE 19 | pt-customer-experience | customer success capabilities | Account health aggregated without personal data; feedback outcomes to customers |

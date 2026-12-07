@@ -52,3 +52,11 @@ Feature: Fraud-prevention strategy
     When the suspicion is to be investigated
     Then it is not investigated in Accounting & financial reporting
     And it is investigated under Compliance with an outside investigator
+
+  Scenario: A finding implicating someone in Accounting & financial reporting passes by named hand-over
+    Given a financial fraud control in Accounting & financial reporting has a finding
+    And the finding implicates someone in Accounting & financial reporting
+    When the finding is passed on
+    Then it reaches Compliance by named hand-over
+    And Compliance has it investigated by an outside investigator
+    And every other finding reaches Compliance without names

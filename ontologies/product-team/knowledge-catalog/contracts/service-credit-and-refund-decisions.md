@@ -57,7 +57,7 @@ No output carries the cost of decided credits and refunds: an issued credit or r
 
 1. There is a case: a customer has asked for a credit or refund, or a missed service level or complaint suggests one is owed (scenario "A credit or refund decided within the team pricing limit is passed to central billing to issue", first Given).
 2. To pass a decided credit or refund on: the Customer success partner has approved the decision (scenario "Nothing is passed on until a person has approved the decision").
-3. To pass a decided credit or refund on: it is within the team pricing limit (scenario "A credit or refund decided within the team pricing limit is passed to central billing to issue"; [credit and refund rule](../policies/team-decides-service-credits-and-refunds.md), point 2; `bss:capability/delegated-limits-publication` publishes the limit). Open: the limit has no value and what it measures is not defined, so this cannot be checked today (open question 1).
+3. To pass a decided credit or refund on: it is within the team pricing limit, by the one limit check against the value published in the service catalog (scenario "A credit or refund decided within the team pricing limit is passed to central billing to issue"; [credit and refund rule](../policies/team-decides-service-credits-and-refunds.md), point 2; `bss:capability/delegated-limits-publication` publishes the limit; steward survey, Finance 11). Open: the limit has no value and what it measures is not defined, so this cannot be checked today (open question 1).
 
 ## Guarantees
 
@@ -68,6 +68,9 @@ No output carries the cost of decided credits and refunds: an issued credit or r
 5. Business Support's advice is neither a condition of the decision nor a decision: the team decides with or without it ("Business Support's advice does not decide").
 6. No separate limit is applied to credits and refunds ("Credits and refunds fall under the team pricing limit and no other").
 7. Nothing is treated as within or above the team pricing limit by assumption, and the limit is not set, changed or waived here (entry, Exceptions and open question 1; no scenario, because the limit has no value).
+8. A credit or refund above the team pricing limit may be planned here but is decided by the Management Team, as for signature; nothing above the limit is passed to central billing on the team's decision ("A credit or refund above the team pricing limit goes to the Management Team"; steward survey, Finance 11).
+9. A decision commits no spend outside the team's agreed budget: nothing commits spend until the agreed budget holds it ("A decision commits no spend the agreed budget does not hold"; steward survey, Finance 7).
+10. At a product's wind-down, unused prepayments are refunded by rule under the retirement decision and are not decided here; discretionary credits are still decided here until the team is gone, and by Product portfolio management (Management Team) after that ("At a wind-down, refunds of unused prepayments are not decided here"; steward survey, Finance & Investor Relations 7).
 
 ## Error behaviour
 
@@ -79,7 +82,10 @@ No output carries the cost of decided credits and refunds: an issued credit or r
 | What the contract obliges is to be read and the customer's contract is not in the register | `pt.not-found.customer-contract-not-in-register` | Nothing is assumed about what the contract obliges | Has the register brought up to date in Sales & customer contracts |
 | A credit or refund is to be passed on and the Customer success partner has not approved the decision | `pt.not-ready.credit-or-refund-decision-not-approved` | Nothing is passed to central billing (guarantee 2) | Has the Customer success partner approve or decline it |
 | The Customer success partner declines the recommended decision | `pt.declined.credit-or-refund-recommendation-not-accepted` | The recommendation does not stand; nothing is passed on | Has the case assessed again |
-| It must be said whether a credit or refund is within the team pricing limit and the limit has no value or measure, or the credit or refund is above it | `pt.undecided.credit-or-refund-against-pricing-limit` | Nothing is treated as within or above the limit by assumption (guarantee 7) | Stops and raises the open question (open question 1) |
+| It must be said whether a credit or refund is within the team pricing limit and the limit has no value or measure | `pt.undecided.credit-or-refund-against-pricing-limit` | Nothing is treated as within or above the limit by assumption (guarantee 7) | Stops and raises the open question (open question 1) |
+| A planned credit or refund is above the team pricing limit and the Management Team has not decided it | pt.not-ready.above-limit-item-not-decided (proposed; not yet in errors.md) | Nothing is passed to central billing on the team's decision (guarantee 8) | Sends it to the Management Team to decide |
+| A credit or refund would commit spend that the agreed budget does not hold | `pt.not-permitted.matter-reserved-outside-team` is not used for this; no code is defined (open question 11) | No spend is committed (guarantee 9) | Has the budget changed by the team's consensus first |
+| A refund of unused prepayments at a product's wind-down is asked to be decided here | `pt.not-permitted.matter-reserved-outside-team` | Nothing is decided here; the refund follows the rule under the retirement decision (guarantee 10) | Leaves it to the retirement decision's rule |
 | A separate limit for credits and refunds is asked for | `pt.declined.no-separate-limit-for-credits-and-refunds` | None is applied (guarantee 6) | Uses the team pricing limit |
 | The capability is asked to set, change or waive the team pricing limit | `pt.not-permitted.matter-reserved-outside-team` | The limit is unchanged (guarantee 7) | Takes it to Governance (Management Team) |
 | The capability is asked to issue the credit or refund itself | `pt.not-permitted.credit-or-refund-issued-through-central-billing` | Nothing is issued here (guarantee 3) | Passes the decision to Revenue collection & billing operations |

@@ -133,8 +133,8 @@ None. No Product Team domain-map open question or text states the old position o
 | Product Development 1 | `pt-management` | Consensus decisions & escalation contracts | An output: a declared emergency's binding decisions, to the Incident coordinator. (applied: emergency-referral-and-response contract and tool) |
 | Product Development 11, 16 | `pt-finance` | `ontologies/product-team/knowledge-catalog/contracts/team-vendor-exit-planning.md`, `product-purchasing.md`, `outside-service-contracting.md` | Inputs: failure notice and published vendor services from SRE; the chosen hosting or provider from Product engineering. |
 | Product Development 11 | `pt-product-evolution` | Product succession & continuity contracts | An input: the vendor failure notice and the published vendor services. (applied: product-continuity-planning) |
-| Product Development 8 | `pt-product-ontology` | Catalog stewardship & change control contracts | An input: ontology results from Delivery pipeline operation. |
-| Product Development 15 | `pt-product-ontology` | `ontologies/product-team/knowledge-catalog/contracts/research-privacy-safeguards.md` | Its safeguards cover usability session material in the product research repository. |
+| Product Development 8 | `pt-product-ontology` | Catalog stewardship & change control contracts | An input: ontology results from Delivery pipeline operation. (applied) |
+| Product Development 15 | `pt-product-ontology` | `ontologies/product-team/knowledge-catalog/contracts/research-privacy-safeguards.md` | Its safeguards cover usability session material in the product research repository. (not applied: Product Development 15 does not say Research privacy safeguards covers usability material; recorded there as an open question) |
 
 ## Open points
 

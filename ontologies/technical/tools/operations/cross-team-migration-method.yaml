@@ -38,7 +38,7 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: always
-        note: "An input fact. Open: no context-map row carries it to the Technical Team (contract open question 2)."
+        note: "An input fact: declared by Management Team consensus on a recorded decision, it triggers the method (steward survey decision, Shared Operations 4). Open: no context-map row carries it to the Technical Team (contract open question 2)."
       - fact: "The replacement vendor or component"
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
@@ -57,8 +57,12 @@ operations:
       - fact: "The method for the change"
         to: "tech:role/portability-method-steward"
         personal_data: false
+      - fact: "Notice of a late method"
+        to: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        note: "When the method cannot be ready by the fixed date (steward survey decision, Architecture & Standards 14). No context-map row names it yet."
     preconditions: [1]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 7, 8]
     errors:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.declined.running-or-tracking-a-mandatory-change"
@@ -102,7 +106,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 4]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 8]
     errors:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.not-ready.migration-method-not-decided"

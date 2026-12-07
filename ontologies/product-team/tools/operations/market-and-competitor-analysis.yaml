@@ -68,7 +68,6 @@ operations:
       - "pt.not-ready.market-question-not-stated"
       - "pt.undecided.market-study-content-undefined"
       - "pt.undecided.market-evidence-sources-undefined"
-      - "pt.undecided.market-study-for-new-product-idea"
     permission: "pt:permission/market-and-competitor-analysis/propose-market-study"
     callers:
       roles:
@@ -83,7 +82,7 @@ operations:
       moment: before_effect
       what_is_approved: "The prepared market study and its findings, before it informs positioning, pricing or an opportunity assessment (steward survey, Go-to-Market 9)."
     open: true
-    open_note: "Settled: method and version recorded (Go-to-Market 8); approval by the Business analyst role before use (Go-to-Market 9). Still open, contract open questions 1 to 6: use for a new product idea, who puts the question there, what a study must contain, which evidence may be used, and the link to Strategy."
+    open_note: "Settled: method and version recorded (Go-to-Market 8); approval by the Business analyst role before use (Go-to-Market 9). Settled: Marketing studies a new product idea's market, used where it exists and not a condition (Product Evolution 9). Still open, contract open questions 1 to 6: the context-map row to New product & ontology proposals, who puts the question there, what a study must contain, which evidence may be used, and the link to Strategy."
 
   - id: "pt:operation/market-and-competitor-analysis/approve-market-study"
     purpose: "Approve a prepared market study, after checking it, so that it can inform positioning and pricing."

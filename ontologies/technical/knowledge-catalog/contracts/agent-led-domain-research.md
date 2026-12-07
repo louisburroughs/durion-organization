@@ -94,7 +94,7 @@ Edges to other capabilities of `tech:journey/ontology-method-development` only. 
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Domain modeling and context mapping method (`tech:capability/domain-modeling-and-context-mapping-method`) | precedes | Agent-led domain research | Stage 3 before stage 4; row "knowledge-engineering method". Not `requires`: the hand-off of a revision is not defined (precondition 4) |
+| Domain modeling and context mapping method (`tech:capability/domain-modeling-and-context-mapping-method`) | precedes | Agent-led domain research | Stage 3 before stage 4; row "knowledge-engineering method", which carries the "method revised" message (Knowledge Engineering 11). Kept as `precedes`: whether alignment `requires` the message is for the graph to decide |
 | Knowledge graph and catalog method (`tech:capability/knowledge-graph-and-catalog-method`) | precedes | Agent-led domain research | Stage 3 before stage 4; same row. Not `requires`, for the same reason |
 | Agent-led domain research | parallel_with | Rule proposal for stewards (`tech:capability/rule-proposal-for-stewards`) | Both in stage 4, with no order given; both align the agent methods with the revised method |
 | Agent-led domain research | precedes | Cross-context validation (`tech:capability/cross-context-validation`) | Stage 4 before stage 5; mere order |
@@ -109,7 +109,7 @@ Edges to other capabilities of `tech:journey/ontology-method-development` only. 
 
 ## Open questions
 
-1. How a revised ontology engineering method reaches Domain agent methods (entry, open question 1): precondition 4 and the second input are open.
+1. Decided: a revised ontology engineering method reaches Domain agent methods as an agreed "method revised" message on the existing row "knowledge-engineering method", with no new capability (Knowledge Engineering 11; entry, open question 1).
 2. How a version of the research method is tested (entry, open question 2).
 3. Whether the Agent methods engineer alone approves (entry, open question 3).
 4. Whether and on what consent a version is tried on a Product Team's domain (entry, open question 4).

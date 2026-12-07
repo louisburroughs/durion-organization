@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 6)
 ---
 
 # User experience design: capability contract
@@ -32,6 +33,7 @@ Promises Product engineering that a design reaches it to be built only once the 
 | The planned work | Work the team has planned that changes what users see or do | Project management, through Product engineering (row "planned work"; Product Development shares its model inside the domain) | no | always |
 | The approved catalog and contracts | The behaviour the product must have | Contracts & MCP tool catalog, through Product engineering (row "contracts, MCP catalog") | no | always |
 | The design methods and systems | Methods and reusable design systems the team may adopt | Design systems & UX practices, Technical Team (row "design methods & systems") | no | when they help |
+| Accessibility practice guidance | Advice on designing for accessibility | Accessibility practice guidance (`tech:capability/accessibility-practice-guidance`), Technical Team, at stage 3 of `pt:journey/feature-delivery` (Architecture & Standards 6) | no | when the team asks; advice, not an approval |
 | The discovery findings | What customer research found about a customer problem | Customer feedback & discovery. Open: no context-map row carries them here (open question 2) | no | when research was done |
 | The feasibility input | The Product engineer's view on whether and how the draft can be built | Product engineer (graph contributing role) | no | when given |
 | A drafted design | User flows, interactions and interface for the planned work, drafted with AI help | Product designer | no | always |

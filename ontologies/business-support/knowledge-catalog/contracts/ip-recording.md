@@ -51,6 +51,8 @@ Promises Durion, and Product portfolio management which owns Durion's intellectu
 7. It gives no legal advice and promises nothing about whether an asset is protected or owned in law (graph mode reason; entry, "Rules it depends on"; no scenario).
 8. Intellectual property support keeps the record under the retention schedule and legal holds (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`; no scenario: no period is recorded).
 9. Durion's IP record is one record, kept in Intellectual property support for Product portfolio management, which owns the IP and approves assignments; no second register is kept (Legal 16; scenario "Durion's IP record is one record, kept in Intellectual property support").
+10. A product's ontology bundle's entry is updated when the team gives notice that its origin has changed (Product Ontology 15; scenario "A product's ontology bundle is recorded by notice after the inventory and updated when its origin changes").
+11. Reuse of a registered model inside Durion is authorized by the team that governs it; Intellectual property support advises on the reuse and authorizes nothing (Product Ontology 15; scenario "Reuse inside Durion is authorized by the governing team, with Intellectual property support advising").
 
 ## Error behaviour
 
@@ -82,7 +84,7 @@ Only edges to capabilities of `pt:journey/existing-product-ontology-build`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/ip-recording` | precedes | `pt:capability/existing-knowledge-inventory` | Stage 4 before stage 5. Order only, and questioned: the inventory gathers the material that is the bundle's origin (entry, open question 3) |
+| `pt:capability/existing-knowledge-inventory` | precedes | `bss:capability/ip-recording` | A bundle is recorded by notice after the inventory (Product Ontology 15; precondition 5). This reverses the order the journey gave (stage 4 before stage 5); the change is listed for the graph in the survey knock-on notes for `bss-legal` |
 
 No edge is reported to `pt:capability/ontology-bundle-setup`, `pt:capability/responsibility-allocation` or `pt:capability/consensus-decision-making`: all are in stage 4 with this capability and no source gives their order. That the bundle must exist before it is recorded is the plain reading, but no source says so.
 
@@ -97,8 +99,8 @@ No edge is reported to `pt:capability/ontology-bundle-setup`, `pt:capability/res
 ## Open questions
 
 1. *Closed by Legal 16:* the one record is kept here, for Product portfolio management. The Management Team's capability and `mgmt.undecided.ip-record-holder` are to be brought into line (survey knock-on notes).
-2. Whether a product's ontology bundle must be recorded, and by what route notice reaches Intellectual property support (entry, open questions 2 and 5).
-3. Recording at stage 4 before the inventory at stage 5 (entry, open question 3).
+2. *Partly closed by Product Ontology 15:* a product's ontology bundle is recorded by notice after the inventory. By what route the notice reaches Intellectual property support is still open (entry, open questions 2 and 5).
+3. *Closed by Product Ontology 15:* recording follows the inventory (precondition 5).
 4. What an origin holds, and whether it may name a person (entry, open question 6).
 5. What follows an entry the review finds wrong; how often entries are reviewed (entry, open question 7).
 6. Who may read the record, and how it reaches Product portfolio management (entry, open questions 5 and 8).

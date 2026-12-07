@@ -22,6 +22,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
 ---
 
 # Outside service contracting: capability contract
@@ -66,9 +69,9 @@ Promises a Product Team, and those who draft and sign for it, that the team's re
 
 6. The signature result, signed or returned with reasons, comes back to this capability; the provider becomes a team vendor only once the contract is signed, and a returned contract leaves it outside the team's vendors (scenarios "The signature result comes back to the team" and "A contract returned with reasons leaves the provider outside the team's vendors"; Finance 12).
 7. The team reads Procurement's list of shared vendors first and considers a shared vendor that covers the need first, but is not bound to it; a shared vendor's contract stays with Procurement (scenario "Shared vendors are considered first but do not bind the team"; Finance 13; needs agreement from `mgmt-shared-operations`).
-8. The contract is tested against the delegated signature limit only by the one check of that limit against the value published in the service catalog; above the limit the team may plan it and the Management Team decides it (scenario "A contract is tested by the one check of the limit"; Finance 11).
+8. The contract is tested against the delegated signature limit only by the one check in Contract support's signature routing, which this capability calls and keeps no check of its own; the check reads the value published in the service catalog, and routing above the limit is not an approval; above the limit the team may plan the contract and the Management Team decides it (scenario "A contract is tested by the one check of the limit"; Finance 11; Legal 1; Service Management 7).
 
-It promises nothing about who signs within the limits, about the provider's performance, or about payment: the Management Team's Payables pays (domain map).
+It promises nothing about the provider's performance, or about payment: the Management Team's Payables pays (domain map).
 
 ## Error behaviour
 
@@ -79,8 +82,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A contract is asked for and the team has not decided to engage a provider (precondition 1) | `pt.not-ready.outside-service-engagement-not-decided` (*new*) | No request is made of the Business Support Team | Have the team decide, then ask again |
 | A contract is to be passed on for signature and terms are not agreed with the provider (precondition 2) | `pt.not-ready.contract-terms-not-agreed` (*new*) | Nothing is passed on for signature | Agree the terms with the provider first |
 | Agreed terms, or a draft, are to be treated as a signed contract | `pt.not-permitted.agreed-terms-are-not-a-signature` (*new*) | Nobody is bound; the provider is not a team vendor (guarantee 2) | Pass the contract on for signature |
-| The contract is to be tested against the delegated signature limit and the limit has no value (precondition 3) | `bss.undecided.delegated-limit-values` | Nothing is passed on for signature on an assumed limit | Stop and raise the open question (question 1) |
-| A contract within the limits is to be signed and nothing says who holds the delegated authority | `pt.undecided.delegated-signatory-not-named` (*new*) | Nothing is signed on an assumption | Stop and raise the open question (question 4) |
+| Signature routing is to test the contract against the delegated signature limit and the limit has no value (precondition 3) | `bss.undecided.delegated-limit-values` | Nothing is signed on an assumed limit | Stop and raise the open question (question 4) |
 | A draft, the agreed contract or the build-or-buy position is to cross to or from a subdomain no context-map row links to Purchasing & outside services | `pt.undecided.vendor-contract-handover-not-agreed` (*new*) | Nothing crosses on an unrecorded link | Stop and raise the open question (questions 2 and 3) |
 | The provider is a vendor every product depends on and its contract is to be held by the team | `pt.not-permitted.shared-vendor-stays-with-procurement` (existing) | The shared contract and the relationship stay with Procurement (guarantee 7) | Use the shared vendor under Procurement's contract, or choose another provider |
 | The contract is returned unsigned, with reasons | New code needed (listed in the survey knock-on notes) | The provider is not a team vendor (guarantee 6) | Change the terms and pass the contract on again, or withdraw |
@@ -106,7 +108,7 @@ Edges within `bss:journey/contract-request-to-signature` only.
 | `pt:capability/outside-service-contracting` | triggers | `bss:capability/service-request-intake` | Stage 1: the journey's trigger is a Product Team asking for a contract; the team's request is what intake receives |
 | `pt:capability/outside-service-contracting` | precedes | `bss:capability/contract-template-maintenance` | Stage 1 before stage 2. Mere order |
 
-Not reported: an edge to `pt:capability/opportunity-management` (same stage; it starts a customer contract, a different case, and no source shows either using the other); an edge to `bss:capability/contract-negotiation-support` (stage 5 names the Team purchasing coordinator but not this capability); an edge to `bss:capability/signature-routing` or `pt:capability/team-vendor-management` (stages not adjacent; which subdomain routes a vendor contract is open, question 3).
+Not reported: an edge to `pt:capability/opportunity-management` (same stage; it starts a customer contract, a different case, and no source shows either using the other); an edge to `bss:capability/contract-negotiation-support` (stage 5 names the Team purchasing coordinator but not this capability); an edge to `bss:capability/signature-routing` or `pt:capability/team-vendor-management` (stages not adjacent in this journey; the contract is passed to signature routing, which holds the limit check, Legal 1, and the edges Finance 12 implies are listed for the graph).
 
 ## Links
 
@@ -120,7 +122,7 @@ Not reported: an edge to `pt:capability/opportunity-management` (same stage; it 
 
 For the steward:
 
-1. **Which subdomain routes a vendor contract for signature, and who signs within the limits** (entry, open questions 3 and 4). The answer would change guarantees 3 and 4, the outputs and whether this capability or another passes the contract on.
+1. *Settled* (Legal 1; Service Management 7, Business Support): Contract support's signature routing holds the one limit check, which this capability calls; within the limit a Contract support role on Governance's list of signatories signs. Which role is on the list is a role question, parked.
 
 Parked:
 

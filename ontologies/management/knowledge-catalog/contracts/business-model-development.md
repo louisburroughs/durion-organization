@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 ---
 
 # Business model development: capability contract
@@ -27,11 +29,12 @@ Promises every team that the corporate business model in force is changed only b
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Evidence on how the model works | Feedback from teams, product results and investor feedback; in aggregate, never about a person | Product portfolio management (same domain; candidate role Portfolio steward); Existing investor relations (context-map row "Investor feedback"); Product Teams and Business Support's product P&L. Open: no row carries the last two to Strategy (entry, open question 6) | no | always, for a revision |
-| Who may change the business model | The decision right, as Governance defines it | Governance, Reserved authority definition (context-map row "Decision rights, approvals"). Open: not recorded | no | before a revision is approved |
+| Who may change the business model | The decision right, as Governance defines it: the Management Team, by consensus (Strategy & Governance 1 and 2) | Governance, Reserved authority definition (context-map row "Decision rights, approvals") | no | before a revision is approved |
 | The profit participation rules in force | The rules that are part of the model, as set | Accounting & financial reporting (graph). Open: no context-map row to Strategy | no | when a revision touches how profits are shared |
 | A product's own business model outline | A product's model within the corporate one | New product & ontology proposals, Product Team (graph). Open: no row to Strategy (entry, open question 5) | no | Open |
 | A drafted revision | A draft; never the business model | Chief executive officer (candidate role) | no | always |
-| The approval of the revision | That those with the right to change the model have approved it. Open: who, and whether the board must approve | Open | no | before a revision is in force |
+| The approval of the revision | That the Management Team has agreed it by consensus; the board does not approve the business model (Strategy & Governance 1) | Consensus decisions & escalation (Management Team) | no | before a revision is in force |
+| The changed profit participation rule | That a rule change the revision needs has been made where the rules are set (for the profit rules the Management Team is paid under, with the board's approval) | Accounting & financial reporting | no | when the revision needs a rule changed |
 
 ## Outputs
 
@@ -44,7 +47,8 @@ Promises every team that the corporate business model in force is changed only b
 ## Preconditions
 
 1. For a revision to be drafted: evidence on how the model works exists ("A revision is drafted from evidence of how the model works in practice").
-2. For a revision to be in force: those with the right to change the business model have approved it ("A drafted revision is not the business model until it is approved"). Open: who they are.
+2. For a revision to be in force: the Management Team has agreed it by consensus ("A drafted revision is not the business model until it is approved"; Strategy & Governance 1 and 2).
+3. For a revision that needs a profit participation rule changed to be in force: the rule change is ready to come into force at the same time ("A needed profit-rule change comes into force with the revision"; Strategy & Governance 2).
 
 ## Guarantees
 
@@ -53,6 +57,7 @@ Promises every team that the corporate business model in force is changed only b
 3. A revision changes no profit participation rule; a change to a rule is left to Accounting & financial reporting ("A revision does not change the profit participation rules").
 4. Developing the model does not define who may change it: that is taken from Governance as it stands (graph edge to Governance; Reserved authority definition contract). No scenario.
 5. A product's own business model stays the Product Team's to propose within the corporate one (graph edge to New product & ontology proposals; candidate). No scenario.
+6. A revision that needs a profit participation rule changed comes into force together with that change, never before it ("A needed profit-rule change comes into force with the revision"; Strategy & Governance 2).
 
 ## Error behaviour
 

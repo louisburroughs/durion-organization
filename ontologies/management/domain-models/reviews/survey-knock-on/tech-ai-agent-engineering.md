@@ -156,7 +156,7 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 | AAE6 | tech-delivery-practices-tooling | knowledge-catalog/capabilities/agent-action-observability.md; monitoring-tooling-provision | Fits trail tooling only after sandbox demonstration and release; does not build the trail |
 | AAE3, AAE6 | bss-data-management-security | Data Management & Security catalog | Receives over-grant referrals; decides what agent activity reaches Security monitoring |
 | AAE7 | mgmt-shared-operations | Procurement capabilities and contracts | Shared AI model provider contract with an account per team |
-| AAE2 | pt-product-ontology | Product ontology regeneration and generator-fault handling | Regeneration after a generator fault is advised, not required |
+| AAE2 | pt-product-ontology | Product ontology regeneration and generator-fault handling | Regeneration after a generator fault is advised, not required (applied: already stated in mcp-catalog-generation by Product Ontology 19; no change) |
 | AAE10 | tech-knowledge-engineering | Ontology engineering methods catalog | The Ontology methodologist writes the ambiguity criteria first (applied) |
 
 ## Open points

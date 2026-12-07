@@ -231,9 +231,9 @@ events:
     operation: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
 
 open_questions:
-  - "No operation drafts from a packaged innovation: the stage 7 route of tech:journey/innovation-packaging-and-release is undecided (contract open question 1)."
-  - "No operation takes in a team's request for a standard or retirement: no intake capability or row exists (contract open question 2)."
-  - "No operation consults the teams before submission (contract open question 3)."
+  - "No operation drafts from a packaged innovation: it comes only as a proven pattern from the pattern catalog (Experimentation & Innovation 7; contract guarantee 9)."
+  - "No operation takes in a team's request: requests enter through one intake in Technical standards, but which capability holds it is not named (contract open question 2)."
+  - "No operation gathers the teams' comments before submission; approve-standard-proposal takes them as an input, and no context-map row carries them yet (contract open question 3)."
   - "The Management side (mgmt:capability/technical-standards-approval) has no contract or event id for receiving a proposal; the two sides' ids are to be aligned by the main session."
   - "Other journeys use this capability; those uses are outside this design."
   - "No review of the personal-data flags by Data Management & Security has been done."

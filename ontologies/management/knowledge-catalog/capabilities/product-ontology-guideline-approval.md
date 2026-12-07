@@ -17,6 +17,8 @@ sources:
   - tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 18)
 ---
 
 # Product-ontology guideline approval

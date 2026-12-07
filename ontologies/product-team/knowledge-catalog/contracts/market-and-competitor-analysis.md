@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
 ---
 
 # Market and competitor analysis: capability contract
@@ -39,7 +40,7 @@ Promises whoever drafts positioning or sets prices and plans that a market study
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The market study | The market, its size and the competing or substitute products, for the question put | Marketing (`pt:capability/product-positioning`; Product marketer) and Pricing & subscriptions (Pricing steward), both inside Go-to-Market | no |
-| The market study, for the assessment of an opportunity | The same, for a new product idea | Open: no context-map row runs from Marketing to New product & ontology proposals (open question 1) | no |
+| The market study, for the assessment of an opportunity | The same, for a new product idea; used where it exists, not a condition (Product Evolution 9) | New product & ontology proposals (Opportunity assessment). Open: no context-map row runs from Marketing to New product & ontology proposals (open question 1) | no |
 
 ## Preconditions
 
@@ -53,6 +54,7 @@ Promises whoever drafts positioning or sets prices and plans that a market study
 3. The study is the team's own work: Business Support provides methods and training and does not make the study ("The team makes its own market study with Business Support's methods"; Product Team domain map, Go-to-Market).
 4. The study decides nothing: it sets no positioning and no price, and authorizes no venture ("A market study decides nothing"; domain map, authority table and Product Evolution).
 5. A market study records the method and version used; for a new product with no history it states market evidence and baselines, recorded as starting values without judgement; a retired method does not stop a study in progress, which is marked as done with a retired method ("A market study records its method and version"; steward survey, Go-to-Market 8).
+6. Marketing studies the market of a new product idea; the opportunity assessment uses an approved study where one exists, and the study is not a condition of the assessment ("A market study for a new product idea is used where it exists"; steward survey, Product Evolution 9).
 
 It promises nothing about how recent a study is, about which sources were used, or about whether a new product idea meets incubation criteria, none of which is defined.
 
@@ -67,7 +69,6 @@ It promises nothing about how recent a study is, about which sources were used, 
 | A study is looked for and none exists for the question | `pt.not-found.market-study-not-found` | Nothing is returned as a market study | Put the market question and have a study prepared |
 | The caller asks what a study must contain, or whether it must follow a published method | `pt.undecided.market-study-content-undefined` | Open: no rule exists | Stops and raises the open question (open question 3) |
 | The caller asks whether a source of evidence about a competitor, or evidence naming a person, may be used | `pt.undecided.market-evidence-sources-undefined` | Open: no rule exists; the evidence is not used on this capability's word | Stops and raises the open question (open questions 4 and 5) |
-| The study is asked for as a required part of an opportunity assessment | `pt.undecided.market-study-for-new-product-idea` | Open: no source makes the study a condition of the assessment or carries it there | Stops and raises the open question (open question 1) |
 
 ## Rules enforced
 
@@ -94,7 +95,7 @@ Edges to capabilities of `pt:journey/new-product-proposal` only.
 
 ## Open questions
 
-1. Whether the capability covers the market of a new product idea, and how its study reaches the opportunity assessment: no context-map row runs from Marketing to New product & ontology proposals, and the assessment's contract names no market study.
+1. Settled in part (steward survey, Product Evolution 9): Marketing studies the new market, and the assessment uses the study where it exists, not as a condition (guarantee 6; the `parallel_with` edge to Opportunity assessment stands). Still open: no context-map row runs from Marketing to New product & ontology proposals. `pt.undecided.market-study-for-new-product-idea` is no longer used here.
 2. Who puts the market question at the assessment of an opportunity (the journey names the Venture proposer and the Product marketer). Who checks the study is settled: the Business analyst role approves it before use (Go-to-Market 9).
 3. What a study must contain, and whether it must follow a method published by Business Support.
 4. Which sources of market evidence may be used and what limits apply to gathering and using information about competitors (US federal and state law first, then Canada); the RAG holds no source.

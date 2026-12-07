@@ -11,6 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
 ---
 
 # Team usage reporting

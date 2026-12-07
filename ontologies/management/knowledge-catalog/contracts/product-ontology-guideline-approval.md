@@ -31,7 +31,7 @@ Promises the Technical Team, Governance and every Product Team that a product-on
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The proposed guideline | A new product-ontology guideline, or a change to one, as the Technical Team proposes it | Technical Team, Knowledge Engineering (`tech:capability/product-ontology-guideline-drafting`). Open: whether directly or through Technical standards (open question 3) | no | always |
+| The proposed guideline | A new product-ontology guideline, or a change to one, as the Technical Team proposes it | Technical Team: drafted in Knowledge Engineering (`tech:capability/product-ontology-guideline-drafting`) and submitted by Technical standards (Architecture & Standards 4), over the row "proposed ⇄ approved standards" | no | always |
 | The existing guidelines and recorded decisions | The guidelines with their Established or Proposed tags, and the Decisions from review the proposal must fit | Governance (this repository) | no | always |
 | The result of the consistency checks | Whether the ontology checks pass on the proposal (`tech:capability/ontology-consistency-checking`, journey stage 2) | Technical Team, Knowledge Engineering | no | Open: whether it is required (open question 5) |
 | The CTO's agreement | That the CTO agrees with the decision | `mgmt:role/chief-technology-officer` | no | always, for an approval (Shared Operations 1) |
@@ -61,7 +61,8 @@ Promises the Technical Team, Governance and every Product Team that a product-on
 4. An approved guideline is not marked Established until the decision is recorded in a Decisions from review table ("An approved guideline is marked Established only once the decision is recorded"; `CLAUDE.md`, Product ontology guidelines).
 5. The decision changes no guideline's wording: the Technical Team owns the methods and proposes changes to them (README, Who decides; entry, Where it sits).
 6. Standards records each decision with its reasons (Shared Operations 1).
-7. Product Teams are heard through the comments the Technical Team's proposal records; Standards runs no consultation of its own ("Product Teams are heard through the Technical Team's proposal"; Shared Operations 2).
+7. Product Teams are heard through the comments the Technical Team's proposal records; Standards runs no consultation of its own ("Product Teams are heard through the Technical Team's proposal"; Shared Operations 2). The Product Teams' stewards are heard before the change goes to Standards (Product Ontology 18), so a proposal that reaches Standards already carries their comments.
+8. A proposal reaches Standards only through Technical standards, which submits it; a guideline proposal sent from Knowledge Engineering directly is not taken up (Architecture & Standards 4; "A guideline proposal arrives through Technical standards").
 
 ## Error behaviour
 
@@ -74,7 +75,7 @@ Promises the Technical Team, Governance and every Product Team that a product-on
 | The Management Team does not approve the proposed guideline | `mgmt.declined.guideline-kept-proposed` (new) | The guideline stays Proposed; the reasons are given (guarantee 3) | The Technical Team redrafts from the reasons, or leaves it Proposed |
 | An approved guideline is to be marked Established and the decision is not recorded, or a guideline Standards has not approved is to be marked Established | `mgmt.not-ready.guideline-not-approved-in-standards` (existing) | The guideline stays Proposed (guarantee 4) | Takes the guideline to Standards, or has the decision recorded |
 | The decision is to be passed to Governance for recording and no link carries it | `mgmt.undecided.guideline-decision-recording-handoff` (new) | The decision is not treated as recorded | Stops and raises the open question (open question 2) |
-| A proposal arrives from Knowledge Engineering and no route into Standards is set | `mgmt.undecided.guideline-proposal-route` (new) | Open | Stops and raises the open question (open question 3) |
+| A proposal arrives from Knowledge Engineering directly, not through Technical standards | `mgmt.undecided.guideline-proposal-route` (to be reworded or retired: the route is decided, Architecture & Standards 4) | Nothing is decided on it (guarantee 8) | Sends it through Technical standards |
 
 ## Rules enforced
 
@@ -95,12 +96,12 @@ No catalog rule yet. From the Management domain map, Standards row ("Only approv
 - Specification: [`../specifications/product-ontology-guideline-approval.feature`](../specifications/product-ontology-guideline-approval.feature)
 - Rules: none in the catalog yet.
 - Decisions: Management domain map, Decisions from review, "Does Standards belong with governance or shared services?"; Responsibilities confirmed in review, "Approving technical standards proposed by the Technical Team | Standards".
-- Cross-domain contracts: none. The Technical row "proposed ⇄ approved standards" has a contract ([`technical-standards-to-standards-proposed-and-approved-standards`](../../../technical/knowledge-catalog/contracts/technical-standards-to-standards-proposed-and-approved-standards.md)) from Technical standards, not from Knowledge Engineering; whether it carries guidelines is open question 3.
+- Cross-domain contracts: the Technical row "proposed ⇄ approved standards" has a contract ([`technical-standards-to-standards-proposed-and-approved-standards`](../../../technical/knowledge-catalog/contracts/technical-standards-to-standards-proposed-and-approved-standards.md)) from Technical standards, which now submits guideline proposals too (Architecture & Standards 4).
 
 ## Open questions
 
-1. Decided (Shared Operations 2): Product Teams are heard through the Technical Team's proposal.
+1. Decided (Shared Operations 2; Product Ontology 18): Product Teams' stewards are heard before the change goes to Standards, through the Technical Team's proposal.
 2. How the decision reaches a Decisions from review table, and which (entry, open question 2).
-3. The route of a proposal into Standards, and of the decision back to Knowledge Engineering (entry, open question 3).
+3. Decided (Architecture & Standards 4): the proposal comes through Technical standards, and the decision goes back on the same row. The decision text also says Standards decides it "in its one approval capability" (Technical standards approval); this capability still holds its own approval, as its graph mode requires. Whether it becomes a review step like AI agent standards approval is a graph change for the steward.
 4. Whether rules already tagged Established count as approved, and how a guideline not proposed by the Technical Team is decided (entry, open questions 4 and 5).
 5. Whether consistency checks must pass before Standards decides (entry, open question 7). The CTO's agreement is required (Shared Operations 1).
