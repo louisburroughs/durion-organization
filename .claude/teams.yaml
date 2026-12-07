@@ -44,7 +44,8 @@ teams:
     prefix: bss
     members: []
     facilitation: bss-coaching-advice
-    facilitation_kind: consensus facilitation (Business Support's Coaching & Advice; Business Support facilitating its own disagreement is a parked question)
+    facilitation_kind: mediation by the Coaching & Advice member, who steps outside the debate and takes no side (decided 7 December 2026, Business Support domain map)
+    facilitator_steps_out: true
     escalation: mgmt-strategy-governance
     escalation_kind: Governance, whose answer returns the matter to the team
     unresolved: The Board
