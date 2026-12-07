@@ -91,7 +91,7 @@ Edges to capabilities of `bss:journey/kaizen-gemba-walk` only.
 | `tech:capability/cross-team-improvement-sharing` | parallel_with | `pt:capability/cross-team-improvement-sharing` | Same stage 3; each team's own side of the walk (graph relations; "Each team improves its own processes") |
 | `tech:capability/cross-team-improvement-sharing` | parallel_with | `mgmt:capability/cross-team-improvement-sharing` | As above |
 | `tech:capability/cross-team-improvement-sharing` | parallel_with | `bss:capability/cross-team-improvement-sharing` | As above |
-| `tech:capability/cross-team-improvement-sharing` | precedes | `tech:capability/consensus-decision-making` | Stage 3 before stage 4, "Each team's decision on what to adopt". Order only: the lesson is input to the team's own process improvement, and nothing says the walk starts a consensus decision |
+| `tech:capability/cross-team-improvement-sharing` | triggers | `tech:capability/team-process-improvement` | Guarantee 7: a lesson brought back goes first to Team process improvement (Team Management 13). Proposed for pass 2, in place of the `precedes` edge to `tech:capability/consensus-decision-making`: the consensus follows from Team process improvement, not from the walk |
 
 ## Links
 
@@ -106,7 +106,7 @@ Edges to capabilities of `bss:journey/kaizen-gemba-walk` only.
 
 1. How often walks happen (journey stage 1 gap).
 2. What form a walk takes for a remote US workforce (journey stage 2 gap).
-3. Whether the Technical Team must show an improvement at a walk or shows only what it offers.
+3. *Closed (Team Management 13, 7 December 2026):* the team shows only what it chooses to offer (guarantee 6).
 4. What may not be shown: material about individual members, or practice that is sensitive for a product or another team.
 5. No cross-domain contract for the two-way walks row; which side writes it is not decided, so no event is designed.
 6. Where the material shown and the lessons brought back are kept, and for how long.

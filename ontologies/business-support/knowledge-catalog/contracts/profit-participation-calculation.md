@@ -20,11 +20,14 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
 ---
 
 # Profit participation calculation: capability contract
 
-Promises a team that its profit participation is calculated under the profit participation rules in force and issued to it, and promises the Management Team that Business Support applies the rules without deciding, changing or adding to them, and returns the calculated allocations. It never allocates a team's share, pays anything or records anything in the books. Written for `bss:journey/new-product-economics`, stage 5; the capability's other journeys were not examined (capability entry, "Used by").
+Promises a team that its profit participation is calculated under the profit participation rules in force, reviewed by a Business Support role and confirmed against the books by Accounting & financial reporting before it is issued to the team, and promises the Management Team that Business Support applies the rules without deciding, changing or adding to them, and returns the calculated allocations. It never allocates a team's share, pays anything or records anything in the books. Written for `bss:journey/new-product-economics`, stage 5, which leaves that journey by the decision of 7 December 2026 (steward survey, Financial Advisory 10); the capability's other journeys were not examined (capability entry, "Used by").
 
 ## Inputs
 

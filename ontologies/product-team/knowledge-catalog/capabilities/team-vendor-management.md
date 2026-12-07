@@ -14,6 +14,8 @@ sources:
   - bss:catalog/policy/procurement-advice-is-advisory
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
 ---
 
 # Team vendor management
@@ -65,8 +67,8 @@ Candidate, from the graph:
 
 ## Exceptions
 
-- **The contract is not signed.** Agreed terms and drafts bind nobody ([Business Support's signature policy](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md), point 1); an unsigned contract is not filed as a vendor contract.
-- **The vendor is one every product depends on.** Its contract and the relationship sit in Procurement (Management Team); it is not a team vendor ([`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md); context-map row "Contracts with vendors every product depends on"; `bss:catalog/contract/contract-drafting`, guarantee 5).
+- **The contract is not signed.** Agreed terms and drafts bind nobody ([Business Support's signature policy](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md), point 1); an unsigned contract is not filed as a vendor contract, and a provider becomes a team vendor only once the contract is signed (steward survey, Finance 12). The signature result goes first to Outside service contracting.
+- **The vendor is one every product depends on.** Procurement (Management Team) publishes which vendors are shared and holds their contracts and the relationship; it is not a team vendor, and a product's end leaves it untouched (Finance 13) ([`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md); context-map row "Contracts with vendors every product depends on"; `bss:catalog/contract/contract-drafting`, guarantee 5).
 - **Advice differs from the team's view.** Vendor advice is advice; the team decides ([`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)).
 - **A legal hold covers the records.** They are kept while it applies; the team carries the hold out ([`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)).
 - **The drafted entry is not approved.** It does not stand (graph mode; candidate).
@@ -111,7 +113,7 @@ Other teams' journeys:
 
 ## Open questions
 
-1. **How the signed contract reaches Purchasing & outside services.** No context-map row carries a signed vendor contract from Contract support or from Governance to this subdomain. Needs agreement from `bss-legal` and `mgmt-strategy-governance`.
+1. **How the signed contract reaches Purchasing & outside services.** Settled in part (Finance 12): the signature result goes to Outside service contracting, in this subdomain. No context-map row yet carries it from Contract support or from Governance. Needs agreement from `bss-legal` and `mgmt-strategy-governance`.
 2. **Who decides a renewal, a renegotiation or an exit**: the accountable role (graph mode reason: "a person's decision") or the team by consensus (the journey "Reviewing and renewing a team vendor", stage 3, uses Consensus decision-making). For the steward.
 3. **Where the signed copy is kept.** Stage 8 lists this capability beside Corporate records keeping (Management Team). Whether the team keeps the signed contract, a copy, or only a reference to it is not recorded. Needs agreement from `mgmt-strategy-governance`.
 4. **What a performance review tests, and how often**, is not recorded; Business Support publishes review guidance, which is advice.

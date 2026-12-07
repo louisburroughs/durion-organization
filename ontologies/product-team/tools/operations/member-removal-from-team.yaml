@@ -24,7 +24,7 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "pt:operation/member-removal-from-team/record-removal-raised"
-    purpose: "Record that members have raised that a member should leave the team, so the matter can go to the team's consensus decision."
+    purpose: "Record that members have raised that a member should leave the team, as the first step, so that a TMLU review follows before the team's consensus decision."
     kind: command
     when_to_use: >-
       Use it when members raise that a member should leave the team and the matter is to be brought to the

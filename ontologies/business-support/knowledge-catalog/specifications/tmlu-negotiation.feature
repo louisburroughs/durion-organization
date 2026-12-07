@@ -9,26 +9,60 @@
 #          ontologies/business-support/domain-models/journey-map.md ("Onboarding a new Business Support Team member", stages 2 to 4);
 #          ontologies/technical/domain-models/journey-map.md ("Transferring a member to the Business Support Team", stage 6);
 #          bss:catalog/contract/new-member-onboarding (guarantees 1 and 2);
-#          bss:catalog/contract/tmlu-commitment-negotiation-support (guarantee 5)
-# Not specified because undecided: facilitation of the team's own negotiation by its own TMLU facilitation; what
-#          becomes of a transferred member's earlier TMLU; whether first responsibilities are allocated before the
-#          negotiation for a member who arrives by transfer; how the team agrees a TMLU; what happens when no
-#          negotiated commitments are reached. See Open questions in capabilities/tmlu-negotiation.md.
+#          bss:catalog/contract/tmlu-commitment-negotiation-support (guarantee 5);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, 6, 7 and 16)
+# Decided 7 December 2026 (steward survey): a first TMLU, of a new or transferred member, is negotiated after the first
+#          responsibilities are allocated by consensus, and is agreed by the team's consensus before it is recorded
+#          (Team Management 5); a transferred member's first TMLU that cannot be agreed leaves the transfer standing, goes
+#          to mediation by a Coaching & Advice member who steps outside the debate, then to Governance, and returns to the
+#          team, the transfer being reported with the TMLU marked pending (Team Management 6); a missed commitment is
+#          renegotiated only after a held TMLU review (Team Management 7); Business Support may facilitate its own
+#          team's negotiation by a member not party to the matter (Team Management 16).
+# Not specified because undecided: what becomes of a transferred member's earlier TMLU; a new hire's first TMLU or a
+#          renegotiation that cannot be agreed; whether a renegotiated TMLU needs the team's consensus.
+#          See Open questions in capabilities/tmlu-negotiation.md.
 Feature: TMLU negotiation
   Negotiating each member's Team Member Letter of Understanding with the rest of the team.
 
   Scenario: A new member's first TMLU is negotiated between the member and the rest of the team
     Given a person has been handed to the Business Support Team as its new member
     And the new member has been passed on from onboarding for the first TMLU
+    And the team has allocated the new member's first responsibilities by consensus
     When the new member and the rest of the team negotiate the member's commitments
-    Then the negotiated commitments are passed on to be recorded in the team's own TMLU records
+    And the team agrees the negotiated commitments by consensus
+    Then the agreed commitments are passed on to be recorded in the team's own TMLU records
     And onboarding holds no content of the TMLU
 
   Scenario: A member who has moved from the Technical Team negotiates a first TMLU with the Business Support Team
     Given the Business Support Team has selected a member of the Technical Team
     And the member has moved to the Business Support Team with a handover
+    And the team has allocated the member's first responsibilities by consensus
     When the member and the rest of the team negotiate the member's commitments
-    Then the negotiated commitments are passed on to be recorded in the Business Support Team's own TMLU records
+    And the team agrees the negotiated commitments by consensus
+    Then the agreed commitments are passed on to be recorded in the Business Support Team's own TMLU records
+
+  # Steward survey, Team Management 5 (7 December 2026).
+  Scenario: A first TMLU is not recorded without the team's consensus
+    Given a new or transferred member and the rest of the team have negotiated the member's first commitments
+    When the Business Support Team has not agreed them by consensus
+    Then nothing is passed on to be recorded as the member's first TMLU
+
+  # Steward survey, Team Management 6 (7 December 2026).
+  Scenario: A transferred member's first TMLU that cannot be agreed leaves the transfer standing
+    Given a member has moved to the Business Support Team from the Technical Team
+    When the member and the team cannot agree the member's first TMLU
+    Then the transfer stands
+    And the transfer is reported with the member's first TMLU marked pending
+    And the first TMLU goes to mediation by a Coaching & Advice member who steps outside the debate
+    And if it is still not agreed, to Governance for a new perspective, which returns the matter to the team
+    And the first TMLU is recorded only when the team itself agrees it by consensus
+
+  # Steward survey, Team Management 7 (7 December 2026).
+  Scenario: A missed commitment is renegotiated only after a held review
+    Given a commitment in a member's TMLU was missed by its agreed date
+    When the commitment is to be renegotiated
+    Then the renegotiation starts only once a TMLU review of the commitment has been held
+    And no renegotiation is opened on a raised commitment alone
 
   Scenario: The negotiated commitments stay in the team's own TMLU records
     Given a member and the rest of the team have negotiated the member's commitments
@@ -40,6 +74,13 @@ Feature: TMLU negotiation
     Given no facilitation of the negotiation has been asked for
     When the member and the rest of the team negotiate the member's commitments
     Then the negotiation needs nobody's approval and no facilitator
+
+  # Steward survey, Team Management 16 (7 December 2026).
+  Scenario: The team's own negotiation may be facilitated by a member not party to it
+    Given the Business Support Team asks for facilitation of a negotiation inside the team
+    When TMLU facilitation is given
+    Then it is given by a Coaching & Advice member who is not party to the negotiation
+    And the facilitator holds no TMLU record and decides no commitment
 
   Scenario: No AI agent takes part in a negotiation
     Given a member's TMLU is being negotiated

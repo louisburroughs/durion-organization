@@ -48,7 +48,7 @@ Feature: Profit participation calculation
     And the Business Support Team supplies no rule of its own
 
   Scenario: No figure is given for a product with no profit
-    Given a product that is proposed, or that runs on a funding envelope and has no profit yet
+    Given the team's product runs on a funding envelope and has no profit yet
     When a profit participation is asked for the product
     Then no profit participation figure is calculated or issued for it
 

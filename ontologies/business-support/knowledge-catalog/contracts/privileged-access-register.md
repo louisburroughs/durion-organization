@@ -96,15 +96,15 @@ The `parallel_with` edge to Identity lifecycle management at stage 6 is reported
 - Capability entry: [`../capabilities/privileged-access-register.md`](../capabilities/privileged-access-register.md)
 - Specification: [`../specifications/privileged-access-register.feature`](../specifications/privileged-access-register.feature)
 - Rules: [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md), [`../policies/emergency-access-not-held-in-identity-access-management.md`](../policies/emergency-access-not-held-in-identity-access-management.md)
-- Decisions: Business Support domain map, Decisions from review, "Does Identity & access management hold emergency (break-glass) access?" and "Who holds the company-wide view of key-person dependency?"
-- Cross-domain contracts it relies on: none. No context-map row carries a declaration of accounts into Identity & access management, or a flag out of it to Enterprise risk or Workplace technology & support, so none was written (open questions 2 and 3).
+- Decisions: Business Support domain map, Decisions from review, "Does Identity & access management hold emergency (break-glass) access?" and "Who holds the company-wide view of key-person dependency?"; Business Support decisions from the steward survey, Data Management & Security 9 (7 December 2026)
+- Cross-domain contracts it relies on: none. No context-map row carries a declaration of accounts into Identity & access management, a flag out of it to the holding team, or the read access of Workplace technology & support, so none was written (open questions 2 and 3).
 
 ## Open questions
 
 1. What the register covers: precondition 2 is not yet true (entry, open question 1).
 2. How access the register cannot see is declared, for every team (entry, open question 2).
-3. Where a flag goes: the graph's relations to Enterprise risk and Workplace technology & support have no context-map row (entry, open question 3).
-4. Whether a company-wide register of single-holder access fits the decision that each team manages its own key-person dependency (entry, open question 4). Guarantee 2 keeps the flag inside the register until this is decided.
-5. Shared secrets a leaver knew, and access left with no holder (entry, open questions 5 and 6). Guarantee 3 covers only what the register shows.
-6. Who may read the register (entry, open question 8).
+3. The rows that carry a flag to the holding team and the read access of Workplace technology & support; where the flag goes is decided (Data Management & Security 9; entry, open question 3).
+4. Settled (Data Management & Security 9): flags go only to the holding team.
+5. Settled (Data Management & Security 9): the team names shared secrets and sole-held access in its handover and finds a second holder; Identity & access management changes shared secrets at revocation.
+6. Settled (Data Management & Security 9): the holding team and Workplace technology & support may read the register; which roles in the holding team is not recorded.
 7. The existing code `bss.declined.emergency-access-not-held-here` is worded for a request to be granted emergency access; it is reused here for a request made of the register.

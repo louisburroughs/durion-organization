@@ -13,6 +13,7 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/contract/consensus-decision-making
   - mgmt:catalog/contract/strategy-to-product-roadmap-improvement-strategic-themes
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
 ---
 
 # Roadmap prioritization

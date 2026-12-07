@@ -53,6 +53,8 @@ Promises the rest of Finance & Investor Relations, and Procurement, that a suppl
 1. Procurement has passed the purchase on for payment (procurement-to-payables contract; "Paying a supplier places no order", Given).
 2. The supplier's invoice has been matched to the purchase (graph, mode reason: "matched invoices"; "The corporation's matched invoices are supplied as payments due for a payment run", Given).
 3. For paying: a payment run that includes the invoice has been approved (`mgmt:capability/payment-run-planning`, guarantees 1 and 2; "A supplier is paid for the corporation's purchase in an approved payment run", second Given).
+4. For paying: Treasury controls administration has released the run, and the person paying neither scheduled nor released it ("A supplier is paid only from a released run, by a separate role"; Finance & Investor Relations 4).
+5. For paying: the purchase has cleared the security, privacy and sanctions checks ("A purchase that has not cleared its checks is not paid"; Finance & Investor Relations 18).
 
 ## Guarantees
 
@@ -61,7 +63,8 @@ Promises the rest of Finance & Investor Relations, and Procurement, that a suppl
 3. No supplier is paid outside a payment run a role holder has approved ("No supplier is paid outside an approved payment run").
 4. Every payment is passed on for recording in the books ("Every payment to a supplier is recorded").
 5. Nothing here places or changes an order, and no payment due is supplied for an invoice whose purchase Procurement has not passed on ("Paying a supplier places no order").
-6. No cash is released on an assumed authority: who may release a payment under the bank mandate is not recorded (entry, open question 1; no scenario).
+6. No cash is released here: a supplier is paid only from a run Treasury controls administration has released, by a role holder who neither scheduled nor released it ("A supplier is paid only from a released run, by a separate role").
+7. No supplier is paid for a purchase that has not cleared the security, privacy and sanctions checks ("A purchase that has not cleared its checks is not paid").
 
 ## Error behaviour
 
@@ -73,7 +76,8 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | A payment due is to be supplied, or a supplier paid, and the invoice has not been matched | `mgmt.not-ready.supplier-invoice-not-matched` (*new*) | No payment due is supplied and nothing is paid | Has the invoice matched in supplier invoice processing, then starts again |
 | The purchase is a team's own, made within its limits | `mgmt.declined.purchase-not-the-corporations` (*new*) | Nothing is paid under this contract | Uses team purchase payment (`mgmt:catalog/contract/team-purchase-payment`) |
 | The supplier is to be paid and no approved payment run includes the invoice | `mgmt.not-ready.payment-run-not-approved` | The supplier is not paid (guarantee 3) | Waits for an approved run; the payment due stays supplied |
-| The release of the payment under the bank mandate is asked for | `mgmt.undecided.cash-movement-authority-not-defined` | No cash is moved on an assumed authority (guarantee 6) | Stops and raises the open question (entry, open question 1) |
+| The supplier is to be paid and the run has not been released | Code to be added (see the knock-on notes for this domain) | The supplier is not paid (guarantee 6) | Waits for Treasury controls administration to release the run |
+| The supplier is to be paid and the purchase has not cleared its checks | Code to be added (see the knock-on notes for this domain) | The supplier is not paid (guarantee 7) | Takes it back to Procurement |
 | It is asked who confirms that what was bought was received before payment | `mgmt.undecided.receipt-confirmation-before-payment` | Open | Stops and raises the open question (entry, open question 2) |
 | The bank has not confirmed the payment | `mgmt.provider-unavailable.bank-payment-not-confirmed` | The supplier is not treated as paid and nothing is passed on as a payment made | Asks the bank again; Open |
 | A payment is returned, or was made in error or twice | `mgmt.undecided.supplier-payment-returned-or-in-error` (*new*) | Nothing is corrected by assumption | Stops and raises the open question (entry, open question 6) |
@@ -85,7 +89,8 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 - `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: precondition 1 and guarantee 5.
 - Management context map, Capital planning to Payables, "Payments are made within the cash plan" (no catalog entry): precondition 3, guarantees 1 to 3.
 - `mgmt:catalog/policy/books-kept-per-team-and-consolidated`: guarantee 4 (point 3).
-- Management context map, Governance to Capital planning, "Signing authority and the bank mandate" (no catalog entry): guarantee 6 holds until the authority is recorded.
+- Management context map, Governance to Capital planning, "Signing authority and the bank mandate" (no catalog entry), with Finance & Investor Relations 4: precondition 4, guarantee 6.
+- Finance & Investor Relations other 18 (Procurement's checks are conditions a purchase waits on): precondition 5, guarantee 7.
 
 ## Related capabilities
 

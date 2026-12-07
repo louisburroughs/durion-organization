@@ -93,9 +93,9 @@ Responsibility allocation (precondition 1; and, since the steward survey decisio
 
 ## Open questions
 
-1. Who confirms a finding: the responsibilities steward, the member concerned or the team (entry, open question 3).
+1. *Settled (steward survey decision, Team Management 6):* the member concerned confirms. Still open: which role proposes, and who confirms a finding that names no member (entry, open question 3).
 2. What overcommitted means; no measure is defined, so the overcommitment output is open (entry, open question 2).
 3. Where members' commitments come from while a TMLU for Management Team members is not ratified (entry, open question 4).
 4. Whether coverage is checked per subdomain, per role or per responsibility, and whether a missing deputy is a finding (entry, open questions 5 and 6).
-5. Which confirmed gaps go to Membership & hiring: every one, or only one that reallocation has not closed (entry, open question 7).
+5. *Settled (steward survey decision, Team Management 6):* only a gap reallocation has not closed goes to Membership & hiring.
 6. How often the review is made (entry, open question 1).

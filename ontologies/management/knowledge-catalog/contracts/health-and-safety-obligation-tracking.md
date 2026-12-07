@@ -32,10 +32,10 @@ Promises the corporation that its workplace health and safety obligations are tr
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The health and safety obligations | The published obligations and their required controls | Compliance (`mgmt:capability/obligations-register-publication`; the obligations register) | no | always |
-| The incident facts | The facts of a health and safety incident, as recorded in Organizational well-being | Organizational well-being (context-map row "Health and safety obligations; reporting back"; `mgmt:catalog/contract/workplace-health-and-safety`, Outputs) | Open: whether they may identify a person (entry, open question 1) | for a report or for filing content |
+| The incident facts | The facts of a health and safety incident, as recorded in Organizational well-being | Organizational well-being (context-map row "Health and safety obligations; reporting back"; `mgmt:catalog/contract/workplace-health-and-safety`, Outputs) | no: trends and facts that identify no person; named records that law requires are kept and inspected inside Human Resources (steward survey Risk & Compliance 7) | for a report or for filing content |
 | That a filing needs health and safety content | Which routine compliance filing falls due and what it must state on health and safety | Compliance (`mgmt:capability/regulatory-filings-and-inspections`); same subdomain | no | for a routine filing |
 | Where people work | The places whose rules apply | Employment & separation (`mgmt:capability/employee-record-keeping`; journey stage 2). Open: no context-map row carries it to Compliance (entry, open question 4) | Open: the work location of a person is personal data; whether only places cross is not recorded | when an obligation depends on the place |
-| The approval | That the accountable role holder has approved a prepared report to an authority, or not accepted it | Compliance officer | no | before any report is made |
+| The approval | That the accountable role holder has approved the whole filing the health and safety content goes in, or not accepted it: one approval, given in Regulatory filings and inspections (steward survey Risk & Compliance 10) | Compliance officer | no | before the content is supplied as part of a filing |
 
 ## Outputs
 
@@ -43,15 +43,14 @@ Promises the corporation that its workplace health and safety obligations are tr
 | --- | --- | --- | --- |
 | The health and safety obligations, as tracked | The published obligations, made known as published | Organizational well-being (context-map row; cross-domain contract `mgmt:catalog/contract/compliance-to-organizational-well-being-health-and-safety-obligations`) | no |
 | The tracking of the obligations | Which obligations apply, what reporting each requires and where it stands | Held in Compliance | no |
-| The health and safety content of a filing | What the filing states on health and safety, prepared from the incident facts | Compliance (`mgmt:capability/regulatory-filings-and-inspections`, Inputs "The content of the filing"); same subdomain | Open, as the incident facts |
-| The prepared report, for approval | A health and safety report to an authority as drafted; never the report as made | Compliance officer | Open, as the incident facts |
-| The approved report | The report the role holder approved, for making to the authority | Open: made from here or through Regulatory filings and inspections (entry, open question 2); the authority is an external party reached through Compliance's anti-corruption layer | Open, as the incident facts |
+| The health and safety content of a filing | What the filing or report states on health and safety, prepared from the incident facts | Compliance (`mgmt:capability/regulatory-filings-and-inspections`, Inputs "A health and safety report due" and "The content of the filing"); same subdomain | no |
+| The prepared report, for approval | A health and safety report as drafted, for the one approval of the whole filing; never the report as made | Compliance officer, in Regulatory filings and inspections | no |
 
 ## Preconditions
 
 1. The health and safety obligations are published in the obligations register (`mgmt:capability/obligations-register-publication`; policy, point 1; scenario "Health and safety obligations are tracked as Compliance has published them", Given).
 2. For filing content or a report: Organizational well-being has reported back the incident facts it recorded (`mgmt:catalog/contract/workplace-health-and-safety`, guarantee 3; scenario "The health and safety content of a routine filing comes only from what Organizational well-being has recorded", second Given).
-3. For a report made to an authority: the Compliance officer has approved it (scenario "Nothing is reported to an authority until a role holder has approved it").
+3. For a report made to an authority: it goes as a filing through Regulatory filings and inspections, where the Compliance officer approves the whole filing once (scenario "Nothing is reported to an authority until a role holder has approved it"; steward survey Risk & Compliance 10).
 
 ## Guarantees
 

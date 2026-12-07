@@ -6,18 +6,19 @@
 #          independent audit, the outside auditor as a role and roles held outside Durion),
 #          ontologies/management/domain-models/context-map.md (External parties, External auditors and Governance),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate capability, mode and roles),
-#          mgmt:catalog/contract/financial-statement-preparation (precondition 2)
+#          mgmt:catalog/contract/financial-statement-preparation (precondition 2),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 8)
 # rules: mgmt:catalog/policy/outside-audit-arranged-in-governance
-# Not covered, because undecided: whether the board itself appoints the auditor (gap in
-# mgmt:journey/outside-audit-cycle, stage 1); whether the audit firm is chosen and ordered through
-# Procurement; what makes an auditor independent; who signs the engagement; what follows when the
-# auditor does not take the engagement or reports late; how the shortfalls an audit finds reach
-# Compliance. See Open questions in capabilities/outside-auditor-arrangement.md.
+# Not covered, because undecided: what makes an auditor independent; who signs the engagement; what follows
+# when the auditor does not take the engagement or reports late.
+# See Open questions in capabilities/outside-auditor-arrangement.md.
 Feature: Outside auditor arrangement
 
   Scenario: An outside auditor is arranged for an audit that is due
     Given an audit of Durion's books and controls is due
     And the Corporate secretary has selected an auditor outside Durion
+    And the board has appointed that auditor
+    And the engagement has been ordered through Procurement
     When the Corporate secretary engages the auditor
     Then an outside auditor stands as arranged for the audit of Durion's books and controls
     And the audit engagement has the outside auditor report to the board
@@ -40,3 +41,15 @@ Feature: Outside auditor arrangement
     When the auditor's report is recorded
     Then the auditor's findings are available to board reporting for the board
     And the findings are recorded as coming from the outside auditor
+
+  Scenario: The board appoints the auditor chosen in Governance
+    Given the Corporate secretary has selected an auditor outside Durion
+    And the board has not appointed it
+    When the engagement is to be handed to the auditor
+    Then nothing is handed to the auditor
+    And the selection is taken to the board through board reporting
+
+  Scenario: Governance passes the auditor's findings to Compliance
+    Given the outside auditor's findings have been recorded in Governance
+    When the findings are passed on for follow-up
+    Then Compliance receives them from Governance

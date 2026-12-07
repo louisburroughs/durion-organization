@@ -182,13 +182,11 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [1, 3]
-    guarantees: [1, 3, 4]
+    guarantees: [1, 3, 4, 7]
     errors:
       - "tech.not-ready.mandatory-change-tooling-not-approved"
       - "tech.not-ready.mandatory-change-not-declared"
-      - "tech.undecided.mandatory-change-tooling-route"
       - "tech.undecided.mandatory-change-tooling-recipients"
-      - "tech.undecided.mandatory-change-tooling-use-binding"
     permission: "tech:permission/mandatory-change-tooling/publish-change-tooling"
     callers:
       roles:
@@ -199,9 +197,44 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "The tooling being made available, before any team receives it."
+      what_is_approved: "The tooling, with its Semantic Versioning version number, being made available directly to the Product Teams on the row 'pipeline tooling, CI checks' and to Shared services management, by a Pipeline tooling engineer other than its builder."
     open: true
-    open_note: "Whether teams receive the tooling directly or through Shared services management, whether every team or every Product Team receives it, and whether use binds a team are open (contract open questions 2, 4 and 5)."
+    open_note: "Whether every team or every Product Team receives it is open (contract open question 5). Use is optional (decision, Delivery Practices & Tooling 6)."
+
+  - id: "tech:operation/mandatory-change-tooling/check-change-made"
+    purpose: "Check, in a Product Team's own pipeline, whether the declared mandatory change is made in the team's product, and give a result the team may pass to Shared services management as evidence."
+    kind: query
+    when_to_use: >-
+      Use it in the team's own pipeline once the team has made the declared change with the tooling.
+      A passing result is accepted evidence that the change is made (decision, Delivery Practices &
+      Tooling 6).
+    when_not_to_use: >-
+      It makes no change, reports nothing to Shared services management by itself and is not the only
+      evidence: a team that does not use the tooling declares the change with its own proof.
+    inputs:
+      - fact: "The tooling for the mandatory change"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: "Taken into the team's own pipeline by its own choice."
+    outputs:
+      - fact: "The tooling's check result"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4, 8]
+    errors:
+      - "tech.not-ready.mandatory-change-tooling-not-approved"
+      - "tech.not-permitted.mandatory-change-tracking-by-technical-team"
+    permission: "tech:permission/mandatory-change-tooling/check-change-made"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "That Shared services management accepts the result as evidence needs agreement from mgmt-shared-operations, and no context-map row yet carries it from the Product Teams to Shared services management."
 
   - id: "tech:operation/mandatory-change-tooling/read-change-tooling"
     purpose: "Read the approved tooling for a declared mandatory change, and which change it is for."
@@ -251,7 +284,7 @@ events:
     operation: "tech:operation/mandatory-change-tooling/publish-change-tooling"
 
 open_questions:
-  - "No operation records or passes on completion evidence: what counts as evidence and how it reaches Shared services management are open (contract open question 1)."
+  - "Completion evidence is the tooling's check result (check-change-made) or the team's own declared proof; the team passes either to Shared services management, so no operation here passes it on (decision, Delivery Practices & Tooling 6)."
   - "No operation gives help to a stuck team: what help this capability gives is open (contract open question 6)."
   - "No operation takes in the declared change or the method by an agreed link: no context-map row carries either (contract open question 4)."
-  - "No cross-domain contract covers the row \"pipeline tooling, CI checks\" into the Product Teams' DevOps, so no event to DevOps is listed."
+  - "No event to DevOps is listed yet; the row \"pipeline tooling, CI checks\" carries the release (decision, Delivery Practices & Tooling 4) and its cross-domain contract defines no event for this tooling."

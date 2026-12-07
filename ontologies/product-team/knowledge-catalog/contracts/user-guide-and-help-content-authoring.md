@@ -47,13 +47,13 @@ Promises Customer support, the team's launch readiness check and, through public
 | The draft content | A guide or piece of help content awaiting the accountable role's check | Education content author | no, as *Proposed*; Open (open question 7) |
 | The approved content | A guide or piece of help content the accountable role approved for publication, published from one source | Customers, through the support desk's help centre and as in-product help, and any further channel the team adds (steward survey, Shared Operations other 19, answered by Customer Experience). Open: no context-map row runs from Customer onboarding & education to Customers (open question 4) | no, as *Proposed*; Open (open question 7) |
 | Notice of what the published content says | That approved content has been published, and what it now says | Customer support; Support specialist (Customer Experience shared kernel; `pt:journey/help-content-update`, stage 5) | no |
-| The state of the content for a release | Whether the help content asked for a release has been approved | Product launch coordination, Marketing (`pt:journey/product-launch`, stage 4; `pt:journey/release-education-readiness`, stage 4). Open: no context-map row carries it (open question 2) | no |
+| The state of the content for a release | Whether the help content asked for a release has been approved | Product launch coordination, Marketing, as part of the result of `pt:journey/release-education-readiness` (stage 4), which the launch's readiness check calls (steward survey, Customer Experience 10). Open: no context-map row carries it (open question 2) | no |
 
 ## Preconditions
 
 1. A help content need has been stated (scenario "Approved help content can be published and support is told", first Given; entry, Starts when).
 2. What the content says the product does is in the published language, that is, approved and published by Approved knowledge publishing (scenario "Help content describes the product only in the published language", Given; cross-domain contract, Exposed).
-3. Before publication: the Education content author has checked and approved the content (scenarios "Approved help content can be published and support is told" and "Help content that is not approved is not published"; rests on the candidate mode).
+3. Before publication: the Education content author has checked and approved the content, its accessibility included (scenarios "Approved help content can be published and support is told", "Help content that is not approved is not published" and "Help content is checked for accessibility when it is approved"; rests on the candidate mode and on the steward survey, Customer Experience 11 and Go-to-Market 11).
 
 ## Guarantees
 
@@ -62,9 +62,11 @@ Promises Customer support, the team's launch readiness check and, through public
 3. Content that is not approved is never published ("Help content that is not approved is not published").
 4. Declined content does not stand; content approved earlier for the same need stays as it was ("Declined help content does not stand").
 5. What the content says the product does comes only from the approved catalog; evidence, proposals and drafts are not described as the product's behaviour, and the content changes the meaning of no entry ("Help content describes the product only in the published language"; cross-domain contract, Permitted interactions).
-6. For a release being launched, whether the help content asked for has been approved can be stated at the readiness check ("The state of the help content for a release is known at the launch readiness check"). It promises no route to Product launch coordination and no definition of "ready" (open question 2).
+6. For a release being launched, whether the help content asked for has been approved can be stated at the readiness check, as part of the result of release education readiness, which the launch stage calls; the launch does not call this capability directly ("The state of the help content for a release is known at the launch readiness check"; Customer Experience 10). It promises no context-map row to Product launch coordination and no definition of "ready" (open question 2).
+7. Approved content is published from one source, both to the support desk's help centre and as in-product help, and to any further channel the team has added; the two never hold different versions ("Approved help content is published from one source to the help centre and in-product help"; Shared Operations other 19, answered by Customer Experience).
+8. No content is approved without an accessibility check made here, using Product design & UX's Accessibility design and the Technical Team's accessibility practice guidance ("Help content is checked for accessibility when it is approved"; Customer Experience 11; Go-to-Market 11).
 
-It promises nothing about accessibility, about how content reaches customers, about the disclosure gate, or about content already published from a corrected entry (open questions 1, 4, 6 and 8).
+It promises nothing about which accessibility standard binds in law, about the disclosure gate, or about content already published from a corrected entry (open questions 1, 6 and 8).
 
 ## Error behaviour
 

@@ -48,7 +48,7 @@ operations:
         from: "bss:subdomain/people-practice-training-materials"
         personal_data: false
         required: open
-        note: "Its content is not recorded (contract open question 3)."
+        note: "Its content is not recorded (contract open question 2)."
       - fact: "Outside programme"
         from: "external party: training provider"
         personal_data: false
@@ -229,5 +229,5 @@ open_questions:
   - "No operation reviews whether the training was useful: no Business Support capability covers it (gap in bss:journey/marketing-training-cycle, stage 4)."
   - "No operation marks the training offer at the library's scheduled review (Marketing & Analytics Enablement 4 and 5): an operation to propose and approve the review marks is needed."
   - "The row 'marketing methods, training', Out to the team, for Product Teams has no cross-domain contract, so no event to Marketing (Product Team) is written."
-  - "Accessibility requirements for training material are not set out (contract open question 4)."
+  - "Accessibility requirements for training material are not set out (contract open question 3)."
   - "Choosing an outside trainer needs a person (graph mode reason); searching for a provider sits in External training programme sourcing, whose scope beyond people practice is open."

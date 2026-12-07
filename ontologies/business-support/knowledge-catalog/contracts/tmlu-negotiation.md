@@ -23,6 +23,10 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)
 ---
 
 # TMLU negotiation: capability contract

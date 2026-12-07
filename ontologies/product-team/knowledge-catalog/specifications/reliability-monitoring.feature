@@ -2,11 +2,10 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/reliability-monitoring
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer; pt:catalog/policy/team-keeps-its-customer-contract-register
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer; pt:catalog/policy/team-keeps-its-customer-contract-register; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6, 11)
 # Roles are candidates from the Product Team graph. No times, thresholds or targets are stated because none is recorded.
 # That monitoring runs with no approval beforehand and is reviewed afterwards rests on the graph's candidate mode (AI-autonomous) and its reason.
-# Not specified because undecided: how a detected failure is recognised as a team vendor's and where that notice goes;
-#          what the team's own targets are and who sets them; whether measured reliability is reported outside SRE;
+# Not specified because undecided: what the team's own targets are and who sets them; whether measured reliability is reported outside SRE;
 #          what happens when operational signals or the observability tooling are not available.
 Feature: Reliability monitoring
   Observing the running product and tracking its reliability against the team's

@@ -4,11 +4,12 @@
 # capability: pt:capability/price-setting
 # sources: ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions; delegated and reserved),
 #          ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stages 3 to 5),
-#          ontologies/product-team/knowledge-graph/graph.yaml (mode reason)
+#          ontologies/product-team/knowledge-graph/graph.yaml (mode reason),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6, 7, 14)
 # rules: pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit, pt:catalog/invariant/consensus-not-voting,
 #        bss:catalog/policy/financial-advice-is-advisory
-# Not covered, because undecided: what follows when the preferred price falls outside the limit; a limit with
-# no value; a revised price for existing subscribers. See Open questions in capabilities/price-setting.md.
+# Not covered, because undecided: what the limit measures; what follows Governance's answer to a request
+# for a price outside the limit. See Open questions in capabilities/price-setting.md.
 Feature: Price setting
 
   Scenario: The team sets the product's prices within the team pricing limit
@@ -24,11 +25,32 @@ Feature: Price setting
     When the product's prices are asked for
     Then the proposal is not given as the product's prices
 
-  Scenario: A price outside the team pricing limit is not set by the team
+  Scenario: Every price change is agreed by the team's consensus
+    Given the Pricing steward proposes a new price or a change to a price
+    When the change is to take effect
+    Then the team has agreed it by consensus
+    And the Pricing steward has not set it alone
+
+  Scenario: A price outside the team pricing limit goes to Governance as a request
     Given the team pricing limit is published
     And a price proposal falls outside the limit
     When the proposal is checked against the limit
     Then the proposed price is not the product's price
+    And the team may send it to Governance as a request
+
+  Scenario: Prices stand while the limit has no value and are re-checked once it has one
+    Given the team pricing limit has no value
+    And the team has agreed a price proposal by consensus
+    When the proposal is checked against the limit
+    Then the agreed prices stand as the product's prices
+    And they are marked to be re-checked once Governance publishes a value
+
+  Scenario: A revised price leaves existing customers on their terms until renewal
+    Given the team has agreed a revised price
+    And customers hold subscriptions on the old price
+    When the revised price stands
+    Then the existing customers keep their terms until renewal
+    And Customer success & accounts moves them at renewal
 
   Scenario: Pricing advice remains advice
     Given the team has asked Business Support for pricing advice

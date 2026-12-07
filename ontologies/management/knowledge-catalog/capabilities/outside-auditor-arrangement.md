@@ -13,6 +13,8 @@ sources:
   - mgmt:catalog/contract/financial-statement-preparation
   - mgmt:catalog/contract/control-testing
   - mgmt:catalog/contract/board-reporting
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
 ---
 
 # Outside auditor arrangement

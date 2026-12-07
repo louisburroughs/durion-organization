@@ -164,14 +164,14 @@ operations:
         required: always
         note: "Which request the recommendation answers."
     outputs:
-      - fact: "Fitting recruiting partners"
+      - fact: "Fitting recruiting partners, with the sourcing advice"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
       - fact: "Notice that no partner fits"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
     preconditions: [2]
-    guarantees: [1, 3]
+    guarantees: [1, 2, 3, 5]
     errors:
       - "bss.not-found.no-fitting-recruiting-partner"
     permission: "bss:permission/recruiting-partner-search/read-partner-recommendation"
@@ -186,7 +186,7 @@ operations:
 
 open_questions:
   - "No context-map row links Recruiting partner sourcing to the Product Teams, so no cross-domain contract exists and no event is defined for the request in or the recommendation out (contract open question 1)."
-  - "No cross-domain contract carries partner requirements to Sourcing & purchasing advice or sourcing advice back (People Enablement to Procurement Advisory); no event is defined for it."
+  - "No cross-domain contract carries partner requirements to Sourcing & purchasing advice or sourcing advice back (People Enablement to Procurement Advisory); no event is defined for it. The advice comes back through Recruiting partner sourcing (People Enablement 11); the return direction needs a context-map row."
   - "The team's request is an input, not an operation: under this mode every command needs approval before effect, and an approved request would read as a gate on the team. How a request is recorded is open."
   - "hand-over-partner-requirements has no error code: the contract names no failure for it."
   - "The outside-buying limit has no value, so a partner's fee cannot be tested against it (bss.undecided.delegated-limit-values)."

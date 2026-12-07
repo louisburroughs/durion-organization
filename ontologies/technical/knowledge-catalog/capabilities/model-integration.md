@@ -15,6 +15,9 @@ sources:
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
   - tech:catalog/policy/model-providers-watched-in-automation-agent-tooling
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
 ---
 
 # Model integration
@@ -28,7 +31,8 @@ Subdomain **Automation & agent tooling**, in the Technical Team's **AI & Agent E
 - **External party:** AI model providers (Technical context map, section 3: "AI model providers | Automation & agent tooling | models, APIs | Two-way"). Every external interface goes through an anti-corruption layer: "A vendor's product model or a specification's own vocabulary is translated into Durion's reusable assets and standards at the edge." For this capability the anti-corruption layer is the thing built.
 - **Business Support, Identity & access management:** both context maps carry "access requests", two-way, between Automation & agent tooling and Identity & access management. Sandbox access to the provider is requested there (journey stage 3, Access provisioning).
 - **Same subdomain:** Model provider watch, whose role contributes "provider change and end-of-support input to the integration layer" (graph).
-- In the journey, the integration goes on to Component maintenance and release and the Recommendation and adoption register (stage 5), both in Reusable frameworks & components (Architecture & Standards). No context-map row runs from Automation & agent tooling to Reusable frameworks & components (Open questions 6).
+- In the journey, the integration goes on to Component maintenance and release and the Recommendation and adoption register (stage 5), both in Reusable frameworks & components (Architecture & Standards). Every released version is entered in the register with its adopting teams (decisions-steward-survey, AI & Agent Engineering 1); it is released through Component maintenance and release only if the Technical Team agrees it is a shared component products embed (AI & Agent Engineering 8). No context-map row runs from Automation & agent tooling to Reusable frameworks & components (Open questions 6).
+- **Management Team, Procurement:** holds a shared contract with the AI model provider; each team, the Technical Team included for its sandboxes, gets its own account under it (decisions-steward-survey, AI & Agent Engineering 7). No context-map row carries the request for an account to Procurement (Open questions 2).
 
 ## Roles
 

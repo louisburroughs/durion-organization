@@ -66,16 +66,15 @@ Settled by a recorded decision, a domain map, a catalog rule or the graph (candi
 - **The watch changes nothing in a product.** The Technical Team runs nothing in production; Product Teams build, deploy and run their own products (Technical domain map, scope decision "Production operations").
 - **A recommendation binds no team.** Only standards approved in Standards bind teams (Technical domain map; [register contract](../contracts/recommendation-and-adoption-register.md), guarantee 7). Acting on a finding is the adopting team's own choice.
 - **What a product ships is watched by its own team.** Each Product Team records the components its product ships, with tooling the Technical Team provides (Technical domain map, Decisions from review); Dependency watch tooling (`tech:capability/dependency-watch-tooling`) is that tooling. The watch here covers what the Technical Team recommended, as shown in the one register.
-- **A changed recommendation is not changed by the watch alone.** A role approves any changed recommendation (graph mode reason; candidate).
-- **The watch selects no replacement vendor and decides no exit.** For a vendor every product depends on, a replacement is selected in Shared vendor selection and the contract is held in Procurement ([policy](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)); who decides that a vendor must be replaced is not set (gap, `mgmt:journey/supplier-exit`, stage 4).
-- **Supplier risk is not assessed here.** It sits in Procurement, in [Supplier risk and exit planning](../../../management/knowledge-catalog/capabilities/supplier-risk-and-exit-planning.md) (Management Team, draft).
+- **A changed recommendation is not changed by the watch.** The watch's finding triggers Build-or-buy evaluation, which approves a changed recommendation (steward survey, Architecture & Standards 13).
+- **The watch selects no replacement vendor and decides no exit.** For a vendor every product depends on, a changed recommendation is approved in Build-or-buy evaluation, a replacement is selected in Shared vendor selection and the contract is held in Procurement ([policy](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md); steward survey, Architecture & Standards 13).
+- **Supplier risk is not assessed here.** It sits in Procurement, in [Supplier risk and exit planning](../../../management/knowledge-catalog/capabilities/supplier-risk-and-exit-planning.md) (Management Team, draft), which feeds its findings into the watch (steward survey, Architecture & Standards 13).
 - **No legal opinion on a licence.** Advice on changed licence terms is Business Support's (graph edge to Intellectual property support; `tech:journey/recommended-component-watch`, stage 2, Open-source licence advice).
 
 Not settled; each is an open question:
 
 - What counts as a recommended component (Open questions 1).
 - The limits of unattended watching (Open questions 2).
-- Which role approves a changed recommendation (Open questions 3).
 - The outside sources cannot be read (Open questions 6).
 - A missed or false finding found at the review afterwards (Open questions 7).
 
@@ -109,9 +108,9 @@ None is needed. A finding names a component, its vendor or project, and what cha
 
 1. **What counts as a recommended component.** What counts as a recommendation is not decided (register contract, `tech.undecided.what-counts-as-a-recommendation`). In this journey it decides whether the vendor's service behind a shared component, such as the standard billing service, is watched here.
 2. **The limits.** "Needs nobody per case" (mode reason); no limit is recorded: which feeds and advisories are read, what counts as a change worth a review, when a person is asked first.
-3. **Who approves a changed recommendation, and in which capability.** The mode reason says "a role approves"; the owner is the Sourcing analyst (candidate). `tech:journey/recommended-component-watch`, stage 3, reviews the recommendation here and in Build-or-buy evaluation; whether the approval is this capability's or that one's is not recorded. Until it is, the watch only proposes a change.
-4. **Links the graph has and the context maps do not:** vulnerability and threat advisories from Business Support's Security operations & incident response into Component sourcing; advice on changed licence terms from Business Support's Intellectual property support; and a finding that a shared vendor must be replaced from Component sourcing to Procurement (the only row there carries the selection, into the Management Team; the Management side's own open question 6 on Supplier risk and exit planning is the reverse direction).
-5. **Vendor failure.** The journey's trigger includes a vendor that "fails" or "no longer meets requirements"; the capability's description names only vulnerabilities, licence changes and end of support. Whether the watch covers the rest, or only Supplier risk and exit planning does, is not recorded.
+3. **Who approves a changed recommendation, and in which capability.** Decided (steward survey, Architecture & Standards 13): Build-or-buy evaluation approves it (Sourcing analyst, candidate). The watch only proposes.
+4. **Links the graph has and the context maps do not:** vulnerability and threat advisories from Business Support's Security operations & incident response into Component sourcing; advice on changed licence terms from Business Support's Intellectual property support; and supplier-risk findings from Procurement (Supplier risk and exit planning) into the watch, which the steward survey decision now implies (Architecture & Standards 13; listed in the survey knock-on notes). Whether a finding also goes from Component sourcing to Procurement is not recorded.
+5. **Vendor failure.** Decided (steward survey, Architecture & Standards 13): the watch covers vendor failure and unmet requirements as well. The graph description still names only vulnerabilities, licence changes and end of support.
 6. **Outside sources cannot be read.** Through whom the vendors' and projects' notices are received, and what follows when they cannot be read, is not recorded.
 7. **The review afterwards.** What the review of the watch's unattended work covers, and what follows a missed or false finding, is not recorded.
 8. **How soon.** No period is recorded for putting a finding up for review or for telling adopters.

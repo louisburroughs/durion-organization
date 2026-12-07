@@ -21,23 +21,23 @@ operations:
     purpose: "Prepare a change that every Product Team must make, with its proposed fixed date, for a person to declare."
     kind: command
     when_to_use: >-
-      Use it when a standard, a regulation, a shared vendor's change or a vendor's exit forces every
+      Use it when an approved standard, or a Management Team decision to exit a vendor, forces every
       Product Team to change by a fixed date. An agent may help draft the change in a session the
       Shared services agreement owner is driving.
     when_not_to_use: >-
-      A prepared change binds no team; it is published only through publish-mandatory-change. It never
-      plans or does the work in a product, and never makes the method or the tooling.
+      A prepared change binds no team; it is published only through publish-mandatory-change. Do not use it
+      without a recorded forcing decision. It never plans or does the work in a product, and never makes the method or the tooling.
     inputs:
-      - fact: "The forcing change"
-        from: "open"
+      - fact: "The recorded decision that forces the change"
+        from: "mgmt:subdomain/standards"
         personal_data: false
         required: always
-        note: "A shared vendor's change or exit comes from Procurement; a standard or a regulation from Standards; other sources open."
+        note: "An approved standard from Standards, or the Management Team's consensus decision to exit a vendor (Shared Operations 4 and 5)."
       - fact: "The accepted exit plan"
         from: "mgmt:subdomain/procurement"
         personal_data: false
         required: conditional
-        note: "When the change follows a vendor's exit. Open: whether the exit must be decided first."
+        note: "When the change follows a vendor's exit, with the decision to exit (Shared Operations 5)."
       - fact: "The technical judgement on scope and feasibility"
         from: "mgmt:role/chief-technology-officer"
         personal_data: false

@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/roadmap-prioritization
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/contract/strategy-to-product-roadmap-improvement-strategic-themes
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/contract/strategy-to-product-roadmap-improvement-strategic-themes; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
 # Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
 # "Prioritization proposal" and "agreed roadmap" are proposed names (shape only).
 # Not specified because undecided: what the roadmap supplies to the operating budget and over which link;
@@ -50,3 +50,12 @@ Feature: Roadmap prioritization
     When the Product Team reaches consensus on a proposed order
     Then the proposed order is the agreed roadmap
     And the Management Team neither approves nor declines the roadmap through the strategic themes
+
+  # Decisions from the steward survey, Product Evolution 3.
+  Scenario: An imposed change is re-prioritized only on Product engineering's assessment
+    Given a mandatory cross-team change, a retired standard or an ending AI model affects the product
+    And Product engineering has not yet reported its assessment of the change
+    When the Roadmap steward is to propose a new order for the change
+    Then no order is proposed for it
+    And once the assessment is in hand, the team orders the change by consensus
+    And a declared mandatory change goes on to Mandatory change planning, and any other to Roadmap item handoff with its binding date

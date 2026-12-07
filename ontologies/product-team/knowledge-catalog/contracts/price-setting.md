@@ -19,11 +19,15 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
 ---
 
 # Price setting: capability contract
 
-Promises the team that the product's prices are the ones it has agreed, and promises the corporation that they are within the team pricing limit. It states no law and no value of the limit. The grouping of inputs and outputs is *Proposed*.
+Promises the team that the product's prices are the ones it has agreed by consensus, and promises the corporation that they are within the team pricing limit, that a price outside it goes to Governance only as a request, and that prices which stood while the limit had no value are re-checked once it has one. It states no law and no value of the limit. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -32,7 +36,7 @@ Promises the team that the product's prices are the ones it has agreed, and prom
 | The plans to be priced | The plans and what each includes | Pricing & subscriptions (Plan and subscription design) | no | always |
 | Findings for the proposal | Market, customer and usage findings | Business analytics (Business analyst) | no; findings are about the customer base, not a named person | when available |
 | Pricing advice | Options and their financial effect, as advice | Pricing, budgeting & expense advisory (Business Support Team). Open: the context-map row lands in Team budget & P&L | no | when the team asked for it |
-| The team pricing limit | The limit as published | Service catalog & service levels (Business Support Team). Open: no row lands it in Pricing & subscriptions; its value is not defined | no | always |
+| The team pricing limit | The limit as published, or that it has no value | Service catalog & service levels (Business Support Team). Open: no row lands it in Pricing & subscriptions; its value is not defined | no | always |
 | The team's agreement | That the team has agreed the proposal by consensus | Consensus decisions & escalation (team decision record) | no | for prices to stand |
 
 ## Outputs

@@ -116,4 +116,4 @@ Edges to other capabilities of `mgmt:journey/supplier-exit` only.
 3. Whether the change binds every Product Team or every team (entry, open question 3).
 4. How the method and the tooling reach the Product Teams, and the change reaches the Technical Team (entry, open questions 4 and 5).
 5. What a team's progress consists of and what shows the change done (entry, open question 8).
-6. In a vendor's exit, whether the exit must be decided before the change is declared (entry, open question 6).
+6. Decided (Shared Operations 4 and 5): in a vendor's exit, the exit is decided by Management Team consensus before the change is declared.

@@ -76,9 +76,9 @@ operations:
       required: true
       approver_role: "mgmt:role/management-responsibilities-steward"
       moment: before_effect
-      what_is_approved: "The coverage findings, before they stand and are passed on."
+      what_is_approved: "That the member concerned has confirmed each coverage finding before it stands and is passed on; the role records the member's confirmation (steward survey decision, Team Management 6)."
     open: true
-    open_note: "Contract open question 1: who confirms a finding is not recorded; the approver named is the capability's candidate owner. Open questions 2 and 3: overcommitment and members' commitments."
+    open_note: "Contract open questions 2 and 3: overcommitment and members' commitments. Which role proposes a finding stays open (Management domain map, open question 7)."
 
   - id: "mgmt:operation/responsibility-coverage-review/approve-coverage-findings"
     purpose: "Confirm drafted coverage findings so that they stand and are passed on to Responsibility allocation and to Membership & hiring."

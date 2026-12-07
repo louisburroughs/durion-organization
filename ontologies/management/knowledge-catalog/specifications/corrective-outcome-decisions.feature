@@ -7,10 +7,11 @@
 #          from review: employee relations; the outcome of a complaint about a Management Team member),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/payroll-run stage 2;
 #          mgmt:journey/wage-complaint stages 4 and 5; mgmt:journey/conduct-complaint stage 5;
-#          mgmt:journey/termination stage 1)
+#          mgmt:journey/termination stage 1),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: who decides the outcome of a complaint that is not about a Management
-# Team member; which outcomes exist and on what grounds; what a correction of pay holds and by when it is
+# Not covered, because undecided: which role, other than the investigator, decides the outcome of a
+# complaint that is not about a Management Team member; which outcomes exist and on what grounds; what a correction of pay holds and by when it is
 # paid; what the people concerned and the team are told; a decider who is named in the complaint; a
 # challenge to an outcome; how a board decision about a C-level executive is applied.
 # See Open questions in capabilities/corrective-outcome-decisions.md.
@@ -22,6 +23,11 @@ Feature: Corrective outcome decisions
     Then the outcome is decided by a person and not by an AI agent
     And the outcome is recorded in Employment & separation
     And protection and support for the person who raised the complaint continue in Organizational well-being
+
+  Scenario: The investigator does not decide the outcome
+    Given a complaint has been investigated and its findings are recorded
+    When the outcome is decided
+    Then the person who decides it is not the person who investigated the complaint
 
   Scenario: An upheld wage complaint leads to a correction of pay in a pay run
     Given an employee's wage complaint has been investigated against time and pay records

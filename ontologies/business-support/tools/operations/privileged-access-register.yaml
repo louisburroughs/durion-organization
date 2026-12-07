@@ -57,11 +57,11 @@ operations:
         to: "bss:subdomain/identity-access-management"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 6]
+    guarantees: [1, 2, 3, 4, 6, 8]
     errors:
       - "bss.undecided.privileged-access-not-defined"
       - "bss.not-ready.privileged-accounts-not-declared"
-      - "bss.undecided.privileged-access-left-without-holder"
+      - "bss.not-ready.second-holder-not-found"
       - "bss.undecided.single-holder-flag-handover-message"
     permission: "bss:permission/privileged-access-register/record-privileged-access"
     callers:
