@@ -51,6 +51,7 @@ No input or output is personal data as the sources describe them. That a trial r
 1. The innovation is held in Local innovation (scenario "There is nothing to try until the innovation is captured"; `pt:journey/local-innovation-sharing`, stage 1 before stage 3; `pt:catalog/contract/innovation-capture`, guarantee 1).
 2. Before a trial is recorded: the Innovation liaison has chosen to try the innovation on a small scale (scenario "A trial ends with the Innovation liaison's judgement of the innovation's value", second Given; graph mode reason, "Choosing what to try ... needs a person").
 3. Before a trial result is recorded: the Innovation liaison has judged whether the trial showed value (same scenario, When; scenario "An assessment drafted by AI is not a trial result"; graph mode reason, "judging its value needs a person").
+4. Before a trial is recorded: the trial is funded, from the R&D share in an agreed split once a profit share exists, otherwise from the team's operating budget (scenarios "A trial is funded from the R&D share once a profit share exists" and "Until a profit share exists, a trial is funded from the operating budget"; Product Evolution 6).
 
 ## Guarantees
 
@@ -58,7 +59,9 @@ No input or output is personal data as the sources describe them. That a trial r
 2. No trial result is recorded until the Innovation liaison has judged the trial; an AI-drafted assessment is not one ("An assessment drafted by AI is not a trial result"; graph mode, AI-assisted, and its reason).
 3. A trial hands nothing to the Technical Team, passes nothing on as a new product idea, and records or assigns no intellectual property ("A trial shares and passes on nothing"; `pt:catalog/contract/innovation-sharing`, guarantee 2; `pt:catalog/contract/new-product-idea-referral`, guarantee 2; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, points 3 and 4).
 
-It promises nothing about where a trial runs, what it costs or who pays, nor that a trial must come before sharing or referral (open questions 1, 2 and 5).
+4. A trial draws on the R&D share only through a split the team has agreed by consensus, and asks for no separate consensus of its own; before a profit share exists it draws on the operating budget (precondition 4; Product Evolution 6).
+
+It promises nothing about where a trial runs or what it costs, nor that a trial must come before sharing or referral (open questions 1 and 5).
 
 ## Error behaviour
 
@@ -72,7 +75,7 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | A trial result is asked for, or is to be recorded, and the Innovation liaison has not judged the trial | `pt.not-ready.local-innovation-trial-result-not-judged` | No trial result is recorded or returned (guarantee 2) | Take the trial to the Innovation liaison for judgement |
 | A trial is asked to hand the innovation to the Technical Team, pass it on as a new product idea, or record or assign intellectual property | `pt.not-permitted.local-innovation-trial-hands-nothing-over` | Nothing is handed over, passed on, recorded as IP or assigned (guarantee 3) | Use Innovation sharing or New product idea referral; take IP to Intellectual property support (Business Support Team) |
 | It must be said whether a trial runs on the live product or in a non-production sandbox, or whether it may use customer data, and no rule says | `pt.undecided.local-innovation-trial-environment-undefined` | Open: no trial is run on an assumed environment | Stop and raise the open question (open question 1) |
-| A trial is to be funded and it is not decided whether from the R&D share or the operating budget | `pt.undecided.innovation-trial-funding-source` (existing) | Open: nothing is committed to the trial on an assumption | Stop and raise the open question (open question 2) |
+| A trial is to be recorded and neither the agreed R&D share nor, before a profit share exists, the operating budget funds it | Proposed code pt.not-ready.innovation-trial-not-funded (not yet in errors.md); replaces `pt.undecided.innovation-trial-funding-source`, settled by Product Evolution 6 | No trial is recorded (precondition 4) | Have the trial covered in the team's agreed split, or in its operating budget, then ask again |
 | It must be said whether the team decides what is tried, or what "small scale" bounds, and no rule says | `pt.undecided.local-innovation-trial-decision-undefined` | Open: no trial is recorded on an assumed rule | Stop and raise the open question (open question 4) |
 
 ## Rules enforced

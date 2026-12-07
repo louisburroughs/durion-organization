@@ -14,6 +14,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
 ---
 
 # Knowledge graph authoring: capability contract
@@ -24,7 +25,7 @@ Promises the team, and everything that reads the product's knowledge graph (impa
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The catalog's entries | The concepts the graph holds a node for, with their ids | Catalog stewardship & change control (Meaning approval, `pt:capability/meaning-approval`). Open: whether only approved entries (open question 2) | no | always |
+| The catalog's entries | The concepts the graph holds a node for, with their ids | Catalog stewardship & change control (Meaning approval, `pt:capability/meaning-approval`). Only entries whose meaning is approved become concept nodes (Product Ontology 2) | no | always |
 | Domains, actors, roles and journeys | The model's elements to hold as nodes | Domain modeling & context mapping (same domain) | no | always |
 | Operations and permissions | What the product's operations and permissions are, for graph-only nodes | Contracts & MCP tool catalog (same domain). Open: graph-only node types are not agreed (open question 1) | no | open |
 | The knowledge graph and catalog method | How meaning moves into the graph | Ontology engineering methods (Technical Team; row "ontology methods, coaching") | no | always |
@@ -41,7 +42,7 @@ Promises the team, and everything that reads the product's knowledge graph (impa
 
 ## Preconditions
 
-1. Before a concept node is added: the concept has an entry in the product's catalog (scenarios "A concept node is drawn from the catalog entry it stands for" and "The catalog's concepts only become concept nodes"; guide 8, step 18, item 1). Whether the entry must be approved is open (open question 2).
+1. Before a concept node is added: the concept has an entry in the product's catalog (scenarios "A concept node is drawn from the catalog entry it stands for" and "The catalog's concepts only become concept nodes"; guide 8, step 18, item 1), and its meaning has been approved (scenario "A concept whose meaning is not approved gets no concept node"; steward survey, Product Ontology 2, decided 7 December 2026).
 2. Before a graph change is merged: it has been checked with the validation tooling and the Domain modeler has approved it (scenarios "The graph change is checked before it is put for approval" and "A graph change stands only once the Domain modeler has approved it"; graph mode reason).
 
 ## Guarantees

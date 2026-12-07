@@ -69,7 +69,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the update kept the sandbox usable and current and stayed within the limits of unattended upkeep."
     open: true
-    open_note: "The limits of unattended upkeep and what 'current' means are not recorded (contract open question 2; entry, open question 7)."
+    open_note: "Who sets the limits is decided (Experimentation & Innovation 1), but the limits are not yet agreed, and what 'current' means is not recorded (contract open question 2; entry, open question 7)."
 
   - id: "tech:operation/sandbox-upkeep/withdraw-sandbox"
     purpose: "Retire a tools-development sandbox that is no longer needed, such as one kept for agent tooling the team has retired."
@@ -80,8 +80,8 @@ operations:
       person present; the Sandbox steward reviews afterwards what was retired.
     when_not_to_use: >-
       Do not use it without that notice, or on a production system or a Product Team's sandbox. It
-      changes no adopting team's product. It does not dispose of records the sandbox holds; a sandbox
-      still holding records that must be kept is not reported as fully retired.
+      changes no adopting team's product. It does not dispose of records the sandbox holds; records
+      still to be kept move to a Technical Team record store first.
     inputs:
       - fact: "The provisioned sandbox, for isolation and upkeep"
         from: "tech:subdomain/tools-development-sandboxes"
@@ -93,10 +93,10 @@ operations:
         required: always
         note: "From the Technology researcher at an experiment's end; in this journey from Consensus decisions & escalation and Reusable frameworks & components, on no context-map row (contract open question 3)."
       - fact: "The limits of unattended upkeep"
-        from: "open"
+        from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Contract open question 2."
+        note: "Not yet agreed (contract open question 2)."
     outputs:
       - fact: "The retired sandbox"
         to: "tech:role/sandbox-steward"
@@ -104,8 +104,12 @@ operations:
       - fact: "The record of upkeep"
         to: "tech:role/sandbox-steward"
         personal_data: false
+      - fact: "Records still to be kept"
+        to: "open"
+        personal_data: false
+        note: "A Technical Team record store under Records management & retention's rules (Experimentation & Innovation 1); which subdomain keeps it is not named (contract open question 1)."
     preconditions: [1, 3, 5]
-    guarantees: [2, 3, 4, 5, 6]
+    guarantees: [2, 3, 4, 5, 6, 7, 8]
     errors:
       - "tech.not-found.sandbox-not-found"
       - "tech.declined.not-a-tools-development-sandbox"

@@ -22,6 +22,9 @@ sources:
   - ontologies/product-team/knowledge-catalog/glossary.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
 ---
 
 # Automated testing: capability contract
@@ -38,14 +41,17 @@ Promises the Product Team, and DevOps which deploys its releases, that every bui
 | A drafted test | A new or changed test, drafted by AI or the Product engineer | Product engineering (graph mode reason) | no | when a test is added or changed |
 | The approval of a drafted test | That the Product engineer approves or declines it | Product engineer | no | before a drafted test is used |
 | The pipeline tooling and CI checks | The tooling the tests run on | CI/CD practices & pipeline tooling, Technical Team, into DevOps ([`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](../../../technical/knowledge-catalog/contracts/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md)) | no | always |
-| Test data | The data the tests run against. Open: whether it may include customer or production data (open question 2) | Open | Open | Open |
+| The Product engineer's approval of the change | That the Product engineer has approved the built change | Product engineer (Product Development 7) | no | before a verified change goes to DevOps |
+| Test data | The data the tests run against: synthetic or masked; customer or production personal data only under an exception granted in Security policy & risk (Product Development 15) | Product engineering; an exception from Security policy & risk, Business Support Team | no, unless an exception is granted | always |
+| Agent evaluation tooling | Evaluation tooling fit for a new model | AI & agent engineering, Technical Team, on its own context-map row (Product Development 5; row not yet in the context maps) | no | for a model change, when offered |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The test result | For a built change, which tests passed and which failed | Product engineering; DevOps (Delivery engineer, graph contributing role) | no |
-| A verified change | A change whose tests have passed, which may go on to DevOps as a release (glossary, *Release*) | DevOps (row "Product engineering \| DevOps \| releases") | no |
+| A verified change | A change the Product engineer has approved and whose tests have passed, which goes on to DevOps as a release (glossary, *Release*; Product Development 7) | DevOps (row "Product engineering \| DevOps \| releases") | no |
+| An evaluation gap | That a model change was tested with the team's own tests because no fitting evaluation tooling was offered | Product engineering; SRE (Production AI agent oversight) | no |
 | A failed change returned | A change whose tests failed, back for correction | Product engineering | no |
 | An approved test | A drafted test the Product engineer has approved, now run with the product's tests | Product engineering | no |
 
@@ -54,6 +60,8 @@ Promises the Product Team, and DevOps which deploys its releases, that every bui
 1. Before tests run: a built change exists (scenario "A built change is tested against the product's contracts before release"; made true by `pt:capability/feature-implementation` or `pt:capability/live-product-maintenance`).
 2. Before a test is written or run: the contract or catalog rule it checks has been approved (scenario "Tests are written to approved contracts, not drafts"; guidelines rule 2, *Established*).
 3. Before a drafted test is used: the Product engineer has approved it (scenario "A drafted test is used only once the Product engineer has approved it"; graph candidate secondary mode).
+4. Before a change goes to DevOps: the Product engineer has approved it and its automated tests have passed (scenario "A change passes to DevOps only once the Product engineer has approved it and its tests pass"; Product Development 7).
+5. Before tests use customer or production personal data: Security policy & risk has granted an exception (scenario "Tests run on synthetic or masked data"; Product Development 15).
 
 ## Guarantees
 

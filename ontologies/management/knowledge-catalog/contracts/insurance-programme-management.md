@@ -59,6 +59,9 @@ Promises Disputes & claims and the corporation that a claim made against the cor
 3. The insurance claim is handled in Enterprise risk; the defence is not directed, and nothing is settled, from here ("The insurance claim runs alongside the defence, which stays directed in Disputes & claims"; policy, point 1).
 4. A notification that could not be handed over is not recorded as made ("A notification is not recorded as made when it could not be handed over").
 5. No statement is made here that a claim is or is not covered except as the insurer's answer records it. No scenario; it follows from the provider being outside (graph).
+6. This capability is the corporation's single insurer-facing capability: every notice of a loss that may be insured, from any incident or team and not only from a declared emergency or a claim, is taken in here, and nothing else in the corporation notifies an insurer ("A loss that may be insured is taken in from any team or incident"; steward survey Risk & Compliance 3).
+7. Insurers' conditions for hires are passed to Talent acquisition from here, together with the conditions the risk position requires as supplied by Risk assessment and treatment ("Insurers' conditions for hires reach Talent acquisition from Insurance programme management"; steward survey Risk & Compliance 3).
+8. Where a claim is insured, the policy's consent terms on counsel and settlement are checked here and made known to the Disputes and claims coordinator before counsel is instructed or a settlement agreed; the defence is still directed in Disputes & claims ("Counsel and settlement on an insured claim are checked against the policy's consent terms"; steward survey Risk & Compliance 14).
 
 ## Error behaviour
 
@@ -72,7 +75,7 @@ All codes are *new* unless marked, proposed in this run's notes and not yet in t
 | No cover is recorded for the kind of loss | `mgmt.not-found.insurance-cover-not-recorded` | The absence is not a statement that the loss is uninsured | Asks the Enterprise risk officer |
 | The notification cannot be handed over, or the insurer or broker does not answer | `mgmt.provider-unavailable.insurer-or-broker-not-reached` | The notification is not recorded as made (guarantee 4) | Tries again; tells Disputes & claims that no answer has come |
 | The defence is to be directed, or a settlement agreed, from here | `mgmt.not-permitted.defence-not-directed-from-enterprise-risk` | Nothing is directed or agreed (guarantee 3) | Takes it to Disputes & claims |
-| It must be known how much control the insurer takes over the defence, the choice of counsel or a settlement | `mgmt.undecided.insurer-control-of-defence` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
+| The policy's consent terms on counsel or settlement for an insured claim are not recorded, so they cannot be checked (guarantee 8) | `mgmt.undecided.insurer-control-of-defence` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
 | It must be known when the insurer must be notified, or what follows a late notification | `mgmt.undecided.insurer-notification-timing` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
 | The insurer declines the claim, reserves its position, or the claim is not covered | `mgmt.undecided.claim-not-covered-or-declined` | The answer is recorded and made known (guarantee 2); nothing else follows | Stops and raises the open question (entry, open question 4) |
 | Cover is to be bound, changed or renewed | `mgmt.undecided.insurance-cover-binding-authority` | No cover is bound here | Stops and raises the open question (entry, open question 2) |
@@ -107,7 +110,8 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 
 ## Open questions
 
-1. The insurer's control over the defence, counsel and settlement (entry, open question 1).
+1. *Decided in principle (steward survey Risk & Compliance 14):* counsel and settlement on an insured claim follow the policy's consent terms, checked here (guarantee 8). The terms themselves depend on policy wording, which is not recorded (entry, open question 1).
+8. The notice of a loss from another team (steward survey Risk & Compliance 3) crosses no context-map row yet, and no operation in the tool design takes it in or passes insurers' conditions to Talent acquisition (steward-survey knock-on notes).
 2. Who may bind cover (entry, open question 2). No operation binds, changes or renews cover; the coverage in force is recorded as arranged.
 3. When and how an insurer must be notified (entry, open question 3).
 4. A claim that is not covered or is declined (entry, open question 4).

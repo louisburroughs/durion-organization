@@ -75,8 +75,9 @@ Promises a departing customer that the end of its subscription is carried out by
 4. Off-boarding ends no subscription, closes no environment and stops no billing itself: it calls for each where it sits (Pricing & subscriptions, DevOps, Revenue collection & billing operations) and records that it was done ("An off-boarding is carried out by the published process and ends complete"; off-boarding rule, statement 2).
 5. The off-boarding is recorded as complete only when precondition 5 holds, and completion is then confirmed to the customer (same scenario).
 6. No customer is off-boarded on the ground of a retirement the Management Team has not decided; off-boarding decides no retirement ("Every customer of a product is off-boarded only on a retirement the Management Team has decided").
-7. The reasons a customer gives for leaving are recorded and passed to Customer feedback & discovery ("The reasons a customer gives for leaving reach Customer feedback & discovery").
+7. The reasons a customer gives for leaving are recorded and passed to Customer feedback & discovery ("The reasons a customer gives for leaving reach Customer feedback & discovery"). A reason that names a contact stays as given in the off-boarding record, is passed on with the contact removed, and the Customer success partner is told it was held back ("Leaving reasons that name a contact are passed on with the contact removed"; Business Support's privacy policy, which governs off-boarding directly; steward survey, Customer Experience 8).
 8. It stops and resumes no service for non-payment, and decides no service credit or refund (capability entry, Exceptions; no scenario).
+9. A product retirement is off-boarded one customer at a time: one case per customer, and each environment closure called for and approved on that customer's case, never by one approval for the set ("A product retirement opens one off-boarding case per customer"; "In a retirement each customer's environment closure is called for and approved per customer"; Customer Experience 9).
 
 ## Error behaviour
 
@@ -99,7 +100,8 @@ Promises a departing customer that the end of its subscription is carried out by
 | A call or a confirmation is to cross to another domain and no agreed message carries it | `pt.undecided.off-boarding-handover-not-agreed` | Nothing passes on an unrecorded link | Stops and raises the open question (open question 2) |
 | A subscription stopped for non-payment is to pass to off-boarding and no rule says when | `pt.undecided.off-boarding-after-non-payment` | No customer is off-boarded on an assumed period | Stops and raises the open question (open question 3) |
 | It must be said what is returned, in what form or by when, or what notice the customer is owed, and no rule says | `pt.undecided.customer-data-return-terms` | Nothing is returned or deleted on an assumed term | Stops and raises the open question (open question 4) |
-| It must be said whether a step of a retirement is done here or in Product retirement execution | `pt.undecided.retirement-step-ownership` | Open: nothing is done twice or assumed done | Stops and raises the open question (open question 5) |
+| It must be said whether a step of a retirement other than the per-customer off-boarding case and environment closure is done here or in Product retirement execution | `pt.undecided.retirement-step-ownership` | Open: nothing is done twice or assumed done | Stops and raises the open question (open question 5) |
+| One approval is offered to cover the environment closures of several customers of a retired product | pt.not-permitted.retirement-closures-approved-as-a-set (proposed; not yet in errors.md) | No closure is called for on it (guarantee 9) | Has each customer's case approved on its own |
 | The customer withdraws its cancellation before the subscription is ended | `pt.withdrawn.customer-withdrew-cancellation` | Nothing further is called for. Open: what happens to a step already done | Open (open question 7) |
 
 ## Rules enforced
@@ -110,6 +112,7 @@ Promises a departing customer that the end of its subscription is carried out by
 - `pt:catalog/policy/team-keeps-its-customer-contract-register`: the input "What the contract obliges at the end" is read from the register.
 - `pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment`: guarantee 8 (central billing stops service for non-payment).
 - Guarantee 2 rests on the graph's candidate mode and its reason; no rule in a catalog states it.
+- Business Support's privacy policy (bss:catalog/policy/privacy-requirements-published-once-for-every-team) governs off-boarding directly: guarantee 7 (steward survey, Customer Experience 8). Listed without a code link until the graph's `governed_by` edge from this capability is added.
 
 ## Related capabilities
 

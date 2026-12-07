@@ -65,7 +65,9 @@ Promises Capital planning that the credit facilities in place, and the borrowing
 | --- | --- | --- | --- |
 | A named facility is asked for and none is recorded | `mgmt.not-found.credit-facility-not-recorded` | Nothing is returned as a facility; the capacity given is none (guarantee 2) | Checks whether a facility was ever arranged |
 | A facility is to be recorded as in place and its agreement is not signed under the authority Governance records | `mgmt.not-permitted.facility-signatory-not-authorized` | The facility is not recorded as in place (guarantee 3) | Has the agreement signed by someone on Governance's list |
-| Borrowing is to be approved, or a facility is to be arranged, and no rule says who approves borrowing | `mgmt.undecided.borrowing-approval-not-defined` | No borrowing is approved here (guarantee 7) | Stops and raises the open question (entry, open question 1) |
+| A facility is to be recorded as in place and the board has not decided the borrowing | `mgmt.not-ready.board-decision-not-given` | The facility is not recorded as in place (guarantee 7) | Waits for the board's decision through Board reporting |
+| The board did not approve the borrowing | `mgmt.declined.board-approval-not-given` | The facility is not recorded as in place (guarantee 7) | Open: what follows a refusal is not recorded |
+| A facility is to be put to the board and the Management Team has not agreed the borrowing by consensus | Code to be added (see the knock-on notes for this domain) | Nothing is put to the board and the facility is not recorded as in place | Takes it to the Management Team's consensus |
 | A covenant report is to be drafted and the financial figures have not been supplied | `mgmt.not-ready.covenant-figures-missing` | No report is drafted | Obtains the figures from Accounting & financial reporting |
 | A covenant report is to be issued and no role holder has approved it | `mgmt.not-ready.covenant-report-not-approved` | The report does not go to the lender (guarantee 5) | Takes the draft to approval |
 | A covenant report is to be issued and it has not passed the disclosure gate | `mgmt.not-ready.disclosure-gate-not-passed` | The report does not leave the company (guarantee 6) | Takes it through the disclosure gate |
@@ -88,6 +90,8 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 | --- | --- | --- | --- |
 | Credit facility management | parallel_with | Cash flow and treasury management (`mgmt:capability/cash-flow-and-treasury-management`) | Both are used in stage 2; no source says how the one's result enters the other's |
 | Credit facility management | precedes | Capital allocation (`mgmt:capability/capital-allocation`) | Order only: stage 2 comes before stage 4 in the journey map. Capital allocation's precondition 3 names the forecast, not the facilities |
+| Credit facility management | requires | Board reporting (`mgmt:capability/board-reporting`) | Precondition 4 (Finance & Investor Relations 2). Proposed; not yet in the graph |
+| Credit facility management | requires | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | Precondition 4 (Finance & Investor Relations 2). Proposed; not yet in the graph |
 
 ## Links
 
@@ -99,8 +103,8 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 
 ## Open questions
 
-1. Who may approve borrowing (entry, open question 1). Guarantee 7 holds until it is decided.
+1. Who may approve borrowing is settled (Finance & Investor Relations 2). No context-map row yet carries the matter from Capital planning to Board reporting; what follows a refusal is not recorded.
 2. How the disclosure gate applies to a covenant report, and by what link the report reaches it (entry, open question 3). Precondition 3 states the map's rule; nothing says how it is met.
 3. What follows a covenant at risk or not met, and whether it is financial exposure for Enterprise risk (entry, open question 4).
 4. The figures from Accounting & financial reporting and the output to the forecast stay inside Finance & Investor Relations, which may share a model; no cross-domain contract is needed for them.
-5. How Business Support's legal support for a facility agreement is asked for (entry, open question 7).
+5. Outside legal counsel supports the facility documents (Finance & Investor Relations 2); the route by which counsel is instructed is not recorded (entry, open question 7).

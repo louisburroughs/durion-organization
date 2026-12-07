@@ -41,6 +41,7 @@ Promises the teams, and a Product Team's SRE in particular, that a security aler
 | The start of the incident response | That the response has started, with the alert or report it rests on | Security incident response (same subdomain), as the incident record | Open (as the input) |
 | The product's team reached | That the Product Team's SRE is brought in for an incident in its product | Product Team, SRE (cross-domain contract, "Coordination of a security incident affecting the product") | no |
 | A request for corporate accounts or break-glass access | That the incident needs action on corporate accounts or emergency access | Open: Workplace technology & support (graph relation; no row, open question 3) | Open |
+| An unanswered alert or report escalated | That no role on call answered | The Management Team's emergency route, through the row "Emergency referrals to the Management Team" (Data Management & Security 5) | Open (as the input) |
 
 ## Preconditions
 
@@ -55,6 +56,8 @@ Promises the teams, and a Product Team's SRE in particular, that a security aler
 3. For an incident in a product, the Product Team's SRE is reached and the incident is handled jointly ("An incident in a product brings in the Product Team's SRE"; graph relation; cross-domain contract).
 4. Break-glass access is sought from Workplace technology & support; none is held or used here ("Break-glass access is reached, not held"; `bss:catalog/policy/emergency-access-not-held-in-identity-access-management`; `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk`, point 5).
 5. No emergency is declared here; an incident that crosses teams or cannot wait for consensus is referred through Security incident escalation (`bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`). No scenario of its own; it holds as for Security incident response.
+6. Out of hours, an on-call rotation of roles answers; if no role on call answers, the alert or report escalates to the Management Team's emergency route ("An on-call rotation of roles answers out of hours"; "Nobody answers out of hours"; Data Management & Security 5).
+7. A customer report out of hours is received here, not through the team's SRE, and starts triage; incident response starts only once triage confirms ("A customer report out of hours comes straight here"; Data Management & Security 5).
 
 ## Error behaviour
 
@@ -95,10 +98,10 @@ Not reported as edges: Reliability monitoring and Incident intake and reporting 
 
 ## Open questions
 
-1. Working hours, who is reachable, how, how fast, and how the duty is shared (entry, open question 1).
-2. What happens when nobody answers (entry, open question 2).
+1. Working hours, which roles hold the on-call rotation (a parked role question), how they are reached and how fast (entry, open question 1). That a rotation of roles answers is decided (Data Management & Security 5).
+2. How long to wait before an unanswered alert escalates; that it escalates to the Management Team's emergency route is decided (entry, open question 2).
 3. The route to Workplace technology & support for corporate accounts and break-glass access (entry, open question 3).
 4. What the Product Team's on-call members are given to reach this capability (entry, open question 4).
-5. Customer reports out of hours (entry, open question 5).
+5. Customer reports out of hours: decided that they come straight here; which Product Team capability passes them on, and the row, are open (entry, open question 5).
 6. The Technical Team has no row (entry, open question 6).
 7. Working-time and on-call rules for the people on duty, US states (not listed) and Canadian provinces: no source in the RAG (entry, open question 7).

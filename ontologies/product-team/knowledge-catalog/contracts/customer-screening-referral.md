@@ -71,7 +71,7 @@ Promises Compliance (Management Team) that a prospective customer is referred to
 ## Rules enforced
 
 - Product Team domain map, Decisions from review, "Who owns trade compliance (sanctions screening, export control, product classification)?": guarantee 2 and the not-permitted error. Not yet a Product Team catalog rule; the rule is Compliance's.
-- Guarantee 4 rests on the graph's mode reason (candidate).
+- Steward survey, Go-to-Market 2 (Product Team decisions): guarantees 4, 5 and 6 and the not-ready and declined errors. Not yet a catalog rule.
 
 ## Related capabilities
 
@@ -81,7 +81,9 @@ Edges to capabilities of `pt:journey/lead-to-signed-contract`.
 | --- | --- | --- | --- |
 | Customer screening referral | triggers | Sanctions and export screening (`mgmt:capability/sanctions-and-export-screening`) | The referral starts the screening (Management journey map, stages 1 and 2) |
 | Opportunity management (`pt:capability/opportunity-management`) | precedes | Customer screening referral | Stage 1 comes before stage 2; a referral needs a known prospect |
-| Customer screening referral | precedes | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | The graph places the referral "before terms are agreed"; no rule makes the result a condition, so the edge is order only |
+| Customer screening referral | precedes | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | The referral comes before terms are agreed; negotiation may go on while a match is pending, so the edge is order only (steward survey, Go-to-Market 2) |
+| Contract signature routing (`pt:capability/contract-signature-routing`) | requires | Customer screening referral | No contract is signed until the result is clear (guarantee 4) |
+| Subscription order handling (`pt:capability/subscription-order-handling`) | requires | Customer screening referral | No subscription is activated, and no self-service sign-up billed, until the result is clear (guarantees 4 and 6) |
 
 No edge is reported to Trade compliance advice (`bss:capability/trade-compliance-advice`): advice is asked for only when the team has a question, and nothing in the sources ties it to a referral.
 
@@ -95,9 +97,9 @@ No edge is reported to Trade compliance advice (`bss:capability/trade-compliance
 
 ## Open questions
 
-1. No context-map row carries the referral or the result: the Product Team map lands "Trade-compliance programme and screening" in Product engineering (entry, open question 3).
-2. Whether a result is a condition of agreeing terms, signing or activating (entry, open question 1).
-3. The action on an adverse result (entry, open question 2).
-4. Self-service sign-ups and existing customers (entry, open question 4).
+1. By decision Sales & customer contracts receives the result, but the Product Team map still lands "Trade-compliance programme and screening" in Product engineering (entry, open question 3).
+2. Settled (steward survey, Go-to-Market 2): a result is a condition of signing and activating, not of agreeing terms.
+3. Settled in part (steward survey, Go-to-Market 2): a blocked result closes the opportunity. What the prospect is told is open.
+4. Settled in part (steward survey, Go-to-Market 2): self-service sign-ups wait for a clear result before billing. Existing customers whose result changes are open.
 5. Which results Compliance returns besides cleared and adverse (for example a result that needs more facts) is for Compliance's contract.
 6. Personal data and the law on screening; no law is stated (entry, open questions 5 and 6).

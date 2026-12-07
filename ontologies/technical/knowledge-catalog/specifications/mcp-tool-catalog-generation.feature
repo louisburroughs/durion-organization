@@ -55,6 +55,13 @@ Feature: MCP tool catalog generation
     When a released generator is run on the product's files
     Then no tool for that operation carries a permission the generator assumed
 
+  Scenario: An operation lacking documentation or a permissions entry is left out and reported without stopping delivery
+    Given an operation in a product's OpenAPI.yaml lacks documentation or has no entry in permissions.yaml
+    When a released generator is run on the product's files in the team's pipeline
+    Then the catalog holds no tool for that operation
+    And the generator reports the operation left out and why
+    And the team's delivery is not stopped by the generator
+
   Scenario: The team, not the Technical Team, runs the generator and owns the catalog
     Given a generator version has been released to Product Teams
     When a team generates its MCP tool catalog

@@ -29,11 +29,11 @@ Promises the Management Team's Compliance that changes in the law that bind Duri
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The question as put to the outside service | The change, and what is asked about it | External party: the third-party expert service | no |
-| The current view | The legal obligations that bind Durion as approved here, each with its jurisdiction. Open: what the view is beside the register (open question 1) | Regulatory & compliance advisory | no |
-| New or changed obligations Business Support has come to know of | That something may bind the corporation, and where it comes from | Compliance (Management Team); [cross-domain contract](../../../management/knowledge-catalog/contracts/compliance-to-regulatory-compliance-advisory-legal-obligations.md), Required | no |
-| The legal requirements for privacy | What privacy law requires of Durion, and the jurisdiction of each requirement | Privacy & data protection; [cross-domain contract](regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements.md) | no |
-| The regulatory terms | The legal constraints contracts and templates must carry | Contract support (context map, section 1, "regulatory terms"; inside Legal, shared model) | no |
-| The record of the Regulatory advisor's approval | That the Regulatory advisor approved the change to the view before it was passed on | Regulatory & compliance advisory | no |
+| New or changed obligations Business Support has come to know of | That something may bind the corporation, where it comes from and its jurisdiction, as assessed and approved | Compliance (Management Team), which updates the register and declares any mandatory change (Legal 14); [cross-domain contract](../../../management/knowledge-catalog/contracts/compliance-to-regulatory-compliance-advisory-legal-obligations.md), Required | no |
+| The assessment for templates | That the law change behind a template's regulatory terms has been assessed | Contract support (context map, section 1, "regulatory terms"; inside Legal, shared model; Legal 4) | no |
+| The record of the Regulatory advisor's approval | That the Regulatory advisor approved the assessment before it was passed on | Regulatory & compliance advisory | no |
+
+Privacy & data protection reads privacy obligations from Compliance's register (Legal 14); the earlier direct output of "legal requirements for privacy" to it is withdrawn. The cross-domain contract [`regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements.md`](regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements.md) and the context-map row "legal requirements" now state an old position (survey knock-on notes, `bss-legal`).
 
 ## Preconditions
 

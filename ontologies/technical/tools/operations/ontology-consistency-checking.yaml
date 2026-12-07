@@ -100,12 +100,15 @@ operations:
     purpose: "Run the checks by rule on a named product ontology and give the consistency report: broken references and schema faults, each with where it is."
     kind: query
     when_to_use: >-
-      Use it when a Product Team checks its own ontology, as after a move to another technology
-      (stage 5 of Supporting a Product Team's technology transfer), in its catalog work or its own
+      Use it when a Product Team checks its own ontology, as after a move to another technology once
+      the transfer is released, together with coverage measurement (stage 5 of Supporting a Product
+      Team's technology transfer; Knowledge Engineering 12), in its catalog work or its own
       pipeline. The findings are made by rule, with no judgement per case.
     when_not_to_use: >-
       It corrects nothing, decides no meaning and shows no rule as right. It does not show that an
-      ontology was preserved by a transfer, and passes no result to the Technical Team.
+      ontology was preserved by a transfer, does not run as a transfer's check before the transfer
+      is released, and passes no result to the Technical Team unless the team chooses to share it
+      (Knowledge Engineering 9).
     inputs:
       - fact: "The ontology to check"
         from: "pt:subdomain/catalog-stewardship-change-control"

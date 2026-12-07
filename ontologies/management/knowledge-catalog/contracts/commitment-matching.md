@@ -18,11 +18,12 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 3, 5)
 ---
 
 # Commitment matching: capability contract
 
-Promises the Management Team that planned work is matched to a member only when that member has confirmed taking it on and the match is approved, that work no member's commitments cover is reported rather than allocated, and that matching allocates no responsibility and reads no TMLU. It sits in **Project management** (Management Team, Team Management) and is used at stage 5 of `mgmt:journey/mgmt-member-departure-handover`. The grouping of inputs and outputs, and the term *commitment match*, are *Proposed*.
+Promises the Management Team that planned work is matched to a member only when that member has confirmed taking it on (the only approval of a match), that work no member's commitments cover goes back to Responsibility allocation rather than being allocated here, and that matching allocates no responsibility and reads no TMLU. It sits in **Project management** (Management Team, Team Management) and is used at stage 5 of `mgmt:journey/mgmt-member-departure-handover`. The grouping of inputs and outputs, and the term *commitment match*, are *Proposed*.
 
 ## Inputs
 
@@ -32,8 +33,7 @@ Promises the Management Team that planned work is matched to a member only when 
 | The allocation of responsibilities | Which member holds which responsibility, after any reallocation | Responsibilities & TMLUs (`mgmt:capability/responsibility-allocation`, output "The allocation of responsibilities"), same domain; Management Team responsibilities steward | yes; held in Responsibilities & TMLUs | always |
 | Members' commitments | What each member has committed to. Open: a TMLU for Management Team members is not ratified (entry, open question 1) | Open (Responsibilities & TMLUs) | yes | Open |
 | That a member is not available | That a member has left, is absent or is on leave, and when; never the reason | Responsibilities & TMLUs (departure handover; deputy cover), same domain. Open for leave: no context-map row carries the notice from Payroll & benefits (entry, open question 7) | yes | when a member is not available |
-| The member's confirmation | That the member confirms taking on the matched work | The member; the graph has no role for a member as such | yes | always, before a match stands (graph mode reason, candidate) |
-| The approval | That the confirmed match is approved | Management Team work coordinator (*Proposed*; entry, open question 2) | no | always, before a match is passed on (graph mode) |
+| The member's confirmation | That the member confirms taking on the matched work. It is the only approval of the match (steward survey decision, Team Management 3) | The member; the graph has no role for a member as such, so the work coordinator records it | yes | always, before a match stands (graph mode reason, candidate) |
 
 ## Outputs
 

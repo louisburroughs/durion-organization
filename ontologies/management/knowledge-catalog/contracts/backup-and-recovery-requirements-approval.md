@@ -88,7 +88,7 @@ Promises the Technical Team, Technical standards approval and every Product Team
 | --- | --- | --- | --- |
 | Backup and recovery requirements approval | requires | Backup and recovery requirements proposal (`tech:capability/backup-and-recovery-requirements-proposal`) | Precondition 1: there is nothing to decide without the proposal |
 | Security policy incorporation (`tech:capability/security-policy-incorporation`) | precedes | Backup and recovery requirements approval | `mgmt:journey/technical-standard-approval` stage 1 before stage 2 |
-| Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`) | requires | Backup and recovery requirements approval | Its precondition 1 names the approving capabilities; guarantee 1 here |
+| Backup and recovery requirements approval | precedes | Technical standards approval (`mgmt:capability/technical-standards-approval`) | The assessment passes to the decision there (guarantee 1; Shared Operations 1). Proposed; replaces the edge from Standards publication and versioning, which now requires Technical standards approval only |
 | Backup and recovery requirements approval | precedes | Standards check definition (`tech:capability/standards-check-definition`) | `pt:journey/backup-and-recovery-assurance` stage 2 before stage 3; `mgmt:journey/technical-standard-approval` stage 2 before stage 6 |
 
 ## Links
@@ -101,10 +101,10 @@ Promises the Technical Team, Technical standards approval and every Product Team
 
 ## Open questions
 
-1. Whether the requirements are decided here or reviewed here and decided in Technical standards approval (entry, open question 1).
-2. How a proposal is reviewed and who is consulted (entry, open question 2).
-3. Whether the security and obligations check is a step of approval (entry, open question 3).
-4. Who decides, and whether the CTO must agree (entry, open question 4).
+1. Decided (Shared Operations 1): reviewed here, decided in Technical standards approval; `pt:journey/backup-and-recovery-assurance` and this capability's label still say "approval" (entry, open question 1).
+2. Decided (Shared Operations 2): no consultation of Standards' own.
+3. Decided (Shared Operations 2): the check is required, and made in this assessment.
+4. Decided (Shared Operations 1): Management Team consensus with the CTO's agreement.
 5. No context-map row carries the decision back to the Technical Team (entry, open question 5).
 6. Where approved requirements land in a Product Team (entry, open question 6).
 7. No context-map row from Standards to Enterprise risk (entry, open question 7).

@@ -81,7 +81,7 @@ No policy or invariant entry is written here. Whether "one consistent cost alloc
 
 ## Used by
 
-- `mgmt:journey/yearly-pay-rate-adjustment`, "Adjusting published pay for inflation", **stage 2**, "Costing of the adjustment against budgets and envelopes", with Cash flow and treasury management (Management Team). The journey this entry was written for.
+- `mgmt:journey/yearly-pay-rate-adjustment`, "Adjusting published pay for inflation", **stage 2**, "Costing of the adjustment against budgets and envelopes", with Cash flow and treasury management (Management Team). The journey this entry was written for; by the decision of 7 December 2026 (Financial Advisory 1) the adjustment, a planned cost, is not costed here, and this use is to be removed from the graph.
 - Also, per the graphs (not covered by this entry): `bss:journey/product-pl-explanation` (stage 2), `bss:journey/profit-participation-query` (2), `bss:journey/cost-allocation-method-upkeep` (2 and 5), `bss:journey/expense-advice` (3), `bss:journey/new-product-economics` (4), `bss:journey/product-end-economics` (6), `bss:journey/reporting-standard-lifecycle` (3); `mgmt:journey/period-close` (4), `mgmt:journey/payroll-run` (6).
 
 ## Specification
@@ -102,9 +102,9 @@ No outside evidence is in the RAG for this capability, and nothing in this entry
 
 ## Open questions
 
-1. **Does the method apply to a planned cost?** Stage 2 of the yearly pay adjustment costs an adjustment that is not yet agreed, so its cost is not in the books. The domain map ties this subdomain's numbers to "the books the Management Team keeps". Whether Cost allocation is the right capability for that stage, or the stage needs a forecasting or budget-advice capability instead, is for the steward: it would change the journey's stage 2.
-2. **How the adjustment reaches each team's budget and P&L is not decided** (journey gap, stage 2; Pay and reward decisions entry, open question 4). No context-map row carries the proposed rates or their cost into Product economics & profit participation, or an allocation back to Talent retention, Talent acquisition or Capital planning. Needs agreement from `mgmt-finance-investor-relations`, `mgmt-human-resources` and `pt-finance`.
-3. **The cost allocation method is not defined, and who agrees it is not decided** (`bss:journey/cost-allocation-method-upkeep`, stage 4 gap: "Because the method moves profit participation between teams, it may belong with the Management Team's profit rules"). Until it exists nothing in this entry can run.
+1. *Decided 7 December 2026 (steward survey, Financial Advisory 1):* the method does not apply to a planned cost; a planned pay adjustment is costed in Pricing, budgeting & expense advisory. Stage 2 of `mgmt:journey/yearly-pay-rate-adjustment` should use a capability of that subdomain instead; which one is not named by the decision.
+2. **How the adjustment reaches each team's budget and P&L is not decided** (journey gap, stage 2; Pay and reward decisions entry, open question 4). It no longer passes through this capability (open question 1). Needs agreement from `mgmt-finance-investor-relations`, `mgmt-human-resources` and `pt-finance`.
+3. **The cost allocation method is not defined, and who agrees it is not decided** (`bss:journey/cost-allocation-method-upkeep`, stage 4 gap: "Because the method moves profit participation between teams, it may belong with the Management Team's profit rules"). Until it is agreed, an interim method is used, stated in the output and labelled provisional (Financial Advisory 2); what the interim method is has not been written down.
 4. **Which costs are shared and which are direct** is not recorded, nor which employment costs beyond base pay (benefits, employer taxes) follow a pay rate into a team's books (Budget planning advice entry, open question 4).
 5. **Whether the costs handed over show one person's pay.** Needs agreement from `mgmt-finance-investor-relations`, `mgmt-human-resources` and `bss-data-management-security`.
 6. **Who may read an allocation** outside Financial Advisory (the Treasurer in this journey; a team, for its own product) is not recorded.

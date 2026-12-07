@@ -49,14 +49,14 @@ operations:
         required: conditional
         note: "For a revision."
     outputs:
-      - fact: "Drafted AI agent requirements"
+      - fact: "Handed-over AI agent requirements"
         to: "tech:role/standards-proposer"
         personal_data: false
     preconditions: [3, 4]
-    guarantees: [2, 5]
+    guarantees: [2, 5, 6]
     errors:
       - "mgmt.not-found.standard-not-published"
-      - "tech.undecided.agent-requirements-drafting-handoff"
+      - "tech.not-found.standard-proposal-draft-not-found"
       - "tech.declined.agent-oversight-stays-with-product-team"
     permission: "tech:permission/ai-agent-standards-proposal/propose-agent-requirements-draft"
     callers:
@@ -66,20 +66,21 @@ operations:
         - "tech:role/agent-methods-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open questions 1 and 2: the hand-off with Agent requirements drafting and the route from AI & Agent Engineering."
+    open: false
+    open_note: "Closed by the steward survey (Architecture & Standards 4; AI & Agent Engineering 5): the draft comes from Agent requirements drafting. Whether Domain agent methods feeds this capability directly stays open (contract open question 2)."
 
   - id: "tech:operation/ai-agent-standards-proposal/approve-agent-requirements-proposal"
-    purpose: "Approve drafted AI agent requirements as the Technical Team's proposal and submit them to Standards."
+    purpose: "Approve handed-over AI agent requirements as the Technical Team's proposal and submit them to Standards."
     kind: command
     when_to_use: >-
-      Use it when a person holding the Standards proposer role has weighed the drafted requirements and owns
-      them as the Technical Team's proposal.
+      Use it when a person holding the Standards proposer role has weighed the handed-over requirements and
+      owns them as the Technical Team's proposal. This is the only route by which AI agent requirements reach
+      Standards, which decides them in its one approval capability.
     when_not_to_use: >-
       Never called by an AI agent. Approving here submits a proposal; it approves or publishes no AI standard
       and binds no team. Not usable while what the requirements hold or consultation first is undecided.
     inputs:
-      - fact: "Drafted AI agent requirements"
+      - fact: "Handed-over AI agent requirements"
         from: "tech:subdomain/technical-standards"
         personal_data: false
         required: always

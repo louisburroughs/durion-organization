@@ -32,7 +32,7 @@ operations:
         from: "pt:subdomain/membership-hiring"
         personal_data: false
         required: always
-        note: ""
+        note: "Comes straight to Candidate screening support, not through Service request intake (steward survey People Enablement 1)."
       - fact: "Applications"
         from: "external party: candidate"
         personal_data: true
@@ -61,7 +61,7 @@ operations:
         to: "bss:subdomain/candidate-screening-support"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 3, 5, 7]
+    guarantees: [2, 3, 5, 7, 8, 9]
     errors:
       - "bss.not-ready.role-not-open"
       - "bss.not-ready.screening-not-requested"
@@ -110,8 +110,11 @@ operations:
       - fact: "Record of the handover"
         to: "bss:subdomain/candidate-screening-support"
         personal_data: true
+      - fact: "Screening delivered (usage only, no candidate data)"
+        to: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 6, 7]
+    guarantees: [1, 2, 3, 4, 6, 7, 8, 9]
     errors:
       - "bss.declined.selection-stays-with-team"
     permission: "bss:permission/preliminary-candidate-screening/approve-screening-result"

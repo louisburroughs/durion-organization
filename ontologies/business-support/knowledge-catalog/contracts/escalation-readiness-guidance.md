@@ -7,22 +7,23 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/escalation-readiness-guidance
 graph_nodes: [bss:capability/escalation-readiness-guidance]
-sources: [bss:catalog/capability/escalation-readiness-guidance, bss:catalog/specification/escalation-readiness-guidance, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/consensus-facilitation, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model]
+sources: [bss:catalog/capability/escalation-readiness-guidance, bss:catalog/specification/escalation-readiness-guidance, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/consensus-facilitation, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)]
 ---
 
 # Escalation readiness guidance: capability contract
 
-Promises a team that cannot reach consensus, and asks, a check of which resolution steps remain before it escalates to the Management Team; and promises every team that the guidance names only steps the recorded sources name, decides nothing, passes on nothing that was said, and is never a condition of an escalation. It sits in Consensus facilitation & escalation support. Written for `bss:journey/consensus-facilitation`, stage 6. The capability is a proposal in the graph, and the grouping of inputs and outputs is *Proposed*.
+Promises a team that cannot reach consensus, and asks, a check of which resolution steps remain before it escalates to the Management Team; and promises every team that the guidance names only steps the recorded sources name, decides nothing, passes on nothing that was said, and is never a condition of an escalation. It sits in Consensus facilitation & escalation support. Written for `bss:journey/consensus-facilitation`, stage 6. The capability is kept (steward survey, Coaching & Advice 1); the grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for a check of remaining steps | That a team that cannot reach consensus on a matter wants to know which resolution steps remain | The team's Consensus decisions & escalation (in a Product Team, `pt:role/consensus-facilitator`, a candidate); no context-map row carries it (open question 2) | no | always |
+| Request for a check of remaining steps | That a team that cannot reach consensus on a matter wants to know which resolution steps remain | The team's Consensus decisions & escalation (in a Product Team, `pt:role/consensus-facilitator`, a candidate), through Service request intake as a catalog service (steward survey, Coaching & Advice 4); the context-map rows are not yet in the maps (open question 2) | no | always |
 | The kind of matter | Whether the matter is a hiring decision, another collective decision, or an unfulfilled TMLU commitment; never the matter's content | The team's Consensus decisions & escalation | Open: depends on how the team words it (open question 4) | always |
 | The steps the team says it has taken | Which of direct discussion, renegotiation, conflict coaching and consensus facilitation the team says have taken place; never what was said in them | The team's Consensus decisions & escalation. *Proposed* shape | yes: it is about a named team's members | always |
-| That an engagement took place | A fact Coaching & Advice holds about one of its own engagements (for example "That a facilitated discussion took place", `bss:catalog/contract/consensus-facilitation`) | Consensus facilitation & escalation support; Conflict coaching & advice, through `bss:role/mediator` (graph: "Advice on whether conflict coaching remains an open step before escalation") | yes | Open: whether it may be used towards the team before an escalation (open question 3) |
-| The named steps | The resolution steps the recorded sources name, and the order decided for a hiring decision | Business Support and Management domain maps and the context map; no published escalation path exists (open question 1) | no | always |
+| The named steps | The resolution steps the recorded sources name: consensus facilitation before escalation to Governance for every matter, and direct discussion, renegotiation and conflict coaching as information only | Steward survey, Coaching & Advice 1; Business Support and Management domain maps and the context map | no | always |
+
+A fact Coaching & Advice holds about one of its own engagements is **not** an input: it crosses only on escalation, to the Management Team (steward survey, Coaching & Advice 2).
 
 ## Outputs
 

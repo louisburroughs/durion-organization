@@ -53,3 +53,21 @@ Feature: Preliminary candidate screening
     When the screened candidates are handed over with reasons
     Then no reason rests on a background check
     And no result of a background check is handed over
+
+  Scenario: A screening request comes straight to Candidate screening support
+    Given a team has an open role
+    When the team asks Business Support to screen candidates for it
+    Then the request is taken in by Candidate screening support
+    And it does not pass through Service request intake
+
+  Scenario: The delivered screening is recorded as usage without candidate data
+    Given a team has asked for screening of its candidates
+    When the screened candidates have been handed back to the team
+    Then Service usage recording records that a screening was delivered to the team
+    And the service desk holds no candidate data
+
+  Scenario: Candidate screening support keeps the records the screening creates
+    Given a team has asked for screening of its candidates
+    When candidates are filtered and the result is handed back
+    Then the applicant records the screening creates are held in Candidate screening support
+    And Candidate screening support carries out Records management & retention's rules on them

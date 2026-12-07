@@ -24,26 +24,31 @@ operations:
       feedback from training, or for a method marked to revise at the library's review.
       Nothing is published until a person approves it.
     when_not_to_use: >-
-      It runs no team's marketing and prepares no corporate communications. It does not
-      retire a method, state a corporate brand rule or take a team's product-specific or
-      sensitive practice into the library: no rule covers these, so stop and raise the
-      open question.
+      It runs no team's marketing and prepares no corporate communications. It states the
+      corporate brand's usage rules only as advice. It does not take a team's
+      product-specific or sensitive practice into the library: no rule covers that, so stop
+      and raise the open question.
     inputs:
       - fact: "Method need"
         from: "open"
         personal_data: false
         required: conditional
-        note: "From a Product Team's Marketing or the Management Team's Brand & corporate communications; no context-map row carries it from Service request intake to this subdomain (contract open question 6)."
+        note: "From a Product Team's Marketing or the Management Team's Brand & corporate communications; no context-map row carries it from Service request intake to this subdomain (contract open question 3)."
       - fact: "Feedback on how usable the methods are"
         from: "bss:role/marketing-analytics-trainer"
         personal_data: false
         required: conditional
         note: "When there is any; nothing about an individual."
       - fact: "Marketing constraints to build in"
-        from: "bss:subdomain/regulatory-compliance-advisory"
+        from: "bss:subdomain/marketing-methods-training"
         personal_data: false
-        required: open
-        note: "Also from Privacy & data protection; whether it is a condition of publication is open (contract open question 5)."
+        required: always
+        note: "From Marketing compliance guidance, with the result of the check; a new or changed method is published only after the check passes (Marketing & Analytics Enablement 1)."
+      - fact: "Changed constraint"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When a built-in rule changes; the published method stays available, flagged as carrying a superseded constraint (Marketing & Analytics Enablement 3)."
       - fact: "A team's own practice"
         from: "open"
         personal_data: false
@@ -54,12 +59,10 @@ operations:
         to: "bss:role/marketing-methods-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 7, 8]
     errors:
       - "bss.declined.marketing-and-analysis-stay-with-team"
-      - "bss.undecided.method-revision-or-retirement"
-      - "bss.undecided.method-check-before-publication"
-      - "bss.undecided.corporate-brand-in-marketing-methods"
+      - "bss.not-ready.marketing-constraints-not-approved"
       - "bss.undecided.team-practice-sharing"
     permission: "bss:permission/marketing-method-library/propose-method-release"
     callers:

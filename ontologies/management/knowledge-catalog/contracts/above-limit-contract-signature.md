@@ -31,7 +31,8 @@ Promises a team whose contract exceeds its delegated signature limit that the co
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The contract for signature | The contract as prepared and negotiated | Contract support (Business Support Team; context-map row "Contracts above delegated limits, for signature"); a Product Team (context-map row, "contracts above delegated limits ... in") | Open: a contract may name people (entry, open question 7) | always |
-| That the contract exceeds the team's delegated signature limit | A fact about the contract and the limit | The team that brings it, or Contract support. The limit is set in Governance. Open: the limits have no values | no | always |
+| That the contract exceeds the team's delegated signature limit, or is a corporate contract with no team limit | A fact about the contract and the limit (Strategy & Governance 5) | The team that brings it, or Contract support; the Management Team for a corporate contract. The limit is set in Governance. Open: the limits have no values | no | always |
+| The board's resolution, and any required vote, certified | That the board has resolved on the transaction and that a required vote has been certified by the Corporate secretary role (Strategy & Governance 9, 8) | Board reporting (Governance); Shareholder vote administration | no | for a company-level transaction or a product sale or spin-off |
 | Who may sign for or bind the company | The list of signatories | Governance (`mgmt:capability/signing-authority-register`); held there | yes | always |
 | The review of technical commitments | Whether the technical commitments in the contract can be met | Chief technology officer (graph, contributing role; candidate) | no | when the contract carries technical commitments. Open: who says that it does |
 | That the sale or spin-off is decided | A fact about the decision | Product portfolio management ([Product sale and spin-off](product-sale-and-spin-off.md)) | no | in `mgmt:journey/product-sale-or-spin-off` |
@@ -47,10 +48,11 @@ Promises a team whose contract exceeds its delegated signature limit that the co
 
 ## Preconditions
 
-1. The contract exceeds the delegated signature limit of the team that brings it (`mgmt:capability/delegated-limit-setting`; policy, points 1 to 3). Open: the limits have no values.
+1. The contract exceeds the delegated signature limit of the team that brings it, or is a corporate contract with no team limit (`mgmt:capability/delegated-limit-setting`; policy, points 1 to 3; "A corporate contract with no team limit is signed here"; Strategy & Governance 5). Open: the limits have no values.
 2. The contract has been prepared and passed on for signature (context-map rows; "A contract above a team's delegated signature limit is signed for the corporation").
 3. For signature: the person who signs is on the list of who may sign for or bind the company (`mgmt:capability/signing-authority-register`; "Nobody signs who is not on the list of who may sign for the company").
 4. For signature: a person has decided to sign; a review is not a decision ("The review of a contract signs nothing").
+5. For a company-level transaction or a product sale or spin-off: the board has resolved on it and any required vote has been certified ("A transaction is not signed without the board's resolution"; Strategy & Governance 9).
 
 ## Guarantees
 

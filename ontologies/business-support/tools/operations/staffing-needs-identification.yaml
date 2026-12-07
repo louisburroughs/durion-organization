@@ -142,9 +142,9 @@ operations:
       required: true
       approver_role: "bss:role/bss-membership-coordinator"
       moment: before_effect
-      what_is_approved: "The staffing need as it will be passed on to the budget check."
-    open: true
-    open_note: "Contract open question 3: the approval rests on the graph's candidate mode only."
+      what_is_approved: "The wording of the staffing need as it will be passed on to the budget check."
+    open: false
+    open_note: "Closed by the steward survey, Team Management 4: the accountable role confirms the wording of the drafted need; no separate approval or consensus on the need is asked for."
 
   - id: "bss:operation/staffing-needs-identification/decline-staffing-need"
     purpose: "A person declines the drafted staffing need, so that no need is stated from that draft."
