@@ -78,7 +78,7 @@ Not settled; each is an open question:
 - [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management Team, draft), point 1.
 - [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft; applies through the Technical domain map's Consensus decisions & escalation).
 - The criteria are drafted from the [Technical skills framework](technical-skills-framework.md) (journey stage 1; that capability's description names "advancement criteria").
-- No rule on what the criteria contain, how often they are revised or who approves them is stated in a domain map, a "Decisions from review" row or the operating model, so no policy or invariant was written.
+- Who agrees the criteria (the Technical Team by consensus, the Management Team informed by report) and that publication reads the published role and pay framework are recorded decisions (Technical steward survey, Talent Development 1 and 2). No rule on what the criteria contain or how often they are revised is stated anywhere, so no policy or invariant was written.
 
 ## Used by
 
@@ -99,7 +99,7 @@ None. The criteria and paths describe what a member must show, not any member. F
 
 ## Open questions
 
-1. **Management Team approval.** Whether the criteria need the Management Team's approval, or only the team's consensus (gap on stage 4). The same question is open for the skills framework (its entry, open question 1).
+1. *Closed (Technical steward survey, Talent Development 1):* the Technical Team agrees the criteria by consensus; the Management Team does not approve them and is informed by report. Which report carries the criteria to the Management Team is not recorded. Whether the Management Team must agree the skills framework stays open there (its entry, open question 1).
 2. **Where the criteria are published and who may read them** (gap on stage 5; the Technical context map's next steps propose a knowledge-catalog entry for the transfer criteria). The journey's outcome says members, Product Teams and Business Support can see them; no context-map row carries the criteria to those teams. The rows from this subdomain carry "members available for selection" (Product Team, Business Support) and "advancement & transfer outcomes" (Management Team) only.
 3. **The check against pay and reward frameworks** (stage 3). Advancement outcome intake receives outcomes, not criteria (its open question 6), and no source says what the check is, who makes it or what follows a mismatch. Nothing records how a level in the criteria relates to a published role.
 4. **Consultation with selecting teams** (stage 2). "No capability covers asking Product Teams and Business Support what they look for; consultation is a proposal" (journey gap). The selection capabilities used at that stage select members; they do not give views on criteria.

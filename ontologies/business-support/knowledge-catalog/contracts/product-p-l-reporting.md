@@ -70,14 +70,11 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 | --- | --- | --- | --- |
 | No team books and actuals have been received for the team (precondition 1) | `bss.not-ready.team-books-and-actuals-not-received` | No view is built; nothing is shown as product results | Waits for the books and actuals from Accounting & financial reporting. For a product with none yet, the consumer meets `bss.undecided.no-product-results-baseline` (existing) |
 | The view is asked for a period that is not closed (precondition 4) | New code needed, proposed bss.not-ready.period-not-closed (listed in the survey knock-on notes; replaces `bss.undecided.p-l-view-from-open-period`, Financial Advisory 1) | No view is built for that period | Waits for the period to be closed in the Management Team's books |
-
-The cost allocation method, the report definitions or the reporting standards not being agreed is no longer an error: the view is built on the stated interim method and labelled provisional (guarantee 8; Financial Advisory 2). `bss.undecided.cost-allocation-method-not-defined` and `bss.undecided.p-l-report-definitions-not-defined` are no longer raised here.
-
-| When | Code | What is guaranteed afterwards | What the caller does next |
-| --- | --- | --- | --- |
 | The view is asked for a team that has no product | `bss.undecided.p-l-view-for-team-without-product` | Open | Open: entry open question 6; see also `bss.undecided.advice-for-other-teams` (existing) |
 | A view is asked for and none has been built | `bss.not-found.no-p-l-view-built` | Nothing is returned as product results | Asks for the view to be built, or waits for the books |
 | The view is asked for by a reader no source names | `bss.undecided.p-l-view-readers` | The view is not handed over | Open: entry open question 7 |
+
+The cost allocation method, the report definitions or the reporting standards not being agreed is no longer an error: the view is built on the stated interim method and labelled provisional (guarantee 8; Financial Advisory 2). `bss.undecided.cost-allocation-method-not-defined` and `bss.undecided.p-l-report-definitions-not-defined` are no longer raised here.
 
 ## Rules enforced
 
@@ -91,9 +88,10 @@ Edges within `bss:journey/budget-planning-advice` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/service-request-intake` | precedes | `bss:capability/product-p-l-reporting` | Stage 1 comes before stage 2. Not `requires`: nothing says a view is built only on a recorded request (Open question 1) |
-| `bss:capability/budget-planning-advice` | requires | `bss:capability/product-p-l-reporting` | Its precondition 4 (product results are available from Product economics & profit participation) holds only because this capability built the view (guarantee 2) |
-| `bss:capability/expense-advice` | requires | `bss:capability/product-p-l-reporting` | Its precondition 4, the same product results |
+| `bss:capability/service-request-intake` | precedes | `bss:capability/product-p-l-reporting` | Stage 1 comes before stage 2. Not `requires`: the view is built once for each closed period, not on a request (Financial Advisory 1) |
+| `bss:capability/budget-planning-advice` | precedes (proposed; the graph has `requires`) | `bss:capability/product-p-l-reporting` | Product results are used when the team has them; without them partial advice still goes out (Financial Advisory 5). The graph change is listed in the survey knock-on notes |
+| `bss:capability/expense-advice` | precedes (proposed; the graph has `requires`) | `bss:capability/product-p-l-reporting` | The same (Financial Advisory 5) |
+| `bss:capability/cost-driver-analysis` | requires (proposed; outside this journey) | `bss:capability/product-p-l-reporting` | The view is the standing basis for cost driver analysis (Financial Advisory 1) |
 | `bss:capability/product-p-l-reporting` | parallel_with | `pt:capability/revenue-and-cost-forecasting` | Same stage 2; neither is named as the other's input |
 | `bss:capability/product-p-l-reporting` | parallel_with | `mgmt:capability/team-spend-reporting` | Same stage 2; neither is named as the other's input |
 
@@ -111,8 +109,8 @@ No edge is reported to a Management Team capability for the books: the capabilit
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. When the view is built (each closed period, each request, or both) and whether it may rest on a period that is not closed (entry, open question 1). Would change stage 2 of the journey and guarantee 1.
-2. The cost allocation method: not defined, and Cost allocation is not a stage of this journey although guarantee 3 depends on it (entry, open question 2).
+1. *Decided 7 December 2026 (Financial Advisory 1):* the view is built once for each closed period, never from an open period (precondition 4; guarantees 6 and 7).
+2. The cost allocation method: not defined, and Cost allocation is not a stage of this journey although guarantee 3 depends on it (entry, open question 2). Until it is agreed, the interim method applies (Financial Advisory 2; guarantee 8).
 
 Parked:
 

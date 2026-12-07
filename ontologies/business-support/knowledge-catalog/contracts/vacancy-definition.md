@@ -86,7 +86,7 @@ Promises the Business Support Team that a vacancy is opened for it only on its o
 - `pt:catalog/invariant/consensus-not-voting` (point 1, as far as the Business Support domain map and the operating model extend it to this team): precondition 1 and guarantee 2.
 - `bss:catalog/policy/screening-is-advisory`: the role's requirements go to Candidate screening support only at the team's request; screening decides nothing.
 
-No policy or invariant in a catalog states the approval (guarantee 3); it rests on the graph's candidates. None states the budget condition either (precondition 5, guarantee 5); it rests on the decision of 5 December 2026 (Management domain map, Decisions from review).
+No policy or invariant in a catalog states that the role description is agreed by consensus (guarantee 3); it rests on the steward survey, Team Management 4. None states the budget condition either (precondition 5, guarantee 5); it rests on the decision of 5 December 2026 (Management domain map, Decisions from review).
 
 ## Related capabilities
 
@@ -119,7 +119,7 @@ Edges to capabilities of `bss:journey/member-hiring` only.
 2. No context-map row carries a Business Support vacancy to or from Talent acquisition, so no cross-domain contract was written and the tool design has no event.
 3. Settled; no longer open: no budget confirmation is a condition of opening the vacancy, and none is needed before the hand-over (decision of 5 December 2026, Management domain map, Decisions from review). The error row for an unconfirmed budget was removed with the old precondition 5. By the later decision of the same day this capability `requires` Operating budget management on another basis, the result of the team's own check (precondition 5 as it now reads, guarantee 5). The number is kept so that references to the questions below still hold.
 4. Corporate personnel and budget procedures are not defined, so a vacancy that does not fit them has no outcome.
-5. What a role description holds beyond the published role, and whether its approval is the membership coordinator's or the team's by consensus. The tool design names the capability's candidate owner as approver.
+5. What a role description holds beyond the published role. Settled: the team agrees it by consensus and the membership coordinator confirms the record (steward survey, Team Management 4); the tool design names the membership coordinator as the role that confirms the record. Still open: whether that consensus is the same one as the consensus to open the vacancy, the only consensus before selection (decision of 5 December 2026).
 6. No context-map row carries the role's requirements from the Business Support Team's own Membership & hiring to Candidate screening support.
 7. Withdrawing or changing a vacancy, and a framework that changes while a vacancy is open.
 8. Where a vacancy is made known, and what a vacancy notice may lawfully say: no source is in the RAG (US federal law and the states involved, which are not listed; Canada by province).

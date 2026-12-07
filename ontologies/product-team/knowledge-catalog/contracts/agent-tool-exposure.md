@@ -34,7 +34,7 @@ Promises the team, MCP catalog generation and Product engineering that a capabil
 | The request for a tool | A member or customer need for the product's AI agent to perform a capability | A member of the team, or a customer need as the team receives it (trigger of `pt:journey/agent-tool-exposure-request`) | no | when the capability starts from a request |
 | The approved contract | The capability contract that stands for the capability | Contracts & MCP tool catalog (Contract definition) | no | always |
 | The approved AI standards | The requirements for agent behaviour, autonomy and checks | Standards, Management Team (`mgmt:capability/ai-agent-standards-approval`). None is written yet; the row carrying approved standards lands in Product engineering (open question 4). The standards cover the production agent only (Product Ontology 9) | no | once one is approved |
-| Business Support's security and privacy policies | The policies a provisional exposure is checked against | Data Management & Security, Business Support Team. Open: which row carries them to this subdomain (open question 4) | no | while no AI agent standard is approved (Product Ontology 9) |
+| Business Support's security and privacy policies | The policies a provisional exposure is checked against | Security policy & risk and Privacy & data protection (Data Management & Security, Business Support Team). Open: which row carries them to this subdomain (open question 4) | no | while no AI agent standard is approved (Product Ontology 9) |
 | The team's consensus decision | That the team has agreed by consensus to expose the capability, or not | Consensus decisions & escalation (Consensus decision-making). Open: no context-map row runs this way | no | always (Product Ontology 1) |
 | The permissions a tool would require | What each operation of the tool requires | Contracts & MCP tool catalog (Permissions catalog maintenance); Product engineer (`pt:role/product-engineer`) | no | always |
 | Standards' decision on an exception | Granted or refused | Standards, Management Team. Open: no row from Standards to this subdomain (open question 4) | no | when an exception was asked |
@@ -117,8 +117,8 @@ Only capabilities of `pt:journey/existing-product-ontology-build` are listed.
 
 ## Open questions
 
-1. No AI agent standard is approved or written; whether a tool may be exposed before one exists (precondition 2 is not yet true).
-2. Who decides an exposure: the Contract and tool curator or the team by consensus.
+1. *Decided* (Product Ontology 9): provisional exposure after a check against Business Support's security and privacy policies, rechecked once a standard is approved (precondition 2, guarantee 7).
+2. *Decided* (Product Ontology 1): the team by consensus (precondition 4, guarantee 8).
 3. Which tool actions need a person's confirmation (journey gap, stage 4).
 4. The approved AI standards, Standards' decision on an exception and the request for one cross between Standards and Contracts & MCP tool catalog with no context-map row; the rows end in Product engineering.
 5. Whether the exposure decision travels on the row "contracts, MCP catalog" to Product engineering; that contract does not list it.

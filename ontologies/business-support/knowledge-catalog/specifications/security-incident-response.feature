@@ -51,3 +51,26 @@ Feature: Security incident response
     When the team considers remedy, claim, replacement or exit
     Then the course is the team's to choose, with advice from other Business Support domains
     And Security incident response has chosen no course with the vendor
+
+  Scenario: An alert, a customer report or an exploited vulnerability starts triage, not incident response
+    Given a security alert has been raised, a customer has reported a suspected incident, or a vulnerability has been found exploited
+    When it reaches Security operations & incident response
+    Then triage starts
+    And incident response starts only once triage confirms a security incident
+
+  Scenario: A customer report in working hours comes through the team's SRE
+    Given a customer reports a suspected security incident in a product during working hours
+    When the report is passed on
+    Then it reaches triage through the Product Team's SRE
+
+  Scenario: A customer report out of working hours goes straight to out-of-hours response
+    Given a customer reports a suspected security incident outside working hours
+    When the report is passed on
+    Then it goes straight to Out-of-hours security response for triage
+
+  Scenario: An AI agent involved in a confirmed incident is suspended after its team has halted it
+    Given the owning team's halt control has stopped an AI agent
+    When triage confirms a security incident involving the agent
+    Then Identity & access management is asked to suspend the agent's identity
+    And the owning team restores the agent only once the Security incident responder agrees
+    And a corporate agent is handled the same way as a Product Team agent

@@ -93,7 +93,8 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Innovation sharing | triggers | Product Team innovation intake (`tech:capability/product-team-innovation-intake`) | The approved hand-over (guarantee 1) is what the intake receives; both context maps carry "innovations discovered locally" |
-| Product retirement execution (`pt:capability/product-retirement-execution`) | precedes | Innovation sharing | Journey stage 7 before stage 8. Mere order; whether the order is right is open (open question 6) |
+| Innovation sharing | precedes | Production infrastructure operation (`pt:capability/production-infrastructure-operation`) and Records disposal (`bss:capability/records-disposal`) | The harvest comes before switch-off and record disposal (Product Evolution 10). Replaces the earlier `precedes` from Product retirement execution to Innovation sharing; to be applied in the graphs |
+| Innovation capture (`pt:capability/innovation-capture`) | precedes | Innovation sharing | At a retirement, Innovation capture gathers the innovations and reusable knowledge first (Product Evolution 10); to be applied in the graph |
 | Innovation sharing | precedes | Product results reporting (`pt:capability/product-results-reporting`) | Journey stage 8 before stage 9. Mere order |
 
 ## Links
@@ -109,8 +110,8 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 1. Whether a local trial must come before sharing.
 2. Whether, and when, an innovation must be recorded as Durion IP before it is shared.
 3. What a write-up must contain, and whether it may hold customer information or name the member who made the discovery. *Proposed:* it names no person and no customer.
-4. Whether the team agrees by consensus what is shared, or the Innovation liaison's approval suffices.
-5. Whether the Technical Team may decline an innovation, what the team does then, and whether the outcome comes back to the team.
-6. At a retirement: what reusable knowledge is beyond the innovations held; whether the harvest can still be done after records are disposed of (stage 6) and the product is switched off (stage 7); and who holds the Innovation liaison role once the product is retired.
+4. *Settled (Product Evolution 1):* the Innovation liaison's approval suffices.
+5. Whether the Technical Team may decline an innovation at intake, and what the team does then. *Settled in part (Product Evolution 5):* the outcome and credit come back through the Technical Team's generalization and validation journey.
+6. *Settled (Product Evolution 10 and 11):* the harvest covers innovations and reusable knowledge, comes before stages 6 and 7, and the remaining members, or else the rebuild's role in Product portfolio management, speak for the team. Who holds the Innovation liaison role is a role question, parked.
 7. Where in the Technical Team the innovation arrives: Technology research & experiments (both context maps) or Generalization & validation (the Product Team graph's edge from this capability).
 8. Whether an innovation referred as a new product idea is also shared, and in which order.

@@ -66,12 +66,12 @@ operations:
     open_note: "The limit has no value and its measure is not recorded (contract open question 4). Settled: this is the check that counts for a customer contract; Business Support's Signature routing only checks the draft (steward survey, Go-to-Market 1)."
 
   - id: "pt:operation/contract-signature-routing/request-delegated-signature"
-    purpose: "Pass a customer contract that is within the limit on for signature under the delegated authority."
+    purpose: "Pass a customer contract that is within the limit on for signature in Sales & customer contracts under the delegated authority."
     kind: command
     when_to_use: >-
-      Use it when the check says the contract is within the published delegated signature limit.
+      Use it when the check says the contract is within the published delegated signature limit and the customer's trade-screening result is clear.
     when_not_to_use: >-
-      Never use it for a contract above the limit.
+      Never use it for a contract above the limit, or while the screening result is pending or blocked.
       It signs nothing: the contract is signed only when a person with the delegated authority signs it.
     inputs:
       - fact: "The contract for signature"
@@ -82,26 +82,31 @@ operations:
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
         required: always
+      - fact: "The customer's trade-screening result"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
     outputs:
       - fact: "The contract passed on for signature under the delegated authority"
-        to: "open"
+        to: "pt:subdomain/sales-customer-contracts"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [1, 2, 4]
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 4, 6]
     errors:
       - "bss.undecided.delegated-limit-values"
       - "pt.not-ready.terms-not-agreed-with-customer"
       - "pt.not-permitted.team-signature-above-delegated-limit"
-      - "pt.undecided.delegated-signatory-not-named"
       - "pt.not-permitted.routing-signs-nothing"
+      - "pt.not-ready.screening-not-cleared"
+      - "pt.declined.prospect-blocked-by-screening"
     permission: "pt:permission/contract-signature-routing/request-delegated-signature"
     callers:
       roles:
         - "pt:role/account-executive"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Who holds the delegated authority within the limit is not named (contract open question 3)."
+    open: false
+    open_note: "Settled: the delegated authority within the limit sits in Sales & customer contracts (steward survey, Go-to-Market 1); a clear screening result is a condition of signature (Go-to-Market 2). Which role holds the authority is a role question, parked in the Management domain map."
 
   - id: "pt:operation/contract-signature-routing/request-above-limit-signature"
     purpose: "Pass a customer contract that is above the limit to the Management Team for signature."

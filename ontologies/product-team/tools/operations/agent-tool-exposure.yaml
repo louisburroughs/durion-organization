@@ -5,8 +5,11 @@
 #
 # Kept visible: the mode is AI-assisted. AI lists candidate tools and checks
 # them against the AI standards; people decide what the product's AI agent
-# may do. No AI agent standard is written yet, and who decides (the Contract
-# and tool curator or the team) is open, so the recording operations are open.
+# may do. Decided 7 December 2026 (steward survey, Product Ontology 1, 7, 9):
+# the team decides an exposure by consensus; permissions come first; while no
+# AI agent standard is approved, an exposure is provisional after a check
+# against Business Support's security and privacy policies, and is rechecked
+# once a standard is approved.
 
 id: "pt:tools/operations/agent-tool-exposure"
 status: draft

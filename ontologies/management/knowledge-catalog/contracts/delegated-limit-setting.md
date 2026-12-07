@@ -103,8 +103,9 @@ Edges inside `mgmt:journey/delegated-limit-setting`.
 
 ## Open questions
 
-1. Who decides a limit and whether the board must approve (entry, open question 2). Precondition 1 cannot be tested until then.
+1. Settled on 7 December 2026: the Management Team decides by consensus; the board does not approve the limits (Strategy & Governance 1).
 2. No limit has a value, so precondition 2 cannot yet be met.
-3. Whether the limits also go to Product Teams directly, and whether a "spending" limit exists (entry, open questions 3 and 4). No cross-domain contract was written for the Product Teams row for that reason.
-4. The evidence inputs have no context-map rows, apart from Enterprise risk's "Risk appetite reporting".
+3. Settled on 7 December 2026: the limits are not sent to Product Teams directly, and no "spending" limit exists (Strategy & Governance 5). The Management context map's row to Product Teams still says otherwise.
+4. The evidence inputs other than the risk appetite have no context-map rows.
 5. Guarantee 6 has no scenario.
+6. What the one limit-check rule says is not recorded; only that each team's routing applies it (Strategy & Governance 5).

@@ -57,10 +57,14 @@ Settled by recorded decisions:
 - The measure itself ends nobody's employment. The decision to terminate employment is reserved to the Management Team and sits in Employment & separation as its own capability; a team may remove a member from the team but not from the company ([Only the Management Team ends employment](../invariants/only-management-ends-employment.md)).
 - Where a person works is not recorded: no place is assumed, and the pay benchmark is never used as the place of work (Management domain map, Decisions from review: the work-location record sits in Employment & separation; South Carolina is the pay benchmark, not where people work).
 
+- The signal of a measure goes to workforce planning in Talent acquisition, which sizes it in aggregate; this capability names the people affected only after teams have had the chance to offer them other places. A team's offer is its own membership decision; the measure decides no team's membership. Advance notice is a precondition of the separations. Headcount is kept in employee record keeping (steward survey Human Resources 3).
+- The measure hands nobody to Payroll & benefits: offboarding hands over final pay for every leaver (steward survey Human Resources 2).
+- Outplacement is offered to everyone the measure separates ([Outplacement support](outplacement-support.md); steward survey Human Resources 4).
+
 Not settled; each is an open question:
 
 - How many people leaving, over what time, counts as "many people at once".
-- Whether the people affected are offered places in other teams first, and who decides; teams decide their own membership (gap in `mgmt:journey/collective-separation`, stage 2).
+- How long teams have to offer places, and how an offer reaches this capability.
 - Compliance has not published the notice and reporting obligations for a place where an affected person works.
 - Whether team members may transfer to a buyer of a product, and on what terms (gap in `mgmt:journey/product-sale-or-spin-off`, stage 5).
 - Where members of a retired product's team go next (gap in `mgmt:journey/product-succession-or-retirement`, stage 5).
@@ -94,10 +98,10 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. Outside evidence is missing. The RAG holds no source on the notice, consultation or reporting duties of an employer when many people are separated at once: US federal law, the law of each US state where an affected person works (the states are not listed), and where Canada differs (federal and provincial). Nothing here states any of it; the points are listed as evidence needed in the run notes. Durion's headcount, and how employees are counted across teams, are not recorded either.
+1. Outside evidence is missing. The RAG holds no source on the notice, consultation or reporting duties of an employer when many people are separated at once: US federal law, the law of each US state where an affected person works (the states are not listed), and where Canada differs (federal and provincial). Nothing here states any of it; the points are listed as evidence needed in the run notes. Headcount is kept in employee record keeping (steward survey Human Resources 3); how employees are counted across teams is not recorded.
 2. What counts as "many people at once": no number, share or period is recorded. Whether it is set by law, by Durion or by both is part of question 1.
-3. How who is affected is determined, and by which criteria. The decision to terminate is reserved to the Management Team; a product retirement or sale is decided in Product portfolio management and a restructuring in Strategy. Which of them settles who is affected is not recorded.
-4. Whether redeployment into other teams is offered first, and who decides; teams decide their own membership (journey gap). Needs agreement from `pt-management`, `bss-team-management`, `tech-team-management` and `mgmt-team-management` before anything is proposed.
+3. Partly closed (steward survey Human Resources 3): workforce planning sizes the measure in aggregate and this capability names the people. The criteria for naming them are not recorded.
+4. **Closed** (steward survey Human Resources 3): teams may offer other places before the people are named; the offer is the team's own decision. How long they have and by what message is open.
 5. Whether a collective measure needs the Management Team's consensus decision as such, beyond the agreement of the workforce plan or the decision that causes it, and whether any of it belongs to the CEO or the CTO (Management domain map, open question 6).
 6. "Consultation" with whom: no employee representation of any kind is recorded for Durion.
 7. Which Compliance capability gives the obligations for each place, and by what message: no context-map row runs from Compliance to Employment & separation (the rows go to Talent acquisition, Payroll & benefits and Organizational well-being), and none carries the signal from Product portfolio management or Strategy, or the communication to Brand & corporate communications.

@@ -153,6 +153,6 @@ open_questions:
   - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on."
   - "No operation keeps the quote-comparison template: that is the Procurement guidance curator's contribution, with no contract line behind it, and none is written yet."
   - "No operation asks a vendor for a quote or for a missing figure: the request to vendors is the team's."
-  - "No operation corrects a comparison the sampling finds wrong: what follows is not recorded."
+  - "A comparison found wrong is corrected and the team notified, even after ordering (Procurement Advisory 3); the issue operation carries the correction. Whether it should be a separate operation is for pass 2."
   - "The vendors' quotes are marked as holding no personal data on an assumption that is to be reviewed (contract open question 6)."
   - "Other journeys use this capability; those uses are outside this design."

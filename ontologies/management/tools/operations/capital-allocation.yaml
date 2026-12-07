@@ -119,25 +119,30 @@ operations:
     open_note: "No rule ranks investment cases when the capital available does not cover them (contract error behaviour)."
 
   - id: "mgmt:operation/capital-allocation/record-allocation-decision"
-    purpose: "Record the capital allocation a role holder has decided, which sets the funding envelope for each product and team."
+    purpose: "Record the capital allocation the Management Team has agreed by consensus and the board has approved, which sets the funding envelope for each product and team."
     kind: command
     when_to_use: >-
-      Use it when the role holder accountable for the allocation has decided it. Only then does
-      any funding envelope exist.
+      Use it when the Management Team has agreed the allocation by consensus and the board has
+      approved it through Board reporting. Only then does any funding envelope exist.
     when_not_to_use: >-
-      Never called by an AI agent. Do not use it to change, release or transfer an envelope
-      between planning rounds, which no rule covers yet, or to set anything for the
-      corporation's own capital spending.
+      Never called by an AI agent. Do not use it before the board's approval, to change, release
+      or transfer an envelope between planning rounds, which no rule covers yet, or to set
+      anything for the corporation's own capital spending.
     inputs:
       - fact: "Proposed allocation scenarios and figures"
         from: "mgmt:subdomain/capital-planning"
         personal_data: false
         required: conditional
-        note: "When scenarios were prepared; the decision is the role holder's either way."
-      - fact: "The decision on the capital allocation"
-        from: "mgmt:role/treasurer"
+        note: "When scenarios were prepared; they decide nothing."
+      - fact: "The Management Team's agreement of the allocation"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
+      - fact: "The board's approval of the allocation"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Brought back through Board reporting (Finance & Investor Relations 2)."
     outputs:
       - fact: "The decided capital allocation"
         to: "mgmt:subdomain/capital-planning"
@@ -145,12 +150,13 @@ operations:
       - fact: "The decided capital allocation"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2, 3, 4]
     guarantees: [1, 4, 5]
     errors:
       - "mgmt.not-ready.investment-case-not-received"
       - "mgmt.not-permitted.corporate-own-capital-spending"
-      - "mgmt.undecided.capital-allocation-approval-not-defined"
+      - "mgmt.not-ready.board-decision-not-given"
+      - "mgmt.declined.board-approval-not-given"
       - "mgmt.undecided.funding-envelope-change-between-rounds"
     permission: "mgmt:permission/capital-allocation/record-allocation-decision"
     callers:
@@ -158,8 +164,13 @@ operations:
         - "mgmt:role/treasurer"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Where approval of the allocation sits (Management Team consensus, the CEO or the board) is not recorded (contract open question 1). No approval block is written until it is; the caller is the capability's accountable candidate role."
+    approval:
+      required: true
+      approver_role: "mgmt:role/board-member"
+      moment: before_effect
+      what_is_approved: "The capital allocation the Management Team agreed by consensus, put through Board reporting."
+    open: false
+    open_note: "Approval settled by Finance & Investor Relations 2: Management Team consensus, then the board. An error code for an allocation without consensus is still to be added; what follows a board refusal is not recorded."
 
   - id: "mgmt:operation/capital-allocation/hand-over-funding-envelopes"
     purpose: "Pass the funding envelopes of a decided allocation to Product portfolio management."

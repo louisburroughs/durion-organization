@@ -64,13 +64,13 @@ Settled by a recorded decision, a domain or context map, or a catalog rule:
 - **The Product Team owns and oversees its own agent.** This capability proposes requirements; it oversees, approves, halts or changes no product's agent ([`pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md), points 1 and 2).
 - **A person owns each proposal.** A draft prepared with AI help is not submitted until the Standards proposer has approved it (graph mode reason; candidate).
 - **Security and privacy policies are taken as given.** Business Support's published policies are built in through Security policy incorporation (`tech:capability/security-policy-incorporation`), not changed here ([`bss:catalog/policy/security-policies-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md)).
+- **No drafting here, one path to Standards.** Agent requirements drafting drafts; this capability takes only the finished draft and submits it; AI agent requirements reach Standards by no other route, and Standards decides them in its one approval capability (steward survey, Architecture & Standards 4, amended; AI & Agent Engineering 5).
 
 Not settled; each is an open question:
 
-- The hand-off between Agent requirements drafting and this capability (Open questions 1).
-- How agent framework, tooling and method knowledge reaches Technical standards (Open questions 2).
+- How agent method knowledge reaches the draft (Open questions 2).
 - What the requirements hold, and whether the teams they would bind are consulted first (Open questions 3 and 4).
-- Which Management capability decides (Open questions 5).
+- Which Management node is Standards' one approval capability (Open questions 5).
 
 ## Rules it depends on
 

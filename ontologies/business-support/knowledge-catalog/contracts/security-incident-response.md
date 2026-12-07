@@ -20,6 +20,8 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
 ---
 
 # Security incident response: capability contract
@@ -44,6 +46,8 @@ Promises the affected team, and the Product Team's SRE in particular, that a sec
 | Joint containment and recovery with the team | The steps agreed with the Product Team for its product | Product Team, SRE (cross-domain contract) | no |
 | Breach notification triggers | The incident's facts and scope where personal data is, or may be, involved | Privacy & data protection, Privacy officer (context-map row, same domain) | yes where the scope names the kinds of personal data and the people affected; held in Privacy & data protection once received |
 | A request to revoke compromised access | Which access is compromised and is to be revoked | Identity & access management, Access administrator (graph contribution; same domain) | yes where it names a person's access |
+| Triage's confirmation of an incident involving an AI agent | That the halted agent's identity is to be suspended | Identity & access management (Identity lifecycle management; same domain) (Data Management & Security 3) | no |
+| Agreement to restore an AI agent | That the owning team may restore the agent | The owning team; Identity & access management | no |
 
 ## Preconditions
 
@@ -52,6 +56,7 @@ Promises the affected team, and the Product Team's SRE in particular, that a sec
 3. To record containment or recovery: the Security incident responder has decided it (scenario "The containment and recovery decisions are the Security incident responder's").
 4. To hand on breach notification triggers: the incident involves, or may involve, personal data, and its facts and scope are known (scenario "Facts that may trigger notification duties are handed to Privacy & data protection", Given).
 5. To read an incident record: the incident is recorded (*Proposed* shape).
+6. To handle an incident (guarantees 1 to 5): triage has confirmed it (Data Management & Security 5; scenario "An alert, a customer report or an exploited vulnerability starts triage, not incident response").
 
 ## Guarantees
 

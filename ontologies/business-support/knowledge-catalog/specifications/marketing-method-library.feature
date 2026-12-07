@@ -28,12 +28,49 @@ Feature: Marketing method library
     Then the team receives only methods that were approved
     And the draft is not among them
 
-  Scenario: At the scheduled review each method is marked to keep or revise
+  Scenario: A method whose compliance check has not passed is not published
+    Given a new or changed marketing method has been drafted
+    And its advertising, consent and privacy check has not passed
+    When the method is to be published
+    Then the method is not published
+    And what was last published stays the published method
+
+  Scenario: At the scheduled review each method is marked to keep, revise or retire
     Given the scheduled review point of the library is reached
     And usage and satisfaction evidence for the methods has been gathered
     When the marketing methods steward approves the review of the methods
-    Then each published marketing method is marked to keep or to revise
+    Then each published marketing method is marked to keep, to revise or to retire
     And a method marked to revise stays published as last approved until a revised method is approved
+    And Service catalog & service levels receives all three marks
+
+  Scenario: A retired method stays readable for a notice period
+    Given a published marketing method has been marked to retire at an approved review
+    When a team picks up the method during the notice period
+    Then the team can still read the method
+    And the method is marked retired
+
+  Scenario: A method whose built-in rule has changed is flagged, not withdrawn
+    Given a published marketing method carries a constraint that has changed
+    And the revised method has not yet been approved
+    When a team picks up the method
+    Then the method is still available
+    And it is flagged as carrying a superseded constraint
+    And teams are told, and each team re-checks its own material
+
+  Scenario: The corporate brand's usage rules are advice in a method
+    Given the corporate brand's usage rules have not been approved as a standard
+    When a marketing method refers to the corporate brand's usage rules
+    Then the method carries them as advice
+    And no team's use of the method is conditioned on them
+
+  Scenario: A legal question raised in method help is referred to Legal
+    Given a team asks for help applying a published marketing method
+    And the question turns on a legal constraint
+    When the marketing methods steward takes the question
+    Then the steward refers it to Regulatory & compliance advisory
+    And the alternatives Legal finds go to the team subdomain that asked
+    And if no compliant path is found the team decides with Legal's advice on record
+    And the legal obligations still bind the team
 
   Scenario: The team runs its own marketing, Business Support does not
     Given a Product Team holds a published marketing method
