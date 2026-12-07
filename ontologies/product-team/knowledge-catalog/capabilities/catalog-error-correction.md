@@ -19,6 +19,9 @@ sources:
   - pt:catalog/contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
   - pt:catalog/contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge
   - guidelines/product-ontology/03-knowledge-authority.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 ---
 
 # Catalog error correction
@@ -75,11 +78,15 @@ Settled by a source:
 - **The catalog comes first.** Contracts, tools, code and help content follow the corrected entry, never ahead of it ([the catalog is updated before the product's behaviour changes](../policies/catalog-updated-before-behavior-changes.md), points 1 and 2).
 - **Halting, restoring and reporting the agent's risk are not done here.** They sit in Production AI agent oversight, in SRE (`pt:catalog/contract/production-ai-agent-oversight`, guarantee 7; [the team owns and oversees its own AI agent](../policies/team-owns-and-oversees-its-own-ai-agent.md)).
 
+Decided 7 December 2026 (steward survey):
+
+- The Catalog steward approves the corrected meaning under the team's decision rights agreed in Ontology bundle setup (Product Ontology 1).
+- The Technical Team's rule correction method is optional coaching; a correction does not wait for it (Product Ontology 12).
+- A correction takes Data governance's approved assessment (Business Support, `bss:subdomain/data-governance-stewardship`) as input; the correction notice crosses to Customer support on the "grounded answers" row; Support request handling tells the customers given a wrong answer; a rule needing remodeling goes in as a scope change through Product roadmap & improvement, not remodeled here (Product Ontology 13; needs agreement from `pt-customer-experience`).
+
 Not settled; each is an open question:
 
-- Whether the Catalog steward's approval is enough, or the corrected meaning must also go through Meaning approval, whose approver is not decided (1).
 - What "since when" means: which moment a version is in force from is not defined (2).
-- Whether and how customers given a wrong answer are told (journey gap, `pt:journey/catalog-error-correction`, stage 7) (3).
 - When a catalog error counts as product risk to report to Enterprise risk (journey gap, same journey, stage 8) (4).
 
 ## Rules it depends on
@@ -114,11 +121,11 @@ Only the first journey was examined for this entry; the second was read for the 
 
 ## Open questions
 
-1. **Who approves the corrected meaning.** The graph makes the Catalog steward accountable and has "a role holder" approve; `pt:journey/catalog-error-correction` uses Meaning approval at the same stage, and who approves meaning (the Catalog steward alone or the team by consensus) is not decided (`pt:catalog/capability/meaning-approval`, open question 1). The specification therefore states only that nothing stands without the Catalog steward's approval.
+1. *Decided* (Product Ontology 1): the Catalog steward approves under the team's decision rights.
 2. **"Since when."** The notice states since when the error was in force, which Catalog version history establishes; which moment a version is in force from (approval, publication or release of the behaviour) is not defined (`pt:catalog/contract/catalog-version-history`, open question 2). In `pt:journey/ai-agent-misbehaviour` no stage uses Catalog version history.
-3. **Customers given a wrong answer.** Whether and how they are told is not decided (gap on stage 7 of `pt:journey/catalog-error-correction`); that is Customer support's side, in `pt:journey/wrong-answer-correction`.
+3. *Decided* (Product Ontology 13): Support request handling tells them; how is Customer support's side, in `pt:journey/wrong-answer-correction`.
 4. **Risk.** When a catalog error counts as product risk to report to Enterprise risk is not stated (gap on stage 8 of `pt:journey/catalog-error-correction`). For an agent's wrong action, the risk report goes from SRE (`pt:catalog/contract/sre-to-enterprise-risk-risk-from-own-ai-agents`).
-5. **What the published-language contracts carry.** The rows to Customer support, Customer onboarding & education and Marketing exist, but their cross-domain contracts expose only "That the published language has changed", not what was wrong and since when.
+5. **What the published-language contracts carry.** The notice crosses on "grounded answers" (Product Ontology 13), but that row's cross-domain contract, and those to Customer onboarding & education and Marketing, expose only "That the published language has changed", not what was wrong and since when. No row yet carries Data governance's assessment in, or a scope change to Product roadmap & improvement.
 6. **Rows that do not exist.** No context-map row carries a suspected error into Catalog stewardship & change control (from SRE, Incident response or Customer support), or the correction notice out to SRE or Product engineering (`pt:catalog/contract/production-ai-agent-oversight`, open question 8).
 7. **What counts as confirmation.** In `pt:journey/catalog-error-correction` the error is confirmed against evidence (stage 2) before correction; in `pt:journey/ai-agent-misbehaviour` the cause is found at stage 4 by three roles, and who settles that the rule, and not the tool exposure or the model, is the cause is not recorded.
 8. **Evidence and personal data.** The evidence that an entry is wrong may include an agent's action trail or a customer's question; whether either holds personal data is not defined (Product Team glossary, "Action trail").

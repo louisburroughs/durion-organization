@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/tmlu-procedure-guidance]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13)]
 ---
 
 # TMLU procedure guidance
@@ -37,7 +37,7 @@ It is a service the team requests (context map, section 4). How a question reach
 One of three things has happened:
 
 - The team has an explanation of what the procedures say on its question, and applies them itself.
-- The case is unusual and a person, the TMLU facilitator, helps the team apply the procedures (graph, mode reason). What makes a case unusual is not recorded (open question 4).
+- The case is unusual, or it cannot be told whether it is: it passes with no stop to a person in the TMLU facilitator role, who helps the team apply the procedures (graph, mode reason; steward survey, Coaching & Advice 7). What makes a case unusual is not recorded (open question 4).
 - The procedures do not answer the question: nothing is made up, and the question is one for Governance, which owns the procedures. No context-map row carries a question back to Governance (open question 3).
 
 ## Exceptions
@@ -47,7 +47,8 @@ One of three things has happened:
 - The guidance is asked to confirm or approve that a TMLU, or a negotiation, follows the procedures: declined. Business Support explains constraints and helps teams meet them; it does not gain "routine veto authority by providing expertise" (domain map, Purpose; context map, design principle 2).
 - The guidance is asked to keep or supply a TMLU: not permitted (`bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`).
 - The team does not ask: it applies the procedures itself. Guidance is never a condition of a TMLU.
-- The question comes from the Technical Team, the Business Support Team itself or the Management Team: open (open question 5). The first is the case of the journey this entry was written for.
+- The question comes from the Business Support Team itself: it proceeds (steward survey, Coaching & Advice 6).
+- The question comes from the Technical Team or the Management Team: open (open question 5). The first is the case of the journey this entry was written for.
 
 ## Rules it depends on
 
@@ -82,9 +83,9 @@ This entry, its specification and its contract were written for the first of the
 1. The TMLU procedures are not recorded: not in a catalog, not in the RAG. Until they reach TMLU facilitation in a form that can be cited, this capability can explain nothing. Needs agreement from `mgmt-strategy-governance`, which also would write the cross-domain contract for the row.
 2. How a team's question arrives: through Service catalog & service levels, like coaching, or directly. No row says.
 3. How a question the procedures do not answer reaches Governance, and how the answer comes back. The only row is "TMLU procedures | Into Business Support" (Business Support map) / "Out to the team" (Management map); nothing flows the other way.
-4. What makes a case "unusual", and who says so. The graph's mode reason is the only source. The scenario leaves it to the case being recognised as unusual and does not define it.
-5. Other teams. The context map carries TMLU facilitation to Product Teams only; no row carries it to the Technical Team or to the Business Support Team's own Responsibilities & TMLUs; whether Management Team members have TMLUs is not ratified (Management domain map, open question 2).
+4. What makes a case "unusual". The graph's mode reason is the only source. Who says so is decided: an uncertain case passes to a person in the TMLU facilitator role with no stop (steward survey, Coaching & Advice 7).
+5. Other teams. The context map carries TMLU facilitation to Product Teams only; no row carries it to the Technical Team or the Management Team. The Business Support Team's own case proceeds, with help from a Coaching & Advice member not party to the matter or an outside coach the team buys within its limits (steward survey, Coaching & Advice 6). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13); whether TMLU facilitation serves them is not decided.
 6. Whether an explanation is kept, where and for how long, and whether a team's question (which may describe a named member's case) is personal data held in TMLU facilitation. The retention schedule reaches it; no period is recorded.
 7. A change to the procedures: how it reaches TMLU facilitation, and what happens to explanations already given and to TMLUs under negotiation (`bss:journey/tmlu-procedure-change-rollout`).
-8. The mode is a proposal. "AI-autonomous" means an explanation reaches the team before any person has seen it, with review afterwards; whether that is acceptable for a text with standing in employment matters is not decided, and no law on AI use in employment matters is in the RAG (US federal and the states involved, which are not listed; Canada). The operating model (a working draft) says "AI must not make consequential personnel decisions"; an explanation decides nothing, and no recorded decision draws the line.
+8. The mode is a proposal. A person in the TMLU facilitator role reviews the AI's explanation (steward survey, Coaching & Advice 7). "AI-autonomous" means an explanation reaches the team before that person has seen it, with review afterwards; whether that is acceptable for a text with standing in employment matters is not decided, and no law on AI use in employment matters is in the RAG (US federal and the states involved, which are not listed; Canada). The operating model (a working draft) says "AI must not make consequential personnel decisions"; an explanation decides nothing, and no recorded decision draws the line.
 9. Whether the TMLU procedures have any effect in employment law (US: Delaware for the entity, federal law and the states where members work, which are not listed; Canada by province). No legal source is in the RAG.

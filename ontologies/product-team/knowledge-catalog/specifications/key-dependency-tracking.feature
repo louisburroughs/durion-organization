@@ -51,3 +51,9 @@ Feature: Key dependency tracking
     When the Continuity steward agrees that the remedy has been carried out
     Then the dependency is recorded as reduced
     And Key dependency tracking has reallocated no responsibility, changed no TMLU and changed no access
+
+  Scenario: A team that has lost most of its people is still spoken for
+    Given the team has lost most of its people
+    When the team's side is needed in assessing its key dependencies
+    Then the remaining members speak for the team
+    And if none remain, the role in Product portfolio management that holds the rebuild speaks for it, with the people arranged as cover

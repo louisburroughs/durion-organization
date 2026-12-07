@@ -21,6 +21,10 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Customer off-boarding automation tooling: capability contract

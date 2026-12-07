@@ -13,6 +13,8 @@ sources:
   - pt:catalog/contract/roadmap-prioritization
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 9)
 ---
 
 # Usage analysis
@@ -44,6 +46,11 @@ Usage data is there to analyse: continuously (graph), or when evidence on usage 
 Usage insights are recorded and reported: to Product roadmap & improvement for the roadmap, and readable by the other roles that use them.
 
 ## Exceptions
+
+Settled by decision:
+
+- **Method and version.** Every usage insight records the analytics method and the version used; a retired method is a notice, and work in progress may finish marked as done with a retired method (steward survey, Go-to-Market 8).
+- **Review.** Routine usage insights are reviewed afterwards by the Business analyst role; insights that inform a decision (a price or a plan, positioning, an opportunity assessment) are approved by the Business analyst role before they are used for it (Go-to-Market 9).
 
 Settled by a recorded entry or rule:
 
@@ -85,4 +92,4 @@ Not settled; each is an open question:
 2. The glossary defines usage insights as analysis "of how the product is used and of its results"; the graph description of this capability covers usage only, and results are reported by another capability (Commercial results reporting). Which capability produces the "results" part of the term is open.
 3. No context-map row carries usage insights to SRE (capacity planning), Customer success & accounts, Customer feedback & discovery or Knowledge acquisition & practitioner research; the journeys and the graph relate them. Inside Go-to-Market (Pricing & subscriptions, Marketing) a shared model is allowed.
 4. No capability covers delivering findings or keeping a shared record of analyses (journey gap, analysis request journey, stage 4).
-5. Whether the Business analyst reviews insights afterwards, as for Customer analysis. The graph's mode reason names the team's judgement at the point of use, not a role's review.
+5. Settled (Go-to-Market 9): routine insights are reviewed afterwards and insights that inform a decision are approved before use. The graph's mode reason, which names only the team's judgement at the point of use, is to be brought into line.

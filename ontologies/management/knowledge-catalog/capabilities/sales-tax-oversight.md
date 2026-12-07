@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/policy/billing-and-collection-through-the-standard-billing-service
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; candidate roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
 ---
 
 # Sales tax oversight
@@ -38,7 +39,7 @@ Candidate. Mode: AI-autonomous, with deterministic as a secondary mode. Provider
 
 ## Starts when
 
-- In `mgmt:journey/product-billing-setup`, stage 5 ("Sales tax set-up with the billing provider"): a plan is live in the billing service and its revenue is mapped to the team in the finance system (stage 4). Open: what the check does at set-up, before any sales tax has been handled for the plan (open question 2).
+- In `mgmt:journey/product-billing-setup`, stage 5 ("Sales tax set-up with the billing provider"), per the graph. Decided since: oversight leaves set-up and the plan's treatment is set by billing service configuration (Finance & Investor Relations 13); the graph's stage is still to change.
 - In `mgmt:journey/tax-and-statutory-filing-cycle`, stage 2: a filing obligation falls due and the sales tax handled by the provider is checked.
 - In `mgmt:journey/tax-obligation-in-new-jurisdiction`, stage 4: sales tax collection is set up for a new place.
 
@@ -53,12 +54,12 @@ Settled by a decision or a map:
 - No tax return or statutory filing is prepared or filed here on the strength of the check; and sales tax is handled by the billing provider (domain map, Tax & statutory filings).
 - Nothing in the books is changed here: the books sit in Accounting & financial reporting (domain map; [Books kept per team and consolidated](../policies/books-kept-per-team-and-consolidated.md)).
 - The configuration of the billing service is not changed here: its configuration and data sit in Revenue collection & billing operations (domain map; Decisions from review, "Is the standard billing service part of the finance system?").
+- A plan's sales tax treatment is set before it goes live by billing service configuration, not here; this capability works in the filing cycle. Tax & statutory filings decides each difference, and only then are the books or the configuration corrected (Finance & Investor Relations 13).
 - Nothing is taken up with the provider here: that is [Billing provider management](billing-provider-management.md), and the provider is an external party reached from Revenue collection & billing operations (context map, section 3).
 
 Not settled; each is an open question:
 
 - What "reflected correctly" means: which figures are compared, for which period, and what counts as a difference.
-- What follows a flagged difference, and where it is put right.
 - How the work on sales tax divides with billing provider management.
 
 ## Rules it depends on
@@ -94,8 +95,8 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. What the check compares and what "reflected correctly" means: which of the provider's figures, against which accounts in the books, for which period, how often, and what counts as a difference. The graph calls the reconciliation "a rule"; no source states it.
-2. What the capability does at the set-up of a plan (`mgmt:journey/product-billing-setup`, stage 5) and of a new place (`mgmt:journey/tax-obligation-in-new-jurisdiction`, stage 4), when there are no figures to compare yet.
-3. What follows a flagged difference: where it is put right (the books, the billing service configuration, or with the provider) and who decides.
+2. **Settled for a plan (Finance & Investor Relations 13, 7 December 2026):** oversight leaves the set-up of a plan; billing service configuration sets the plan's sales tax treatment before it goes live, and oversight works in the filing cycle. The graph's use of this capability at `mgmt:journey/product-billing-setup`, stage 5, should move (see the knock-on notes for this domain). What it does at a new place (`mgmt:journey/tax-obligation-in-new-jurisdiction`, stage 4) is still open.
+3. **Settled (Finance & Investor Relations 13):** Tax & statutory filings decides each flagged difference; then the books or the billing service configuration are corrected. Who in Tax & statutory filings decides is a role question, parked.
 4. How the work on sales tax divides with billing provider management (the same question is open question 2 of that entry).
 5. What "the corporation's tax position" holds for sales tax, and whether sales tax the provider handles appears in any return or filing prepared in Tax & statutory filings.
 6. Whether the provider's sales tax reports show individual customers, and so whether personal data reaches this check.

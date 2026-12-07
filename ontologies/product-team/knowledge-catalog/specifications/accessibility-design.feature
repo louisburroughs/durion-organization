@@ -4,10 +4,11 @@
 # capability: pt:capability/accessibility-design
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate mode and its reason; roles),
 #          ontologies/product-team/domain-models/domain-map.md (Product design & UX; Decisions from review),
-#          ontologies/technical/domain-models/domain-map.md (Design systems & UX practices)
+#          ontologies/technical/domain-models/domain-map.md (Design systems & UX practices),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
 # rules: pt:catalog/policy/team-designs-its-own-product
 # Not covered, because undecided: which accessibility requirements bind the product (depends on where
-# its customers are); whether a design with a standing barrier may be built; help content.
+# its customers are), and so where an exception is possible; help content.
 # See Open questions in capabilities/accessibility-design.md.
 Feature: Accessibility design
 
@@ -34,3 +35,26 @@ Feature: Accessibility design
     When the team reviews its design for accessibility
     Then the review is the team's own
     And the Technical Team's practice is used where it helps, without the Technical Team's approval
+
+  # Product Team decisions-steward-survey.md, Product Development 14.
+  Scenario: A known accessibility barrier holds the design
+    Given a barrier is recorded against a design
+    And no exception is recorded for it
+    When the design is to be built
+    Then the design is held until the barrier is removed
+
+  # Product Team decisions-steward-survey.md, Product Development 14.
+  Scenario: The team may record an exception by consensus where no legal obligation applies
+    Given a barrier is recorded against a design
+    And no legal accessibility obligation applies to it
+    When the team agrees by consensus to build the design with the barrier
+    Then the exception is recorded against the design
+    And the design may be built
+
+  # Product Team decisions-steward-survey.md, Product Development 14.
+  Scenario: No exception is recorded where a legal accessibility obligation applies
+    Given a barrier is recorded against a design
+    And a legal accessibility obligation applies to it
+    When an exception is asked for
+    Then no exception is recorded
+    And the design stays held until the barrier is removed

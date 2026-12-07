@@ -54,7 +54,7 @@ operations:
         to: "tech:role/innovation-generalizer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 6]
     errors:
       - "tech.not-ready.nothing-to-validate"
       - "tech.not-ready.validation-sandbox-not-ready"
@@ -101,7 +101,7 @@ operations:
         to: "tech:subdomain/packaging-dissemination"
         personal_data: false
     preconditions: [4, 5]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6]
     errors:
       - "tech.not-ready.validation-result-not-prepared"
       - "tech.undecided.validation-contexts-not-defined"
@@ -117,7 +117,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the validation result stands and, where it shows the item working beyond its origin, that the item passes on as a validated innovation."
     open: true
-    open_note: "Contract open questions 2, 4 and 6: no criterion for the contexts, no route for an item that does not hold up, and no readiness judgement before packaging in this journey."
+    open_note: "Contract open questions 2, 4 and 6: no criterion for the contexts, no route for an item that does not hold up, and no readiness judgement before packaging in this journey. For agent tooling the result must state whether the tooling leaves meaning to human stewards in other teams' contexts (Experimentation & Innovation 15); the code for a result that does not state it is to be defined (survey knock-on notes)."
 
   - id: "tech:operation/cross-context-validation/decline-validation-result"
     purpose: "Decline a prepared validation result, so that it stands for nothing."

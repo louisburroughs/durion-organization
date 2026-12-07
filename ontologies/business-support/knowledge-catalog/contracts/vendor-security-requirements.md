@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/vendor-security-requirements
 graph_nodes: [bss:capability/vendor-security-requirements]
-sources: [bss:catalog/capability/vendor-security-requirements, bss:catalog/specification/vendor-security-requirements, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+sources: [bss:catalog/capability/vendor-security-requirements, bss:catalog/specification/vendor-security-requirements, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)"]
 ---
 
 # Vendor security requirements: capability contract
@@ -23,13 +23,15 @@ Promises that the security requirements a vendor must meet are published only af
 | A request for an assessment | Which vendor is to be assessed, and for what purchase or renewal | The team that asks. Open: no context-map row carries it from a Product Team, the Technical Team or the Management Team (open question 2) | no | when a vendor is assessed |
 | The vendor's evidence | What the vendor shows about its security | The team that asks; no external-party row links a vendor to this subdomain. Open: which evidence is acceptable (entry, open question 4) | Open: assumed no (entry, open question 9) | when a vendor is assessed |
 | The contract request | What kind of contract is asked for and with what kind of counterparty | Contract support, in `bss:journey/contract-request-to-signature`. Open: no context-map row carries it (open question 2) | no | when the requirements that bear on a contract are identified |
+| The data classification | Which classes of data the vendor would touch, which set the requirements that apply | Data governance & stewardship (`bss:capability/data-classification`; same domain, shared model) (Data Management & Security 12) | no | when a vendor is assessed or a contract's requirements identified |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The published vendor security requirements | The security requirements vendors must meet | Vendor management advice (context map, section 1, "vendor security requirements"). For every other destination, Open (open question 2) | no |
-| The approved assessment result | Which published requirements the vendor's evidence meets and what is missing | The team that asked | no |
+| The approved assessment result | Which published requirements the vendor's evidence meets and what is missing | The team that asked, before it chooses the vendor (Data Management & Security 12) | no |
+| Recommended contract terms | The terms the approved result recommends, which the team decides whether to adopt | Contract drafting (Legal, Contract support) (Data Management & Security 12). Open: no context-map row yet | no |
 | The requirements that bear on a contract | Which published requirements a vendor contract concerns | The Vendor security liaison; onward to Contract support is Open (open question 2) | no |
 | The record of the approval | That the Security risk architect approved the requirements, or the assessment result, before it was published or passed on | Security policy & risk | no |
 
@@ -48,6 +50,8 @@ Promises that the security requirements a vendor must meet are published only af
 4. An assessment chooses no vendor and approves or refuses no purchase (same scenario; `bss:catalog/policy/procurement-advice-is-advisory`).
 5. Only approved and published requirements are named for a contract (scenario "The published requirements that bear on a vendor contract are identified before it is drafted").
 6. It drafts, changes and signs no contract: the contract is drafted in Contract support (same scenario).
+7. The requirements named for a vendor or a contract are those the data classification calls for (scenario "The data classification sets which vendor security requirements apply"; Data Management & Security 12).
+8. The approved result reaches the team before it chooses the vendor, and reaches contract drafting as recommended terms; the team decides which it adopts, and chooses and buys itself (scenario "The vendor check comes before the team's choice and its results reach contract drafting as recommended terms"; Data Management & Security 12).
 
 ## Error behaviour
 
@@ -63,7 +67,6 @@ Every code below is new and proposed in this run.
 | A vendor is to be assessed, or a contract's requirements identified, and no published requirement covers the matter | `bss.not-found.no-vendor-security-requirement-published` | No requirement is stated that has not been published as one (guarantees 2 and 5) | Raises the need with the Security risk architect |
 | It cannot be told whether the vendor's evidence is of a kind that may be relied on | `bss.undecided.vendor-evidence-acceptable` | Open | Stops and raises the open question (entry, open question 4) |
 | A vendor does not meet a requirement and the team asks what it must do | `bss.undecided.vendor-non-conformance-handling` | The result stands as approved (guarantee 3); no vendor is chosen or refused (guarantee 4). Open: what follows | Stops and raises the open question (entry, open question 3) |
-| It is asked whether a vendor contract may be signed without an assessment | `bss.undecided.vendor-assessment-required-before-signature` | Open | Stops and raises the open question (entry, open question 5) |
 | The requirements are asked for a customer or partner contract, where the counterparty is not a vendor | `bss.undecided.vendor-security-requirements-for-non-vendor-contract` | Open | Stops and raises the open question (entry, open question 1) |
 | The requirements, a request or a result are to pass to or from a subdomain or team that no context-map row links to Security policy & risk for it | `bss.undecided.vendor-security-requirements-handover-message` | Open | Stops and raises the open question (open question 2) |
 
@@ -85,7 +88,8 @@ Only edges to capabilities of `bss:journey/contract-request-to-signature`.
 | `bss:capability/vendor-security-requirements` | parallel_with | `bss:capability/legal-constraint-explanation` | Both at stage 3; no source orders them |
 | `bss:capability/vendor-security-requirements` | parallel_with | `bss:capability/trade-compliance-advice` | Both at stage 3; no source orders them |
 | `bss:capability/vendor-security-requirements` | parallel_with | `bss:capability/privacy-requirements-publication` | Both at stage 3; no source orders them |
-| `bss:capability/vendor-security-requirements` | precedes | `bss:capability/contract-drafting` | Stage 3 before stage 4. Not `requires`: no context-map row carries the requirements to Contract support |
+| `bss:capability/vendor-security-requirements` | precedes | `bss:capability/contract-drafting` | Stage 3 before stage 4; the results reach drafting as recommended terms (Data Management & Security 12). Not `requires`: the team decides what it adopts |
+| `bss:capability/data-classification` | precedes | `bss:capability/vendor-security-requirements` | The classification sets which requirements apply (Data Management & Security 12). Proposed edge; not in the graph |
 | `bss:capability/vendor-security-requirements` | precedes | `bss:capability/purchase-requirements-definition` | Stage 3 before stage 4 |
 
 ## Links
@@ -93,7 +97,7 @@ Only edges to capabilities of `bss:journey/contract-request-to-signature`.
 - Capability entry: [`../capabilities/vendor-security-requirements.md`](../capabilities/vendor-security-requirements.md)
 - Specification: [`../specifications/vendor-security-requirements.feature`](../specifications/vendor-security-requirements.feature)
 - Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md); [`../policies/privacy-requirements-published-once-for-every-team.md`](../policies/privacy-requirements-published-once-for-every-team.md)
-- Decisions: none recorded on this capability. Business Support domain map, Scope decisions, "Data management & security" and "Procurement"; Decisions from review, "Who buys, and who advises?".
+- Decisions: Business Support decisions from the steward survey, Data Management & Security 12 (7 December 2026). Business Support domain map, Scope decisions, "Data management & security" and "Procurement"; Decisions from review, "Who buys, and who advises?".
 - Cross-domain contracts it relies on: [`security-policy-risk-to-vendor-management-vendor-security-requirements.md`](security-policy-risk-to-vendor-management-vendor-security-requirements.md), written with this contract for the row "vendor security requirements". No contract exists towards Contract support, the Management Team's Procurement, the Technical Team or a Product Team, because no context-map row carries the requirements there.
 
 ## Open questions
@@ -102,7 +106,7 @@ Only edges to capabilities of `bss:journey/contract-request-to-signature`.
 2. No context-map row carries the requirements, a request for an assessment or a result between Security policy & risk and Contract support, the Management Team's Procurement, the Technical Team or a Product Team (entry, open question 2). No cross-domain contract was written for those.
 3. What follows when a vendor does not meet a requirement (entry, open question 3).
 4. Which evidence is acceptable, and whether it holds personal data (entry, open questions 4 and 9).
-5. Whether an assessment is required before a vendor contract is signed (entry, open question 5).
+5. Decided (Data Management & Security 12): the check comes before the team's choice, and the data classification sets which requirements apply. The contract journey's stages are to be brought in line (entry, open question 5).
 6. Which of this capability and Vendor security requirements guidance holds the assessment, and which role approves its result (entry, open question 6).
 7. No requirement and no security policy is written yet, so preconditions 1 and 3 cannot hold today (entry, open question 10).
 8. Whether a statement of the requirements that bear on one contract needs the Security risk architect's approval. The graph names approval for "the requirements and each assessment result" only, so this contract asks none for it.

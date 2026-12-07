@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/contract/new-hire-intake
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Team hiring within procedures: capability contract

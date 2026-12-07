@@ -4,8 +4,9 @@
 # capability: bss:capability/tmlu-procedure-guidance
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for tech:journey/first-tmlu-agreement, stage 2. The sources settle the service for
-# a Product Team only. No scenario says what the TMLU procedures require (their content is
-# not recorded), what makes a case unusual, how a question reaches Governance, or what
+# a Product Team only. Uncertain cases and the review of AI's explanation follow the steward
+# survey, Coaching & Advice 7. No scenario says what the TMLU procedures require (their content
+# is not recorded), what makes a case unusual, how a question reaches Governance, or what
 # happens when the procedures change: all are open questions in the capability entry.
 Feature: TMLU procedure guidance
   The Management Team's TMLU procedures are explained to a team that asks,
@@ -32,9 +33,16 @@ Feature: TMLU procedure guidance
 
   Scenario: A person helps with an unusual case
     Given the TMLU procedures have reached TMLU facilitation from Governance
-    When a team's question is recognised as an unusual case
-    Then the TMLU facilitator helps the team apply the procedures
+    When a team's question is an unusual case, or it cannot be told whether it is one
+    Then the case passes with no stop to a person in the TMLU facilitator role
+    And the TMLU facilitator helps the team apply the procedures
     And the team applies the procedures itself
+
+  Scenario: A person reviews the explanation AI gives
+    Given AI has given a team an explanation of the TMLU procedures
+    When the explanation is reviewed
+    Then a person in the TMLU facilitator role reviews it against the TMLU procedures
+    And the review is of the explanation only, never of the team's TMLU
 
   Scenario: Guidance changes no procedure and approves no TMLU
     Given a team is negotiating a TMLU

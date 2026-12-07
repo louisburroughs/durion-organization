@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
 ---
 
 # Standard billing integration: capability contract
@@ -60,6 +61,7 @@ Customers' billing and payment data are neither an input nor an output: the Tech
 5. The integration is provided, not run: the Technical Team embeds, deploys and runs nothing in a product, configures nothing in the billing service and collects no revenue ("The integration is provided to Product Teams and run by them"; `tech:catalog/policy/one-standard-billing-service-for-every-product`, point 4).
 6. A release changes no product by itself: a product changes only by its own team's embedding of the release (same scenario; `pt:catalog/contract/billing-integration-operation`, guarantee 4).
 7. No integration is provided to a billing service other than the one standard billing service ("No integration is provided to a billing service other than the one standard billing service"; same policy, point 1).
+8. A release of the integration is made through Component maintenance and release, and the Component maintainer approves it once, not a second time at release; the released version is entered in the one register marked "required by policy" ("The integration is released through Component maintenance and release with one approval"; steward survey, Architecture & Standards 10). Which of the two approval operations carries the one approval is open (open question 8).
 
 It promises nothing about what was checked before approval, about when a Product Team takes a release, or about what data the integration handles once a product runs it (open questions 1, 2 and 4).
 
@@ -97,6 +99,7 @@ Edges to other capabilities of `mgmt:journey/shared-vendor-contracting`. Report 
 | Billing integration operation (`pt:capability/billing-integration-operation`) | requires | Standard billing integration | Its contract's first input ("The standard billing integration") and precondition 1 hold only because a release exists (guarantee 4 here) |
 | Shared vendor contract ownership (`mgmt:capability/shared-vendor-contract-ownership`) | precedes | Standard billing integration | Order only: stage 5 before stage 6. Whether a signed contract is a precondition is open (entry, open question 3) |
 | Standard billing integration | parallel_with | Billing service configuration (`mgmt:capability/billing-service-configuration`) | Same stage; no source makes one wait for the other |
+| Standard billing integration | precedes | Component maintenance and release (`tech:capability/component-maintenance-and-release`) | The integration is released through that capability (steward survey, Architecture & Standards 10); replaces the parallel_with edge reported in that contract |
 
 No edge to Billing provider management or Company software administration (same stage) is reported: no source shows either giving this capability anything or taking anything from it. The order-only edge from Billing service sourcing is reported in that contract.
 
@@ -117,3 +120,4 @@ No edge to Billing provider management or Company software administration (same 
 5. The billing requirements reach Reusable frameworks & components on no context-map row; the row to Product Teams ends in Product engineering while the capability that runs the integration sits in DevOps (entry, open question 5).
 6. What follows a faulty release (entry, open question 6).
 7. No law is stated. Card-data and sales-tax rules that bear on an integration (US: federal and the states involved, not listed; Canada differs federally and by province) have no source in the RAG.
+8. Where the one approval is given (entry, open question 9): this capability's tool design keeps its own approve and publish operations until it is decided whether the one approval is the change approval here or the release approval in Component maintenance and release.

@@ -14,6 +14,8 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/capability/vendor-security-requirements
   - bss:catalog/capability/data-protection-impact-checks
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
 ---
 
 # Data classification
@@ -57,11 +59,12 @@ Settled by a recorded source:
 - **A classification stands only once the Data steward has approved it**; an AI proposal is not a classification (graph mode reason, candidate).
 - **A classification chooses no vendor and approves no purchase.** A Product Team places its own orders and manages its own vendors; the Management Team buys for the corporation ([policy](../policies/procurement-advice-is-advisory.md)).
 - **It sets no control.** Which controls apply to each level is contributed by the Security risk architect (security), the Privacy officer (criteria for personal data) and the Records manager (retention) (graph); the security and privacy policies and the retention schedule are set in their own subdomains ([privacy policy](../policies/privacy-requirements-published-once-for-every-team.md); [retention policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)).
+- **The classification sets which vendor security requirements apply** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 12). So the data a vendor will touch is classified before the requirements are applied, and the security and privacy checks come before the team's choice of vendor.
+- **The sensitivity of personal data a team gathers from research and assessments follows this classification** (Data Management & Security 18). The team doing the work keeps that data in its own restricted store; the classification says how sensitive it is.
 
 Not settled; each is an open question:
 
 - The classification scheme and its levels.
-- Whether a vendor may be checked, or chosen, before the data it will touch is classified.
 - How the data the vendor will touch is described to the Data steward, and by whom.
 
 ## Rules it depends on
@@ -90,6 +93,6 @@ Not settled; each is an open question:
 2. **Where classification sits.** The graph places it in Data governance & stewardship; the domain map's row for that subdomain does not name it, and the shared kernel names it for the whole domain. Recorded for confirmation, not as a conflict.
 3. **What starts a classification** in general, and when one is reviewed.
 4. **How the data a vendor will touch reaches the Data steward**: from the buying team, through Vendor security requirements guidance (Procurement Advisory) or Service request intake. No context-map row carries it into Data governance & stewardship.
-5. **Order within stage 2.** Whether the classification must be approved before the vendor security requirements are applied, or both run together, is not recorded. No edge `requires` is reported.
+5. **Order within stage 2.** Decided (Data Management & Security 12): the classification sets which vendor security requirements apply, so it comes first. The graph's `parallel_with` edge is to be replaced (listed for the graph).
 6. **What follows a classification no one approves**, or a disagreement between the Data steward and a contributing role.
 7. **Whether a classification ever concerns a person.** Assumed not: it names a kind of data, never its values.

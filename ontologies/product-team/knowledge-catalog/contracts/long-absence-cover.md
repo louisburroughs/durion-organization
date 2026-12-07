@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 16)
 ---
 
 # Long-absence cover: capability contract
@@ -36,6 +37,8 @@ Promises a Product Team that, when a member is away for a long period, each of t
 | The members present and what each already holds | Who is in the team and what each already holds | Responsibilities & TMLUs | yes; the team's own record | always |
 | The covering colleague's agreement | Agreement given or not given | The member concerned (no role in the graph stands for a member) | yes; the team's own record | always, before a cover arrangement is recorded |
 | That the member has returned | That the member is back from the long absence | Open: the same route as the first input (open question 1) | yes | for the hand-back |
+| That the member will not return | That the member does not come back from the long absence; never the reason | Open: the same route as the first input; a departure is told to the team by Employment & separation (steward survey, Management 15) | yes | when the member does not return |
+| The team's consensus decision on reallocation | That the team has decided by consensus how the absent member's responsibilities are reallocated | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | yes | to end the cover when the member does not return |
 
 ## Outputs
 
@@ -53,6 +56,7 @@ Promises a Product Team that, when a member is away for a long period, each of t
 2. The absent member's responsibilities are set out in the team's own allocation (scenario "An absent member's responsibility is covered by a colleague who agrees to take it on", Given; made true in Responsibilities & TMLUs, `pt:capability/responsibility-allocation`).
 3. To record a cover arrangement: the colleague who would cover has agreed to take the responsibility on (same scenario, When; graph mode reason, a candidate).
 4. For the hand-back: the member has returned from the long absence and cover arrangements are recorded ("Responsibilities are handed back when the member returns").
+5. To end the cover when the member does not return: the team has decided by consensus how the responsibilities are reallocated ("The cover stands when the member does not return"; steward survey, Management 16).
 
 ## Guarantees
 
@@ -60,9 +64,10 @@ Promises a Product Team that, when a member is away for a long period, each of t
 2. A proposed cover the colleague has not agreed to does not stand; the cover already agreed for other responsibilities stands ("No cover is arranged without the colleague's agreement").
 3. A responsibility that no present member agrees to take on is brought to the team for a collective decision, and the cover plan decides nothing about it ("A responsibility nobody present covers is brought to the team's decision").
 4. The absent member's responsibilities are reallocated in the team, and the capability never administers the leave, its pay or its benefits and never holds the reason for the absence ("The team covers the responsibilities and does not administer the leave"; domain map, Decisions from review, "Where does a team member's long absence sit?").
-5. On the member's return the responsibilities are handed back to the member and the cover ends ("Responsibilities are handed back when the member returns"). How the hand-back is agreed is Open (open question 4).
+5. On the member's return the responsibilities are handed back to the member and the cover ends ("Responsibilities are handed back when the member returns"). The hand-back sits in this capability, and it is the team's step at the return to work in `mgmt:journey/long-absence` (steward survey, Management 16). How a partial or contested hand-back is agreed is Open (open question 4).
 6. It ends nobody's employment, removes nobody from the team and arranges no cover for a product the team cannot run: those are reserved to the Management Team or sit elsewhere in the team (entry, Exceptions; no scenario).
 7. It changes no TMLU and copies no content of one ([`team-keeps-its-own-tmlu-records`](../policies/team-keeps-its-own-tmlu-records.md), point 4; no scenario; whether cover leads to a TMLU review is open question 3).
+8. When the member does not return, the cover stands until the team reallocates the responsibilities by consensus; no cover ends and no responsibility is reallocated on the non-return alone (scenario "The cover stands when the member does not return"; steward survey, Management 16).
 
 ## Error behaviour
 
@@ -80,6 +85,7 @@ Promises a Product Team that, when a member is away for a long period, each of t
 | Notice of the absence or of the return would have to carry personal leave detail to reach the team, or its route is asked | `pt.undecided.absence-notice-route` | No such detail is taken in | Stop and raise the open question (open question 1) |
 | The cover would change the covering or the absent member's TMLU, or a TMLU is to follow the cover | `pt.undecided.cover-effect-on-tmlu` | No TMLU is changed (guarantee 7) | Stop and raise the open question (open question 3); TMLU review for the commitments |
 | The hand-back is contested, partial or on changed duties (the member does not take everything back, a colleague keeps a responsibility, a phased return) | `pt.undecided.hand-back-on-return-not-defined` | The cover stands for what is not handed back | Stop and raise the open question (open question 4) |
+| The cover is to end because the member does not return and the team has not reached consensus on the reallocation | `pt.declined.consensus-not-reached` (existing) | The cover stands (guarantee 8) | Seek consensus (Consensus decision-making), with facilitation if needed |
 
 A responsibility that nobody present covers is not an error: it is an output (guarantee 3).
 
@@ -100,8 +106,9 @@ Edges to capabilities of `mgmt:journey/long-absence` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `mgmt:capability/leave-administration` | precedes | `pt:capability/long-absence-cover` | Stages 1 and 2 (notice of the absence; determination of the leave rights) before stage 3. Order only: precondition 1 is not shown to be made true by leave administration, whose contract promises no notice to the team (its guarantee 5 and its code `mgmt.undecided.absence-notice-to-team`) |
+| `pt:capability/consensus-decision-making` | precedes | `pt:capability/long-absence-cover` | Guarantee 8: on non-return the cover ends only on the team's consensus decision to reallocate (steward survey, Management 16). Only when the member does not return, so not `requires`. Not in the graph yet |
 
-Not reported: an edge to `bss:capability/responsibility-cover-planning`, `tech:capability/responsibility-cover-planning` or `mgmt:capability/responsibility-deputy-cover` (same stage): each is the same step in another team, used for that team's own member, so they are alternatives and not parallel work on one absence. No edge to `mgmt:capability/well-being-programmes`, `mgmt:capability/benefits-administration` or `mgmt:capability/payroll-processing` (stages 4 and 5): no source orders them against the cover or relates them to it. No edge to the capabilities of stage 6 (return to work): the hand-back follows the return, but which capability makes the return known to the team is open (open question 1).
+Not reported: an edge to `bss:capability/responsibility-cover-planning`, `tech:capability/responsibility-cover-planning` or `mgmt:capability/responsibility-deputy-cover` (same stage): each is the same step in another team, used for that team's own member, so they are alternatives and not parallel work on one absence. No edge to `mgmt:capability/well-being-programmes`, `mgmt:capability/benefits-administration` or `mgmt:capability/payroll-processing` (stages 4 and 5): no source orders them against the cover or relates them to it. No edge to the other capabilities of stage 6 (return to work): the hand-back sits here and is the team's step at that stage (steward survey, Management 16; the graph does not yet use this capability there), but which capability makes the return known to the team is open (open question 1).
 
 ## Links
 
@@ -117,10 +124,10 @@ Not reported: an edge to `bss:capability/responsibility-cover-planning`, `tech:c
 1. How the team learns of a long absence and of the return, from whom, and what it is told. The contract takes in only that the member is, or is expected to be, away, never the reason; that wording is the teams' own (it mirrors the Technical Team's contract) and nothing on the Management side decides it. Needs agreement from `mgmt-human-resources`.
 2. What counts as a long absence.
 3. Whether a cover arrangement changes the covering member's TMLU or the absent member's, and whether the TMLU review of `pt:journey/long-absence-cover`, stage 5, is a condition of the hand-back.
-4. How the hand-back is agreed, and what happens when it is partial, contested or on changed duties.
+4. Settled in part: the hand-back on return sits here (steward survey, Management 16). Still open: how it is agreed, and what happens when it is partial, contested or on changed duties.
 5. How a cover arrangement is agreed beyond the colleague's own agreement: whether the team's consensus is needed for each arrangement or only for what nobody takes.
 6. What passes to Product succession & continuity, whether it names the absent member, and over which link.
 7. What an AI agent may read to propose a cover plan (the team's allocation, TMLUs, the fact of the absence).
-8. What follows when the member does not return: not in this contract (the Management side holds `mgmt.undecided.no-return-from-long-absence`).
+8. Settled for the team's side: on non-return the cover stands until the team reallocates by consensus (guarantee 8; steward survey, Management 16). The employment side stays with the Management Team (`mgmt.undecided.no-return-from-long-absence` is that team's to close).
 9. Guarantees 6 and 7 have no scenario in the specification.
 10. Leave and privacy law: none is stated. US federal law first, then the state where the person works, which is not listed; Canada differs by province. The RAG holds no source on what an employer may tell a team about a member's absence or on a member's rights on return.

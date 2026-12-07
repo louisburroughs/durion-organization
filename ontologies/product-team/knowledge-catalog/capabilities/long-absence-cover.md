@@ -15,6 +15,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 16)
 ---
 
 # Long-absence cover
@@ -58,7 +59,7 @@ Each of the absent member's responsibilities is either covered by a member who h
 - **A responsibility no present member covers.** It is brought to the team's collective decision ([`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); context map, "commitments & gaps"; `pt:journey/long-absence-cover`, stage 2, uses Consensus decision-making). What the team may then decide is its own; this capability decides nothing about hiring, an exchange or dropping work.
 - **The team cannot run its product.** Arranging cover for a product is reserved to the Management Team (domain map, Decisions from review, "What is reserved to the Management Team in an emergency?"; the journey "Leads to" it). This capability arranges no such cover.
 - **The leave, its pay and benefits, and the reason for the absence.** None is handled here: they stay in Payroll & benefits and inside Human Resources ([leave administration contract](../../../management/knowledge-catalog/contracts/leave-administration.md), guarantees 4 and 5).
-- **The member does not return.** Not handled here. A resignation starts in the member's own team, in Membership & hiring, and only the Management Team ends employment ([`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)).
+- **The member does not return.** The cover stands until the team reallocates the responsibilities by consensus (steward survey, Management 16, 7 December 2026). The employment side is not handled here. A resignation starts in the member's own team, in Membership & hiring, and only the Management Team ends employment ([`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)).
 
 ## Rules it depends on
 
@@ -91,7 +92,7 @@ That a named member is on long absence, who covers what, and the content of any 
 2. **What counts as a long absence.** No length is defined in any team's files.
 3. **How a cover arrangement is agreed:** the covering colleague's own agreement alone, or also the team by consensus (the same question as Responsibility allocation, open question 1).
 4. **Whether cover changes the covering member's TMLU**, or the absent member's. `pt:journey/long-absence-cover` puts TMLU review at stage 5 only.
-5. **How the hand-back on return works:** whether responsibilities return as they were, whether the returning member and the covering members must agree, and what a phased return or adjusted duties (the Management journey's stage 6) changes. Only the outcome "handed back on their return" is recorded.
+5. **How the hand-back on return works.** Where it sits is settled: here, as the team's step at the return to work of `mgmt:journey/long-absence`, stage 6 (steward survey, Management 16; the graph does not yet use this capability there). Still open: whether responsibilities return as they were, whether the returning member and the covering members must agree, and what a phased return or adjusted duties (the Management journey's stage 6) changes. Only the outcome "handed back on their return" is recorded.
 6. **What AI may read to propose a cover plan**; TMLUs are confidential to the team and the absence is sensitive (graph mode reason).
 7. **What passes to Product succession & continuity**, and over which link: no context-map row joins Responsibilities & TMLUs to it.
 8. **Leave and privacy law.** None is stated here. What an employer may tell a team about a member's absence, and the member's rights on return, depend on US federal law and on the state where the person works, which is not listed; Canada differs by province. The RAG holds no source for either.

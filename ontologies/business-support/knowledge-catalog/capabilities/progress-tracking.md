@@ -14,6 +14,8 @@ sources:
   - bss:catalog/contract/work-to-commitment-matching
   - bss:catalog/contract/tmlu-review
   - bss:catalog/contract/team-risk-reporting
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
 ---
 
 # Progress tracking
@@ -61,6 +63,7 @@ Settled by a source:
 
 - **Nobody acts on each item.** Status is "gathered and reported without action per item"; the team reviews the outcome periodically (graph mode reason, a candidate). Nothing waits for that review.
 - **Tracking acts on nothing it shows.** Deviations are acted on in stage 5: replanning in Team work planning, and TMLU review in Responsibilities & TMLUs (`bss:journey/team-work-planning-cycle`, stage 5). Tracking changes no plan, no match, no allocation and no TMLU, as planning and matching change no commitment (`bss:catalog/contract/team-work-planning`, guarantee 4; `bss:catalog/contract/work-to-commitment-matching`, guarantee 4).
+- **Tracking only shows deviations.** It passes no deviation on to replanning or TMLU review and opens no review of a member; any member may raise what it shows (steward survey, Team Management 7, 7 December 2026). Evidence of delivered work goes to the Business Support TMLU record keeper (steward survey, Team Management 8).
 - **What tracking shows is not a review.** "A flag or other evidence prepared with the help of AI, or shown by progress tracking, is not a review and gives no result" (`bss:catalog/contract/tmlu-review`, guarantee 2). Tracking raises no shortfall and decides nothing about a member.
 - **TMLU content stays in the team's own TMLU records.** A capability other than TMLU negotiation, TMLU review and TMLU record keeping handles a TMLU only as a fact about it ([The Business Support Team keeps its own TMLU records](../policies/business-support-team-keeps-its-own-tmlu-records.md), point 4, *Proposed* there). *Proposed:* evidence of delivered work is therefore built from the work matched to the member, which matching passes to Progress tracking (`bss:catalog/contract/work-to-commitment-matching`, output "The matched work"), and not from the TMLU.
 
@@ -68,7 +71,7 @@ Not settled; each is an open question:
 
 - Where status is gathered from (open question 1).
 - How and how often the team reviews the outcome (open question 2).
-- What counts as a deviation from the plan, and whether tracking passes it on to replanning itself (open question 3).
+- What counts as a deviation from the plan (open question 3).
 - Whether the progress the members see names which member carries or delivered which work (open question 4).
 - What follows when the review finds recorded status wrong (open question 5).
 
@@ -100,7 +103,7 @@ Progress that shows which member carries or delivered which work, and the eviden
 
 1. **Where status is gathered from**, and what an AI agent may read there about a member's work. The graph says status "can be gathered"; no source names from where.
 2. **How the team reviews the outcome, and how often.** The graph says "the team reviews the outcome periodically"; no period is recorded, nor whether the review is the team's consensus or the accountable role's. The reviewing role here is *Proposed*.
-3. **What counts as a deviation from the plan**, and whether tracking passes a deviation to replanning and TMLU review itself or only shows it. The journey's outcome is "deviations acted on"; stage 5 is "where work and commitments diverge"; no source says what starts it.
+3. **What counts as a deviation from the plan.** Whether tracking passes a deviation on is settled: it only shows it, and a member raises it (steward survey, Team Management 7, 7 December 2026).
 4. **Whether the members see who delivered what.** The Team risk reporting contract takes plan data as not personal; evidence for a TMLU review is per member.
 5. **What follows when the review finds recorded status wrong**, including evidence already given to a TMLU review.
 6. **Whether any law on monitoring employees' work applies** to gathering status: US federal and the states involved (not listed), then Canada by province. The RAG holds no source.

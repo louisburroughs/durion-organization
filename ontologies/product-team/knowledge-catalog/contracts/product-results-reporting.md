@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
 ---
 
 # Product results reporting: capability contract
@@ -30,7 +31,7 @@ Promises the Management Team's Product portfolio management that the product res
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The product's figures | The figures the report is compiled from. Open: which results, and for which period (open question 2) | Open: the journey "Reporting product results and receiving portfolio decisions" prepares the product P&L in Team budget & P&L first, and no context-map row carries it to Product roadmap & improvement (open question 3) | no | always, for a report |
+| The product's figures | The figures the report is compiled from. Open: which results, and for which period (open question 2) | Team budget & P&L: the team's P&L reaches Product roadmap & improvement as an agreed message from Team budget & P&L, its one landing point (Product Evolution 19). The context-map row is not yet written (open question 3) | no | always, for a report |
 | Usage and results analysis | The team's own analysis of product usage and results for the report | Business analytics; Business analyst (graph; context-map row "usage insights") | no (*Proposed*: stated by kind; open question 7) | Open (open question 2) |
 | The role holder's decision on the draft | That the Roadmap steward approves, or declines, the drafted report | Roadmap steward (`pt:role/roadmap-steward`) | no | always, before a report is handed over |
 | Portfolio decisions, funding and capacity | What the Management Team has decided about the product in its portfolio, the funding it has set and the capacity it has agreed. Open: what each contains | Product portfolio management (Management Team), over the row "product results ⇄ portfolio decisions, funding, capacity" | no (*Proposed*: capacity names no person; open question 7) | when the Management Team passes them |
@@ -117,7 +118,7 @@ For the steward:
 Parked:
 
 2. **Which results a report holds, how often and for which period**, and which inputs must be present before one is drafted.
-3. **No context-map row runs between Product roadmap & improvement and Team budget & P&L**, in either direction: the product P&L in, and funding and capacity received out.
+3. **No context-map row runs between Product roadmap & improvement and Team budget & P&L**, in either direction. *Partly settled (Product Evolution 19):* the team's P&L comes in as an agreed message from Team budget & P&L; the row is still to be added. Funding and capacity received going out remain open.
 4. **Whether the team must agree a report by consensus** before it is handed over, or the Roadmap steward's approval is enough.
 5. **What the team may do about a portfolio decision**: ask for one, contest one, or wait; and whether a portfolio decision binds the roadmap (roadmap prioritization contract, open question 5).
 6. **"Product results": one meaning or two** across the Business Support and Management glossaries; the Product Team glossary has none.

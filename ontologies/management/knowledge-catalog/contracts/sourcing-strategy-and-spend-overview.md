@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 ---
 
 # Sourcing strategy and spend overview: capability contract
@@ -27,7 +28,7 @@ Promises the Management Team a company-wide view of what is spent with which ven
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | What was paid to each supplier | Amounts paid, by supplier, for the corporation's purchases | Payables (graph edge). Open: no context-map row carries it | Open: a payee may be a person (entry, open question 8) | always |
-| The teams' own purchases and vendors | What a Product Team bought for itself and from which vendors | Purchasing & outside services, Product Team (graph edge; *Reviewing company-wide vendor spend*, stage 1). Open: no context-map row carries it, and whether a team supplies it is not decided | Open | Open (entry, open question 2) |
+| The teams' own purchases and vendors | What a Product Team bought for itself and from which vendors | Payables' records (Shared Operations 8: no new duty on teams). Open: no context-map row carries it | Open: a payee may be a person (entry, open question 8) | always |
 | The corporation's purchases and vendors | What Procurement ordered and which vendors it manages | Procurement (corporate purchasing; corporate vendor management) | no | always |
 | The workplace technology buying categories | The categories the workplace technology plan calls for | Workplace technology planner (graph, contributing role; Workplace technology & support, same domain) | no | when a category approach covers workplace technology |
 | The review point | That a review is due in the Management Team's own planning | Open (trigger of *Reviewing company-wide vendor spend*) | no | Open |
@@ -40,6 +41,7 @@ Promises the Management Team a company-wide view of what is spent with which ven
 | The approved category approach | How the corporation approaches a buying category | Procurement (vendor sourcing and selection); Workplace technology & support | no |
 | The overview and approach, for advice | The same facts, for use when advising Product Teams | Sourcing & purchasing, Business Support Team (graph edge; *Reviewing company-wide vendor spend*, stage 4). Open: no context-map row carries it | Open |
 | The declined category approach | That the Corporate buyer declined a drafted approach | Procurement | no |
+| A team vendor's risk | A risk seen in the overview with a vendor a Product Team uses | Enterprise risk (Shared Operations 8). Open: no context-map row carries it | no |
 
 ## Preconditions
 
@@ -54,6 +56,8 @@ Promises the Management Team a company-wide view of what is spent with which ven
 3. No category approach stands before the Corporate buyer has approved it, and a declined one does not stand ("No category approach stands before the Corporate buyer has approved it").
 4. Neither the overview nor a category approach is a condition of a Product Team's own buying, and no Product Team's purchase is approved or declined here ("A category approach does not bind a Product Team's own buying").
 5. Compiling the overview or approving an approach places no order, chooses no supplier and pays nothing (first scenario; `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, points 1 and 3).
+6. The overview shows the teams' own purchases from Payables' records, and no Product Team is asked to supply anything for it (Shared Operations 8; "Team purchases are shown from Payables' records").
+7. A risk seen with a vendor a Product Team uses is passed to Enterprise risk; nothing is decided about the team's vendor here (Shared Operations 8; "A team vendor's risk goes to Enterprise risk").
 
 ## Error behaviour
 

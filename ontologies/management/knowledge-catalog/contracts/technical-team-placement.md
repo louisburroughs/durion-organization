@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
 ---
 
 # Technical Team placement: capability contract
@@ -31,7 +33,7 @@ Promises the Technical Team, and the person placed, that a new hire or a develop
 | The person to place | The person's identity. Open: who puts a developing employee forward, and with whose consent (entry, open question 2) | New-hire intake (Talent acquisition) for a new hire; Open for a developing employee. Held in Talent acquisition | yes | always |
 | The kind of placement | Whether the person is a new hire or a developing employee | Talent acquisition | yes | always |
 | That the person is employed by Durion | A fact about the person's employment | New-hire intake (Talent acquisition) for a new hire; the employment record (Employment & separation) for an existing employee | yes | always. Open: whether a placement may be decided earlier (entry, open question 6) |
-| The Technical Team's selection of, or agreement to, the person | Open: no rule says whether it is needed (entry, open question 1) | Open: Membership & hiring (Technical Team) in the candidate journeys; no context-map row carries it | yes | Open |
+| An outcome of the Technical Team's assessment that changes the person's role | The role-changing outcome only; assessments, plans and findings stay with the Technical Team (steward survey Human Resources 9) | Onboarding & capability assessment (Technical Team) | yes | when an outcome changes the role |
 
 ## Outputs
 
@@ -54,6 +56,8 @@ Promises the Technical Team, and the person placed, that a new hire or a develop
 4. A placed person is passed to the Technical Team for onboarding, with whether the person is a new hire or a developing employee (first two scenarios; context-map row "New hires and developing employees placed in the Technical Team").
 5. A recorded placement is passed to Employment & separation for the employment record, which stays inside the Human Resources domain ("A placement is passed on for the employment record to be updated").
 6. The placement decides no pay: the person's base pay is the published rate for the published role the person holds, and any pay and reward decision is made in Talent retention ("A placement decides no pay").
+7. A placed person is not put through the Technical Team's own selection; a hire the Technical Team selected itself is taken on by the Product Team's route and no placement is made for that person ("A placed person needs no further selection by the Technical Team"; "A hire the Technical Team selected itself skips placement"; steward survey Human Resources 8).
+8. Only an outcome that changes the person's role reaches Human Resources by name; nothing else about the person's assessment is asked of the Technical Team ("Only role-changing outcomes come back by name"; steward survey Human Resources 9).
 
 ## Error behaviour
 
@@ -62,7 +66,6 @@ Promises the Technical Team, and the person placed, that a new hire or a develop
 | A placement is asked for a person who is not an employee of Durion | `mgmt.not-ready.person-to-place-not-employed` | Nobody is placed | For a new hire, waits for the hand-back from new-hire intake. Open: entry, open question 6 |
 | The placed person was to be passed to the Technical Team, or the record updated, and no role holder has decided the placement | `mgmt.not-ready.placement-not-decided` | Nothing is passed on (guarantee 3) | Takes the options to the People and pay framework steward |
 | A placement is asked about and none is recorded for the person | `mgmt.not-found.no-placement-recorded` | Nothing is returned as a placement | Asks whether a placement has been decided |
-| The person arrives by placement without the Technical Team's own selection, or the Technical Team does not agree to the placement, and no rule says which is needed | `tech.undecided.placement-or-own-selection` (the Technical Team's code) | Open | Stops and raises the open question (entry, open question 1) |
 | A developing employee is put forward, and who may propose the placement, or whose consent it needs, is not decided | `mgmt.undecided.developing-employee-proposal-and-consent` | Nobody is placed on an assumed consent | Stops and raises the open question (entry, open question 2) |
 | What the placement changes in the employment record, the employment agreement or pay is asked for | `mgmt.undecided.placement-effect-on-record-and-pay` | Guarantee 6 holds: no pay is decided by the placement. The rest is Open | Stops and raises the open question (entry, open questions 4 and 5) |
 | The person leaves, or the placement is withdrawn, before the person is passed to the Technical Team | `mgmt.withdrawn.placement-withdrawn` | Open; guarantee 2 still holds: withdrawing a placement ends no employment | Open (entry, Exceptions) |
@@ -95,9 +98,9 @@ No edge is reported to Joiner and leaver setup, Device provisioning and lifecycl
 
 ## Open questions
 
-1. Whether the Technical Team's own selection or agreement is needed (entry, open question 1). Until it is decided, the fourth input is open and the contract promises the Technical Team nothing about being asked.
+1. Settled (guarantee 7; steward survey Human Resources 8): no further selection by the Technical Team. The Technical Team's code `tech.undecided.placement-or-own-selection` is no longer cited here; whether the Technical Team retires it is for that team.
 2. The hand-overs inside Human Resources (to Employment & separation for the record, and any pay change to Talent retention) share a model inside one domain; no context-map row names a placement on either, and none is needed for a contract. What they carry is open (entry, open questions 4 and 5).
 3. A developing employee comes from another team. No context-map row carries a person from a Product Team's Membership & hiring, or from any team, to Talent acquisition for placement, so no input names that source.
 4. The Technical Team's candidate journey *Taking in a placed graduate or developing employee* gives notice of the placement to the team's Membership coordinator (Membership & hiring); the context-map row names Onboarding & capability assessment. Only the row is realized.
-5. `tech.undecided.placement-or-own-selection` is the Technical Team's code and is cited here because the condition is the same on both sides; whether the Management Team should define its own is for the error vocabulary's steward.
+5. The role-changing outcome input has no context-map row from Onboarding & capability assessment to Talent acquisition or Talent retention.
 6. Preconditions 1 and 2 rest on candidate journeys, not on a recorded decision.

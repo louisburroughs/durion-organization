@@ -12,6 +12,8 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/contract/sandbox-provisioning
   - tech:catalog/contract/non-production-isolation
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15)
+  - guidelines/product-ontology/README.md (rule 5, "Domain agents propose; human stewards decide meaning")
 ---
 
 # Cross-context validation
@@ -51,6 +53,7 @@ Settled by a recorded decision or a catalog rule:
 - **A prepared result is not a validation.** No result stands until a role holder approves it (graph mode reason; candidate).
 - **Only what holds up passes on.** Only validated innovations are packaged for others (context-map row "validated innovations", "Validated innovations are packaged for others"); an item not shown to work beyond its origin is not handed on as one.
 - **Validation binds no team.** Adoption is driven by demonstrated value; only Standards-approved standards bind (Technical domain map, purpose).
+- **Agent tooling leaves meaning to human stewards.** When the item is agent tooling, one of the checks beyond its origin context is that the tooling still leaves meaning to human stewards in other teams' contexts (steward survey decision, Experimentation & Innovation 15; product ontology guidelines, rule 5, "Domain agents propose; human stewards decide meaning", Established). Needs agreement from `tech-ai-agent-engineering`.
 
 Not settled; each is an open question:
 

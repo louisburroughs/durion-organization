@@ -10,9 +10,10 @@
 #          ontologies/management/domain-models/journey-map.md (Setting up a product or plan in central billing;
 #          Filing tax returns and statutory financial filings),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles)
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
 # Not covered, because undecided: what the check compares and what counts as a difference; what the check
-# does at the set-up of a plan or of a new place; what follows a flagged difference; the division of sales
-# tax work with billing provider management. See Open questions in capabilities/sales-tax-oversight.md.
+# does at the set-up of a new place; the division of sales tax work with billing provider management.
+# See Open questions in capabilities/sales-tax-oversight.md.
 Feature: Sales tax oversight
 
   Scenario: Sales tax handled by the billing provider that agrees with the books is recorded as checked
@@ -41,3 +42,15 @@ Feature: Sales tax oversight
     Given the billing provider handles sales tax
     When the provider's sales tax figures are compared with the books
     Then no tax return or statutory filing is prepared or filed by the check
+
+  Scenario: The check works in the filing cycle, not at a plan's set-up
+    Given a new plan is being set up in the standard billing service
+    When its sales tax treatment is to be set
+    Then it is set by billing service configuration before the plan goes live
+    And sales tax oversight checks the plan's sales tax in the filing cycle
+
+  Scenario: Tax & statutory filings decides each difference before anything is corrected
+    Given a difference has been flagged
+    When Tax & statutory filings has decided the difference
+    Then the books or the billing service configuration are corrected as decided
+    And nothing is corrected before the decision

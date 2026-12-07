@@ -37,7 +37,6 @@ operations:
     errors:
       - "mgmt.not-found.ip-assignment-not-found"
       - "mgmt.not-ready.ip-assignment-not-approved"
-      - "mgmt.undecided.ip-record-holder"
     permission: "mgmt:permission/ip-ownership-and-assignment-approval/read-ip-assignment-decision"
     callers:
       roles:
@@ -48,7 +47,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the decision back to Intellectual property support (contract open question 1); the IP recorder is named as a caller because the Business Support journeys update the IP record after the approval."
+    open_note: "No context-map row carries the decision back to Intellectual property support (contract open question 1). The IP register is kept in Product portfolio management (Strategy & Governance 13); the IP recorder stays a caller until bss-legal agrees what becomes of Business Support's own IP record."
 
   - id: "mgmt:operation/ip-ownership-and-assignment-approval/propose-ip-assignment-check"
     purpose: "Check a prepared IP assignment and put the result to the approver."
@@ -73,12 +72,12 @@ operations:
       - fact: "The result of the check"
         to: "mgmt:role/portfolio-steward"
         personal_data: false
-    preconditions: [1]
-    guarantees: [2, 5]
+    preconditions: [1, 4]
+    guarantees: [2, 5, 8]
     errors:
       - "mgmt.not-ready.ip-assignment-not-prepared"
+      - "mgmt.not-ready.sale-decision-or-ip-clauses-missing"
       - "mgmt.not-permitted.ip-licensing-out-of-scope"
-      - "mgmt.undecided.ip-registration-approval"
       - "mgmt.undecided.ip-assignment-approval-criteria"
     permission: "mgmt:permission/ip-ownership-and-assignment-approval/propose-ip-assignment-check"
     callers:
@@ -116,13 +115,13 @@ operations:
       - fact: "The decision on the assignment"
         to: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
-    preconditions: [1]
-    guarantees: [1, 4, 5]
+    preconditions: [1, 4]
+    guarantees: [1, 4, 5, 7, 8]
     errors:
       - "mgmt.not-ready.ip-assignment-not-prepared"
+      - "mgmt.not-ready.sale-decision-or-ip-clauses-missing"
       - "mgmt.not-permitted.ip-licensing-out-of-scope"
       - "mgmt.undecided.ip-approver-personal-stake"
-      - "mgmt.undecided.ip-registration-approval"
     permission: "mgmt:permission/ip-ownership-and-assignment-approval/approve-ip-assignment"
     callers:
       roles:
@@ -183,25 +182,24 @@ operations:
       record of IP assets. It does not sign anything.
     inputs:
       - fact: "That an approved assignment has been executed"
-        from: open
+        from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Open: which role signs."
+        note: "Signed by a signatory on Governance's list (Strategy & Governance 13); which one is open."
       - fact: "The decision on the assignment"
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: always
     outputs:
       - fact: "The record of an executed IP assignment"
-        to: "mgmt:role/corporate-secretary"
+        to: "mgmt:subdomain/product-portfolio-management"
         personal_data: true
     preconditions: [3]
-    guarantees: [2]
+    guarantees: [2, 7, 9]
     errors:
       - "mgmt.not-ready.ip-assignment-not-approved"
       - "mgmt.not-found.ip-assignment-not-found"
       - "mgmt.undecided.ip-assignment-signatory"
-      - "mgmt.undecided.ip-record-holder"
     permission: "mgmt:permission/ip-ownership-and-assignment-approval/record-executed-ip-assignment"
     callers:
       roles:
@@ -215,7 +213,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the assignment recorded as executed is the one that was approved."
     open: true
-    open_note: "Who signs, and where the record of executed assignments and Durion's IP record are kept, are open (contract open questions 2 and 3). The mode's rule puts an approval on this recording; whether a second approval is wanted is for the steward."
+    open_note: "The executed assignment is recorded in the IP register in Product portfolio management (Strategy & Governance 13). Which listed signatory signs is open (contract open question 2). The mode's rule puts an approval on this recording."
 
 open_questions:
   - "No event is written: no cross-domain contract carries the decision back to Intellectual property support, and the row 'IP assignments for approval' is Business Support's to expose."

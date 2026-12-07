@@ -11,6 +11,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/domain-map.md
   - pt:catalog/policy/team-designs-its-own-product
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
 ---
 
 # Accessibility design
@@ -49,11 +50,11 @@ Settled by the graph's candidate mode and a recorded decision:
 
 - **A passing automated check is not enough on its own.** Automated checks catch only part of accessibility; a person judges (graph mode reason).
 - **The team designs accessibility into its own product**, using the Technical Team's accessibility practice where it helps ([team designs its own product](../policies/team-designs-its-own-product.md)).
+- **A known barrier holds the design.** A design with a barrier that stands is not built; the team may record an exception by consensus only where no legal accessibility obligation applies (decided 7 December 2026, Product Development 14).
 
 Not settled; each is an open question:
 
-- Which accessibility requirements bind the product. This depends on the product's US customers, and on Canadian provinces if it sells there (journey-map gap, `pt:journey/design-system-upkeep`, stage 3). No law is stated here: the RAG holds no source.
-- Whether a design with a barrier that stands may still be built, and who may decide so.
+- Which accessibility requirements bind the product, and so where an exception is possible. This depends on the product's US customers, and on Canadian provinces if it sells there (journey-map gap, `pt:journey/design-system-upkeep`, stage 3). No law is stated here: the RAG holds no source.
 
 ## Rules it depends on
 
@@ -82,7 +83,7 @@ The specification and contract are written for `pt:journey/feature-delivery`.
 ## Open questions
 
 1. **Binding requirements.** Which accessibility requirements bind the product depends on where its customers are (US states; Canadian provinces), which is not listed. Would change what the review checks against, and whether a standing barrier stops a design. Needs outside evidence (US federal and state, then Canada) and Business Support's Legal advice.
-2. **A standing barrier.** Whether a design with a barrier that stands may be recorded and built, and who decides. Would change the outcome of the scenario on a found barrier.
+2. **A standing barrier.** Settled on 7 December 2026 (Product Development 14): the barrier holds the design; an exception by team consensus only where no legal accessibility obligation applies.
 3. **Help content.** `pt:journey/help-content-update` uses this capability for help content and training, which the graph description does not cover (journey gap).
 4. **Accessibility practice row.** The row "design methods & systems" does not name accessibility practice; the Technical domain map places it in the same subdomain.
 5. **After release.** Whether accessibility is reviewed again once a feature is in production is not stated.

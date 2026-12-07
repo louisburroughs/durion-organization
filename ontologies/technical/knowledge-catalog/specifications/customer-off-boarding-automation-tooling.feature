@@ -9,14 +9,15 @@
 #          off-boarding"; Business Support Team, "The customer off-boarding process the tools automate"),
 #          ontologies/technical/domain-models/journey-map.md (Building customer off-boarding automation),
 #          ontologies/business-support/domain-models/journey-map.md (Settling a customer's data when a
-#          subscription ends or a product is retired)
+#          subscription ends or a product is retired),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 8, 11 and 12)
 # rules: pt:catalog/policy/team-carries-out-customer-off-boarding,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Not covered, because undecided: what a Technical Team role does when a customer's data is returned; which
 # steps are automated and which stay with a person; how the data rules and privacy requirements reach the
-# tooling; which data may be used to test the tools; how approved tools are released and documented; faults
-# and revisions; what a team does while no tools exist; evidence of return or deletion.
+# tooling; what Business Support's policy allows as test data; how a fault report comes back; what a team does
+# while no tools exist; evidence of return or deletion.
 # See Open questions in capabilities/customer-off-boarding-automation-tooling.md.
 Feature: Customer off-boarding automation tooling
 
@@ -50,3 +51,33 @@ Feature: Customer off-boarding automation tooling
     When the tools are tested
     Then the testing takes place in a tools-development sandbox of the Technical Team
     And nothing is run in a Product Team's production environment by the Technical Team
+
+  Scenario: No customer or personal data is used to test the tools unless Business Support's policy allows
+    Given off-boarding tools are being tested in a tools-development sandbox
+    And Business Support's policy does not allow customer or personal data in the sandbox
+    When test data is chosen
+    Then no customer or personal data is used
+
+  Scenario: Tools tested in a sandbox that held forbidden data are retested
+    Given off-boarding tools were tested in a tools-development sandbox
+    And the sandbox was found to hold data Business Support's policy does not allow
+    When the breach is known
+    Then the tools tested there are tested again before they are approved or stay approved
+
+  Scenario: Approved tools follow the full innovation path
+    Given the Off-boarding automation engineer has approved the built tools
+    When they go on towards adoption
+    Then they are validated in use beyond their origin team, in at least one product
+    And they pass reuse readiness, a licence check, component intake and adoption documentation
+    And adopting teams are helped through Component adoption support
+
+  Scenario: A failed validation or packaging withdraws the approval
+    Given the Off-boarding automation engineer has approved the built tools
+    When their validation or their packaging fails
+    Then the approval is withdrawn
+    And the tools return to be changed and are available to no Product Team as released
+
+  Scenario: A released version is entered in the one register
+    Given the Off-boarding automation engineer has approved the release of the tools
+    When they are released
+    Then the version is entered in the one register of recommendations and adoptions, with the teams that adopt it

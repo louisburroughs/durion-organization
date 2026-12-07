@@ -5,10 +5,10 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition, Talent retention),
 #          ontologies/management/domain-models/context-map.md (Technical Team and Talent acquisition),
 #          ontologies/management/domain-models/journey-map.md (Placing a person in the Technical Team),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8, Human Resources 9)
 # rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
-# Not covered, because undecided: whether the Technical Team's own selection or agreement is needed;
-# who proposes a developing employee and with whose consent; what the placement changes in the
+# Not covered, because undecided: who proposes a developing employee and with whose consent; what the placement changes in the
 # employment record, the agreement and pay; a placement that is withdrawn; whether a placement may be
 # decided before the person is employed. See Open questions in capabilities/technical-team-placement.md.
 # The third scenario rests on the capability's candidate mode (AI-assisted), which is not agreed.
@@ -46,3 +46,20 @@ Feature: Technical Team placement
     When the placement is recorded
     Then the person's base pay is the published rate for the published role the person holds
     And no pay and reward decision is made by the placement
+
+  Scenario: A placed person needs no further selection by the Technical Team
+    Given a person has been placed in the Technical Team
+    When the placed person is passed to the Technical Team
+    Then the person is not put through the Technical Team's own selection
+
+  Scenario: A hire the Technical Team selected itself skips placement
+    Given the Technical Team has selected a person through its own hiring
+    When the selected person reaches new-hire intake
+    Then the person is taken on by the same route as a Product Team's hire
+    And no placement is made for the person
+
+  Scenario: Only role-changing outcomes come back by name
+    Given the Technical Team has assessed a placed person
+    When the outcome of the assessment changes the person's role
+    Then the outcome reaches Human Resources by name
+    And the Technical Team's assessments, plans and findings stay with that team

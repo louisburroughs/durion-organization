@@ -51,7 +51,6 @@ operations:
       - "tech.not-ready.assessment-not-recorded"
       - "tech.not-ready.mentor-capacity-facts-not-noted"
       - "tech.not-found.no-mentor-available"
-      - "tech.declined.pairing-declined"
     permission: "tech:permission/mentor-matching/list-suited-mentors"
     callers:
       roles:
@@ -97,7 +96,6 @@ operations:
       - "tech.not-ready.assessment-not-recorded"
       - "tech.not-ready.mentor-capacity-facts-not-noted"
       - "tech.not-found.no-mentor-available"
-      - "tech.declined.pairing-declined"
       - "tech.withdrawn.person-left-during-development"
     permission: "tech:permission/mentor-matching/propose-pairing"
     callers:

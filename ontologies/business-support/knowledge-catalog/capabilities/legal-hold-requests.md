@@ -67,13 +67,13 @@ Settled by a recorded source:
 - **The judgement is the outside service's.** What a hold must cover is said by the third-party expert service; a Business Support role approves (graph mode reason; [policy](../policies/legal-advice-from-third-party-expert-service.md)).
 - **A request preserves nothing.** The hold is placed in Records management & retention and carried out by whoever holds the records ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)).
 - **A request reaches anything Durion holds**: company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself (same policy).
+- **Lifting only its own holds.** Only the requester that placed a hold may ask for it to be lifted; the Legal domain asks only for the lifting of its own holds (Data Management & Security 13).
 
 Not settled; each is an open question below:
 
 - What a request must contain; whether a request may name people.
-- Whether the Legal domain may ask to lift a hold that Disputes & claims or Compliance requested.
 - How the requester learns which holders exist for a kind of record.
-- What happens when the outside service cannot deliver.
+- What counts as urgent, where a hold may go before the outside service's view (Data Management & Security 13), and what follows when the service cannot deliver for a hold that is not urgent.
 - What the law requires to be preserved, and from when.
 
 ## Rules it depends on

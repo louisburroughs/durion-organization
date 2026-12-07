@@ -10,6 +10,11 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Carrying out a collective separation; Buying for the corporation; Paying a supplier invoice)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
 ---
 
 # Corporate purchasing
@@ -45,6 +50,12 @@ The order is placed with the supplier and the purchase has been passed to Payabl
 Settled by a recorded decision:
 
 - The purchase is a Product Team's own. It is not placed here: Product Teams place their own orders within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
+- The purchase is for something the corporation or more than one team uses (shared components, AI model accounts, security tests). It is placed here, and the Technical Team's build-or-buy outcome is a recommendation (decisions-steward-survey.md, Shared Operations 7).
+- No recorded capital decision covers the purchase. It waits: routine spending needs a decision recorded in Team budget & profit-share allocation, and larger items the board's decision through Board reporting (Shared Operations 9). The amount that separates routine from larger spending is parked (survey #659).
+- What was ordered has not been confirmed as received by the requester. It is not payable: the requester confirms receipt before payment, and invoice matching stays in Payables (Shared Operations 9).
+- A licence a joiner needs is missing. Joiner and leaver setup starts a corporate purchase and waits for it (Shared Operations 13).
+- The supplier's security, privacy, supplier-risk or sanctions check has failed, or the contract is unsigned. The purchase returns to selection (Shared Operations 6).
+- When AI works with no person present, a person confirms each payment or other effect that reaches outside; otherwise AI acts within the limits of the approved offering (Shared Operations 15).
 
 Following from the capability's candidate mode (not a decision):
 
@@ -52,8 +63,7 @@ Following from the capability's candidate mode (not a decision):
 
 Not settled; each is an open question:
 
-- No supplier has been chosen, or the purchase needs a contract and a signature first.
-- Nobody has confirmed the need and the budget.
+- The purchase needs a contract and a signature first, and the delegated signature limits are not defined.
 - The supplier does not confirm the order or cannot deliver.
 - The need is withdrawn after the order is placed.
 - The purchase would exceed a limit for outside buying: the limits are not yet defined.
@@ -83,13 +93,13 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who approves an order. The graph's candidate mode has a role holder approve each order "until buying limits are defined", and the candidate owner is the Corporate buyer. The journey *Buying for the corporation* puts the confirmation of need and budget with the Management Team budget steward, in Team budget & profit-share allocation, before the order. Whether these are one approval or two, and what changes once limits are defined, is not decided.
+1. Who approves an order. The graph's candidate mode has a role holder approve each order "until buying limits are defined", and the candidate owner is the Corporate buyer. The journey *Buying for the corporation* puts the confirmation of need and budget with the Management Team budget steward, in Team budget & profit-share allocation, before the order. Shared Operations 9 now requires a recorded capital decision before buying (Team budget & profit-share allocation for routine spending, the board through Board reporting for larger items). Whether the Corporate buyer's approval of the order remains a second approval, and where the line between routine and larger spending falls (parked, #659), is not decided.
 2. In the collective separation journey, stage 7 names only this capability from Procurement. Whether the outplacement provider is chosen, contracted and signed in that stage (the steps of *Buying for the corporation*, stages 1 to 3) or engaged beforehand is not recorded.
 3. Outplacement support (`mgmt:capability/outplacement-support`) is a candidate third-party capability in which "a role holder approves the arrangement for each departure". How that approval and the approval of the order relate is not recorded: they sit in two domains and have two candidate owners.
 4. No context-map row carries a need from Employment & separation (or any other Human Resources subdomain) to Procurement. Only two rows leave Procurement inside the team (to Payables, to Workplace technology & support) and none enters it from another Management domain.
 5. Whether the limit for outside buying binds the corporation's own purchases, and what happens above it (policy, open questions).
-6. Whether a supplier is screened under the trade-compliance programme before every order. *Buying for the corporation* places the screening at the choice of supplier; the collective separation journey does not name it. The law behind the screening is not in the RAG (US federal first, then Canada).
+6. Decided (Shared Operations 6): the vendor checks, sanctions screening among them, run during the vendor assessment and are conditions of signature; they are made in vendor sourcing and selection, not before every order. The law behind the screening is not in the RAG (US federal first, then Canada).
 7. What follows when the supplier does not confirm or deliver, or when the need is withdrawn after the order is placed: no rule is recorded.
-8. Who confirms that goods or services were received before payment is a recorded gap of *Paying a supplier invoice* (stage 3); it decides what "passed on for payment" must carry.
+8. Decided (Shared Operations 9): the requester confirms receipt before payment, and invoice matching stays in Payables. How the requester's confirmation reaches Payables (with the purchase for payment, or on its own) is not recorded; the cross-domain contract with Payables is `mgmt-finance-investor-relations`'s side as well.
 9. The maps use "supplier" (context map, Payables) and "vendor" (domain map, Procurement) for the same parties; neither is in a glossary.
 10. The secondary mode (deterministic) is not described by any source: which orders, if any, could be placed by rule once limits are defined.

@@ -17,6 +17,8 @@ sources:
   - bss:catalog/contract/data-protection-impact-checks
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
 ---
 
 # Data classification: capability contract
@@ -50,6 +52,8 @@ Promises the subdomains of Data Management & Security, and through them the team
 2. The approved classification is available to the Security risk architect and the Vendor security liaison applying the vendor security requirements, and to the Privacy officer for the privacy check ("The approved classification is available to those who apply the controls").
 3. A classification chooses no vendor and approves or refuses no purchase; the decision is the buying team's ("A classification chooses no vendor and approves no purchase"; `bss:catalog/policy/procurement-advice-is-advisory`).
 4. A classification sets and changes no control; the controls come from the published security and privacy policies and the retention schedule ("A classification sets no control").
+5. The approved classification of the data a vendor will touch decides which vendor security requirements apply, and is available before they are applied ("The classification sets which vendor security requirements apply"; Data Management & Security 12).
+6. The sensitivity of personal data a team keeps from research and assessments is that of the approved classification ("The sensitivity of research and assessment data follows the classification"; Data Management & Security 18).
 
 ## Error behaviour
 
@@ -74,7 +78,7 @@ Edges to capabilities of this journey only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Data classification | parallel_with | Vendor security requirements (`bss:capability/vendor-security-requirements`) | Both are used at stage 2; whether the classification must be approved first is not recorded (open question 4), so no `requires` is reported |
+| Data classification | precedes | Vendor security requirements (`bss:capability/vendor-security-requirements`) | The classification sets which requirements apply (Data Management & Security 12); replaces `parallel_with` |
 | Data classification | precedes | Data protection impact checks (`bss:capability/data-protection-impact-checks`) | Stage 2 comes before stage 3. The check's contract takes "how it is classified" as an input among the data inventory facts, needed "when the plan touches data already held", not as a precondition; so mere order |
 
 ## Links
@@ -82,7 +86,7 @@ Edges to capabilities of this journey only.
 - Capability entry: [`../capabilities/data-classification.md`](../capabilities/data-classification.md)
 - Specification: [`../specifications/data-classification.feature`](../specifications/data-classification.feature)
 - Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md), [`../policies/privacy-requirements-published-once-for-every-team.md`](../policies/privacy-requirements-published-once-for-every-team.md), [`../policies/retention-schedule-and-legal-holds-reach-everything.md`](../policies/retention-schedule-and-legal-holds-reach-everything.md)
-- Decisions: none recorded on classification.
+- Decisions: Business Support decisions from the steward survey, Data Management & Security 12 and 18 (7 December 2026).
 - Cross-domain contracts it relies on: none. The classification passes inside the Data Management & Security shared kernel. No context-map row carries the description of the data in from Procurement Advisory, Service Management or a Product Team (open question 3).
 
 ## Open questions
@@ -90,6 +94,6 @@ Edges to capabilities of this journey only.
 1. The classification scheme, its levels and criteria, and which subdomain writes it (entry, open question 1).
 2. Whether classification sits in Data governance & stewardship (graph) though the domain map's row does not name it (entry, open question 2).
 3. How the description of the data a vendor will touch reaches the Data steward, and from whom (entry, open question 4).
-4. Whether the classification must be approved before the vendor security requirements are applied (entry, open question 5).
+4. Decided (Data Management & Security 12): the classification comes before the vendor security requirements are applied (entry, open question 5).
 5. What follows a disagreement between the Data steward and a contributing role, or a classification nobody approves (entry, open question 6).
 6. Whether the vendor's own data handling changes the classification of Durion's data, or only the controls applied; not recorded.

@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/data-protection-impact-checks
 graph_nodes: [bss:capability/data-protection-impact-checks]
-sources: [bss:catalog/capability/data-protection-impact-checks, bss:catalog/specification/data-protection-impact-checks, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+sources: [bss:catalog/capability/data-protection-impact-checks, bss:catalog/specification/data-protection-impact-checks, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)"]
 ---
 
 # Data protection impact checks: capability contract
@@ -30,6 +30,7 @@ Promises a team that asks an approved result of how its plan, or a vendor it is 
 | --- | --- | --- | --- |
 | The approved result of the check | The privacy impact found, and which published requirements the plan meets and does not meet | The team that asked. Open: no context-map row (open question 1) | no |
 | A compliant path | What the team can do so that the plan meets the published requirements | The team that asked | no |
+| Recommended contract terms | For a vendor, the privacy terms the result recommends, which the team decides whether to adopt | Contract drafting (Legal, Contract support) (Data Management & Security 12). Open: no context-map row yet | no |
 | The record of the approval | That the Privacy officer approved the result before it was passed on | Privacy & data protection | no |
 
 ## Preconditions

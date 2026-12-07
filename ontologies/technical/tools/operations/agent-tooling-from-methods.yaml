@@ -29,8 +29,9 @@ operations:
       Use it in stage 1, when teams using a published method ask for tooling to run it. An AI agent
       may prepare the selection; it stands only once the Agent methods engineer has approved it.
     when_not_to_use: >-
-      Do not select an unpublished method. Do not select on a measure of use nobody has recorded:
-      stop and raise the question. Selecting commits no team to anything.
+      Do not select an unpublished method, or a method used only by the team it came from
+      (decisions-steward-survey, AI & Agent Engineering 11). Where the number of teams is needed and
+      not recorded, stop and raise the question. Selecting commits no team to anything.
     inputs:
       - fact: "The published domain agent method"
         from: "tech:subdomain/domain-agent-methods"
@@ -45,10 +46,11 @@ operations:
       - fact: "The method selected for tooling"
         to: "tech:role/agent-tooling-engineer"
         personal_data: false
-    preconditions: [1]
+    preconditions: [1, 2]
     guarantees: [1]
     errors:
       - "tech.not-ready.domain-agent-method-not-published"
+      - "tech.not-ready.method-not-used-beyond-origin"
       - "tech.undecided.method-tooling-selection-not-defined"
       - "tech.declined.outside-agent-tooling-from-methods"
     permission: "tech:permission/agent-tooling-from-methods/record-method-selection"
@@ -63,7 +65,7 @@ operations:
       moment: before_effect
       what_is_approved: "Which published method is to be turned into tooling."
     open: true
-    open_note: "Contract open question 1: what 'enough use' means and on what measure a method is selected."
+    open_note: "Contract open question 1: the number of teams that counts as use beyond the origin is parked, and the deciding role is not recorded. Settled: a method is selected once used beyond its origin (AI & Agent Engineering 11)."
 
   - id: "tech:operation/agent-tooling-from-methods/propose-method-tooling"
     purpose: "Build tooling from the selected method in a tools-development sandbox and put it forward for approval."
@@ -74,8 +76,8 @@ operations:
       tooling from the written method. The built tooling goes nowhere until it is approved.
     when_not_to_use: >-
       Never build outside a tools-development sandbox or to an assumed method. Never reach a
-      provider's model except through the model integration. Do not use data whose entry to a
-      sandbox is not settled.
+      provider's model except through the model integration. Never use customer or personal data
+      for testing unless Business Support's policy allows (AI & Agent Engineering 12).
     inputs:
       - fact: "The method selected for tooling"
         from: "tech:subdomain/automation-agent-tooling"
@@ -95,13 +97,13 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Which data may enter a sandbox is not stated (contract open question 3); the flag is false on the footing that no personal data is used."
+        note: "No customer or personal data unless Business Support's policy allows (AI & Agent Engineering 12); what that policy allows is not stated (contract open question 3)."
     outputs:
       - fact: "Built method tooling, awaiting approval"
         to: "tech:role/agent-methods-engineer"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4, 6]
+    guarantees: [1, 2, 3, 4, 6, 10]
     errors:
       - "tech.not-ready.domain-agent-method-not-published"
       - "tech.not-ready.method-for-tooling-not-selected"
@@ -123,7 +125,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the built tooling still matches its method, before it goes on to validation."
     open: true
-    open_note: "Contract open question 3: which data may be used for testing."
+    open_note: "Contract open question 3: what Business Support's policy allows as test data."
 
   - id: "tech:operation/agent-tooling-from-methods/approve-method-tooling"
     purpose: "Approve built tooling as still matching its method, so that it may go on to validation."
@@ -132,8 +134,8 @@ operations:
       Use it when a person holding the Agent methods engineer role has checked the built tooling
       against the method and finds that it implements the method and leaves meaning to human stewards.
     when_not_to_use: >-
-      Never called by an AI agent. It releases nothing to a team, records no recommendation and
-      requires no team to adopt.
+      Never called by an AI agent. It records no recommendation and requires no team to adopt. The
+      approved tooling goes on only along the full innovation path (AI & Agent Engineering 11).
     inputs:
       - fact: "Built method tooling, awaiting approval"
         from: "tech:subdomain/automation-agent-tooling"
@@ -147,8 +149,11 @@ operations:
       - fact: "The approved method tooling"
         to: "tech:subdomain/automation-agent-tooling"
         personal_data: false
+      - fact: "The released version for the register"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [5]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 7, 9]
     errors:
       - "tech.not-found.method-tooling-not-found"
       - "tech.undecided.method-tooling-handover-not-agreed"
@@ -164,7 +169,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the built tooling still matches its method and may go on to validation."
     open: true
-    open_note: "Contract open questions 4 and 5: whether a later step approves again, and no context-map row carries the tooling to Generalization & validation."
+    open_note: "Contract open question 5: no context-map row carries the tooling to Generalization & validation or the register. Settled: this capability approves the build and the release (AI & Agent Engineering 8)."
 
   - id: "tech:operation/agent-tooling-from-methods/decline-method-tooling"
     purpose: "Decline built tooling that departs from its method, so that it does not stand."
@@ -203,6 +208,43 @@ operations:
       approver_role: "tech:role/agent-methods-engineer"
       moment: before_effect
       what_is_approved: "That the built tooling does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/agent-tooling-from-methods/withdraw-method-tooling-approval"
+    purpose: "Withdraw the approval of method tooling whose validation beyond its origin team or packaging failed, and return it for change."
+    kind: command
+    when_to_use: >-
+      Use it when a validation or packaging of approved method tooling has failed (decisions-steward-survey,
+      AI & Agent Engineering 8 and 11). An AI agent may propose the withdrawal; a person holding the
+      Agent methods engineer role approves it.
+    when_not_to_use: >-
+      It changes no method and requires no team to stop using a version it already runs.
+    inputs:
+      - fact: "The approved method tooling"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The withdrawal of the approval"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [8]
+    errors:
+      - "tech.not-found.method-tooling-not-found"
+      - "tech.withdrawn.agent-tooling-approval-withdrawn"
+    permission: "tech:permission/agent-tooling-from-methods/withdraw-method-tooling-approval"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-methods-engineer"
+      moment: before_effect
+      what_is_approved: "That the approval is withdrawn and the tooling returns for change."
     open: false
     open_note: ""
 

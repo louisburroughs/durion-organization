@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
 ---
 
 # User experience design: capability contract
@@ -54,8 +55,8 @@ Promises Product engineering that a design reaches it to be built only once the 
 3. No design is recorded that needs behaviour the approved catalog and contracts do not describe; that behaviour is taken to catalog change first (scenario "A design that needs behaviour the approved catalog does not describe goes to catalog change first").
 4. The Product engineer's feasibility input is kept with the draft; the choice of design stays with the Product designer (scenario "The Product engineer's feasibility input is kept with the draft").
 5. It builds nothing and changes no catalog entry, contract or plan (entry, Where it sits and Ends when). No scenario.
-
-It promises nothing about usability testing before build (open question 1).
+6. A design that changes a user workflow goes to usability testing before it is built; for any other design, testing is the team's choice (scenario "A design that changes a user workflow goes to usability testing before build"; Product Development 14).
+7. A recorded design may be revised while it is being built; the revised design is recorded the same way, and the build follows the latest recorded version (scenario "A design revised during build is followed by the build"; Product Development 14).
 
 ## Error behaviour
 
@@ -65,7 +66,7 @@ It promises nothing about usability testing before build (open question 1).
 | A design is looked for and none exists for the planned work | `pt.not-found.design-not-found` | Nothing changes | Check which planned work is meant, or have a design drafted |
 | Design is asked for and there is no planned work | `pt.not-found.planned-work-not-found` (existing) | Nothing is designed as planned work | Have the work planned (Work planning) |
 | The design needs behaviour the approved catalog and contracts do not describe | `pt.not-ready.behaviour-not-in-approved-catalog` (existing) | The design is not recorded as one to build (guarantee 3) | Take it to catalog change |
-| It must be known whether the design is to be usability-tested before build | `pt.undecided.usability-test-before-build` | Nothing is assumed; the design is neither held nor released on that ground | Stop and raise the open question (open question 1) |
+| A design that changes a user workflow is to be built and has not been usability-tested | `pt.not-ready.workflow-change-not-usability-tested` | It is not available to build (guarantee 6) | Have it tested (Usability testing) |
 | Discovery findings are to reach design and no row carries them | `pt.undecided.discovery-findings-handover` (existing) | Nothing is taken over an assumed link | Stop and raise the open question (open question 2) |
 
 ## Rules enforced
@@ -81,7 +82,7 @@ Edges within `pt:journey/feature-delivery`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/user-experience-design` | requires | `pt:capability/work-planning` | Precondition 1: design starts from planned work (stage 1 before stage 3) |
-| `pt:capability/user-experience-design` | precedes | `pt:capability/usability-testing` | Stage 3 before stage 4; usability testing tries the recorded design |
+| `pt:capability/user-experience-design` | precedes | `pt:capability/usability-testing` | Stage 3 before stage 4; usability testing tries the recorded design; required before build for a change to a user workflow (guarantee 6) |
 | `pt:capability/user-experience-design` | precedes | `pt:capability/feature-implementation` | Row "designs"; stage 3 before stage 5. Mere order: the feature implementation contract needs designs only when a change has a user experience |
 
 Accessibility design `requires` this capability (a drafted design); the edge is in its contract. Not reported: an edge with `pt:capability/customer-discovery-research` (no context-map row carries the findings) or with `tech:capability/design-method-guidance` (the methods are adopted where they help, so neither requires the other).

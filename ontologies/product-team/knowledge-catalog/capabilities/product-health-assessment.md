@@ -15,6 +15,7 @@ sources:
   - pt:catalog/contract/product-results-reporting
   - pt:catalog/contract/product-roadmap-improvement-to-product-portfolio-management-product-results
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
 ---
 
 # Product health assessment
@@ -96,7 +97,7 @@ Not settled; each is an open question:
 
 1. **How the judgement reaches the Management Team.** Three Management journeys use the capability at their first stage, and no context-map row leaves Product succession & continuity for the Management Team. Whether the judgement travels inside the product results report (the row from Product roadmap & improvement, `pt:catalog/contract/product-roadmap-improvement-to-product-portfolio-management-product-results`), as its own message, inside a succession case, or not at all is not recorded.
 2. **The criteria.** No source defines "sustainable" or "failing", for a product or for a team (Product Team domain map, open question 5). Until they exist, the judgement has no stated measure.
-3. **The indicators.** The graph says result indicators "can be computed by rule"; no source names them, their sources or their period. The product results themselves are open in the same way (`pt:catalog/contract/product-results-reporting`, open question 2).
+3. **The indicators.** The graph says result indicators "can be computed by rule"; no source names them, their sources or their period. The product results themselves are open in the same way (`pt:catalog/contract/product-results-reporting`, open question 2). Account health (aggregated, without personal data) and the product P&L reach Product roadmap & improvement on agreed rows (decisions from the steward survey, Product Evolution 19), so they can be read here from inside the domain.
 4. **Whose judgement it is.** The graph makes the Continuity steward accountable; `pt:journey/product-health-and-continuity-review` adds a team agreement at stage 5. Whether the judgement stands on the steward's word or on the team's consensus is not recorded, nor is what follows when the Management Team's view differs.
 5. **Judgement about people.** A judgement of whether a team remains sustainable may concern named members. What it may say, who may see it inside and outside the team, and how long it is kept are not recorded. No legal point is stated here: no source in the RAG covers what US federal or state law (states not listed) or Canadian law requires for employee personal information of this kind.
 6. **Whether the capability is agreed at all.** Its basis in the graph is a proposal, not a domain map row; the domain map names "product health" only as what flows from Product roadmap & improvement.

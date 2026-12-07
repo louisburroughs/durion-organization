@@ -36,10 +36,10 @@ operations:
       budget, roadmap or figure in the books.
     inputs:
       - fact: "The product's figures the report is compiled from"
-        from: "open"
+        from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: always
-        note: "Which results and which period are not recorded, and no context-map row carries the product P&L here (contract open questions 2 and 3)."
+        note: "The team's P&L arrives as an agreed message from Team budget & P&L (Product Evolution 19); the context-map row is not yet written. Which results and which period are not recorded (contract open questions 2 and 3)."
       - fact: "Usage and results analysis for the report"
         from: "pt:role/business-analyst"
         personal_data: false

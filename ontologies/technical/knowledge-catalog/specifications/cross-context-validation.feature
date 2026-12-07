@@ -7,7 +7,9 @@
 #          ontologies/technical/domain-models/context-map.md (row "validated innovations"),
 #          ontologies/technical/domain-models/journey-map.md (Turning agent methods into reusable tooling, stage 4),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; role relations),
-#          tech:catalog/contract/non-production-isolation (guarantees 1, 2 and 4)
+#          tech:catalog/contract/non-production-isolation (guarantees 1, 2 and 4),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15),
+#          guidelines/product-ontology/README.md (rule 5)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
 # Not covered, because undecided: which contexts count as beyond the origin; whether a Product Team's own sandbox
 # may be used; what happens to an item that does not hold up; which data may be used in a run; how the tooling
@@ -38,3 +40,9 @@ Feature: Cross-context validation
     Given the Innovation generalizer has approved a validation result
     When the result does not show the item working beyond its origin
     Then the item is not handed to Packaging & dissemination as a validated innovation
+
+  Scenario: Agent tooling is checked for leaving meaning to human stewards in other teams' contexts
+    Given agent tooling is being validated beyond its originating team
+    When trials are run in another team's context
+    Then the validation result states whether the tooling still leaves meaning to that team's human stewards
+    And tooling shown to decide meaning itself in that context is not shown to work there

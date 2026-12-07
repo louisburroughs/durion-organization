@@ -52,11 +52,10 @@ operations:
         to: "pt:role/continuity-steward"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 2, 3, 6]
+    guarantees: [1, 2, 3, 6, 7]
     errors:
       - "pt.not-ready.dependency-sources-not-available"
       - "pt.undecided.key-dependency-criteria"
-      - "pt.undecided.team-side-without-members"
     permission: "pt:permission/key-dependency-tracking/propose-key-dependency-findings"
     callers:
       roles:
@@ -100,10 +99,9 @@ operations:
         to: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 7]
     errors:
       - "pt.declined.key-dependency-finding-not-agreed"
-      - "pt.undecided.team-side-without-members"
     permission: "pt:permission/key-dependency-tracking/approve-key-dependency-findings"
     callers:
       roles:
@@ -116,7 +114,7 @@ operations:
       moment: before_effect
       what_is_approved: "Each finding that something rests with a single holder, and its remedy."
     open: true
-    open_note: "Contract open questions 4 and 5: who agrees when nobody holds the accountable role; whether the team agrees findings by consensus."
+    open_note: "Contract open questions 4 and 5: who agrees when nobody holds the accountable role; whether the team agrees findings by consensus. Who speaks for a team that has lost most of its people is settled (Product Evolution 11)."
 
   - id: "pt:operation/key-dependency-tracking/record-dependency-reduced"
     purpose: "Record that a listed dependency is shared or documented and that cover is in place."

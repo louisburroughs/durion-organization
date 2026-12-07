@@ -7,7 +7,8 @@
 #          ontologies/technical/domain-models/context-map.md (Product Teams, "frameworks, standard billing
 #          integration"),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
-#          ontologies/product-team/knowledge-catalog/contracts/billing-integration-operation.md (guarantee 4)
+#          ontologies/product-team/knowledge-catalog/contracts/billing-integration-operation.md (guarantee 4),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
 # rules: tech:catalog/policy/one-standard-billing-service-for-every-product,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
 # Not covered, because undecided: what is checked before a change is approved; whether and by when a Product
@@ -21,6 +22,13 @@ Feature: Standard billing integration
     And a change to the standard billing integration has been drafted
     When the Component maintainer approves the change
     Then a release of the integration containing the change is available to every Product Team for embedding
+
+  Scenario: The integration is released through Component maintenance and release with one approval
+    Given a change to the standard billing integration has been approved by the Component maintainer
+    When the release containing it is made
+    Then it is released through Component maintenance and release
+    And the Component maintainer is not asked to approve it a second time
+    And the released version is entered in the one register marked "required by policy"
 
   Scenario: A drafted change that is not approved is in no release
     Given a change to the standard billing integration has been drafted

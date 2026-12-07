@@ -42,22 +42,21 @@ operations:
         to: "bss:role/tmlu-facilitator"
         personal_data: true
     preconditions: [2]
-    guarantees: [5]
+    guarantees: [5, 7]
     errors:
       - "bss.not-ready.tmlu-procedures-not-received"
       - "bss.undecided.confidential-request-record"
       - "bss.undecided.service-request-withdrawn-or-changed"
-      - "mgmt.undecided.management-tmlu-not-ratified"
       - "bss.undecided.tmlu-facilitation-for-team-without-link"
-      - "bss.undecided.tmlu-facilitation-of-own-team"
     permission: "bss:permission/tmlu-commitment-negotiation-support/request-facilitation"
     callers:
       roles:
         - "pt:role/tmlu-steward"
+        - "bss:role/bss-tmlu-record-keeper"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How a request for TMLU facilitation arrives and what may be recorded of it is open (contract open question 1); so are requests from the Technical, Management and Business Support Teams (contract open question 6), which is why only the Product Team's role is a caller."
+    open_note: "What may be recorded of a request at intake is open (contract open question 1); requests from the Technical and Management Teams are open (contract open question 6), so no caller is defined for them. The Business Support Team's own case is settled (steward survey, Coaching & Advice 6)."
 
   - id: "bss:operation/tmlu-commitment-negotiation-support/propose-wording-options"
     purpose: "Offer the member and the team options for how a commitment could be worded."
@@ -105,11 +104,11 @@ operations:
     purpose: "Record that the facilitation of a negotiation has ended, as a fact about it and nothing of its content."
     kind: command
     when_to_use: >-
-      Use it when the negotiation the team asked to have facilitated has ended with the
-      member and the team in agreement.
+      Use it when the negotiation the team asked to have facilitated has ended, in agreement
+      or without it.
     when_not_to_use: >-
-      Do not use it to record a commitment, a TMLU or anything that was said. Do not use it
-      when the member and the team did not reach agreement: that case is open.
+      Do not use it to record a commitment, a TMLU or anything that was said. Without
+      agreement nothing is recorded and the team goes to consensus facilitation.
     inputs:
       - fact: "Request for facilitation"
         from: "pt:subdomain/responsibilities-tmlus"

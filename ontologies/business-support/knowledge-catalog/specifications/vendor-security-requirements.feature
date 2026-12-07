@@ -45,3 +45,16 @@ Feature: Vendor security requirements
     When the Vendor security liaison identifies the published requirements that bear on the contract
     Then only approved and published requirements are named for the contract
     And the contract is drafted in Contract support, not in Security policy & risk
+
+  Scenario: The data classification sets which vendor security requirements apply
+    Given vendor security requirements have been published
+    And the data a vendor would touch has been classified
+    When the requirements that apply to the vendor are identified
+    Then the requirements named are those the data classification calls for
+
+  Scenario: The vendor check comes before the team's choice and its results reach contract drafting as recommended terms
+    Given a team is considering a vendor that would touch Durion data or systems
+    When the vendor's evidence has been assessed and the Security risk architect has approved the result
+    Then the team has the approved result before it chooses the vendor
+    And the result reaches contract drafting as recommended terms
+    And the team decides which recommended terms it adopts, and chooses and buys itself

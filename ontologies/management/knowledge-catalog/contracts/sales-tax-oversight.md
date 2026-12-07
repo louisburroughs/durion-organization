@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
 ---
 
 # Sales tax oversight: capability contract
@@ -30,14 +31,16 @@ Promises the Financial controller that the sales tax the billing provider handle
 | The provider's sales tax figures | The billing provider's reports of the sales tax it has handled (graph, Billing operations specialist's contribution; billing provider management contract, output "The provider's sales tax handling, for review") | Revenue collection & billing operations (same domain); Billing operations specialist | no by kind. Open: whether the reports show individual customers (entry, open question 6) | always |
 | The financial records | The books' record of sales tax (context map: "Financial records") | Accounting & financial reporting (same domain) | no | always |
 | Tax rules | The rules the tax position must follow (context map: "Tax rules") | Compliance, in the published form of the obligations register. Open: their content | no | Open |
-| That a plan or a place has been set up | That a plan is live in the billing service, or that sales tax collection is set up for a new place | Revenue collection & billing operations. Open: what the check then does (entry, open question 2) | no | Open |
+| That a place has been set up | That sales tax collection is set up for a new place. A new plan is no longer an input: its treatment is set by billing service configuration and the plan is checked in the filing cycle (Finance & Investor Relations 13) | Revenue collection & billing operations. Open: what the check does for a new place (entry, open question 2) | no | Open |
+| Tax & statutory filings' decision on a difference | How a flagged difference is to be put right (Finance & Investor Relations 13) | Tax & statutory filings | no | before any correction |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The result of the check | That the provider's sales tax figures agree with the books, or do not. *Proposed:* shape only | Tax & statutory filings; Financial controller | no |
-| A sales tax difference | A difference between the provider's figures and the books, flagged for review | Financial controller. Open: who else is told (entry, open question 3) | no |
+| A sales tax difference | A difference between the provider's figures and the books, flagged for review | Financial controller, for Tax & statutory filings' decision (Finance & Investor Relations 13) | no |
+| The decided correction | What is to be corrected, once Tax & statutory filings has decided the difference | Accounting & financial reporting (the books) or billing service configuration in Revenue collection & billing operations (Finance & Investor Relations 13) | no |
 | That something is not done here | That a return, a change to the books, a change to the billing service or a matter for the provider was asked for | Whoever brought it | no |
 
 ## Preconditions
@@ -56,6 +59,8 @@ Promises the Financial controller that the sales tax the billing provider handle
 5. No tax return or statutory filing is prepared or filed by the check ("The check files nothing").
 6. No figure is made up: where the provider's figures or the financial records have not been supplied, nothing is recorded as checked (no scenario; follows from preconditions 1 and 2).
 7. The accountable role holder reviews the results and the flagged differences afterwards (rests on the capability's candidate mode; no scenario, and no period is recorded).
+8. The check works in the filing cycle; it does not set a new plan's sales tax treatment, which billing service configuration sets before the plan goes live ("The check works in the filing cycle, not at a plan's set-up"; Finance & Investor Relations 13).
+9. Nothing is corrected, in the books or in the configuration, before Tax & statutory filings has decided the difference ("Tax & statutory filings decides each difference before anything is corrected"; Finance & Investor Relations 13).
 
 ## Error behaviour
 
@@ -68,8 +73,8 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | A return, a change to the books, a change to the billing service configuration or a matter for the provider is asked for here | `mgmt.not-permitted.not-part-of-sales-tax-oversight` (*new*) | Nothing is filed or changed (guarantees 3 to 5) | Takes it where it sits: tax return preparation, Accounting & financial reporting, billing service configuration or billing provider management |
 | A check or a difference is asked about and none is recorded | `mgmt.not-found.sales-tax-check-not-found` (*new*) | Nothing is returned | Checks whether a check was made for the period |
 | The rule of the check is needed and none is recorded | `mgmt.undecided.sales-tax-check-rule-not-defined` (*new*) | Nothing is recorded as agreeing or differing by guess | Stops and raises the open question (entry, open question 1) |
-| The check is called at the set-up of a plan or of a new place and there are no figures to compare | `mgmt.undecided.sales-tax-oversight-at-set-up` (*new*) | Nothing is recorded as checked | Stops and raises the open question (entry, open question 2) |
-| It must be settled what follows a flagged difference | `mgmt.undecided.sales-tax-difference-follow-up` (*new*) | The difference stays flagged; nothing is corrected by assumption | Stops and raises the open question (entry, open question 3) |
+| The check is called at the set-up of a new place and there are no figures to compare | `mgmt.undecided.sales-tax-oversight-at-set-up` | Nothing is recorded as checked | Stops and raises the open question (entry, open question 2). At a new plan's set-up the treatment is set by billing service configuration (guarantee 8); the call is taken there under `mgmt.not-permitted.not-part-of-sales-tax-oversight` |
+| A correction is asked for before Tax & statutory filings has decided the difference | Code to be added (see the knock-on notes for this domain) | The difference stays flagged; nothing is corrected (guarantee 9) | Takes the difference to Tax & statutory filings for its decision |
 | It must be settled how sales tax work divides with billing provider management | `mgmt.undecided.sales-tax-work-division-with-oversight` | Nothing is taken up with the provider here (guarantee 4) | Stops and raises the open question (entry, open question 4) |
 | The check depends on a US state or a Canadian province and the places where customers are located are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question (entry, open question 7) |
 
@@ -87,10 +92,10 @@ Edges to other capabilities of the journey *Setting up a product or plan in cent
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Sales tax oversight | parallel_with | Billing provider management (`mgmt:capability/billing-provider-management`) | Both are in stage 5; no source says which waits for the other. Precondition 1 is met from that capability's output in the filing cycle; at set-up no source says figures exist |
+| Sales tax oversight | parallel_with | Billing provider management (`mgmt:capability/billing-provider-management`) | Both are in stage 5; no source says which waits for the other. Precondition 1 is met from that capability's output in the filing cycle |
 | Finance system configuration (`mgmt:capability/finance-system-configuration`) | precedes | Sales tax oversight | Order only: stage 4 (mapping of the plan's revenue in the finance system) before stage 5 |
 
-No `requires` edge is reported: no source shows that a precondition of this capability holds at set-up only because another capability of the journey produced it.
+*Proposed after Finance & Investor Relations 13* (the graph is not changed here; see the knock-on notes): this capability leaves stage 5 of the set-up journey, which billing service configuration takes for the plan's sales tax treatment; the two edges above would then be removed, and in the filing cycle billing service configuration `requires` this capability's decided correction for a sales tax fix.
 
 ## Links
 
@@ -103,8 +108,8 @@ No `requires` edge is reported: no source shows that a precondition of this capa
 ## Open questions
 
 1. Precondition 3 cannot be met today: the rule of the check is not recorded (entry, open question 1). `mgmt.undecided.sales-tax-check-rule-not-defined` marks it.
-2. What the capability does in stage 5 of this journey, when a plan is new (entry, open question 2).
-3. What follows a flagged difference (entry, open question 3). The output "A sales tax difference" reaches the Financial controller only.
+2. Settled for a new plan: oversight leaves set-up (Finance & Investor Relations 13); the graph's stage 5 is still to change. What it does for a new place is open (entry, open question 2).
+3. Settled: Tax & statutory filings decides each difference, then the books or the configuration are corrected (Finance & Investor Relations 13). Which role in Tax & statutory filings decides is parked as a role question.
 4. The division of work with billing provider management (entry, open question 4).
 5. Guarantees 6 and 7 have no scenario; guarantee 7 rests on a candidate mode and names no period.
 6. The outputs "The result of the check" and "That something is not done here" are *Proposed* shape with no row behind them.

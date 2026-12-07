@@ -67,7 +67,7 @@ Promises a person placed in the Technical Team, and the mentoring that works fro
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A plan is asked for a person with no recorded assessment | `tech.not-ready.assessment-not-recorded` | No plan is drafted (guarantee 4) | Has the person assessed (`tech:capability/capability-assessment`) |
-| A plan is asked for a person with no matched mentor (code to add: tech.not-ready.mentor-not-matched; until it is defined, `tech.not-ready.pairing-not-accepted` is raised) | `tech.not-ready.pairing-not-accepted` | No plan is drafted (guarantee 4) | Has a mentor matched (`tech:capability/mentor-matching`) |
+| A plan is asked for a person with no matched mentor | `tech.not-ready.member-has-no-mentor` | No plan is drafted (guarantee 4) | Has a mentor matched (`tech:capability/mentor-matching`) |
 | No technical skills framework has been approved | `tech.not-found.technical-skills-framework-not-approved-yet` | No plan is drafted against a draft framework | Asks for the framework to be drafted and approved |
 | A plan is to be approved and none has been drafted | `tech.not-ready.development-plan-not-drafted` | Nothing is approved | Drafts the plan first |
 | A draft is to be read or used as the plan, or approved, and the person or the matched Mentor has not agreed it | `tech.not-ready.development-plan-not-agreed` | The draft does not stand; mentoring does not work from it (guarantee 2) | Puts the draft to the person and the Mentor |

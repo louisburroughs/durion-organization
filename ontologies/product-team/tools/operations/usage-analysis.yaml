@@ -44,7 +44,12 @@ operations:
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
         required: conditional
-        note: "When the team has adopted one."
+        note: "When the team has adopted one; its version is recorded with every insight (steward survey, Go-to-Market 8)."
+      - fact: "A notice that a method is retired"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: conditional
+        note: "Work in progress may finish, marked as done with a retired method."
     outputs:
       - fact: "Usage insights"
         to: "pt:subdomain/product-roadmap-improvement"
@@ -53,9 +58,10 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "pt.not-ready.analytics-data-not-prepared"
+      - "pt.not-ready.analysis-method-not-recorded"
       - "pt.undecided.customer-data-use-in-analysis"
       - "pt.undecided.analysis-findings-handover-not-agreed"
     permission: "pt:permission/usage-analysis/record-usage-insights"
@@ -68,9 +74,9 @@ operations:
       required: true
       approver_role: "pt:role/business-analyst"
       moment: after_effect
-      what_is_approved: "The insights reported, looked at afterwards; the team itself judges them when it uses them."
+      what_is_approved: "Routine insights reported, reviewed afterwards (steward survey, Go-to-Market 9); insights that inform a decision are approved before use when they are read for it."
     open: true
-    open_note: "What usage data may be analysed is open (contract open question 1); whether a role reviews insights afterwards is open (open question 4)."
+    open_note: "Settled: method and version recorded (Go-to-Market 8); routine insights reviewed afterwards, insights for a decision approved before use (Go-to-Market 9). Still open: what usage data may be analysed (contract open question 1)."
 
   - id: "pt:operation/usage-analysis/read-usage-insights"
     purpose: "Read recorded usage insights."
@@ -93,8 +99,9 @@ operations:
         to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 3]
+    guarantees: [1, 3, 5]
     errors:
+      - "pt.not-ready.analysis-not-approved-for-decision"
       - "pt.not-found.usage-insights-not-found"
       - "pt.declined.analysis-findings-are-not-a-decision"
       - "pt.undecided.analysis-findings-handover-not-agreed"
@@ -122,6 +129,6 @@ events:
     operation: "pt:operation/usage-analysis/record-usage-insights"
 
 open_questions:
-  - "The mode's rule puts a review after the effect on the recording; the graph's mode reason names the team's judgement at the point of use, not a role's review."
+  - "Settled (Go-to-Market 9): routine insights are reviewed after the effect; insights read for a decision must first be approved. No operation yet records that approval; the graph's mode reason is to be brought into line."
   - "No operation delivers findings or keeps a shared record of analyses: no capability covers it (journey gap)."
   - "The personal-data flags assume insights are about usage across customers; not reviewed by Data Management & Security."

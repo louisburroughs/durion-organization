@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/data-protection-impact-checks]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/capability/privacy-requirements-publication]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/capability/privacy-requirements-publication, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)"]
 ---
 
 # Data protection impact checks
@@ -50,10 +50,12 @@ Settled by a recorded source:
 - **A check sets no privacy requirement.** The requirements are published once, in Privacy & data protection, by another capability ([policy](../policies/privacy-requirements-published-once-for-every-team.md); [Privacy requirements publication](privacy-requirements-publication.md)). A check measures a plan against what is published.
 - **A blocked path is answered with a way through, not only a refusal**: the capability "helps the team design a compliant path" (graph description; domain map, Purpose, "If a path is blocked, help find a viable path forward. Do not simply say no").
 - **A check of a recruiting partner chooses no partner and approves no purchase.** The team chooses and buys ([policy](../policies/procurement-advice-is-advisory.md); domain map, People Enablement, "Finding and helping to engage outside recruiting partners").
+- **For a vendor, the privacy check comes before the team's choice, and its results reach contract drafting as recommended terms the team adopts** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 12; needs agreement from `bss-procurement-advisory`, `bss-legal` and `bss-people-enablement`).
+- **A privacy referral runs alongside the work and does not stop it** (Data Management & Security 18). When a team's research or assessment gathers personal data, the team records consent and keeps the data in its own restricted store under the retention schedule, with sensitivity following the data classification; the referral to Privacy & data protection does not hold the work up.
 
 Not settled; each is an open question:
 
-- When a check is required rather than optional (open question 2).
+- When a check of a plan (not a vendor) is required rather than optional (open question 2).
 - What follows when a plan or a partner cannot be brought onto a compliant path (open question 3).
 - Which jurisdictions' privacy requirements a check applies; none is published yet (open question 4).
 
@@ -94,7 +96,7 @@ The Management and Business Support RAG hold research notes on selection and app
 ## Open questions
 
 1. **No context-map row carries a request for a check, the description of the plan or the approved result** between Privacy & data protection and a Product Team, Recruiting partner sourcing or Vendor management advice. In the recruiting-partner journey the request and the result move by no agreed message.
-2. **When a check is required rather than optional** (gap in `bss:journey/data-protection-impact-check`, stage 1). The journey lists the check at stage 3 for every recruiting partner without a condition. The repository's rule is that Business Support enables rather than gates, and that privacy policies are accepted as they are; nothing records which holds for a check.
+2. **When a check is required rather than optional** (gap in `bss:journey/data-protection-impact-check`, stage 1). Decided for a vendor (Data Management & Security 12): the check comes before the choice. Decided for research and assessment data (Data Management & Security 18): a referral runs alongside and stops nothing. Still open for a planned feature or process. The journey lists the check at stage 3 for every recruiting partner without a condition. The repository's rule is that Business Support enables rather than gates, and that privacy policies are accepted as they are; nothing records which holds for a check.
 3. **What follows when no compliant path is found**, or a partner will not meet a requirement: an exception, not engaging the partner, or something else. Not decided (the same gap as for vendor security, `bss:journey/vendor-security-check`, stage 4).
 4. **No privacy requirement is published yet**, and the jurisdictions in scope are not decided (Privacy requirements publication, open questions), so a check has nothing to measure against today.
 5. **Who describes a recruiting partner's handling of candidate data**: the partner, the Recruiting partner liaison or the team. The external party "Recruiting partners & agencies" is linked to Recruiting partner sourcing and Candidate screening support, not to Privacy & data protection.

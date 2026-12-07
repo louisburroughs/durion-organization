@@ -226,11 +226,58 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3 and 4: how the hand-back is agreed, and whether a TMLU review is a condition of it."
+    open_note: "Contract open questions 3 and 4: how a partial or contested hand-back is agreed, and whether a TMLU review is a condition of it. That the hand-back sits here was settled by the steward survey, Management 16 (7 December 2026)."
+
+  - id: "pt:operation/long-absence-cover/end-cover-after-non-return"
+    purpose: "End the cover when the member does not return, once the team has reallocated the responsibilities by consensus."
+    kind: command
+    when_to_use: >-
+      Use it when the team has learned that the absent member will not return and has decided by consensus how
+      the responsibilities are reallocated (steward survey, Management 16).
+    when_not_to_use: >-
+      Never on the non-return alone: until the team's consensus decision, the cover stands. It ends no employment,
+      handles no departure and records nothing of the reason; it changes no TMLU.
+    inputs:
+      - fact: "That the member does not come back from the long absence; never the reason"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "The route is open, as for the notice of the absence (contract open question 1); a departure is told to the team by Employment & separation (steward survey, Management 15)."
+      - fact: "That the team has decided by consensus how the absent member's responsibilities are reallocated"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "Which colleague covers which responsibility for the absence"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the cover has ended and the responsibilities are reallocated as the team decided"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "That the cover has ended and the responsibilities are reallocated as the team decided"
+        to: "pt:subdomain/project-management"
+        personal_data: true
+    preconditions: [5]
+    guarantees: [6, 7, 8]
+    errors:
+      - "pt.declined.consensus-not-reached"
+      - "pt.not-found.cover-plan-not-found"
+      - "pt.not-permitted.leave-administered-outside-the-team"
+    permission: "pt:permission/long-absence-cover/end-cover-after-non-return"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
 
 open_questions:
   - "No event is written: no cross-domain contract exists. No context-map row carries a notice of a long absence from Payroll & benefits (Management Team), or the effect on continuity to Product succession & continuity (contract open questions 1 and 6)."
   - "No operation passes the effect on the product's continuity to Product succession & continuity: what is passed is open; the Continuity steward can read the cover plan only."
   - "A colleague's agreement must come from the colleague concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
-  - "No operation records that a member did not return: not in the contract (open question 8)."
+  - "A member who does not return: end-cover-after-non-return ends the cover only on the team's consensus decision (steward survey, Management 16). How the team learns of the non-return is still open (contract open question 1)."
   - "Guarantee 6 (ends no employment, removes nobody, arranges no product cover) has no error code for an attempt to do any of them."

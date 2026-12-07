@@ -7,15 +7,17 @@
 #          ontologies/management/domain-models/context-map.md (Procurement to Payables; Procurement to
 #          Workplace technology & support; Suppliers and Procurement),
 #          ontologies/management/domain-models/journey-map.md (Carrying out a collective separation, stage 7;
-#          Buying for the corporation, stage 4)
+#          Buying for the corporation, stage 4),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7, 9, 13 and 15)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
-# The approval in these scenarios rests on the capability's candidate mode (AI-led and human-approved; the
-# graph: "committing the corporation's money needs a role holder's approval until buying limits are
-# defined"). It is not a recorded decision.
-# Not covered, because undecided: who confirms need and budget and whether that is the same approval; a
-# purchase above a limit for outside buying (the limits are not defined); whether a supplier is chosen,
-# contracted and screened before every order; a supplier that does not confirm or deliver; a need withdrawn
-# after the order is placed; who confirms receipt before payment.
+# The Corporate buyer's approval in these scenarios rests on the capability's candidate mode (AI-led and
+# human-approved; the graph: "committing the corporation's money needs a role holder's approval until buying
+# limits are defined"). It is not a recorded decision. The recorded capital decision and the requester's
+# confirmation of receipt rest on Shared Operations 9.
+# Not covered, because undecided: the amount that separates routine from larger spending (parked, #659);
+# whether the Corporate buyer's approval remains beside the capital decision; a purchase above a limit for
+# outside buying (the limits are not defined); whether a contract is signed before every order; a supplier
+# that does not confirm or deliver; a need withdrawn after the order is placed.
 # See Open questions in capabilities/corporate-purchasing.md.
 Feature: Corporate purchasing
 
@@ -46,6 +48,33 @@ Feature: Corporate purchasing
     When the Corporate buyer approves the order
     Then the order is placed with the provider for the corporation
     And the purchase is passed to Payables for payment
+
+  Scenario: Nothing is bought before a capital decision is recorded
+    Given a Management Team subdomain needs something bought for the corporation
+    And no capital decision covering the purchase has been recorded
+    When the order is to be prepared
+    Then no order is prepared
+    And the purchase waits for a decision in Team budget & profit-share allocation, or for a larger item the board's decision through Board reporting
+
+  Scenario: A purchase is payable only after the requester confirms receipt
+    Given an order for the corporation has been placed and passed to Payables
+    And the subdomain that asked for it has not confirmed that it was received
+    When the supplier's invoice is to be paid
+    Then nothing is paid yet
+    And invoice matching stays in Payables
+
+  Scenario: Something more than one team uses is bought by Procurement
+    Given a shared component, an AI model account or a security test is used by more than one team
+    And the Technical Team's build-or-buy outcome recommends buying it
+    When it is to be bought
+    Then the order is placed in Procurement for the corporation
+    And Procurement holds the contract
+
+  Scenario: A missing licence for a joiner is bought before set-up continues
+    Given joiner and leaver setup finds that a licence in the standard bundle is missing
+    When it asks for the licence to be bought
+    Then a corporate purchase is started for it
+    And the joiner's set-up waits for the purchase
 
   Scenario: A Product Team's own purchase is not placed in Procurement
     Given a purchase is a Product Team's own, within its limits

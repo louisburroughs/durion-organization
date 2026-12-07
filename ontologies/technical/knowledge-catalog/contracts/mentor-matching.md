@@ -72,7 +72,7 @@ Promises a person in development, and the Mentor paired with the person, that a 
 | A pairing is to be approved and none has been proposed | `tech.not-ready.pairing-not-proposed` | Nothing is approved | Proposes a pairing first |
 | A proposed pairing is to stand and the Mentor or the person has not accepted it | `tech.not-ready.pairing-not-accepted` | The pairing does not stand (guarantee 2) | Puts the pairing to the Mentor and the person |
 | The Mentor or the person declines the pairing | `tech.declined.pairing-declined` | The pairing does not stand; the person is not shown as having a mentor | Proposes another pairing |
-| A mentor is to be matched to a member a Product Team hired directly and that Product Team has not asked for one (code to add: tech.declined.mentoring-not-requested-by-product-team; until it is defined, `tech.declined.pairing-declined` is raised) | `tech.declined.pairing-declined` | No pairing is proposed (guarantee 7) | Leaves it to the Product Team to ask |
+| A mentor is to be matched to a member a Product Team hired directly and that Product Team has not asked for one | code to add: tech.declined.mentoring-not-requested-by-product-team | No pairing is proposed (guarantee 7) | Leaves it to the Product Team to ask |
 | The person or the Mentor leaves, or a placement ends, before the pairing stands | `tech.withdrawn.person-left-during-development` | Open; guarantee 6 still holds | Open (entry, Exceptions; `tech:journey/departure-during-development`) |
 
 ## Rules enforced

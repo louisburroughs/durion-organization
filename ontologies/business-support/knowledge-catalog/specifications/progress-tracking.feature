@@ -6,11 +6,13 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml (description, mode and mode reason of the capability),
 #          ontologies/business-support/domain-models/journey-map.md (team-work-planning-cycle, stages 4 and 5, outcome),
 #          bss:catalog/contract/team-work-planning (guarantee 1), bss:catalog/contract/work-to-commitment-matching
-#          (output "The matched work"), bss:catalog/contract/tmlu-review (Inputs; guarantee 2)
+#          (output "The matched work"), bss:catalog/contract/tmlu-review (Inputs; guarantee 2);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7, Team Management 8)
 # rules: bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records
+# Decided 7 December 2026 (steward survey, Team Management 7 and 8): progress tracking only shows deviations; evidence
+#          of delivered work goes to the TMLU record keeper.
 # Not specified because undecided: where status is gathered from; how and how often the team reviews the
-# outcome (the scenarios name the accountable role, proposed); what counts as a deviation and whether tracking
-# passes it on itself; whether the progress members see names who delivered what; what follows when the review
+# outcome (the scenarios name the accountable role, proposed); what counts as a deviation; whether the progress members see names who delivered what; what follows when the review
 # finds status wrong. See Open questions in capabilities/progress-tracking.md.
 Feature: Progress tracking
   Tracking the progress of the Business Support Team's work items against the team's work plan.
@@ -37,10 +39,19 @@ Feature: Progress tracking
     And the progress was visible before the review
 
   Scenario: Evidence of delivered work for a TMLU review rests on matched work only
-    Given planned work has been matched to a member who confirmed it
+    Given planned work has been matched to a member who accepted it
     When evidence of the member's delivered work is asked for a TMLU review
     Then the evidence shows the progress of the work matched to that member
+    And it goes to the Business Support TMLU record keeper
     And it holds nothing of the content of the member's TMLU
+
+  # Steward survey, Team Management 7 (7 December 2026).
+  Scenario: A deviation is shown and passed on to nobody
+    Given the tracked progress shows planned work deviating from the plan
+    When the progress is recorded
+    Then the deviation is shown to the team's members
+    And it is not passed on to replanning or to a TMLU review by the tracking
+    And no review of any member is opened by the tracking
 
   Scenario: Tracking acts on nothing it shows
     Given the tracked progress shows planned work behind the plan

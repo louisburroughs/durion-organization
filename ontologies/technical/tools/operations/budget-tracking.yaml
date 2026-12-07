@@ -72,10 +72,12 @@ operations:
     kind: query
     when_to_use: >-
       Use it to see how the Technical Team's spending stands against its own budget,
-      for example before the team weighs a spending item or reports its budget risks.
+      for example before the team weighs a spending item or reports its budget risks, or to check
+      that a proposed spend, such as a member's external training, falls within an agreed budget line.
     when_not_to_use: >-
       It says nothing about another team's budget or a funding envelope.
-      It is not the spend report itself; that is read in Payables.
+      It is not the spend report itself; that is read in Payables. Checking a spend within an agreed
+      line is a check, not a confirmation or an approval (Team Management 2).
     inputs:
       - fact: "The Technical Team's operating budget"
         from: "tech:subdomain/team-budget-profit-share-allocation"
@@ -86,7 +88,7 @@ operations:
         to: "tech:role/team-budget-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 6]
+    guarantees: [1, 2, 6, 7]
     errors:
       - "tech.not-ready.operating-budget-missing"
       - "mgmt.not-found.spend-report-not-issued"
@@ -148,7 +150,9 @@ operations:
       have prepared an adjustment of plans for the team to weigh.
     when_not_to_use: >-
       It puts forward a proposal only: no plan and no budget changes until the team agrees it
-      by consensus in Consensus decision-making. Never used to approve or refuse spending.
+      by consensus in Consensus decision-making. Never used to approve or refuse spending. An overspend
+      the team cannot cover by consensus is taken further by Escalation to Management, after Business
+      Support's consensus facilitation (Team Management 3), not by this operation.
     inputs:
       - fact: "The variance"
         from: "tech:subdomain/team-budget-profit-share-allocation"
@@ -163,7 +167,7 @@ operations:
         to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 8]
     errors:
       - "tech.undecided.budget-variance-not-defined"
       - "tech.not-permitted.tracking-changes-no-budget"

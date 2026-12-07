@@ -89,7 +89,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Account health, reliability and the product P&L; no context-map row carries them here (contract open question 3)."
+        note: "Account health (aggregated, without personal data) and the product P&L reach Product roadmap & improvement on agreed rows (Product Evolution 19) and come here from it; reliability has no row (contract open question 3)."
     outputs:
       - fact: "The drafted assessment"
         to: "pt:role/continuity-steward"

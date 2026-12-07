@@ -17,6 +17,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15)
 ---
 
 # Cross-context validation: capability contract
@@ -56,6 +57,7 @@ Promises Packaging & dissemination, and the teams that may later pick an item up
 3. Validation runs only in a tools-development sandbox kept separate from production and from Product Teams' sandboxes; nothing is validated in production or in a product's environment ("Validation runs only in the Technical Team's isolated tools-development sandboxes"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 4. An item the approved result does not show working beyond its origin is not handed to Packaging & dissemination as a validated innovation ("An item not shown to work beyond its origin is not handed on").
 5. A validation result obliges no team to adopt the item and approves nothing in any product (Technical domain map, purpose, "Demonstrate, don't police"). No scenario states it.
+6. When the item is agent tooling, the validation checks, as one of its checks beyond the origin context, that the tooling still leaves meaning to human stewards in other teams' contexts; an approved result states whether it does, and tooling shown to decide meaning itself in another team's context is not shown to work there ("Agent tooling is checked for leaving meaning to human stewards in other teams' contexts"; steward survey decision, Experimentation & Innovation 15; product ontology guidelines, rule 5).
 
 Not promised, because nothing recorded supports it: which contexts or how many are tried (entry, open question 2); validation in a Product Team's own sandbox (open question 3); what happens to an item that does not hold up (open question 4); validation on real or practitioner data (open question 5); a readiness judgement before packaging (open question 6).
 
@@ -75,11 +77,13 @@ Not promised, because nothing recorded supports it: which contexts or how many a
 | It is needed which contexts count as beyond the item's origin, or how many must be tried | `tech.undecided.validation-contexts-not-defined` | No result is approved against an invented criterion | Stops and raises the open question (entry, open question 2) |
 | The built tooling is to come to this subdomain from Automation & agent tooling, and no agreed link carries it | `tech.undecided.agent-tooling-to-validation-route` | Nothing is taken in on an unrecorded link | Stops and raises the open question (entry, open question 1) |
 | A validation run needs real or practitioner data and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` | No such data is used | Stops and raises the open question (entry, open question 5) |
+| A validation result for agent tooling is to be approved and it does not state whether the tooling leaves meaning to human stewards in other teams' contexts | Code to be defined (proposed in the survey knock-on notes) | Nothing is approved (guarantee 6) | Runs the check and states its result, then proposes the result again |
 
 ## Rules enforced
 
 - [tech:catalog/policy/tools-development-sandboxes-are-non-production](../policies/tools-development-sandboxes-are-non-production.md) (point 1): precondition 3, guarantee 3, `tech.declined.validation-in-production`.
 - Technical domain map, purpose, "Demonstrate, don't police" (no catalog entry): guarantee 5.
+- Product ontology guidelines, rule 5, "Domain agents propose; human stewards decide meaning" (Established; [`guidelines/product-ontology/README.md`](../../../../guidelines/product-ontology/README.md); no catalog entry): guarantee 6, as checked by Experimentation & Innovation 15.
 - The capability's candidate mode (graph: "a role holder approves each validation result"): preconditions 4 and 5, guarantees 1 and 2. A candidate, not a rule.
 
 ## Related capabilities

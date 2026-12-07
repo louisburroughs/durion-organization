@@ -12,6 +12,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md (Management Team, Onboarding & capability assessment)
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
 ---
 
 # Technical Team placement
@@ -44,9 +46,14 @@ The person is placed in the Technical Team, the placed person has been passed to
 
 ## Exceptions
 
-None of these is settled by a recorded decision; each is an open question.
+Settled by recorded decisions:
 
-- The Technical Team does not agree to a placement, or has not selected the person itself (gaps in `mgmt:journey/technical-team-placement` stage 2, `tech:journey/new-hire-onboarding-and-assessment` stage 1 and `tech:journey/graduate-and-developing-employee-placement` stage 2).
+- A placed person needs no further selection by the Technical Team; a hire the Technical Team selected itself reaches new-hire intake by the Product Team's route and skips placement (steward survey Human Resources 8).
+- Graduates go to Talent acquisition (steward survey Human Resources 8).
+- The Technical Team's assessments, plans and findings about a placed person stay with that team; only outcomes that change the person's role cross to Human Resources by name (steward survey Human Resources 9).
+
+Not settled; each is an open question:
+
 - A developing employee is proposed for placement, and it is not decided who may propose it or with whose consent (gap in `mgmt:journey/technical-team-placement` stage 1).
 - The person leaves, or the placement is withdrawn, before the person is handed to the Technical Team.
 - A member removed from a Product Team, or a returning transferred member, is put forward for placement; no source says whether such a person comes to the Technical Team (gap in `tech:journey/developing-employee-placement` stage 1).
@@ -80,9 +87,9 @@ No rule was written for this capability: no domain map, decision or operating-mo
 
 ## Open questions
 
-1. Whether a person the Management Team places also needs the Technical Team's own selection or agreement (by consensus, as for its own hires), or arrives by placement alone. The Management domain map places people in the Technical Team; the Technical domain map has the team selecting its own members. Recorded as a gap in three journeys; not decided. Needs agreement from `tech-team-management` and `tech-talent-development`.
+1. **Closed** (steward survey Human Resources 8): a placed person needs no further selection by the Technical Team, and a self-selected Technical Team hire skips placement. The Technical Team's own files still state the old gap (`tech-team-management`, `tech-talent-development`).
 2. Who proposes a developing employee for placement, and with whose consent (the employee's, the present team's, the Technical Team's). Not decided. What makes an employee a "developing employee" is not defined in any source.
-3. Which facts about the placed person are handed to the Technical Team, given that personal data stays inside Human Resources. Only that the person is placed, and whether as a new hire or a developing employee, is stated here.
+3. Which facts about the placed person are handed to the Technical Team, given that personal data stays inside Human Resources. Only that the person is placed, and whether as a new hire or a developing employee, is stated here. In the other direction it is settled that only role-changing outcomes come back by name (steward survey Human Resources 9).
 4. What a placement changes in the employment record and the employment agreement (the team the person is a member of; the work location for a remote workforce; a term of the agreement). The graph names the update; no source says what it holds.
 5. Whether a placement changes pay. The Management journey's outcome says "pay updated" and hands on to a pay change after advancement; base pay is the published rate for the published role held, and pay and reward decisions sit in Talent retention. Whether a placed person's published role changes on placement is not recorded.
 6. The order of new-hire intake and placement for a new hire: whether a placement may be decided before the person is employed (a person hired for the Technical Team), or only afterwards. The Technical journey lists both in one stage; the Management journey *Employing a person a team has selected* hands on to placement.

@@ -77,7 +77,8 @@ operations:
       work stands, for replanning, without waiting for the review afterwards.
     when_not_to_use: >-
       Do not use it to name who carries or delivered which work while that is undecided, or to pass a
-      deviation on to replanning or TMLU review. It is not a finding about any member.
+      deviation on to replanning or TMLU review: tracking only shows deviations, and any member may raise
+      what it shows (steward survey, Team Management 7). It is not a finding about any member.
     inputs:
       - fact: "What was gathered and recorded, for the review of its accuracy"
         from: "bss:subdomain/project-management"
@@ -90,7 +91,7 @@ operations:
         personal_data: false
         # Also to the team's members; no role in the graph stands for a member.
     preconditions: [1, 3]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 6]
     errors:
       - "bss.not-found.own-work-plan-not-found"
       - "bss.undecided.own-member-progress-visibility-not-defined"
@@ -109,7 +110,7 @@ operations:
       moment: after_effect
       what_is_approved: "That what the team was shown matches what was recorded."
     open: true
-    open_note: "Contract open questions 2, 3 and 4: how the team reviews, what counts as a deviation, and whether the progress names members."
+    open_note: "Contract open questions 2, 3 and 4: how the team reviews, what counts as a deviation, and whether the progress names members. That tracking only shows a deviation is settled (steward survey, Team Management 7)."
 
   - id: "bss:operation/progress-tracking/list-team-progress"
     purpose: "List how the team's planned work items stand against the plan, including those shown as not known."
@@ -160,7 +161,7 @@ operations:
         personal_data: true
         required: always
         note: ""
-      - fact: "Which planned work is matched to which member, who confirmed it"
+      - fact: "Which planned work is matched to which member, who accepted it"
         from: "bss:subdomain/project-management"
         personal_data: true
         required: always

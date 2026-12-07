@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/tmlu-commitment-negotiation-support]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, mgmt:rag/organizational-operating-model]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13)]
 ---
 
 # TMLU commitment negotiation support
@@ -42,7 +42,7 @@ The negotiation the team asked to have facilitated has ended. The commitments ar
 - The facilitator is asked to set, agree or decide a commitment: declined. Business Support supports the process only (context map, section 2, "ACL: confidentiality wall").
 - The facilitator is asked to keep or supply a TMLU: not permitted. Teams keep their own TMLU records; Business Support does not hold them (domain map, TMLU facilitation; Decisions from review, "Who keeps TMLU records?").
 - Another team or the Management Team asks what was said: not permitted. On escalation the Management Team learns which steps have been taken, never what was said (domain map, Decisions from review, "What is shared on escalation?"); that is `bss:capability/escalation-process-history`, not this capability.
-- The member and the team do not reach agreement: open (open question 2).
+- The member and the team do not reach agreement: nothing is recorded, since a TMLU is agreed by consensus before it is recorded, and the matter goes to consensus facilitation and then to escalation to Governance (steward survey, Coaching & Advice 1 and 12).
 
 ## Rules it depends on
 
@@ -78,11 +78,11 @@ This entry, its specification and its contract were written for the first of the
 ## Open questions
 
 1. How a request for TMLU facilitation arrives. The context map has coaching and conflict coaching "requested like any other service" through Service catalog & service levels, on a row that names Team & individual coaching; no row names TMLU facilitation, and what a request for a confidential service may record at intake is itself undecided (`bss.undecided.confidential-request-record`).
-2. What happens when the member and the team do not reach agreement on commitments. The recorded route (direct discussion, renegotiation, conflict coaching) is for a commitment that is not fulfilled; no source covers a negotiation that does not conclude, least of all a first TMLU in a rebuilt team.
+2. Closed (steward survey, Coaching & Advice 1 and 12): a TMLU is agreed by consensus before it is recorded; a negotiation that does not conclude records nothing and goes to consensus facilitation, then escalation to Governance.
 3. What the TMLU procedures require of a negotiation, and of its facilitation. They sit in Governance and are not in the catalog or the RAG; needs agreement from `mgmt-strategy-governance`.
 4. What an engagement note of a facilitated negotiation may hold. Engagement and case notes stay inside each subdomain (context map, section 2), and Business Support holds no TMLU record (domain map); where the line falls is not stated.
 5. A rebuilt team: nearly every member is new and was chosen in Product portfolio management, not by the team. Who "the team" is on the other side of each member's negotiation, in what order the TMLUs are negotiated, and whether the team's needs are identified first (`bss:capability/tmlu-needs-identification` is not in stage 5 of the journey; the operating model, a working draft, puts "Identify team needs" before "Negotiate commitments") are not recorded.
-6. Other teams. The context map carries "TMLU negotiation & reviews" to Product Teams only. No row carries TMLU facilitation to the Technical Team or to the Management Team, and whether Management Team members have TMLUs is not ratified (Management domain map, open question 2). For the Business Support Team's own TMLUs, Business Support would be facilitating its own negotiation; the like point for a hiring disagreement is parked, not decided (domain map, Decisions from review, 5 December 2026).
+6. Other teams. The context map carries "TMLU negotiation & reviews" to Product Teams only. No row carries TMLU facilitation to the Technical Team or to the Management Team. Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13); whether TMLU facilitation serves them is not decided. The Business Support Team's own negotiations proceed, facilitated by a Coaching & Advice member not party to the matter or an outside coach the team buys within its limits (steward survey, Coaching & Advice 6).
 7. Whether "agreed outcomes", which may cross the confidentiality wall (context map, design principle 3), include the agreed commitments, and to whom.
 8. The operating model (a working draft) proposes "restricted AI access for gap/dependency analysis" and says "AI must not make consequential personnel decisions". No recorded decision turns either into a rule, and no law on AI use in employment decisions is in the RAG (US federal and the states involved, which are not listed; Canada). The scenarios keep AI to wording options, as the graph's mode reason says.
 9. Whether what is agreed in a TMLU negotiation has any effect in employment law (US: Delaware for the entity, federal law and the states where members work, which are not listed; Canada by province). The operating model says the TMLU supplements employment agreements and company policies; no legal source is in the RAG.

@@ -17,6 +17,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 9)
 ---
 
 # Usage analysis: capability contract
@@ -29,7 +31,8 @@ Promises Product roadmap & improvement, and the other roles that use them, that 
 | --- | --- | --- | --- | --- |
 | Prepared usage data | Data about how customers use the product, made ready for analysis | Business analytics (Analytics data preparation) | Open: yes where it can be tied to a person using the product; what may be used is open (entry, open question 1) | always |
 | What is to be analysed | The question, or the continuous analysis | Business analyst; Roadmap steward, Pricing steward or another using role | no | when a question is put |
-| The analytics method | How the analysis is done | Business analytics methods & training (Business Support Team), as adopted by the team | no | when the team has adopted one |
+| The analytics method | How the analysis is done, with the method's version | Business analytics methods & training (Business Support Team), as adopted by the team | no | when the team has adopted one |
+| A notice that a method is retired | Which method and version is retired | Business analytics methods & training (Business Support Team) | no | when one is sent |
 
 ## Outputs
 
@@ -46,10 +49,12 @@ Promises Product roadmap & improvement, and the other roles that use them, that 
 1. Usage insights are recorded and reported to Product roadmap & improvement ("Usage is analysed and usage insights are reported for the roadmap").
 2. No insights are produced from data that has not been prepared ("No insights are produced from data that has not been prepared").
 3. Insights are evidence: they decide nothing about the roadmap, a price or a plan; the team judges them when it uses them ("The team judges the insights when it uses them").
+4. Every usage insight records the analytics method and the version used; a retired method does not stop work in progress, which is marked as done with a retired method ("Usage insights record the method and version used"; steward survey, Go-to-Market 8).
+5. Routine usage insights are reviewed afterwards by the Business analyst role; insights that inform a decision on a price, a plan, positioning or an opportunity are approved by the Business analyst role before they are used for it ("Insights that inform a decision are approved before use"; Go-to-Market 9).
 
 ## Error behaviour
 
-`pt.not-ready.analytics-data-not-prepared`, `pt.undecided.customer-data-use-in-analysis`, `pt.undecided.analysis-findings-handover-not-agreed` and `pt.declined.analysis-findings-are-not-a-decision` are defined with the Customer analysis contract; the other code is new with this contract.
+`pt.not-ready.analytics-data-not-prepared`, `pt.undecided.customer-data-use-in-analysis`, `pt.undecided.analysis-findings-handover-not-agreed` and `pt.declined.analysis-findings-are-not-a-decision` are defined with the Customer analysis contract; `pt.not-found.usage-insights-not-found` is new with this contract. `pt.not-ready.analysis-method-not-recorded` and `pt.not-ready.analysis-not-approved-for-decision` are new with the steward-survey decisions and are to be added to `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -58,6 +63,8 @@ Promises Product roadmap & improvement, and the other roles that use them, that 
 | It must be known what usage data may be analysed, or whether an insight may name a customer or a person | `pt.undecided.customer-data-use-in-analysis` | Nothing that names a person is recorded as an insight | Stops and raises the open question (entry, open question 1) |
 | Insights are to pass to a subdomain other than Product roadmap & improvement outside Go-to-Market, and no context-map row carries them | `pt.undecided.analysis-findings-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 3) |
 | Insights are asked for as the roadmap, or as a decision on a price or a plan | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is decided (guarantee 3) | Takes the insights to Roadmap prioritization or to the team |
+| Insights are to be recorded with no method and version stated | `pt.not-ready.analysis-method-not-recorded` | Nothing is recorded as an insight (guarantee 4) | States the method and version used |
+| Insights are to be used for a decision on a price, a plan, positioning or an opportunity and the Business analyst role has not approved them | `pt.not-ready.analysis-not-approved-for-decision` | They are not given as the basis of that decision (guarantee 5) | Has the Business analyst role approve them |
 
 ## Rules enforced
 
@@ -88,4 +95,4 @@ The edges with Customer analysis (`parallel_with`) and to Plan and subscription 
 1. Usage data and personal data in insights; no law is stated (entry, open question 1). Needs agreement from `bss-data-management-security`.
 2. Whether "usage insights" includes results (entry, open question 2).
 3. No rows to SRE or the Customer Experience subdomains (entry, open question 3). Needs agreement from `pt-product-development` and `pt-customer-experience`.
-4. Whether a role reviews insights afterwards; the tool design names the Business analyst as the accountable role (entry, open question 5).
+4. Settled (Go-to-Market 9): routine insights are reviewed afterwards, and insights that inform a decision are approved before use (guarantee 5).

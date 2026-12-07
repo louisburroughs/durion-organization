@@ -9,7 +9,8 @@
 #          ontologies/product-team/domain-models/journey-map.md ("Proposing a new product or ontology", stage 2;
 #          "Study of the market and competitors"; "Gathering of market, usage and cost evidence");
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason, its role edges);
-#          ontologies/business-support/knowledge-graph/graph.yaml (bss:capability/market-and-competitor-research-methods, mode reason)
+#          ontologies/business-support/knowledge-graph/graph.yaml (bss:capability/market-and-competitor-research-methods, mode reason);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8 and 9)
 # Not specified because undecided: whether the capability covers the market of a new product idea and how its study
 #          reaches the opportunity assessment; what a study must contain and whether it must follow a published method;
 #          which sources of evidence about competitors may be used; whether a study may name a person; when a study is

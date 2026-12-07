@@ -50,12 +50,17 @@ operations:
         personal_data: false
         required: always
         note: "From Change impact tracing (Proposed)."
+      - fact: "The approved assessment"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: true
+        required: always
+        note: "Decided 7 December 2026 (Product Ontology 13). No context-map row carries it here yet; flagged as personal data as the evidence is."
     outputs:
       - fact: "The drafted correction"
         to: "pt:role/catalog-steward"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 5]
+    preconditions: [1, 2, 5]
+    guarantees: [1, 2, 5, 7, 8]
     errors:
       - "pt.not-permitted.correction-only-of-approved-entries"
       - "pt.not-ready.catalog-error-not-confirmed"
@@ -106,7 +111,6 @@ operations:
       - "pt.not-ready.entry-correction-not-approved"
       - "pt.not-found.entry-correction-not-found"
       - "pt.not-permitted.catalog-history-not-rewritten"
-      - "pt.undecided.approver-of-meaning-not-defined"
     permission: "pt:permission/catalog-error-correction/approve-entry-correction"
     callers:
       roles:
@@ -119,7 +123,7 @@ operations:
       moment: before_effect
       what_is_approved: "The corrected meaning of the entry and the notice of what was wrong and since when."
     open: true
-    open_note: "Whether Meaning approval must also approve the corrected meaning, and who gives it, is not decided (contract open question 1)."
+    open_note: "Decided 7 December 2026 (Product Ontology 1): approved under the team's decision rights. Still open: whether the approver recorded is a role or a person (Catalog version history, open question 4)."
 
   - id: "pt:operation/catalog-error-correction/decline-entry-correction"
     purpose: "Decline a drafted correction; the approved catalog is unchanged."
@@ -197,7 +201,7 @@ operations:
         to: "pt:role/site-reliability-engineer"
         personal_data: false
     preconditions: [3, 4]
-    guarantees: [3, 5]
+    guarantees: [3, 5, 6]
     errors:
       - "pt.not-ready.entry-correction-not-approved"
       - "pt.not-ready.error-period-not-established"
@@ -257,5 +261,5 @@ events: []
 
 open_questions:
   - "No event: no cross-domain contract exposes the correction notice; the rows to Customer support, Customer onboarding & education and Marketing carry only that the published language has changed (contract open question 4)."
-  - "Whether the corrected meaning also needs Meaning approval, and who gives it, is not decided (contract open question 1)."
+  - "Decided 7 December 2026 (Product Ontology 13): the notice crosses on 'grounded answers'; an event for it waits for the cross-domain contract on that row to expose it. No operation yet hands a rule needing remodeling to Product roadmap & improvement as a scope change."
   - "The evidence and the approver are flagged as personal data until decided; the flags have not been reviewed by Data Management & Security."

@@ -16,6 +16,11 @@ sources:
   - pt:catalog/policy/team-carries-out-customer-off-boarding
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
 ---
 
 # Customer off-boarding automation tooling
@@ -50,7 +55,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 ## Ends when
 
-The Off-boarding automation engineer has approved the built tools and they are available to the Product Teams to run on their own products (graph description and mode; context-map row "Tools that automate customer off-boarding"). In `tech:journey/off-boarding-automation-release` the release and documentation (stage 5) use other capabilities of the Technical Team; how the approved tools pass to them is not recorded (Open questions 5).
+The Off-boarding automation engineer has approved the built tools and they are available to the Product Teams to run on their own products (graph description and mode; context-map row "Tools that automate customer off-boarding"). In `tech:journey/off-boarding-automation-release` the release and documentation (stage 5) use other capabilities of the Technical Team; how the approved tools pass to them is not recorded (Open questions 5). Decided: tooling built from another team's process follows the full innovation path (validation in use beyond its origin team, in at least one product; return on failure; reuse readiness; licence check; component intake; adoption documentation; Component adoption support) (decisions-steward-survey, AI & Agent Engineering 11). This capability approves the build and the release, a failed validation or packaging withdraws the approval, and only tools agreed to be a shared component products embed go through Component maintenance and release (AI & Agent Engineering 8). Every released version is entered in the one register, with the teams that adopted it (AI & Agent Engineering 1).
 
 ## Exceptions
 
@@ -61,13 +66,15 @@ Settled by a recorded decision, a domain map, a context-map row or a catalog pol
 - **The tools follow the process Business Support develops.** The capability develops no off-boarding process and sets no data rule: Contract support develops the process and Records management & retention supplies the data rules (same policy, statements 1 and 3).
 - **The tools are developed and tested in the Technical Team's tools-development sandboxes, not in production** ([sandbox policy](../policies/tools-development-sandboxes-are-non-production.md)).
 - **The tools lift no legal hold and shorten no retention.** Legal holds and the retention schedule reach customer data inside a product; whoever holds the record carries the rules out ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)). The holder is the Product Team.
+- **No customer or personal data in a sandbox** unless Business Support's policy allows; holding forbidden data is a breach, tools tested in a breached sandbox are retested, and kept records move to a store Records management & retention names before the sandbox is retired (decisions-steward-survey, AI & Agent Engineering 12).
+- **A failed validation or packaging withdraws the approval** and returns the tools for change (AI & Agent Engineering 8 and 11).
 - **Adoption is the team's choice.** The Technical Team demonstrates rather than polices (Technical domain map, purpose); whether the tools are a condition of off-boarding at all is open on the Product Team's side (open question 1 of `pt:catalog/contract/customer-off-boarding`).
 
 Not settled; each is an open question:
 
 - Which steps the tools automate and which stay with a person (Open questions 2).
 - How the data rules and the privacy requirements reach the tooling (Open questions 3).
-- Which data may be used to test the tools in a sandbox (Open questions 4).
+- What Business Support's policy allows as test data in a sandbox (Open questions 4).
 - A fault a Product Team reports, and teams still on an older version (Open questions 6).
 
 ## Rules it depends on
@@ -93,16 +100,16 @@ No rule is recorded on what the tools must do, on how they are tested, or on any
 
 ## Personal data
 
-Building the tools needs none. When a Product Team runs them, the tools handle that team's customer data, which may include personal data; it is held by the Product Team, in its product, never by the Technical Team and never in this repository. Whether any customer data may be used to test the tools in a sandbox is open (Open questions 4).
+Building the tools needs none. When a Product Team runs them, the tools handle that team's customer data, which may include personal data; it is held by the Product Team, in its product, never by the Technical Team and never in this repository. No customer or personal data is used to test the tools in a sandbox unless Business Support's policy allows (AI & Agent Engineering 12); what that policy allows is open (Open questions 4).
 
 ## Open questions
 
 1. **What the capability does at the moment a customer's data is returned.** `bss:journey/subscription-end-data-disposition`, stage 3, names the Off-boarding automation engineer beside the Product Team's roles, and `pt:journey/customer-off-boarding` (stage 5) and `pt:journey/customer-environment-closure` (stage 3) use the capability at the same moment. The decision and the policy say the Technical Team builds and the team runs. This entry reads those stages as the team running tools already built; if a Technical Team role is meant to take part in a live return, that contradicts "runs nothing in production" and needs a decision.
 2. **Which steps are automated.** "Which steps are automated and which stay with a person (for example a customer's agreement to data return) is not decided" (gap, `tech:journey/off-boarding-automation-release`, stage 2).
 3. **Data rules and privacy requirements.** The data rules reach Customer success & accounts by a context-map row; no row carries them, or Business Support's privacy check of data return and deletion (`tech:journey/off-boarding-automation-release`, stage 4), to Automation & agent tooling. "Which US state privacy laws apply to a customer's data depends on where the customer is; not recorded" (same stage, gap). Needs agreement from `bss-data-management-security`.
-4. **Test data.** Which data may enter a sandbox "belong[s] to Business Support's security and privacy policies and [is] not yet stated" (sandbox policy, "Not settled by this rule"). Needs agreement from `bss-data-management-security` and `tech-experimentation-innovation`.
-5. **Release.** The candidate journey releases and documents the tools through Reusable frameworks & components and Packaging & dissemination (other domains of the Technical Team); no context-map row links Automation & agent tooling to either. Needs agreement from `tech-architecture-standards` and `tech-experimentation-innovation`.
-6. **Faults and revisions.** How a Product Team's fault report reaches the Technical Team (the tools row is one-way, out to the team), which teams use the tools (the recommendation register), and what a team on an older version does when the process changes.
+4. **Test data.** Decided: no customer or personal data unless Business Support's policy allows; a breach means retesting; kept records move before retirement (decisions-steward-survey, AI & Agent Engineering 12). What that policy allows is not yet stated. Needs agreement from `bss-data-management-security` and `tech-experimentation-innovation`.
+5. **Release.** Decided: this capability approves the release; only tools agreed to be a shared component products embed go through Component maintenance and release; the full innovation path applies; every released version goes in the one register (AI & Agent Engineering 1, 8 and 11). No context-map row yet links Automation & agent tooling to Reusable frameworks & components or to Experimentation & Innovation. Needs agreement from `tech-architecture-standards` and `tech-experimentation-innovation`.
+6. **Faults and revisions.** How a Product Team's fault report reaches the Technical Team (the tools row is one-way, out to the team) and what a team on an older version does when the process changes. Which teams use the tools is in the one register (AI & Agent Engineering 1); a fault warning goes at once and teams are advised, not required, to move to the corrected version (AI & Agent Engineering 2).
 7. **When the tools do not exist yet.** The process is not in the repository and no tool is built; what a team does meanwhile is the Product Team's open question, repeated here because it decides whether stage 3 can use this capability at all.
 8. **Evidence.** Whether the tools must produce evidence of the return, keeping or deletion of data is not decided on Business Support's side (`bss.undecided.off-boarding-data-evidence`).
 9. **A product that is retired.** The journey also starts when a product is retired; whether the same tools serve the off-boarding of every customer at once is not recorded.

@@ -18,6 +18,9 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
 ---
 
 # Billing service configuration: capability contract
@@ -32,6 +35,8 @@ Promises everyone who relies on the standard billing service that its configurat
 | The current configuration | What the billing service is set up to hold and do | Revenue collection & billing operations; reaches the provider through an anti-corruption layer (context map, Billing service provider) | no | always |
 | The team pricing limit | The delegated limit for pricing (Management glossary, "Delegated limits") | Governance; published by Business Support in the service catalog. Open: its value, and whether configuration checks it (entry, open question 2) | no | Open |
 | The approval or the decline of a prepared change | A role holder's decision on the change | Billing operations specialist (candidate role). Open: who may approve (entry, open question 4) | no | always, before a change is in effect |
+| Tax & statutory filings' decision on a sales tax difference | How a difference found by sales tax oversight is to be corrected (Finance & Investor Relations 13) | Tax & statutory filings | no | before a sales tax correction |
+| The refunds issued at a wind-down | That unused prepayments have been refunded (Finance & Investor Relations 7) | Revenue collection & billing operations (refund and credit issuance) | no | before billing of a retired product ends |
 | The provider's confirmation | That the change is in effect in the billing service (context map, Billing service provider: two-way) | Billing service provider (external party, through an anti-corruption layer) | no | before a change is treated as in effect |
 
 ## Outputs
@@ -49,6 +54,9 @@ The data in the billing service (customers' identities and payment records) is n
 1. A need for a change has been stated ("A configuration change takes effect only once a role holder has approved it", Given: "prepared for a stated need").
 2. For a change to be in effect: a change has been prepared for the need ("A prepared change that is not approved changes nothing", Given).
 3. For a change to be in effect: a role holder has approved the prepared change ("A configuration change takes effect only once a role holder has approved it"; rests on the capability's candidate mode).
+4. For a new plan to go live: its sales tax treatment has been set here ("A new plan's sales tax treatment is set before the plan goes live"; Finance & Investor Relations 13).
+5. For a correction of a sales tax difference: Tax & statutory filings has decided the difference (Finance & Investor Relations 13).
+6. For billing of a product being wound down to end: its unused prepayments have been refunded (Finance & Investor Relations 7).
 
 ## Guarantees
 
@@ -59,6 +67,8 @@ The data in the billing service (customers' identities and payment records) is n
 5. No account on, or access to, the billing provider's console is granted here ("Access to the billing provider's console is not granted here").
 6. Configuration never weighs, approves or refuses the prices and plans a Product Team has agreed: they arrive as a fact (entry, Exceptions; no scenario, because the split with the team's plan setup is open).
 7. Nothing here holds or changes the contract with the billing provider (entry, Exceptions; no scenario).
+8. No new plan goes live without its sales tax treatment, and no sales tax difference is corrected before Tax & statutory filings has decided it (Finance & Investor Relations 13).
+9. Billing for a product being wound down ends only after its unused prepayments are refunded (Finance & Investor Relations 7).
 
 ## Error behaviour
 

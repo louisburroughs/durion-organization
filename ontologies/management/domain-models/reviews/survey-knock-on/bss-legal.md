@@ -1,0 +1,172 @@
+---
+id: mgmt:domain-model/review/survey-knock-on/bss-legal
+status: draft
+owner: Management Team (Governance)
+---
+
+# Survey knock-on, Pass 1: Legal (Business Support Team)
+
+Decisions are from `ontologies/business-support/domain-models/decisions-steward-survey.md` (the "Legal" rows, and the other domains' rows that touch Legal capabilities). Every file changed keeps `status: draft`. Paths are relative to `ontologies/business-support/`.
+
+## Changed
+
+| Decision | File | What changed |
+| --- | --- | --- |
+| Legal 1, 2 | knowledge-catalog/capabilities/signature-routing.md | Sources. "Ends when": within the limit, a Contract support role on Governance's list of signatories signs. New section on what the survey decided: one check, sitting here and called by the Product Team; a sale's terminations and assignments go straight to Management Team signature; the check confirms only that required results are on record. Open questions 1 and 2 closed, 4 annotated |
+| Legal 1, 2 | knowledge-catalog/specifications/signature-routing.feature | Sources. Five scenarios added: signature within the limit by a listed signatory; one check in Contract support; a sale goes straight to the Management Team; the check confirms results are on record and does not judge them; a contract missing a required result is not routed |
+| Legal 1, 2 | knowledge-catalog/contracts/signature-routing.md | Inputs added: required results on record, and Governance's list of signatories. Preconditions 4 and 5 added. Guarantee 2 changed. Guarantees 7 and 8 added. Error row for the signature-authority holder replaced by `bss.not-permitted.signing-outside-signature-authority`. "Code needed" row added for a missing required result. Open questions 1 and 2 closed, 9 added. Related-capabilities note added |
+| Legal 1, 2 | tools/operations/signature-routing.yaml | Check operation: new input, and its preconditions and guarantees updated. Error `bss.undecided.delegated-signature-authority-holder` removed. Hand-over operation no longer open. Open questions updated |
+| Legal 4, 5, 19 | knowledge-catalog/capabilities/contract-drafting.md | Sources. "Ends when": drafting and negotiation alternate. Decided section. Open questions 5 and 8 closed |
+| Legal 4, 5, 19 | knowledge-catalog/specifications/contract-drafting.feature | Sources. Procurement scenario reworded. Four scenarios added: the requesting team files until a "shared" rule exists; the final draft follows negotiation; purchase requirements come only with the team's request; drafting goes ahead where no template fits |
+| Legal 4, 5, 19 | knowledge-catalog/contracts/contract-drafting.md | Inputs added (purchase requirements, agreed terms, standard template). Preconditions 5 and 6, guarantees 7 to 9. Related-capabilities note. Open question 4 closed |
+| Legal 19 | knowledge-catalog/contracts/contract-support-to-procurement-contract-drafting-for-shared-vendors.md | Source added. Open question 5 records the decision |
+| Legal 5 | knowledge-catalog/capabilities/contract-negotiation-support.md | Sources. Negotiation starts from a first draft, and agreed terms return for the final draft |
+| Legal 5 | knowledge-catalog/specifications/contract-negotiation-support.feature | Scenario added: negotiation starts from a first draft, and agreed terms go back for the final draft |
+| Legal 5 | knowledge-catalog/contracts/contract-negotiation-support.md | Guarantee 6 and a related-capabilities note added |
+| Legal 4, 14 | knowledge-catalog/capabilities/contract-template-maintenance.md | Sources. Decision stated in the introduction. Exceptions. Open questions 1 and 2 closed |
+| Legal 4, 14 | knowledge-catalog/specifications/contract-template-maintenance.feature | Three scenarios added: drafting goes ahead where no template fits; a regulatory-term template is held until the law change is assessed; other templates do not wait |
+| Legal 4, 14 | knowledge-catalog/contracts/contract-template-maintenance.md | Input added: the assessment of the law change. Precondition 5, guarantees 7 and 8. "Code needed" row. Open questions 1 and 3 closed, 8 annotated |
+| Legal 4, 14 | tools/operations/contract-template-maintenance.yaml | Approve operation: preconditions and guarantees updated. Open questions updated |
+| Legal 4, 6, 14 | knowledge-catalog/capabilities/legal-obligation-tracking.md | Introduction rewritten: the capability watches the law and passes changes to Compliance, and the register is the single source. "Ends when". Exceptions. Open questions 1, 2 and 8 |
+| Legal 4, 6, 14 | knowledge-catalog/specifications/legal-obligation-tracking.feature | Rewritten, six scenarios |
+| Legal 4, 6, 14 | knowledge-catalog/contracts/legal-obligation-tracking.md | Introduction, outputs, preconditions and guarantees rewritten: no own view, no privacy-requirements output, an assessment for templates added. Guarantee 8. Error row for a register that differs from the view removed. Related edges and open questions updated |
+| Legal 4, 6, 14 | tools/operations/legal-obligation-tracking.yaml | Removed: the read-obligation-view operation, the legal-requirements-for-privacy event and `mgmt.undecided.register-and-advisory-view-differ`. Propose operation no longer open. Approve operation's outputs reduced to Compliance, the template assessment and the record |
+| Legal 14 | knowledge-catalog/contracts/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements.md | Source added, and a note that the link now states an old position |
+| Legal 6, 7, 8 | knowledge-catalog/capabilities/contract-obligation-advice.md | Description widened to customer renewals. "Starts when" (on request only). Exceptions. Open question 10 closed, 11 added |
+| Legal 6, 7, 8 | knowledge-catalog/specifications/contract-obligation-advice.feature | Three scenarios added: advice on request only; a dispute passes whole to Disputes & claims; customer renewal advice |
+| Legal 6, 7, 8 | knowledge-catalog/contracts/contract-obligation-advice.md | Input wording. Guarantees 6 to 8. Dispute error row replaced by "Code needed". Open question 6 closed |
+| Legal 7, 8 | tools/operations/contract-obligation-advice.yaml | Hand-over operation: guarantees updated, and the undecided dispute code removed |
+| Legal 7 | knowledge-catalog/capabilities/dispute-case-support.md | "Starts when": an obligation question that became a dispute. Role question at stage 6 parked |
+| Legal 7 | knowledge-catalog/specifications/dispute-case-support.feature | Scenario added: an obligation question that became a dispute continues as case support |
+| Legal 7 | knowledge-catalog/contracts/dispute-case-support.md | Guarantee 8 |
+| Legal 1, 9, 11 | knowledge-catalog/capabilities/contract-ending-and-transfer-support.md | Description widened to a single team vendor's exit and customer non-renewal. "Starts when". Exceptions. Open questions 1 and 4 |
+| Legal 1, 9, 11 | knowledge-catalog/specifications/contract-ending-and-transfer-support.feature | Signing scenario limited to endings that are not sales. Three scenarios added: a sale goes straight to Management Team signature; a single team vendor's exit with data return; customer non-renewal notice only where the contract requires it |
+| Legal 1, 9, 11 | knowledge-catalog/contracts/contract-ending-and-transfer-support.md | Input "request for an ending" and output "data return obligations" added. Precondition 1, guarantees 4, 7 and 8. Error row for an ending outside a product ending removed. Open question 3 closed |
+| Legal 1, 9, 11 | tools/operations/contract-ending-and-transfer-support.yaml | Request input added. Undecided code for an ending outside a product ending removed. Approve operation gains a data-return output, guarantees 7 and 8, and an open note |
+| Legal 9, 13 | knowledge-catalog/capabilities/off-boarding-process-development.md | Sources. "Starts when". Exceptions. Open question 1 closed |
+| Legal 9, 13 | knowledge-catalog/specifications/off-boarding-process-development.feature | Four scenarios added: the binding parts; a departure with its reason recorded; the process is read at each ending; non-renewal goes to off-boarding |
+| Legal 9, 13 | knowledge-catalog/contracts/off-boarding-process-development.md | Guarantees 8 to 10. Departure error row replaced by "Code needed". Open question 7 |
+| Legal 13 | tools/operations/off-boarding-process-development.yaml | Publish operation: guarantee 8. Feedback operation: undecided departure code removed and open note updated |
+| Legal 13 | knowledge-catalog/contracts/contract-support-to-customer-success-accounts-customer-off-boarding-process.md | Source added. Permitted interactions rewritten (binding constraints, otherwise a service). "Code needed" row. Open question 2 closed |
+| Legal 6, 14 | knowledge-catalog/capabilities/legal-awareness-training.md | Sources. Open questions 1 and 4 closed |
+| Legal 6, 14 | knowledge-catalog/specifications/legal-awareness-training.feature | "Obligations view" becomes "register". A mandatory change reaches a team only from the Management Team. Scenario added: training is required only where the law requires it and Compliance publishes it |
+| Legal 6, 14 | knowledge-catalog/contracts/legal-awareness-training.md | Preconditions 1 and 4, guarantees 3 to 5. Error row for required legal training replaced by `bss.not-permitted.legal-awareness-training-as-a-condition`. Open questions 1 and 3 |
+| Legal 6, 14 | tools/operations/legal-awareness-training.yaml | Approved changes now come from `mgmt:subdomain/compliance`. Undecided code for required legal training removed. Open note updated |
+| Legal 6; Procurement Advisory 6 | knowledge-catalog/capabilities/open-source-licence-advice.md | Open questions 3 and 9 |
+| Legal 6; Procurement Advisory 6 | knowledge-catalog/specifications/open-source-licence-advice.feature | Scenario added: licence advice is never a precondition, and the licence binds without it |
+| Legal 6; Procurement Advisory 6 | knowledge-catalog/contracts/open-source-licence-advice.md | Precondition 1, guarantee 6, open question 6 |
+| Legal 2, 15 | knowledge-catalog/capabilities/trade-compliance-advice.md | Open question 8 closed, 11 added |
+| Legal 2, 15 | knowledge-catalog/specifications/trade-compliance-advice.feature | Classification scenario changed: a team member classifies the product and programme version, and Compliance records it as given. Scenario added: trade advice is given only where Contract support sees a trade question |
+| Legal 2, 15 | knowledge-catalog/contracts/trade-compliance-advice.md | Guarantee 4 changed, 8 added. Open question 5 closed |
+| Legal 16; People Enablement 17 | knowledge-catalog/capabilities/ip-recording.md | "Ends when". Open question 1 closed |
+| Legal 16 | knowledge-catalog/specifications/ip-recording.feature | Scenario added: Durion's IP record is one record, kept in Intellectual property support |
+| Legal 16 | knowledge-catalog/contracts/ip-recording.md | Output row. Guarantees 8 and 9. Row for the IP record holder removed. Open question 1 closed |
+| Legal 16 | tools/operations/ip-recording.yaml | `mgmt.undecided.ip-record-holder` removed from two operations. Guarantee 9. Open notes and open questions updated |
+| Legal 17; People Enablement 17 | knowledge-catalog/capabilities/outside-counsel-engagement.md | "Starts when". Exceptions: outside counsel never stands in, and there is one counsel relationship. Open questions 1 and 4 |
+| Legal 17 | knowledge-catalog/specifications/outside-counsel-engagement.feature | Scenario added on capacity |
+| Legal 17 | knowledge-catalog/contracts/outside-counsel-engagement.md | Guarantee 7. Capacity error row replaced by "Code needed". Open question 1 closed |
+| Legal 17 | tools/operations/outside-counsel-engagement.yaml | Hand-over operation: guarantee 7, capacity-remedy code removed, open note updated |
+| Data Management & Security 13 | knowledge-catalog/capabilities/legal-hold-requests.md | Sources. Exception added: the Legal domain lifts only its own holds. "Not settled" list updated. Open questions 2 and 5 |
+| Data Management & Security 13 | knowledge-catalog/specifications/legal-hold-requests.feature | Two scenarios added: the Legal domain lifts only its own holds; an urgent hold is requested before the outside service's view and confirmed after |
+| Data Management & Security 13 | knowledge-catalog/contracts/legal-hold-requests.md | Guarantees 8 and 9. Provider-unavailable row updated. Lifting row replaced by "Code needed". Open questions 2 and 5 |
+| Data Management & Security 13 | tools/operations/legal-hold-requests.yaml | Lifting operation: guarantee 8, and the undecided code for another requester's hold removed. Open notes updated |
+
+## Graph changes needed
+
+| Decision | Team graph | Change |
+| --- | --- | --- |
+| Legal 1 | Product Team | `pt:capability/contract-signature-routing` `requires` `bss:capability/signature-routing`: one check, which the Product Team calls |
+| Legal 1 | Product Team | Confirm the caller from Purchasing & outside services, for example `pt:capability/team-vendor-management`, and add the same `requires` edge |
+| Legal 1 | Business Support | `bss:capability/signature-routing` `requires` `mgmt:capability/signing-authority-register` (Governance's list of signatories) |
+| Legal 1 | Business Support | `bss:journey/contract-ending-on-product-retirement-or-sale`, stage 5: for a sale, use `mgmt:capability/above-limit-contract-signature` instead of signature routing |
+| Legal 1 | Business Support | `bss:journey/contract-request-to-signature`, stage 7: the signature within the limit needs a signing capability. `bss:capability/signature-routing` is deterministic and has no human signing step |
+| Legal 4, 14 | Business Support | `bss:capability/contract-template-maintenance` `requires` `bss:capability/legal-obligation-tracking`, for templates carrying regulatory terms only |
+| Legal 5 | Business Support | `bss:journey/contract-request-to-signature`: drafting is used again for the final draft after negotiation (stage 5) and before the signature check (stage 6). Add `contract-negotiation-support` `precedes` `contract-drafting` (final draft) |
+| Legal 5 | Product Team | `pt:journey/lead-to-signed-contract`: add a first draft, using `bss:capability/contract-drafting`, before negotiation at stage 3 |
+| Legal 5 | Business Support | `bss:journey/contract-request-to-signature`, stage 4: check whether purchase-requirements definition is used there. If it is, remove it, because requirements come only with the team's request (not checked in this pass) |
+| Legal 7 | Business Support | `bss:capability/contract-obligation-advice` `triggers` work in `mgmt:subdomain/disputes-claims` (the claim intake capability) when a question becomes a dispute. Review stage 2 of `mgmt:journey/customer-dispute-claim` and `mgmt:journey/supplier-or-third-party-claim` |
+| Legal 8 | Business Support | `bss:journey/contract-renewal-renegotiation-termination`, stage 2: use `bss:capability/contract-obligation-advice` for customer renewals and remove the gap. Widen the capability's description to customer renewals |
+| Legal 9, 11 | Business Support | Widen the description of `bss:capability/contract-ending-and-transfer-support` to a single team vendor's exit and to customer non-renewal. Hand the data-return obligations to the capability that recovers vendor data (still to be identified) |
+| Legal 14 | Business Support | `bss:capability/legal-obligation-tracking` `triggers` `mgmt:capability/obligations-register-publication`. Rewrite its description: no obligations view of its own, and the register is the single source |
+| Legal 14 | Business Support | Re-route the edge from `legal-obligation-tracking` to `bss:capability/privacy-requirements-publication` so that it runs through the Compliance register |
+| Legal 16 | Business Support | `bss:capability/ip-recording`: the IP record is the one record, kept in Intellectual property support, for `mgmt:subdomain/product-portfolio-management`. Check the `relates_to` reason |
+| Legal 17; People Enablement 17 | Business Support | `bss:capability/outside-counsel-engagement` `relates_to` `bss:capability/team-capacity-planning`: outside counsel never stands in for capacity |
+| Data Management & Security 13 | Business Support | `bss:journey/legal-hold`, stage 6: the Legal hold requester asks to lift only its own holds. Consider an edge from `legal-hold-requests` to `legal-hold-handling` for the request to lift |
+
+## Error codes needed
+
+| Decision | Team | Code | Meaning |
+| --- | --- | --- | --- |
+| Legal 2 | Business Support | `bss.not-ready.required-signature-result-not-on-record` (proposed) | A contract is not routed for signature while a required result, such as a security or privacy assessment, is missing from the record |
+| Legal 4, 14 | Business Support | `bss.not-ready.regulatory-template-awaiting-law-assessment` (proposed) | A template that carries regulatory terms is held until the law change has been assessed |
+| Legal 7 | Business Support | `bss.declined.obligation-question-turned-dispute` (proposed; replaces `bss.undecided.obligation-question-turned-dispute`) | The question has become a dispute and passes whole to Disputes & claims |
+| Legal 13 | Business Support | `bss.not-permitted.departure-from-binding-off-boarding-part` (proposed; replaces `bss.undecided.departure-from-off-boarding-process`) | A team departs from a binding part of the off-boarding process (a legal, privacy or security obligation). A departure from any other part is allowed and its reason is recorded |
+| Legal 17 | Business Support | `bss.declined.outside-counsel-as-capacity-stand-in` (proposed; replaces `bss.undecided.outside-counsel-as-capacity-remedy`) | Outside counsel is asked to stand in for missing team capacity |
+| Data Management & Security 13 | Business Support | `bss.not-permitted.lifting-hold-placed-by-another-requester` (proposed; replaces the `bss.undecided` code of the same slug) | Only the requester that placed a hold may ask for it to be lifted |
+| Legal 1 | Business Support | Retire `bss.undecided.delegated-signature-authority-holder` | Decided: a Contract support role on Governance's list signs within the limit |
+| Legal 9, 11 | Business Support | Retire `bss.undecided.contract-ending-outside-product-ending` | Decided: endings outside a product ending are supported |
+| Legal 6, 14 | Business Support | Retire `bss.undecided.required-legal-training` | Decided: training is required only where the law requires it, and Compliance publishes it |
+| Legal 14 | Management | Retire `mgmt.undecided.register-and-advisory-view-differ` | Decided: the register is the single source, and there is no advisory view |
+| Legal 16 | Management | Retire `mgmt.undecided.ip-record-holder` | Decided: the record is kept in Intellectual property support |
+| Legal 14 | Business Support | Rename `bss.not-ready.obligation-view-change-not-approved` to drop "view" (for example `bss.not-ready.obligation-change-not-approved`). Operation ids in `tools/operations/legal-obligation-tracking.yaml` that still say "view" would follow | There is no Legal obligations view any more. Not renamed in this pass, because errors.md may not be edited |
+
+## Context-map links implied
+
+| Decision | From | To | Message or service | Pattern |
+| --- | --- | --- | --- | --- |
+| Legal 1 | Sales & customer contracts (Product Team) | Contract support | A contract for the signature-limit check, and signature within the limit | Service (customer–supplier) |
+| Legal 1 | Purchasing & outside services (Product Team) | Contract support | A vendor contract for the signature-limit check, and signature within the limit | Service (customer–supplier) |
+| Legal 1 | Governance (Management Team) | Contract support | The list of signatories within the delegated limits | Published constraint |
+| Legal 1 | Contract support | Governance (Management Team) | A sale's terminations and assignments, sent straight to Management Team signature | Service |
+| Legal 7 | Contract support | Disputes & claims (Management Team) | An obligation question that became a dispute, passed whole | Published message |
+| Legal 8 | Contract support | Customer success & accounts (Product Team) | Widen the existing row to cover advice on customer renewals | Service |
+| Legal 11 | Purchasing & outside services (Product Team) | Contract support | A request for support with a single team vendor's exit | Service |
+| Legal 11 | Contract support | Open (the subdomain that recovers vendor data) | The data-return obligations of an ending vendor contract | Published message |
+| Legal 14 | Regulatory & compliance advisory | Compliance (Management Team) | Changes in the law, passed for the obligations register | Published message |
+| Legal 14 | Compliance (Management Team) | Regulatory & compliance advisory | The obligations register, the single source, read for the template assessment and training | Published constraint |
+| Legal 16 | Intellectual property support | Product portfolio management (Management Team) | Durion's IP record, kept for it | Service |
+
+## Domain map
+
+| Decision | Team | Open question closed, or text that now states an old position |
+| --- | --- | --- |
+| Legal 14 | Business Support | The context-map row from Regulatory & compliance advisory to Privacy & data protection, "Legal requirements", now states an old position: the requirements run through the Compliance register |
+| Legal 1 | Management | The Management policy wording "A team signs within its limit" now states an old position: within the limit, a Contract support role on Governance's list of signatories signs |
+| Legal 13 | Product Team | The Product Team off-boarding contract's wording "and no other" (the team runs the process and no other) needs checking against the binding parts the decision sets |
+| Legal 16 | Management | The mode reason on the Management IP capability names an undecided record holder. Closed: the record is kept in Intellectual property support |
+| Legal 1, 2 | Business Support | The open question on which subdomain holds the delegated authority within the limits (journey `contract-request-to-signature`, stage 7 gap) is closed |
+| Legal 8 | Business Support | The gap "No Business Support capability advises on customer renewals" (`contract-renewal-renegotiation-termination`, stage 2) is closed |
+
+## Other domains' files
+
+| Decision | Agent | File | What it needs |
+| --- | --- | --- | --- |
+| Legal 13 | pt-customer-experience | Product Team catalog, customer off-boarding contract (`pt:catalog/contract/customer-off-boarding`) | The binding parts as constraints, the recorded departure reason, and non-renewal routed to off-boarding |
+| Legal 16 | mgmt-strategy-governance | Management catalog, IP ownership and assignment approval entry, contract and tool design | Remove `mgmt.undecided.ip-record-holder`, and read the record from Intellectual property support |
+| Legal 1 | mgmt-strategy-governance | Management signing-authority register entry, contract and tool design | Publish the list of signatories that Contract support reads. A sale's terminations and assignments come straight to the Management Team |
+| Legal 14 | mgmt-risk-compliance | Management catalog, Compliance-to-Regulatory & compliance advisory legal obligations contract; obligations register publication entry, contract and tool design | The register is the single source. Remove `mgmt.undecided.register-and-advisory-view-differ`. Changes in the law arrive from Legal |
+| Legal 6, 14 | mgmt-risk-compliance | Management catalog, policy on mandatory cross-team changes declared in Shared services management | Says Shared services management, while the decision says Compliance (see Open points) |
+| Legal 15 | mgmt-risk-compliance | Management catalog, trade classification record | Compliance records a team member's classification of the product and programme version as given |
+| People Enablement 17; Legal 17 | mgmt-risk-compliance | Management catalog, disputes and outside counsel files | One outside counsel relationship |
+| Legal 7 | mgmt-risk-compliance | Management catalog, claim intake capability and journeys `customer-dispute-claim` and `supplier-or-third-party-claim` | Receive a dispute that grew out of an obligation question, passed whole |
+| Legal 14 | bss-data-management-security | Business Support catalog, privacy requirements publication, and the privacy side of the legal-requirements contract | Requirements arrive through the Compliance register, not straight from Legal |
+| Legal 3 | bss-data-management-security | Business Support catalog, vendor security assessment files, for example `bss.undecided.vendor-assessment-required-before-signature` | Owned by Data Management & Security. Signature routing checks only that the result is on record |
+| Legal 1, 9, 10 | pt-go-to-market | Product Team catalog, contract signature routing, sales contract files | Call the one check in Contract support. Customer non-renewal notice is given only where the contract requires it |
+| Legal 10, 11 | pt-finance | Product Team catalog, team vendor management and vendor exit files | A single team vendor's exit, with Contract support's help and data-return obligations |
+| Legal 12 | pt product evolution agent (Product Team) | Product Team catalog, product retirement execution | Retirement completion sits on its side |
+| Legal 6; Procurement Advisory 6 | Technical Team agents (shipped component inventory; open-source licence records) | Technical catalog, shipped component inventory | Licence records are read from it. Licence advice is never a precondition |
+| Legal 18, 20 | Owning agents named in the decision rows | Their own catalog files | No Legal file changes. Carried by the owning domains |
+
+## Open points
+
+| Decision | Why it could not be carried through |
+| --- | --- |
+| Legal 1 | There is no capability or operation for the human signing step within the limit: signature routing is deterministic and checks and routes only |
+| Legal 2 | The list of required results for each contract type is not recorded, so the check cannot name them |
+| Legal 11 | Which capability, and which subdomain, recovers a vendor's data is not identified. The data-return output goes to "open" |
+| Legal 13 | Where a team records the reason it departs from a non-binding part of the off-boarding process is not stated |
+| Data Management & Security 13 | What counts as an urgent hold, and who in the Legal domain judges it, is not decided |
+| Legal 7 | The role at stage 6 of lawsuit defence is a role question, parked for the Management domain map |
+| Legal 6, 14 | Conflict between files: the decision says Compliance publishes mandatory changes, while the Management policy on mandatory cross-team changes says Shared services management. Left open for the steward. The specification follows the decision, and its header notes the conflict |
+| Legal 3, 10, 12, 18, 20 | These decisions change no file Legal owns. They are listed under Other domains' files |
+| All | No shell was available, so `validate_catalog.py` and `validate_tools.py` were not run. Codes, preconditions, guarantees, sources and links were checked by reading the scripts' rules and the files. New codes are written as "Code needed" so that no undefined code is cited |
