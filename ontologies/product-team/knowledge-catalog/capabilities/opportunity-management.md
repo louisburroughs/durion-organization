@@ -52,6 +52,7 @@ Settled by a recorded rule:
 - The deal stays the team's: asking Business Support for a draft hands over the deal facts, not the decision ([cross-domain contract](../../../business-support/knowledge-catalog/contracts/contract-support-to-sales-customer-contracts-contract-drafts-for-deals.md), Permitted interactions).
 - A prospect for whom Compliance returns a blocked trade-screening result: the result binds and the opportunity is closed. A pending match does not stop the opportunity moving to negotiation ([Customer screening referral](customer-screening-referral.md); steward survey, Go-to-Market 2).
 - A customer whose subscription cannot be activated after signature is still won: the order stays taken and not active, and Customer success & accounts is told (steward survey, Go-to-Market 3).
+- An expansion opportunity ends on signature and subscription change, or on failure; pursuing one that commits capacity needs the team's consensus (Go-to-Market 15).
 
 Not settled; each is an open question:
 

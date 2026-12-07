@@ -53,7 +53,7 @@ Promises the corporation that a tax return prepared by the outside tax firm is f
 
 1. A tax return has fallen due (trigger of `mgmt:journey/tax-and-statutory-filing-cycle`; scenario "A tax return is filed once the Financial controller has approved it"). Open: what is due is not recorded.
 2. The period the return covers is closed, and its financial records come from the books ([Period close](../capabilities/period-close.md); journey description "from the closed books"; context map, "Filings come from the books"; scenarios "No return is prepared from books that are not closed" and "The figures in a return come from the books").
-3. For instructing the outside tax firm: that one is used, and how it is engaged, is recorded. Open: neither is (entry, open question 2).
+3. For instructing the outside tax firm: how it is engaged is recorded. That one outside tax firm prepares the returns, from the records Durion supplies, is settled (Finance & Investor Relations 11); how it is engaged is not recorded (entry, open question 2).
 4. For filing: the outside tax firm has handed back a prepared return and the Financial controller has approved it (scenarios "A tax return is filed once the Financial controller has approved it", "A prepared return is not filed until it is approved").
 5. For filing a return that must be signed: a signatory for the corporation is on Governance's list ([Signing authority is kept in Governance](../policies/signing-authority-kept-in-governance.md)). Open: who signs (entry, open question 3).
 6. For filing: where the disclosure policy reaches the return, it has passed the disclosure gate ([disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md), point 2). Open: whether it reaches a tax return.
