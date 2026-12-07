@@ -17,17 +17,21 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
 ---
 
 # Bonus structure design: capability contract
 
-Promises a Product Team that its bonus structure is its own, set by consensus within corporate rules, and that the bonus allocations it agrees under that structure are sent to Payroll & benefits to be paid and to nobody else. Written for `pt:journey/bonus-structure-and-payout`. The capability sits in **Profit participation allocation** (`pt:subdomain/profit-participation-allocation`). It is a draft of a candidate capability; all roles named are candidates. The grouping of inputs and outputs is *Proposed*.
+Promises a Product Team that its standing bonus structure is its own, set by consensus within corporate rules, and that the bonus allocations that follow from it by rule are kept in Profit participation allocation's own record and sent to Payroll & benefits to be paid and to nobody else (steward survey, Finance 1 to 4). Written for `pt:journey/bonus-structure-and-payout`. The capability sits in **Profit participation allocation** (`pt:subdomain/profit-participation-allocation`). It is a draft of a candidate capability; all roles named are candidates. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The corporate rules for a bonus structure | What a bonus structure must stay within. Content and source subdomain are Open (question 1) | Management Team: Governance per the graph; Role and pay frameworks (Talent acquisition) per the journey's stage 1 | no | always |
+| The corporate rules for a bonus structure | What a bonus structure must stay within. Set in Governance (Finance 3); content Open (question 1) | Management Team, Governance. No context-map row carries it yet | no | always |
 | The team's membership | Who is a member of the team, and membership changes affecting who the structure covers | Membership & hiring; Membership coordinator | yes; held in the team's own records, in Membership & hiring | always |
 | The allocation of responsibilities | Which member holds which responsibility. How it enters a structure is Open (question 5) | Responsibilities & TMLUs (`pt:capability/responsibility-allocation`); TMLU steward | yes; held in the team's own records, in Responsibilities & TMLUs | Open |
 | The bonus portion of the profit share | The part of the team's profit participation the team has agreed to allocate to bonuses | Profit participation allocation (`pt:capability/profit-share-allocation`) | no | when allocations are calculated |

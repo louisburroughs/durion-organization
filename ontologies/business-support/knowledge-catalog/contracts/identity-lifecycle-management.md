@@ -116,9 +116,9 @@ Not reported, because the sources do not show it: an edge from New-hire intake (
 
 ## Open questions
 
-1. Whether an identity is something other than the accounts created in Workplace technology & support (entry, open question 1). Guarantees 1 and 6 assume it is; if it is not, creation does not sit here.
-2. What starts retirement and by what hand-over: no context-map row carries a leaver signal to Identity & access management (entry, open question 2). Precondition 2 cannot be checked until it is decided.
-3. Whether retirement waits for access revocation (entry, open question 3). The `precedes` edge states the journey's order only.
+1. Decided (Data Management & Security 2): an identity is something other than an account. Still open: the agreement of `mgmt-shared-operations`, and the context-map row's wording, which has the accounts arrive with the joiner signal.
+2. Decided (Data Management & Security 8) that Joiner and leaver setup triggers revocation for a leaver and that retirement requires it; no context-map row yet carries the leaver signal (entry, open question 2).
+3. Decided (Data Management & Security 8): retirement waits for access revocation (guarantee 10).
 4. What is kept of a retired identity and for how long (entry, open question 4).
 5. The cross-domain contract for the joiner signal and the accounts created is for the Management side to write (`mgmt-shared-operations`); which facts the signal carries is not decided.
 6. Who is told that an identity was created or retired (entry, open question 8).

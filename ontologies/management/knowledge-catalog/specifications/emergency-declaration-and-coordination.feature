@@ -49,3 +49,46 @@ Feature: Emergency declaration and coordination
     When a person makes a binding decision in coordinating the response
     Then the binding decision is recorded with the declared emergency
     And the teams it binds are told of it
+
+  Scenario: A binding decision is taken by the CEO or the CTO, by the emergency's domain
+    Given an emergency is declared and recorded in Enterprise risk
+    When a binding decision is needed in coordinating the response
+    Then the CEO takes it if the emergency is in the CEO's domain, and the CTO takes it if the emergency is in the CTO's domain
+    And the binding decision is recorded with the declared emergency for its duration only
+
+  Scenario: The other founder role acts when the one whose domain it is is unavailable
+    Given an emergency is declared and recorded in Enterprise risk
+    And a binding decision is needed in the domain of the CEO or the CTO
+    When the one whose domain it is is unavailable
+    Then the other takes the binding decision
+    And the record shows who took it
+
+  Scenario: A binding decision cannot require the Technical Team to run anything in production
+    Given an emergency is declared and recorded in Enterprise risk
+    When a binding decision would require the Technical Team to run something in production
+    Then the decision is not recorded as binding on the Technical Team
+
+  Scenario: The emergency is closed in Enterprise risk and its binding decisions are reviewed afterwards
+    Given an emergency is declared and recorded in Enterprise risk
+    When Enterprise risk closes the emergency
+    Then the closure is recorded with the declared emergency
+    And the binding decisions taken during it stop binding
+    And the teams are told that the emergency is closed and the matter is back with them
+    And the binding decisions are marked for review afterwards
+
+  Scenario: A member holding the incident role refers without waiting for the team's consensus
+    Given a situation crosses teams or cannot wait for consensus
+    When a member of the owning team who holds the incident role refers it through the team's Consensus decisions & escalation subdomain
+    Then the referral is received without the team's consensus
+    And a case is opened in Enterprise risk
+
+  Scenario: A security referral does not wait for the Privacy officer's notification assessment
+    Given Security operations & incident response is handling a security case that crosses teams or cannot wait for consensus
+    When it refers the case to Enterprise risk
+    Then the referral is received before any notification assessment by the Privacy officer is made
+
+  Scenario: A second referral of the same situation joins the case the first one opened
+    Given a referral has opened a case in Enterprise risk
+    When the owning team or Security operations & incident response refers the same situation
+    Then the second referral joins the open case
+    And no second case is opened

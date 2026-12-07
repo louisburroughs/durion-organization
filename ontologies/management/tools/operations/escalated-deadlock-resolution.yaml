@@ -87,7 +87,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: false
-    note: "Escalated deadlock resolution asks Business Support for the steps already taken (Strategy & Governance 7). The graph's secondary mode lets AI summarize the steps; under the primary mode no agent calls this."
+    open_note: ""
 
   - id: "mgmt:operation/escalated-deadlock-resolution/record-resolution"
     purpose: "Record the resolution a person holding an accountable role has given on an escalated decision."

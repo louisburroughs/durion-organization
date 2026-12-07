@@ -129,7 +129,7 @@ operations:
     open_note: "Contract open question 3: content, timing and channel of a customer notice are not defined; the notice reaches the customer through the account relationship and no row inside the team carries it."
 
   - id: "pt:operation/product-retirement-execution/record-retirement-step"
-    purpose: "Record that a part of the retirement has been done: data returned or deleted, a contract ended, subscriptions ended, vendor arrangements ended, or the product switched off."
+    purpose: "Record that a part of the retirement has been done (data returned or deleted, a contract ended, subscriptions ended, vendor arrangements ended, the harvest handed over), and order the switch-off that Production infrastructure operation carries out."
     kind: command
     when_to_use: >-
       Use it when a step of the retirement has been done where it sits, so that others can rely on it.
@@ -148,13 +148,26 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: conditional
-        note: "For a step that returns or deletes customer data."
+        note: "Approved rules, for a step that returns or deletes customer data only; no other step waits for them (Product Evolution 12)."
+      - fact: "The prepared notices and terminations"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: conditional
+        note: "Prepared, approved and signed, for a step that ends a contract only (Product Evolution 12)."
+      - fact: "That the harvest is done"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: conditional
+        note: "Before the switch-off is ordered or record disposal asked for (Product Evolution 10)."
     outputs:
+      - fact: "The order to switch off, given once the harvest is done (Product Evolution 13)"
+        to: "pt:subdomain/devops"
+        personal_data: false
       - fact: "That the product is switched off"
         to: "pt:subdomain/product-succession-continuity"
         personal_data: false
-    preconditions: [1, 3]
-    guarantees: [1, 3, 5]
+    preconditions: [1, 2, 3, 5]
+    guarantees: [1, 3, 5, 7, 8, 9]
     errors:
       - "pt.not-ready.product-retirement-not-decided"
       - "pt.not-ready.retirement-data-rules-not-available"
@@ -173,7 +186,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 4 and 7: which steps are done here; what is returned, kept or deleted and with what evidence; a decision changed after execution has begun."
+    open_note: "Contract open questions 2, 4 and 7: which steps other than the switch-off order are done here (Legal 12, Business Support); what is returned, kept or deleted and with what evidence; a decision changed after execution has begun. Settled here: a contract waits for its signed notice and data for approved rules, nothing else waits (Product Evolution 12); the switch-off is ordered after the harvest (Product Evolution 10 and 13)."
 
   - id: "pt:operation/product-retirement-execution/record-retirement-complete"
     purpose: "Record that the retirement is complete, on the Retirement coordinator's confirmation."

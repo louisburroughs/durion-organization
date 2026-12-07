@@ -156,7 +156,7 @@ operations:
         to: "tech:subdomain/packaging-dissemination"
         personal_data: false
     preconditions: []
-    guarantees: [1, 2, 3, 5, 6]
+    guarantees: [1, 2, 3, 5, 6, 7]
     errors:
       - "bss.not-ready.catalog-change-not-approved"
       - "bss.not-found.service-not-listed"
@@ -182,3 +182,4 @@ open_questions:
   - "No operation declines a catalog change: what happens when one is declined is not recorded beyond the draft not standing (contract open question 5)."
   - "No operation publishes or versions the people-practice materials: the journey map records that no capability covers it (contract open question 3)."
   - "Other journeys use this capability for new and retired services, service levels, the delegated limits and the Technical Team's offerings; those uses are outside this design."
+  - "Steward survey, Service Management 6: a change or withdrawal the Management Team's agreement owner does not accept leaves the listing as last published (contract guarantee 7, shown by read-service-catalog). No operation withdraws a listing; the change journey's operations are not written and no error code names the refusal yet."

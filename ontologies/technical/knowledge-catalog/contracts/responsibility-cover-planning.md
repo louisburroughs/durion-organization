@@ -16,6 +16,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
 ---
 
 # Responsibility cover planning: capability contract

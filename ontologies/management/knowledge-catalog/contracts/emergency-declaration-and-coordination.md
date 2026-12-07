@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
 ---
 
 # Emergency declaration and coordination: capability contract
@@ -29,8 +31,9 @@ Promises the teams, Brand & corporate communications and Insurance programme man
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The emergency referral | That an incident crosses teams or cannot wait for consensus, and what is known of it | Product Teams (Consensus decisions & escalation), Business Support (Security operations & incident response), Technical Team (Consensus decisions & escalation), per the context-map rows; a Management domain (journey trigger; no agreed message, open question 6) | Open: may concern people affected or involved; held by the referring team (open question 8) | always, for a declaration |
-| The decision to declare, or not to declare | That a person has decided the incident is, or is not, a declared emergency | Open: who may declare (open question 1) | no | before a declaration |
-| A binding decision | What a person decides in coordinating the response, and which teams it binds | Open: who decides (open question 1); its scope is open (open question 4) | Open | during the emergency |
+| The decision to declare, or not to declare | That a person has decided the incident is, or is not, a declared emergency | Enterprise risk (decided 7 December 2026; which role is a role question, open question 1) | no | before a declaration |
+| A binding decision | What is decided in coordinating the response, and which teams it binds | The CEO or the CTO, by the emergency's domain; the other if one is unavailable (decided 7 December 2026); a matter touching both domains is open (open question 1); its scope beyond its duration is open (open question 4) | Open | during the emergency |
+| A further referral of the same situation | That the owning team or Security operations & incident response refers a situation already open as a case | As the emergency referral | Open (as the referral) | when a second source refers |
 | The corporate continuity plan | The plan as last approved | Enterprise risk (`mgmt:capability/corporate-continuity-planning`; same subdomain) | no | when the response uses it |
 | A loss or incident the emergency brought | That a loss or incident has occurred that may be covered by insurance | Continuity and emergency coordinator, from the coordination of the response | no: the loss, not the person | for the notice of a loss |
 
@@ -42,7 +45,7 @@ Promises the teams, Brand & corporate communications and Insurance programme man
 | The record that a referral was not declared | That the incident stays with the team below the level of a declared emergency | The referring team | no |
 | The record of binding decisions | Each binding decision and the teams it binds | Held in Enterprise risk; made known to the teams it binds | Open (as the input) |
 | Notice of a loss from the emergency | That a loss or incident that may be insured has occurred in a declared emergency | Enterprise risk officer, for Insurance programme management (same subdomain) | no |
-| The closure of the emergency | Open: how it is closed is not defined (open question 3) | Open | no |
+| The closure of the emergency | That Enterprise risk has closed the emergency, that its binding decisions stop binding and are marked for review afterwards | Held in Enterprise risk; made known to the teams (the referral rows); where the review sits is open (open question 3) | no |
 
 ## Preconditions
 

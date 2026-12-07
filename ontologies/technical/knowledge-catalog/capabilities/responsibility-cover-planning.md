@@ -116,7 +116,7 @@ Which member holds which responsibility, and which member agrees to cover, are f
 3. *Closed (Team Management 4, 7 December 2026):* the covering member's agreement is the approval; no role holder approves as well. Where the decision's wording leaves it unclear whether a cover arrangement is recorded in Responsibilities & TMLUs or in Project management, this entry keeps the team's own record in Responsibilities & TMLUs, as before.
 4. **What counts as a long absence**: no source gives a length.
 5. **How notice of a leave reaches the team** without personal or medical detail (journey gap).
-6. **What happens when the member asked does not agree** and nobody else can cover: whether that is by itself a cover gap that needs a new member is not recorded.
+6. **What happens when the member asked does not agree** and nobody else can cover: the disagreement goes to the team (Team Management 4); whether an unsettled refusal is by itself a cover gap that needs a new member is not recorded.
 7. **What makes a cover gap one that "needs a new member"**, rather than one closed by reallocating: no measure. The slot has the same open question for a membership need (common entry, open question 1).
 8. **The journey's stage 1 does not list the TMLU steward** among its roles, though the stage uses this capability, which that role is accountable for.
 9. **Whether the key-person and long-absence decisions become catalog policies**, and in which team's catalog (they are recorded for every team).

@@ -85,7 +85,7 @@ It promises nothing about how the customer's data is handled on its way to migra
 
 ## Error behaviour
 
-`pt.not-ready.migration-result-not-approved`, `pt.undecided.handover-to-onboarding-not-agreed`, `pt.undecided.failed-migration-or-unaccepted-setup`, `pt.undecided.migrated-customer-data-handling-rules`, `pt.undecided.customer-access-on-environment-setup` and `pt.not-permitted.production-access-granted-in-identity-access-management` exist; the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows.
+`pt.not-ready.migration-result-not-approved`, `pt.undecided.handover-to-onboarding-not-agreed`, `pt.undecided.migrated-customer-data-handling-rules`, `pt.undecided.customer-access-on-environment-setup` and `pt.not-permitted.production-access-granted-in-identity-access-management` exist; the other codes are new with this contract and are proposed in the notes. The codes marked "proposed; not yet in errors.md" carry the steward survey decisions (Customer Experience 1 and 2) and replace `pt.undecided.customer-acceptance-criteria`, `pt.undecided.customer-onboarding-end-not-defined` and `pt.undecided.expansion-setup-need-not-defined`, and the unaccepted-setup half of `pt.undecided.failed-migration-or-unaccepted-setup`, in this contract. No scenario covers the `undecided` rows.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -120,7 +120,7 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/subscription-order-handling` | precedes | `pt:capability/customer-onboarding` | Stage 4 before stage 5. Not `requires`: precondition 1 also holds for a new account, and how the changed subscription reaches this subdomain is open |
-| `pt:capability/customer-onboarding` | parallel_with | `pt:capability/customer-training-delivery` | Both at stage 5 with no order stated in this journey. In `pt:journey/customer-onboarding` training (stage 7) follows acceptance (stage 6) (entry, open question 6) |
+| `pt:capability/customer-onboarding` | precedes | `pt:capability/customer-training-delivery` | Training follows acceptance in an expansion as for a new customer (steward survey, Customer Experience 2); replaces the earlier `parallel_with` report. Not `requires`: training also starts from other journeys |
 
 ## Links
 
@@ -132,12 +132,12 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 
 ## Open questions
 
-1. What customer acceptance requires, and what follows when the customer does not accept.
-2. Whether every expansion calls for additional setup, and who decides that one does.
-3. When onboarding ends and passes to Customer success & accounts.
+1. Settled (steward survey, Customer Experience 1): acceptance is a sign-off against criteria agreed when setup starts; non-acceptance returns setup with a defect list; a second refusal goes to Customer success & accounts.
+2. Settled (Customer Experience 2): only an expansion that needs new configuration, migration or integration; Customer success & accounts asks and Customer onboarding & education confirms the scope.
+3. Settled (Customer Experience 1): at acceptance plus first training.
 4. How the agreed terms reach Customer onboarding & education; no context-map row from Sales & customer contracts or Pricing & subscriptions.
 5. Which rules govern the customer's data on its way to migration. No law is stated; US federal and state law (states not listed) and Canadian federal and provincial law would bear on it and no source is in the RAG.
-6. The order of setup and training: parallel in `pt:journey/account-expansion`, sequential in `pt:journey/customer-onboarding`.
+6. Settled (Customer Experience 2): training follows acceptance in both journeys; the graph's stage 5 of `pt:journey/account-expansion` still holds both.
 7. What Product engineering hands back, and whether an integration is approved first.
 8. Who grants the customer's users access to the environment.
 9. No context-map row from Customer onboarding & education to Customers.

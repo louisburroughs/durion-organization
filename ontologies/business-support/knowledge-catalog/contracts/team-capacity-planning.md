@@ -21,7 +21,7 @@ sources:
 
 # Team capacity planning: capability contract
 
-Promises the Business Support Team a balance, agreed by its consensus, of its available capacity against expected demand for its services, in which a shortfall is shown and made known as a possible staffing need; and promises its members that no balance changes their workload before it is approved and that a shortfall alone opens no vacancy. It sits in **Project management** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
+Promises the Business Support Team a balance, agreed by its consensus, of its available capacity against expected demand for its services, in which a shortfall is shown and made known as a possible staffing need; and promises its members that no balance changes their workload before the team has agreed it and that a shortfall alone opens no vacancy and engages no outside help. It sits in **Project management** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -29,13 +29,13 @@ Promises the Business Support Team a balance, agreed by its consensus, of its av
 | --- | --- | --- | --- | --- |
 | The view of expected demand | Expected demand for the team's services, drawn from usage. Never a basis for charging a team (domain map) | Service usage & demand reporting, Service Management (Demand and capacity planning). Open: no context-map row carries it to Project management | no | always |
 | The team's available capacity | What the team can carry. Open: what it is measured from (entry, open question 1) | Project management; members' commitments are held in Responsibilities & TMLUs, the team's own records | yes, where it rests on a member's commitments; no TMLU content is handed over | always |
-| The approval of the balance | That the drafted capacity balance is approved. Open: whether one role's or the team's (entry, open question 3) | Business Support work coordinator (candidate) | no | always, before the balance stands |
+| The team's agreement of the balance | That the team has agreed the drafted capacity balance by consensus (steward survey, Team Management 4) | Consensus decisions & escalation (Consensus decision-making); the Business Support work coordinator (candidate) confirms that the record matches what the team agreed | no | always, before the balance stands |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved capacity balance | Whether available capacity covers expected demand, and where it falls short | Project management (the team's work planning) | no |
+| The agreed capacity balance | Whether available capacity covers expected demand, and where it falls short | Project management (the team's work planning) | no |
 | The capacity shortfall, as a possible staffing need | That demand exceeds capacity, and for which services | Membership & hiring (Staffing needs identification); Business Support membership coordinator | no |
 
 ## Preconditions
@@ -45,10 +45,11 @@ Promises the Business Support Team a balance, agreed by its consensus, of its av
 
 ## Guarantees
 
-1. Where expected demand is more than available capacity, the approved balance shows the shortfall, and the shortfall is made known to the Business Support membership coordinator as a possible staffing need ("A capacity shortfall is shown and made known as a possible staffing need").
+1. Where expected demand is more than available capacity, the agreed balance shows the shortfall, and the shortfall is made known to the Business Support membership coordinator as a possible staffing need ("A capacity shortfall is shown and made known as a possible staffing need").
 2. Where available capacity covers expected demand, the balance shows no shortfall and no possible staffing need is made known from it ("Capacity that covers demand raises no staffing need").
-3. A balance that is not approved does not stand and changes no member's workload ("A capacity balance that is not approved changes nobody's workload").
+3. A balance the team has not agreed by consensus does not stand and changes no member's workload; the work coordinator drafts it and confirms the record's wording but never makes it stand alone ("A capacity balance the team has not agreed changes nobody's workload"; "The work coordinator drafts the balance and confirms the record, but does not approve it alone"; steward survey, Team Management 4).
 4. A shortfall never opens a vacancy by itself: what to do about it remains the team's own decision by consensus ("A capacity shortfall does not itself open a vacancy").
+5. A shortfall is met only by the team's consensus choice between a staffing need passed to Membership & hiring and outside help within its limits, taken after its own budget check in both cases ("The team chooses between a staffing need and outside help after its own budget check"; steward survey, Team Management 9).
 
 ## Error behaviour
 

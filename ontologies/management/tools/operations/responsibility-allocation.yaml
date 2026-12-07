@@ -38,12 +38,17 @@ operations:
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "From the departure handover, a confirmed coverage finding or onboarding."
+        note: "From the departure handover, a confirmed coverage finding, onboarding, or a gap or unmatched work that came back for allocation."
       - fact: "Which member holds which responsibility now"
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
         note: ""
+      - fact: "That a member's responsibilities need cover for a time, with no complaint content"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: conditional
+        note: "When a complaint about a member is being investigated (steward survey decision, Team Management 11). No context-map row carries it yet."
     outputs:
       - fact: "A balanced allocation proposed with AI help"
         to: "mgmt:role/management-responsibilities-steward"
@@ -56,7 +61,6 @@ operations:
       - "mgmt.not-permitted.leave-need-or-plan-outside-allocation"
       - "mgmt.undecided.allocation-touching-named-authority"
       - "mgmt.undecided.handing-back-after-long-absence"
-      - "mgmt.undecided.responsibilities-during-open-complaint"
     permission: "mgmt:permission/responsibility-allocation/propose-allocation"
     callers:
       roles:
@@ -64,7 +68,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3, 5 and 6: named authority, the return from a long absence and an open complaint."
+    open_note: "Contract open questions 3 and 5: named authority and the return from a long absence. During an open complaint the input is only that the member's responsibilities need cover for a time (steward survey decision, Team Management 11); no context-map row carries it yet."
 
   - id: "mgmt:operation/responsibility-allocation/record-allocation"
     purpose: "Record that a member holds a responsibility, once the member has accepted it and the team has reached consensus."

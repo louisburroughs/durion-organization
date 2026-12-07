@@ -235,6 +235,6 @@ operations:
 
 open_questions:
   - "No event is emitted: the MCP generators cross-domain contract does not list a warning among what it exposes, and no row carries a fault report back or a referral to Business Support."
-  - "No operation releases the corrected generator: MCP tool catalog generation does, at stage 5 (contract open question 6)."
+  - "No operation releases the corrected generator: MCP tool catalog generation does, at stage 5, after the warning (AI & Agent Engineering 2 and 8)."
   - "No operation regenerates a catalog: each adopting team does, in its own pipeline."
   - "No review of the personal-data flags by Data Management & Security has been done."

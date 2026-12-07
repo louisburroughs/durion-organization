@@ -58,6 +58,10 @@ Promises a team that asks for it a comparison, on a like-for-like basis, of the 
 3. It chooses no vendor, accepts and refuses no quote, places no order, pays nothing and charges the team nothing for the comparison. Same scenario; domain map, scope decisions "Procurement" and "Funding".
 4. Where the team chooses on a ground the comparison does not show, the vendor is the one the team chose. Scenario: "The team sets the comparison aside and its own choice stands".
 5. Only the quotes the team provided are compared; no request for a quote is sent to a vendor. Scenario: "Only the quotes the team obtained are compared".
+6. The quotes are compared against the team's purchase requirements and on the same short fixed set of elements, and the comparison is issued whether or not a quote-comparison template is published. Scenarios: "The comparison is built on the team's purchase requirements and a short fixed set of elements"; "A comparison is issued although no quote-comparison template is published". Procurement Advisory 1.
+7. A quote that cannot be put on the same basis as the others, or leaves out what the others state, is shown as it is with its gaps flagged, and the team is advised to query the vendor; it is not left out and no figure is assumed for it. Scenario: "A quote that does not fit is shown as it is, with its gaps flagged". Procurement Advisory 1.
+8. The comparison does not show the quotes against the team's budget or the outside-buying limits; that guidance is its own stage after the comparison (Budget and limit guidance). Scenario: "The comparison does not weigh the quotes against the budget or the limits". Procurement Advisory 2.
+9. A comparison found wrong after it was handed over is corrected and the team is notified, even after the team has ordered; the team's choice and order stay its own. Scenario: "A comparison found wrong is corrected and the team is told, even after it has ordered". Procurement Advisory 3.
 
 ## Error behaviour
 
@@ -68,14 +72,13 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The team has provided no quotes (precondition 2) | `bss.not-ready.quotes-not-provided` | Nothing is compared; nothing is decided for the team | Provides its quotes, then asks again |
 | The capability is asked to choose the vendor or the quote, or to approve or refuse the team's choice | `bss.declined.vendor-choice-stays-with-team` (existing) | No vendor is chosen, approved or refused (guarantees 2 and 3) | The team chooses its own vendor, within its limits |
 | The capability is asked to obtain a quote from a vendor, or to place the order | `bss.declined.vendor-request-stays-with-team` (existing) | No request is sent and no order placed (guarantees 3 and 5) | The team sends its own request and buys within its limits |
-| No quote-comparison template is published to lay the comparison out to | `bss.not-found.no-quote-comparison-template-published` | No basis of comparison is presented as Durion's standing template | Raises the need with the Sourcing advisor (Open question 1) |
-| A quote cannot be put on the same basis as the others, or leaves out what the others state | `bss.undecided.quote-not-comparable` | The quote is not altered and no figure is assumed for it | Open: Open question 2; the team may ask the vendor itself |
-| It must be known whether the comparison shows the quotes against the team's budget or the outside-buying limits | `bss.undecided.quote-comparison-against-budget-and-limits` | No budget or limit is assumed, set or waived | Open: Open question 4; the team may ask for budget and limit guidance |
+| The team has stated no purchase requirements (precondition 3) | `bss.not-ready.purchase-requirements-not-stated` (new; listed for errors.md) | Nothing is compared; nothing is decided for the team | Settles its requirements, itself or with Purchase requirements definition, then asks again |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 5 |
 | It must be known whether a quote may be shared beyond the team, or holds personal data | `bss.undecided.quote-content-handling` | Nothing in a quote is passed beyond the comparison for the team that provided it | Open: Open question 6 |
 | The compared quotes are to pass to Vendor management advice | `bss.undecided.vendors-under-consideration-handover` (existing) | Nothing is passed on by an unrecorded rule | The team provides the comparison when it asks for selection guidance; the open question stays raised (Open question 7) |
-| The sampling afterwards finds a comparison already handed over to be wrong | `bss.undecided.quote-comparison-found-wrong-at-review` | Open; the team's choice stays its own | Open: Open question 8 |
 | A comparison is looked for and none has been given | `bss.not-found.no-quote-comparison-given` | Nothing is returned as a comparison | Asks for the comparison |
+
+No longer errors (decisions-steward-survey.md, Procurement Advisory 1 to 3): no published template (the comparison is issued; guarantee 6), a quote that does not fit (shown with gaps flagged; guarantee 7), budget and limits (not in the comparison; guarantee 8), and a comparison found wrong (corrected and the team notified; guarantee 9). The codes `bss.not-found.no-quote-comparison-template-published`, `bss.undecided.quote-not-comparable`, `bss.undecided.quote-comparison-against-budget-and-limits` and `bss.undecided.quote-comparison-found-wrong-at-review` are no longer used here.
 
 ## Rules enforced
 

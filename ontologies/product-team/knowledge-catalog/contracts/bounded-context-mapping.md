@@ -18,6 +18,7 @@ sources:
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/02-lifecycle.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
 ---
 
 # Bounded context mapping: capability contract
@@ -32,7 +33,7 @@ Promises the team, Catalog stewardship & change control and Contract definition 
 | Ontology methods and coaching | The Technical Team's method for context mapping | Ontology engineering methods, Technical Team (context map, "ontology methods, coaching") | no | Open: "adopted by demonstrated value"; no source makes it a condition |
 | Feasibility of context boundaries in the code | Where boundaries can fall in the product as built | Product engineer (`pt:role/product-engineer`), Product engineering | no | when the product exists (graph, contributing role) |
 | Integration patterns reflected in contracts | The patterns the cross-domain contracts already realize | Contract and tool curator (`pt:role/contract-and-tool-curator`), Contracts & MCP tool catalog | no | when contracts exist (graph, contributing role) |
-| The team's agreement | That the team has agreed the context map by consensus | Consensus decisions & escalation (Consensus decision-making). Open: no context-map row runs this way | no | always, for the map to be part of the agreed model (open question 1) |
+| The team's agreement | That the team has agreed the context map by consensus | Consensus decisions & escalation (Consensus decision-making). Open: no context-map row runs this way | no | always, for the map to be part of the agreed model (decided: the context map needs team consensus, Product Ontology 1) |
 
 ## Outputs
 
@@ -47,7 +48,7 @@ No input or output is personal data.
 ## Preconditions
 
 1. A model of the product's domain exists, draft or agreed (`pt:capability/strategic-domain-modeling`; guide 2, steps 1 and 2; stage 7 before stage 8 of `pt:journey/existing-product-ontology-build`). Specification, "A context map the team agrees becomes part of the agreed model", first Given.
-2. For the map to be part of the agreed model: the team has agreed it by consensus (`pt:capability/consensus-decision-making`; `pt:catalog/invariant/consensus-not-voting`, point 1; stage 15 of the same journey). Specification, same scenario. Open: what that agreement requires (open question 1).
+2. For the map to be part of the agreed model: the team has agreed it by consensus (`pt:capability/consensus-decision-making`; `pt:catalog/invariant/consensus-not-voting`, point 1; stage 15 of the same journey). Specification, same scenario. Decided 7 December 2026: the context map needs the team's consensus; a role's confirmation alone is not enough (steward survey, Product Ontology 1).
 3. For a link that departs from a context-mapping design rule to be put to the team: its reason is recorded (guidelines README, "How to read the rules"). Specification, "A link that departs from a design rule stands only with its reason recorded".
 
 ## Guarantees
@@ -72,7 +73,6 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | A vote or tie-breaker is offered as the team's agreement | `pt.declined.vote-or-tie-breaker` | No map is agreed by it (guarantee 4) | Returns to seeking consensus |
 | The capability is asked to record the map in the catalog or treat it as approved meaning | `pt.not-permitted.catalog-record-outside-change-control` | Nothing in the catalog is changed (guarantee 5) | Takes the agreed map to Catalog stewardship & change control |
 | The capability is asked to write the cross-domain contract for a link | `pt.not-permitted.context-map-writes-no-contract` (*new*) | No contract is written (guarantee 5) | Takes the link to Contract definition |
-| The caller asks what agreement the map needs, or who gives it | `pt.undecided.context-map-agreement` (*new*) | The map stays as it is; nothing is settled here | Stops and raises the open question (entry, open question 1) |
 
 ## Rules enforced
 

@@ -110,11 +110,11 @@ Commitment matching (`mgmt:capability/commitment-matching`, stage 5) `requires` 
 
 ## Open questions
 
-1. Whether this capability or the departure handover decides who takes a departing member's responsibility (entry, open question 1).
+1. *Settled (steward survey decision, Team Management 5):* this capability decides; guarantee 6.
 2. Whether a responsibility is a subdomain, a role or something finer (entry, open question 2).
 3. An allocation that touches the CEO's or the CTO's named authority (entry, open question 3).
-4. What follows when no member accepts a responsibility, and where a responsibility no member takes on goes (entry, open question 4).
+4. *Settled (steward survey decisions, Team Management 5 and 6):* guarantee 7.
 5. Handing responsibilities back after a long absence (entry, open question 5).
-6. Responsibilities during an open complaint (entry, open question 6).
-7. Whether the team's consensus on an allocation is also recorded in Team decision recording (entry, open question 8).
+6. *Settled (steward survey decision, Team Management 11):* guarantee 8. No context-map row carries the notice from Employment & separation, so no cross-domain contract was written.
+7. *Settled (steward survey decision, Team Management 1):* the consensus outcome is the decision record; there is no second record in Team decision recording.
 8. Guarantee 5 has no scenario.
