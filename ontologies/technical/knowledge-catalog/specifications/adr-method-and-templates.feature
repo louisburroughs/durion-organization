@@ -6,8 +6,10 @@
 #          ontologies/technical/domain-models/domain-map.md (Architecture decision practice (ADRs); scope decision "Architecture & platform services"),
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2),
 #          ontologies/technical/domain-models/journey-map.md (Releasing specification and contract methods, stage 3),
-#          guidelines/product-ontology/03-knowledge-authority.md (Decision records: ADRs Established)
-# Not covered, because undecided: where ADR practice sits (overlap with Specification & contract methods);
+#          guidelines/product-ontology/03-knowledge-authority.md (Decision records: ADRs Established),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
+# Not covered, because undecided: what the agreed link with DDR practice carries;
 # how the method reaches Product Teams; how teams learn of a changed method. See Open questions in
 # capabilities/adr-method-and-templates.md.
 Feature: ADR method and templates
@@ -36,3 +38,15 @@ Feature: ADR method and templates
     When the team decides it
     Then the Technical Team has recorded, approved or rejected none of the team's decisions
     And nothing the method adds binds the team unless a standard approved in Standards says so
+
+  Scenario: A team's architecture decision links to its consensus record
+    Given the Reference architect has adopted the ADR method and templates
+    And a Product Team has reached consensus on an architecture choice that changes cost, vendors or the whole product
+    When the team records the architecture decision with the method
+    Then the record is linked to the team's consensus record as the business decision it implements
+
+  Scenario: ADR practice sits here and DDR practice in Specification & contract methods
+    Given a revision of the ADR templates touches how decisions are recorded alongside specifications
+    When the revision is drafted
+    Then it is drafted in Architecture decision practice (ADRs)
+    And it is aligned with DDR practice in Specification & contract methods over the agreed link

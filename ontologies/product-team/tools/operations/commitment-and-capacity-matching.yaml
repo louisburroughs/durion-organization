@@ -147,7 +147,7 @@ operations:
         to: "pt:subdomain/project-management"
         personal_data: true
     preconditions: [3]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 8]
     errors:
       - "pt.not-ready.commitment-match-not-proposed"
       - "pt.not-ready.commitment-match-not-accepted-by-member"

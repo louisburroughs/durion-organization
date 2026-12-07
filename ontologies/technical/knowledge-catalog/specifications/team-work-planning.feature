@@ -8,7 +8,8 @@
 #          Staffing needs planning), ontologies/technical/domain-models/journey-map.md
 #          (membership-adjustment-after-transfer stages 3 and 5; team-work-planning-cycle;
 #          mandatory-change-work-planning),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 5, 6 and 14)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 5, 6 and 14;
+#          Experimentation & Innovation 12)
 # rules: none in the Technical Team's catalog; consensus follows mgmt:catalog/capability/common-consensus-decision-making
 # Not specified because undecided: whether a replanning within the cycle needs the team's consensus; where
 # mentor capacity is replanned; what a planning period is.

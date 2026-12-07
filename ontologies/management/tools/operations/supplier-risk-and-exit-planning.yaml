@@ -106,8 +106,12 @@ operations:
       - fact: "The need for replacement vendors to be evaluated"
         to: "open"
         personal_data: false
+      - fact: "Supplier-risk findings for the watch"
+        to: "tech:capability/recommended-component-watch"
+        personal_data: false
+        note: "Architecture & Standards 13; no context-map row carries it yet."
     preconditions: [1, 2, 3]
-    guarantees: [3, 4, 5, 6]
+    guarantees: [3, 4, 5, 6, 9, 10]
     errors:
       - "mgmt.not-ready.supplier-risk-assessment-not-accepted"
       - "mgmt.not-permitted.product-team-own-vendor"

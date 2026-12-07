@@ -8,12 +8,15 @@
 #          ontologies/business-support/domain-models/journey-map.md (Responding to a capacity shortfall;
 #          Engagement of outside counsel for specialist advice),
 #          ontologies/business-support/knowledge-graph/graph.yaml,
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2)
 # rules: none linked as enforced; bss:catalog/policy/legal-advice-from-third-party-expert-service is related
 #        (whether an external law firm is that service is open).
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: who buys outside legal services and from which budget; a fee above the
-# outside-buying limit; a firm that cannot deliver; a brief that identifies a person. See Open questions in
+# Not covered, because undecided: who buys outside legal services and from which budget outside a capacity
+# shortfall; a fee above the outside-buying limit; a firm that cannot deliver outside a capacity shortfall;
+# a brief that identifies a person. See Open questions in
 # capabilities/outside-counsel-engagement.md.
 Feature: Outside counsel engagement
   Specialist advice is obtained from external law firms and translated into Durion's own terms.

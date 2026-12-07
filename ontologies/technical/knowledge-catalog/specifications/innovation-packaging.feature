@@ -8,11 +8,13 @@
 #          ontologies/technical/domain-models/journey-map.md (Turning agent methods into reusable tooling, stage 5),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; role relations),
 #          tech:catalog/contract/cross-context-validation (guarantees 1, 2 and 4),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7;
+#          AI & Agent Engineering 11; Delivery Practices & Tooling 4)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: what a package holds; whether a readiness judgement comes first; whether released
-# tooling goes to Component intake; whether the Technical Team's own tooling is a recommendation; a licence check.
+# Not covered, because undecided: what a package holds; where packaging falls relative to reuse readiness and the
+# licence check; whether packaged innovations other than agent tooling go to Component intake; whether the
+# Technical Team's own tooling is a recommendation.
 # See Open questions in capabilities/innovation-packaging.md.
 Feature: Innovation packaging
 
@@ -45,3 +47,9 @@ Feature: Innovation packaging
     When it is put forward as a possible standard
     Then packaging drafts no standard proposal and sends nothing straight to Technical standards
     And the item can go towards a standard proposal only through the pattern catalog, once it is proven in use
+
+  Scenario: Agent tooling follows the full innovation path
+    Given agent tooling built from a domain agent method or from another team's process has been validated beyond its origin
+    When it is packaged
+    Then it also goes through reuse readiness, the licence check, component intake and adoption documentation
+    And teams are helped to adopt it in Component adoption support, not in Adoption support

@@ -62,8 +62,9 @@ Settled by a recorded decision:
 - The change is not made here. Each Product Team makes it in its own product, in the pipeline it runs itself (Management and Technical domain maps, Decisions from review; Technical domain map, Scope decisions).
 - The change is not tracked here. Shared services management tracks it to the date (same decisions; `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`, point 2).
 - A team that cannot do the work is not covered by the Technical Team, which runs nothing in production; the Management Team arranges cover (Technical domain map, Decisions from review).
-- **Use is optional.** A Product Team may use the tooling or make the change another way (decision, Delivery Practices & Tooling 6).
-- **Evidence.** If the team uses the tooling, its check result is accepted evidence that the change is made; otherwise the team declares the change with its own proof. Either goes to Shared services management (decision, Delivery Practices & Tooling 6; needs agreement from `mgmt-shared-operations`).
+- **Use is optional.** A Product Team may use the tooling or make the change another way (decision, Delivery Practices & Tooling 6). The declared change itself binds by the date; the method and tooling are offered and bind only if approved as a standard (decision, Architecture & Standards 14).
+- **Evidence.** If the team uses the tooling, its check result is accepted evidence that the change is made; otherwise the team declares the change with its own proof. Either is the team's own record and goes to Shared services management (decisions, Delivery Practices & Tooling 6 and Architecture & Standards 14; needs agreement from `mgmt-shared-operations`).
+- **Faults are warned about from here.** A fault in the tooling, not being a packaged innovation, goes to this subdomain, which warns its adopters using the one register; a team's failed change caused by the tooling is reported here as a tooling fault, with help through Technology transfer support (decision, Experimentation & Innovation 4).
 - **Release.** A release of the tooling is made available directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it (decision, Delivery Practices & Tooling 4).
 
 Following from the capability's candidate mode (not a decision):
@@ -105,4 +106,4 @@ Not settled; each is an open question:
 5. *Closed* (Delivery Practices & Tooling 4): as pipeline tooling, a release reaches the Product Teams directly on the row "pipeline tooling, CI checks"; the row to Shared services management still carries the tooling there for tracking.
 6. Whether the tooling is supplied to every Product Team only, or to every team (the context-map rows say "every team"; the Management decision says "every Product Team").
 7. What help a team that is stuck receives from this capability, short of doing the work (gap, *Supplying tooling for a mandatory cross-team change*, stage 6).
-8. What follows when the tooling cannot be ready in time for the fixed date (`tech.undecided.fixed-date-cannot-be-met`; no rule).
+8. What follows when the tooling cannot be ready in time for the fixed date (`tech.undecided.fixed-date-cannot-be-met`; no rule). Architecture & Standards 14 says Shared services management is told of a late *method*; it does not say the same of late tooling, so this stays open.

@@ -8,7 +8,8 @@
 #          ontologies/technical/domain-models/journey-map.md (Releasing an MCP tool catalog generator),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
 #          guidelines/product-ontology/README.md (rule 8), guidelines/product-ontology/05-contracts-and-tools.md,
-#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 3, 4 and 8)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 3, 4 and 8),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8 and 19)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
 # Not covered, because undecided: what happens while no standard setting the permission-mapping rules is approved; the
 # rows for the register entry and the referral to Business Support. See Open questions in
@@ -59,7 +60,8 @@ Feature: MCP tool catalog generation
     Given an operation in a product's OpenAPI.yaml lacks documentation or has no entry in permissions.yaml
     When a released generator is run on the product's files in the team's pipeline
     Then the catalog holds no tool for that operation
-    And the generator reports the operation left out and why
+    And the generator reports the operation left out, by name, and why
+    And the catalog is marked incomplete
     And the team's delivery is not stopped by the generator
 
   Scenario: The team, not the Technical Team, runs the generator and owns the catalog

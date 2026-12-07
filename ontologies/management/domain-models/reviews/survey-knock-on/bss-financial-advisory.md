@@ -112,11 +112,11 @@ Note on checks: this agent had no shell, so `validate_catalog.py` and `validate_
 | FA 9 | `mgmt-finance-investor-relations` | `mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules` (its open question 4) and the confirming capability | Accounting & financial reporting confirms calculated figures against the books before issue and takes disputes on the rules (needs agreement, named in the decision) |
 | FA 10 | `mgmt-finance-investor-relations` | Profit participation rules; `mgmt:capability/funding-envelope-accounting` | Whether the rules need a pre-profit rule, and what counts as having profit |
 | FA 1 | `mgmt-human-resources`, `mgmt-finance-investor-relations` | `mgmt:capability/pay-and-reward-decisions`, `mgmt:capability/cash-flow-and-treasury-management` contracts | Cost allocation leaves stage 2 of the yearly pay adjustment; the planned adjustment is costed in Pricing, budgeting & expense advisory |
-| FA 11 | `tech-team-management`, `bss-team-management`, `mgmt-team-management` | Team budget & profit-share allocation / Team budget entries | Each is told the effect of a profit-rule or pricing-limit change before the effective date |
+| FA 11 | `tech-team-management`, `bss-team-management`, `mgmt-team-management` | Team budget & profit-share allocation / Team budget entries | Each is told the effect of a profit-rule or pricing-limit change before the effective date (applied: mgmt-team-management, in profit-share allocation) |
 | FA 15 | `bss-data-management-security` | Identity & access management files | Owned there (identity separate; one register flagging the holding team). Nothing in Financial Advisory's files |
 | FA 16 | `mgmt-human-resources` | People-risk and readiness files | Owned there (aggregates only). Nothing in Financial Advisory's files |
 | FA 17 | `bss-coaching-advice` | Mediation suitability screening files | Owned there (fact and outcome kept as process history). Nothing in Financial Advisory's files |
-| FA 19 | `mgmt-team-management` | Management Team TMLU record-keeping | Owned there (a capability once members' TMLUs are ratified). Nothing in Financial Advisory's files |
+| FA 19 | `mgmt-team-management` | Management Team TMLU record-keeping | Owned there (a capability once members' TMLUs are ratified). Nothing in Financial Advisory's files (not applied: no graph node yet and no mode, provider or owning role decided; see the CA 13 row in bss-coaching-advice) |
 
 ## Open points
 

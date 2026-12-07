@@ -32423,12 +32423,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise)"
       note: "Order only: stage 3 before stage 4. Whether the stage 3 clearance covers what is released in due diligence is not stated."
-  - from: mgmt:capability/regulatory-filings-and-inspections
-    to: mgmt:capability/offering-filings
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise, stage 6)"
-      note: "Both in stage 6; no source makes one wait for the other or says what passes between them."
   - from: mgmt:capability/term-sheet-negotiation
     to: mgmt:capability/regulatory-filings-and-inspections
     type: precedes
@@ -32905,12 +32899,6 @@ edges:
     props:
       basis: "mgmt:journey/portfolio-review-cycle stage 3; graph edge of company-benchmarking to Product portfolio management"
       note: "Both are used in stage 3; no source makes an approved comparison a condition of an investment case."
-  - from: mgmt:capability/billing-service-configuration
-    to: pt:capability/billing-service-configuration
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (stage 6 and its gap)"
-      note: "Both in stage 6; the split between them is not drawn, so no source makes one wait for the other."
   - from: mgmt:capability/billing-service-configuration
     to: pt:capability/billing-integration-operation
     type: parallel_with
@@ -36508,3 +36496,8 @@ edges:
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)"
       note: "New investor relations hands the investor to Existing investor relations after the capital is received; filing timing follows the law, not the receipt."
+  - from: mgmt:capability/billing-service-configuration
+    to: pt:capability/billing-service-configuration
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)"

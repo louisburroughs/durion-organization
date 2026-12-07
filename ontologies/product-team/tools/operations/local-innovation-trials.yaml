@@ -46,8 +46,13 @@ operations:
       - fact: "A sandbox for the trial"
         from: "pt:role/site-reliability-engineer"
         personal_data: false
-        required: open
-        note: "Whether a trial runs in a sandbox or on the live product is open (contract open question 1); no context-map row carries it."
+        required: always
+        note: "The Product Team's own sandbox; a trial never runs on the live product (Experimentation & Innovation 14). No context-map row carries it."
+      - fact: "Business Support's privacy rules"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "When a trial would use customer data; it uses only what the rules allow (Experimentation & Innovation 14). The proposed code for a trial outside the sandbox is not yet in errors.md."
       - fact: "Funding for the trial"
         from: "pt:subdomain/profit-participation-allocation"
         personal_data: false
@@ -57,12 +62,11 @@ operations:
       - fact: "A trial under way"
         to: "pt:subdomain/local-innovation"
         personal_data: false
-    preconditions: [1, 2, 4]
-    guarantees: [3, 4]
+    preconditions: [1, 2, 4, 5]
+    guarantees: [3, 4, 5]
     errors:
       - "pt.not-found.innovation-not-found"
       - "pt.not-ready.local-innovation-trial-not-chosen"
-      - "pt.undecided.local-innovation-trial-environment-undefined"
       - "pt.undecided.local-innovation-trial-decision-undefined"
     permission: "pt:permission/local-innovation-trials/record-local-innovation-trial"
     callers:
@@ -71,7 +75,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 4: where a trial runs and who chooses what is tried. Who pays is settled (Product Evolution 6); the error code for an unfunded trial is not yet in errors.md."
+    open_note: "Contract open question 4: who chooses what is tried. Who pays is settled (Product Evolution 6) and where a trial runs (Experimentation & Innovation 14); the error codes for an unfunded trial and for one outside the sandbox are not yet in errors.md."
 
   - id: "pt:operation/local-innovation-trials/record-trial-result"
     purpose: "Record the Innovation liaison's judgement of whether a trial showed the innovation has value, with the innovation."

@@ -62,6 +62,9 @@ Promises the Business Support Team that its calculated share of total company pr
 6. Nobody, and no AI, agrees for a member or decides the division (graph, mode human-only and its reason; a candidate; no scenario).
 7. It promises nothing about the payout: paying, withholding and the charge to the team's books sit in the Management Team (journey stages 3 to 5).
 8. The profit share stays outside the team's operating budget, in its own allocation: the allocation neither draws on nor adds to the operating budget ("The profit share stays outside the operating budget"; steward survey, Team Management 11).
+9. The agreed allocation reaches Bonus payout in Payroll & benefits by the one route every team's allocation takes, with the team's recorded decision; the allocation stays in the team's own records, and nothing is passed on, or paid, while consensus fails ("The agreed allocation goes to Bonus payout with the team's recorded decision"; Management steward survey, Human Resources 13).
+10. When the team cannot reach consensus on the allocation, the matter goes to consensus facilitation and then to escalation to Governance by the common route; the outcome returns the matter to the team, which must reach consensus itself ("A failed consensus on the allocation follows the common route"; Technical steward survey, Team Management 2; Business Support steward survey, Coaching & Advice 1).
+11. The team is told the effect of a profit-rule change before its effective date, on a modelled figure that states the date; this capability changes no rule ("A profit-rule change is explained before it applies"; steward survey, Financial Advisory 11).
 
 ## Error behaviour
 
@@ -71,7 +74,7 @@ All codes are new with this contract, except where marked (exists). The `undecid
 | --- | --- | --- | --- |
 | A proposal is to be prepared and the team's profit participation for the period has not been calculated | `bss.not-ready.own-profit-participation-not-calculated` | No proposal is put to the team | Wait for the calculation (`bss:capability/profit-participation-calculation`) |
 | An allocation is to be recorded or passed on and the team has not reached consensus on it | `bss.not-ready.own-profit-share-allocation-not-agreed` | Nothing is allocated and nothing is passed on (guarantee 2) | Bring the proposal to the team's consensus decision |
-| The team does not reach consensus on the allocation | `bss.declined.own-consensus-not-reached` (exists) | There is no allocation (guarantees 2 and 3). Open: what follows (open question 6) | See the Consensus decision-making contract |
+| The team does not reach consensus on the allocation | `bss.declined.own-consensus-not-reached` (exists) | There is no allocation and nothing is passed on for payout (guarantees 2, 3 and 9) | Ask for consensus facilitation, then escalate to Governance by the common route (guarantee 10) |
 | A vote or tie-breaker is proposed to settle the allocation | `bss.declined.own-vote-or-tie-breaker` (exists) | The allocation is not decided | Return to seeking consensus |
 | An AI agent is asked to prepare the division, to agree for a member or to decide it | `bss.not-permitted.own-profit-share-allocation-by-ai-agent` | Nothing is proposed or allocated by it (guarantee 6) | A member or the Business Support budget steward does it in person |
 | An agreed allocation is asked for and none is recorded for the period | `bss.not-found.own-profit-share-allocation-not-found` | Nothing is returned as an allocation | Check whether the team has decided |
@@ -79,7 +82,6 @@ All codes are new with this contract, except where marked (exists). The `undecid
 | The allocation is to cover a person who joined or left the team during the period | `bss.undecided.own-profit-share-on-membership-change` | Open | Stops and raises the open question (open question 4) |
 | Part of the share is to be used for something other than payments to members | `bss.undecided.own-profit-share-uses` | Open: only an allocation among members is described | Stops and raises the open question (open question 3) |
 | The allocation adds up to more, or less, than the team's calculated share | `bss.undecided.own-profit-share-allocation-not-equal-to-share` | Open | Stops and raises the open question (open question 8) |
-| The agreed allocation is to be passed to Payroll & benefits for payout | `bss.undecided.own-profit-share-allocation-handover-to-payroll` | The agreed allocation stands in the team's own records; nothing travels on an unrecorded link | Stops and raises the open question (open question 1) |
 
 ## Rules enforced
 
@@ -87,6 +89,7 @@ All codes are new with this contract, except where marked (exists). The `undecid
 - `mgmt:catalog/policy/profit-sharing-follows-team-membership`: point 4 (the share that is allocated; precondition 1) and point 1 (guarantee 5).
 - `mgmt:catalog/policy/published-roles-and-base-pay`: guarantee 5.
 - `mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support`: precondition 1 (the calculation is made under the Management Team's rules; this capability sets and changes none).
+- Guarantees 9 to 11 rest on the steward survey of 7 December 2026: Management, Human Resources 13; Technical, Team Management 2; Business Support, Coaching & Advice 1 and Financial Advisory 11. `bss.undecided.own-profit-share-allocation-handover-to-payroll` is no longer used here.
 
 ## Related capabilities
 

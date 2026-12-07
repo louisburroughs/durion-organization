@@ -10,6 +10,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)
 ---
 
 # The trade-compliance programme and the screening sit in Compliance; each Product Team classifies its own product
@@ -31,7 +32,7 @@ This entry states no law. Which sanctions and export rules bind the corporation,
 ## Open questions
 
 - Which sanctions and export restrictions the programme covers, and which parties and transactions are screened under it. No source records them (US federal first; then Canada; other countries where Durion sells).
-- Whether Compliance reviews a team's classification or records it as given (gap in `pt:journey/product-trade-classification`, stage 5).
+- *Decided 7 December 2026 (steward survey, Business Support, Legal 15):* Compliance records a team's classification as given, naming the product and the programme version; a team member's classification question enters advice at stage 1.
 - The Product Team end of the link: the Product Team context map places the row in Product engineering, while the graph has customers referred for screening from Sales & customer contracts. Needs agreement from `pt-go-to-market` and `pt-product-development`.
 - Whether the corporation's own vendors and partners are always screened before they are chosen (`mgmt.undecided.supplier-checks-before-choice`); no context-map row carries a vendor from Procurement to Compliance.
 

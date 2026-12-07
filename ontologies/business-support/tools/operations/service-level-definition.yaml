@@ -37,7 +37,7 @@ operations:
         from: "bss:subdomain/marketing-methods-training"
         personal_data: false
         required: always
-        note: "Also from bss:subdomain/business-analytics-methods-training. An input fact; open: no context-map row carries it (contract open question 4)."
+        note: "Also from bss:subdomain/business-analytics-methods-training. Only from an approved method library review; a declined or pending review keeps the last published level (Marketing & Analytics Enablement 13). The code for an unapproved review is not yet in errors.md (contract open question 9)."
       - fact: "Performance and demand evidence"
         from: "bss:role/service-demand-analyst"
         personal_data: false
@@ -46,14 +46,19 @@ operations:
       - fact: "The service agreement in force"
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
-        required: always
-        note: "Open: a service with no agreement in force (contract open question 2)."
+        required: conditional
+        note: "When one is in force. For the method offer, a level may be proposed without one and published provisional (Marketing & Analytics Enablement 14); for other services open (contract open question 2)."
+      - fact: "A Technical Team service level draft"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "For a Technical Team service: the Technical Team drafts its levels as a party to the agreement (Shared Operations 10). Which Technical Team subdomain is not recorded (contract open question 8)."
     outputs:
       - fact: "The service level proposal"
         to: "bss:role/service-catalog-owner"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [4, 5, 6]
+    guarantees: [4, 5, 6, 7, 9]
     errors:
       - "bss.not-found.service-not-listed"
       - "bss.declined.service-level-out-of-step-with-agreement"

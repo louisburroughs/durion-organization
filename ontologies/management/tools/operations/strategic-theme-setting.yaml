@@ -67,17 +67,17 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Open: their content is not recorded."
+        note: "Management Team consensus; the board oversees (Strategy & Governance 1)."
       - fact: "Investor feedback"
         from: "mgmt:subdomain/existing-investor-relations"
         personal_data: false
         required: conditional
-        note: "When there is any."
+        note: "When there is any; only through Existing investor relations, as themes (Strategy & Governance 2)."
       - fact: "Strategic account input"
-        from: "external party: large clients and key accounts"
+        from: "open"
         personal_data: false
         required: conditional
-        note: "When there is any; through an anti-corruption layer."
+        note: "When there is any; only through the key account's Product Team (Strategy & Governance 2). Which Product Team subdomain sends it is for pt-customer-experience."
       - fact: "Alliances and joint plans"
         from: "external party: strategic partners"
         personal_data: false

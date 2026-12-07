@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
 ---
 
 # Team work planning
@@ -72,6 +73,7 @@ Settled by the Technical decisions from the steward survey (7 December 2026):
 - **Replanning requires reallocation** after a member leaves or responsibilities change (Team Management 6).
 - **Unmatched work** returned from Commitment matching is replanned; what replanning does not cover goes to the team, then to Staffing needs planning (Team Management 5).
 - **Something the plan counts on cannot be met in time.** The team replans; a remaining gap is reported to Team risk reporting. For the team's method or tooling for a mandatory change, Shared services management is told at once and decides what gives way (Team Management 14).
+- **Scouted work and the research agenda.** The plan keeps the share of capacity the agreed research agenda reserves for scouted work, which the researcher may use alone; if consensus on a new agenda fails, the previous agenda stands while the matter goes to Business Support's consensus facilitation, then Governance, and back to the team (Experimentation & Innovation 12). The size of the share is policy content, not recorded.
 
 Not settled; each is an open question:
 

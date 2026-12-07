@@ -38,6 +38,21 @@ Feature: Local innovation trials
     When the Innovation liaison's chosen trial is recorded
     Then the trial is funded from the team's operating budget
 
+  # Decisions from the steward survey (Technical Team), Experimentation & Innovation 14.
+  Scenario: A trial runs in the team's own sandbox
+    Given the Innovation liaison has chosen to try an innovation
+    When the trial is set up
+    Then it runs in the Product Team's own sandbox and not on the live product
+    And it uses customer data only as Business Support's privacy rules allow
+
+  # Decisions from the steward survey (Technical Team), Experimentation & Innovation 14.
+  Scenario: An innovation may be shared without a trial
+    Given an innovation is held in Local innovation
+    And no trial of it has been run
+    When the Innovation liaison shares it with the Technical Team
+    Then the innovation is shared without a trial
+    And when a trial has been run, the shared write-up carries its result
+
   Scenario: An assessment drafted by AI is not a trial result
     Given a trial of an innovation has been run
     And an assessment of its value has been drafted with AI

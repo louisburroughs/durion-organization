@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/team-coaching
 graph_nodes: [bss:capability/team-coaching]
-sources: [bss:catalog/capability/team-coaching, bss:catalog/specification/team-coaching, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/new-member-onboarding, bss:catalog/contract/service-request-intake, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)]
+sources: [bss:catalog/capability/team-coaching, bss:catalog/specification/team-coaching, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/new-member-onboarding, bss:catalog/contract/service-request-intake, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)]
 ---
 
 # Team coaching: capability contract
@@ -89,7 +89,7 @@ No edge to the capabilities of stages 1, 3, 4 or 5 is reported: only the order o
 ## Open questions
 
 1. No context-map row carries coaching to the Business Support Team's own Team Management (entry, open question 1). Who coaches the team's own members is settled (steward survey, Coaching & Advice 6).
-2. Whether coaching is part of every new member's introduction or only on request (entry, open question 2).
+2. Closed (Business Support steward survey, Team Management 16): coaching is offered on request, not built into every introduction (entry, open question 2).
 3. What is kept of an engagement; Business Support reports when help ends (entry, open question 3).
 4. What intake, service usage and usage reports may record of a request for a confidential service (entry, open question 4).
 5. What AI may be given of what the team says (entry, open question 5; policy, open question 4).

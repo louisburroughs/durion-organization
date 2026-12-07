@@ -50,3 +50,23 @@ Feature: Service level definition
     Then the service level states no charge to the team
     And the team needs nobody's approval to use the service
     And the service level describes what Business Support supplies, not the team's own marketing or analysis
+
+  Scenario: A declined or pending method library review keeps the last published level
+    Given a service level has been published for the method offer
+    And the method library review of the coming period is declined or still pending
+    When the service level of the method offer is to be updated
+    Then no new level is set
+    And the last published level of the method offer stays
+
+  Scenario: A service level published before its service agreement is in force is marked provisional
+    Given the method library review has been approved
+    And no service agreement is in force yet for the method offer
+    When the Service catalog owner sets the service level of the method offer
+    Then the level is published with the service catalog marked provisional
+    And it stays marked provisional until the service agreement is in force
+
+  Scenario: A Technical Team service's levels are drafted by the Technical Team
+    Given a Technical Team service is to be listed in the service catalog under a service agreement
+    When its service levels are drafted
+    Then the Technical Team drafts them as a party to the service agreement
+    And they are published in the same service catalog as Business Support's service levels

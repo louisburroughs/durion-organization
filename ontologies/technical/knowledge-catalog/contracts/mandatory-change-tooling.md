@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
 ---
 
 # Mandatory change tooling: capability contract
@@ -57,7 +58,7 @@ Promises every affected Product Team, and the Management Team's Shared services 
 4. No change is made here in any product, nothing is run in production and no team is tracked; each Product Team makes the change in its own product and Shared services management tracks it to the date ("Supplying the tooling makes, runs and tracks no change"; Technical domain map, Decisions from review; `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`, points 2 and 3).
 5. A team that cannot do the work is not covered here; the Management Team arranges cover ("A team that cannot do the work is not covered by the Technical Team"; Technical domain map, Decisions from review).
 6. A declined draft is made available to no team ("Tooling drafted with AI help reaches no team until it is approved"; candidate mode).
-7. Using the tooling is optional: no team is told it must use it, and a team that makes the change another way may declare it with its own proof (scenario "A team may make and show the change without the tooling"; decision, Delivery Practices & Tooling 6).
+7. Using the tooling is optional: no team is told it must use it unless it has been approved as a standard, and a team that makes the change another way may declare it with its own proof, its own record sent to Shared services management (scenario "A team may make and show the change without the tooling"; decisions, Delivery Practices & Tooling 6 and Architecture & Standards 14).
 8. A team that uses the tooling gets a check result for its own product, which is accepted evidence that the change is made; the team passes it to Shared services management (scenario "The tooling's check result is accepted evidence"; decision, Delivery Practices & Tooling 6; needs agreement from `mgmt-shared-operations`).
 
 ## Error behaviour

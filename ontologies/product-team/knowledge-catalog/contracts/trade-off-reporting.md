@@ -21,7 +21,7 @@ sources:
 
 # Trade-off reporting: capability contract
 
-Promises a Product Team's members that a trade-off report put to them for a decision has been checked as fair and complete and approved by the accountable role, and that the report itself decides nothing and changes no plan, roadmap or budget. It sits in **Project management** (Product Team, Management domain). `pt:journey/budget-revision` uses it at stage 3. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises a Product Team's members that a trade-off report put to them for a decision has been checked as fair and complete and approved by the accountable role, and that the report itself decides nothing and changes no plan, roadmap or budget. It sits in **Project management** (Product Team, Management domain). It was written for stage 3 of `pt:journey/budget-revision`, which no longer uses it: in a budget revision, Budget tracking makes a shortfall known and a revised draft budget goes to the team's consensus (steward survey, Finance 9). The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 

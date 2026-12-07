@@ -49,7 +49,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether a role in Payroll & benefits may read a payroll's run is open: no context-map row links the two subdomains (contract open question 2)."
+    open_note: "Whether a role in Payroll & benefits may read a payroll's run is open: the funding route is decided (Human Resources 14), but no context-map row links the two subdomains yet."
 
   - id: "mgmt:operation/payment-run-planning/propose-payment-run"
     purpose: "Schedule a payment run from the payments due against the cash plan and put it forward for approval."
@@ -127,16 +127,15 @@ operations:
       - fact: "The approved payment run, for release"
         to: "mgmt:subdomain/capital-planning"
         personal_data: true
-      - fact: "That the payroll due is funded within the cash plan"
-        to: "open"
+      - fact: "That the payroll funding is approved within the cash plan"
+        to: "mgmt:subdomain/payroll-benefits"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4, 5, 6]
+    guarantees: [1, 2, 4, 5, 6, 7]
     errors:
       - "mgmt.not-found.payment-run-not-prepared"
       - "mgmt.not-ready.cash-forecast-not-approved"
       - "mgmt.declined.payment-run-outside-cash-plan"
-      - "mgmt.undecided.payroll-payment-route-not-defined"
     permission: "mgmt:permission/payment-run-planning/approve-payment-run"
     callers:
       roles:
@@ -149,7 +148,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this run, within the cash plan, is a payment run to execute."
     open: true
-    open_note: "Release is settled: it sits in Treasury controls administration with a separate role (Finance & Investor Relations 4). Still open: how a payroll enters a run (contract open question 2) and whether the approver may be the role holder the run was prepared for (open question 5). Whether two authorizations are needed is the bank mandate's content."
+    open_note: "Release is settled: it sits in Treasury controls administration with a separate role (Finance & Investor Relations 4). A payroll's funding is approved here, released in Treasury controls administration and paid by Payables (Human Resources 14). Still open: whether the approver may be the role holder the run was prepared for (open question 5). Whether two authorizations are needed is the bank mandate's content."
 
   - id: "mgmt:operation/payment-run-planning/decline-payment-run"
     purpose: "Decline a prepared payment run, so that it does not stand and nothing is passed on."
@@ -193,6 +192,6 @@ operations:
 
 open_questions:
   - "No operation here releases money: the release sits in Treasury controls administration under the bank mandate, with a role separate from scheduling and paying (Finance & Investor Relations 4)."
-  - "No event is defined. The approved run reaches Payables inside Finance & Investor Relations (one domain, which may share a model), and no context-map row or cross-domain contract links Capital planning and Payroll & benefits for a payroll."
+  - "No event is defined. The approved run reaches Payables inside Finance & Investor Relations (one domain, which may share a model), and no context-map row or cross-domain contract yet links Capital planning and Payroll & benefits for a payroll, though the route is decided (Human Resources 14)."
   - "The personal-data flags are set with care, not from a source: whether payments due reach a run as totals or item by item is open."
   - "The same candidate role proposes, approves and declines; whether the approver may be the role holder the run was prepared for is a role question and is not recorded."

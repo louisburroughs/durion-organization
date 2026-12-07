@@ -97,7 +97,7 @@ No edge is reported to `bss:capability/responsibility-allocation` or `bss:capabi
 ## Open questions
 
 1. *Closed by Legal 17:* outside counsel may take more of the work and never stands in for the roles (guarantee 7).
-2. Who buys, from which budget, who signs the engagement and against which limit (entry, open question 2); precondition 5 is open.
+2. *Closed for a capacity shortfall by Service Management 1:* Business Support buys from its own team budget, within its limits, through a purchase stage before the engagement. Outside a shortfall, who buys, from which budget and against which limit stays open (entry, open question 2).
 3. No context-map row carries the chosen remedy from Team Management to the Legal domain (entry, open question 3).
 4. Whether an external law firm is the third-party expert service, and whether this capability is the one that puts that service in place (entry, open question 4).
 5. Personal data in a brief (entry, open question 7).

@@ -52,7 +52,7 @@ operations:
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
         required: open
-        note: "Preparation, or a vendor that has failed, is ending a service or is not renewed; what the advice covers in the second case is open (contract open question 3)."
+        note: "Preparation, or a vendor that has failed, is ending a service or is not renewed; in the second case the way out is Renewal and exit advice's (steward survey, Finance 15); whether this capability leaves those stages is open (contract open question 3)."
       - fact: "Whether the vendor is one every product depends on"
         from: "open"
         personal_data: false
@@ -138,7 +138,7 @@ operations:
         to: "bss:subdomain/vendor-management"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 8]
     errors:
       - "bss.undecided.vendor-dependency-facts-handover"
     permission: "bss:permission/vendor-dependency-advice/approve-vendor-dependency-advice"

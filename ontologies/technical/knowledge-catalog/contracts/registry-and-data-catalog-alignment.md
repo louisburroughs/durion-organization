@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
 ---
 
 # Registry and data catalog alignment: capability contract

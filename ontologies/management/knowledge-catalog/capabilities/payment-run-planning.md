@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/capability/cash-flow-and-treasury-management
   - mgmt:catalog/contract/cash-flow-and-treasury-management
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
 ---
 
 # Payment run planning

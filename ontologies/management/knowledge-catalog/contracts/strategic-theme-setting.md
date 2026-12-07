@@ -65,8 +65,6 @@ Whether the three outputs are one fact worded three ways is open (entry, open qu
 | Themes and goals are to be set or passed on and the Management Team has not agreed them | `mgmt.not-ready.themes-and-goals-not-agreed` | Nothing is set or passed on; the draft stays a draft (guarantee 2) | Take the draft to the team's consensus decision |
 | The Management Team does not reach consensus on the themes and goals | `mgmt.declined.consensus-not-reached` | No themes and goals stand on that attempt; the ones already set, if any, stay as they are. Open: whether strategy is weighty enough for the CEO or the CTO to decide after coaching | Keep working on it; the Management Team's own deadlock route applies (domain map, Consensus decisions & escalation) |
 | The current themes and goals are asked for and none has been set | `mgmt.not-found.themes-and-goals-not-set` | Nothing is returned as themes and goals; no draft is returned in their place | Wait, or ask that themes and goals be set. Open: what a follower does meanwhile |
-| The decision rights Governance grants for strategy are needed and are not recorded | `mgmt.undecided.strategy-decision-rights-not-defined` | Nothing is set on an assumed right | Stops and raises the open question with Governance (entry, open questions 1 and 3) |
-| Whether the board must approve the themes and goals has to be known | `mgmt.undecided.strategy-board-approval` | Open | Stops and raises the open question (entry, open question 2) |
 | A theme or goal is changed or withdrawn while a case, an allocation or a plan rests on it | `mgmt.undecided.themes-changed-while-relied-on` | The changed themes and goals pass on as in guarantee 1. Open: what happens to what rested on the old ones | Stops and raises the open question |
 
 ## Rules enforced
@@ -95,7 +93,7 @@ Not reported as an edge: strategic theme setting's reliance on consensus decisio
 
 ## Open questions
 
-1. Where the decision sits and whether the board approves (entry, open questions 1 and 2). Both change precondition 2 and the first scenario.
+1. *Settled* (Strategy & Governance 1): Management Team consensus; the board oversees and does not approve.
 2. People strategy follows the themes and goals, and no context-map row runs from Strategy to Talent acquisition. Not invented here; reported as a hand-over with no row.
 3. Investor feedback reaches Strategy from Existing investor relations, which is in another domain (Finance & Investor Relations). That side owns what is exposed; no cross-domain contract for the row exists yet.
 4. The external parties' inputs have no contract: each connects through an anti-corruption layer, and the capabilities that receive them (for example `mgmt:capability/market-intelligence-gathering`) are not yet written.

@@ -119,7 +119,7 @@ Decisions: the Team Management rows of `ontologies/business-support/domain-model
 | TM8 | `bss-data-management-security` | Privacy & data protection files | Agreement that an AI agent proposing matches reads commitment facts only. |
 | TM11, TM12 | `mgmt-finance-investor-relations` | Bookkeeping, Accounting & financial reporting, Payables, Team spend reporting | Receive the agreed budget as a fact the team owns; supply all actuals; pay what the Business Support Team confirms. |
 | TM12 | `mgmt-shared-operations` | Corporate procurement files | The Business Support Team's own purchases are not corporate buying. |
-| TM13 | `mgmt-team-management` | ontologies/management/ Responsibilities & TMLUs | A TMLU record-keeping capability if Management Team members have TMLUs. |
+| TM13 | `mgmt-team-management` | ontologies/management/ Responsibilities & TMLUs | A TMLU record-keeping capability if Management Team members have TMLUs. (not applied: no graph node yet and no mode, provider or owning role decided; see the CA 13 row in bss-coaching-advice) |
 | TM14, TM16 | `bss-coaching-advice` | Team & individual coaching, TMLU facilitation, tmlu-commitment-negotiation-support | Walks show the process only; coaching of the own team on request by a member not party; stop using `bss.undecided.tmlu-facilitation-of-own-team`. |
 | TM17 to TM20 | `bss-service-management`, `bss-people-enablement`, `bss-legal`, `mgmt-strategy-governance`, `mgmt-human-resources`, `mgmt-shared-operations`, `mgmt-finance-investor-relations` | Their own files | Usage reports, screening and venture records, one authoritative register or check per fact, outside accounts and non-payment stops; nothing in Team Management files. |
 

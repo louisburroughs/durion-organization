@@ -26,6 +26,7 @@ sources:
   - mgmt:catalog/specification/trade-compliance-programme
   - mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
   - mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)
 ---
 
 # Trade-compliance programme and product classification for a Product Team: cross-domain contract
