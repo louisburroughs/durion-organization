@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
 ---
 
 # Revenue expectation forecasting: capability contract
@@ -92,7 +93,7 @@ Edges within `pt:journey/operating-budget-setting` only.
 | `pt:capability/revenue-and-cost-forecasting` | requires | `pt:capability/revenue-expectation-forecasting` | Both in stage 1. That contract's precondition 1 (revenue expectations are available) is "made true by" this capability, over the context-map row "revenue expectations" |
 | `pt:capability/revenue-expectation-forecasting` | parallel_with | `pt:capability/capacity-and-cost-planning` | Both in stage 1; no source shows either using the other's output |
 | `pt:capability/revenue-expectation-forecasting` | parallel_with | `pt:capability/roadmap-prioritization` | Both in stage 1; no source shows either using the other's output |
-| `pt:capability/revenue-expectation-forecasting` | precedes | `pt:capability/operating-budget-planning` | Stage 1 before stage 4; `pt:journey/revenue-expectation` hands the expectations to the budget, and the context-map row ends in Team budget & P&L. Not `requires`: that contract names no revenue expectations among its preconditions (open question 7) |
+| `pt:capability/revenue-expectation-forecasting` | precedes | `pt:capability/operating-budget-planning` | No longer holds (steward survey, Finance 6): the expectations reach the draft budget only through Revenue and cost forecasting, and Operating budget planning requires only the forecast. Removal listed in pt-finance's notes |
 
 Not reported: edges to the capabilities of stages 2, 3, 5 and 6. Nothing but stage order links them to this capability.
 
@@ -108,7 +109,7 @@ Not reported: edges to the capabilities of stages 2, 3, 5 and 6. Nothing but sta
 
 For the steward:
 
-1. **Whether revenue expectations stand on the Pricing steward's approval alone, or only once the team has agreed them by consensus.** The graph gives approval to a role holder; the targets they use are agreed by consensus, and the same question is open for the forecast. The answer would change precondition 3, guarantee 2 and the scenarios on approval.
+1. Settled (steward survey, Finance 7): plans that shape spending stand on the accountable role's approval; only the budget and any change to it are agreed by consensus. Revenue expectations stand on the Pricing steward's approval (precondition 3, guarantee 2).
 
 Parked:
 
@@ -117,6 +118,6 @@ Parked:
 4. **What happens to approved revenue expectations when new ones are approved**, and how long they are kept (Records management & retention sets the rules; no period is recorded).
 5. **Where subscription numbers are read from**: the billing service, Business analytics or the Management Team's billing operations. The context map shows "subscriptions, invoices" with the billing service provider and "billing data" out to the Management Team; none names subscription numbers coming back. Needs agreement from `mgmt-finance-investor-relations`.
 6. **Use for Business Support's pricing advice** (`bss:journey/pricing-advice`, stage 4): whether a calculation on a pricing option is this capability, whether it needs approval, and which row carries it. The advice row ends at Team budget & P&L. Needs agreement from `bss-financial-advisory` and `pt-finance`.
-7. **Whether the draft operating budget requires approved revenue expectations.** `pt:catalog/contract/operating-budget-planning` names none among its preconditions. Needs agreement from `pt-finance`.
+7. Settled (steward survey, Finance 6): the draft operating budget does not require revenue expectations directly; it requires only the forecast, which requires them.
 8. **Revenue expectations for a product with no subscribers yet** (domain map, open question 4).
 9. **How expected revenue relates to revenue as the books record it** (US accounting standards; Canada may differ): no source in the RAG; nothing is stated.

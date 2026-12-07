@@ -24,6 +24,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
 ---
 
 # Agent action trail tooling: capability contract
@@ -105,7 +106,7 @@ Edges to other capabilities of `bss:journey/agent-and-service-identity-lifecycle
 | --- | --- | --- | --- |
 | Agent action trail tooling | parallel_with | Agent confirmation and halt controls (`tech:capability/agent-confirmation-and-halt-controls`) | Both in stage 3, both built in Automation & agent tooling for a team's agent; no source shows either using the other's output |
 | Agent action trail tooling | parallel_with | Production AI agent oversight (`pt:capability/production-ai-agent-oversight`) | Both in stage 3; the graph relates the tooling to SRE's "keeping and review of the trail", but no context-map row carries the tooling to the team, so not `requires` (entry, open question 1) |
-| Agent action observability (`tech:capability/agent-action-observability`) | requires | Agent action trail tooling | Observability fits into the monitoring tooling only the trail and reader this capability built, demonstrated and released (guarantee 7; decisions-steward-survey, AI & Agent Engineering 6). Was `precedes` in the other direction. Needs agreement from `tech-delivery-practices-tooling` |
+| Agent action observability (`tech:capability/agent-action-observability`) | requires | Agent action trail tooling | Observability fits into the monitoring tooling only the trail and reader this capability built, demonstrated and released (guarantee 7; decisions-steward-survey, AI & Agent Engineering 6). Was `precedes` in the other direction. Agreed from the other side (decisions-steward-survey, Delivery Practices & Tooling 7) |
 
 Not reported: edges with Identity lifecycle management, Access provisioning, Permissions catalog maintenance, Permissions file tooling and Agent tool exposure (stages 1 and 2), which come first but hand nothing to the tooling; with Privileged access register (stage 4) and Security monitoring (stage 5), which no source shows using the trail; and with Access revocation (stage 6), whose link to the retention of the agent's logs is the journey's gap on stage 6.
 

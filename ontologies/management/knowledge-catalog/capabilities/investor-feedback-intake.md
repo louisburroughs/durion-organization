@@ -49,11 +49,12 @@ Settled by the maps:
 - Existing investors and shareholders are an external party connected to Existing investor relations; their feedback reaches Strategy from there, not from the investors directly (context map, External parties).
 - What may be said to investors is controlled by the disclosure policy, and only information approved under it leaves the company; internal plans and the portfolio model are never exposed directly. Taking feedback in gives no exception.
 - Investor feedback informs strategy and does not set it: the choice of themes and goals remains the Management Team's ([Strategic theme setting](strategic-theme-setting.md) contract, guarantee 4).
+- **Only through Existing investor relations.** Investor input reaches Strategy only through the domain that owns the relationship; feedback given to a person in Strategy directly is passed to Existing investor relations, not taken in here (steward survey decisions, Strategy & Governance 2).
+- **Binding force.** An investor's expectation binds only through an agreement, a board seat or a vote; otherwise it is evidence (Strategy & Governance 2).
 
 Not settled; each is an open question:
 
-- An investor's expectation that an investor agreement, a board seat or a shareholder vote gives force to.
-- An investor speaks to a person in Strategy directly, or as a board member, and not through Existing investor relations.
+- An investor who is also a board member speaks as a director: whether that is board oversight or investor feedback.
 - The feedback names an investor or a person.
 - What, if anything, goes back to the investors about what was done with their feedback.
 

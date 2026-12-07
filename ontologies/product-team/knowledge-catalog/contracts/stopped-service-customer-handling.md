@@ -110,7 +110,7 @@ Edges within `mgmt:journey/non-payment-stop-and-resume` only.
 1. How the team reads the stopped-service status (directly, or through the embedded billing integration); no cross-domain contract carries the row yet. Needs agreement from `mgmt-finance-investor-relations`.
 2. The steps a customer takes to restore service; billing holds them and none is published to the team.
 3. No context-map row carries the plan and subscription state from Pricing & subscriptions to Customer support. Needs agreement from `pt-go-to-market`.
-4. Where a disputed stop or charge goes after the Support specialist takes it (Revenue collection & billing operations, the chargeback journey, or Customer dispute referral).
-5. Whether customer success acts on a stopped account, and when an unpaid stopped subscription passes to off-boarding.
+4. Settled for a dispute of the stop (steward survey, Finance & Investor Relations 6): it goes to Revenue collection & billing operations. No context-map row carries it yet.
+5. Whether customer success acts on a stopped account. When a stopped subscription passes to off-boarding is settled (Finance & Investor Relations 6: after a set period, once Revenue collection & billing operations ends it); the period is not set.
 6. Whether a service credit or refund may be considered for a stopped account.
 7. What is kept of the enquiry and answer, who may read it and for how long. What the law requires (US federal and the states involved, not listed; Canada federal and provincial) has no source in the RAG.

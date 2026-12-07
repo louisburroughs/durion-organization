@@ -21,7 +21,7 @@ sources:
 
 Provides restricted repositories for sensitive company records and keeps them organised and controlled.
 
-This entry is written for one journey only: keeping and disposing of applicant records (`bss:journey/applicant-record-lifecycle`, stage 1, "Opening of the applicant record with restricted access"). The other journeys that use the capability (custody of a sensitive record, production of records) are not covered here.
+This entry was written for one journey only: keeping and disposing of applicant records (`bss:journey/applicant-record-lifecycle`, stage 1, "Opening of the applicant record with restricted access"), which it now leaves (People Enablement 2). The other journeys that use the capability (custody of a sensitive record, production of records) are not covered here.
 
 A restricted repository is a place where records are held, outside this ontology repository. No record, and no personal data, is ever stored in this repository (`CLAUDE.md`, working agreements).
 
@@ -37,7 +37,6 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Records manager (`bss:role/records-manager`).
 - Contributing: Access administrator (`bss:role/access-administrator`), "Access control for the restricted repositories".
-- This journey's stage 1 names the Candidate screener (`bss:role/candidate-screener`, accountable for Applicant record keeping), the Access administrator and the Records manager.
 
 ## How it is done
 

@@ -92,7 +92,7 @@ operations:
         to: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 4, 5, 6, 7]
+    guarantees: [1, 2, 4, 5, 6, 7, 9, 10]
     errors:
       - "mgmt.not-found.service-agreement-not-found"
       - "mgmt.not-ready.service-agreement-not-agreed-by-both-sides"
@@ -104,8 +104,8 @@ operations:
         - "mgmt:role/shared-services-agreement-owner"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "What follows when the agreement owner does not agree to a decided change is open (contract open question 2)."
+    open: false
+    open_note: "Decided (Service Management 6): on disagreement the current agreement stays in force and the matter goes to escalation (Governance); a change that moves a responsibility waits for the steward. The two undecided codes listed are to be reworded in errors.md."
 
   - id: "mgmt:operation/service-agreement-management/read-agreement-in-force"
     purpose: "Read the service agreement in force for a service, or that it has been withdrawn."

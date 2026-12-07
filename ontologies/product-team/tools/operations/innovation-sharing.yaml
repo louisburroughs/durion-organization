@@ -76,7 +76,7 @@ operations:
       moment: before_effect
       what_is_approved: "What is shared and that it is worth sharing, before anything reaches the Technical Team."
     open: true
-    open_note: "Contract open questions 1, 2 and 3: whether a trial or the recording of IP comes first and what a write-up must contain. What the harvest covers and when it comes are settled (Product Evolution 10)."
+    open_note: "Contract open questions 2 and 3: whether the recording of IP comes first and what a write-up must contain. What the harvest covers and when it comes are settled (Product Evolution 10); a trial is optional (Experimentation & Innovation 14)."
 
   - id: "pt:operation/innovation-sharing/approve-innovation-write-up"
     purpose: "Decide to hand the drafted write-up over, so that the innovation is with the Technical Team; or decline it."
@@ -112,7 +112,7 @@ operations:
         to: "pt:subdomain/product-succession-continuity"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "pt.not-found.innovation-write-up-not-found"
       - "pt.declined.innovation-sharing-not-accepted"
@@ -175,7 +175,7 @@ events:
     operation: "pt:operation/innovation-sharing/approve-innovation-write-up"
 
 open_questions:
-  - "No operation records the outcome and credit the Technical Team reports back (Product Evolution 5): no context-map row and no error code carry it yet; whether the Technical Team may decline at intake is open (contract open question 5)."
+  - "No operation records the outcome and credit the Technical Team reports back (Product Evolution 5), or the adoption report sent to the origin team on the 'innovations discovered locally' link (Experimentation & Innovation 2; contract guarantee 7): adding one needs permissions.yaml and access-capabilities.yaml reassembled. Whether the Technical Team may decline at intake is open (contract open question 5)."
   - "The Technology researcher is a caller of the read operation because the Technical Team's intake receives what is shared; the graph gives the role no edge to this capability."
   - "The personal-data flags assume a write-up names no person and no customer; this is a proposal and has not been reviewed by Data Management & Security."
   - "The counterpart follows both context maps; the Product Team graph's edge names Generalization & validation (contract open question 7)."

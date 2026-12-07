@@ -22,7 +22,7 @@ sources:
 
 # Restricted repository management: capability contract
 
-Promises whoever has a sensitive company record to keep with restricted access that a restricted repository holds it, organised under rules the Records manager owns; that access to it is granted only through Identity & access management; and that keeping it there neither takes it out of the retention schedule or a legal hold nor disposes of it. Written for one journey: keeping and disposing of applicant records (`bss:journey/applicant-record-lifecycle`, stage 1). Whether the applicant record is kept in a restricted repository provided here is open, so the contract is stated for any record a restricted repository holds. It states no law.
+Promises whoever has a sensitive company record to keep with restricted access that a restricted repository holds it, organised under rules the Records manager owns; that access to it is granted only through Identity & access management; and that keeping it there neither takes it out of the retention schedule or a legal hold nor disposes of it. Written for one journey: keeping and disposing of applicant records (`bss:journey/applicant-record-lifecycle`, stage 1). It was decided on 7 December 2026 (Business Support steward survey, People Enablement 2) that the applicant record is held in Candidate screening support, not in a restricted repository provided here, so the contract is stated for any other record a restricted repository holds. It states no law.
 
 ## Inputs
 

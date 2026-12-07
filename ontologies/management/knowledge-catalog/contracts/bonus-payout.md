@@ -30,10 +30,11 @@ Promises every team that the bonuses it has allocated from its profit participat
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The team's bonus allocations | Which person is allocated which bonus, from which team's profit participation | Profit participation allocation (Product Team); the Profit participation steward. Held in Payroll & benefits once received | yes | always |
+| The team's bonus allocations | Which person is allocated which bonus, from which team's profit participation; sent from the per-member allocations Profit participation allocation keeps in its own record, or "nothing allocated" when the team allocates nothing; a correction sent before payment replaces the allocation (Product Team Finance 4) | Profit participation allocation (Product Team); the Profit participation steward. Held in Payroll & benefits once received | yes | always |
+| That each person named is a member of the allocating team | A fact about the person (Product Team Finance 3). Open: the source is not named | Open | yes | always |
 | That the allocations are the team's recorded consensus decision | A fact about the team's decision | The team's decision record (Consensus decisions & escalation, each team) | no | always (steward survey Human Resources 13) |
 | That each person named is on payroll | A fact about the employee (payroll status) | Payroll processing (Payroll & benefits) | yes | always |
-| The total the allocations are checked against | An amount for the team. Open: what the total is checked against, and from where (entry, open question 5) | Open: no context-map row carries it to Payroll & benefits | no | always (steward survey Human Resources 13) |
+| The total the allocations are checked against | The team's bonus portion (Product Team Finance 3). Open: from where it reaches Payroll & benefits (entry, open question 5) | Open: no context-map row carries it to Payroll & benefits | no | always (steward survey Human Resources 13) |
 | For the Management Team's own allocation: the board-approved profit rules | The rules the board has approved | Governance (the board) | no | when the allocation is the Management Team's (steward survey Human Resources 13) |
 | That withholding is set up for each person | A fact about the employee's payroll set-up | Payroll tax withholding (Payroll & benefits) | yes | always |
 

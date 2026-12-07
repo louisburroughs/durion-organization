@@ -14,6 +14,8 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/policy/who-may-request-a-legal-hold
   - pt:catalog/capability/product-handover
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
 ---
 
 # Catalog version history
@@ -54,7 +56,7 @@ One of, each from a journey:
 
 ## Ends when
 
-The version of a term or rule that was in force at a given time, and who approved it, can be established from the history (graph description). In a product transfer: the history is complete for the handover (the Continuity steward's contribution in the graph). What "complete" means is not defined (Open questions, 1).
+The version of a term or rule that was in force at a given time, and who approved it, can be established from the history (graph description). In a product transfer: the whole history has passed to the receiving team, with the legal holds that cover it (steward survey, Product Evolution 15).
 
 ## Exceptions
 
@@ -66,12 +68,16 @@ Settled by a recorded decision or by the sources:
 - **The team is asked to set a legal hold or a retention period of its own.** It sets neither; both are set in Records management & retention (the same decision).
 - **The record is to be produced for a dispute or a request.** Production is Records production (Business Support Team; `pt:journey/ontology-records-request`, stage 4), not this capability.
 
+Decided 7 December 2026 (steward survey):
+
+- **When a version is in force.** Its version is recorded at approval, before publishing, in every journey, and it is in force from release (Product Evolution 16).
+- **A product transfer.** The whole catalog history passes with its holds (Product Evolution 15).
+
 Not settled; each is an open question:
 
-- What "in force" means: from approval, from publication or from the release of the behaviour (2).
 - How long the history is kept; no retention period is recorded (3).
 - Who is recorded as having approved, and whether that names a person (4).
-- What passes to a receiving team with the history, and who holds it afterwards (1).
+- Who holds the history after a transfer and carries out retention and legal holds (1).
 
 ## Rules it depends on
 
@@ -110,8 +116,8 @@ The journey map also shows it at the receipt of a correction notice in a Custome
 
 ## Open questions
 
-1. **What the history owes a handover.** The graph has the Continuity steward contribute "Completeness of the history for handover", and `pt:journey/product-transfer` uses the capability at stage 2. What makes the history complete, whether the whole history passes to the receiving team or successors, who holds it and carries out retention and legal holds afterwards, and whether a history under a legal hold may pass, are not recorded. The ontology itself passes by Product handover (`pt:catalog/contract/product-handover`).
-2. **What "in force" means.** A version may be approved, published and released in the product's behaviour at different times. Guidelines rule 3 has the catalog updated before behaviour changes, so the three need not coincide. Which moment the history records as "in force" is not recorded; it decides the answer to a dispute about what the product's rules were at a time.
+1. **What the history owes a handover.** The graph has the Continuity steward contribute "Completeness of the history for handover", and `pt:journey/product-transfer` uses the capability at stage 2. *Partly decided* (Product Evolution 15): the whole history passes, with its holds. Who holds it and carries out retention and legal holds afterwards is not recorded. The ontology itself passes by Product handover (`pt:catalog/contract/product-handover`).
+2. **What "in force" means.** *Decided* (Product Evolution 16): a version is recorded at approval and is in force from release, not from approval or publication.
 3. **Retention.** No retention period is written anywhere in the repository (the Business Support policy's open question 1), and no context-map row carries the retention schedule or a legal hold to Catalog stewardship & change control. Whether the history of approved meaning is ever disposed of is not recorded.
 4. **Who approved.** Whether the Catalog steward approves alone or the team by consensus is a gap on stage 4 of `pt:journey/meaning-approval`. Whether the history records a role, the team or a person is not recorded; if a person, it is personal data held in Catalog stewardship & change control.
 5. **The tie to contract and tool versions.** The graph gives the tie to this capability and the Contract and tool curator as contributor; whether the tie is recorded here or in Contracts & MCP tool catalog, and for which of contracts, API documentation, permissions and the MCP catalog, is not recorded.

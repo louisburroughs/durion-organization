@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
 ---
 
 # Standards exception advice: capability contract
@@ -55,6 +56,7 @@ Promises the Management Team's Standards subdomain the Technical Team's advice o
 4. An analysis prepared with AI help is not advice; Standards has no advice until the Standards proposer gives it ("An analysis prepared with AI help is not advice until the Standards proposer gives it"; candidate mode).
 5. No exception advice is given on a standard that is not an approved, published standard ("No advice is given on a standard that is not approved").
 6. The advice is kept in Technical standards for later revision of the standard (`tech:journey/standards-exception-advice`, outcome; candidate journey). No scenario: how it is kept is open (entry, open question 7).
+7. Advice is given only on an exception to an approved standard. A shortfall against a Business Support security policy is an exception request to Business Support's Security policy & risk, not to Standards, and a legal obligation cannot be excepted; no advice is given on either ("No advice is given on an exception to a security policy or a legal obligation"; Management steward-survey decisions, Shared Operations 3). While Standards decides, the standard applies and the risk is entered in the enterprise risk register (same decision); neither is done here.
 
 ## Error behaviour
 
@@ -66,7 +68,8 @@ Promises the Management Team's Standards subdomain the Technical Team's advice o
 | The advice is asked to grant or refuse an exception, to bind a team, or to change a team's product | `tech.declined.exception-advice-is-not-a-decision` (new) | Nothing is decided or changed (guarantees 2 and 3) | Standards decides the exception; the team changes its own product |
 | A team asks for advice on an exception before it has asked Standards | `tech.undecided.exception-advice-before-request` (new) | No advice is given on an assumed route | Stops and raises the open question (entry, open question 2) |
 | Advice is asked on a shortfall against an approved standard, not on a request for an exception | `tech.undecided.exception-advice-on-shortfall` (new) | No advice is given on an assumed link | Stops and raises the open question (entry, open question 3) |
-| The standard embeds a security policy or a legal obligation | `mgmt.undecided.exception-to-policy-or-obligation-route` (existing) | Nothing is decided on the advice alone | Stops and raises the open question (entry, open question 4) |
+| The exception asked for is to a Business Support security policy | `mgmt.not-permitted.security-policy-exception-outside-standards` (new, Management) | No advice is given (guarantee 7) | The team asks Business Support's Security policy & risk for the exception |
+| The exception asked for is to a legal obligation | `mgmt.not-permitted.legal-obligation-not-excepted` (new, Management) | No advice is given; the obligation applies (guarantee 7) | The team meets the obligation |
 | The request comes from a team no context-map row links to Standards for it | `mgmt.undecided.exception-request-route-for-team` (existing) | Open | Stops and raises the open question (entry, open question 5) |
 | The imposed change is a mandatory cross-team change or an ending AI model, not an approved standard, and an exception or a later date is wanted | `tech.undecided.exception-to-imposed-change-not-a-standard` (new) | No advice is given on an assumed route; the change stays as imposed | Stops and raises the open question (entry, open question 1); for a missed fixed date, `mgmt.undecided.missed-fixed-date-handling` |
 
@@ -101,7 +104,7 @@ Not reported: the request reaches Standards before the advice (precondition 1), 
 1. What an exception means in `pt:journey/external-change-into-roadmap` when the imposed change is not an approved standard (entry, open question 1).
 2. Advice to a team before it asks Standards, as `pt:journey/standards-exception` stages it (entry, open question 2).
 3. Advice on a shortfall (entry, open question 3).
-4. A standard that embeds a security policy or a legal obligation (entry, open question 4).
+4. Settled: a security-policy shortfall is an exception request to Business Support's Security policy & risk, and a legal obligation cannot be excepted (Shared Operations 3; guarantee 7). Where an approved standard only embeds such a policy or obligation, which part is excepted in Standards is not stated (entry, open question 4).
 5. Requests from teams other than Product Teams, including the Technical Team's own (entry, open question 5).
 6. Whether the requesting team receives the advice, and how the talk with the team happens with no context-map row (entry, open question 6); the fifth input rests on it.
 7. How the advice is kept for later revision (entry, open question 7); guarantee 6 rests on a candidate journey only.

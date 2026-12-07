@@ -41,7 +41,7 @@ Feature: Strategic theme setting
     Given an investor has expectations of Durion's strategy
     And a key account has said something that bears on strategy
     When the input is taken into theme setting
-    Then the investor's expectations come through Existing investor relations, as themes
+    Then the investor's expectations come through Existing investor relations
     And the key account's input comes through its Product Team
     And the investor's expectations bind the strategy only through an agreement, a board seat or a vote
 

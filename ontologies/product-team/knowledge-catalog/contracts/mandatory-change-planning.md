@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
 ---
 
 # Mandatory change planning: capability contract
@@ -61,7 +62,7 @@ Promises the team's members and the Management Team's Shared services management
 2. Nothing in a draft is the team's planned work until the members approve it; an AI agent may fit the change against other commitments and draft the plan and the progress report (scenario "A drafted plan is not the team's plan"; graph mode reason).
 3. Other planned work is re-planned only once the team has decided the trade-off by consensus, and the mandatory change itself is not set aside by that decision (scenario "Other work displaced by the change is re-planned only on the team's decision"; Management domain map, Decisions from review, "Who runs a change that every Product Team must make by a fixed date?"; graph relation to Consensus decisions & escalation).
 4. The team's plan is never submitted to the Management Team for approval, and the team's progress goes back to Shared services management (scenario "The team's plan is not put to the Management Team for approval"; `mgmt:catalog/contract/mandatory-cross-team-change-coordination`, guarantee 4; cross-domain contract).
-5. A change that has not been declared mandatory is not planned as one (scenario "A change that has not been declared is not planned as mandatory"; same Management contract, guarantee 1).
+5. A change that has not been declared mandatory is not planned as one (scenario "A change that has not been declared is not planned as mandatory"; same Management contract, guarantee 1). Only declared mandatory changes are taken here; any other imposed change (a retired standard, an ending AI model) reaches planning through Roadmap prioritization and Roadmap item handoff, which carries any binding date with it (steward survey, Product Evolution 3).
 6. Planning does no work of the change in the product, makes no method or tooling, and changes no TMLU or allocation (`mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`, points 2 and 3; `pt:catalog/contract/work-planning`, guarantee on roadmap and commitments). No scenario.
 
 ## Error behaviour
@@ -117,5 +118,5 @@ No edge to the stage 4 capabilities (Regulatory requirements translation, Standa
 3. How the members approve the plan, and what follows when it is not approved (shared with Work planning).
 4. What follows when the team will miss the fixed date.
 5. How the Technical Team's method and tooling reach the team.
-6. Whether a mandatory change enters the roadmap first (Roadmap item handoff) or is planned directly here; the journeys differ.
+6. Settled: a declared mandatory change is planned directly here; every other imposed change enters through the roadmap, with its binding date carried by Roadmap item handoff (guarantee 5; steward survey, Product Evolution 3).
 7. Guarantee 6 has no scenario. No legal point is stated; none has a source in the RAG for this capability.

@@ -61,7 +61,7 @@ The Product Team map places the row in Product engineering. The graphs place the
 
 ## Permitted interactions
 
-Kind of interface: a **published constraint with help to meet it**. The screening result is not a judgement on the team's deal; it rests on the programme. Whether a result of "blocked" is a legal obligation the team must accept as it is (context-map design rule 4) is not stated in any catalog rule (open question 2).
+Kind of interface: a **published constraint with help to meet it**. The screening result is not a judgement on the team's deal; it rests on the programme. The result is a condition of signing and of activation, not of negotiation: the team may go on negotiating while a match awaits a decision, signs and activates only once the party is cleared, and a blocked result binds and closes the opportunity; a self-service sign-up waits for a clear result before billing (steward survey, Product Team, Go-to-Market 2; `mgmt:catalog/contract/sanctions-and-export-screening`, guarantee 8).
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ Kind of interface: a **published constraint with help to meet it**. The screenin
 | --- | --- | --- |
 | Screening result | none | Reported for the Management glossary |
 | Match | none | Reported for the Management glossary |
-| Cleared; Blocked | none | The journey's words; what "blocked" obliges is open |
+| Cleared; Blocked | none | The journey's words; for a prospective customer "blocked" binds and closes the opportunity (Go-to-Market 2) |
 | Trade-compliance advice | Business Support | Advice only; decides nothing |
 
 ## Error behaviour
@@ -84,8 +84,8 @@ Codes are raised by the capability contract; those marked *new* are proposed in 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The referral does not identify the party well enough to screen | `mgmt.not-ready.party-to-screen-not-identified` (*new*) | Completes the referral and refers again |
-| The result is asked for while a match awaits a decision | `mgmt.not-ready.screening-match-not-decided` (*new*) | Waits for the decision. Open: whether negotiation may go on meanwhile |
-| The decision on a match is that the party is blocked | `mgmt.declined.party-blocked-on-screening` (*new*) | Acts on the result. Open: what that obliges |
+| The result is asked for while a match awaits a decision | `mgmt.not-ready.screening-match-not-decided` (*new*) | May go on negotiating; does not sign or activate until the decision clears the party (Go-to-Market 2) |
+| The decision on a match is that the party is blocked | `mgmt.declined.party-blocked-on-screening` (*new*) | Closes the opportunity; the result binds (Go-to-Market 2) |
 | The programme has not said what is screened, against what | `mgmt.undecided.screening-scope-not-defined` (*new*) | Stops and raises the open question |
 
 ## Links
