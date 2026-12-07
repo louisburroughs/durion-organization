@@ -40,7 +40,7 @@ Promises the Product Team, Enterprise risk and whoever relies on Durion's record
 | Whether a legal hold covers the trail | That a hold covers entries, or that none does | Records management & retention (`bss:capability/legal-hold-handling`, guarantee 5). Open: no context-map row (open question 4) | no | for a disposal |
 | A model change notice | That a model the agent uses changes or is ending | Automation & agent tooling (Technical Team), through Product engineering (`tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice`) | no | when a model changes |
 | The corrected rule and the released tools | That the rule a halted agent acted on is corrected, and the corrected tools are released | Catalog stewardship & change control (correction); Release deployment, DevOps (release) (Product Development 5) | no | before a halted agent returns to full service |
-| Agent evaluation tooling | Evaluation tooling fit for a new model, when offered | AI & agent engineering, Technical Team, on its own context-map row to SRE and Product engineering (Product Development 5; row not yet in the context maps) | no | when the team chooses, for a model change |
+| Agent evaluation tooling | Evaluation tooling fit for a new model, when offered | Automation & agent tooling, Technical Team, on its own context-map row to SRE and Product engineering (Product Development 5; row not yet in the context maps) | no | when the team chooses, for a model change |
 
 ## Outputs
 

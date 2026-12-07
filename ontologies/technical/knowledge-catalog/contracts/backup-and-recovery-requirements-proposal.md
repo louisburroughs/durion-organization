@@ -17,6 +17,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
 ---
 
 # Backup and recovery requirements proposal: capability contract
@@ -27,6 +28,7 @@ Promises the Management Team's Standards subdomain that every set of proposed ba
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
+| A specialist draft | Backup and recovery requirements drafted by a specialist subdomain (steward survey, Architecture & Standards 4) | Open: the decision does not name the specialist subdomain (entry, open question 3) | no | Open |
 | Backup and recovery patterns | Patterns in the reference architectures | Reference architectures & patterns, same domain (row "proven patterns"; Reference architect) | no | when a pattern applies |
 | The corporate continuity plan the requirements sit beside | What the corporation's own plan relies on from products | Enterprise risk (graph edge). Open: no context-map row (entry, open question 2) | no | Open |
 | Reliability practices | Practices that help teams meet the requirements | Reliability & observability practices (graph edge). Open: no context-map row (entry, open question 3) | no | Open |
@@ -59,6 +61,7 @@ Promises the Management Team's Standards subdomain that every set of proposed ba
 4. Proposed requirements bind no team and stay advice until Standards approves them ("Proposed requirements bind no team and run no product's backups"; Technical domain map, Decisions from review).
 5. This capability runs, checks or rehearses no product's backups or recovery; each Product Team meets the approved requirements in its own product ("Proposed requirements bind no team and run no product's backups"; `mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk`, point 2).
 6. Nothing in the corporate continuity plan is set or changed here ("The proposal does not set the corporate continuity plan"; same policy, points 1 and 2).
+7. Backup and recovery requirements reach Standards only as submitted by Technical standards, and are decided in Standards' one approval capability ("Backup and recovery requirements reach Standards only through Technical standards"; steward survey, Architecture & Standards 4).
 
 Not promised, because nothing recorded supports it: what a testable form requires (entry, open question 1); what the requirements hold (open question 4); that the teams are consulted first (open question 5).
 
@@ -109,7 +112,7 @@ Edges to other capabilities of `mgmt:journey/technical-standard-approval`. Repor
 
 1. What a testable form requires (entry, open question 1).
 2. No row from Enterprise risk for the corporate continuity plan (entry, open question 2): precondition 4.
-3. No row from Reliability & observability practices (entry, open question 3): precondition 4.
+3. Which specialist subdomain drafts (decided that one does, not which; Architecture & Standards 4), and no row from Reliability & observability practices (entry, open question 3): precondition 4.
 4. What the requirements hold (entry, open question 4).
 5. Consultation before submission (entry, open question 5).
 6. Which Management capability decides (entry, open question 6).

@@ -95,7 +95,7 @@ operations:
       - "pt.not-ready.no-terms-to-negotiate"
       - "pt.declined.customer-credit-not-agreed"
       - "pt.undecided.negotiated-term-against-pricing-limit"
-      - "pt.undecided.terms-before-screening-result"
+      - "pt.declined.prospect-blocked-by-screening"
       - "pt.not-permitted.agreed-terms-not-a-signed-contract"
     permission: "pt:permission/customer-terms-negotiation/record-agreed-terms"
     callers:
@@ -104,7 +104,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether terms outside the set plans and prices need the team's consensus, and whether screening must come first, are open (contract open questions 3 and 6)."
+    open_note: "Whether terms outside the set plans and prices need the team's consensus is open (contract open question 6). Settled: screening need not come first; a pending match does not stop negotiation, a blocked result ends it (steward survey, Go-to-Market 2)."
 
   - id: "pt:operation/customer-terms-negotiation/record-negotiation-ended-without-agreement"
     purpose: "Record that a negotiation ended without agreed terms."

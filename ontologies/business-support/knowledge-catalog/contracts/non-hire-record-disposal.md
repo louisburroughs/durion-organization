@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/non-hire-record-disposal
 graph_nodes: [bss:capability/non-hire-record-disposal]
-sources: [bss:catalog/capability/non-hire-record-disposal, bss:catalog/specification/non-hire-record-disposal, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md]
+sources: [bss:catalog/capability/non-hire-record-disposal, bss:catalog/specification/non-hire-record-disposal, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)]
 ---
 
 # Non-hire record disposal: capability contract
@@ -57,7 +57,7 @@ Promises that the records Candidate screening support holds of candidates who we
 
 No rule entry of People Enablement's own. The rules sit in Data Management & Security and are recorded in the domain map, not yet as catalog entries (entry, "Rules it depends on"):
 
-- The retention schedule and legal holds reach everything Durion holds; whoever holds the record carries out the rule (domain map, Records management & retention; Decisions from review): guarantees 1 to 4.
+- The retention schedule and legal holds reach everything Durion holds; whoever holds the record carries out the rule (domain map, Records management & retention; Decisions from review): guarantees 1 to 4. Candidate screening support holds applicant records during screening and carries out the disposal of non-hire records itself (steward survey People Enablement 2).
 - Who may request a legal hold (domain map, Decisions from review): guarantee 3.
 
 ## Related capabilities

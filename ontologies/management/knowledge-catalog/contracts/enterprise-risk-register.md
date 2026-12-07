@@ -17,6 +17,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
 ---
 
 # Enterprise risk register: capability contract

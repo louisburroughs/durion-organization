@@ -7,9 +7,9 @@
 #          Recovering an at-risk account, stages 2 and 5),
 #          ontologies/product-team/domain-models/context-map.md ("renewal & expansion signals"; Customers, "renewals, reviews"),
 #          pt:catalog/contract/account-health-monitoring, pt:catalog/contract/renewal-management,
-#          pt:catalog/contract/account-expansion, pt:catalog/contract/feedback-collection-and-consolidation
-# Not covered, because undecided: how often a review falls due; what follows when a customer declines a
-# review or a diagnosis; whether recovery actions are agreed here; which data may be used and whether an
+#          pt:catalog/contract/account-expansion, pt:catalog/contract/feedback-collection-and-consolidation,
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 3 and 4)
+# Not covered, because undecided: how often a review falls due; which data may be used and whether an
 # outcome or signal may name a person. See Open questions in capabilities/customer-account-reviews.md.
 Feature: Customer account reviews
 
@@ -27,7 +27,7 @@ Feature: Customer account reviews
     Then the follow-up actions are recorded with the review's outcome
 
   Scenario: The cause of an at-risk account is diagnosed with the customer
-    Given an account has been flagged at risk
+    Given an account has been flagged at risk, or a risk has been seen in a customer account review
     When the Customer success partner, with the Support specialist, diagnoses the cause with the customer
     Then the cause of the risk is recorded as diagnosed with the customer
     And the at-risk flag alone is never recorded as the cause
@@ -42,3 +42,32 @@ Feature: Customer account reviews
     Given a review has recorded what the customer values or needs, or a diagnosis has recorded the cause of a risk
     When the review or diagnosis is complete
     Then those signals are passed to Customer feedback & discovery, where the Customer insight steward takes them in
+
+  Scenario: A risk seen in a review counts as an at-risk flag
+    Given an account has no at-risk flag from Account health monitoring
+    When the Customer success partner sees a risk to the account in a customer account review
+    Then the risk is recorded as an at-risk flag
+    And recovery of the account may start from it
+
+  Scenario: Recovery actions for an at-risk account are agreed as review follow-ups
+    Given the cause of an at-risk account has been diagnosed with the customer
+    When the Customer success partner and the customer agree recovery actions
+    Then the recovery actions are recorded as follow-up actions of the review
+
+  Scenario: The next review checks the result of recovery actions
+    Given recovery actions for an at-risk account were recorded as follow-ups of a review
+    When the next review is held with the customer
+    Then the result of the recovery actions is checked and recorded with that review's outcome
+
+  Scenario: A declined review or an accepted risk is recorded with its reasons and the team is told
+    Given an account is at risk
+    When the customer declines a review or a diagnosis, or the team accepts the risk instead of recovering the account
+    Then it is recorded in Customer account reviews with its reasons
+    And the team is told
+
+  Scenario: Customer success & accounts opens a support case for the customer with its agreement
+    Given recovery of an at-risk account calls for support
+    And the customer agrees that a support case be opened for it
+    When the Customer success partner opens the support case
+    Then the case is raised in Customer support for the customer, marked as raised by Customer success & accounts
+    And no support case is opened for the customer without its agreement

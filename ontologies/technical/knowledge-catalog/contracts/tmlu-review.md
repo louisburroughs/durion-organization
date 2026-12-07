@@ -43,7 +43,8 @@ Promises a Technical Team member and the team that the member's TMLU is reviewed
 | Evidence of delivered work against the member's commitments | What the member has delivered, set against the commitments | Project management (graph edge of `tech:role/work-coordinator`; which role supplies it stays parked), only on request after a shortfall is raised (Team Management 12) | yes | when a shortfall has been raised; otherwise Open: no source says a review cannot be held without it |
 | Evidence of what was agreed, gathered | What an AI agent may gather to prepare the review | Open: what may be read is not decided (open question 8) | yes | Open |
 | The review conversation | That people have held the review, and what they found | The member concerned and the team's members who take part, in person (no role in the graph stands for a member). Who takes part is Open (open question 5) | yes; held in the team's own TMLU records | always, for a result |
-| Facilitation of the review | That a TMLU facilitator supports the review | TMLU facilitation, Business Support Team (`tech:journey/tmlu-review-cycle`, stages 1 and 2). No context-map row (open question 9); not a stage of the advancement journey | no | when the team asks for it |
+| Facilitation of the review | That a TMLU facilitator supports the review | TMLU facilitation, Business Support Team (`tech:journey/tmlu-review-cycle`, stages 1 and 2). Business Support's TMLU facilitation serves the Technical Team, with a row in both maps (Team Management 9), not yet added (open question 9); not a stage of the advancement journey | no | when the team asks for it |
+| That evidence used was found wrong | That the recorded status behind evidence of delivered work used in the review has proved wrong | Project management (`tech:catalog/contract/progress-tracking`, guarantee 7) | yes | when it happens: the review is reopened (Team Management 12) |
 | The pay and reward decision | Open: whether the review depends on it (open question 4) | Talent retention, Management Team (`tech:journey/member-advancement`, stage 4) | yes | Open |
 
 ## Outputs
@@ -69,6 +70,8 @@ Promises a Technical Team member and the team that the member's TMLU is reviewed
 4. Only a fact about the review leaves Responsibilities & TMLUs: that it was held and which result it had, never the content of the TMLU or what was said ("What is said in a review stays in the team's own records"; `pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 4, *Proposed* there).
 5. The review decides no advancement and sets no role and no pay, and it changes no allocation of responsibilities (capability entry, Exceptions; `mgmt:catalog/policy/published-roles-and-base-pay`). No scenario (open question 10).
 6. Where Business Support's TMLU facilitator supports a review, Business Support holds no TMLU record and no record of the review (`bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`). No scenario: facilitation is not a stage of the advancement journey.
+7. After a raised shortfall the review takes evidence of delivered work from Project management, and if the recorded status behind it later proves wrong the review is reopened and the member told ("A review after a raised shortfall takes evidence of delivered work from Project management"; "Evidence later found wrong reopens the review"; Team Management 12).
+8. A TMLU agreed before the TMLU procedures were in force stands, and is reviewed against them at its next review ("A TMLU agreed before the TMLU procedures were in force is reviewed against them at its next review"; Team Management 9).
 
 ## Error behaviour
 
@@ -109,7 +112,7 @@ Edges to capabilities of `tech:journey/member-advancement` only.
 | --- | --- | --- | --- |
 | `tech:capability/responsibility-allocation` | precedes | `tech:capability/tmlu-review` | Both are in stage 5, "Update of responsibilities and TMLU"; the review is against "the responsibilities the member now holds" (`tech:journey/tmlu-review-cycle`, purpose) and the graph says the TMLU is revised "when responsibilities change". Not `requires`: a scheduled review needs no new allocation |
 | `mgmt:capability/pay-and-reward-decisions` | precedes | `tech:capability/tmlu-review` | Stage 4 comes before stage 5; no output of it is named as a precondition (open question 4) |
-| `tech:capability/tmlu-review` | precedes | `tech:capability/development-planning` | Stage 5 comes before stage 6; how the new development plan and the revised TMLU relate is not recorded (entry, open question 10) |
+| `tech:capability/development-planning` | requires | `tech:capability/tmlu-review` | A new development plan requires the TMLU review's result (Team Management 6). Replaces the `precedes` edge from stage order; the graph change is for pass 2 |
 
 No edge to `tech:capability/consensus-decision-making` (stage 2): whether the team's consensus recognises an advancement is the journey's gap. No edge to `tech:capability/advancement-and-transfer-reporting` or `mgmt:capability/advancement-outcome-intake` beyond the order of the stages.
 

@@ -27,19 +27,19 @@ operations:
     when_to_use: >-
       Use it when a team that cannot reach consensus on a matter has asked which resolution
       steps remain and has said which steps it has taken. It checks the team's account
-      against the steps the recorded sources name and, for a hiring decision, names
-      consensus facilitation where none has taken place.
+      against the steps the recorded sources name and, for any matter, names consensus
+      facilitation before escalation to Governance where none has taken place.
     when_not_to_use: >-
       Do not use it to decide whether the team escalates or to escalate for it. It presents
-      no step the sources do not name and treats no step as required beyond the decided
-      order for a hiring decision. Do not give it anything said in coaching or in a
-      facilitated discussion, or the content of the matter.
+      no step the sources do not name, and no step other than consensus facilitation as
+      required. Do not give it anything said in coaching or a facilitated discussion, the
+      content of the matter, or any fact held about an engagement.
     inputs:
       - fact: "Request for a check of remaining steps"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "An input fact, not something approved. No context-map row carries it (contract open question 2)."
+        note: "An input fact, not something approved. It reaches Business Support through Service request intake (steward survey, Coaching & Advice 4); the context-map rows are not yet recorded (contract open question 2)."
       - fact: "The kind of matter"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -49,17 +49,12 @@ operations:
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: always
-        note: "Proposed shape; never what was said in a step."
-      - fact: "That an engagement took place"
-        from: "open"
-        personal_data: true
-        required: open
-        note: "Whether a fact Coaching & Advice holds may be used towards the team before an escalation is open (contract open question 3)."
+        note: "The team's own account is the source (steward survey, Coaching & Advice 2); never what was said in a step."
       - fact: "The named steps"
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
         required: always
-        note: "No escalation path is published (contract open question 1)."
+        note: "Consensus facilitation before escalation to Governance for every matter; other steps information only (steward survey, Coaching & Advice 1). The escalation procedure is still to define (contract open question 1)."
     outputs:
       - fact: "The steps that remain"
         to: "pt:subdomain/consensus-decisions-escalation"

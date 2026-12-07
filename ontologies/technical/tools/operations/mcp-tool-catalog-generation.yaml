@@ -72,25 +72,31 @@ operations:
       approver_role: "tech:role/mcp-generator-maintainer"
       moment: before_effect
       what_is_approved: "That the tested version may be released to Product Teams."
-    open: true
-    open_note: "Contract open question 1: whether a version stops the run or leaves out an operation with no permissions entry."
+    open: false
+    open_note: "Settled by decisions-steward-survey, AI & Agent Engineering 4: an operation lacking documentation or a permissions entry is left out and reported, without stopping delivery."
 
   - id: "tech:operation/mcp-tool-catalog-generation/approve-generator-release"
     purpose: "Approve the release of a tested generator version so that Product Teams may run it."
     kind: command
     when_to_use: >-
       Use it when a person holding the MCP generator maintainer role has checked a version tested
-      in a sandbox and finds it turns OpenAPI.yaml and permissions.yaml into a catalog without
-      assuming any permission.
+      in a sandbox, whose permission mapping has passed the test against the approved standard's
+      rules, and finds it turns OpenAPI.yaml and permissions.yaml into a catalog without assuming
+      any permission.
     when_not_to_use: >-
       Never called by an AI agent. It generates no team's catalog and requires no team to use the
-      version. Do not describe the permission mapping as checked against security policy while no
-      such check is defined.
+      version. Never release a version whose permission-mapping test has not passed, or while no
+      standard setting the permission-mapping rules is approved.
     inputs:
       - fact: "A generator version awaiting release"
         from: "tech:subdomain/mcp-tool-generation"
         personal_data: false
         required: always
+      - fact: "The permission-mapping rules"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+        note: "Rules of an approved standard (decisions-steward-survey, AI & Agent Engineering 3); none is approved yet."
       - fact: "The approval or the decline"
         from: "tech:role/mcp-generator-maintainer"
         personal_data: false
@@ -99,13 +105,16 @@ operations:
       - fact: "The released generator version"
         to: "pt:subdomain/contracts-mcp-tool-catalog"
         personal_data: false
+      - fact: "The register entry of a released version"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [3, 4]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 6, 8]
     errors:
       - "tech.not-found.generator-version-not-found"
       - "tech.not-ready.generator-version-not-tested"
-      - "tech.undecided.generator-security-check-not-defined"
-      - "tech.undecided.generator-release-route-not-decided"
+      - "tech.not-ready.permission-mapping-standard-not-approved"
+      - "tech.declined.permission-mapping-test-failed"
     permission: "tech:permission/mcp-tool-catalog-generation/approve-generator-release"
     callers:
       roles:

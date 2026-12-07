@@ -58,21 +58,19 @@ No input or output is about a named person. The plan is of roles; the people who
 
 1. The plan states the numbers and kinds of roles the company as a whole will need ("A workforce plan is drafted for the company as a whole").
 2. The plan names no person, and what is passed on from it is of roles and numbers ("A workforce plan is drafted for the company as a whole"; "A plan that leads to collective measures is passed to Employment & separation").
-3. A plan put forward fits the funding envelopes (entry, "Where it sits": graph, "the funding envelopes the plan must fit"). No scenario: what happens when the needs do not fit is open.
-4. Only a draft the accountable role has approved is put to the Management Team; a draft that is not approved does not stand ("A draft stands as the workforce plan to be agreed only when the accountable role approves it").
-5. The plan decides no team's hiring: it opens no vacancy, selects no person and approves or declines no team's intention ("The plan does not decide a team's hiring").
+3. A plan that does not fit is cut until it fits, and the gap is passed to Capital planning; the plan reopens no funding envelope ("A plan that does not fit is cut and the gap goes to Capital planning"; steward survey Human Resources 15).
+4. The plan stands only once the Management Team agrees it by consensus, which is its only approval ("The Management Team's consensus is the only approval of the plan"; steward survey Human Resources 15).
+5. The plan informs the teams and binds none: it opens no vacancy, selects no person and approves or declines no team's intention ("The plan does not decide a team's hiring"; steward survey Human Resources 15).
 6. Only a plan the Management Team has agreed is carried forward, and the changes it calls for are passed on as a reason to set or revise the role and pay frameworks and the hiring procedures ("An agreed plan is carried into the role frameworks and hiring procedures").
 7. Where the agreed plan leads to collective measures, that part has passed to Employment & separation ("A plan that leads to collective measures is passed to Employment & separation").
+8. A signalled collective measure is sized here in aggregate and passed to Collective separation measures with no person named; who is affected is named there, not here ("The signal of a collective measure is sized in aggregate"; steward survey Human Resources 3).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The team capacity needs or the funding envelopes have not been supplied | `mgmt.not-ready.workforce-plan-inputs-missing` | No plan is drafted | Asks Product portfolio management or Capital planning for the missing input |
-| The needs do not fit the funding envelopes | `mgmt.undecided.workforce-needs-exceed-funding-envelopes` | No plan that exceeds the envelopes is put forward (guarantee 3). Open: what gives way | Stops and raises the open question (entry, open question 3) |
+| The team capacity needs have not been supplied | `mgmt.not-ready.workforce-plan-inputs-missing` | No plan is drafted | Asks Product portfolio management for the team capacity needs |
 | The teams' staffing intentions are needed and no way of gathering them is decided | `mgmt.undecided.staffing-intentions-collection` | The plan is drafted without them, or not at all: Open. Nothing is asked of a team as an approval | Stops and raises the open question (entry, open question 1) |
-| A team's need or hiring intention differs from the plan | `mgmt.undecided.membership-need-and-workforce-planning` | The team's hiring decision is untouched (guarantee 5). Open: how the two relate | Stops and raises the open question (entry, open question 2) |
-| The accountable role does not approve the draft | `mgmt.declined.workforce-plan-not-accepted` | The draft does not stand and is not put to the Management Team | Redrafts |
 | The Management Team does not reach consensus on the plan | `mgmt.declined.consensus-not-reached` | The plan is not agreed and nothing is carried forward. Open: whether the Management Team's deadlock route applies | See [consensus decision-making](common-consensus-decision-making.md) |
 | Carrying forward is asked for a plan the Management Team has not agreed | `mgmt.not-ready.workforce-plan-not-agreed` | Nothing is passed to the frameworks, the procedures or Employment & separation | Waits for the team's agreement |
 | The workforce plan is asked for and none has been agreed | `mgmt.not-found.workforce-plan-not-made` | Nothing is returned as the plan; a draft is never returned as the agreed plan | Open: what a team relies on meanwhile |

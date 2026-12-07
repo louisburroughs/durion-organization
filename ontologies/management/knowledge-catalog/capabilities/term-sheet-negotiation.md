@@ -51,13 +51,16 @@ Settled by a map or a catalog entry:
 
 - Modelling terms and comparing options agrees nothing: a person negotiates and agrees (candidate mode).
 - The list of who may bind the company is kept in Governance; New investor relations keeps no list of its own ([signing authority policy](../policies/signing-authority-kept-in-governance.md)).
+- Terms the Management Team has not agreed by consensus, or the board has not approved through Board reporting, are not agreed (Finance & Investor Relations 2).
+- Outside legal counsel supports the term sheet and financing documents (Finance & Investor Relations 2).
+- A term sheet going to a prospective investor passes the compliance gate first: every outward raise document does (Finance & Investor Relations 14).
+- An investor counts as committed once the financing documents are signed (Finance & Investor Relations 15).
 
 Not settled; each is an open question:
 
-- Who may agree or sign a term sheet for the company: signature authority for financing documents is not recorded (journey gap, stage 5).
-- Whether the board or the Management Team must approve the terms before they are agreed.
+- Who on Governance's list may sign financing documents: the list's content for them is not recorded (journey gap, stage 5).
 - The terms on offer do not fit the capital plan.
-- Legal support of the financing documents: no capability covers it.
+- The board refuses the terms.
 - The prospective investor withdraws, or the company ends the negotiation.
 - What a term sheet binds the company to. No source in the RAG; no rule is stated here.
 
@@ -66,7 +69,7 @@ Not settled; each is an open question:
 - [The list of who may bind the company is kept in Governance](../policies/signing-authority-kept-in-governance.md) (Management Team, draft).
 - [What leaves the company passes the disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md) (Management Team, draft): bears on what is given to the prospective investor during negotiation.
 - "Raises are sized to the plan" (context map, Capital planning to New investor relations). Recorded on the map; no catalog entry.
-- "Where the substance of a Management capability is legal advice or legal judgement, outside legal counsel provides it" (domain map, Decisions from review). The graph records this capability as in-house; how legal advice on the terms is obtained is open (Open questions 2).
+- "Where the substance of a Management capability is legal advice or legal judgement, outside legal counsel provides it" (domain map, Decisions from review), confirmed for financing documents by Finance & Investor Relations 2. The graph records this capability as in-house, which still holds: counsel supports, New investor relations negotiates.
 
 ## Used by
 
@@ -91,9 +94,9 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **Who may agree and sign a term sheet for the company.** The journey records it as a gap. The signing authority register holds the list, but nothing records who is on it for financing documents, and no context-map row carries signing authority to New investor relations. The contract stops on `mgmt.undecided.signing-authority-not-defined`.
-2. **Legal support of the financing documents.** The journey names Business Support's Contract counsel, whose contract drafting is framed for product contracts; the decision on Management legal advice points to outside counsel; the graph has this capability in-house. Three sources, no answer. See the run notes, conflicts.
-3. Whether the terms need approval by the board or by the Management Team's consensus before they are agreed, and whether that differs from the decision to raise (journey gap, stage 2).
+1. **Who may agree and sign a term sheet for the company: partly settled.** A signatory on Governance's list signs (Finance & Investor Relations 2), but nothing records who is on the list for financing documents, and no context-map row carries signing authority to New investor relations. The contract stops on `mgmt.undecided.signing-authority-not-defined`.
+2. **Legal support of the financing documents: settled.** Outside legal counsel supports them (Finance & Investor Relations 2). The journey's stage 5 still names Business Support's Contract counsel; by which route counsel is instructed is not recorded.
+3. **Approval of the terms: settled.** Management Team consensus, then the board through Board reporting (Finance & Investor Relations 2). Whether the decision to raise (journey stage 2) is approved the same way is for Strategy & Governance to confirm; what follows a board refusal is not recorded.
 4. What happens when the terms on offer do not fit the capital plan: whether the plan is changed, the terms refused, or the matter taken elsewhere.
 5. Whether a term sheet may be agreed with several prospective investors in one raise, and how they relate.
 6. What a term sheet binds the company to, and which securities rules bear on it (US federal and Delaware first, the states involved, then Canada). No source in the RAG.

@@ -21,6 +21,9 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
 ---
 
 # Profit share allocation: capability contract
@@ -41,7 +44,7 @@ Promises a Product Team, and those who pay out or spend what it allocates, that 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The agreed split | The portions of the period's profit participation the team has agreed for marketing, bonuses and R&D | Profit participation allocation; Profit participation steward | no |
+| The agreed split | The portions of the period's profit participation the team has agreed for marketing, bonuses and R&D | Profit participation allocation; Profit participation steward; the team decision record (Consensus decisions & escalation), which holds the split and the bonus structure only (Finance 4). Open: no context-map row carries it there | no |
 | The bonus portion | The part agreed for bonuses | Profit participation allocation, for Bonus structure design (same subdomain; its contract, precondition 4) | no |
 | The marketing and R&D portions | The parts agreed for marketing and for R&D | Profit participation allocation, for Marketing fund allocation and R&D fund allocation (same subdomain), which commit them over the rows "marketing fund" and "R&D fund" | no |
 

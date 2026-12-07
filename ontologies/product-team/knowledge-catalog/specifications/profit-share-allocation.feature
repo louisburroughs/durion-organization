@@ -18,7 +18,7 @@ Feature: Profit share allocation
     Given the Business Support Team has calculated the Product Team's profit participation for the period under the Management Team's rules
     And the Profit participation steward has put a proposed split between marketing, bonuses and R&D to the team
     When the Product Team agrees the split by consensus
-    Then the agreed split is recorded
+    Then the agreed split is recorded in the team decision record
     And the bonus portion of the profit share is known for the team's bonus structure
     And the marketing and R&D portions are known
 
@@ -47,3 +47,18 @@ Feature: Profit share allocation
     Given the Product Team has agreed the bonus portion of its profit share
     Then no bonus is paid on the agreed split alone
     And bonuses are paid only on bonus allocations the team sends to Payroll & benefits of the Management Team
+
+  # Decision: Finance 2.
+  Scenario: A stake every member shares does not stop the split
+    Given every member of the Product Team has a stake in the bonus portion
+    And the stake is declared
+    When the Product Team seeks consensus on the split
+    Then the shared stake does not stop the decision
+
+  # Decision: Finance 4.
+  Scenario: A correction to sent bonus allocations that changes the split needs the team's consensus
+    Given the Product Team has sent bonus allocations to Payroll & benefits that are not yet paid
+    And a correction would change the split between marketing, bonuses and R&D
+    When the changed split is put to the Product Team
+    Then the correction is sent only once the Product Team agrees the changed split by consensus
+    And until then the agreed split stays as it is

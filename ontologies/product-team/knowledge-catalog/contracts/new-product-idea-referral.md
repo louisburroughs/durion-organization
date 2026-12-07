@@ -16,6 +16,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)
 ---
 
 # New product idea referral: capability contract
@@ -26,9 +28,10 @@ Promises whoever works on a new product proposal that a new product idea in New 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The innovation | An innovation discovered in the team and held in Local innovation | Local innovation (same subdomain; discoveries arrive from Product engineering, context map: "discoveries"). Open: other origins of an idea (open question 1) | no, as *Proposed* (the innovation is described; no person is named) | always |
+| The innovation | An innovation discovered in the team and held in Local innovation | Local innovation (same subdomain; discoveries arrive from Product engineering, context map: "discoveries"). Ideas from a customer need or a scope review do not come through here: they go straight to New product & ontology proposals (Product Evolution 7) | no, as *Proposed* (the innovation is described; no person is named) | always |
 | The scope of the existing product | What the team's present product mandate covers | Product roadmap & improvement (same domain). Open: how the scope is stated (open question 3) | no | always |
-| The decision on the referral | That the accountable role approves or declines passing the drafted referral on | Innovation liaison (candidate role) | no | always, before anything is passed on |
+| The decision on the referral | That the accountable role approves or declines passing the drafted referral on; the Innovation liaison decides alone, with no consensus of the team (Product Evolution 1) | Innovation liaison (candidate role) | no | always, before anything is passed on |
+| The take-up | That the Venture proposer has taken the referred idea up, or declined it with reasons | Venture proposer, New product & ontology proposals (same domain; Product Evolution 7) | no | to end the referral |
 
 ## Outputs
 

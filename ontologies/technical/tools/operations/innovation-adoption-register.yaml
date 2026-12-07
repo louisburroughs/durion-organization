@@ -80,12 +80,21 @@ operations:
         from: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
         required: always
+      - fact: "The origin team"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "When the packaged innovation started in a Product Team (steward survey decision, Experimentation & Innovation 2)."
     outputs:
       - fact: "An adoption report"
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
-    preconditions: [3, 4]
-    guarantees: [2, 3, 4, 5, 6, 7, 8]
+      - fact: "An adoption report to the origin team"
+        to: "pt:subdomain/local-innovation"
+        personal_data: false
+        note: "On the existing 'innovations discovered locally' link (Experimentation & Innovation 2); the context-map rows do not name it yet."
+    preconditions: [3, 4, 5]
+    guarantees: [2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "tech.not-ready.adoption-report-incomplete"
       - "tech.not-found.recommendation-not-in-register"

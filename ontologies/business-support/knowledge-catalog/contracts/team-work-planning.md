@@ -45,22 +45,24 @@ Promises the Business Support Team that it has one current work plan, that a dra
 | --- | --- | --- | --- |
 | The draft or revised plan | The proposed plan of the team's work | The team, for its consensus (Consensus decisions & escalation) | yes |
 | The team's current work plan | Which work the team plans, and which member is planned to do it | Project management (Work-to-commitment matching; Progress tracking); the team's members | yes; held in Project management |
-| A divergence between work and commitments | That planned work and a member's commitments diverge; never the commitments' content | Responsibilities & TMLUs (Business Support TMLU record keeper, for TMLU review; `bss:journey/team-work-planning-cycle`, stage 5) | yes |
+| A divergence between work and commitments | That planned work and a member's commitments diverge; never the commitments' content. Only shown: any member may raise a missed commitment in TMLU review (steward survey, Team Management 7) | The team's members; Responsibilities & TMLUs when a member raises it (`bss:journey/team-work-planning-cycle`, stage 5) | yes |
 
 ## Preconditions
 
-1. The team's work items and expected demand are set out ("A drafted work plan becomes the team's plan when it is approved", Given; `bss:journey/team-work-planning-cycle`, stage 1). Which capability sets them out for Project management is Open (open question 1).
-2. For approval: a draft or revised plan has been proposed (same scenario, Given).
+1. The team's work items and expected demand are set out ("A drafted work plan becomes the team's plan when the team agrees it", Given; `bss:journey/team-work-planning-cycle`, stage 1). Which capability sets them out for Project management is Open (open question 1).
+2. For the team's agreement: a draft or revised plan has been proposed (same scenario, Given).
 
 That a new member has agreed first responsibilities and has a recorded first TMLU is the order `bss:journey/new-member-onboarding` gives (stages 3 and 4 before stage 5) and the Given of "A new member is included in the team's work plan". It is not written as a precondition: no source makes it a condition of planning work for a member.
 
 ## Guarantees
 
-1. An approved plan is the team's current work plan, and progress can be tracked against it ("A drafted work plan becomes the team's plan when it is approved"; `bss:journey/team-work-planning-cycle`, outcome).
-2. A draft or a revision changes nothing until it is approved; the current plan stands ("A draft changes nothing until it is approved"; graph mode, a candidate).
-3. Once a revised plan that includes work for a new member is approved, the team's current plan includes the member ("A new member is included in the team's work plan"; `bss:journey/new-member-onboarding`, stage 5).
-4. The plan allocates no responsibility and changes no TMLU commitment; a divergence between work and commitments is passed on for the review of the member's TMLU ("The plan changes no responsibility and no TMLU commitment"; `bss:journey/team-work-planning-cycle`, stage 5).
+1. A plan the team has agreed by consensus is the team's current work plan, and progress can be tracked against it ("A drafted work plan becomes the team's plan when the team agrees it"; `bss:journey/team-work-planning-cycle`, outcome; steward survey, Team Management 4).
+2. A draft or a revision changes nothing until the team has agreed it by consensus; the work coordinator's confirmation alone does not make it stand, and the current plan stands ("A draft changes nothing until the team has agreed it"; steward survey, Team Management 4).
+3. Once the team agrees a revised plan that includes work for a new member, the team's current plan includes the member ("A new member is included in the team's work plan"; `bss:journey/new-member-onboarding`, stage 5).
+4. The plan allocates no responsibility and changes no TMLU commitment; a divergence between work and commitments is only shown, for any member to raise in the review of the member's TMLU ("The plan changes no responsibility and no TMLU commitment"; `bss:journey/team-work-planning-cycle`, stage 5; steward survey, Team Management 7).
 5. The plan holds nothing of the content of a TMLU and no reason for an absence (entry, Personal data; *Proposed* shape; no scenario).
+6. Work is planned before it is matched: matching starts from the agreed plan, and no work is matched that is not in it ("Work is planned before it is matched to commitments"; steward survey, Team Management 8).
+7. When spending diverges from the operating budget, the work plan is adjusted under the same planning agreement (the team's consensus), and the plan never changes the operating budget itself ("The work plan is adjusted when spending diverges from the operating budget"; steward survey, Team Management 10).
 
 ## Error behaviour
 

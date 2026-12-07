@@ -20,9 +20,8 @@ operations:
     purpose: "Put a change in the law to the third-party expert service, to say whether and how it binds Durion."
     kind: command
     when_to_use: >-
-      Use it when a law, regulation or binding obligation affecting Durion has been
-      enacted, amended or newly applies, or when Compliance has published a new version of
-      the obligations register that the view must be read against.
+      Use it when watching the law shows that a law, regulation or binding obligation
+      affecting Durion has been enacted, amended or newly applies.
     when_not_to_use: >-
       Do not use it for a team's question about its own plan: that is legal constraint
       explanation. Do not use it to ask for a privacy requirement, a template or a
@@ -32,17 +31,12 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "Open: how a change comes to be known."
-      - fact: "The published version of the obligations register"
-        from: "mgmt:subdomain/compliance"
-        personal_data: false
-        required: conditional
-        note: "When a version is published."
+        note: "Watched for here (Legal 14). Open: which sources are watched and how often."
       - fact: "Obligations arising from signed contracts"
         from: "bss:role/contract-counsel"
         personal_data: false
         required: conditional
-        note: "When one arises. Open: whether they belong in the view, and whether a contract's named person may travel with them."
+        note: "When one arises. Open: whether they are passed to Compliance for the register, and whether a contract's named person may travel with them."
       - fact: "The jurisdictions involved"
         from: "open"
         personal_data: false
@@ -57,7 +51,6 @@ operations:
     errors:
       - "bss.not-ready.obligation-change-not-identified"
       - "bss.undecided.jurisdictions-involved-not-listed"
-      - "mgmt.not-ready.obligations-version-not-approved"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
     permission: "bss:permission/legal-obligation-tracking/hand-over-obligation-change"
     callers:
@@ -80,8 +73,8 @@ operations:
     when_to_use: >-
       Use it when the service returns its assessment of a change.
     when_not_to_use: >-
-      Do not use it to change the view or to tell anyone of the change: a recorded
-      assessment does not stand in the view until the Regulatory advisor has approved it.
+      Do not use it to tell anyone of the change: a recorded assessment is not passed on
+      until the Regulatory advisor has approved it.
     inputs:
       - fact: "The outside service's assessment"
         from: "external party: third-party legal expert service"

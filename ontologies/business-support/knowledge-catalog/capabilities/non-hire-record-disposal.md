@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/non-hire-record-disposal]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records, mgmt:rag/research-note-background-checks]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records, mgmt:rag/research-note-background-checks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)]
 ---
 
 # Non-hire record disposal
@@ -15,7 +15,7 @@ This capability is `basis: proposal` in the graph: no domain map names it. What 
 
 ## Where it sits
 
-Candidate screening support, in the People Enablement domain of the Business Support Team. The retention schedule, the disposal method and legal holds sit in Records management & retention; the retention rules for candidates' personal data come from Privacy & data protection (both in Data Management & Security). (A subdomain says where the responsibility lives; it does not act.)
+Candidate screening support, in the People Enablement domain of the Business Support Team. Candidate screening support holds the applicant record during screening and carries out Records management & retention's rules on it, disposal of a non-hire record included (decided 7 December 2026, steward survey People Enablement 2). The retention schedule, the disposal method and legal holds sit in Records management & retention; the retention rules for candidates' personal data come from Privacy & data protection (both in Data Management & Security). (A subdomain says where the responsibility lives; it does not act.)
 
 ## Roles
 
@@ -86,4 +86,4 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 4. Whether a candidate may ask for earlier deletion, or for a copy, is a privacy question for Privacy & data protection and depends on the jurisdiction.
 5. Catalog entries for the retention and legal-hold rules above are needed in the Data Management & Security domain; needs agreement from `bss-data-management-security`.
 6. No state model is written: the sources describe the rule (retain, then dispose; hold suspends) but not a lifecycle with named states for an applicant record.
-7. The capability is a proposal, not in the domain map. Should the Candidate screening support responsibility text mention applicant records?
+7. The capability is a proposal, not in the domain map. Should the Candidate screening support responsibility text mention applicant records? The decision of 7 December 2026 (People Enablement 2) makes Candidate screening support their holder, so the domain map text now trails it.

@@ -34,6 +34,7 @@ Promises a Product Team's members that work becomes the team's planned work only
 | The roadmap items to plan | Which agreed roadmap items are handed on for planning | Product roadmap & improvement (context map, "roadmap items"; Roadmap steward, graph: "Handoff of agreed roadmap items into planned work"; the candidate capability Roadmap item handoff, no contract yet) | no | when the roadmap starts the planning |
 | The retirement plan | The steps of a decided retirement, the contracts to be ended and the data to be returned, kept or deleted | Product succession & continuity (Retirement coordinator; `pt:catalog/contract/product-retirement-execution`, output "The retirement plan"). No context-map row carries it (open question 2) | no | when a retirement starts the planning |
 | The planned work the team already has | The work already planned | Project management | no | when replanning |
+| Work landing from another journey | Effort another journey places on the team (for example a support service review's follow-up work), which enters through planning before it is matched to commitments | The journey's own capability (steward survey, Management 17); a declared mandatory change enters through Mandatory change planning instead | no | when another journey hands work to the team |
 | The approval | That the drafted plan is approved | Work coordinator, for the members (*Proposed*; open question 3) | no | always, before a plan takes effect |
 
 Who does what, and the members' commitments, are not inputs here: they are inputs of Commitment and capacity matching, which sets the planned work against them.
@@ -60,6 +61,8 @@ Who does what, and the members' commitments, are not inputs here: they are input
 4. No retirement work is planned unless precondition 2 holds; planning decides no retirement and carries out no step of one ("No retirement work is planned without the Management Team's decision"; "A decided retirement is planned into the team's work", last Then).
 5. Planning changes no agreed roadmap, no TMLU and no allocation of responsibilities, and matches no work to a member ("Planning changes no roadmap, no TMLU and no allocation").
 6. The plan holds nothing of the content of a TMLU (`pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 4). No scenario (open question 8).
+7. Work that lands on the team from another journey becomes planned work here before Commitment and capacity matching sets it against members' commitments; a declared mandatory change enters through Mandatory change planning instead (scenario "Work from another journey is planned before it is matched"; steward survey, Management 17).
+8. A work plan, and a member's own planned work, need no consensus decision as a precondition: the team's consensus is a precondition only where an outcome binds the team (steward survey, Management 6). The plan does not settle a trade-off or change the roadmap (guarantee 5), which stay with the team's consensus.
 
 It promises nothing about dates: no source gives a planning period, and the terms of a notice to customers are open in Product retirement execution.
 

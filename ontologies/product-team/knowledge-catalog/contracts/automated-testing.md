@@ -43,7 +43,7 @@ Promises the Product Team, and DevOps which deploys its releases, that every bui
 | The pipeline tooling and CI checks | The tooling the tests run on | CI/CD practices & pipeline tooling, Technical Team, into DevOps ([`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](../../../technical/knowledge-catalog/contracts/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md)) | no | always |
 | The Product engineer's approval of the change | That the Product engineer has approved the built change | Product engineer (Product Development 7) | no | before a verified change goes to DevOps |
 | Test data | The data the tests run against: synthetic or masked; customer or production personal data only under an exception granted in Security policy & risk (Product Development 15) | Product engineering; an exception from Security policy & risk, Business Support Team | no, unless an exception is granted | always |
-| Agent evaluation tooling | Evaluation tooling fit for a new model | AI & agent engineering, Technical Team, on its own context-map row (Product Development 5; row not yet in the context maps) | no | for a model change, when offered |
+| Agent evaluation tooling | Evaluation tooling fit for a new model | Automation & agent tooling, Technical Team, on its own context-map row (Product Development 5; row not yet in the context maps) | no | for a model change, when offered |
 
 ## Outputs
 

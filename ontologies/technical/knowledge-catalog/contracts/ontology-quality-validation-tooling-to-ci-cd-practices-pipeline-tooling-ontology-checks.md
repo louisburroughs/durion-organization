@@ -19,6 +19,7 @@ sources:
   - tech:catalog/specification/pipeline-ontology-checks
   - tech:catalog/contract/pipeline-ontology-checks
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2 and 3)
 ---
 
 # Ontology quality & validation tooling to CI/CD practices & pipeline tooling, ontology checks: cross-domain contract
@@ -58,7 +59,7 @@ Kind of interface: **customer–supplier** inside the Technical Team (Technical 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Ontology quality & validation tooling | Make a release available; say what each check tests | Run a team's pipeline; package the checks as pipeline steps (Ontology check integration's work); require a team to run the checks; approve or block a team's release (capability contract, guarantees 2 to 4) |
-| CI/CD practices & pipeline tooling | Package a release as pipeline steps and offer them to Product Teams | Change what a check tests; run the steps in a team's pipeline or in production (Technical domain map, scope decisions). Open: whether it may package a measurement this subdomain has not released (open question 2) |
+| CI/CD practices & pipeline tooling | Package a release as pipeline steps and offer them to Product Teams' DevOps on "pipeline tooling, CI checks" (Knowledge Engineering 3) | Change what a check tests; make a failed check stop a team's pipeline (the team sets that; Knowledge Engineering 2); run the steps in a team's pipeline or in production (Technical domain map, scope decisions). Open: whether it may package a measurement this subdomain has not released (open question 2) |
 
 ## Shared meaning
 
@@ -75,7 +76,6 @@ Kind of interface: **customer–supplier** inside the Technical Team (Technical 
 | A release is asked for, or what it tests, before one has been made available | `tech.not-ready.pipeline-ontology-checks-not-published` | Waits for, or asks for, a release |
 | A measurement is to be packaged before it has been validated on more than one ontology | `tech.not-ready.ontology-measurement-not-validated` | Packages nothing of it |
 | Ontology quality & validation tooling is asked through this link to run a team's pipeline, approve or block a release, or require a team to run the checks | `tech.declined.outside-pipeline-ontology-checks` | The Product Team decides; only an approved standard binds a team |
-| It is needed which row carries the packaged steps on to a Product Team | `tech.undecided.pipeline-ontology-checks-route-to-teams` | Either side stops and raises the open question |
 
 ## Links
 
@@ -86,6 +86,6 @@ Kind of interface: **customer–supplier** inside the Technical Team (Technical 
 
 ## Open questions
 
-1. Which row then carries the pipeline steps to a Product Team: "pipeline tooling, CI checks" (CI/CD practices & pipeline tooling to DevOps) or "ontology validation tooling" (this subdomain to Catalog stewardship & change control). Needs agreement from `tech-delivery-practices-tooling` and `pt-product-ontology`.
+1. Settled 7 December 2026 (Knowledge Engineering 3): both routes are intended. The packaged pipeline steps go on "pipeline tooling, CI checks" to DevOps; the tools go on "ontology validation tooling" to Catalog stewardship & change control.
 2. The line between packaging the measurements as checks (here) and packaging checks as pipeline steps (Ontology check integration). Needs agreement from `tech-delivery-practices-tooling`.
 3. Whether anything comes back: packaging faults, or which teams run the steps.

@@ -54,9 +54,10 @@ A planned cost, the cost of the proposed yearly inflation adjustment included, i
 1. Shared and direct costs are assigned to every product by the same cost allocation method, so allocated costs compare like with like. Scenario: "Costs are assigned to every product by the same method".
 2. The books stay as the Management Team keeps them; no finance transaction is recorded by the Business Support Team. Scenario: "Applying the method changes nothing in the books".
 3. The allocated costs follow the method as it was agreed; applying the method never changes it. Scenario: "The method is applied as it stands".
-4. An allocation decides nothing: it sets no pay rate, it is never an approval or a refusal of a pay rate or of a team's budget, and the agreement of the adjusted published pay rates stays with the Management Team. Scenario: "An allocation informs and decides nothing".
-
-It does not guarantee that an allocation of the yearly adjustment's cost can be made at all: that waits on Open questions 1 and 2.
+4. An allocation decides nothing: it sets no pay rate and it is never an approval or a refusal of a pay rate or of a team's budget. Scenario: "An allocation informs and decides nothing".
+5. A planned cost, a planned pay adjustment included, is never allocated; the question goes to Pricing, budgeting & expense advisory. Scenario: "A planned cost is not allocated" (Financial Advisory 1).
+6. Costs of a period that is not closed are not allocated. Scenario: "Costs of a period that is not closed are not allocated" (Financial Advisory 1).
+7. Until a method is agreed, every product's costs are assigned by the same interim method, which is stated in the allocation, and the allocation is labelled provisional. Scenario: "Until a method is agreed, costs are assigned by a provisional method" (Financial Advisory 2).
 
 ## Error behaviour
 
@@ -64,10 +65,9 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The cost allocation method is not defined or not agreed (precondition 1) | `bss.undecided.cost-allocation-method-not-defined` (existing) | No costs are shown as allocated | Open: waits on Open question 2 |
 | The costs to be assigned have not been received from the books (precondition 2) | `bss.not-ready.team-books-and-actuals-not-received` (existing) | No allocation is made | Waits for the books and actuals from Accounting & financial reporting |
-| An allocation is asked for a planned cost that is not in the books, the cost of the proposed yearly inflation adjustment included | `bss.undecided.cost-allocation-of-planned-cost` | No planned cost is shown as allocated to a product, a budget or a P&L | Open: waits on Open question 1 |
-| The costs are for a period that is not closed | `bss.undecided.cost-allocation-from-open-period` | No allocation is given as if the figures were final | Open: entry, Exceptions; the same question as `bss.undecided.p-l-view-from-open-period` (existing) |
+| An allocation is asked for a planned cost that is not in the books, the cost of the proposed yearly inflation adjustment included | New code needed, proposed bss.declined.planned-cost-not-allocated (survey knock-on notes; replaces `bss.undecided.cost-allocation-of-planned-cost`, Financial Advisory 1) | No planned cost is shown as allocated to a product, a budget or a P&L (guarantee 5) | Asks Pricing, budgeting & expense advisory |
+| The costs are for a period that is not closed | New code needed, proposed bss.not-ready.period-not-closed (survey knock-on notes; replaces `bss.undecided.cost-allocation-from-open-period`, Financial Advisory 1) | No allocation is made (guarantee 6) | Waits for the period to be closed |
 | Allocated costs are asked for and no allocation has been made | `bss.not-found.no-cost-allocation-made` | Nothing is returned as allocated costs | Asks for the allocation to be made, or waits for the method and the costs |
 | Allocated costs are asked for by a reader no source names | `bss.undecided.cost-allocation-readers` | The allocated costs are not handed over | Open: Open question 5 |
 

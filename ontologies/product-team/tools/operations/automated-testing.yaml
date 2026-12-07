@@ -65,7 +65,7 @@ operations:
         required: always
         note: "A change goes to DevOps only once approved and its tests pass (Product Development 7)."
       - fact: "Agent evaluation tooling"
-        from: "tech:subdomain/ai-agent-engineering"
+        from: "tech:subdomain/automation-agent-tooling"
         personal_data: false
         required: conditional
         note: "For a model change, when offered; otherwise the team's own tests, with the gap recorded (Product Development 5)."
