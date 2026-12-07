@@ -20,6 +20,7 @@ sources:
   - pt:catalog/contract/backup-and-restore-operation
   - pt:catalog/contract/recovery-exercising
   - tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
 ---
 
 # Backup and recovery practice
@@ -36,7 +37,7 @@ The graph relates the capability to three subdomains in other domains:
 
 - **Technical standards** (Technical Team, Architecture & Standards), "proposal of the backup and recovery requirements". No context-map row joins Technical standards and Reliability & observability practices (open question 4; also `tech:catalog/capability/backup-and-recovery-requirements-proposal`, open question 3).
 - **Standards** (Management Team), "approval of the requirements". No context-map row carries the approved requirements to this subdomain (open question 4).
-- **SRE** (Product Team), "backup, restore and recovery exercises for the team's product". The only row from this subdomain to SRE carries "observability practices & tooling"; whether it also carries backup and recovery practice is not recorded (open question 3). The Product Team's Backup and restore operation sits in **DevOps**, where no row from this subdomain ends (open question 3).
+- **SRE** (Product Team), "backup, restore and recovery exercises for the team's product", and **DevOps**, where the Product Team's Backup and restore operation sits. The row from this subdomain to SRE and DevOps becomes "reliability and observability practices & tooling" and carries recovery practice; backup and recovery *requirements* still travel the standards path (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`). The two context maps still word the row "observability practices & tooling" and end it in SRE only until they are updated.
 
 The interface to Product Teams is an **open host service**: "Tooling the teams run themselves" (Technical context map, domain coupling).
 
@@ -78,7 +79,7 @@ Not settled; each is an open question:
 
 - The Standards steward's part at stage 4, and whether publication of the approved requirements belongs in that stage (open question 1).
 - Whether a practice may be offered before any requirements are approved (open question 2).
-- Which context-map rows carry the practice and tooling to SRE and DevOps (open question 3), and the approved requirements and check definitions to this subdomain (open question 4).
+- Which context-map rows carry the approved requirements and check definitions to this subdomain (open question 4). The practice and tooling reach SRE and DevOps on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1).
 - The line with Standards check definition and with the observability tooling capabilities (open questions 5 and 6).
 - Whether a recovery must be demonstrated before a practice is accepted (open question 7).
 

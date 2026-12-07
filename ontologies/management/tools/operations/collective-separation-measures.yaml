@@ -54,16 +54,23 @@ operations:
     purpose: "Record who is affected by the measure, inside Employment & separation."
     kind: command
     when_to_use: >-
-      Use it when a measure is planned and who is affected has been settled by whoever settles it.
+      Use it when a measure is planned and sized, and teams have had the chance to offer the people
+      affected other places; the people are named here (steward survey Human Resources 3).
     when_not_to_use: >-
-      Do not use it to choose who is affected on a criterion nobody has decided. Never called by an
-      AI agent without the person who leads the measure. It passes nobody's identity outside Human Resources.
+      Do not use it before teams have had the chance to offer places, or to choose who is affected
+      on a criterion nobody has decided. Never called by an AI agent without the person who leads
+      the measure. It passes nobody's identity outside Human Resources.
     inputs:
       - fact: "Who is affected"
-        from: "open"
+        from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: always
-        note: "Open: how this is determined and by whom (contract open question 4)."
+        note: "Named here (steward survey Human Resources 3). Open: the criteria (contract open question 4)."
+      - fact: "Places offered by teams"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "The offering team's own membership decision; no context-map row carries it yet."
       - fact: "Where each affected person works"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
@@ -72,12 +79,13 @@ operations:
       - fact: "Who is affected, held in Employment & separation"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [3, 7]
+    preconditions: [1, 2, 5]
+    guarantees: [3, 7, 8]
     errors:
       - "mgmt.not-ready.no-separation-cause-recorded"
       - "mgmt.not-ready.work-location-not-recorded"
       - "mgmt.undecided.affected-people-criteria"
+      - "mgmt.undecided.redeployment-before-separation"
     permission: "mgmt:permission/collective-separation-measures/record-people-affected"
     callers:
       roles:
@@ -85,7 +93,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How who is affected is determined is open (contract open question 4)."
+    open_note: "Who names the people and when is settled (steward survey Human Resources 3); the criteria, and how long teams have to offer places, are open (contract open question 4)."
 
   - id: "mgmt:operation/collective-separation-measures/check-notice-and-consultation-obligations"
     purpose: "Check which notice and consultation obligations Compliance has published for each place an affected person works."

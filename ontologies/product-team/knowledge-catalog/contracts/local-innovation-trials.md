@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6)
 ---
 
 # Local innovation trials: capability contract
@@ -33,7 +34,7 @@ Promises the rest of Local innovation that a trial of an innovation ends in a pe
 | The innovation | An innovation held in Local innovation | Local innovation (same subdomain; `pt:capability/innovation-capture`) | no, as *Proposed* | always |
 | The choice to try it | That the innovation is to be tried, what is tried and at what scale | Innovation liaison (candidate role; graph mode reason). Open: whether the team decides instead (open question 4) | no | always, before a trial is recorded |
 | A sandbox for the trial | A non-production environment to try the innovation in | SRE (Product Development; graph contributing role "Provision of the non-production sandbox for a trial"). No context-map row into Local innovation | no | Open: whether a trial runs in a sandbox or on the live product (open question 1) |
-| Funding for the trial | What the team has committed to pay for the trial | Open: Profit participation allocation (graph contributing role, "committed R&D fund") or the operating budget; no context-map row into Local innovation | no | Open (open question 2) |
+| Funding for the trial | What the team has committed to pay for the trial | The R&D share, from Profit participation allocation, once a profit share exists, committed when the team agrees the split by consensus with no separate consensus for the trial; until then the team's operating budget, from Team budget & P&L (Product Evolution 6). No context-map row runs from either into Local innovation (open question 3) | no | always, before a trial is recorded |
 | The judgement of value | Whether the trial showed the innovation has value, as the Innovation liaison judges it | Innovation liaison (candidate role) | no | always, before a trial result is recorded |
 
 ## Outputs

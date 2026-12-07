@@ -3,12 +3,12 @@
 # steward: TBD
 # capability: bss:capability/escalation-readiness-guidance
 # Roles named here are candidate roles from the graph; none is agreed.
-# Written for bss:journey/consensus-facilitation, stage 6. The capability is a proposal.
-# No scenario covers when a failed consensus is a persistent deadlock, which steps apply to a
-# matter other than a hiring decision, whether a step is required before an escalation, what
-# Coaching & Advice may tell a team about an engagement of only some of its members, what is
-# kept of a check, or the Business Support, Technical and Management Teams as the team guided:
-# all are open questions in the capability entry.
+# Written for bss:journey/consensus-facilitation, stage 6. The capability is kept (steward
+# survey, Coaching & Advice 1). The route for every matter (consensus facilitation, then
+# escalation to Governance) and what is told of an engagement (Coaching & Advice 2) are decided.
+# No scenario covers when a failed consensus is a persistent deadlock, what is kept of a check,
+# or the Business Support, Technical and Management Teams as the team guided: all are open
+# questions in the capability entry.
 Feature: Escalation readiness guidance
   A team that cannot reach consensus is helped, at its request,
   to check which resolution steps remain before it escalates to the Management Team.
@@ -20,11 +20,26 @@ Feature: Escalation readiness guidance
     Then the team learns which of those steps remain
     And whether to take a step and whether to escalate stay the team's own decisions
 
-  Scenario: For a hiring decision, consensus facilitation is named before escalation
-    Given a team cannot reach consensus on a hiring decision
+  Scenario: For any matter, consensus facilitation is named before escalation
+    Given a team cannot reach consensus on a matter
     And no facilitated discussion of it has taken place
     When the team asks which resolution steps remain
-    Then consensus facilitation is named as a step that remains before escalation to the Management Team
+    Then consensus facilitation is named as the step that remains before escalation to Governance
+    And the guidance blocks nothing
+
+  Scenario: Other earlier steps are information only
+    Given a team cannot reach consensus on a matter
+    And the team says it has not had direct discussion, renegotiation or conflict coaching on it
+    When the team asks which resolution steps remain
+    Then those steps may be named as information
+    And none of them is presented as required before escalation
+
+  Scenario: A fact about an engagement of some members is not told to the team
+    Given some of a team's members have had conflict coaching on a matter
+    And the matter has not been escalated
+    When the team asks which resolution steps remain
+    Then the guidance uses only the steps the team says it has taken
+    And nothing Coaching & Advice holds about the engagement is told to the team
 
   Scenario: Guidance is never a condition of an escalation
     Given a team that cannot reach consensus on a matter has not asked for guidance

@@ -37,9 +37,28 @@ Feature: Above-limit contract signature
     Then the contract is not signed
     And the corporation is not bound by it
 
+  Scenario: A corporate contract with no team limit is signed here
+    Given the Management Team makes a contract for the corporation that falls under no team's delegated limit
+    And the contract has been passed on for signature
+    When a person on the list of who may sign for or bind the company decides to sign it
+    Then the contract is signed for the corporation by that authorized signatory
+
   Scenario: The transaction contracts of a product sale are signed by someone who may bind the company
     Given the sale or spin-off of a product has been decided
+    And the board has resolved on it and any required vote has been certified
     And the transaction contracts have been passed on for signature
     When an authorized signatory signs them
     Then the transaction contracts are signed for the corporation
     And the product's intellectual property still passes only on an approved assignment
+
+  Scenario: A transaction is not signed without the board's resolution
+    Given a company-level transaction or the sale or spin-off of a product has been negotiated
+    And the board has not resolved on it, or a required vote has not been certified
+    When the transaction contracts are to be signed
+    Then the transaction contracts are not signed
+
+  Scenario: A failed vote ends the transaction as abandoned
+    Given a company-level transaction or the sale or spin-off of a product needs a vote
+    When the vote fails, or the signature does not take place
+    Then the transaction ends as abandoned
+    And the reasons are recorded in the corporate records

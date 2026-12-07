@@ -6,13 +6,14 @@
 #          edges to pt:subdomain/sre and mgmt:subdomain/workplace-technology-support, candidate);
 #          Business Support and Product Team context maps ("incident handling");
 #          bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling;
-#          bss:journey/security-incident-response, stage 1; pt:journey/security-incident-product-side, stage 1
+#          bss:journey/security-incident-response, stage 1; pt:journey/security-incident-product-side, stage 1;
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
 # rules: bss:catalog/policy/security-incidents-coordinated-below-declared-emergency,
 #        bss:catalog/policy/emergency-access-not-held-in-identity-access-management,
 #        mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk (point 5)
-# Not covered, because undecided: working hours, who is reachable and how fast; what happens when nobody
-# answers; the route to Workplace technology & support. See Open questions in
-# capabilities/out-of-hours-security-response.md.
+# Not covered, because undecided: working hours, which roles hold the on-call rotation and how fast they
+# answer; how long to wait before escalating; the route to Workplace technology & support. See Open
+# questions in capabilities/out-of-hours-security-response.md.
 Feature: Out-of-hours security response
 
   Scenario: A security alert or report outside working hours reaches a person who can start the response
@@ -38,3 +39,19 @@ Feature: Out-of-hours security response
     When the response goes on
     Then that access is sought from the Management Team's Workplace technology & support
     And no break-glass access is held or used in Security operations & incident response
+
+  Scenario: An on-call rotation of roles answers out of hours
+    Given it is outside working hours
+    When an alert or report is received
+    Then the role on call in the rotation is brought in to triage it
+
+  Scenario: Nobody answers out of hours
+    Given an alert or report has been received outside working hours
+    When no role on call answers
+    Then it escalates to the Management Team's emergency route
+
+  Scenario: A customer report out of hours comes straight here
+    Given a customer reports a suspected security incident in a product outside working hours
+    When the report is passed on
+    Then it is received through Out-of-hours security response, not through the team's SRE
+    And it starts triage, and the incident response starts only once triage confirms

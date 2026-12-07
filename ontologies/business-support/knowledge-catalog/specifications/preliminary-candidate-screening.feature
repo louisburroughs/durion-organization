@@ -3,6 +3,7 @@
 # steward: TBD
 # capability: bss:capability/preliminary-candidate-screening
 # Roles named here are candidate roles from the graph; none is agreed.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1 and 2)
 Feature: Preliminary candidate screening
   Candidates are filtered at a team's request and the screened shortlist is
   handed back, with the reasons each candidate passed, for the team to decide.

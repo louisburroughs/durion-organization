@@ -81,7 +81,7 @@ Not settled; each is an open question:
 No rule in a catalog governs this capability, and none was written.
 
 - Management domain map, Team Management: Project management ("matching it to members' commitments") and Responsibilities & TMLUs (the TMLU for Management Team members is not ratified). No catalog policy states them.
-- [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft): not enforced here; a match is a member's confirmation and an approval, not a collective decision. Whether a disputed match goes to the team's consensus is open (open question 6).
+- [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft): not enforced here; a match is a member's own confirmation, not a collective decision (steward survey decision, Team Management 3). Whether a disputed match goes to the team's consensus is open (open question 6).
 
 ## Used by
 
@@ -103,8 +103,8 @@ Which planned work is matched to which member, a member's confirmation, and the 
 ## Open questions
 
 1. **Where commitments are read from.** The graph description says "the commitments members have made"; a TMLU for Management Team members is not ratified (domain map, open question 2), so the recorded source is the allocation of responsibilities and the work plan. The Technical Team's capability of the same name matches to TMLU commitments.
-2. **Who approves a match.** The mode asks for a person's approval and the mode reason names the member ("each member confirms"). The contract and tool design take both (the member confirms, the work coordinator approves) as a proposal.
-3. **Unmatched work.** Nothing says whether work no member's commitments cover is replanned, taken to Responsibility allocation, taken to the team's consensus or becomes a membership need.
+2. *Settled (steward survey decision, Team Management 3):* the member's confirmation is the only approval of a match.
+3. *Settled (steward survey decision, Team Management 5):* unmatched work goes back to Responsibility allocation, then, if reallocation does not close it, to Membership & hiring.
 4. **Order against plan approval.** Whether planned work is matched before the plan is approved or after is not recorded (`mgmt:catalog/contract/team-work-planning`, open question 5).
 5. **Overcommitment.** No measure, threshold or period is defined (Management glossary, "Overcommitted (member)").
 6. **A member who declines a match.** Whether a disputed match goes to the team's consensus is not recorded.

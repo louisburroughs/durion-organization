@@ -55,7 +55,7 @@ Promises the Business Support Team that a stated staffing need states the skills
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The demand view or the view of work against commitments is missing | `bss.not-ready.staffing-need-inputs-missing` | No staffing need is drafted | Obtain the missing view (Service usage & demand reporting; Project management), then start again |
-| A drafted staffing need is to be passed on to the budget check and the accountable role has not approved it | `bss.not-ready.staffing-need-not-approved` | The need is not passed on (guarantee 2) | Ask the Business Support membership coordinator to approve or decline the draft |
+| A drafted staffing need is to be passed on to the budget check and the accountable role has not confirmed its wording | `bss.not-ready.staffing-need-not-approved` | The need is not passed on (guarantee 2) | Ask the Business Support membership coordinator to confirm or decline the draft's wording |
 | Whether a shortfall counts as a staffing need cannot be told, because no measure is defined | `bss.undecided.staffing-need-measure` | Open | Stops and raises the open question (entry, open question 2) |
 | The need appears to conflict with the company's workforce planning | `bss.undecided.staffing-need-and-workforce-planning` | Open: no source says how the two relate | Stops and raises the open question (entry, open question 4) |
 
@@ -87,7 +87,7 @@ Edges to capabilities of `bss:journey/member-hiring`. The last row rests on the 
 
 1. No context-map row carries the demand view from Service usage & demand reporting, or workforce planning from Talent acquisition, into Membership & hiring. No cross-domain contract was written and the tool design has no event.
 2. What makes a shortfall a staffing need is not defined.
-3. Guarantee 2 rests on the graph's candidate mode only; whether the accountable role's approval is wanted before the need goes to the budget check is not recorded.
+3. Settled; no longer open: the accountable role confirms the wording of the drafted need before it goes to the budget check; it is not an approval for the team (guarantee 2; steward survey, Team Management 4).
 4. How the company's workforce planning bears on the team's need; the input is marked Open.
 5. Which capability in Project management supplies the view of work against commitments.
 6. What is recorded when no staffing need is stated, and for how long, is not recorded.

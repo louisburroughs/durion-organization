@@ -50,3 +50,16 @@ Feature: Sandbox upkeep
     And the period has not yet passed
     When the sandbox is retired
     Then the record is not disposed of before the period has passed
+
+  Scenario: Records still to be kept move to a Technical Team record store when their sandbox is retired
+    Given a tools-development sandbox to be retired holds records still to be kept
+    When the sandbox is retired
+    Then the records are moved to a Technical Team record store under Records management & retention's rules
+    And the sandbox is reported as retired only once the records have moved
+
+  Scenario: Unattended upkeep stays inside the limits the Technical Team agreed
+    Given Tools-development sandboxes has proposed limits for unattended upkeep
+    And the Technical Team has not reached consensus on them
+    When upkeep is to update or retire a sandbox with no person present
+    Then nothing is updated or retired with no person present
+    And once the team has agreed the limits, unattended upkeep stays inside them and a person reviews it afterwards

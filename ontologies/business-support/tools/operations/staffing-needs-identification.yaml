@@ -66,7 +66,7 @@ operations:
     when_to_use: >-
       Use it when the team identifies skills or capacity it lacks, to prepare a staffing need for the accountable role to look at.
     when_not_to_use: >-
-      A draft changes nothing and is not passed on to the budget check until a person approves it.
+      A draft changes nothing and is not passed on to the budget check until a person confirms its wording.
       It never names a member or a candidate, and it never proposes or opens a vacancy.
     inputs:
       - fact: "The demand for the Business Support Team's services"
@@ -110,10 +110,11 @@ operations:
     open_note: "Contract open question 2: what makes a shortfall a staffing need is not defined. Open question 4: how workforce planning bears on the need."
 
   - id: "bss:operation/staffing-needs-identification/approve-staffing-need"
-    purpose: "A person approves the drafted staffing need, so that it is stated and goes to the check of the planned hire against the team budget."
+    purpose: "A person confirms the wording of the drafted staffing need, so that it is stated and goes to the check of the planned hire against the team budget."
     kind: command
     when_to_use: >-
-      Use it when the accountable role has read the drafted staffing need and finds it is the one to pass on to the budget check.
+      Use it when the accountable role has read the drafted staffing need and confirms its wording as the one to pass on to the budget check.
+      The confirmation is of the record, not an approval for the team (steward survey, Team Management 4).
     when_not_to_use: >-
       It decides nothing for the team and opens no vacancy: the need is not a consensus decision of its own,
       and the team decides by consensus on opening a vacancy only after the budget check.
@@ -124,7 +125,7 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "The skills and roles the team lacks, approved by the accountable role"
+      - fact: "The skills and roles the team lacks, with its wording confirmed by the accountable role (not an approval for the team)"
         to: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: false
     preconditions: [1, 2]

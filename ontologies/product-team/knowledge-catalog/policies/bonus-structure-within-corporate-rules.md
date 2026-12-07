@@ -56,3 +56,4 @@ A policy, not an invariant: a choice of the operating model that a recorded deci
 [^3]: Operating model, "Profit participation and compensation": "Membership in a Product Team is required to participate in defining its bonus structure."
 [^4]: `ontologies/product-team/domain-models/domain-map.md`, Purpose.
 [^5]: `ontologies/management/domain-models/domain-map.md`, Human Resources, Payroll & benefits row: "including paying the bonuses teams allocate from their profit participation"; Product Team context map, Management Team: "Profit participation allocation | bonus allocations | Out to the Management Team".
+[^6]: `ontologies/product-team/domain-models/decisions-steward-survey.md`, Finance 1 and Finance 3 (confirmed by The Board, 7 December 2026).

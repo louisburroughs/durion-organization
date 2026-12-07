@@ -114,9 +114,9 @@ Outside this journey, and so not reported as edges: Readiness review (`tech:capa
 
 ## Open questions
 
-1. Whether the Management Team must approve the criteria, or only the team's consensus is needed (entry, open question 1). `tech.undecided.advancement-criteria-approval-not-defined` stands in for the answer.
+1. *Closed (Talent Development 1):* only the team's consensus is needed; the Management Team is informed by report. Which report carries the criteria to it is not recorded.
 2. Where the criteria are published and who may read them (entry, open question 2). The journey's outcome names members, Product Teams and Business Support; the only rows from this subdomain to those teams carry "members available for selection". No cross-domain contract was written and no event is defined.
-3. Consultation with selecting teams (stage 2) and the check against pay and reward frameworks (stage 3) have no capability or context-map row that carries them (entry, open questions 3 and 4).
+3. The invitation of views (Talent Development 1) and the read of the published role and pay framework (Talent Development 2) are decided but have no context-map row yet; what follows when a draft does not fit the framework is open (entry, open question 3).
 4. Whether transfer has criteria of its own (entry, open question 5). The contract treats "the criteria" as one set.
 5. What happens to readiness findings resting on earlier criteria when a new version is published (entry, open question 6). The contract promises nothing about earlier versions.
 6. Whether any law bears on written criteria used for promotion and internal moves (US federal and the states involved, not listed; then Canada). No source is in the RAG, so no check is in this contract.

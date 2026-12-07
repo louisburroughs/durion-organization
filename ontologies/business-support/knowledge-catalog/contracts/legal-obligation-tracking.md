@@ -7,18 +7,18 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/legal-obligation-tracking
 graph_nodes: [bss:capability/legal-obligation-tracking]
-sources: [bss:catalog/capability/legal-obligation-tracking, bss:catalog/specification/legal-obligation-tracking, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/privacy-requirements-published-once-for-every-team, mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml]
+sources: [bss:catalog/capability/legal-obligation-tracking, bss:catalog/specification/legal-obligation-tracking, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/privacy-requirements-published-once-for-every-team, mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)"]
 ---
 
 # Legal obligation tracking: capability contract
 
-Promises those who rely on it (the Management Team's Compliance, Privacy & data protection and Contract support) a current view of the legal obligations that bind Durion, in which a change stands only when the third-party expert service has assessed it and the Regulatory advisor has approved it, and that each approved change is passed to Compliance; and promises them that tracking publishes and changes nothing but the view: not the obligations register, not a privacy requirement, not a template. It sits in Regulatory & compliance advisory. It states no law.
+Promises the Management Team's Compliance that changes in the law that bind Durion are watched for, assessed by the third-party expert service, approved by the Regulatory advisor and passed to it; Compliance's obligations register is the single source (decided 7 December 2026, Legal 14). Promises everyone that tracking keeps no view or register of its own and publishes or changes nothing: not the register, not a privacy requirement, not a template. It sits in Regulatory & compliance advisory. It states no law.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The change in the law | That a law, regulation or binding obligation affecting Durion has been enacted, amended or newly applies, where it comes from and its jurisdiction | Open: how a change comes to be known (entry, open question 2) | no | always |
+| The change in the law | That a law, regulation or binding obligation affecting Durion has been enacted, amended or newly applies, where it comes from and its jurisdiction | Watched for here (Legal 14). Open: which sources and how often (entry, open question 2) | no | always |
 | The published version of the obligations register | Obligations and their required controls, as Compliance has published them | Compliance (Management Team); [cross-domain contract](../../../management/knowledge-catalog/contracts/compliance-to-regulatory-compliance-advisory-legal-obligations.md), Exposed | no | when a version is published |
 | Obligations arising from signed contracts | That a signed contract binds Durion to something beyond the law | Contract support, Contract counsel (graph; inside Legal) | Open: a contract may name a person (entry, open question 5) | when one arises |
 | The jurisdictions involved | Which US states, and whether Canada, Durion's people and customers are in | Open: the states are not listed (entry, open question 3) | no | when known |

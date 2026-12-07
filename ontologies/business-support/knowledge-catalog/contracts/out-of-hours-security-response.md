@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
 ---
 
 # Out-of-hours security response: capability contract
@@ -30,7 +31,7 @@ Promises the teams, and a Product Team's SRE in particular, that a security aler
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The security alert | That an event needs action, with what is known of it | Security monitoring (same subdomain) | Open: yes where it names an account or a person | when monitoring raised it |
-| The report of a suspected security incident | That something suggests a security incident, as the reporter sees it | A Product Team's SRE (row "incident handling"); otherwise Open: a person, a customer or a vendor (journey trigger; no row) | Open | when a report is made |
+| The report of a suspected security incident | That something suggests a security incident, as the reporter sees it | A Product Team's SRE (row "incident handling"); a customer's report out of hours comes straight here (Data Management & Security 5; which Product Team capability passes it on, and its row, are open); otherwise Open: a person or a vendor (journey trigger; no row) | Open | when a report is made |
 | The decision to start the response | That the reachable Security incident responder starts the incident response | Security incident responder | no | before the response starts |
 
 ## Outputs

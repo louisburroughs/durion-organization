@@ -71,7 +71,7 @@ Codes with the prefix `pt` are in the Product Team's [`errors.md`](errors.md). A
 | The team is to take part and no walk has been organized | `pt.not-ready.no-walk-organized` | Nothing is offered or captured (guarantee 2) | Offer the improvement to show; the walk is organized in Team & individual coaching |
 | A lesson brought back is to change how the team works without the team's decision | `pt.declined.walk-lesson-not-adopted-by-team` | How the team works is unchanged (guarantee 3) | Put the lesson to the team's consensus decision |
 | The capability is asked to organize a walk, to decide what another team adopts, to have its adoption decided outside the team, or to share a product or technical innovation | `pt.declined.outside-cross-team-improvement-sharing` | Nothing of these is done (guarantees 2, 4 and 5) | Team & individual coaching for a walk; the other team; Consensus decision-making; Innovation sharing |
-| Material offered for a walk holds coaching content | `pt.declined.coaching-content-not-shown-at-walk` (new, steward survey, Management 13) | Nothing of it is shown (guarantee 7) | Remove the coaching content; it stays behind the confidentiality wall |
+| Material offered for a walk holds coaching content | pt.declined.coaching-content-not-shown-at-walk (new, steward survey, Management 13; not yet in `errors.md`) | Nothing of it is shown (guarantee 7) | Remove the coaching content; it stays behind the confidentiality wall |
 | Material to show touches customer data, personal data or confidential product material, and what may be shown is not defined | `pt.undecided.walk-material-confidentiality` | Nothing of it is shown | Stop and raise the open question (open question 2) |
 
 ## Rules enforced

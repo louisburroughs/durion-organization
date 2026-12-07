@@ -50,6 +50,8 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 5. No background check is carried out as part of screening (scenario "Screening does not include a background check"; decision of 4 December 2026).
 6. The requesting team holds the screened candidates and, for each, the reasons it passed the filter (scenario "The requesting team receives the screened candidates with reasons").
 7. No reason rests on a background check and no result of one is handed over (scenario "The handover carries nothing from a background check"; decision of 4 December 2026).
+8. The request is taken straight into Candidate screening support, and the service desk holds no candidate data: after delivery, the screening passes to Service usage recording as usage only (scenarios "A screening request comes straight to Candidate screening support" and "The delivered screening is recorded as usage without candidate data"; People Enablement 1).
+9. Candidate screening support holds the applicant records the screening creates and carries out Records management & retention's rules on them (scenario "Candidate screening support keeps the records the screening creates"; People Enablement 2).
 
 ## Error behaviour
 
@@ -94,7 +96,7 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 1. Whether a reference check is part of screening (left open by the decision of 4 December 2026). The answer would change the specification.
 2. Screening criteria, and whether they are checked against equal-employment rules first (entry, open question 2).
 3. Whether human review of each result is required by law: US federal law and the states involved, which are not listed; Canada after (entry, open question 1).
-4. Privacy requirements for candidate data are not written (Privacy & data protection). Business Support holding applicant records during screening runs into the Management domain map, open question 8, second point.
+4. Privacy requirements for candidate data are not written (Privacy & data protection). *Decided 7 December 2026 (People Enablement 2):* Candidate screening support holds applicant records during screening and carries out Records management & retention's rules on them; the Management domain map, open question 8, second point, still asks how that fits Human Resources' rule on personal data.
 5. Whether the team may consider a candidate the filter did not pass, and what it is told about such candidates (policy, open question 3; entry, open question 7).
 6. What the reasons must contain, and whether they are part of the applicant record (entry, open question 8).
 7. A screening where no candidate passed: what is handed over (entry, open question 9).

@@ -48,12 +48,14 @@ Promises Compliance (Management Team) that a prospective customer is referred to
 
 1. The prospect's details are passed to Compliance for trade screening ("A prospective customer is referred to Compliance for trade screening").
 2. The referral screens nobody and decides no result; the screening and its result are Compliance's ("The referral screens nobody").
-3. The result that comes back is recorded against the prospect and the Account executive is told ("The result is recorded against the prospect").
-4. Nothing is done about a prospect on an adverse result by rule alone: the Account executive acts ("An adverse result is acted on by a person"; rests on the graph's mode reason, candidate). What the action is, is Open.
+3. The result that comes back is recorded against the prospect in Sales & customer contracts and the Account executive is told ("The result is recorded against the prospect").
+4. A pending or missing result does not stop negotiation, but no contract is signed and no subscription is activated until the result is clear ("Negotiation may go on while a match is pending"; steward survey, Go-to-Market 2).
+5. A blocked result binds the team: the opportunity is closed and nothing is signed or activated for the prospect ("A blocked result closes the opportunity"; steward survey, Go-to-Market 2).
+6. A self-service sign-up is not billed and no subscription is activated for it until its result is clear ("A self-service sign-up is not billed until its result is clear"; steward survey, Go-to-Market 2).
 
 ## Error behaviour
 
-`pt.undecided.terms-before-screening-result` and `pt.undecided.prospect-data-safeguards` exist; the other codes are new with this contract.
+`pt.undecided.prospect-data-safeguards` exists; the other codes are new with this contract. `pt.not-ready.screening-not-cleared` and `pt.declined.prospect-blocked-by-screening` are new with the steward-survey decisions and are to be added to `errors.md`; they replace `pt.undecided.terms-before-screening-result`, `pt.undecided.adverse-screening-result-action` and `pt.undecided.self-service-sign-up-screening`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -61,10 +63,9 @@ Promises Compliance (Management Team) that a prospective customer is referred to
 | A referral or its result is looked for and none is recorded | `pt.not-found.screening-referral-not-found` | Nothing is returned | Refers the prospect |
 | The result is asked for and Compliance has returned none | `pt.not-ready.screening-result-not-received` | No result is given or assumed | Waits for Compliance |
 | The Product Team is asked to screen a prospect, or to give or change a result | `pt.not-permitted.screening-sits-in-compliance` | Nothing is screened or decided here (guarantee 2) | Takes it to Compliance (Management Team) |
-| An adverse result is recorded and it must be known what the team does, who decides or what the prospect is told | `pt.undecided.adverse-screening-result-action` | Nothing is done by rule alone (guarantee 4) | Stops and raises the open question (entry, open question 2) |
-| Terms are to be agreed, a contract signed or a subscription activated and no result has come back | `pt.undecided.terms-before-screening-result` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
+| A contract is to be signed, a subscription activated or a self-service sign-up billed, and the result is pending or has not come back | `pt.not-ready.screening-not-cleared` | Nothing is signed, activated or billed (guarantees 4 and 6) | Waits for Compliance's result; negotiation may go on |
+| Compliance has returned a blocked result and the sale is to go on | `pt.declined.prospect-blocked-by-screening` | The opportunity is closed; nothing is signed or activated (guarantee 5) | Closes the opportunity |
 | The referral or the result is to cross between Sales & customer contracts and Compliance and no context-map row carries it | `pt.undecided.screening-referral-handover-not-agreed` | No detail that names a person leaves the team on an unrecorded link | Stops and raises the open question (entry, open question 3) |
-| A self-service sign-up, or an existing customer, is to be screened | `pt.undecided.self-service-sign-up-screening` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
 | It must be known which details of a prospect may be passed or kept | `pt.undecided.prospect-data-safeguards` | Nothing is assumed | Stops and raises the open question |
 
 ## Rules enforced

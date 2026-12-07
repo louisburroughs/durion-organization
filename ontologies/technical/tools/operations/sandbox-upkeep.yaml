@@ -39,10 +39,10 @@ operations:
         personal_data: false
         required: always
       - fact: "The limits of unattended upkeep"
-        from: "open"
+        from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Not set, and no role is named to set them (contract open question 2)."
+        note: "Agreed by the Technical Team's consensus on a proposal from Tools-development sandboxes (steward survey decision, Experimentation & Innovation 1); not yet agreed (contract open question 2)."
     outputs:
       - fact: "The kept sandbox"
         to: "tech:subdomain/technology-research-experiments"
@@ -51,7 +51,7 @@ operations:
         to: "tech:role/sandbox-steward"
         personal_data: false
     preconditions: [1, 2, 5]
-    guarantees: [1, 3]
+    guarantees: [1, 3, 8]
     errors:
       - "tech.not-found.sandbox-not-found"
       - "tech.declined.not-a-tools-development-sandbox"

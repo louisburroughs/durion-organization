@@ -23,6 +23,9 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
 ---
 
 # Customer off-boarding: capability contract
@@ -51,7 +54,8 @@ Promises a departing customer that the end of its subscription is carried out by
 | The call to end the subscription | That the customer is off-boarded | Pricing & subscriptions (Subscription order handling, input "That the customer is off-boarded"). Open: no context-map row | Open, as above |
 | The call to close the environment | That the customer's environment and access are to be closed and its data returned or deleted | DevOps (Customer environment closure; *Closing a departing customer's environment*, stage 1). Open: no context-map row | Open, as above |
 | The call to stop billing | That billing on the ended subscription is to stop | Revenue collection & billing operations, Management Team (graph: "stopping of billing on the ended subscription"). Open: no context-map row; billing data already crosses from Pricing & subscriptions (open question 2) | Open, as above |
-| The reasons for leaving | What the customer said | Customer feedback & discovery (graph: "destination of the reasons customers give for leaving"; same domain) | Open, as above |
+| The reasons for leaving | What the customer said, with any contact person removed | Customer feedback & discovery (graph: "destination of the reasons customers give for leaving"; same domain) | no: a reason that names a contact is passed on with the contact removed (steward survey, Customer Experience 8) |
+| Notice that reasons were held back | That a reason naming a contact was passed on with the contact removed | Customer success partner | no |
 | Confirmation of completion | That the off-boarding is complete | External party: customers; for a retirement, the Retirement coordinator (Product retirement execution, input "That a step has been done where it sits") | Open, as above |
 
 ## Preconditions
@@ -61,6 +65,7 @@ Promises a departing customer that the end of its subscription is carried out by
 3. To return or delete customer data: the data rules are available, and no legal hold or retention rule keeps the data that is to be deleted (same scenario; scenario "Customer data under a legal hold or kept by the retention schedule is not deleted"; `bss:capability/subscription-end-data-handling`).
 4. To call for the ending of the subscription, the closure of the environment or the return or deletion of data: the Customer success partner has approved the off-boarding case (scenario "Nothing irreversible happens until a person has approved the case").
 5. To record the off-boarding as complete: the subscription is ended, the environment is closed and the data is returned, kept or deleted as the data rules say (scenario "An off-boarding is carried out by the published process and ends complete"). Open: whether the stopping of billing and the recording of reasons are conditions too (open question 6).
+6. For a retirement: a case is opened for each customer, and the closure of that customer's environment is called for only on its own approved case (scenarios "A product retirement opens one off-boarding case per customer" and "In a retirement each customer's environment closure is called for and approved per customer"; steward survey, Customer Experience 9).
 
 ## Guarantees
 

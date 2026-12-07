@@ -62,8 +62,9 @@ operations:
       walk can be organized.
     when_not_to_use: >-
       Never for a change the team has not agreed, or for a product or technical innovation (Innovation
-      sharing). It organizes no walk. Who decides what the team shows, and what may be shown when real work
-      touches customer or personal data, are open.
+      sharing). It organizes no walk. Never for material that holds coaching content: the team's side
+      declines it (steward survey, Management 13). Offering an agreed change needs no further consensus
+      (Management 6). What may be shown when real work touches customer or personal data is open.
     inputs:
       - fact: "The agreed process change"
         from: "pt:subdomain/project-management"
@@ -80,11 +81,10 @@ operations:
         personal_data: false
         # Whether material shown may touch personal data is open (contract open question 2).
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6, 7]
     errors:
       - "pt.not-ready.process-change-not-agreed-to-show"
       - "pt.not-ready.no-walk-organized"
-      - "pt.undecided.what-team-shows-at-walk"
       - "pt.undecided.walk-material-confidentiality"
       - "pt.declined.outside-cross-team-improvement-sharing"
     permission: "pt:permission/cross-team-improvement-sharing/propose-improvement-to-show"
@@ -94,7 +94,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 2: who decides what the team shows, and what may be shown."
+    open_note: "Contract open question 2: what may be shown when real work touches customer or personal data. Settled by the steward survey (7 December 2026): no further consensus is needed to offer an agreed change (Management 6); coaching content is declined (Management 13), whose error code pt.declined.coaching-content-not-shown-at-walk is to be added to errors.md and then to this operation's errors."
 
   - id: "pt:operation/cross-team-improvement-sharing/record-walk-lesson"
     purpose: "Capture what the team saw of another team's improvement at a walk; an AI agent may help capture it."

@@ -60,13 +60,11 @@ It was decided on 7 December 2026 (Financial Advisory 1) that planned costs, a p
 
 The costs handed over stand assigned to products by the cost allocation method, held in Product economics & profit participation, and available to the capabilities of the same subdomain that build on them (Product P&L reporting; the check for the profit participation calculation). The books stay as the Management Team keeps them.
 
-For the yearly pay adjustment, what is handed back, and to which Management subdomain, is not recorded; see Open questions, 2.
-
 ## Exceptions
 
-- **The cost allocation method is not defined or not agreed.** This is the case today: the journey maps record "No cost allocation method is agreed yet", and the Product Team domain map lists cost allocation among the profit definitions still to define (open question 4). No allocation can be made; see Open questions, 3.
-- **The cost to allocate is a planned cost, not a cost in the books.** The cost of an adjustment not yet agreed is not in the team books and actuals. The domain map describes the subdomain's work as "built from the books the Management Team keeps"; whether the method is also applied to a planned cost is not recorded; see Open questions, 1.
-- **The costs are for a period that is not closed.** The Management glossary says actuals are "final for a period once that period is closed". Whether costs of an open period may be allocated is not recorded (the same question as in Product P&L reporting, open question 1).
+- **The cost allocation method is not defined or not agreed.** This is the case today: the journey maps record "No cost allocation method is agreed yet", and the Product Team domain map lists cost allocation among the profit definitions still to define (open question 4). Until it is agreed, costs are assigned by an interim method that is stated in the output and labelled provisional (Financial Advisory 2); see Open questions, 3.
+- **The cost to allocate is a planned cost, not a cost in the books.** It is not allocated: planned costs, a planned pay adjustment included, go through Pricing, budgeting & expense advisory (Financial Advisory 1).
+- **The costs are for a period that is not closed.** They are not allocated: the product-level P&L view they feed is built once for each closed period, from the books (Financial Advisory 1).
 - **The costs handed over show one person's pay.** Payroll is recorded in each team's books (Management context map, "Payroll costs"), and an adjustment of pay rates is a cost of pay. Whether what reaches this capability is a total by team and role or shows a named person's pay is not recorded; see Open questions, 5.
 
 ## Rules it depends on

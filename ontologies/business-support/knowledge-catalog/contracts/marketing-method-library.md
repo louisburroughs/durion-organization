@@ -106,11 +106,10 @@ Within `bss:journey/marketing-method-lifecycle`: `bss:capability/marketing-metho
 
 ## Open questions
 
-1. Retirement of a method, and who decides it (entry, open question 1).
-2. Whether templates and training are reviewed here at stage 2 of the review journey (entry, open question 2).
-3. The usage and satisfaction evidence coming in, and the review outcome going to the service catalog, have no context-map row (entry, open question 3).
-4. How far methods carry the corporate brand's usage rules (entry, open question 4).
-5. Whether the advertising, consent and privacy stage is a condition of publication (entry, open question 5).
-6. The method need from Service request intake and the listing in the service catalog have no context-map row (entry, open question 6).
-7. Sharing of a team's practice (entry, open question 7).
-8. What the scheduled review point is (entry, open question 11).
+1. The length of a retired method's notice period, and who marks a method to retire (entry, open question 1).
+2. The usage and satisfaction evidence coming in, and the review marks going to Service catalog & service levels, have no context-map row yet (entry, open question 3).
+3. The method need from Service request intake and the listing in the service catalog have no context-map row (entry, open question 6).
+4. Sharing of a team's practice (entry, open question 7).
+5. What the scheduled review point is (entry, open question 11).
+6. How teams are told that a method carries a superseded constraint: the decision says they are told, not by which route; no operation sends the notice.
+7. The legal question referral to Regulatory & compliance advisory has no context-map row.

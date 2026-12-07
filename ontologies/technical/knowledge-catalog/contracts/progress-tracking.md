@@ -40,8 +40,9 @@ Promises the Technical Team's members that the progress of the team's work is ga
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The progress of the team's work | How the team's planned work stands, with work whose status could not be gathered shown as not known | The team's members; Work coordinator (`tech:role/work-coordinator`). Also read by Team risk reporting (`tech:catalog/contract/team-risk-reporting`, input "Progress of the team's work") | no where it names no member; whether it names members is Open (open question 4) |
-| Evidence of delivered work | The progress of the planned work matched to one member's confirmed commitments; never the content of the member's TMLU | TMLU steward, for TMLU review (`tech:capability/tmlu-review`; Responsibilities & TMLUs) | yes; the team's own record |
+| Evidence of delivered work | The progress of the planned work matched to one member's confirmed commitments; never the content of the member's TMLU | TMLU review (`tech:capability/tmlu-review`; Responsibilities & TMLUs), which takes it from Project management (Team Management 12) | yes; the team's own record |
 | The record for the review afterwards | What was gathered and recorded, for the Work coordinator's review of its accuracy | Work coordinator | yes where it shows which member did the work |
+| Evidence found wrong | That the recorded status behind evidence already given to a TMLU review has proved wrong | TMLU review, which is reopened; the member concerned is told (Team Management 12) | yes |
 
 ## Preconditions
 
@@ -56,6 +57,8 @@ Promises the Technical Team's members that the progress of the team's work is ga
 3. The Work coordinator reviews the accuracy of what was recorded afterwards; the progress does not wait for that review ("The Work coordinator reviews the accuracy afterwards"; graph mode reason, "a role reviews accuracy afterwards").
 4. Evidence of delivered work for a member shows the progress of the planned work matched to that member's confirmed commitments and holds nothing of the content of the member's TMLU ("Evidence of delivered work is given for a raised shortfall"; `pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 4, *Proposed* there).
 5. Tracking raises no shortfall and decides nothing about a member, and it changes no work plan, no match, no allocation and no TMLU ("Tracking raises no shortfall and changes nothing it tracks"; journey trigger, "A member or the team finds").
+6. Evidence of a member's delivered work is given only on request, after a member or the team has raised a shortfall; nobody is pointed to a possible shortfall unasked ("No evidence about a member is given unasked"; Team Management 12).
+7. If the recorded status behind evidence already given to a TMLU review proves wrong, the TMLU review is reopened and the member is told ("Evidence later found wrong reopens the TMLU review"; Team Management 12).
 
 ## Error behaviour
 
@@ -70,7 +73,7 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | Evidence is asked for a member and no planned work is matched to that member's confirmed commitments | `tech.not-found.no-matched-work-for-member` | No evidence is given; nothing is set against the TMLU instead | Have the work matched and confirmed in Commitment matching, or hold the review without the evidence |
 | The content of a member's TMLU is asked for through tracking, or is to be put into the evidence | `tech.not-permitted.tmlu-content-stays-in-the-team` | Nothing of the content is given (guarantee 4) | Ask TMLU review or TMLU record keeping, where the content is handled |
 | Progress is to be shown to the members naming who carries or delivered which work, or a member's evidence is to be read by someone other than the TMLU steward and the Work coordinator, and no rule says who may see it | `tech.undecided.member-progress-visibility-not-defined` | Open; the progress is shown without naming members | Stop and raise the open question (open question 4) |
-| The review afterwards finds recorded status wrong, and no rule says what follows (correction, telling the members, correcting evidence already given) | `tech.undecided.tracked-status-found-wrong-at-review` | Open; the record stands as recorded | Stop and raise the open question (open question 3) |
+| The review afterwards finds recorded status wrong, and no rule says how the progress record itself is corrected or whether the members are told (for evidence already given, guarantee 7 applies) | `tech.undecided.tracked-status-found-wrong-at-review` | Open for the progress record; the TMLU review is reopened and the member told where evidence was given (guarantee 7) | Stop and raise the open question (open question 3) |
 | Tracking is asked to find or raise a shortfall, to decide something about a member, or to change the plan, a match, an allocation or a TMLU | `tech.declined.outside-progress-tracking` | Nothing of these changes (guarantee 5) | A member or the team raises a shortfall; Team work planning for the plan; Commitment matching for matches; TMLU negotiation and TMLU review for commitments |
 
 ## Rules enforced
@@ -105,8 +108,8 @@ No edge to `tech:capability/consensus-decision-making` (stage 2) beyond the orde
 ## Open questions
 
 1. From which work systems status may be gathered, and what an AI agent may read there about a member's work.
-2. Whether tracking may point the TMLU steward to matched work that is not delivered, or gives evidence only when asked (TMLU review contract, open question 6: when a review becomes a shortfall).
-3. What follows when the review afterwards finds recorded status wrong, including evidence already given to a TMLU review.
+2. *Closed (Team Management 12):* evidence only on request, after a shortfall is raised (guarantee 6). Which role supplies it stays parked (Management open question 7).
+3. How the progress record itself is corrected when the review afterwards finds status wrong. For evidence already given, guarantee 7 settles it (Team Management 12).
 4. Whether the progress the members see names who carries or delivered which work, and who besides the TMLU steward and the Work coordinator may read a member's evidence. The Team risk reporting contract takes the progress as not personal data.
 5. What counts as delivered, and over what period; the TMLU review interval is not stated.
 6. Whether any law on monitoring employees' work applies to gathering status (US federal and the states involved, not listed; Canada by province). The RAG holds no source.

@@ -23,30 +23,21 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/ai-agent-standards-proposal/propose-agent-requirements-draft"
-    purpose: "Draft, with AI help, requirements for product AI agents' behaviour, autonomy and checks, and put them to the Standards proposer."
+    purpose: "Take the finished draft of product AI agent requirements from Agent requirements drafting, ready it with AI help as a proposal, and put it to the Standards proposer."
     kind: command
     when_to_use: >-
-      Use it when no approved AI agent requirements exist, or experience, an incident, a model change or a
-      policy change shows they need revising. An AI agent may help only in a session a person is driving.
+      Use it when Agent requirements drafting has handed over a finished draft of requirements for product
+      AI agents' behaviour, autonomy and checks. An AI agent may help only in a session a person is driving.
     when_not_to_use: >-
-      It sends nothing to Standards and binds no team. Do not use it to take a draft from Agent requirements
-      drafting while the hand-off is undecided, or to oversee or change a product's agent.
+      It drafts no requirements (Agent requirements drafting does; steward survey, Architecture & Standards 4
+      and AI & Agent Engineering 5), sends nothing to Standards and binds no team. Never used to oversee or
+      change a product's agent.
     inputs:
-      - fact: "Agent framework and tooling knowledge"
-        from: "open"
+      - fact: "The finished draft from Agent requirements drafting"
+        from: "tech:subdomain/automation-agent-tooling"
         personal_data: false
-        required: open
-        note: "Graph source is Automation & agent tooling; no context-map row (contract open question 2)."
-      - fact: "Agent methods"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Graph source is Domain agent methods; no context-map row (contract open question 2)."
-      - fact: "A draft from Agent requirements drafting"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Hand-off not stated (contract open question 1)."
+        required: always
+        note: "Decided (Architecture & Standards 4; AI & Agent Engineering 5). No context-map row carries it yet."
       - fact: "Security and privacy policies built into the draft"
         from: "tech:subdomain/technical-standards"
         personal_data: false
