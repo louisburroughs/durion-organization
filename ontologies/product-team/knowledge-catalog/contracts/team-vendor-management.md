@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
 ---
 
 # Team vendor management: capability contract
@@ -28,7 +30,7 @@ Promises a Product Team, and those who ask it about its vendors, that the team v
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The signed contract | That a contract with an outside service provider has been signed, and the contract | Open: no context-map row carries it to this subdomain from where it was signed (question 2) | Open: yes where the provider, its signatory or its contact is a person; held in Purchasing & outside services | always, to file a vendor |
+| The signed contract | That a contract with an outside service provider has been signed, and the contract | Outside service contracting (same subdomain), which receives the signature result (steward survey, Finance 12). Open: no context-map row carries the result to the subdomain from where it was signed (question 2) | Open: yes where the provider, its signatory or its contact is a person; held in Purchasing & outside services | always, to file a vendor |
 | The drafted entry | The provider, its contract and the dates that matter for it, as drafted for the record | Purchasing & outside services; Team purchasing coordinator | Open, as above | always |
 | The approval of the entry | That the accountable role approves or declines the drafted entry | Team purchasing coordinator | no | always, before an entry stands |
 | Vendor-management advice | Business Support's advice on a vendor | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | when the team asks for it |
@@ -51,7 +53,7 @@ Promises a Product Team, and those who ask it about its vendors, that the team v
 
 1. Once approved, the signed contract is recorded in the team vendor record and the provider is a team vendor (scenario "A signed contract is filed and the provider becomes a team vendor").
 2. A contract that is not signed is never recorded as a vendor contract, and a drafted entry that is not approved does not stand (scenario "A contract that is not signed is not filed as a vendor contract"; precondition 2).
-3. A vendor every product depends on is never recorded as a team vendor; its contract and the relationship stay with Procurement (scenario "A vendor every product depends on is not a team vendor").
+3. A vendor every product depends on is never recorded as a team vendor; its contract and the relationship stay with Procurement, which publishes which vendors are shared and holds their contracts; an exit from a shared vendor is decided by the Management Team, and a product's end leaves shared vendors untouched (scenario "A vendor every product depends on is not a team vendor"; Finance 13).
 4. Advice about a vendor never approves or refuses anything; the record changes only on the Team purchasing coordinator's approval (scenario "Vendor advice leaves the decision with the team").
 5. Vendor and purchase records under a legal hold are kept (scenario "Vendor records under a legal hold are kept").
 6. It signs nothing and pays nothing: signature is under the delegated authority or the Management Team's, and the Management Team's Payables pays (domain map, Finance; entry, Exceptions). No scenario of its own.
@@ -110,7 +112,7 @@ For the steward:
 
 Parked:
 
-2. **How the signed contract reaches this subdomain**: no context-map row. Needs agreement from `bss-legal` and `mgmt-strategy-governance`.
+2. **How the signed contract reaches this subdomain**: settled in part (Finance 12): the signature result goes to Outside service contracting, which passes the signed contract on inside the subdomain, and a provider becomes a team vendor only once signed. No context-map row yet carries the result from the signer. Needs agreement from `bss-legal` and `mgmt-strategy-governance`.
 3. **Who else may read the team's vendor record** (Contract support, Procurement, Product succession & continuity, Payables): no context-map row carries it.
 4. **What a performance review tests and how often.**
 5. **The retention period for vendor and purchase records**, and the jurisdictions it depends on (US federal and the states involved, which are not listed; Canada).

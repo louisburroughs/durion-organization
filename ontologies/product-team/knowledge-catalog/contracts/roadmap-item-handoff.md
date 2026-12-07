@@ -19,6 +19,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)
 ---
 
 # Roadmap item handoff: capability contract
@@ -31,21 +33,25 @@ Promises a Product Team, and Project management in particular, that only items o
 | --- | --- | --- | --- | --- |
 | The agreed roadmap | The order of improvements the team agreed by consensus | Product roadmap & improvement (`pt:catalog/contract/roadmap-prioritization`, output "The agreed roadmap"; the decision is held in the team decision record) | no | always |
 | The confirmation or the decline | That the Roadmap steward confirms a drafted item says what the team meant, or declines it | Roadmap steward | no | always, before an item is handed on |
+| The intended result | The measurable result the item is meant to achieve | Product roadmap & improvement (Roadmap steward; Product Evolution 18) | no | always, before an item is handed on |
+| A binding date | The date by which an imposed change must be in place, where it has one | The source of the imposed change (the Management Team's standards or cross-team change, the Technical Team's model provider watch), through Roadmap prioritization (Product Evolution 3) | no | when the item is an imposed change that is not a declared mandatory change |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A drafted roadmap item | An agreed improvement written up as an item to plan, not yet confirmed | Roadmap steward, to confirm or decline | no |
-| Roadmap items | Agreed improvements, defined and confirmed, to be planned into work | Project management; Work coordinator (row "roadmap items"; [cross-domain contract](product-roadmap-improvement-to-project-management-roadmap-items.md)) | no (*Proposed*: an item names an improvement, not a customer or a member) |
+| Roadmap items | Agreed improvements, defined and confirmed, each with its measurable intended result and, for an imposed change, any binding date, to be planned into work | Project management; Work coordinator (row "roadmap items"; [cross-domain contract](product-roadmap-improvement-to-project-management-roadmap-items.md)) | no (*Proposed*: an item names an improvement, not a customer or a member) |
+| The intended result | What the item is meant to achieve, for the later review | Improvement outcome review (same subdomain; Product Evolution 18) | no |
 
-What a defined item holds is Open (open question 1).
+What a defined item holds beyond its intended result and any binding date is Open (open question 1).
 
 ## Preconditions
 
 1. The team has agreed its roadmap by consensus, and the item to be defined is in it (scenarios "Confirmed roadmap items are handed to Project management" and "Only items of the agreed roadmap are handed on"; made true by `pt:capability/roadmap-prioritization`, guarantee 1 of its contract; `pt:catalog/invariant/consensus-not-voting`).
 2. To confirm or decline: a drafted roadmap item exists (scenarios "A drafted roadmap item is not handed on until it is confirmed" and "A declined drafted item is not handed on").
 3. To hand on: the Roadmap steward has confirmed the item (scenario "A drafted roadmap item is not handed on until it is confirmed"; graph mode reason).
+4. To hand on: the item states a measurable intended result (scenario "An item is handed on only with a measurable intended result"; Product Evolution 18).
 
 ## Guarantees
 
@@ -55,7 +61,10 @@ What a defined item holds is Open (open question 1).
 4. Handing off adds, drops, reorders or changes the meaning of nothing in the agreed roadmap ("Handing off changes no roadmap and plans no work"; invariant; context map, "The roadmap is a collective decision").
 5. Handing off plans no work and matches no work to a member; that is Project management's ("Handing off changes no roadmap and plans no work"; domain map, Project management; `pt:catalog/contract/work-planning`).
 
-It promises nothing about what an item holds, whether it states an intended result, or what becomes of items already handed on when a new order is agreed (open questions 1 and 2).
+6. Every item handed on states a measurable intended result, which Improvement outcome review later compares against ("An item is handed on only with a measurable intended result"; Product Evolution 18).
+7. An imposed change that is not a declared mandatory change is handed on here as a roadmap item with any binding date it carries; a declared mandatory change goes to Mandatory change planning instead ("An imposed change is handed on with its binding date"; Product Evolution 3).
+
+It promises nothing about what else an item holds, or what becomes of items already handed on when a new order is agreed (open questions 1 and 2).
 
 ## Error behaviour
 
@@ -71,7 +80,9 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The Roadmap steward declined the drafted item | `pt.declined.roadmap-item-draft-not-accepted` | The draft does not stand and is not handed on (guarantee 2). What else follows is Open (open question 3) | Change the draft and propose it again |
 | Defining an item is used to add, drop, reorder or change the meaning of anything in the agreed roadmap | `pt.not-permitted.handoff-changes-no-roadmap` | The agreed roadmap is unchanged (guarantee 4) | Take the change to Roadmap prioritization and the team's consensus decision |
 | Handed-on roadmap items are looked for and none exist | `pt.not-found.roadmap-item-not-found` | Nothing is returned | Have the items defined and handed on |
-| It must be said what a defined item holds, including whether it states the intended result | `pt.undecided.roadmap-item-content-not-defined` | Open; no content is required on an assumption | Stop and raise the open question (open question 1) |
+| An item is to be handed on and states no measurable intended result (precondition 4) | `pt.not-ready.intended-result-not-stated` (exists) | It is not handed on (guarantee 6) | Have the Roadmap steward state the intended result |
+| A declared mandatory change is put forward to be handed on as a roadmap item | Proposed code pt.declined.declared-mandatory-change-not-a-roadmap-item (not yet in errors.md; Product Evolution 3) | It is not handed on here (guarantee 7) | Take it to Mandatory change planning |
+| It must be said what else a defined item holds | `pt.undecided.roadmap-item-content-not-defined` | Open; no content beyond the intended result and any binding date is required on an assumption | Stop and raise the open question (open question 1) |
 | The team agrees a new order after items were handed on, and it must be said what becomes of them | `pt.undecided.handed-off-item-after-new-order` | Open; no handed-on item or planned work is dropped on an assumption | Stop and raise the open question (open question 2) |
 
 ## Rules enforced
@@ -103,7 +114,7 @@ Edges within `pt:journey/roadmap-cycle` only. Proposed, not in a graph.
 
 For the steward:
 
-1. **What a defined roadmap item holds, and whether it states the intended result** that Improvement outcome review compares against (glossary, "Roadmap item"; gap on stage 1 of `pt:journey/improvement-outcome-review`).
+1. **What a defined roadmap item holds** beyond its measurable intended result (settled, Product Evolution 18) and, for an imposed change, its binding date (settled, Product Evolution 3) (glossary, "Roadmap item"). The form of a measurable intended result is not recorded.
 
 Parked:
 

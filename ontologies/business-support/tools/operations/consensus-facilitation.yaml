@@ -217,8 +217,8 @@ operations:
 events: []
 
 open_questions:
-  - "No context-map row carries consensus facilitation to a Product Team, so no cross-domain contract and no event exist (contract open question 1)."
+  - "The context-map rows that carry consensus facilitation to a Product Team through Service request intake are decided (steward survey, Coaching & Advice 4) but not yet recorded, so no cross-domain contract and no event exist (contract open question 1)."
   - "What intake, service usage and usage reports may record of a confidential service is not decided (contract open question 6)."
-  - "When a facilitation ends and whether its outcome may be noted is not decided; no operation stores anything said or the team's decision (contract open question 4)."
+  - "What may be kept of a facilitation beyond that it took place and that help has ended is not decided; no operation stores anything said, an outcome or the team's decision (contract open question 4)."
   - "What AI may be given of what a team says is not decided (contract open question 5)."
   - "Callers in the Technical, Business Support and Management Teams are not defined; their journeys are not covered (contract open question 9)."

@@ -17,6 +17,8 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling other 8)
 ---
 
 # Component inventory tooling: capability contract
@@ -39,7 +41,7 @@ Promises each Product Team that runs the tooling in its own pipeline that every 
 
 ## Preconditions
 
-1. A release of the tooling has been made available to the Product Teams, and the team runs it in the pipeline it operates (scenario "The tooling runs in the team's own pipeline and the Technical Team runs nothing in production"; Technical context map, open host service). What makes a release available is Open (entry, open question 2).
+1. A release of the tooling has been made available to the Product Teams, and the team runs it in the pipeline it operates (scenario "The tooling runs in the team's own pipeline and the Technical Team runs nothing in production"; Technical context map, open host service). A release is made available directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it (decision, Delivery Practices & Tooling 4).
 2. The team builds a release of its product with the tooling (scenario "A build lists the components and versions the release ships", Given and When; `pt:catalog/policy/team-records-the-components-its-product-ships`, point 2).
 3. Which build manifests are read and what an entry holds are set. Open (entry, open question 1).
 
@@ -93,9 +95,9 @@ No edge to Component advisory and withdrawal, Recommended component watch, Compo
 ## Open questions
 
 1. Which build manifests are read and what an entry holds beyond component and version (entry, open question 1): precondition 3.
-2. What makes a release of the tooling available, and which role approves it (entry, open question 2): precondition 1.
+2. *Closed* (Delivery Practices & Tooling 4): release directly, Semantic Versioning, a second Pipeline tooling engineer approves.
 3. Component records to Security operations & incident response, and use alongside the register, travel on no context-map row (entry, open question 3).
-4. The graph has DevOps keep the component record; the Product Team places the inventory in Product engineering (entry, open question 4; needs agreement from `pt-product-development`).
+4. *Closed* (Delivery Practices & Tooling other 8): the inventory sits in Product engineering; DevOps uses it in the pipeline; this subdomain supplies the tooling.
 5. What the team is told when a build's manifests cannot be read (entry, open question 5).
 6. Whether the decision binds a team to this tooling (entry, open question 6).
 7. No law is stated. Whether any law or customer contract requires a product to keep or disclose a list of its software components (US: federal and the states involved, not listed; Canada differs federally and by province) has no source in the RAG.

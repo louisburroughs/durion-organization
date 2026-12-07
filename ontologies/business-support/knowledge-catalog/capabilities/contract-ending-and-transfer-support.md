@@ -4,14 +4,14 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/contract-ending-and-transfer-support]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/product-level-and-company-level-moves, mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:catalog/contract/product-sale-and-spin-off]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/product-level-and-company-level-moves, mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:catalog/contract/product-sale-and-spin-off, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 12)"]
 ---
 
 # Contract ending and transfer support
 
-Prepares the notices, terminations and assignments of customer and vendor contracts when a product is retired, sold or spun off, for the Product Team or the Management Team to carry out.
+Prepares the notices, terminations and assignments of customer and vendor contracts for any contract ending a team or the Management Team asks support for, including a product's retirement, sale or spin-off and a single team vendor's exit, for the Product Team or the Management Team to carry out.
 
-The capability is a proposal of the domain agent (graph, `basis: proposal`); the domain map does not name it.
+The capability is a proposal of the domain agent (graph, `basis: proposal`); the domain map does not name it. The steward survey widened it on 7 December 2026 (Legal 11) from a product's ending to any contract ending a team or the Management Team asks support for; the graph's description ("when a product is retired, sold or spun off") now states an old position.
 
 ## Where it sits
 
@@ -33,6 +33,8 @@ Candidate, from the graph: **AI-led and human-approved** (secondary: AI-assisted
 
 "The Management Team decides to retire, sell or spin off a product" (`bss:journey/contract-ending-on-product-retirement-or-sale`, trigger), and the customer and vendor contracts the decision affects have been listed (same journey, stage 2).
 
+Since Legal 11, it also starts when a team or the Management Team asks support for ending any contract, for example a single team vendor's exit (`pt:journey/team-vendor-exit`, stage 4). For a customer non-renewal it is used only where the contract requires a written notice (Legal 9): otherwise the non-renewal is recorded in Sales & customer contracts' register and goes to off-boarding with no document prepared here.
+
 In `mgmt:journey/product-sale-or-spin-off` the capability is used in stage 3, "Negotiation and transaction contracts", before stage 4, "Board approval and signature". Whether the notices and assignments are prepared before the transaction is approved and signed is open (open question 2).
 
 ## Ends when
@@ -44,7 +46,9 @@ In `mgmt:journey/product-sale-or-spin-off` the capability is used in stage 3, "N
 Settled by a recorded source:
 
 - **Preparing is not carrying out.** The notices are given and the contracts ended or transferred by the Product Team or the Management Team (graph description; `bss:journey/contract-ending-on-product-retirement-or-sale`, stage 6, "Carrying out of the retirement or transfer").
-- **Nothing prepared here is signed here.** Terminations and assignments go to signature routing (same journey, stage 5); a contract is signed under delegated authority within the limits or by the Management Team above them ([policy](../policies/contract-signature-by-delegated-authority-or-the-management-team.md)).
+- **Nothing prepared here is signed here.** Terminations and assignments go to signature routing (same journey, stage 5); a contract is signed under delegated authority within the limits or by the Management Team above them ([policy](../policies/contract-signature-by-delegated-authority-or-the-management-team.md)). A sale's terminations and assignments go straight to Management Team signature, not through the limit check (Legal 1).
+- **What a vendor contract obliges on data return passes to the capability that recovers the data** (Legal 11).
+- **A retirement is complete with data still kept under a legal hold or the retention schedule** (Legal 12); Product portfolio management confirms completion. Preparing the documents here does not hold a retirement open.
 - **The decision is not taken here.** Retiring a product is reserved to the Management Team ([Management policy](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md)); selling or spinning one off sits in Product portfolio management ([Management policy](../../../management/knowledge-catalog/policies/product-level-and-company-level-moves.md)).
 - **The product's intellectual property does not pass by an assignment of a contract.** The IP assignments a sale or spin-off needs are prepared in Intellectual property support and approved by the Management Team (graph; [Management policy](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md)).
 - **The analysis of notice, termination and assignment terms is the outside service's judgement** ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
@@ -55,7 +59,6 @@ Not settled; each is an open question:
 - A contract cannot be assigned, or can be ended only on terms the Management Team has not considered.
 - The sale is abandoned after notices or assignments were prepared (the Management contract records `mgmt.withdrawn.product-sale-abandoned` with what follows open).
 - The outside service cannot deliver, or the Contract counsel does not accept what it prepared.
-- The capability is asked for where no product is retired, sold or spun off (open question 1).
 
 ## Rules it depends on
 
@@ -87,10 +90,10 @@ The RAG holds no source on ending or assigning a contract, on a customer's or ve
 
 ## Open questions
 
-1. The description limits the capability to "when a product is retired, sold or spun off". Seven journeys use it where no product ends: a vendor exit or renewal (`pt:journey/team-vendor-exit`, `bss:journey/vendor-renewal-or-exit-advice`, `bss:journey/recruiting-partner-exit`, `mgmt:journey/corporate-vendor-lifecycle`, `mgmt:journey/supplier-exit`), the end of one customer's subscription (`pt:journey/customer-off-boarding`) and a contract's closure (`pt:journey/contract-closure`). Whether the capability is wider than its description, or those journeys need another capability, is not recorded.
+1. *Closed by Legal 11:* the capability covers any contract ending a team or the Management Team asks support for, so the seven journeys that use it where no product ends are in scope. The graph description is to be widened (survey knock-on notes).
 2. In the sale journey, are notices, terminations and assignments prepared during negotiation (stage 3), before the transaction is approved and signed (stage 4)? The Business Support journey starts on the Management Team's decision; how and when that decision is reached is itself open (`mgmt.undecided.product-sale-decision-authority`).
 3. No context-map row carries the portfolio decision to Contract support, the list of affected contracts in from the Product Team, or the prepared documents out to the Product Team's Product succession & continuity or to the Management Team. The only rows are "contract drafts for deals" (Sales & customer contracts) and "contracts above delegated limits" (Governance).
-4. Who gives a notice or signs a termination or an assignment of a contract, and whether the delegated limits apply to them as they do to new contracts.
+4. Who gives a notice or signs a termination or an assignment of a contract, and whether the delegated limits apply to them as they do to new contracts. Legal 1 settles a sale's terminations and assignments (straight to Management Team signature); the other cases stay open.
 5. A buyer, or a spin-off entity, is an external party no context map names; so is a customer or vendor whose consent an assignment may need.
 6. Customer contracts and the list of affected contracts may hold personal data (a customer who is a person, named contacts). Which subdomain holds it, and what may go to the outside service, is not recorded.
 7. How this capability relates to the customer off-boarding process Contract support develops (`bss:capability/off-boarding-process-development`): a product's retirement ends many subscriptions at once.

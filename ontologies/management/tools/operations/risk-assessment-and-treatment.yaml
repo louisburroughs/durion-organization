@@ -45,7 +45,7 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 6]
+    guarantees: [1, 6, 7]
     errors:
       - "mgmt.not-found.risk-not-in-register"
       - "mgmt.undecided.risk-appetite-not-set"
@@ -59,7 +59,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No risk appetite and no scoring or ranking method is recorded (contract open question 4)."
+    open_note: "No scoring or ranking method is recorded (contract open question 4); the appetite is approved by the board (domain map, 7 December 2026) but its content is not recorded. A risk not in the register is not assessed (contract guarantee 7; steward survey Risk & Compliance 6)."
 
   - id: "mgmt:operation/risk-assessment-and-treatment/propose-risk-treatment"
     purpose: "Put a proposed treatment of a risk to the domain or team that owns it."
@@ -204,7 +204,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Which owners may read which risks is not recorded; the owner-side callers rest on mgmt:journey/risk-treatment stage 3 (candidate). Risk input to delegated limits has no operation (contract open question 1)."
+    open_note: "Which owners may read which risks is not recorded; the owner-side callers rest on mgmt:journey/risk-treatment stage 3 (candidate). Risk input to delegated limits and the conditions the risk position requires (contract guarantees 7 and 8) have no operation yet (contract open question 1; steward-survey knock-on notes)."
 
 open_questions:
   - "No event is defined: no cross-domain contract carries a proposed treatment to an owner, progress back, or risk input to Governance (contract open questions 1 and 5)."

@@ -7,7 +7,8 @@
 #          ontologies/technical/domain-models/context-map.md (Component sourcing to Reusable frameworks &
 #          components, "sourced or built components"),
 #          ontologies/technical/domain-models/journey-map.md (Deciding to build or buy a technical component),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate roles and mode)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate roles and mode),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7, 8 and 13)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # Not covered, because undecided: whether the outcome is a decision or a recommendation that needs agreement
@@ -33,6 +34,26 @@ Feature: Build-or-buy evaluation
     Given a build-or-buy outcome says the component is to be sourced
     When the component is bought or a contract for it is made
     Then nothing is bought and no contract is drafted, signed or held in Component sourcing
+
+  Scenario: Licence advice is an input to the decision
+    Given Business Support has given licence advice on an option to source
+    And the advice is recorded in Business Support's licence clearance record
+    When the Sourcing analyst decides whether the component is to be sourced or built
+    Then the decision takes the recorded licence advice into account
+
+  Scenario: A withdrawn outcome stops pending intake and starts a review without removal
+    Given a build-or-buy outcome stands for a component
+    And the component is awaiting intake, or is already in the maintained reusable set
+    When the Sourcing analyst withdraws the outcome
+    Then pending intake of the component stops
+    And a review of the component already in the set starts
+    And nothing is removed from the set automatically
+
+  Scenario: A watch finding triggers a review and a changed recommendation is approved here
+    Given Recommended component watch reports a finding on a recommended component, including a vendor failure or an unmet requirement
+    When the Sourcing analyst reviews the recommendation
+    Then a changed recommendation stands only once the Sourcing analyst approves it here
+    And the watch itself changes no recommendation
 
   Scenario: A build-or-buy outcome obliges no Product Team to adopt the component
     Given a build-or-buy outcome is recorded for a component

@@ -12,6 +12,7 @@ sources:
   - pt:catalog/contract/customer-contract-register
   - pt:catalog/contract/opportunity-management
   - pt:catalog/policy/team-keeps-its-customer-contract-register
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
 ---
 
 # New account handover
@@ -47,6 +48,7 @@ The new account and its agreed terms have been passed to Customer success & acco
 Settled by a recorded rule:
 
 - The handover agrees nothing and changes no term. Terms are agreed in [Customer terms negotiation](customer-terms-negotiation.md); what the team owes the customer after signature is what the [contract register](customer-contract-register.md) holds ([the team keeps its own customer contract register](../policies/team-keeps-its-customer-contract-register.md)).
+- A failed activation does not stop the handover: the order stays taken and not active, the customer is still won, and Customer success & accounts is told (steward survey, Go-to-Market 3). The handover does not wait for an active subscription.
 
 Not settled; each is an open question:
 
@@ -74,7 +76,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What starts the handover: agreed terms, a signed contract, a confirmed register entry or an active subscription. The journey orders them; no rule makes any of them a condition, and what makes an opportunity "won" is itself open (Opportunity management, open question 1).
+1. What starts the handover: agreed terms, a signed contract or a confirmed register entry. Settled in part (steward survey, Go-to-Market 3): an active subscription is not a condition, since a customer whose activation failed is still won. What makes an opportunity "won" is itself open (Opportunity management, open question 1).
 2. Whether the handover also goes to Customer onboarding & education. The graph relates the two and the journey names the Onboarding specialist; no context-map row carries it.
 3. What a handover holds beyond "the won customer and its agreed terms", and whether it names contact persons at the customer (personal data).
 4. How a self-service customer reaches Customer success & accounts: it has standard terms and no register entry of a signed contract.

@@ -17,6 +17,9 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
 ---
 
 # Build-or-buy evaluation: capability contract
@@ -31,6 +34,8 @@ Promises whoever acts on it (Shared vendor selection, Reusable frameworks & comp
 | Estimate of the build and upkeep effort | What building and keeping up the component would take | Component maintainer (`tech:role/component-maintainer`; graph, contributing role) | no | always |
 | Fit with the reference architectures | How each option fits the reference architectures | Reference architect (`tech:role/reference-architect`; graph, contributing role) | no | always |
 | Assessments of vendors, open-source components and licences | The technical fit of each option to source | Vendor and licence assessment, same subdomain (`tech:journey/build-or-buy-decision`, stage 2) | no | when an option to source exists |
+| Recorded licence advice | The licence advice on an option to source, as recorded on receipt in Business Support's licence clearance record (steward survey, Architecture & Standards 7) | Intellectual property support, Business Support. No context-map row yet | no | when advice was given |
+| A watch finding | A vulnerability, licence change, end of support, vendor failure or unmet requirement found on a recommended component (steward survey, Architecture & Standards 13) | Recommended component watch, same subdomain | no | for a review of a recommendation |
 | A comparison of the options | How the options to source and to build compare, prepared with AI. Open: against what (entry, open question 6) | Component sourcing (build or buy), same subdomain | no | always |
 | The Sourcing analyst's decision | Whether the component is to be sourced or built | Sourcing analyst (`tech:role/sourcing-analyst`) | no | always |
 
@@ -41,6 +46,8 @@ Promises whoever acts on it (Shared vendor selection, Reusable frameworks & comp
 | The build-or-buy outcome | Whether the component is to be sourced or built, with the options compared | Component sourcing (build or buy) | no |
 | The outcome, for the destination of the component | That a sourced or built component is to come | Reusable frameworks & components, same domain (context-map row "sourced or built components"); Component maintainer | no |
 | That no outcome stands | That nothing is decided, or that the request was not one this capability takes | Whoever asked | no |
+| A withdrawn outcome | That an outcome no longer stands, so pending intake stops and a review of components already in starts (steward survey, Architecture & Standards 8) | Reusable frameworks & components (Component intake; Component maintainer) | no |
+| A changed recommendation | A recommendation the Sourcing analyst approved after a watch finding (steward survey, Architecture & Standards 13) | Component sourcing (build or buy); Reusable frameworks & components | no |
 
 ## Preconditions
 
@@ -55,6 +62,9 @@ Promises whoever acts on it (Shared vendor selection, Reusable frameworks & comp
 3. Evaluating buys nothing and drafts, signs and holds no contract ("Evaluating buys nothing and holds no contract").
 4. An outcome obliges no Product Team to adopt the component: a Product Team's own choice stands unless a standard approved by the Management Team's Standards subdomain requires otherwise ("A build-or-buy outcome obliges no Product Team to adopt the component"; Technical domain map, "Demonstrate, don't police"). Billing is standardized by its own rule, not by this outcome.
 5. The outcome is known in Reusable frameworks & components, where the sourced or built component is to go (first scenario; context-map row "sourced or built components").
+6. Recorded licence advice on an option to source is taken into the decision ("Licence advice is an input to the decision"; steward survey, Architecture & Standards 7).
+7. When an outcome is withdrawn, pending intake of the component stops and a review of components already in the maintained set starts; nothing is removed automatically ("A withdrawn outcome stops pending intake and starts a review without removal"; steward survey, Architecture & Standards 8).
+8. A changed recommendation after a watch finding stands only once the Sourcing analyst approves it here ("A watch finding triggers a review and a changed recommendation is approved here"; steward survey, Architecture & Standards 13).
 
 ## Error behaviour
 
@@ -71,7 +81,7 @@ All codes but `tech.undecided.billing-third-party-not-decided` are new and are p
 | A comparison needs criteria, weights or thresholds and none is recorded | `tech.undecided.build-or-buy-criteria-not-defined` | No option is ranked by an invented criterion | Stops and raises the open question (entry, open question 6) |
 | The component is the billing service and it is needed whether building it is still an option | `tech.undecided.billing-third-party-not-decided` | No option is ruled in or out by assumption | Stops and raises the open question (entry, open question 3) |
 | A Product Team or Business Support asks for an evaluation of a team's own purchase | `tech.undecided.evaluation-for-a-team-own-purchase` | Nothing is promised on this contract; the team's own choice stands (guarantee 4) | Stops and raises the open question (entry, open question 4); Business Support's sourcing advice serves the team meanwhile |
-| An outcome is withdrawn, for example when the need falls away or a recommended component is reviewed | `tech.withdrawn.build-or-buy-outcome-withdrawn` | The outcome no longer stands. Open: who is told | Asks for a new evaluation if the need remains |
+| An outcome is withdrawn, for example when the need falls away or a recommended component is reviewed | `tech.withdrawn.build-or-buy-outcome-withdrawn` | The outcome no longer stands; Reusable frameworks & components is told, pending intake stops and a review of components already in starts, without automatic removal (guarantee 7) | Asks for a new evaluation if the need remains |
 
 ## Rules enforced
 
@@ -82,11 +92,14 @@ All codes but `tech.undecided.billing-third-party-not-decided` are new and are p
 
 ## Related capabilities
 
-Edges to other capabilities of `mgmt:journey/shared-vendor-contracting`. Report only; proposed.
+Edges to other capabilities of `mgmt:journey/shared-vendor-contracting`, and those the steward survey decisions imply in other journeys. Report only; proposed.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Vendor and licence assessment (`tech:capability/vendor-and-licence-assessment`) | precedes | Build-or-buy evaluation | Order only, from `tech:journey/build-or-buy-decision` (stage 2 before stage 3); in this journey both are in stage 1. Not `requires`: an evaluation with no option to source needs no assessment |
+
+| Recommended component watch (`tech:capability/recommended-component-watch`) | triggers | Build-or-buy evaluation | The watch's finding triggers this capability, which approves a changed recommendation (steward survey, Architecture & Standards 13). In `tech:journey/recommended-component-watch` and `tech:journey/shared-vendor-reselection` |
+| Component intake (`tech:capability/component-intake`) | requires | Build-or-buy evaluation | Intake requires a standing build-or-buy outcome, and a withdrawal stops pending intake (steward survey, Architecture & Standards 8). Replaces the earlier `precedes` |
 
 No edge to Shared vendor selection or Billing service sourcing (same stage) is reported: no source says a shared vendor is selected only after an outcome of "source" (entry, open question 7), and for billing the route is set by its own rule. No edge to later stages is reported: nothing this capability produces is an input of a contract there.
 
@@ -95,7 +108,7 @@ No edge to Shared vendor selection or Billing service sourcing (same stage) is r
 - Capability entry: [`../capabilities/build-or-buy-evaluation.md`](../capabilities/build-or-buy-evaluation.md)
 - Specification: [`../specifications/build-or-buy-evaluation.feature`](../specifications/build-or-buy-evaluation.feature)
 - Rules: [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (Management Team); [`../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md`](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md); [`../policies/one-standard-billing-service-for-every-product.md`](../policies/one-standard-billing-service-for-every-product.md)
-- Decisions: Technical domain map, purpose ("Demonstrate, don't police"); scope decision "Billing".
+- Decisions: Technical domain map, purpose ("Demonstrate, don't police"); scope decision "Billing"; steward survey, Architecture & Standards 7, 8 and 13.
 - Cross-domain contracts it relies on: none. The row "sourced or built components" is inside the Architecture & Standards domain.
 
 ## Open questions

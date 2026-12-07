@@ -13,11 +13,13 @@ sources:
   - mgmt:catalog/contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate
   - mgmt:catalog/contract/payment-run-planning
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
 ---
 
 # Treasury controls administration
 
-Maintains the corporation's treasury procedures, bank accounts and payment-release controls, operating them under the list of signatories and the bank mandate kept in Governance.
+Maintains the corporation's treasury procedures, bank accounts and payment-release controls, operating them under the list of signatories and the bank mandate kept in Governance. It releases each approved payment run under the bank mandate, by a role separate from the ones that schedule the run and pay from it (Finance & Investor Relations 4, 7 December 2026).
 
 ## Where it sits
 
@@ -55,7 +57,7 @@ Settled by a map, a decision or a catalog entry:
 
 Not settled; each is an open question:
 
-- Who may release a payment run under the bank mandate, and whether two authorizations are needed (payment run planning entry, open question 1).
+- Whether the bank mandate needs two authorizations for a release (Governance holds the mandate). The release itself sits here, by a separate role (Finance & Investor Relations 4).
 - A removal of authority that should take effect at the bank before the change is approved.
 - The bank does not put a change into effect.
 - Capital expected from an investor does not arrive, arrives in part, or cannot be matched to an investor.
@@ -92,10 +94,10 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. What the treasury procedures and the payment-release controls are (for example how many people must authorize a release, and up to what amount). Nothing is recorded; the delegated limits are not yet defined.
-2. Who may release a payment run under the bank mandate, and how this capability and payment run planning divide the release (payment run planning contract, open questions 1 and 7).
+2. **Release: settled.** This capability releases an approved run under the bank mandate, by a role separate from scheduling (payment run planning) and paying (Payables) (Finance & Investor Relations 4). The role holders are a role question (Management domain map, open questions).
 3. Who tells the bank of a change of authority, and whether Governance is told when the bank has put it into effect (cross-domain contract, open questions 2 and 3).
 4. Payroll payments are released under the controls (graph edge), and Payroll & benefits has its own link to banks; no context-map row links Capital planning and Payroll & benefits.
 5. Compliance tests the controls (graph edge); no context-map row carries the controls or the test results between Capital planning and Compliance.
-6. How receipt of capital from a raise is confirmed, matched to an investor and made known to Accounting & financial reporting, New investor relations and Governance. The journey places receipt here; the bookkeeping contract's inputs name revenue, payments and payroll costs, not capital received.
+6. How receipt of capital from a raise is confirmed, matched to an investor and made known to Accounting & financial reporting and Governance. The journey places receipt here; Cash flow and treasury management tracks receipts (Finance & Investor Relations 4), so whether stage 7 of `mgmt:journey/capital-raise` should also use it is open. New investor relations is told: it hands an investor to Existing investor relations only after the capital is received, and keeps one whose capital falls short (Finance & Investor Relations 15). The bookkeeping contract's inputs name revenue, payments and payroll costs, not capital received.
 7. Whether a removal of authority takes effect for the bank controls before it is approved (cross-domain contract, open question 5).
 8. What a bank requires before it accepts a change to an account or a mandate (US; the banks are not named). No source in the RAG.

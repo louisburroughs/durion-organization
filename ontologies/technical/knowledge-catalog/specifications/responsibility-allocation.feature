@@ -5,11 +5,12 @@
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode reason, relation to Project management and
 #          role edges of the capability), ontologies/technical/domain-models/journey-map.md
-#          (new-hire-onboarding-and-assessment stage 7; first-tmlu-agreement stages 1 and 2)
+#          (new-hire-onboarding-and-assessment stage 7; first-tmlu-agreement stages 1 and 2),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
 # rules: none in the Technical Team's catalog; consensus follows mgmt:catalog/capability/common-consensus-decision-making
 # Not specified because undecided: whether a placed new hire is a member on placement alone; how the
-# development plan and the first responsibilities relate; whether every allocation needs the team's consensus;
-# which capability sets the responsibilities out; where the allocation is recorded.
+# development plan and the first responsibilities relate; which capability sets the responsibilities out;
+# where the allocation is recorded.
 # See Open questions in capabilities/responsibility-allocation.md.
 Feature: Responsibility allocation
   Allocating the Technical Team's responsibilities among its members.
@@ -19,9 +20,15 @@ Feature: Responsibility allocation
 
   Scenario: A new member's first responsibilities are allocated by agreement
     Given a person has joined the Technical Team as a member
-    When the member and the team agree which responsibilities the member takes
+    When the member and the affected colleagues agree which responsibilities the member takes
     Then each of those responsibilities is held by the member
     And the allocated commitments are available to the Work coordinator for planning the team's work
+
+  Scenario: An agreed allocation needs no whole-team consensus
+    Given a responsibility has been proposed for a member
+    When the member and the affected colleagues agree to the allocation
+    Then the responsibility is held by the member
+    And no consensus decision of the whole team is needed
 
   Scenario: No responsibility is allocated to a member who has not agreed to take it
     Given a responsibility has been proposed for a member

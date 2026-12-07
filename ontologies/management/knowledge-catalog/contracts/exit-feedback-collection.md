@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
 ---
 
 # Exit feedback collection: capability contract
@@ -50,20 +51,22 @@ Promises a person who leaves that only the reasons they give are recorded, that 
 4. Exit feedback is passed to Organizational well-being as an engagement signal in aggregate ("Exit feedback reaches well-being as an aggregate signal"; graph edges; context map, engagement signals).
 5. What one person said does not leave Human Resources (same scenario; Management domain map, "Personal data stays inside this domain").
 6. No person is asked for reasons for leaving unless their departure has been signalled from offboarding; a team's removal of a member alone starts nothing here ("No exit feedback is asked for without a departure"; offboarding contract, guarantee 4).
+7. Exit feedback is voluntary; a person who declines has nothing recorded as reasons and the departure goes on ("Exit feedback is voluntary"; steward survey Human Resources 4).
+8. The person is asked before access is recovered ("Exit feedback is asked before access is recovered"; steward survey Human Resources 4; offboarding contract, guarantee 10).
+9. Teams, the leaver's own included, receive exit feedback in aggregate only ("Teams receive exit feedback in aggregate only"; steward survey Human Resources 4).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Exit feedback is asked for about a person whose departure has not been signalled from offboarding | `mgmt.not-ready.departure-not-signalled-for-exit-feedback` | The person is not asked (guarantee 6) | Waits for the signal from offboarding; for a departure not established see `mgmt.not-ready.departure-not-established` |
-| The person gives no reasons | `mgmt.declined.exit-feedback-not-given` | Nothing is recorded as the person's reasons (guarantee 2). Open: whether the person is asked again | Open (entry, open question 4) |
+| The person gives no reasons | `mgmt.declined.exit-feedback-not-given` | Nothing is recorded as the person's reasons (guarantees 2 and 7). Open: whether the person is asked again | Lets the departure go on (entry, open question 4) |
 | Exit feedback is read and none is recorded for the departure | `mgmt.not-found.exit-feedback-not-recorded` | Nothing is returned | Checks whether the person was asked |
 | What one person said is asked for from outside Human Resources | `mgmt.not-permitted.individual-exit-feedback-requested` | Nothing about an individual is returned (guarantee 5) | Asks Organizational well-being for the aggregate signal. Open: what a team may learn |
 | What may be asked or kept, or what a person reviews afterwards, is needed | `mgmt.undecided.exit-feedback-limits-not-set` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
-| When the person is asked, or how a person is reached once access is removed, is needed | `mgmt.undecided.exit-feedback-timing` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
 | The person leaves by termination or in a collective separation, or has died | `mgmt.undecided.exit-feedback-for-other-departures` | The person is not asked on this contract | Stops and raises the open question (entry, open question 5) |
 | An aggregate would still point to one person | `mgmt.undecided.exit-feedback-aggregation` | Nothing is passed on that points to one person (guarantee 5) | Stops and raises the open question (entry, open question 6) |
-| The leaver's own team, or another team, asks to learn from the departure | `mgmt.undecided.exit-feedback-to-a-team` | Nothing about the person is passed to the team | Stops and raises the open question (entry, open question 7) |
+| The leaver's own team, or another team, asks for what one person said | `mgmt.not-permitted.individual-exit-feedback-requested` | Nothing about the person is passed to the team; an aggregate may be (guarantee 9) | Asks for the aggregate |
 | What the person says is a complaint about conduct or pay | `mgmt.undecided.complaint-raised-in-exit-feedback` | It is not treated as a complaint received, and is not passed on, on this contract alone | Stops and raises the open question (entry, open question 9) |
 
 ## Rules enforced
@@ -93,8 +96,8 @@ No edge is reported to the capabilities of stage 5 (joiner and leaver setup, acc
 
 ## Open questions
 
-1. Offboarding's contract has no output that signals a departure to Talent retention; the `requires` edge rests on the graph. Whether exit feedback is part of offboarding or beside it is entry open question 1.
+1. Exit feedback is beside offboarding and asked before access is recovered (steward survey Human Resources 4; offboarding contract, guarantee 10). Offboarding's contract still has no explicit output that signals a departure to Talent retention; the `requires` edge rests on the graph.
 2. Guarantees 3 and 4 rest on the graph's candidate mode reason and edges, not on a decision.
 3. Which role is "a person available" in guarantee 3: a role question, parked.
-4. The Technical Team's journey `tech:journey/departure-during-development` uses this capability at "Learning from the departure"; this contract has no output for it (Outputs, third row).
+4. The Technical Team's journey `tech:journey/departure-during-development` uses this capability at "Learning from the departure"; teams receive aggregates only (guarantee 9), and no context-map row carries the aggregate to a team.
 5. What retention work takes from the feedback: no catalog entry for Retention risk review exists, and Pay and reward decisions names no such input.

@@ -1,6 +1,7 @@
 # Tool design for one capability. Draft; nothing here is implemented or deployed.
 # Written from bss:catalog/contract/external-training-programme-sourcing, for
-# bss:journey/external-training-programme-adoption, stages 1, 2 and 5.
+# bss:journey/external-training-programme-adoption, stages 2 and 5 (stage 1 moved out:
+# steward survey People Enablement 7).
 # Kept visible: no operation checks a provider, signs a contract, buys or pays, and none
 # holds anything about an individual.
 
@@ -19,41 +20,9 @@ realization: buy
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
 
 operations:
-  - id: "bss:operation/external-training-programme-sourcing/record-training-gap"
-    purpose: "Record the people-practice training gap that in-house material does not cover."
-    kind: command
-    when_to_use: >-
-      Use it when the people-practice trainer has found that training asked for is not
-      covered by in-house material. It is the first step: nothing is compared or judged
-      until a gap is stated.
-    when_not_to_use: >-
-      It decides nothing about adopting an outside programme and asks no provider for
-      anything. It records nothing about an individual. What counts as a gap is not
-      defined: the gap is recorded as the trainer stated it.
-    inputs:
-      - fact: "Training gap"
-        from: "bss:role/people-practice-trainer"
-        personal_data: false
-        required: always
-        note: "The demand view behind it has no context-map row to this subdomain (contract open question 4)."
-    outputs:
-      - fact: "Stated training gap"
-        to: "bss:subdomain/people-practice-training-materials"
-        personal_data: false
-    preconditions: []
-    guarantees: [7]
-    errors:
-      - "bss.undecided.training-gap-not-defined"
-      - "bss.undecided.outside-programme-beyond-people-practice"
-    permission: "bss:permission/external-training-programme-sourcing/record-training-gap"
-    callers:
-      roles:
-        - "bss:role/people-practice-trainer"
-      ai_agent: with_person
-      on_behalf_of: required
-    open: true
-    open_note: "What a training gap is, and how the demand view reaches this subdomain, are open (contract open question 4)."
-
+  # record-training-gap was removed: gap identification moved to the materials feedback and
+  # upkeep work (steward survey People Enablement 7). Its permission is dropped when the
+  # assembled files are regenerated.
   - id: "bss:operation/external-training-programme-sourcing/record-provider-comparison"
     purpose: "Record the training providers and programmes searched and compared against the stated gap."
     kind: command
@@ -66,11 +35,11 @@ operations:
       quote and commits Durion to nothing. For sourcing routes or a like-for-like
       comparison of quotes, the sourcing advice capabilities are used.
     inputs:
-      - fact: "Stated training gap"
+      - fact: "Training gap"
         from: "bss:subdomain/people-practice-training-materials"
         personal_data: false
         required: always
-        note: ""
+        note: "Stated by the new materials feedback and upkeep capability (People Enablement 6 and 7), which has no graph node yet."
       - fact: "Provider's programmes and materials"
         from: "external party: training provider"
         personal_data: false
@@ -105,12 +74,12 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a person holding the people-practice trainer role has judged the
-      provider's quality and fit from the comparison. A judgment that nothing fits is
-      recorded as the decision not to adopt.
+      provider's quality and fit from the comparison. The judgment is the decision to
+      adopt or not to adopt; no consensus per programme is needed (People Enablement 9).
     when_not_to_use: >-
       An AI agent never calls it: the judgment is a person's. It signs no contract and
-      buys nothing. Who decides that a programme is adopted is not settled, so it records
-      a judgment only.
+      places no order: the trainer buys at stage 4 from the Business Support Team's
+      agreed budget, and Payables pays.
     inputs:
       - fact: "Comparison of providers and programmes"
         from: "bss:subdomain/people-practice-training-materials"
@@ -122,12 +91,10 @@ operations:
         to: "bss:subdomain/people-practice-training-materials"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [4, 5, 6]
+    guarantees: [4, 5, 6, 8]
     errors:
       - "bss.not-ready.training-gap-not-stated"
       - "bss.declined.training-programme-purchase-not-made-here"
-      - "bss.undecided.outside-training-adoption-decision"
-      - "bss.undecided.outside-training-buyer-and-budget"
     permission: "bss:permission/external-training-programme-sourcing/record-fit-judgment"
     callers:
       roles:
@@ -135,7 +102,7 @@ operations:
       ai_agent: none
       on_behalf_of: not_applicable
     open: true
-    open_note: "Who decides to adopt or not to adopt, and who buys, are open (contract open questions 2 and 3). No hand-over of the judgment to the checking, contracting and budget capabilities is designed: no context-map row carries it."
+    open_note: "Who decides and who buys are decided (People Enablement 9). No hand-over of the judgment to the checking, contracting and budget capabilities is designed: no context-map row carries it."
 
   - id: "bss:operation/external-training-programme-sourcing/propose-adapted-programme"
     purpose: "Hand the provider's programme, adapted to Durion's practices and frameworks, to the people-practice training that teams receive."
@@ -161,10 +128,10 @@ operations:
         required: always
         note: ""
       - fact: "That the programme has been obtained"
-        from: "open"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: false
         required: always
-        note: "The buyer is not decided (contract open question 3)."
+        note: "Bought by the people-practice trainer at stage 4 from the Business Support Team's agreed budget (Operating budget management), within the Management Team's limits (People Enablement 9)."
       - fact: "Published role and pay frameworks"
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: false
@@ -231,7 +198,7 @@ events: []
 
 open_questions:
   - "No event is written: no cross-domain contract carries anything this capability hands over."
-  - "One capability or three (gap, search, adaptation): the answer would regroup these operations (contract open question 1)."
-  - "Who decides to adopt and who buys are not decided; no operation records an adoption decision or a purchase (contract open questions 2 and 3)."
-  - "Nothing passes the stated gap to Sourcing & purchasing advice or the judgment of fit to the checking and contracting capabilities: no context-map row (contract open question 5)."
+  - "Two capabilities (People Enablement 7): the gap is identified in the new materials feedback and upkeep capability, so record-training-gap was removed here."
+  - "The people-practice trainer decides adoption and buys (People Enablement 9); record-fit-judgment records the decision, and the purchase is made in the stage 4 capabilities, so no purchase operation is designed here."
+  - "Nothing passes the judgment of fit to the checking and contracting capabilities: no context-map row (contract open question 5)."
   - "The exchange with a training provider is an external-party link through an anti-corruption layer; what flows out to a provider is not listed, so no hand-over operation is designed."

@@ -13,6 +13,8 @@ sources:
   - pt:catalog/contract/roadmap-prioritization
   - pt:catalog/contract/team-decision-record
   - pt:catalog/contract/work-planning
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)
 ---
 
 # Roadmap item handoff
@@ -59,10 +61,12 @@ Settled by the sources:
 - **A draft is not handed on.** A drafted item goes to Project management only once the Roadmap steward confirms it says what the team meant (graph mode reason, a candidate).
 - **Handing off changes no roadmap.** Defining an item adds, drops, reorders or changes the meaning of nothing the team agreed; the roadmap is "a collective decision" (context map, row "team decisions").
 - **Handing off plans no work.** Turning roadmap items into planned work, and matching it to members' commitments, sit in Project management (domain map, Project management; `pt:catalog/contract/work-planning`).
+- **An item with no measurable intended result.** It is not handed on: every roadmap item states a measurable intended result when handed on, so Improvement outcome review can compare against it (decisions from the steward survey, Product Evolution 18).
+- **An imposed change.** One that is not a declared mandatory change is handed on here as a roadmap item with any binding date; a declared mandatory change goes to Mandatory change planning (Product Evolution 3).
 
 Not settled; each is an open question:
 
-- What a defined item holds, including whether it states the intended result (gap on stage 1 of `pt:journey/improvement-outcome-review`).
+- What else a defined item holds, and the form of a measurable intended result.
 - What happens to items already handed on, and to work planned from them, when the team agrees a new order.
 - What follows when a drafted item cannot be made to say what the team meant.
 
@@ -103,7 +107,7 @@ This draft was written for the first row; the others were read for triggers only
 
 ## Open questions
 
-1. **What a defined roadmap item holds** (glossary: "What an item holds is not recorded"), and in particular **whether it states the intended result** that Improvement outcome review later compares against (gap on stage 1 of `pt:journey/improvement-outcome-review`). For the steward.
+1. **What a defined roadmap item holds** (glossary: "What an item holds is not recorded"). *Partly settled:* it states a measurable intended result (Product Evolution 18) and, for an imposed change, any binding date (Product Evolution 3). The form of the intended result, and anything else an item holds, are not recorded; the glossary entry and the gap on stage 1 of `pt:journey/improvement-outcome-review` still state the old position.
 2. **Items already handed on when the team agrees a new order**: whether they are withdrawn, changed or left to planning, and what becomes of work planned from them.
 3. **A drafted item that cannot be made to say what the team meant**: whether it goes back to the team's consensus, and how.
 4. **Whether a scope question found while defining an item** is taken to Scope change initiation, and whether the item is held meanwhile.

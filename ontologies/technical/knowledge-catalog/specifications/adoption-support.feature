@@ -22,9 +22,22 @@ Feature: Adoption support
   Scenario: A team that wants a recommended framework is shown it working
     Given the Technical Team has recommended an agent framework and the register shows it
     And a Product Team asks to see the framework
+    And Packaging & dissemination has confirmed that the demonstration honestly shows the framework's value
     When the Innovation disseminator demonstrates it
     Then the team has seen the framework working in a tools-development sandbox
     And the demonstration is recorded with the framework and the team
+
+  Scenario: A demonstration is shown only once it is confirmed to show the value honestly
+    Given a demonstration of a recommended tool or method has been prepared
+    And Packaging & dissemination has not confirmed that it honestly shows the value
+    When a Product Team asks to see it
+    Then the demonstration is not shown to the team
+
+  Scenario: An architecture is shown in Architecture demonstration, not here
+    Given a packaged innovation is an architecture
+    When a Product Team asks to see it demonstrated
+    Then adoption support does not demonstrate it
+    And the team is pointed to Architecture demonstration in Reference architectures & patterns
 
   Scenario: Help is not an approval gate
     Given a Product Team is considering a recommended framework

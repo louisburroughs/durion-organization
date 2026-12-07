@@ -52,16 +52,21 @@ operations:
         personal_data: false
         required: always
         note: "Whether a budget shows any member's own pay is not recorded (contract open question 6)."
-      - fact: "Product results: the product's actual figures"
-        from: "bss:subdomain/product-economics-profit-participation"
+      - fact: "Product results: the product's actual figures, as the team shares them with its request"
+        from: "pt:subdomain/team-budget-pl"
         personal_data: false
-        required: always
-        note: "When none exist, the operation stops with the undecided error."
-      - fact: "Recorded spend"
-        from: "open"
+        required: conditional
+        note: "When the team has them; without them the advice is partial and names the missing input (survey decisions, Financial Advisory 5 and 7)."
+      - fact: "Revenue and cost forecast, as the team shares it with its request"
+        from: "pt:subdomain/team-budget-pl"
         personal_data: false
-        required: open
-        note: "No context-map row brings it to Financial Advisory (contract open question 3)."
+        required: conditional
+        note: "Used when the team has one; not required (survey decision, Financial Advisory 5)."
+      - fact: "Recorded spend, as the team shares it with its request"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: conditional
+        note: "Financial Advisory reads no spend report directly (survey decision, Financial Advisory 7)."
     outputs:
       - fact: "Advice on the effect on product economics"
         to: "pt:subdomain/team-budget-pl"
@@ -75,12 +80,11 @@ operations:
       - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided)"
         to: "open"
         personal_data: false
-    preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "bss.not-ready.expense-not-stated"
       - "bss.not-ready.draft-budget-missing"
-      - "bss.undecided.no-product-results-baseline"
       - "bss.undecided.delegated-limit-values"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/expense-advice/issue-expense-advice"
@@ -95,7 +99,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the advice given on the expense's effect was sound; never the team's expense, budget or decision."
     open: true
-    open_note: "Contract open questions 1 to 3 and 7: the line between this and Budget planning advice, whether the review comes before or after the team receives the advice, whether recorded spend is an input, and the record of the advice are not decided."
+    open_note: "Decided (survey decisions, Financial Advisory 4, 5 and 7): two capabilities, review before issue, partial advice without results or forecast, inputs only as the team shares them. Still open in this design: the review must move before the effect (propose and approve operations, as in Budget planning advice), which waits on the graph's mode changing from ai-autonomous to ai-led-human-approved; and the record of the advice (contract open question 7)."
 
   - id: "bss:operation/expense-advice/hand-over-team-budget"
     purpose: "Pass a team's budget to Sourcing & purchasing advice, so that sourcing advice works within it."
@@ -188,8 +192,8 @@ events:
 
 open_questions:
   - "No operation for the team to make the request: the request, the expense and the budget arrive as input facts over the row 'pricing, expense, budget and funding advice'. The cross-domain contract for that row still marks its expense rows Open (contract open question 8)."
-  - "The mode's rule puts a review after the effect on both commands. It must not be built as a step the team waits on. Whether expense advice should instead be reviewed before the team receives it, as Budget planning advice is, is for the steward (contract open question 2)."
+  - "It was decided that expense advice is reviewed before the team receives it, as Budget planning advice is (survey decision, Financial Advisory 4). The operations here still follow the graph's ai-autonomous mode (review after the effect); they are to be redesigned as propose and approve operations once the graph's mode changes."
   - "Hand-over to Funding and phasing options when the expense does not fit: both are in the same subdomain and asking for alternatives is the team's choice, so no hand-over operation or event is designed."
   - "No operation corrects advice that the review finds wrong: no source says what follows (contract open question 2)."
-  - "Recorded spend is not an input here until a context-map row carries it to Financial Advisory (contract open question 3)."
+  - "Recorded spend, product results and the forecast arrive with the team's request; no operation reads them directly and no row from Payables is added (survey decision, Financial Advisory 7)."
   - "Other journeys use this capability (spend variance, purchase advice, vendor performance review, one employee's expense reimbursement); those uses are outside this design."

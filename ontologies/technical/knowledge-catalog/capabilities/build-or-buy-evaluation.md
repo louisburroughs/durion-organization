@@ -13,6 +13,9 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
   - tech:catalog/policy/one-standard-billing-service-for-every-product
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
 ---
 
 # Build-or-buy evaluation
@@ -44,11 +47,12 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 - A team or the Technical Team needs a technical component that several products could embed, and the options have been assessed (`tech:journey/build-or-buy-decision`, trigger and stages 1 to 3).
 - A vendor every product will depend on is being chosen (`mgmt:journey/shared-vendor-contracting`, stage 1), or replaced (`mgmt:journey/supplier-exit`, stage 3; `tech:journey/mandatory-change-method-supply`, stage 2).
 - A recommended component has a vulnerability, a licence change or an end of support and the recommendation is reviewed (`tech:journey/recommended-component-watch`, stage 3).
+- A finding of Recommended component watch triggers it: the watch also covers vendor failure and unmet requirements, and its finding triggers this capability, which approves any changed recommendation (steward survey, Architecture & Standards 13). This is what starts the replacement of a shared component's vendor (`tech:journey/shared-vendor-reselection`).
 - Other journeys use it at a point where a team weighs a purchase: `tech:journey/agent-framework-recommendation` (stage 4), `bss:journey/open-source-licence-clearance` (stage 1), `bss:journey/purchase-advice` (stage 3), `pt:journey/product-purchase-to-payment` (stage 2), `pt:journey/team-vendor-exit` (stage 2). What a Product Team or Business Support asks of it there is not recorded (Open questions 4).
 
 ## Ends when
 
-The Sourcing analyst has decided whether the component is to be sourced or built, and the **build-or-buy outcome** is recorded in Component sourcing with the options that were compared. What follows (assessing and selecting a vendor, buying, building, taking the component into the reusable set) is other capabilities' work.
+The Sourcing analyst has decided whether the component is to be sourced or built, and the **build-or-buy outcome** is recorded in Component sourcing with the options that were compared; or, after a watch finding, a changed recommendation has been approved here or the recommendation left as it was. Licence advice recorded in Business Support's licence clearance record is an input to the decision (steward survey, Architecture & Standards 7). What follows (assessing and selecting a vendor, buying, building, taking the component into the reusable set) is other capabilities' work.
 
 ## Exceptions
 
@@ -58,6 +62,8 @@ Settled by a recorded decision or a catalog rule:
 - **An outcome binds no Product Team.** "Demonstrate, don't police": adoption is driven by demonstrated value and only standards approved by the Management Team's Standards subdomain bind (Technical domain map, purpose). A build-or-buy outcome is not a standard.
 - **Billing is the recorded exception to free choice:** it stays standardized, and its service is "most likely" a third party ([policy](../policies/one-standard-billing-service-for-every-product.md)). Whether building it is still weighed here is open (Open questions 3).
 - **A comparison prepared with AI is not an outcome.** The accountable role decides (graph mode reason; candidate).
+- **A withdrawn outcome stops pending intake and starts a review.** When an outcome is withdrawn, pending Component intake of that component stops, and a review of components already in the maintained set starts; nothing is removed automatically (steward survey, Architecture & Standards 8).
+- **A changed recommendation is approved here.** Recommended component watch finds; this capability approves a changed recommendation, keeping one sourcing decision point (steward survey, Architecture & Standards 13).
 
 Not settled; each is an open question:
 

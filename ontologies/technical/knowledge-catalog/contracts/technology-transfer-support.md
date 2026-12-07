@@ -19,6 +19,9 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9)
 ---
 
 # Technology transfer support: capability contract
@@ -35,6 +38,8 @@ Promises a Product Team moving its own application to another technology, or app
 | A migration method | A drafted or decided migration method that may fit the transfer | Migration method development, same subdomain (`tech:journey/product-technology-transfer-support`, stage 2) | no | for a team's own transfer, when one exists |
 | Migration guidance on a model change | Guidance when a model a team depends on changes or ends | Model provider watcher (`tech:role/model-provider-watcher`), contributing role in the graph. Open: whether it is part of the model change notice (entry, open question 6) | no | when given |
 | What the team reports back | What the team's transfer taught | Product Team. Open: the row is two-way but what flows back is not recorded (entry, open question 2) | no | Open |
+| A request for help with the ontology check | That the team, running its own ontology check after a transfer, asks for tooling or help | Product engineering, Product Team (row "technology transfer support"; steward survey decision, Experimentation & Innovation 9) | no | when the team asks |
+| A change that failed because of Technical Team tooling | That the team's change failed because of tooling the Technical Team supplied, and that the team has reported the tooling fault to the subdomain that supplied it | Product engineering, Product Team (steward survey decision, Experimentation & Innovation 4) | no | when it happens |
 
 ## Outputs
 
@@ -56,9 +61,11 @@ Promises a Product Team moving its own application to another technology, or app
 2. The support given is recorded with the team and the method ("A Product Team applying the method ...", second Then). What the team reports back is added only once what flows back is agreed (entry, open question 2).
 3. Analysis or examples an AI agent prepared reach the team only as guidance the Portability method steward has given ("Analysis prepared with AI is not guidance until the Portability method steward gives it"). Rests on the graph's candidate mode.
 4. The team does the work of its transfer in its own product; support does no work in any product, runs nothing in production and tracks no change to its date ("The team carries out its own transfer"; graph description; Technical domain map, purpose and Decisions from review; Management policy, points 1 to 3).
-5. Support approves, requires and stops nothing the team chooses, and records no recommendation ("Support approves, requires and stops nothing"; context-map design rules; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
+5. Support approves, requires and stops nothing the team chooses, and records no recommendation ("Support approves, requires and stops nothing"; context-map design rules; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`). For a mandatory change the method is offered: support helps a team that applies it and a team that makes the change its own way, and only the change by the fixed date binds (steward survey decision, Experimentation & Innovation 8).
+6. Whether a transfer kept the product's ontology is checked by the Product Team against its catalog and graph from before the transfer; support supplies tooling and helps on request and gives no verdict of its own ("The Product Team runs the ontology check after its transfer"; steward survey decision, Experimentation & Innovation 9).
+7. A team whose change failed because of Technical Team tooling gets help with its change here; the tooling fault itself is handled by the subdomain that supplied the tooling, and support corrects no tooling ("A change that failed because of tooling is helped here; the fault goes to the supplier"; steward survey decision, Experimentation & Innovation 4).
 
-Not promised, because nothing recorded supports it: support for teams other than Product Teams (entry, open question 1); help that rescues a team that will miss the fixed date (entry, open question 3); that a team must follow the method (entry, open question 4).
+Not promised, because nothing recorded supports it: support for teams other than Product Teams (entry, open question 1); help that rescues a team that will miss the fixed date (entry, open question 3).
 
 ## Error behaviour
 
@@ -75,7 +82,7 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | Help is asked by a team that is not a Product Team, for which no context-map row carries it | `tech.undecided.transfer-support-for-a-team-without-a-row` | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 1) |
 | It is needed whether a mandatory change, and so the support, reaches Business Support or the Technical Team | `mgmt.undecided.mandatory-change-team-scope` (existing, Management) | Support is given to Product Teams only | Stops and raises the open question (entry, open question 1) |
 | A team will miss, or has missed, the fixed date and it is needed what follows | `mgmt.undecided.missed-fixed-date-handling` (existing, Management) | Support continues as asked; nothing else is assumed | Stops and raises the open question (entry, open question 3) |
-| A team is to be told it must follow the method, or makes the change its own way | `tech.undecided.migration-method-binding-on-teams` (existing) | Support helps apply the method; nothing is required of the team | Stops and raises the open question (entry, open question 4) |
+| Support is asked to give the verdict on whether a team's transfer kept its ontology, or to correct the tooling that caused a team's failed change | `tech.declined.outside-technology-transfer-support` (existing) | No verdict is given and no tooling is corrected here (guarantees 6 and 7) | The Product Team runs its own ontology check; the subdomain that supplied the tooling handles the fault |
 
 ## Rules enforced
 
@@ -108,6 +115,6 @@ Edges to other capabilities of `tech:journey/mandatory-change-method-supply` onl
 1. Support for teams other than Product Teams (entry, open question 1).
 2. What flows back on the two-way row (entry, open question 2): the sixth input is open, and guarantee 2 records only the support given.
 3. Help for a team that is stuck or will miss the date (entry, open question 3).
-4. Whether teams must follow the method (entry, open question 4).
+4. Settled (Experimentation & Innovation 8): the method is offered (guarantee 5).
 5. Advice before a team's decision (entry, open question 5); and migration guidance on a model change (entry, open question 6).
 6. Guarantee 3 rests on the graph's candidate mode; guarantees 1, 2, 4 and 5 on the draft domain and context maps, draft catalog rules and candidate journeys.

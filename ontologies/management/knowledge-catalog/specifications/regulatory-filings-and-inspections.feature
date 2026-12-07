@@ -7,10 +7,11 @@
 #          ontologies/management/domain-models/context-map.md (section 3, External parties),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/regulatory-filing;
 #          mgmt:journey/regulatory-inspection; mgmt:journey/capital-raise, stage 6),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
 # Not covered, because undecided: what this capability does beside Offering filings in a capital raise;
-# the line between a routine inspection or notice and an inquiry or audit; who signs a filing; a filing
+# the line between a routine inspection or notice and an inquiry or audit, other than for tax; who signs a filing; a filing
 # that is late or rejected; content that is missing or disputed.
 # See Open questions in capabilities/regulatory-filings-and-inspections.md.
 Feature: Regulatory filings and inspections
@@ -47,3 +48,22 @@ Feature: Regulatory filings and inspections
     When the Compliance officer approves the record of the inspection and its findings
     Then the findings are passed on for control remediation follow-up
     And the inspection is recorded in the history of dealings with that regulator
+
+  Scenario: A health and safety report is submitted here with one approval of the whole filing
+    Given a health and safety report falls due under a published obligation
+    And Health and safety obligation tracking has supplied the report, identifying no person
+    When the Compliance officer approves the whole filing once
+    Then the report is submitted to the agency from Regulatory filings and inspections
+    And no separate approval is given in Health and safety obligation tracking
+    And Regulator relationship management records it and submits nothing
+
+  Scenario: A routine question on a filed tax return stays in Tax & statutory filings
+    Given a tax authority asks a routine question on a tax return already filed
+    When the question reaches Compliance
+    Then it is not answered here
+    And it is passed to Tax & statutory filings
+
+  Scenario: A tax assessment, enquiry or audit runs the inquiry journey
+    Given a tax authority opens an assessment, an enquiry or an audit
+    When the notice reaches Compliance
+    Then it is passed to the government inquiry response, which leads it as the single point of contact

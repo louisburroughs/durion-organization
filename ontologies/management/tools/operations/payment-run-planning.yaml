@@ -70,7 +70,7 @@ operations:
         from: "mgmt:subdomain/payables"
         personal_data: true
         required: conditional
-        note: "For a run Payables executes. Flagged with care: totals or payment by payment is open."
+        note: "Every payment due, tax included, comes through Payables (Finance & Investor Relations 4). Flagged with care: totals or payment by payment is open."
       - fact: "The payroll due for the pay period"
         from: "open"
         personal_data: false
@@ -81,7 +81,7 @@ operations:
         to: "mgmt:role/treasurer"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 6]
     errors:
       - "mgmt.not-ready.cash-forecast-not-approved"
       - "mgmt.not-ready.payments-due-not-supplied"
@@ -109,9 +109,9 @@ operations:
       Use it when a person holding the approving role has read the prepared run against the
       cash plan and accepts it.
     when_not_to_use: >-
-      Never called by an AI agent. It does not release money at the bank; who may do that
-      under the bank mandate is not recorded. It cannot approve a run that does not fit
-      within the cash plan.
+      Never called by an AI agent. It does not release money at the bank; the release sits in
+      Treasury controls administration, with a role separate from scheduling and paying. It
+      cannot approve a run that does not fit within the cash plan.
     inputs:
       - fact: "The prepared payment run"
         from: "mgmt:subdomain/capital-planning"
@@ -125,18 +125,19 @@ operations:
       - fact: "The approved payment run"
         to: "mgmt:subdomain/payables"
         personal_data: true
+      - fact: "The approved payment run, for release"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: true
       - fact: "That the payroll due is funded within the cash plan"
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6]
     errors:
       - "mgmt.not-found.payment-run-not-prepared"
       - "mgmt.not-ready.cash-forecast-not-approved"
       - "mgmt.declined.payment-run-outside-cash-plan"
-      - "mgmt.undecided.cash-movement-authority-not-defined"
       - "mgmt.undecided.payroll-payment-route-not-defined"
-      - "mgmt.undecided.forecast-shortfall-escalation"
     permission: "mgmt:permission/payment-run-planning/approve-payment-run"
     callers:
       roles:
@@ -149,7 +150,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this run, within the cash plan, is a payment run to execute."
     open: true
-    open_note: "Who may approve and release, whether two authorizations are needed, and whether the approver may be the role holder the run was prepared for are open (contract open questions 1 and 5)."
+    open_note: "Release is settled: it sits in Treasury controls administration with a separate role (Finance & Investor Relations 4). Still open: how a payroll enters a run (contract open question 2) and whether the approver may be the role holder the run was prepared for (open question 5). Whether two authorizations are needed is the bank mandate's content."
 
   - id: "mgmt:operation/payment-run-planning/decline-payment-run"
     purpose: "Decline a prepared payment run, so that it does not stand and nothing is passed on."
@@ -192,7 +193,7 @@ operations:
     open_note: "What happens to the payments due after a decline is not recorded (contract open question 5)."
 
 open_questions:
-  - "No operation releases money: who may release a payment run under the bank mandate, and whether two authorizations are needed, is not recorded (mgmt.undecided.cash-movement-authority-not-defined)."
+  - "No operation here releases money: the release sits in Treasury controls administration under the bank mandate, with a role separate from scheduling and paying (Finance & Investor Relations 4)."
   - "No event is defined. The approved run reaches Payables inside Finance & Investor Relations (one domain, which may share a model), and no context-map row or cross-domain contract links Capital planning and Payroll & benefits for a payroll."
   - "The personal-data flags are set with care, not from a source: whether payments due reach a run as totals or item by item is open."
   - "The same candidate role proposes, approves and declines; whether the approver may be the role holder the run was prepared for is a role question and is not recorded."

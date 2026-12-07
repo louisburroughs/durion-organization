@@ -75,6 +75,7 @@ operations:
     when_not_to_use: >-
       Never called by an AI agent. Approving takes nothing into the maintained component set, records
       nothing in the register and puts nothing before the Product Teams until its documentation is approved.
+      It proposes no standard: a package goes towards one only through the pattern catalog once proven in use.
     inputs:
       - fact: "The assembled package, awaiting approval"
         from: "tech:subdomain/packaging-dissemination"
@@ -89,7 +90,7 @@ operations:
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6]
     errors:
       - "tech.not-ready.package-not-assembled"
       - "tech.not-ready.innovation-not-validated"

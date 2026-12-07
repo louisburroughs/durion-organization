@@ -56,27 +56,29 @@ operations:
       moment: before_effect
       what_is_approved: "The wording of the decision entry, before it stands as the team's record."
     open: true
-    open_note: "Contract open question 3: which member confirms the wording; the approver here is the capability's candidate owner. Open question 6: whether a decision that names a person is logged."
+    open_note: "Contract open question 3 is settled (steward survey, Team Management 4): the consensus steward confirms the wording. Still open, open question 6: whether a decision that names a person is logged."
 
   - id: "bss:operation/team-decision-log/approve-decision-entry"
     purpose: "Confirm the wording of a drafted entry so that it stands in the log as the team's decision."
     kind: command
     when_to_use: >-
-      Use it when a member has read the drafted entry and agrees that it says what the team decided.
+      Use it when the consensus steward has read the drafted entry and agrees that it says what the team decided.
+      Recording the consensus and this entry are one act (steward survey, Team Management 4).
     when_not_to_use: >-
       Never called by an AI agent.
-      It confirms wording only: it does not make, change or approve the team's decision.
+      It confirms wording only: it does not make, change or approve the team's decision, and it is not a second
+      recording of a decision already recorded.
     inputs:
       - fact: "The drafted decision entry"
         from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
         note: ""
-      - fact: "That a member has confirmed the drafted entry"
+      - fact: "That the named role has confirmed the drafted entry"
         from: "bss:role/bss-consensus-steward"
         personal_data: false
         required: always
-        note: "Open: which member confirms."
+        note: "Steward survey, Team Management 4: a named role confirms the record's wording."
     outputs:
       - fact: "The decision and its status, in confirmed wording"
         to: "bss:subdomain/consensus-decisions-escalation"
@@ -85,7 +87,7 @@ operations:
         to: "bss:subdomain/membership-hiring"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 5]
     errors:
       - "bss.not-ready.no-consensus-decision-to-record"
       - "bss.declined.decision-entry-wording-not-accepted"
@@ -102,7 +104,7 @@ operations:
       moment: before_effect
       what_is_approved: "The wording of the decision entry, before it stands as the team's record."
     open: true
-    open_note: "Contract open question 2: which statuses a decision has. Open question 3: which member confirms the wording."
+    open_note: "Contract open question 2: which statuses a decision has. Open question 3 is settled (steward survey, Team Management 4): the consensus steward confirms the wording."
 
   - id: "bss:operation/team-decision-log/read-team-decision"
     purpose: "Find a decision of the team in the log and read it with its status."
@@ -187,5 +189,5 @@ events: []
 open_questions:
   - "No event is written: no context-map row and no cross-domain contract carries the retention schedule or a legal hold from Records management & retention to Consensus decisions & escalation (contract open question 1). They are named here as input facts."
   - "No operation changes, replaces or gives another status to a recorded decision: how a decision is revisited is open (contract open question 2)."
-  - "The graph's mode reason says a member confirms the wording; the graph has no role id for a team member as such, so the approver named is the capability's candidate owner."
+  - "A named role confirms the wording (steward survey, Team Management 4); the approver named is the capability's candidate owner, the consensus steward."
   - "Whether propose-decision-entry and the outcome recorded in Consensus decision-making are one recording or two is not settled (contract open question 5)."

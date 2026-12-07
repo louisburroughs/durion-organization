@@ -125,7 +125,7 @@ operations:
         from: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "Given by the member concerned, in person; the graph has no role for a team member as such."
+        note: "Given by the member concerned and the affected colleagues, in person; no whole-team consensus unless disputed (Team Management 1). The graph has no role for a team member as such."
       - fact: "The development plan"
         from: "tech:subdomain/onboarding-capability-assessment"
         personal_data: true
@@ -154,10 +154,10 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 to 3: whether a placed new hire is a member, how the development plan bears on it, and whether every allocation needs the team's consensus. No approval block is written until the third is decided."
+    open_note: "Contract open questions 1 and 2: whether a placed new hire is a member, and how the development plan bears on it. The agreement of the member and affected colleagues is enough; only a dispute goes to the team's consensus (Team Management 1), so no approval block is written."
 
 open_questions:
   - "No event is written: the hand-off to Project management and a disagreement passed to Consensus decisions & escalation stay inside the Team Management domain, and no context-map row or cross-domain contract carries the new member in from Onboarding & capability assessment."
-  - "No operation hands a disagreement to the team's consensus decision: the caller takes it there (code tech.not-ready.allocation-not-agreed). Whether a hand-over operation is wanted waits on contract open question 3."
+  - "No operation hands a disagreement to the team's consensus decision: the caller takes it there (code tech.not-ready.allocation-not-agreed). Only a dispute goes there (Team Management 1); the consensus is in the same domain."
   - "A member's agreement must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
   - "Contract open question 4: which capability sets the team's responsibilities out is not named, so the source of that input is the subdomain only."

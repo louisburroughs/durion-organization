@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
 ---
 
 # Complainant protection and support: capability contract
@@ -50,6 +51,7 @@ Promises a person who has raised a complaint that a person, not an AI agent, tak
 3. Nothing in this capability investigates the complaint, decides or changes its outcome ("The person who raised a complaint about a Management Team member is protected ..."; "Protection and support continue after the outcome is reached"; Decisions from review, employee relations).
 4. Protection and support are followed up after an outcome is reached ("Protection and support continue after the outcome is reached"; `mgmt:journey/conduct-complaint`, stage 6).
 5. Nothing about the individual complainant is passed to a team, to another domain or to Enterprise risk; Enterprise risk receives people-risk signals only in aggregate ("Nothing about an individual complainant leaves Human Resources"; `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`).
+6. Protection starts once, at intake, for anyone intake accepts (employees, former employees, applicants and contractors) and for a person reporting about Governance; it is not started again when an investigation opens ("Protection starts once, at intake"; steward survey Human Resources 5).
 
 ## Error behaviour
 

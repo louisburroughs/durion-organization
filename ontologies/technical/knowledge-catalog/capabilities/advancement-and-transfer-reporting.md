@@ -70,13 +70,14 @@ Settled by a recorded decision or a catalog rule:
 - **A compiled report reports nothing until the Talent pathway steward approves it** (graph mode; candidate).
 - **Reporting decides no transfer and requires no selection.** A member moves only when a Product Team or the Business Support Team selects the member ([policy](../policies/transfer-needs-selection-by-the-receiving-team.md)); reporting a member as ready and unselected changes nothing about that.
 - **Reporting decides no pay.** Pay and reward decisions sit in Talent retention, at the published rate for the published role ([Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md), Management Team, draft).
+- **Names only where employment changes.** An advancement or a transfer outcome is reported about the named member; everything else (ready members long unselected, a persistent mentor shortfall) is reported in counts and names nobody. Assessments, plans, readiness findings and course records stay in the Technical Team's own record and are not reported (Talent Development 5).
+- **An advancement outcome exists only on the team's consensus.** The Technical Team decides each advancement by consensus; the Management Team is informed by this report (Talent Development 1).
+- **A transfer is reported only once the TMLU is closed.** On a transfer out, the member's Technical Team TMLU ends and its record stays closed in Responsibilities & TMLUs; closing finishes before the outcome is reported (Talent Development 4).
+- **A persistent mentor shortfall is reported, not escalated.** Mentor capacity monitoring states whether a shortfall persists against the measure the team sets, and this capability carries it to the Management Team; escalation follows only a failed consensus (Talent Development 6).
 
 Not settled; each is an open question:
 
-- Whether an outcome is reported about a named member or only in aggregate (Open questions 1).
 - What counts as "a long time" unselected (Open questions 2).
-- Who decides an advancement, so that there is an outcome to report (Open questions 3).
-- A persistent mentor shortfall (Open questions 4).
 - A member objects to being reported as ready and unselected (Open questions 7).
 
 ## Rules it depends on
@@ -84,9 +85,8 @@ Not settled; each is an open question:
 - [A transfer needs selection by the receiving team](../policies/transfer-needs-selection-by-the-receiving-team.md) (Technical Team, draft): a transfer outcome exists only because a team selected the member.
 - [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management Team, draft): whatever pay follows a reported outcome is decided elsewhere.
 - The safeguard the capability serves, "sufficient experienced mentors in the Technical Team, with clear advancement and transfer criteria, to prevent it becoming a second-class team or a permanent holding area", is a *proposed* safeguard in the operating model (evidence, not policy), repeated in the Technical domain map (Talent Development). It has no catalog entry and does not itself require a report.
-- "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry. It governs the outcome once received; how an outcome about a member crosses is open (Open questions 1).
-
-No rule was written for this capability: no domain map, decision or operating-model line states that outcomes must be reported, when, or in what form.
+- "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry. It governs the outcome once received.
+- What a report names and what it counts, that a persistent mentor shortfall is reported here, and the order of TMLU closing and reporting are recorded decisions (Technical steward survey, Talent Development 4, 5 and 6). No policy was written; when reporting happens is not stated anywhere.
 
 ## Used by
 
@@ -105,18 +105,18 @@ No rule was written for this capability: no domain map, decision or operating-mo
 
 ## Personal data
 
-That a member has advanced, has transferred, or is ready and unselected is a fact about an identifiable member. It is held where the work sits, in Advancement & transfer pathways, and, once reported, in Talent retention; never in this repository. The graph's mode reason says the report "concerns individuals"; the reporting journey prepares an "aggregate report" so that individual personnel data stays out of shared records. The two are not reconciled (Open questions 1).
+That a member has advanced, has transferred, or is ready and unselected is a fact about an identifiable member. It is held where the work sits, in Advancement & transfer pathways, and never in this repository. Decided (Talent Development 5): only an advancement or a transfer, where employment changes, crosses to Talent retention about a named member; ready members long unselected and a persistent mentor shortfall cross as counts. This reconciles the graph's mode reason ("concerns individuals") with the reporting journey's "aggregate report". Needs agreement from `mgmt-human-resources` and `bss-data-management-security`.
 
 No law is stated here. Which rules bear on passing an employee's development and readiness information between teams of one employer (US federal law first, then the states involved, which are not listed; Canada differs federally and by province) has no source in the RAG.
 
 ## Open questions
 
-1. **Individual or aggregate.** The mode reason has a role approve the report "because it concerns individuals"; `tech:journey/advancement-and-transfer-reporting`, stage 2, prepares an aggregate report and records that the level of aggregation is not defined; a pay decision about an employee needs an outcome about that employee (`mgmt:catalog/capability/advancement-outcome-intake`, open question 3). Which crosses, and for which use, is not recorded. No scenario depends on it.
+1. *Closed (Talent Development 5):* named for an advancement or a transfer, where employment changes; counts otherwise.
 2. **What "a long time" unselected is,** and who sets it. Not defined, "and should not be set here" (gap, `tech:journey/unselected-ready-member`, stage 1).
-3. **Who decides an advancement:** the team by consensus, or the Management Team (gap, `tech:journey/member-advancement`, stage 2). Until it is recorded, nothing says when an advancement outcome exists.
-4. **Whether a persistent mentor shortfall is reported here.** `tech:journey/mentor-capacity`, stage 5, uses this capability; its description covers advancement and transfer outcomes and long-unselected members only; the context-map row carries "advancement & transfer outcomes"; no row carries a mentor shortfall to the Management Team; what makes a shortfall persistent is not defined. The same stage uses Escalation to management. Needs agreement from `tech-team-management`.
+3. *Closed (Talent Development 1):* the Technical Team decides an advancement by consensus; the outcome exists once that consensus is recorded.
+4. *Closed (Talent Development 6):* a persistent mentor shortfall is reported here, as Mentor capacity monitoring states it against the measure the team sets; escalation follows only a failed consensus. The context-map row "advancement & transfer outcomes" does not yet name the shortfall. Needs agreement from `tech-team-management`.
 5. **When reporting happens:** on each outcome, at a reporting point, or both (gap, `tech:journey/advancement-and-transfer-reporting`, stage 1).
-6. **What a transfer outcome holds:** whether it says the member's role and pay change, and how the Management Team records the change of team (gap, `tech:journey/transfer-to-product-team`, stage 7; `mgmt:catalog/capability/advancement-outcome-intake`, open questions 2 and 4).
+6. **What a transfer outcome holds:** whether it says the member's role and pay change, and how the Management Team records the change of team (gap, `tech:journey/transfer-to-product-team`, stage 7; `mgmt:catalog/capability/advancement-outcome-intake`, open questions 2 and 4). Decided that the named transfer outcome is what reaches the Management Team's transfer journey, before Advancement outcome intake (Talent Development 5).
 7. **The member's say** in being reported as ready and unselected, and whether the member sees the report.
 8. **What the Management Team may then do** about a ready member who stays unselected is not decided; no team can be required to select a member (gap, `tech:journey/unselected-ready-member`, stage 5).
 9. **Other destinations.** The reporting journey's stage 3 names the Well-being and safety coordinator and people-risk reporting; the context-map row names Talent retention only.

@@ -73,16 +73,23 @@ operations:
     purpose: "Answer the customer or guide it to a resolution from the published language, record the resolution and pass on its questions and complaints."
     kind: command
     when_to_use: >-
-      Use it to answer a triaged request within the set limits for AI and record how it was resolved.
+      Use it to answer a triaged request within the limits for AI that the agreed support service design sets, and record how it was resolved.
+      For a complaint, record the remedy chosen or the dispute referral with the resolution.
       Questions and complaints it raised go on to Customer feedback & discovery.
     when_not_to_use: >-
-      Do not use it for an escalated, disputed or sensitive case; hand that to a person.
+      Do not use it for a case the design makes escalated, disputed or sensitive; hand that to a person.
+      Until the team has agreed a support service design, AI answers nothing on its own: a person handles every request.
       It never rests an answer on unapproved material as a rule, never decides whether a breach is notified and never gives a breach notice.
     inputs:
       - fact: "The support request"
         from: "pt:subdomain/customer-support"
         personal_data: true
         required: always
+      - fact: "The agreed support service design"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+        note: "From Support service design (steward survey, Customer Experience 6)."
       - fact: "The published language"
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
@@ -102,12 +109,12 @@ operations:
       - fact: "Questions and complaints"
         to: "pt:subdomain/customer-feedback-discovery"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 6]
+    preconditions: [1, 2, 5]
+    guarantees: [1, 2, 3, 4, 6, 7]
     errors:
       - "pt.not-found.published-language-entry-not-found"
       - "pt.not-permitted.breach-notification-decision-sits-in-privacy"
-      - "pt.undecided.support-case-limits-for-ai"
+      - "pt.not-ready.support-service-design-not-agreed"
     permission: "pt:permission/support-request-handling/record-resolution"
     callers:
       roles:
@@ -119,14 +126,14 @@ operations:
       approver_role: "pt:role/support-specialist"
       moment: after_effect
       what_is_approved: "Answers given and resolutions recorded, sampled afterwards; the sampling is open."
-    open: true
-    open_note: "The set limits for AI and what makes a case sensitive are not recorded (contract open question 4)."
+    open: false
+    open_note: "Settled by the steward survey (Customer Experience 6): the agreed support service design sets the limits, and until it is agreed a person handles every request."
 
   - id: "pt:operation/support-request-handling/hand-over-case"
     purpose: "Hand an escalated, disputed or sensitive case, or one outside the set limits, to the Support specialist."
     kind: command
     when_to_use: >-
-      Use it when a case is escalated, disputed or sensitive, when the published language does not hold what the answer needs, or when it is unclear whether the case is within the limits for AI.
+      Use it when the agreed support service design makes a case escalated, disputed or sensitive, when the published language does not hold what the answer needs, when it is unclear whether the case is within the limits for AI, or for every request while no design is agreed.
     when_not_to_use: >-
       It resolves nothing by itself; the person takes the case and records its resolution.
     inputs:
@@ -134,6 +141,11 @@ operations:
         from: "pt:subdomain/customer-support"
         personal_data: true
         required: always
+      - fact: "The agreed support service design"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: conditional
+        note: "When a design is agreed; until then every request is handed over (steward survey, Customer Experience 6)."
     outputs:
       - fact: "A case taken by a person"
         to: "pt:role/support-specialist"
@@ -153,8 +165,8 @@ operations:
       approver_role: "pt:role/support-specialist"
       moment: after_effect
       what_is_approved: "That the case was handed to a person; the person takes it."
-    open: true
-    open_note: "What makes a case escalated, disputed or sensitive is not recorded (contract open question 4)."
+    open: false
+    open_note: "Settled by the steward survey (Customer Experience 6): the agreed support service design sets what makes a case escalated, disputed or sensitive."
 
   - id: "pt:operation/support-request-handling/issue-emergency-message"
     purpose: "Deliver to the team's own customers the outside message Brand & corporate communications approved in a declared emergency."

@@ -18,17 +18,19 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 4)
 ---
 
 # Cross-team improvement sharing: capability contract
 
-Promises the Management Team and the other teams that only an improvement the Management Team agreed and has in use is shown at a kaizen and gemba walk, that an improvement taken back from a walk changes nothing in how the team works until the team adopts it by consensus, and that what the team shows binds no other team. It sits in **Project management** (Management Team, Team Management). In `bss:journey/team-process-improvement` it is used at stage 4. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the Management Team and the other teams that only an improvement the Management Team agreed, has in use and decided by consensus to show is shown at a kaizen and gemba walk, never with confidential content, that an improvement taken back from a walk changes nothing in how the team works until the team adopts it by consensus, and that what the team shows binds no other team. It sits in **Project management** (Management Team, Team Management). In `bss:journey/team-process-improvement` it is used at stage 4. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | An agreed improvement in use | An improvement to how the Management Team works that the team agreed and has in use | Project management (`mgmt:capability/team-process-improvement`, same subdomain; `mgmt:journey/mgmt-process-improvement`, stages 2 to 4). That capability has no contract yet (open question 4) | Open (open question 3) | to show an improvement |
+| The team's decision to show | That the team has decided by consensus to show the improvement (steward survey decision, Team Management 4) | Consensus decisions & escalation (`mgmt:capability/consensus-decision-making`), same domain | no | to show an improvement |
 | The walk | That a kaizen and gemba walk is organized, and when | Team & individual coaching, Business Support Team (`bss:capability/kaizen-and-gemba-walk-organization`; Improvement walk host), over the context-map row "Kaizen and gemba walks for sharing process improvements between teams" | no | to show or take back at a walk |
 | An improvement another team showed | A process improvement another team showed at the walk | Team & individual coaching, Business Support Team, over the same row (`bss:journey/kaizen-gemba-walk`, stage 3) | Open (open question 3) | when the team takes one back |
 
@@ -45,6 +47,7 @@ Promises the Management Team and the other teams that only an improvement the Ma
 1. To show an improvement: the Management Team has agreed it and it is in use in the team ("An agreed improvement in use is shown at a kaizen and gemba walk", Given; `mgmt:journey/mgmt-process-improvement`, outcome; made true by `mgmt:capability/team-process-improvement` and `mgmt:capability/consensus-decision-making`).
 2. To show or take back at a walk: a walk is organized in Team & individual coaching (same scenario, Given; made true by `bss:capability/kaizen-and-gemba-walk-organization`; domain map, Decisions from review).
 3. To take an improvement back: another team showed it at a walk ("An improvement taken back from a walk changes nothing until the team adopts it", Given).
+4. To show an improvement: the team has decided by consensus to show it ("An improvement the team has not decided to show is not shown"; steward survey decision, Team Management 4; made true by `mgmt:capability/consensus-decision-making`).
 
 ## Guarantees
 
@@ -53,8 +56,8 @@ Promises the Management Team and the other teams that only an improvement the Ma
 3. What the Management Team shows binds no other team: each team decides for itself what to adopt, and a shown improvement is not a standard a team must accept ("What the Management Team shows binds no other team"; domain map, Decisions from review; CLAUDE.md, context-map design rules).
 4. No central quality function decides or approves what is shared or adopted ("No central quality function approves what is shared or adopted"; domain map, Decisions from review).
 5. AI only prepares and summarizes; showing, observing and talking with other teams are people's work, and no AI output decides what is shown or adopted (graph mode reason, candidate; no scenario).
-
-It promises nothing about who decides what is shown (open question 1), or about improvements to reserved or confidential processes (open question 2).
+6. Only an improvement the team decided by consensus to show is shown ("An improvement the team has not decided to show is not shown"; steward survey decision, Team Management 4).
+7. A process may be shown, including one that touches reserved authority, but no personnel, investor, legal or deal content is ever shown ("A process touching reserved authority may be shown without its confidential content"; same decision).
 
 ## Error behaviour
 
@@ -69,7 +72,8 @@ All codes below are new with this contract, except where marked (exists).
 | A vote or tie-breaker is proposed to adopt an improvement taken back | `mgmt.declined.vote-or-tie-breaker` (exists) | It is not adopted (guarantee 2) | Return to seeking consensus |
 | A shown improvement is asked to bind another team, or to be approved by a central quality function | `mgmt.declined.shared-improvement-binds-no-other-team` | Nothing binds the other team (guarantees 3 and 4) | The other team decides for itself; a binding rule goes to Standards |
 | The team's shared or received improvements are asked for and none is recorded | `mgmt.not-found.shared-improvement-not-found` | Nothing changes | Ask again after a walk |
-| It matters who decides which improvements are shown, or an improvement to a reserved or confidential process is to be shown | `mgmt.undecided.what-management-team-may-show` | Open; nothing is shown on the caller's assumption | Stop and raise the open question (open questions 1 and 2) |
+| An improvement is offered for a walk and the team has not decided by consensus to show it | `mgmt.declined.consensus-not-reached` (exists) | Nothing is shown (guarantee 6) | Put the showing to the team's consensus decision |
+| What would be shown holds personnel, investor, legal or deal content | Open: no code is defined (needed) | Nothing confidential is shown (guarantee 7) | Remove the confidential content, then offer the process again |
 | An improvement or a walk summary would show an individual member's work | `mgmt.undecided.shared-improvement-shows-member-work` | Open; nothing showing a member's work is shared | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
@@ -100,8 +104,8 @@ Outside this journey: `mgmt:capability/cross-team-improvement-sharing` requires 
 
 ## Open questions
 
-1. Who decides which improvements the Management Team shows: the team by consensus, or the accountable role.
-2. Whether an improvement to a process that touches reserved authority or confidential matters may be shown, and in how much detail.
+1. *Settled (steward survey decision, Team Management 4):* the team by consensus; guarantee 6.
+2. *Settled (same decision):* guarantee 7. No error code is defined yet for confidential content in what would be shown.
 3. Whether what is shown or taken back may show an individual member's work.
 4. `mgmt:capability/team-process-improvement` has no entry or contract; the inputs and outputs that pass to it rest on the graph and the journey only.
 5. The graph relates the capability to Project management in each other team; no context-map row carries anything between them directly.

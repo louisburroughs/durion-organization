@@ -12,6 +12,10 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 8)
 ---
 
 # Budget planning advice
@@ -28,6 +32,8 @@ The graph relates the capability to two other places:
 
 - **Team budget & P&L** (Product Team, Finance), which holds the budget and the decision on it.
 - **Product economics & profit participation** (Business Support, Financial Advisory), the source of the product results.
+
+It was decided on 7 December 2026 (steward survey, Financial Advisory 7) that the team assembles its product results, forecast and recorded spend and shares them with its advisor when it requests advice; Financial Advisory reads nothing directly and no standing link from Payables is added. Budget planning advice (the whole plan) and Expense advice (one spend decision) are two capabilities, both reviewed by a Business Support role before issue (Financial Advisory 4).
 
 ## Roles
 
@@ -47,13 +53,13 @@ A team asks for advice on a draft or a change to its operating budget. In `pt:jo
 
 ## Ends when
 
-The team has its draft budget (here, with the planned hire in it) reviewed against its actual product results, and takes its own decision. The capability ends with advice handed back, never with an approval or a refusal.
+The team has its draft budget (here, with the planned hire in it) reviewed against its actual product results, and takes its own decision. The capability ends with advice handed back, never with an approval or a refusal. Once the team has agreed its budget, the team registers it with Payables (Management Team), whose spend report compares all spend, supplier spend included, against it (Financial Advisory 8); that registration is the team's, not this capability's.
 
 ## Exceptions
 
 - **The draft does not fit the budget.** The advice says so and the work passes to Funding and phasing options (`bss:capability/funding-and-phasing-options`): funding, phasing or cost alternatives, so the team has a viable path forward. Source: the subdomain's responsibility text in the domain map; the operating model, section 09 ("Finance: 'The budget will not allow it.'" becomes "Explore funding, phasing, pricing or cost alternatives.").
 - **The team decides against the advice.** The decision stands; see the rule below.
-- **Product results are not yet available** (for example a new product). Not settled by any recorded source; see Open questions.
+- **Product results or a forecast are not available** (for example a new product). The advice still goes out, as partial advice on the budget effect alone, naming the missing inputs (Financial Advisory 5). The forecast is used when the team has one; it is not required.
 
 ## Rules it depends on
 
@@ -89,8 +95,8 @@ Only the first was examined for this draft.
 2. **Is asking for this advice required before a hire, or optional?** The journey lists the capability at stage 2, but no recorded source says a team must use it. The domain map's stance ("enables rather than gates") points to optional; that is not a recorded decision.
 3. **Which teams may use it?** The domain map scopes financial advice to Product Teams. The Technical, Business Support and Management Team journeys also use this capability for their own budgets; whether they may is not stated (gap on stage 1 of `bss:journey/budget-planning-advice`).
 4. **What the advice covers for a hire.** How the published pay for the role enters a team's budget is not recorded, nor is which employment costs beyond base pay (benefits, employer taxes, equipment) are charged to a team's budget or product P&L. Both depend on the cost-allocation and profit definitions, which are still to define (Product Team domain map, open question 4). Needs agreement from `mgmt-finance-investor-relations` and `mgmt-human-resources`.
-5. **Baseline when there are no actual product results yet** (a new product or a team that is not yet profitable). Funding for products that are not yet profitable is still to define (same open question 4).
+5. *Decided 7 December 2026 (Financial Advisory 5):* without product results or a forecast, partial advice on the budget effect alone goes out, naming the missing inputs. Needs agreement from `pt-finance`.
 6. **Is the advice recorded, and where?** The outcome of `bss:journey/budget-planning-advice` says "with the advice recorded"; no recorded source says who keeps it or for how long. Retention would sit with Records management & retention (`bss-data-management-security`).
 7. **Service level.** How quickly a team can expect the advice is for the service catalog (`bss-service-management`); nothing is published yet.
-8. **The mode is a candidate.** Whether a role must review AI-drafted advice before the team relies on it is proposed in the graph, not decided. No scenario is written for it.
+8. *Decided 7 December 2026 (Financial Advisory 4):* a Business Support role reviews the advice before issue, as the graph's mode proposes. Which role is a candidate (Pricing and budget advisor).
 9. **Role names are candidates.** None of the roles above is agreed.

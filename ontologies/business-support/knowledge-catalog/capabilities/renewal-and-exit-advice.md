@@ -17,6 +17,7 @@ sources:
   - pt:catalog/contract/team-vendor-management
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
 ---
 
 # Renewal and exit advice
@@ -64,6 +65,7 @@ Settled by a recorded source:
 - **The capability is asked to decide, to give notice, or to draft, negotiate or sign terms.** It does not. The decision is the team's; drafting and negotiation of renewal or termination terms sit in Contract support (graph; domain map, Legal); signature is under the delegated authority or the Management Team's (domain map, Contract support).
 - **The advice is not ready before the team's notice date.** The team is warned, before the date passes, that the advice is not ready; advice the Vendor relationship advisor has not approved is not released (decisions-steward-survey.md, Procurement Advisory 3). How long before the date the warning goes is not recorded.
 - **Exit and data-return terms with a vendor.** At stage 4 of `bss:journey/vendor-dependency-preparation`, securing exit and data-return terms sits here, with Legal's Contract support (Procurement Advisory 8; needs agreement from `bss-data-management-security` and `bss-legal`). This capability advises on the terms; Contract support drafts and negotiates them.
+- **The vendor failure was a security or data incident** (`bss:journey/vendor-failure-advice`, stage 4). The advice draws on a summary of the incident's outcome and the notification decision, never on the incident record (Procurement Advisory 10; needs agreement from `bss-data-management-security`).
 - **The advice touches what the signed contract obliges** (notice, renewal or termination terms). A reading of the contract is Contract obligation advice, in Contract support, given by the third-party expert service and approved by the Contract counsel (policy `legal-advice-from-third-party-expert-service`; that capability's contract, guarantee 2). This capability gives no reading of its own.
 
 Not settled; each is an open question:

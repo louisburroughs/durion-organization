@@ -8,12 +8,14 @@
 #          who owns the end of a customer subscription; which subdomains hold customer off-boarding in each team;
 #          legal advice by a third-party expert service),
 #          ontologies/business-support/domain-models/context-map.md (section 4: the off-boarding process out to the
-#          Product Teams and to the Technical Team)
+#          Product Teams and to the Technical Team),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13)
 # rules: pt:catalog/policy/team-carries-out-customer-off-boarding,
 #        bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: whether a team may depart from the published process; one process or one per
+# Not covered, because undecided: where a team's reason for departing is recorded; one process or one per
 # product; publication before the data rules are approved; a contract's ending terms and a data rule that differ;
 # a product's retirement; a subscription stopped for non-payment; an off-boarding under way when the process is
 # revised. See Open questions in capabilities/off-boarding-process-development.md.
@@ -56,3 +58,27 @@ Feature: Off-boarding process development
     When the Contract counsel publishes the revised process
     Then Product Teams have the revised process as the current one
     And Automation & agent tooling has the revised process the tools automate
+
+  Scenario: The data rules, legal holds and contract obligations in the process bind
+    Given the published process carries the data rules, any legal hold and the customer contract's obligations
+    When a Product Team carries out an off-boarding
+    Then the team follows those parts of the process as they are
+
+  Scenario: A team may depart from the rest of the process with a recorded reason
+    Given a step of the published process is not a data rule, a legal hold or a contract obligation
+    When a Product Team departs from that step
+    Then the departure is allowed
+    And the team records its reason
+
+  Scenario: At an ending the published process is read, not developed again
+    Given an off-boarding process is published
+    When a customer's subscription ends
+    Then the team reads the published process for the ending
+    And no new process is developed for that ending
+
+  Scenario: A customer non-renewal goes to off-boarding
+    Given a Product Team has decided not to renew a customer contract
+    And the non-renewal is recorded in Sales & customer contracts' register
+    When the contract reaches its end
+    Then the customer is off-boarded by the published process
+    And a written notice is prepared only where the contract requires one

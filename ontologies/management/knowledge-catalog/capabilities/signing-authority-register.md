@@ -11,6 +11,8 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability and roles; none agreed)
   - mgmt:catalog/policy/signing-authority-kept-in-governance
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
 ---
 
 # Signing authority register
@@ -50,11 +52,12 @@ Settled by a recorded decision:
 
 - A bank control is to be operated (a bank account opened or closed, a payment released): that is not done here. Capital planning operates the bank controls under the authority Governance records ([policy](../policies/signing-authority-kept-in-governance.md)).
 
+- A change to the signatories or to the bank mandate is in the board's reserved set: the board approves it (Strategy & Governance 1).
+- A person with authority leaves: the authority is removed at once, on the signal, without waiting for an approval (Strategy & Governance 8).
+
 Not settled; each is an open question:
 
 - Nobody is recorded as able to sign for the kind of matter in question. Nothing names who may sign an employment agreement, an IP assignment, a company-level transaction, a tax return, a regulatory filing or an insurance binding (gaps in the journeys that use the register).
-- A change to the list is proposed and it is not decided whether it needs a board resolution (`mgmt:journey/signing-authority-change`, stage 2 gap).
-- A person with authority leaves: whether the authority is removed on the signal alone or only once the change is approved.
 - A signature was given by someone whose authority had already been removed.
 
 ## Rules it depends on
@@ -85,8 +88,8 @@ Not settled; each is an open question:
 
 1. Who is on the list, for which kinds of matter and up to what amount. Nothing is recorded; the delegated signature limits are not yet defined; and whether Business Support's delegated contract signatories are on this list or on one of their own is not stated.
 2. The rule by which "the register updates by rule from role and membership changes" (graph): which roles carry authority, and from which facts the register follows them, is not recorded.
-3. Whether a change to the list or to the bank mandate needs a board resolution (journey gap). The graph proposes the CEO's approval; no decision records it, and nothing says who approves a change that concerns the CEO.
-4. Whether authority is removed at once on the signal that a person leaves, or only once the change is approved.
+3. Settled on 7 December 2026 (Strategy & Governance 1): the board approves a change to the signatories or the bank mandate. The graph's candidate role edge still gives the CEO the approval; the CEO's part is at most preparing the change for the board.
+4. Settled on 7 December 2026 (Strategy & Governance 8): removed at once on the signal. The signal still has no context-map row (open question 5).
 5. No context-map row carries the signal that a person with authority joins, changes role or leaves from Employment & separation (or Workplace technology & support) to Governance. The rows between Governance and Employment & separation run the other way.
 6. No context-map row carries the check of who may sign to Business Support's Contract support. The graph relates the capability to it; the existing rows carry the delegated limits out and contracts above the limits in.
 7. Outside law and outside requirements have no source in the RAG: Delaware (US) law and the corporate documents on who may bind the corporation and by what act; what a bank requires for a mandate (US first, then Canada). No rule is stated; see the run notes, evidence needed.

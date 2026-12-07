@@ -47,22 +47,23 @@ Promises anyone Durion separates that help to find the next work is offered, wit
 ## Guarantees
 
 1. An arrangement takes effect only when the accountable role has approved it for that departure; until then nobody is handed over to the provider ("An arrangement takes effect only when a role holder has approved it"; graph mode reason, candidate).
-2. The help is given by an outside provider contracted through Procurement; this capability contracts no provider ("The outplacement provider is contracted in Procurement").
+2. The help is given by an outside provider chosen in Organizational well-being and contracted, in advance, through Procurement; this capability chooses and contracts no provider ("The outplacement provider is chosen and engaged in advance").
 3. The arrangement ends nobody's employment and changes no termination decision ("Arranging help decides nothing about the separation").
 4. What comes back from the provider is recorded in Employment & separation ("Help to find the next work is arranged for a departing employee").
 5. A departing employee's identity leaves Human Resources only to the contracted provider and only under an approved arrangement (entry, Rules it depends on; no scenario; how "personal data stays inside this domain" fits an outside provider is open).
+6. Anyone Durion separates is offered outplacement, not only people separated in a collective measure ("Outplacement is offered to anyone Durion separates"; steward survey Human Resources 4).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Help is asked for a person whose departure is not established | `mgmt.not-ready.departure-not-established` | No arrangement is proposed | Waits for the departure to be established |
-| No outplacement provider is contracted | `mgmt.not-ready.no-outplacement-provider-contracted` | Nobody is handed over (guarantee 2) | Asks Procurement to contract a provider. Open: what the person is told meanwhile |
+| No outplacement provider is contracted (providers are engaged in advance, so this is a failure of that arrangement) | `mgmt.not-ready.no-outplacement-provider-contracted` | Nobody is handed over (guarantee 2) | Tells Organizational well-being, which chooses a provider for Procurement to contract. Open: what the person is told meanwhile |
 | A hand-over is asked for and the arrangement is not approved | `mgmt.not-ready.outplacement-arrangement-not-approved` | Nobody is handed over (guarantee 1) | Takes the arrangement to approval |
 | The approver declines the proposed arrangement | `mgmt.declined.outplacement-arrangement-not-approved` | The arrangement does not stand | Changes the proposal and proposes again |
 | The provider does not deliver the help, or is late | `mgmt.provider-unavailable.outplacement-support-not-delivered` | Nothing is recorded as help given. Open: what then happens | Asks the provider again; who takes it up when that fails is open |
 | The departing employee does not take up the help | `mgmt.withdrawn.outplacement-not-taken-up` | Nobody is handed over against their choice. Open: whether the offer stays open | Open |
-| Whether a person is offered the help, with what scope, for how long or at whose cost is asked | `mgmt.undecided.outplacement-eligibility-and-scope` | Nothing is assumed | Stops and raises the open question (entry, open questions 1 and 5) |
+| Whether a person who resigns or retires is offered the help, or with what scope, for how long or at whose cost, is asked | `mgmt.undecided.outplacement-eligibility-and-scope` | Nothing is assumed beyond guarantee 6 | Stops and raises the open question (entry, open questions 1 and 5) |
 | Which facts about the person may be handed to the provider, and on what basis, is asked | `mgmt.undecided.personal-data-to-outplacement-provider` | Nothing beyond the person's identity is handed over | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced

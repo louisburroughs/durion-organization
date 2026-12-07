@@ -12,11 +12,14 @@ sources:
   - mgmt:catalog/capability/consensus-decision-making
   - mgmt:catalog/contract/common-consensus-decision-making
   - bss:catalog/capability/team-decision-log
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1)
 ---
 
 # Team decision recording
 
 Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. In setting the people strategy and workforce plan, it is how the team's agreement of the strategy and the plan becomes something the frameworks, reward, benefits and separation measures can be carried out from.
+
+**To be folded into Consensus decision-making.** Recording a team's decision is one act: the consensus outcome is the decision record (steward survey decision, Team Management 1). This capability is therefore to fold into [Consensus decision-making](consensus-decision-making.md); the journeys that use it are to use that capability instead. This entry, its specification, contract and tool design stand until the graph change is made, and are then to be retired.
 
 Nothing here is agreed until its steward approves it.
 
@@ -102,8 +105,9 @@ Whether a record holds personal data depends on the decision. The agreement of a
 6. **Retention period.** The retention schedule reaches the team's decision record, but no period for it is recorded, and the schedule's content is not in the repository.
 7. **No context-map row carries the retention schedule or a legal hold** from Records management & retention (Business Support Team) to Consensus decisions & escalation. The rows for legal holds run from Disputes & claims and Compliance out to the Business Support Team, as requests.
 8. **No context-map row carries the recorded decision** from Consensus decisions & escalation to the domain whose matter was decided. In this journey that is Human Resources (Talent acquisition, where the people strategy and the workforce plan sit).
-9. **One recording or two.** The consensus facilitator role is described as "recording the outcome"; whether the outcome of Consensus decision-making and the record here are one act or two is not settled (the same question is open for the Product Team and Business Support).
+9. *Settled (steward survey decision, Team Management 1):* one act. The consensus outcome is the decision record, and this capability folds into Consensus decision-making. For the Product Team's capability the fold needs agreement from `pt-management`.
 10. **Decisions as work to plan.** The graph names Project management as "destination of decisions as work to plan", in the same domain. What passes (the whole record or the work it implies) is not recorded; `mgmt:journey/mgmt-work-planning-cycle` only lists both capabilities in its first stage.
 11. **Matters left undecided.** Whether the record also shows that a matter is undecided, or has gone to coaching or to the CEO or the CTO, is not recorded.
-12. **Three names for one thing.** The Product Team has *Team decision record*, Business Support *Team decision log* and the Management Team *Team decision recording*; whether they are one slot of a common shape is for the method, not decided here.
+12. **Three names for one thing.** The Product Team has *Team decision record*, Business Support *Team decision log* and the Management Team *Team decision recording*. For the Management Team the question is overtaken by the fold into Consensus decision-making (Team Management 1); the other teams' capabilities are theirs.
 13. **Role question, parked:** who holds the Management Team consensus facilitator role, and whether it rotates (Management domain map, open question 7).
+14. **A deadlock's outcome by subject.** The Board decided on 7 December 2026 that on strategy and product direction the CEO's answer settles a Management Team deadlock, on technical matters the CTO's, and on people and hiring, finance and sales the answer is direction only (Management domain map, Decisions from review). Direction is followed by the team's own consensus, which is recorded as any consensus outcome; how a settling answer is recorded stays open (open question 1).

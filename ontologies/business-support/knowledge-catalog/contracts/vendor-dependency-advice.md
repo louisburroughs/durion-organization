@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
 ---
 
 # Vendor dependency advice: capability contract
@@ -38,6 +39,7 @@ Promises a Product Team that asks for it advice on a vendor its product depends 
 | Fallback sources | Other providers the team could turn to (graph, Sourcing advisor's contribution) | Sourcing & purchasing advice (same domain; `bss:capability/sourcing-options-advice`) | no | Open: when a fallback is advised on |
 | Data-return and exit expectations | What the security and privacy policies expect of a vendor on the return of data and on exit (graph, Vendor security liaison's contribution) | Open: which policy states them is not recorded (Open question 8) | no | Open |
 | The team's vendor exit plan | The plan the team holds, where one exists and is being activated | Purchasing & outside services (Product Team; `pt:capability/team-vendor-exit-planning`). Open: no row carries it; the team states it (Open question 7) | Open (that contract, question 8) | Open (Open question 3) |
+| Summary of a vendor incident | A summary of the outcome of a security or data incident at the team's vendor and of the notification decision, without the incident record (decisions-steward-survey.md, Procurement Advisory 10) | Security operations & incident response (Business Support). No context-map row carries it yet | no: the record does not cross | conditional: in `bss:journey/vendor-failure-advice` (stage 4), when the failure was such an incident |
 
 ## Outputs
 
@@ -63,6 +65,7 @@ Promises a Product Team that asks for it advice on a vendor its product depends 
 4. It approves and activates no vendor exit plan, chooses no replacement, drafts, signs and ends no contract, gives no notice, and charges the team nothing for the advice. Same scenario; domain map, scope decisions "Procurement" and "Funding"; graph (Contract support drafts the exit and data-return terms).
 5. Where the team decides otherwise than the advice suggests, its vendor exit plan is as the team decided. Scenario: "The team decides otherwise than the advice suggests and its decision stands".
 6. No advice on a fallback source or a way out is prepared for a vendor every product depends on; the team is told that its supplier risk and exit planning sit in Procurement (Management Team). Scenario: "A vendor every product depends on is not advised on as a team vendor".
+7. Where the advice follows a vendor incident, it draws on the summary of the incident's outcome and the notification decision and never on the incident record. Scenario: "Advice after a vendor incident draws on a summary, not the incident record"; Procurement Advisory 10.
 
 It promises nothing about what makes a vendor one the product cannot run without, or about what the advice holds once a vendor has already failed (Open questions 3 and 6).
 

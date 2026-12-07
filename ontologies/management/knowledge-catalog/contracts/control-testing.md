@@ -17,6 +17,9 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
 ---
 
 # Control testing: capability contract
@@ -28,7 +31,7 @@ Promises Enterprise risk that what it receives as control status rests on a test
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The required control | A control published with the obligation it meets | Compliance (`mgmt:capability/obligations-register-publication`) | no | always |
-| Evidence of the control's working | What shows whether the control works | The domain that operates the control. Open: which domain, and no context-map row carries it (entry, open questions 2 and 3) | Open: flagged yes until it is decided what evidence may hold | Open |
+| Evidence of the control's working | What shows whether the control works | The domain that operates the control. Open: which domain, and no context-map row carries it (entry, open questions 2 and 3) | no: named control-test evidence that law requires is kept and inspected inside Human Resources, and only what identifies no person reaches Compliance (steward survey Risk & Compliance 7) | Open |
 | The outside auditor's test result | The result of the auditor's testing of a control | Outside auditor (external party, through an anti-corruption layer; context map, "External auditors, Compliance, Control testing") | no | when the auditor has tested |
 | The approval or the decline | The Compliance officer's decision on a drafted test result | Compliance officer | no | before a result stands as control status |
 
@@ -45,17 +48,20 @@ Promises Enterprise risk that what it receives as control status rests on a test
 
 1. The control to be tested is a required control published with its obligation (scenario "A tested control has a known status once the Compliance officer approves the result"; policy `obligations-published-once-for-every-domain`).
 2. A test has been made and its result drafted, or the outside auditor's result has reached Compliance (same scenario; "Testing by the outside auditor is taken in as control testing").
-3. Before a result stands as control status: the Compliance officer has approved it ("A test result that is not approved is not control status").
+3. Before a result of Compliance's own testing stands as control status: the Compliance officer has approved it ("A test result that is not approved is not control status"). An outside auditor's result needs no such approval: it stands as given (steward survey Risk & Compliance 8).
 4. For the outside auditor's testing: Governance has arranged the outside auditor ("Testing by the outside auditor is taken in as control testing"; domain map, Decisions from review).
 
 ## Guarantees
 
 1. A tested control whose result the Compliance officer has approved has a known control status ("A tested control has a known status once the Compliance officer approves the result").
-2. Nothing is given as control status, or as a finding, until the Compliance officer has approved the result; a draft is never given in its place ("A test result that is not approved is not control status").
+2. Nothing from Compliance's own testing is given as control status, or as a finding, until the Compliance officer has approved the result; a draft is never given in its place (an outside auditor's result is guarantee 7) ("A test result that is not approved is not control status").
 3. Approved control status is reported back to Enterprise risk ("Control status is reported back to Enterprise risk").
 4. A result of the outside auditor's testing is recorded as coming from the outside auditor ("Testing by the outside auditor is taken in as control testing").
 5. A shortfall an approved result shows is passed to control remediation follow-up; control testing agrees no fix ("A shortfall a test finds is passed to remediation follow-up").
 6. Testing changes no obligation and no required control: those are published in the obligations register (policy `obligations-published-once-for-every-domain`; entry, "Rules it depends on").
+7. An outside auditor's result stands as the auditor gave it: it is recorded as control status without rework or approval here ("An outside auditor's result stands as given"; steward survey Risk & Compliance 8).
+8. Certification audits are not tested here: Standards deals with the certification body in its own journey, and a certification finding, refusal or loss reaches Compliance as a shortfall for remediation and a retest; Compliance's control status then carries it to the register and the board (steward survey Risk & Compliance 9; `mgmt:catalog/contract/control-remediation-follow-up`, guarantee 10).
+9. No named evidence is held here: what identifies a person stays inside Human Resources (steward survey Risk & Compliance 7). No scenario yet.
 
 ## Error behaviour
 
@@ -70,7 +76,7 @@ All codes are new in this run and are reported for `errors.md`.
 | It must be known what a test consists of, how often it is made or what statuses exist | `mgmt.undecided.control-test-method-not-defined` | No status is given on an assumed method | Stops and raises the open question (entry, open question 1) |
 | Evidence is needed from the domain that operates a control and no link carries it, or the operating domain is not recorded | `mgmt.undecided.control-evidence-link-not-agreed` | Nothing is asked for over an assumed link | Stops and raises the open question (entry, open questions 2 and 3) |
 | Findings are to go to Governance for the board's reporting | `mgmt.undecided.control-findings-to-governance-link-not-agreed` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open question 4) |
-| It must be known whether a test belongs to the outside financial audit, a certification audit or control testing | `mgmt.undecided.audit-and-control-testing-split-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 5) |
+| It must be known whether a test belongs to the outside financial audit or to control testing (certification audits stay in Standards, guarantee 8) | `mgmt.undecided.audit-and-control-testing-split-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 5) |
 | The outside auditor's result is late or not delivered | `mgmt.provider-unavailable.auditor-test-result-not-delivered` | The control keeps the status it had; what holds meanwhile is open | Asks through Governance, which arranges the auditor; entry, open question 7 |
 
 ## Rules enforced
@@ -103,7 +109,7 @@ No edge is reported to the enterprise risk register (stage 2): its contract list
 
 1. What a test consists of, its frequency and the statuses a control can have (entry, open question 1).
 2. Who defines and who operates a required control, and how evidence reaches Compliance (entry, open questions 2 and 3).
-3. The link that carries control findings to Governance (entry, open question 4). Its answer decides whether board reporting `requires` this capability.
-4. The split between the kinds of audit and control testing (entry, open question 5).
-5. What the approval tests, and whether the outside auditor's result needs it (entry, open question 6).
+3. The link that carries control findings to Governance (entry, open question 4). Its answer decides whether board reporting `requires` this capability. Decided (steward survey Risk & Compliance 9): control status carries findings, certification shortfalls included, to the register and the board; the row from Compliance to Governance for board reporting is still to be added.
+4. The split between the kinds of audit and control testing (entry, open question 5). *Decided for certification (steward survey Risk & Compliance 9):* certification stays in Standards (guarantee 8). Still open: the line with the outside financial audit in Governance.
+5. What the approval tests (entry, open question 6). *Decided (steward survey Risk & Compliance 8):* the outside auditor's result needs no approval here and stands as given (guarantee 7).
 6. The outside auditor's testing being late (entry, open question 7).

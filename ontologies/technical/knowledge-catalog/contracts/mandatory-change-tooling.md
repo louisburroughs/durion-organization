@@ -18,11 +18,13 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
 ---
 
 # Mandatory change tooling: capability contract
 
-Promises every affected Product Team, and the Management Team's Shared services management, that approved pipeline tooling is supplied for each declared mandatory cross-team change, with which a team makes the change in its own product and shows that it is done. It makes no change in any product, runs nothing in production and tracks no team. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises every affected Product Team, and the Management Team's Shared services management, that approved pipeline tooling is supplied for each declared mandatory cross-team change, with which a team may make the change in its own product and show that it is done; using it is optional, and its check result is accepted evidence beside a team's own declared proof (decision, Delivery Practices & Tooling 6). It makes no change in any product, runs nothing in production and tracks no team. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -31,21 +33,21 @@ Promises every affected Product Team, and the Management Team's Shared services 
 | The declared mandatory change and its fixed date | That a change is mandatory for every team, what it is and by when | Shared services management, Management Team (journey trigger). Open: no context-map row carries it to CI/CD practices & pipeline tooling (entry, open question 4) | no | always |
 | The method for the change | How the change is made | Technology portability & migration methods (graph relation, "source of the method for the mandatory change"). Open: no context-map row carries it between the two subdomains (entry, open question 4) | no | when a method is supplied for the change |
 | The integration to the new vendor's service | That the integration a product embeds is ready for the replacement vendor | Reusable frameworks & components (*Reselecting the vendor for a shared component*, stage 4) | no | when the change follows a vendor's reselection |
-| The approval or the decline of the drafted tooling | Whether the drafted tooling may be made available | Pipeline tooling engineer (graph mode reason, "a role approves it"; which role is open, entry open question 3) | no | always, before the tooling is made available |
+| The approval or the decline of the drafted tooling | Whether the drafted tooling may be made available | A Pipeline tooling engineer other than the one who built the tooling (decision, Delivery Practices & Tooling 4) | no | always, before the tooling is made available |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted tooling, awaiting approval | Pipeline tooling for the declared change, not yet available to any team | Pipeline tooling engineer | no |
-| The tooling for the mandatory change | Approved pipeline tooling with which a team makes the declared change in its own product and shows that it is done | Shared services management (context-map row; cross-domain contract) and the Product Teams' DevOps. Open: whether teams receive it directly or through Shared services management (entry, open question 5) | no |
-| The means to show the change done | What the tooling lets a team show about its own product. Open: what counts as evidence and how it reaches Shared services management (entry, open question 1) | Open | no |
+| The tooling for the mandatory change | Approved pipeline tooling with which a team makes the declared change in its own product and shows that it is done | The Product Teams' DevOps, directly, on the row "pipeline tooling, CI checks" (decision, Delivery Practices & Tooling 4), and Shared services management (context-map row; cross-domain contract) | no |
+| The tooling's check result | The result of the tooling's check on the team's own product, which is accepted evidence that the change is made (decision, Delivery Practices & Tooling 6) | The Product Team that ran it, which passes it to Shared services management; needs agreement from `mgmt-shared-operations` | no |
 
 ## Preconditions
 
 1. A change has been declared mandatory, with its fixed date, in Shared services management ("No tooling is supplied for a change that has not been declared mandatory"; journey trigger, *Supplying tooling for a mandatory cross-team change*). How the declaration reaches this subdomain is open (`tech.undecided.mandatory-change-tooling-route`).
 2. For approving or declining: tooling for the declared change has been drafted ("Tooling drafted with AI help reaches no team until it is approved", Given).
-3. For making the tooling available: the drafted tooling has been approved by a person ("Tooling is supplied for a declared mandatory change", second Given). Rests on the capability's candidate mode; which role approves is open (entry, open question 3).
+3. For making the tooling available: the drafted tooling has been approved by a Pipeline tooling engineer other than its builder, and carries a Semantic Versioning version number ("Tooling is supplied for a declared mandatory change", second Given; decision, Delivery Practices & Tooling 4).
 
 ## Guarantees
 
@@ -55,6 +57,8 @@ Promises every affected Product Team, and the Management Team's Shared services 
 4. No change is made here in any product, nothing is run in production and no team is tracked; each Product Team makes the change in its own product and Shared services management tracks it to the date ("Supplying the tooling makes, runs and tracks no change"; Technical domain map, Decisions from review; `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`, points 2 and 3).
 5. A team that cannot do the work is not covered here; the Management Team arranges cover ("A team that cannot do the work is not covered by the Technical Team"; Technical domain map, Decisions from review).
 6. A declined draft is made available to no team ("Tooling drafted with AI help reaches no team until it is approved"; candidate mode).
+7. Using the tooling is optional: no team is told it must use it, and a team that makes the change another way may declare it with its own proof (scenario "A team may make and show the change without the tooling"; decision, Delivery Practices & Tooling 6).
+8. A team that uses the tooling gets a check result for its own product, which is accepted evidence that the change is made; the team passes it to Shared services management (scenario "The tooling's check result is accepted evidence"; decision, Delivery Practices & Tooling 6; needs agreement from `mgmt-shared-operations`).
 
 ## Error behaviour
 
@@ -68,9 +72,8 @@ Codes marked (existing) are in the Technical `contracts/errors.md`; the others a
 | The Pipeline tooling engineer declines the drafted tooling | `tech.declined.mandatory-change-tooling-not-accepted` | The draft is available to no team (guarantee 6) | Drafts the tooling again, or raises why it cannot be drafted |
 | The change is asked to be made in a product, run in production, or a team's work covered, by the Technical Team | `tech.not-permitted.mandatory-change-run-by-technical-team` | Nothing is made or run in any product (guarantees 4 and 5) | The Product Team makes the change in its own product; for cover, the Management Team arranges it |
 | Tracking of teams to the fixed date is asked of this capability | `tech.not-permitted.mandatory-change-tracking-by-technical-team` | No team is tracked here (guarantee 4) | Asks Shared services management |
-| It is needed what counts as evidence that a team is done, or how it reaches Shared services management | `tech.undecided.mandatory-change-completion-evidence` | The tooling is supplied without a defined form of evidence; nothing is assumed | Stops and raises the open question (entry, open question 1) |
-| It is needed whether a team must use the tooling or may make and show the change another way | `tech.undecided.mandatory-change-tooling-use-binding` | The tooling is offered; no team is told it must use it on an assumed rule | Stops and raises the open question (entry, open question 2) |
-| The declared change or the method is to reach this subdomain, or the tooling is to reach the Product Teams, and no agreed link carries it | `tech.undecided.mandatory-change-tooling-route` | Nothing is taken or passed on over an assumed link | Stops and raises the open question (entry, open questions 4 and 5) |
+| The declared change or the method is to reach this subdomain, and no agreed link carries it | `tech.undecided.mandatory-change-tooling-route` | Nothing is taken over an assumed link | Stops and raises the open question (entry, open question 4) |
+| A team is told it must use the tooling, or that only the tooling's check result counts as evidence | Proposed, not yet in errors.md: tech.declined.mandatory-change-tooling-is-optional | No team is bound to the tooling (guarantee 7) | The team makes and shows the change its own way, or uses the tooling by its own choice |
 | It is needed whether the tooling goes to every team or to every Product Team only | `tech.undecided.mandatory-change-tooling-recipients` | The tooling is available to the Product Teams; nothing more is assumed | Stops and raises the open question (entry, open question 6) |
 | A team is stuck and it is needed what help this capability gives it | `tech.undecided.mandatory-change-help-for-stuck-team` | Nothing is done in the team's product (guarantee 4) | Stops and raises the open question (entry, open question 7) |
 | The tooling cannot be ready in time for the fixed date | `tech.undecided.fixed-date-cannot-be-met` (existing) | Nothing is made available unapproved to save time (guarantee 2) | Stops and raises the open question (entry, open question 8) |
@@ -80,6 +83,7 @@ Codes marked (existing) are in the Technical `contracts/errors.md`; the others a
 - `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`: point 1 in precondition 1; point 2 in guarantee 4 and the second not-permitted error; point 3 in guarantee 4 and the first not-permitted error.
 - `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`: point 4 in guarantee 4, for a change that follows from a choice of vendor.
 - Context-map design principle "Practices and tooling, not execution" (`ontologies/technical/domain-models/context-map.md`; no catalog entry): guarantees 4 and 5.
+- Decisions, Delivery Practices & Tooling 4 and 6 (Technical decisions from the steward survey; no catalog entry): precondition 3, guarantees 7 and 8.
 
 ## Related capabilities
 
@@ -98,13 +102,13 @@ Edges to other capabilities of `tech:journey/shared-vendor-reselection` only.
 - Specification: [`../specifications/mandatory-change-tooling.feature`](../specifications/mandatory-change-tooling.feature)
 - Rules: [`../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md`](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md); [`../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md`](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)
 - Decisions: Technical domain map, Decisions from review: "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?"; "Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date?"
-- Cross-domain contracts it relies on: [`ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change`](ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change.md) (draft, written in this run). No cross-domain contract exists for the row "pipeline tooling, CI checks" into the Product Teams' DevOps.
+- Cross-domain contracts it relies on: [`ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change`](ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change.md) (draft, written in this run), and [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) for the row "pipeline tooling, CI checks" into the Product Teams' DevOps (decision, Delivery Practices & Tooling 4).
 
 ## Open questions
 
-1. What counts as evidence that a team is done, and how it reaches Shared services management (entry, open question 1).
-2. Whether a team must use the tooling (entry, open question 2).
-3. Which role approves the tooling; precondition 3 assumes the accountable role (entry, open question 3).
-4. How the declared change and the method reach this subdomain, and how the tooling reaches the Product Teams (entry, open questions 4 and 5).
+1. *Closed* (Delivery Practices & Tooling 6): the check result is accepted evidence, or the team's own declared proof; either goes to Shared services management. Needs agreement from `mgmt-shared-operations`.
+2. *Closed* (Delivery Practices & Tooling 6): use is optional.
+3. *Closed* (Delivery Practices & Tooling 4): a Pipeline tooling engineer other than the builder approves.
+4. How the declared change and the method reach this subdomain (entry, open question 4). The tooling reaches the Product Teams directly on the row "pipeline tooling, CI checks" (decision, Delivery Practices & Tooling 4).
 5. Whether every team or every Product Team receives the tooling (entry, open question 6).
 6. What help a stuck team receives (entry, open question 7), and what follows when the tooling cannot be ready by the fixed date (entry, open question 8).

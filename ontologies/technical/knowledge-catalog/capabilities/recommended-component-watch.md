@@ -15,11 +15,12 @@ sources:
   - tech:catalog/contract/recommendation-and-adoption-register
   - tech:catalog/contract/shared-vendor-selection
   - mgmt:catalog/capability/supplier-risk-and-exit-planning
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
 ---
 
 # Recommended component watch
 
-Watches the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and reviews the recommendation when one occurs. It watches and puts the recommendation up for review; it changes nothing in any product, requires nothing of any team, selects no replacement vendor and decides no exit.
+Watches the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and, it was decided, for vendor failure and unmet requirements as well (steward survey, Architecture & Standards 13); its finding triggers Build-or-buy evaluation, where any changed recommendation is approved. It watches and triggers the review; it changes no recommendation itself, changes nothing in any product, requires nothing of any team, selects no replacement vendor and decides no exit.
 
 The graph marks this capability `basis: proposal`: it was proposed by the domain agent and is named in no domain map.
 
@@ -32,6 +33,7 @@ The graph relates the capability to:
 - **Reusable frameworks & components**, in the same domain ("warning of adopters through the register and advisories"). Inside one domain subdomains may share a model (context-map design rule; shared kernel "Pattern, decision, standard, component"). The register that shows which teams adopted a recommended item is kept there ([one register](../policies/one-register-of-recommendations-and-adoptions.md)); its contract takes "a change to a recommendation" from Component sourcing ([register contract](../contracts/recommendation-and-adoption-register.md), Inputs).
 - Business Support's **Security operations & incident response** ("source of vulnerability and threat advisories"). No context-map row carries advisories from there to Component sourcing (Open questions 4).
 - Business Support's **Intellectual property support** ("advice on changed licence terms"). No context-map row runs between it and Component sourcing (Open questions 4).
+- The Management Team's **Procurement**, through Supplier risk and exit planning, which feeds its findings into the watch (steward survey, Architecture & Standards 13; needs agreement from `mgmt-shared-operations`). No context-map row carries them yet (Open questions 4).
 
 The outside side is the external party **Technology vendors & open-source communities** (Technical context map, External parties: "Technology vendors & open-source communities | Component sourcing (build or buy) | components, licences | Two-way"), reached through an anti-corruption layer.
 
@@ -45,16 +47,17 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-autonomous**, with **deterministic** and **AI-led and human-approved** as secondary modes; provider **in-house**. Reason given there: "Scanning feeds for vulnerabilities, licence changes and end of support needs nobody per case; a role approves any changed recommendation." Which feeds, what counts as a change worth a review, and which role approves are not recorded (Open questions 2 and 3).
+Candidate, from the graph: mode **AI-autonomous**, with **deterministic** and **AI-led and human-approved** as secondary modes; provider **in-house**. Reason given there: "Scanning feeds for vulnerabilities, licence changes and end of support needs nobody per case; a role approves any changed recommendation." It was decided that the approval sits in Build-or-buy evaluation (steward survey, Architecture & Standards 13), so the AI-led and human-approved secondary mode no longer applies here (graph change listed in the survey knock-on notes). Which feeds and what counts as a change worth a review are not recorded (Open questions 2).
 
 ## Starts when
 
 - An outside change affects a recommended component: "A vendor or open-source project changes a licence, ends support, or an advisory affects a recommended component" (`tech:journey/recommended-component-watch`, trigger; stage 1, "Detection of the outside change").
-- In `tech:journey/shared-vendor-reselection`, stage 1, "Recognition that the vendor must be replaced": the component is one whose vendor every product depends on, and the journey's trigger is that its vendor "fails, ends the service, changes terms, or no longer meets requirements". The capability's description covers vulnerabilities, licence changes and end of support; whether the watch also covers a vendor failing or no longer meeting requirements is not recorded (Open questions 5).
+- In `tech:journey/shared-vendor-reselection`, stage 1, "Recognition that the vendor must be replaced": the component is one whose vendor every product depends on, and the journey's trigger is that its vendor "fails, ends the service, changes terms, or no longer meets requirements". The watch covers all of these (steward survey, Architecture & Standards 13).
+- Supplier risk and exit planning (Procurement) passes a finding about a vendor into the watch (same decision).
 
 ## Ends when
 
-The outside change is recorded and the recommendation it affects has been put up for review; and, where the review proposes to confirm, change or withdraw the recommendation, that proposal has been passed on. The journey `tech:journey/recommended-component-watch` goes on to a review with Build-or-buy evaluation (stage 3), an update of the register and the licence record (stage 4) and a notice to adopting teams through Component advisory and withdrawal (stage 5); those are other capabilities' work. A changed recommendation stands only once a role has approved it (graph mode reason).
+The outside change is recorded and its finding has triggered Build-or-buy evaluation, with the watch's proposal to confirm, change or withdraw the recommendation. Build-or-buy evaluation approves any changed recommendation (steward survey, Architecture & Standards 13); the journey `tech:journey/recommended-component-watch` goes on to an update of the register and the licence record (stage 4) and a notice to adopting teams through Component advisory and withdrawal (stage 5); those are other capabilities' work.
 
 ## Exceptions
 

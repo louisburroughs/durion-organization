@@ -2,11 +2,10 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/recovery-exercising
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/capability/backup-and-restore-operation
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/capability/backup-and-restore-operation; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
 # Roles are candidates from the Product Team graph. No frequencies, recovery times or thresholds are stated because none is recorded.
 # That an AI agent may run a scripted rehearsal and a role confirms the result rests on the graph's candidate mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: whether a failed or missing first rehearsal stops the product going live; whether a rehearsal
-#          may touch production; how results reach Enterprise risk; how often recovery is rehearsed; recovery from loss of service.
+# Not specified because undecided: whether a rehearsal may touch production; how results reach Enterprise risk; how often recovery is rehearsed; recovery from loss of service.
 Feature: Recovery exercising
   Rehearsing the product's recovery from backup and from loss of service, and
   recording whether it met the approved requirements.
@@ -30,6 +29,20 @@ Feature: Recovery exercising
     When the Site reliability engineer confirms the result
     Then the result is recorded as a shortfall, not as met
     And the shortfall is available to the Delivery engineer for correction
+
+  # Product Team decisions-steward-survey.md, Product Development 6.
+  Scenario: Until requirements are approved, a rehearsal is confirmed against the team's own recorded targets
+    Given no backup and recovery requirements have been approved
+    And the team has recorded its own recovery targets
+    When the Site reliability engineer confirms a rehearsal's result
+    Then it is recorded whether recovery met the team's recorded targets
+
+  # Product Team decisions-steward-survey.md, Product Development 6.
+  Scenario: A product does not serve its first customers without a passed recovery rehearsal
+    Given a product is about to serve its first customers
+    And no rehearsal of its recovery has been recorded as met
+    When the go-live readiness check in SRE is made
+    Then the product is not ready to serve its first customers
 
   # Product Team context map, section 4: "The Technical Team runs nothing for the team."
   Scenario: The Technical Team supplies the practice and the team runs the rehearsal

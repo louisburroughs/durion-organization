@@ -13,6 +13,9 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "map"; roles and journeys; none agreed)
   - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
   - mgmt:catalog/capability/supplier-risk-and-exit-planning
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
 ---
 
 # Mandatory cross-team change coordination
@@ -22,6 +25,8 @@ Declares a change that every Product Team must make by a fixed date as mandatory
 ## Where it sits
 
 Shared services management subdomain, Shared Operations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Recorded decision: Shared services management declares the change mandatory and tracks it to the date; the Technical Team supplies the method and tooling, and each Product Team does the work in its own product (Management domain map, Decisions from review).
+
+The declaration is taken by Management Team consensus, and only on a recorded decision: an approved standard that forces the change, or a decision to exit a vendor. The declaration triggers the Technical Team's method (decisions-steward-survey.md, Shared Operations 4; needs agreement from `tech-experimentation-innovation`). A decision to exit a vendor every product depends on is itself taken by Management Team consensus, after Enterprise risk has checked the continuity plan (Shared Operations 5).
 
 What sits elsewhere, by the graph edges of the capability and the same decisions:
 
@@ -43,7 +48,7 @@ Candidate. Mode: AI-assisted, with deterministic as a secondary mode. Provider: 
 
 ## Starts when
 
-A standard, a regulation, a shared vendor's change or a vendor's exit forces every Product Team to change by a fixed date (trigger of *Running a mandatory cross-team change*). In *Exiting or replacing a critical vendor* it is used at stage 5, "Migration of every team", after the decision to exit (stage 4), whose owner is not set.
+A standard, a regulation, a shared vendor's change or a vendor's exit forces every Product Team to change by a fixed date (trigger of *Running a mandatory cross-team change*). A change is declared only on a recorded decision: an approved standard (a regulation reaches teams as an approved working standard) or a decision to exit a vendor (Shared Operations 4). In *Exiting or replacing a critical vendor* it is used at stage 5, "Migration of every team", after the decision to exit (stage 4), which the Management Team takes by consensus (Shared Operations 5).
 
 ## Ends when
 
@@ -56,16 +61,14 @@ Settled by a recorded decision:
 - The work in a product is not done here. Each Product Team does it in its own product (Management domain map, Decisions from review).
 - The method and the tooling are not made here. They come from the Technical Team's Technology portability & migration methods and CI/CD practices & pipeline tooling (same).
 - Tracking is not an approval. Interfaces to Product Teams are services or published constraints, never routine approval gates (context-map design rules, `CLAUDE.md`); progress a team reports is recorded, not approved or declined.
-
-Following from the capability's candidate mode (not a decision):
-
-- A change prepared with AI help binds no team until a person has declared it mandatory.
+- A change prepared with AI help binds no team until the Management Team has declared it mandatory by consensus (Shared Operations 4).
+- No change is declared without a recorded decision behind it: an approved standard that forces it, or a decision to exit a vendor (Shared Operations 4). A shared vendor's change that is not an exit is not a basis on its own.
+- The vendor's exit has not been decided: nothing is declared on an exit plan alone; the exit is decided by Management Team consensus after Enterprise risk checks the continuity plan (Shared Operations 5).
+- A team cannot meet a change forced by an approved standard by the date: it asks Standards for an exception, the risk is entered in the enterprise risk register, and the standard applies meanwhile (Shared Operations 3).
 
 Not settled; each is an open question:
 
-- Who declares the change mandatory (gap, *Running a mandatory cross-team change*, stage 2; domain map open question 6).
-- A team will miss the fixed date (gap, same journey, stage 6).
-- The vendor's exit has not been decided, because who decides is not set (gap, *Exiting or replacing a critical vendor*, stage 4).
+- A team will miss the fixed date of a change forced by a vendor's exit (gap, *Running a mandatory cross-team change*, stage 6).
 - Whether Business Support and the Technical Team must also make the change.
 
 ## Rules it depends on
@@ -90,12 +93,12 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who declares a change mandatory: the Management Team by consensus, or the CEO or the CTO (gap, journey stage 2; domain map open question 6). Until it is set, no declaration can be made on a known authority.
-2. What happens when a team will miss the fixed date: cover, an exception through Standards, escalation, or risk registered (gap, journey stage 6). No context-map row carries late teams from Shared services management to Standards or Enterprise risk.
+1. **Who declares a change mandatory.** Decided (Shared Operations 4): the Management Team by consensus, only on a recorded decision. Still open: which role records the consensus declaration (role question).
+2. **A team that will miss the fixed date.** For a change forced by an approved standard, decided (Shared Operations 3): an exception request to Standards, the risk registered, the standard applying meanwhile. For a change forced by a vendor's exit, not decided. No context-map row carries late teams from Shared services management to Standards or Enterprise risk.
 3. Whether the change binds every Product Team only (Management decision) or every team (the method and tooling rows say "every team"; Technical glossary, "Mandatory cross-team change").
 4. Whether the method and the tooling reach the Product Teams through Shared services management or directly from the Technical Team. The rows bring them into Shared services management; no row carries them from the Technical Team to the Product Teams for this purpose, while the Product Team graph relates its planning to the Technical Team's subdomain directly.
 5. How the declared change and its fixed date reach the Technical Team, which plans its method and tooling work to the date (Technical glossary, "Fixed date"): no context-map row runs from Shared services management to the Technical Team for it.
-6. In *Exiting or replacing a critical vendor*, what forces the change: the accepted exit plan, or the decision to exit, whose owner is not set.
+6. **What forces the change in a vendor's exit.** Decided (Shared Operations 4 and 5): the decision to exit, taken by Management Team consensus after Enterprise risk checks the continuity plan; not the exit plan alone.
 7. How a fixed date is chosen, and whether it may be moved once published: nothing is recorded.
 8. What "progress" a team reports, and what counts as having shown the change done (the Technical Team's tooling "shows that it is done"; what it shows is not recorded here).
 9. How this rule fits the context-map design rule that the only constraints a team must accept as they are are approved standards, Business Support's security and privacy policies, and legal and financial obligations, when the change is forced by a shared vendor (policy, open questions).

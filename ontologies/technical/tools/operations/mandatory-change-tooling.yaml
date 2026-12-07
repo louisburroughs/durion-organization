@@ -57,7 +57,6 @@ operations:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.not-permitted.mandatory-change-run-by-technical-team"
       - "tech.undecided.mandatory-change-tooling-route"
-      - "tech.undecided.mandatory-change-completion-evidence"
       - "tech.undecided.fixed-date-cannot-be-met"
     permission: "tech:permission/mandatory-change-tooling/propose-change-tooling"
     callers:
@@ -69,19 +68,20 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "The drafted tooling, before any team or Shared services management receives it."
+      what_is_approved: "The drafted tooling, before any team or Shared services management receives it, by a Pipeline tooling engineer other than its builder."
     open: true
-    open_note: "How the declaration and the method arrive, and what evidence the tooling produces, are open (contract open questions 1 and 4)."
+    open_note: "How the declaration and the method arrive is open (contract open question 4). The tooling includes a check whose result is accepted evidence (decision, Delivery Practices & Tooling 6)."
 
   - id: "tech:operation/mandatory-change-tooling/approve-change-tooling"
     purpose: "Approve drafted tooling, so that it may be made available for the declared change."
     kind: command
     when_to_use: >-
-      Use it when a person holding the Pipeline tooling engineer role has examined the drafted tooling
-      and agrees teams may use it for the declared change.
+      Use it when a person holding the Pipeline tooling engineer role, who did not build the tooling,
+      has examined the drafted tooling and agrees teams may use it for the declared change.
     when_not_to_use: >-
-      Never called by an AI agent. It approves nothing in any product, binds no team to use the
-      tooling and does not make the tooling available by itself.
+      Never called by an AI agent, and never by the engineer who built the tooling. It approves
+      nothing in any product, binds no team to use the tooling and does not make the tooling
+      available by itself.
     inputs:
       - fact: "The drafted tooling, awaiting approval"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
@@ -96,10 +96,9 @@ operations:
         to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
     preconditions: [2]
-    guarantees: [2]
+    guarantees: [2, 7]
     errors:
       - "tech.not-found.mandatory-change-tooling-not-found"
-      - "tech.undecided.mandatory-change-tooling-use-binding"
     permission: "tech:permission/mandatory-change-tooling/approve-change-tooling"
     callers:
       roles:
@@ -110,9 +109,9 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "That the drafted tooling may be made available for the declared change."
-    open: true
-    open_note: "Which role approves is not named in the graph; the accountable role is assumed (contract open question 3)."
+      what_is_approved: "That the drafted tooling may be made available for the declared change; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4)."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/mandatory-change-tooling/decline-change-tooling"
     purpose: "Decline drafted tooling, so that no team receives it."
@@ -164,7 +163,7 @@ operations:
       pipeline it runs itself and Shared services management receives it for tracking the change.
     when_not_to_use: >-
       It makes the change in no product, runs nothing in production and tracks no team. It does not
-      tell any team that it must use the tooling, which is open.
+      tell any team that it must use the tooling, which is optional.
     inputs:
       - fact: "The drafted tooling, awaiting approval"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"

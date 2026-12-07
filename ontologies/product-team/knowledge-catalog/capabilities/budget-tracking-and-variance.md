@@ -17,11 +17,14 @@ sources:
   - bss:catalog/contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
   - bss:catalog/policy/financial-advice-is-advisory
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
 ---
 
 # Budget tracking and variance
 
-Comparing actual spend and revenue with the budget, including the expense and company-card spend reported back from Payables and the cost of service credits and refunds, and flagging variances for the team to decide on. In the journey "Revising the budget for an unplanned need" it shows, at stage 1, whether the agreed budget covers a need that has arisen and its cost.
+Comparing actual spend and revenue with the budget, including the expense and company-card spend reported back from Payables and the cost of service credits and refunds, and flagging variances for the team to decide on. Revenue and cost actuals come back from the Management Team's books, and the remaining budget is worked out from the latest actuals (steward survey, Finance 8). In the journey "Revising the budget for an unplanned need" it shows, at stage 1, whether the agreed budget covers a need that has arisen and its cost.
 
 This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
 
@@ -34,8 +37,9 @@ The graph relates the capability to five other subdomains:
 - **Purchasing & outside services** (Product Team, same domain): destination of the spend-within-budget constraint; source of purchase reports (context-map row "Team budget & P&L | Purchasing & outside services | spend within budget").
 - **Service usage & demand reporting** (Business Support Team): source of usage reports on Business Support services (row "Team budget & P&L | usage reports | Into the Product Team"; cross-domain contract `bss:catalog/contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports`).
 - **Payables** (Management Team): reports of expense and company-card spend back against the team's budget (row "Expense and company-card spend reported against the team's budget"; cross-domain contract `mgmt:catalog/contract/payables-to-team-budget-pl-spend-against-budget`).
-- **Revenue collection & billing operations** (Management Team): issue of the service credits and refunds whose cost the team tracks. No context-map row carries their cost into Team budget & P&L (open question 3).
-- **Customer success & accounts** (Product Team, Customer Experience): decisions on the service credits and refunds whose cost the team tracks. No context-map row carries them into Team budget & P&L (open question 3).
+- **Revenue collection & billing operations** (Management Team): issue of the service credits and refunds whose cost the team tracks. Once issued, their cost reaches the team from the books, as a cost that reduces net subscription profit (Finance 10).
+- **Customer success & accounts** (Product Team, Customer Experience): decisions on the service credits and refunds whose cost the team tracks. The decision itself does not carry the cost here; the issued cost comes from the books (Finance 10).
+- **Accounting & financial reporting** (Management Team): the books, which receive the team's agreed budget and send back revenue and cost actuals (Finance 8). Not yet a graph relation or a context-map row.
 
 ## Roles
 
@@ -68,9 +72,10 @@ From the triggers of the journeys that use it (candidates):
 ## Ends when
 
 - The comparison of actuals with the budget for the period is available in Team budget & P&L and the variances are known to the team (outcome of the tracking journey: "Variances are known").
-- For an unplanned need: the need and its cost are stated, and the team knows whether what remains of the agreed budget covers it (`pt:journey/budget-revision`, stage 1).
+- For an unplanned need: the need and its cost are stated, and the team knows whether what remains of the agreed budget, worked out from the latest actuals, covers it (`pt:journey/budget-revision`, stage 1; Finance 8). A shortfall is made known to the team (Finance 9).
+- When the team defers or refuses a need, the deferral or refusal is recorded here (Finance 9).
 
-The capability ends there. What the team does about a variance or an uncovered need is its own decision, by consensus, in the stages that follow.
+The capability does not decide. What the team does about a variance or an uncovered need is its own decision: a revised draft budget goes to the team's consensus, and extra funding is a separate funding request to Product portfolio management (Management Team), which decides with Capital planning (Finance 9).
 
 ## Exceptions
 
@@ -78,7 +83,8 @@ The capability ends there. What the team does about a variance or an uncovered n
 - **A report has not arrived.** The spend report or the usage report has not been issued for the period; the comparison cannot show what the reports do not hold.
 - **The spend report is not an approval.** It is a service, not a gate ([`spend-reported-back-to-each-team`](../../../management/knowledge-catalog/policies/spend-reported-back-to-each-team.md), point 4).
 - **Usage is not a charge.** A usage report shows the team's use of Business Support's services; no charge is worked out from it ([`usage-is-not-a-basis-for-charging`](../../../business-support/knowledge-catalog/policies/usage-is-not-a-basis-for-charging.md)). What a usage report adds to a comparison of spend with budget is therefore open (question 4).
-- **Advice on a variance.** Business Support's expense advice is advice; the team decides ([`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)).
+- **Advice on a variance.** Business Support's expense advice is advice; the team decides ([`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)). Business Support's credit and refund advice is not part of tracking (Finance 10).
+- **A credit or refund decided but not yet issued.** Its cost is not in the comparison until it is issued and reaches the team from the books (Finance 10).
 
 ## Rules it depends on
 
@@ -127,9 +133,9 @@ Other teams' journeys:
 
 1. **What counts as a variance worth the team's decision.** The graph speaks of "thresholds"; none is set, and the tracking journey records the gap ("no thresholds are set (and none are proposed here)"). Nor does any rule say when a variance becomes a matter for the Management Team (gap in Business Support's variance journey).
 2. **The budget period and the reporting period** are not recorded (the same gap as in `operating-budget-planning` and in the spend report's contract).
-3. **Where revenue actuals and the cost of service credits and refunds come from.** No context-map row carries revenue actuals, commercial results, or the cost of credits and refunds into Team budget & P&L. Needs agreement from `pt-go-to-market`, `pt-customer-experience` and `mgmt-finance-investor-relations`.
+3. Settled (Finance 8 and 10): revenue and cost actuals, including the cost of issued credits and refunds, come back from the books in Accounting & financial reporting. No context-map row or cross-domain contract carries them yet.
 4. **What the usage report adds**, given that usage is never a basis for charging a team.
-5. **How the team's agreed budget reaches Payables** so that spend is set against it (open in the spend report's cross-domain contract, question 1). Until then, whether the comparison is made by Payables, by the team, or by both is not settled.
+5. Settled in part (Finance 8): the agreed budget goes to Accounting & financial reporting, and the team works out its remaining budget from the latest actuals. Whether Payables also reads the budget from the books for its spend report is the Management Team's (the spend report's cross-domain contract, question 1).
 6. **Whether supplier spend and people costs are in the comparison.** The context-map row names "expense and company-card spend"; the graph adds purchase reports. Payroll cost against the budget is not carried by any row.
 7. **Personal data.** If the spend report shows which person claimed or spent, the comparison holds personal data (open in the spend report's contract, question 4).
 8. **Whether unspent profit-share funds carry over** (journey gap), and whether those funds are tracked inside the operating budget or beside it.

@@ -41,7 +41,7 @@ operations:
         from: "bss:subdomain/sourcing-purchasing"
         personal_data: false
         required: always
-        note: ""
+        note: "Comes back to Recruiting partner sourcing, with any fitting vendor the Management Team's Procurement already holds (steward survey People Enablement 11)."
       - fact: "Partner services on offer"
         from: "external party: recruiting partner"
         personal_data: false
@@ -52,7 +52,7 @@ operations:
         to: "bss:role/recruiting-partner-liaison"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [4]
+    guarantees: [4, 5, 6]
     errors:
       - "bss.not-found.no-fitting-recruiting-partner"
       - "bss.undecided.delegated-limit-values"
@@ -68,15 +68,15 @@ operations:
       moment: before_effect
       what_is_approved: "Each partner recommendation, or the notice that no partner fits, before the team is told."
     open: true
-    open_note: "What makes a partner fit a need is open (contract open question 2); whether the vendor security and privacy check comes before the team's choice is open (contract open question 3)."
+    open_note: "What makes a partner fit a need is open (contract open question 2). The vendor security and privacy checks are conditions of engaging, not of the recommendation (People Enablement 10)."
 
   - id: "bss:operation/recruiting-partner-search/approve-partner-recommendation"
     purpose: "Approve the recommendation, or the notice that no partner fits, so that the team receives it."
     kind: command
     when_to_use: >-
       Use it when a person holding the approving role has reviewed the proposed
-      recommendation. On approval the team holds the fitting partners, or is told that none
-      fits and is helped to find another way.
+      recommendation. On approval the team holds the fitting partners with the sourcing
+      advice in one hand-back, or is told that none fits and is helped to find another way.
     when_not_to_use: >-
       An AI agent never calls it. It approves a recommendation, not a purchase: the choice of
       partner and the buying stay with the team.
@@ -87,14 +87,14 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "Fitting recruiting partners"
+      - fact: "Fitting recruiting partners, with the sourcing advice"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
       - fact: "Notice that no partner fits"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 3, 4]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "bss.not-found.no-fitting-recruiting-partner"
       - "bss.undecided.delegated-limit-values"

@@ -24,26 +24,23 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/agent-evaluation-tooling/propose-agent-evaluation-tooling"
-    purpose: "Build evaluation tooling against stated criteria in a tools-development sandbox and put it forward for approval."
+    purpose: "Build evaluation tooling that evaluates against the criteria a Product Team supplies, in a tools-development sandbox, and put it forward for approval."
     kind: command
     when_to_use: >-
       Use it when AI agent requirements or a Product Team's request call for a way to evaluate an
-      agent's actions, the criteria are stated and a sandbox is ready. An AI agent may build the
-      tooling. It is available to no team until it is approved.
+      agent's actions and a sandbox is ready. An AI agent may build the tooling. It is available to
+      no team until it is approved.
     when_not_to_use: >-
-      Never add a criterion of correctness nobody stated. Never build outside a tools-development
-      sandbox or run the tooling on a product. Do not use data whose entry to a sandbox is not settled.
+      Never build in a criterion of correctness: the Product Team supplies the criteria from its own
+      catalog and approved standards when it runs the tooling, and drafted or proposed AI agent
+      requirements are never criteria. Never build outside a tools-development sandbox or run the
+      tooling on a product. Never use customer or personal data unless Business Support's policy allows.
     inputs:
       - fact: "The call for evaluation"
         from: "open"
         personal_data: false
         required: always
         note: "An input fact. A Product Team's request has no context-map row into this subdomain (contract open question 1)."
-      - fact: "The evaluation criteria"
-        from: "tech:role/agent-methods-engineer"
-        personal_data: false
-        required: always
-        note: "Whether proposed AI agent requirements may serve is open (contract open question 3)."
       - fact: "The ontology consistency checks"
         from: "tech:subdomain/ontology-quality-validation-tooling"
         personal_data: false
@@ -57,17 +54,16 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Which data may enter a sandbox is not stated; the flag is false on the footing that no personal data is used."
+        note: "No customer or personal data unless Business Support's policy allows (AI & Agent Engineering 12); what that policy allows is not recorded, so the flag is false on the footing that none is used."
     outputs:
       - fact: "Built evaluation tooling, awaiting approval"
         to: "tech:role/agent-tooling-engineer"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4]
+    preconditions: [1, 3]
+    guarantees: [1, 2, 4, 6]
     errors:
       - "tech.not-ready.no-evaluation-call-stated"
-      - "tech.not-ready.evaluation-criteria-not-stated"
-      - "tech.undecided.proposed-requirements-as-evaluation-criteria"
+      - "tech.declined.draft-requirements-not-evaluation-criteria"
       - "tech.not-ready.tooling-sandbox-not-ready"
       - "tech.undecided.sandbox-data-rules-not-stated"
       - "tech.undecided.evaluation-tooling-for-replacement-model"
@@ -85,14 +81,15 @@ operations:
       moment: before_effect
       what_is_approved: "The built evaluation tooling, before any team can rely on it."
     open: true
-    open_note: "Contract open questions 1, 2 and 3: the route of a team's request, a replacement model, and proposed requirements as criteria."
+    open_note: "Contract open questions 1, 2 and 6: the route of a team's request, a replacement model, and what Business Support's policy allows as test data. Settled: the Product Team supplies the criteria; drafts are not criteria (AI & Agent Engineering 5)."
 
   - id: "tech:operation/agent-evaluation-tooling/approve-agent-evaluation-tooling"
     purpose: "Approve built evaluation tooling, so that Product Teams can rely on it to evaluate their agents."
     kind: command
     when_to_use: >-
       Use it when a person holding the Agent tooling engineer role has checked that the tooling
-      evaluates only against the stated criteria and was built and tested in a tools-development sandbox.
+      evaluates only against the criteria a Product Team supplies and was built and tested in a
+      tools-development sandbox. The approval covers the build and the release.
     when_not_to_use: >-
       Never called by an AI agent. It approves no team's release or agent and requires no team to adopt.
     inputs:
@@ -108,8 +105,11 @@ operations:
       - fact: "The approved evaluation tooling"
         to: "tech:subdomain/automation-agent-tooling"
         personal_data: false
+      - fact: "The approved evaluation tooling"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [4]
-    guarantees: [1, 3, 5]
+    guarantees: [1, 3, 5, 7, 8]
     errors:
       - "tech.not-found.agent-evaluation-tooling-not-found"
       - "tech.undecided.agent-evaluation-tooling-route-to-teams"
@@ -125,7 +125,43 @@ operations:
       moment: before_effect
       what_is_approved: "That the built evaluation tooling may be relied on by Product Teams."
     open: true
-    open_note: "Contract open question 1: no context-map row carries the approved tooling to a Product Team."
+    open_note: "Contract open question 1: no context-map row carries the approved tooling to a Product Team, nor the register entry to Reusable frameworks & components. Settled: this capability approves build and release; released versions go in the one register (AI & Agent Engineering 8 and 1)."
+
+  - id: "tech:operation/agent-evaluation-tooling/withdraw-agent-evaluation-tooling-approval"
+    purpose: "Withdraw the approval of evaluation tooling whose later validation or packaging failed, so that it is not available as released."
+    kind: command
+    when_to_use: >-
+      Use it when a validation or packaging of approved evaluation tooling has failed. An AI agent may
+      propose the withdrawal; a person holding the Agent tooling engineer role approves it.
+    when_not_to_use: >-
+      It changes nothing in any product and requires no team to stop using a version it already runs.
+    inputs:
+      - fact: "The approved evaluation tooling"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no tooling stands"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [7]
+    errors:
+      - "tech.not-found.agent-evaluation-tooling-not-found"
+      - "tech.withdrawn.agent-tooling-approval-withdrawn"
+    permission: "tech:permission/agent-evaluation-tooling/withdraw-agent-evaluation-tooling-approval"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the approval is withdrawn and the tooling is not available as released."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/agent-evaluation-tooling/decline-agent-evaluation-tooling"
     purpose: "Decline built evaluation tooling, so that it does not stand."

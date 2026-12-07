@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/regulatory-filings-and-inspections]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; New investor relations; Tax & statutory filings; Decisions from review, who leads a government inquiry or audit)
   - ontologies/management/domain-models/context-map.md (section 1, Compliance to New investor relations; section 3, External parties: Regulators & government agencies and Compliance; Securities regulators and New investor relations)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise, stage 6; mgmt:journey/regulatory-filing; mgmt:journey/regulatory-inspection; mgmt:journey/government-inquiry-response, stage 1)
@@ -87,7 +88,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. What this capability does in stage 6 of the capital raise. The context map gives the offering filing to New investor relations ("Securities regulators and New investor relations, Offering filings") and gives Compliance only the rules ("Compliance to New investor relations, Securities and offering rules"), and the routine-filing journey excludes offering filings. The sources allow at least three readings, and none is chosen here: other compliance filings or notices the raise makes due; Compliance's part in preparing or reviewing the offering filing; or a stage that needs only Offering filings and the obligations register. For the steward: it changes the journey's stage 6. Needs agreement from `mgmt-finance-investor-relations`.
-2. The line between a routine inspection or notice and an inquiry or audit (gap in `mgmt:journey/regulatory-inspection`, stage 2). For the steward: it decides which capability handles a notice.
+2. The line between a routine inspection or notice and an inquiry or audit (gap in `mgmt:journey/regulatory-inspection`, stage 2). For the steward: it decides which capability handles a notice. *Decided for tax (steward survey Risk & Compliance 10, 7 December 2026):* routine questions on a filed tax return stay in Tax & statutory filings; an assessment, enquiry or audit runs the inquiry journey. Also decided: routine filings and health and safety reports go through this capability with one approval of the whole filing, and Regulator relationship management keeps the record only.
 3. Who signs a filing for the corporation (gap in `mgmt:journey/regulatory-filing`, stage 4), and whether the law requires a named person's signature for a given filing.
 4. Which filings fall due: none is published in the obligations register, and the US states (and Canadian provinces) where people and customers are located are not listed.
 5. What "on time" rests on: the journey's outcome says it; no rule says what happens when a filing is late or is rejected.

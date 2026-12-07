@@ -19,6 +19,9 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
 ---
 
 # Outside service contracting: capability contract
@@ -34,7 +37,9 @@ Promises a Product Team, and those who draft and sign for it, that the team's re
 | The budget effect of the commitment | What the contract's commitments mean for the team's budget | Team budget & P&L; Team finance steward (row "spend within budget") | no | always (graph, contributing role) |
 | The draft contract | A draft, not signed, approved by the Contract counsel; defined by `bss:catalog/contract/contract-drafting` | Contract support (Business Support Team). Open: no context-map row carries it to this subdomain (question 2) | Open, as above | when the team asked for one |
 | The terms agreed with the provider | That the team and the provider have agreed the terms of the contract | External party: outside service provider (row "services within limits"); Team purchasing coordinator | Open, as above | before the contract is passed on for signature |
-| The delegated signature limit | The published limit a contract is tested against | Governance sets it (Management Team); Business Support publishes it in the service catalog. Open: it has no value (question 1) | no | before the contract is passed on for signature |
+| The delegated signature limit | The published limit a contract is tested against, by the one check of that limit against the value in the service catalog, which this capability calls (Finance 11) | Governance sets it (Management Team); Business Support publishes it in the service catalog. Open: it has no value (question 1), and which capability holds the one check is not recorded | no | before the contract is passed on for signature |
+| The signature result | Signed, or returned unsigned with reasons (Finance 12) | The signer: under the delegated authority, or Governance above the limit. Open: no context-map row carries it back to this subdomain | Open, as above | after the contract is passed on for signature |
+| The list of shared vendors | Which vendors every product depends on, published by Procurement (Finance 13) | Procurement (Management Team), over the row "Contracts with vendors every product depends on" | no | before a provider is chosen |
 
 ## Outputs
 
@@ -43,6 +48,7 @@ Promises a Product Team, and those who draft and sign for it, that the team's re
 | The request for a contract | The team's request, with the deal facts | Business Support Team, at Service request intake (journey stage 1; row "service catalog, service levels", two-way). Open: the row names no contract request (question 2) | Open, as above |
 | The record of the agreed terms | That terms are agreed with the provider, and that nothing is signed | Purchasing & outside services; Team purchasing coordinator | Open, as above |
 | The contract passed on for signature | The agreed contract and whether it is within or above the delegated signature limit | Within the limits: the holder of the delegated authority (Open, question 4). Above them: Governance (Management Team), by the route the context maps give (Open, question 3) | Open, as above |
+| The signed contract, for the vendor record | That the contract is signed, so the provider may become a team vendor (Finance 12) | Team vendor management (same subdomain) | Open, as above |
 
 ## Preconditions
 
@@ -58,6 +64,10 @@ Promises a Product Team, and those who draft and sign for it, that the team's re
 4. A contract within the delegated signature limit is signed under the delegated authority and is not brought to the Management Team (scenario "A contract within the delegated limits is not sent to the Management Team"; same policy, point 2).
 5. The budget effect of the contract's commitments is made known to the Team finance steward (entry, Roles; graph edge; context-map row "spend within budget"). No scenario: what follows when the commitment does not fit is not recorded (question 5).
 
+6. The signature result, signed or returned with reasons, comes back to this capability; the provider becomes a team vendor only once the contract is signed, and a returned contract leaves it outside the team's vendors (scenarios "The signature result comes back to the team" and "A contract returned with reasons leaves the provider outside the team's vendors"; Finance 12).
+7. The team reads Procurement's list of shared vendors first and considers a shared vendor that covers the need first, but is not bound to it; a shared vendor's contract stays with Procurement (scenario "Shared vendors are considered first but do not bind the team"; Finance 13; needs agreement from `mgmt-shared-operations`).
+8. The contract is tested against the delegated signature limit only by the one check of that limit against the value published in the service catalog; above the limit the team may plan it and the Management Team decides it (scenario "A contract is tested by the one check of the limit"; Finance 11).
+
 It promises nothing about who signs within the limits, about the provider's performance, or about payment: the Management Team's Payables pays (domain map).
 
 ## Error behaviour
@@ -72,7 +82,8 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The contract is to be tested against the delegated signature limit and the limit has no value (precondition 3) | `bss.undecided.delegated-limit-values` | Nothing is passed on for signature on an assumed limit | Stop and raise the open question (question 1) |
 | A contract within the limits is to be signed and nothing says who holds the delegated authority | `pt.undecided.delegated-signatory-not-named` (*new*) | Nothing is signed on an assumption | Stop and raise the open question (question 4) |
 | A draft, the agreed contract or the build-or-buy position is to cross to or from a subdomain no context-map row links to Purchasing & outside services | `pt.undecided.vendor-contract-handover-not-agreed` (*new*) | Nothing crosses on an unrecorded link | Stop and raise the open question (questions 2 and 3) |
-| The provider is a vendor every product depends on | `pt.undecided.separate-contract-with-shared-vendor` (*new*) | Open: the shared contract and the relationship stay with Procurement | Stop and raise the open question (entry, open question 5) |
+| The provider is a vendor every product depends on and its contract is to be held by the team | `pt.not-permitted.shared-vendor-stays-with-procurement` (existing) | The shared contract and the relationship stay with Procurement (guarantee 7) | Use the shared vendor under Procurement's contract, or choose another provider |
+| The contract is returned unsigned, with reasons | New code needed (listed in the survey knock-on notes) | The provider is not a team vendor (guarantee 6) | Change the terms and pass the contract on again, or withdraw |
 | The team or the provider withdraws before signature | `pt.withdrawn.outside-service-contracting-withdrawn` (*new*) | Nothing is signed; nobody is bound (guarantee 2) | Tell Contract support if a draft or a signature was asked for |
 | A contract in preparation is looked for and none is recorded | `pt.not-found.outside-service-contract-not-found` (*new*) | Nothing is returned | Check whether a contract was asked for |
 
@@ -84,6 +95,7 @@ Failures of the drafting, the negotiation support and the signature are defined 
 - `mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance`: guarantee 3.
 - `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2: the team contracts for itself, within its limits; the shared-vendor error.
 - `bss:catalog/policy/procurement-advice-is-advisory`: guarantee 1.
+- Guarantees 6 to 8 rest on the steward survey decisions Finance 11 to 13 (Product Team, Decisions from review).
 
 ## Related capabilities
 
@@ -118,3 +130,5 @@ Parked:
 5. **Whether engaging a provider, or accepting agreed terms, is a collective decision**, and what follows when the commitment does not fit the budget.
 6. **Personal data** in the deal facts and the contract where the provider or its signatory is a person; Data Management & Security has not reviewed the flags.
 7. **Renewals, terminations and notices**: whether they follow the same limits.
+8. **No context-map row carries the signature result back** to Purchasing & outside services (Finance 12): from Governance for a contract above the limit, and from whichever subdomain signs within it (question 1). Listed for the context-map cartographer.
+9. **Whether a team may also hold a separate contract of its own with a shared vendor** is not stated by Finance 13.

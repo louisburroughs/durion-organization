@@ -78,12 +78,17 @@ operations:
         personal_data: false
         required: open
         note: "Where one exists and is being activated; the team states it, no row carries it (contract open questions 3 and 7). Its personal-data flag follows the Product Team's contract."
+      - fact: "Summary of a vendor incident: the outcome and the notification decision, without the incident record"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        required: conditional
+        note: "In bss:journey/vendor-failure-advice, when the failure was a security or data incident (contract guarantee 7; steward survey, Procurement Advisory 10). No context-map row carries it yet."
     outputs:
       - fact: "The proposed advice, awaiting approval"
         to: "bss:role/vendor-relationship-advisor"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 4, 6]
+    guarantees: [2, 4, 6, 7]
     errors:
       - "bss.not-ready.vendor-dependency-not-stated"
       - "bss.not-permitted.shared-vendor-dependency-stays-with-procurement"

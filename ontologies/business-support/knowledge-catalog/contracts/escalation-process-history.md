@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/escalation-process-history
 graph_nodes: [bss:capability/escalation-process-history]
-sources: [bss:catalog/capability/escalation-process-history, bss:catalog/specification/escalation-process-history, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/consensus-facilitation, bss:catalog/contract/disagreement-mediation, tech:catalog/contract/escalation-to-management, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/escalation-process-history, bss:catalog/specification/escalation-process-history, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/consensus-facilitation, bss:catalog/contract/disagreement-mediation, tech:catalog/contract/escalation-to-management, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2)]
 ---
 
 # Escalation process history: capability contract
@@ -28,7 +28,7 @@ Promises the Management Team that, on an escalation, it learns from Business Sup
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The steps already taken | Which of the named steps (direct discussion, renegotiation, conflict coaching, and for a hiring decision consensus facilitation) have been taken on the escalated issue; never what was said | Governance, Management Team (context maps: "escalation: steps already taken") | yes: it is about a named team's members. Whether it names the people in a step is open (open question 7) |
+| The steps already taken | Which of the named steps (consensus facilitation, and as information direct discussion, renegotiation and conflict coaching) took place on the escalated issue; never what was said and never whether the people settled (steward survey, Coaching & Advice 1 and 2) | Governance, Management Team (context maps: "escalation: steps already taken") | yes: it is about a named team's members. Whether it names the people in a step is open (open question 7) |
 | That Business Support holds no fact about a step | That no fact about the step is held, stated as such and not as "not taken" | Governance, Management Team | no |
 
 A judgement on the issue, a recommendation and the resolution are **not** outputs. The resolution sits in Governance (`mgmt:capability/escalated-deadlock-resolution`).
@@ -40,9 +40,9 @@ A judgement on the issue, a recommendation and the resolution are **not** output
 
 ## Guarantees
 
-1. The Management Team learns which of the named steps Business Support holds a fact about for the escalated issue (scenarios "On escalation the Management Team learns which steps were taken" and "For an escalated hiring decision, consensus facilitation is among the steps").
-2. Nothing that was said in any step is passed on; only steps are told (scenario "The process history never carries what was said").
-3. Without an escalation nothing about an engagement is told to anyone outside it (scenario "Without an escalation nothing is told").
+1. The Management Team learns which of the named steps Business Support holds a fact about for the escalated issue (scenarios "On escalation the Management Team learns which steps were taken" and "For any escalated matter, consensus facilitation is among the steps").
+2. Nothing that was said in any step, and not whether the people settled, is passed on; only steps that took place are told, and a notice that conflict coaching was not the applicable step is not shown (scenarios "The process history never carries what was said", "The process history never says whether the people settled" and "A notice that conflict coaching was not the applicable step is not shown"; steward survey, Coaching & Advice 2).
+3. Without an escalation nothing about an engagement is told to anyone outside it; a removal that is not escalated passes nothing (scenario "Without an escalation nothing is told"; steward survey, Coaching & Advice 2).
 4. The history is a list of steps: it carries no judgement and no recommendation, and it resolves nothing (scenario "The process history is a list of steps and not a judgement"; context map, section 2: "Business Support supports the process only").
 5. No step is reported that no held fact supports, and a step about which nothing is held is reported as such (entry, Exceptions). No scenario.
 6. The history is produced by rule in a fixed form that has no place for what was said (graph mode, a candidate). No scenario; the form is not defined (open question 1).
@@ -55,16 +55,15 @@ A judgement on the issue, a recommendation and the resolution are **not** output
 | Somebody asks what was said in a step | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said is passed on | Uses the steps already taken |
 | The Management Team asks for a judgement on the issue, on the team or on what to decide | `bss.declined.process-history-gives-no-judgement` | No judgement is given; the steps already taken stand | Resolves the issue itself (`mgmt:capability/escalated-deadlock-resolution`) |
 | A step the team took itself must be reported, or an engagement must be tied to the escalated issue, and no source says how Business Support knows | `bss.undecided.process-history-source-and-matching` | Only facts Business Support holds are reported, each as held | Asks the team that escalated; raises the open question (open question 1) |
-| The history is to say how a step ended | `bss.undecided.step-outcome-in-process-history` | No outcome is told | Raises the open question (open question 2) |
-| The history is to show that conflict coaching was not the applicable step | `bss.undecided.coaching-not-applicable-in-process-history` | The notice is not shown | Raises the open question (open question 3) |
-| The steps are asked for on the Management Team's own deadlock, or on the Business Support Team's own escalated issue | `bss.undecided.process-history-outside-team-escalation` | Open: no source says the history is withheld; none says how it is given | Raises the open question (open question 5) |
+| The history is to say how a step ended, or to show that conflict coaching was not the applicable step | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | No outcome and no notice is told (steward survey, Coaching & Advice 2) | Uses the steps already taken |
+| The steps are asked for on the Management Team's own deadlock | `bss.undecided.process-history-outside-team-escalation` | Open: no source says the history is withheld; none says how it is given | Raises the open question (open question 5) |
 
 ## Rules enforced
 
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: precondition 1, guarantees 2 and 3; errors `bss.not-permitted.coaching-content-behind-confidentiality-wall` and `bss.not-ready.issue-not-escalated`.
 - Business Support domain map, Decisions from review, "What is shared on escalation?": guarantees 1 and 2.
 - Context map, section 2, "Coaching & Advice → Product Teams and Management Team" ("supports the process only"): guarantee 4; error `bss.declined.process-history-gives-no-judgement` (the name is *Proposed* shape). Not a catalog entry of its own.
-- Decisions from review, 5 December 2026 (Business Support and Management domain maps): consensus facilitation is among the steps for a hiring decision (guarantee 1). No policy or invariant in a catalog states it yet.
+- Steward survey, Coaching & Advice 1 (extending the decisions of 5 December 2026 to every matter): consensus facilitation is among the steps (guarantee 1). Coaching & Advice 2: guarantees 2 and 3. No policy or invariant in a catalog states them yet.
 
 ## Related capabilities
 
@@ -93,10 +92,10 @@ No edge to `bss:capability/unresolved-issue-handover` (same stage): the context 
 ## Open questions
 
 1. Where the history comes from, how an engagement is tied to an issue, and what the "factual log" and "fixed format" are; and how a fact about named people passes between subdomains that share "only anonymised patterns" (entry, open question 1).
-2. Whether the history may say how a step ended (entry, open question 2).
-3. Whether the history may show that conflict coaching was not the applicable step (entry, open question 3).
-4. What the Management Team does with the history, and whether any step is required before an escalation of a matter that is not a hiring decision (entry, open question 4).
-5. The Management Team's own deadlock, an unfulfilled TMLU commitment and the Business Support Team's own escalated issue are not covered where they differ (entry, open question 5).
+2. Closed (steward survey, Coaching & Advice 2): the history never says how a step ended.
+3. Closed (steward survey, Coaching & Advice 2): the notice that conflict coaching was not applicable is not shown.
+4. What the Management Team does with the history (entry, open question 4). Consensus facilitation comes before every escalation (steward survey, Coaching & Advice 1).
+5. The Management Team's own deadlock and an unfulfilled TMLU commitment are not covered where they differ; the Business Support Team's own escalated issue is handled as any team's (entry, open question 5).
 6. Which Management role asks, and whether the team that escalated is told what was shared (entry, open question 6).
 7. Whether the history names the people in a step (entry, open question 7).
 8. What law bears on disclosure and keeping (entry, open question 8). None is stated.

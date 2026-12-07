@@ -15,6 +15,7 @@ sources:
   - bss:catalog/policy/emergency-access-not-held-in-identity-access-management
   - bss:catalog/capability/access-provisioning
   - bss:catalog/capability/access-revocation
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 9)
 ---
 
 # Privileged access register
@@ -59,13 +60,13 @@ Settled by a recorded decision or the graph:
 - The register grants and removes no access; it keeps a record (graph description). Granting is [Access provisioning](access-provisioning.md); removing is [Access revocation](access-revocation.md).
 - The register runs by rule and waits for no role's approval (graph mode and reason, candidate).
 - Emergency (break-glass) access for an account the register flags is not arranged here; the matter is pointed to Workplace technology & support (Decisions from review; graph relation).
+- **A single-holder flag goes to the holding team, not to Enterprise risk** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 9). This keeps the register in line with the decision that nobody holds the company-wide view of key-person dependency.
+- **Before a holder leaves**, the team names sole-held access and shared secrets in its handover and finds a second holder before the access is removed; Identity & access management changes shared secrets at revocation ([Access revocation](access-revocation.md)) (Data Management & Security 9).
+- **Who may read the register**: the holding team (for what it holds) and Workplace technology & support (for break-glass), besides Identity & access management (Data Management & Security 9).
 
 Not settled; each is an open question:
 
 - What counts as administrative access, a critical system or a shared secret.
-- What happens to a shared secret that a person who left still knows.
-- A critical system, account or shared secret left with no holder when a person leaves.
-- Who is told of a flag, and what follows it.
 
 ## Rules it depends on
 
@@ -92,11 +93,11 @@ No rule in a catalog says that privileged access must be recorded, or that a sin
 
 1. **What the register covers.** "Administrative access", "critical systems" and "shared secrets" are not defined; the glossary says of Privileged access that "what counts as privileged is not defined". The access policy for privileged accounts is not written.
 2. **How the register learns of access it cannot see.** The graph has a Product Team's DevOps declare "the production and vendor admin accounts its team holds"; the context maps carry only "access requests" between Identity & access management and Product Teams and the Technical Team. No row carries a declaration, and nothing is recorded for accounts held in the Management Team or in Business Support itself.
-3. **Where a flag goes.** The graph names Enterprise risk (Management Team) as "destination of single-holder dependencies, as a risk" and Workplace technology & support for break-glass access to flagged accounts. No context-map row carries a flag to either, so no cross-domain contract can be written.
-4. **The register and the decision on key-person dependency.** It was decided that nobody holds the company-wide view of key-person dependency and each team manages its own. A register that flags single-holder access across Durion and passes it to Enterprise risk is a company-wide view of one kind of that dependency. Whether the decision allows it, or the flags go only to the team that holds the access, is not decided.
-5. **Shared secrets on departure.** Stage 6 is named "handover of shared secrets". Whether a shared secret a leaver knew is changed, by whom and when, and which capability hands it over (the register only records holders) is not recorded.
-6. **Access left with no holder.** The flag rule covers a single person or team; nothing says what the register does when the last holder leaves.
+3. **Where a flag goes.** Decided (Data Management & Security 9): to the holding team, not to Enterprise risk. The graph's relation to Enterprise risk as "destination of single-holder dependencies, as a risk" now states an old position. Still open: the context-map rows that carry a flag to the holding team (Product Teams, Technical Team, Management Team) and the read access of Workplace technology & support (needs agreement from `mgmt-shared-operations`, `pt-product-development` and `bss-team-management`).
+4. **The register and the decision on key-person dependency.** Settled by Data Management & Security 9: flags go only to the team that holds the access, so the register is not a company-wide view held by anyone.
+5. **Shared secrets on departure.** Decided (Data Management & Security 9): the team names them in its handover, and Identity & access management changes them at revocation. The register only records holders.
+6. **Access left with no holder.** Decided (Data Management & Security 9): the team finds a second holder before the access is removed. What the register shows if that fails is not recorded.
 7. **Whether the register holds the secrets themselves.** The graph says it records who holds them. Where shared secrets are kept is not recorded.
-8. **Who may read the register.** It shows who can reach Durion's critical systems; no rule says who may see it.
+8. **Who may read the register.** Decided (Data Management & Security 9): the holding team and Workplace technology & support (for break-glass). Which roles in the holding team is a role question, not recorded.
 9. **Order at stage 6.** No source orders the register's update against the retirement of the identity or the team's handover.
 10. No outside evidence has been gathered on recording privileged access (US first, then Canada), and no security standard's requirement is cited; see the run notes, `evidence_needed`.

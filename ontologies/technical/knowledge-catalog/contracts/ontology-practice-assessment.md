@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9)
 ---
 
 # Ontology practice assessment: capability contract
@@ -30,7 +31,7 @@ Promises the Technical Team's method work an approved assessment of how well the
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The occasion for an assessment | That a review point in the work plan is reached, or a method gap, a coaching lesson or a rule found wrong is to be examined | Ontology methodologist (`tech:role/ontology-methodologist`); journey triggers (entry, "Starts when") | no | always |
-| Quality measurements | Coverage, freshness and consistency measurements of ontologies, with the definition or criteria each was made against | Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`), Ontology quality & validation tooling (same domain). A Product Team's own results: Open (entry, open question 1) | no | when available |
+| Quality measurements | Coverage, freshness and consistency measurements of ontologies, with the definition or criteria each was made against | Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`), Ontology quality & validation tooling (same domain). A Product Team's own results and method experience: only when the team chooses to share them, on the row "ontology validation tooling" (Knowledge Engineering 9) | no | when available |
 | Method lessons | What coaching engagements showed about a method itself | Ontology method coaching, same subdomain (`tech:catalog/contract/ontology-method-coaching`, outputs). What a lesson may hold: Open (entry, open question 3) | no | when available |
 | Stated tooling needs | What teams need from the Technical Team's methods and tools | Tooling needs gathering, Packaging & dissemination (`tech:role/innovation-disseminator`). Open: no context-map row (entry, open question 4) | no | Open |
 | A drafted practice assessment | Where the methods work, where they or the practice have gaps, and the evidence for each | An AI agent, drafting for the Ontology methodologist | no | always |
@@ -48,7 +49,7 @@ Promises the Technical Team's method work an approved assessment of how well the
 
 1. For an assessment to stand: the Ontology methodologist has approved it (scenario "An approved assessment names the method gaps to work on"; graph mode reason).
 2. For an assessment to be drafted: an occasion for it exists (entry, "Starts when"; `tech:journey/ontology-practice-assessment`, trigger).
-3. For a Product Team's own measurements or experience to be used: the team has shared them on an agreed route. Open (entry, open question 1).
+3. For a Product Team's own measurements or experience to be used: the team has chosen to share them, on the row "ontology validation tooling" (Knowledge Engineering 9).
 4. For a measurement to be read as a finding: the coverage meaning and the quality criteria it was made against are agreed. Open (entry, open question 2).
 5. For an input from, or a finding to, another Technical Team domain to cross: a context-map row carries it. Open (entry, open question 4).
 
@@ -58,8 +59,9 @@ Promises the Technical Team's method work an approved assessment of how well the
 2. The assessment changes, approves, writes or requires nothing in any Product Team's ontology, and the team stays accountable for it (scenario "The assessment changes and requires nothing in a team's ontology"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 to 3).
 3. A finding binds no team; one that should bind every team goes to the revision of the product-ontology guidelines and binds only once Standards has approved it (scenario "A finding that should bind every team goes to the guidelines"; Technical domain map, purpose and Decisions from review).
 4. Each approved assessment names the evidence each gap rests on, and no finding is read against an assumed coverage meaning or quality criterion (entry, "Ends when", *Proposed*; existing codes `tech.undecided.coverage-meaning-not-agreed` and `tech.undecided.consistency-criteria-not-defined`).
+5. A Product Team's results and method experience are used only when the team has chosen to share them; nothing is taken from, or asked of, a team that has not ("A team's results are used only when the team shares them"; Knowledge Engineering 9).
 
-Not promised, because nothing recorded supports it: how often an assessment runs or how long one takes; that every product is covered; that a team is told of findings about the methods it uses; that a Product Team's results are used.
+Not promised, because nothing recorded supports it: how often an assessment runs or how long one takes; that every product is covered; that a team is told of findings about the methods it uses.
 
 ## Error behaviour
 
@@ -71,8 +73,7 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 | An assessment to approve, decline or read is not found | `tech.not-found.practice-assessment-not-found` | Nothing changes | Names the assessment |
 | The Ontology methodologist declines a drafted assessment | `tech.declined.practice-assessment-not-accepted` | The draft does not stand; no method revision starts from it (guarantee 1) | Redrafts from the evidence, or drops it |
 | The assessment is asked to change, approve or require something in a team's ontology, or to rate a team rather than the methods | `tech.declined.outside-ontology-practice-assessment` | Nothing in any team's ontology is changed, approved or required (guarantees 2 and 3) | The team decides in its own catalog stewardship; a rule for every team goes through the guidelines |
-| A Product Team's coverage results are to be used | `tech.undecided.coverage-results-sharing-not-defined` (existing) | Nothing is taken from the team (precondition 3) | Stops and raises the open question (entry, open question 1) |
-| A Product Team's consistency report or results are to be used | `tech.undecided.consistency-results-sharing-not-defined` (existing) | Nothing is taken from the team (precondition 3) | Stops and raises the open question (entry, open question 1) |
+| A Product Team's coverage, freshness or consistency results, or its method experience, are to be used and the team has not chosen to share them | `tech.declined.outside-ontology-practice-assessment` | Nothing is taken from the team (precondition 3; guarantee 5) | Assesses without them; the team shares them on "ontology validation tooling" if it chooses |
 | A coverage measurement is to be read as a finding | `tech.undecided.coverage-meaning-not-agreed` (existing) | No finding under the meaning in doubt (guarantee 4) | Stops and raises the open question (entry, open question 2) |
 | A consistency result is to be read against a criterion none is written for | `tech.undecided.consistency-criteria-not-defined` (existing) | No finding on an assumed criterion (guarantee 4) | Stops and raises the open question (entry, open question 2) |
 | A method lesson is to bring content of a team's ontology into the assessment | `tech.undecided.coaching-lessons-content-not-agreed` (existing) | The lesson is used about the method only | Raises the open question (entry, open question 3) |
@@ -106,7 +107,7 @@ Edges to other capabilities of `tech:journey/ontology-method-development` only. 
 
 ## Open questions
 
-1. A Product Team's results and experience: route and consent (entry, open question 1): precondition 3.
+1. Settled 7 December 2026 (Knowledge Engineering 9): a Product Team's results and experience come only by its choice, on "ontology validation tooling" (precondition 3; guarantee 5).
 2. Coverage meaning and quality criteria (entry, open question 2): precondition 4 and guarantee 4.
 3. What a method lesson may hold (entry, open question 3).
 4. Stated tooling needs in, and changes to plan out, across Technical Team domains (entry, open question 4): precondition 5.

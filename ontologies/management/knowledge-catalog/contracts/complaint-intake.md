@@ -20,11 +20,12 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
 ---
 
 # Complaint intake: capability contract
 
-Promises an employee who raises a conduct or wage complaint about someone who is not a Management Team member that a person receives it, that it is recorded in Employment & separation and passed on for investigation, and that they are handed over for protection and support. It promises that intake investigates and decides nothing and passes nothing about the people concerned outside Human Resources. It does not say what a complaint holds or who passes it to investigation: neither is decided. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises an employee, a former employee, an applicant or a contractor who raises a conduct or wage complaint about someone who is not a Management Team member that a person receives it, that it is recorded in Employment & separation and passed on for investigation, and that they are handed over for protection and support. It promises that intake investigates and decides nothing and passes nothing about the people concerned outside Human Resources. It does not say what a complaint holds or who passes it to investigation: neither is decided. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -32,7 +33,7 @@ Promises an employee who raises a conduct or wage complaint about someone who is
 | --- | --- | --- | --- | --- |
 | The complaint | That a conduct or wage complaint is raised, who raised it, whom or what it is about. Open: what else it holds and in what form (entry, open question 1) | The employee who raises it (journey triggers); Employee HR enquiries (Payroll & benefits), for an enquiry that is a complaint (`mgmt:catalog/contract/employee-hr-enquiries`, Outputs) | yes | always |
 | Whether the person complained about is a Management Team member | A fact about the person complained about | Open: where intake learns it is not recorded | yes | always |
-| That the person raising it is an employee | A fact about the person raising it | Open: the graph says "from employees in any team"; where it is checked is not recorded (entry, open question 3) | yes | always |
+| Who the person raising it is | An employee, a former employee, an applicant or a contractor (steward survey Human Resources 5) | The person raising it | yes | always |
 
 ## Outputs
 
@@ -41,13 +42,14 @@ Promises an employee who raises a conduct or wage complaint about someone who is
 | The complaint record | That the complaint was received and recorded, and whether it is a conduct or a wage complaint | Employment & separation; held there | yes |
 | The complaint passed on for investigation | The complaint as recorded | Complaint investigation (Employment & separation; `mgmt:catalog/contract/complaint-investigation`, Inputs). Who passes it is Open (entry, open question 2) | yes |
 | The complainant needing protection and support | Who raised the complaint, handed over for protection | Well-being and safety coordinator (Organizational well-being; `mgmt:catalog/contract/complainant-protection-and-support`, Inputs) | yes |
-| That a matter is not received here, and where it belongs | Governance, for a complaint about a Management Team member; governance report handling, for a report about Governance | The person who brought it | no |
+| That a matter is not received here, and where it belongs | Governance, for a complaint about a Management Team member; governance report handling, for a report about Governance or a complaint about a member of Governance | The person who brought it | no |
+| The offer of conflict coaching | That a peer disagreement is offered conflict coaching (steward survey Human Resources 5) | The person who brought it, pointed to Conflict coaching & advice (Business Support). No context-map row | no |
 
 ## Preconditions
 
-1. The matter is a conduct or wage complaint raised by an employee (graph description; scenarios "A conduct complaint is received ..." and "A wage complaint is received ..."). Whether the person is a current employee is checked where is Open.
+1. The matter is a conduct or wage complaint raised by an employee, a former employee, an applicant or a contractor (steward survey Human Resources 5; scenario "Intake accepts complaints from employees and from people outside the workforce"), and is not a peer disagreement ("A peer disagreement is offered conflict coaching").
 2. The complaint is not about a Management Team member (graph description; policy, item 1; scenario "A complaint about a Management Team member is not received here").
-3. The matter is not a report about Governance itself (policy, item 2; graph edge to Governance; scenario "A report about Governance is not taken in as a conduct complaint").
+3. The matter is not a report about Governance itself, nor a complaint about a member of Governance, which counts as one (policy, item 2; graph edge to Governance; scenarios "A report about Governance is not taken in as a conduct complaint" and "A complaint about a member of Governance is a report about Governance"; steward survey Human Resources 5).
 4. For passing on or handing over: the complaint is recorded (guarantee 1).
 
 ## Guarantees
@@ -60,6 +62,8 @@ Promises an employee who raises a conduct or wage complaint about someone who is
 6. A report about Governance is not recorded as a conduct complaint; it stays in Human Resources, where governance report handling receives it (scenario "A report about Governance is not taken in as a conduct complaint"; policy, item 2).
 7. Intake investigates nothing, decides no outcome and records no outcome (entry; Decisions from review, employee relations). No scenario of its own.
 8. Nothing about the person who raised the complaint or the person it is about leaves Human Resources on this contract; only complaint trends in aggregate reach people-risk reporting (scenario "Nothing about the people concerned leaves Human Resources"; `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`, point 2; glossary, "Complaint trends").
+9. Protection starts once, at intake: the person who raised a recorded complaint is handed to Organizational well-being when it is received, whoever they are among those who may complain (steward survey Human Resources 5; "Intake accepts complaints from employees and from people outside the workforce").
+10. A peer disagreement is offered conflict coaching and is not passed on for investigation ("A peer disagreement is offered conflict coaching"; steward survey Human Resources 5).
 
 ## Error behaviour
 
@@ -74,9 +78,8 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 | The complaint record is asked for from outside Human Resources | `mgmt.not-permitted.complaint-record-requested-outside-human-resources` | Nothing about the individuals is returned (guarantee 8) | Asks for complaint trends in aggregate |
 | A complaint is asked for and none is recorded | `mgmt.not-found.complaint-not-recorded` | Nothing is returned | Checks which complaint is meant |
 | What a complaint holds, or in what form, must be known | `mgmt.undecided.complaint-content` | Nothing beyond the facts in Inputs is asked for | Stops and raises the open question (entry, open question 1) |
-| The person raising the complaint is not a current employee | `mgmt.undecided.complaint-from-non-employee` | It is not recorded or turned away on an assumed rule | Stops and raises the open question (entry, open question 3) |
 | The person who would receive the complaint is named in it | `mgmt.undecided.intake-recipient-named-in-complaint` | That person does not record it on this contract | Stops and raises the open question (entry, open question 4) |
-| Whether the matter is a complaint or a peer disagreement for conflict coaching must be known | `mgmt.undecided.complaint-or-peer-disagreement` | It is recorded as raised; nothing is passed to Business Support | Stops and raises the open question (entry, open question 5) |
+| Who says whether the matter is a complaint or a peer disagreement must be known | `mgmt.undecided.complaint-or-peer-disagreement` | It is recorded as raised; nothing about it is passed to Business Support; the person may still be offered conflict coaching (guarantee 10) | Stops and raises the open question (entry, open question 5) |
 | The person who raised the complaint withdraws it | `mgmt.undecided.complaint-withdrawn` | The record stays; nothing further is passed on on an assumed rule | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
@@ -107,8 +110,8 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 
 1. What a complaint holds and in what form (entry, open question 1).
 2. Who passes a complaint from intake to investigation (entry, open question 2; parked role question).
-3. A complaint from someone who is not a current employee, a person at intake named in the complaint, and a withdrawn complaint (entry, open questions 3, 4 and 6).
-4. Complaint or peer disagreement: no rule and no context-map row to Conflict coaching & advice (entry, open question 5). Reported, not invented.
+3. A person at intake named in the complaint, and a withdrawn complaint (entry, open questions 4 and 6). Who may complain is settled (steward survey Human Resources 5).
+4. Complaint or peer disagreement: a disagreement is offered coaching (guarantee 10), but who says a matter is one is not recorded, and no context-map row links Employment & separation with Conflict coaching & advice (entry, open question 5).
 5. Where intake learns whether the person complained about is a Management Team member (Inputs).
 6. How long the record is kept (entry, open question 7).
 7. What the law requires (entry, open question 9). No guarantee states a legal duty.

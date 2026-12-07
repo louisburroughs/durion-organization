@@ -13,6 +13,9 @@ sources:
   - ontologies/management/knowledge-catalog/glossary.md (Funding envelope; Capital allocation)
   - mgmt:catalog/capability/capital-allocation
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)
 ---
 
 # Funding envelope accounting
@@ -29,7 +32,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Treasurer (the funding envelopes set in capital planning); Portfolio steward (use of funded-product results in the investment cases).
-- In the journey *Authorizing and establishing a new venture*, stage 4 ("Funding envelope") names only the Treasurer (journey map), although this capability is used there and its accountable role is the Financial controller. See Open questions 9.
+- In the journey *Authorizing and establishing a new venture*, stage 4 ("Funding envelope") names only the Treasurer (journey map). The decision of 7 December 2026 (Finance & Investor Relations 1) has the stage name its owner, the Financial controller; the journey map still needs the change.
 
 ## How it is done
 
@@ -52,7 +55,7 @@ Settled by a recorded decision, a map or a catalog entry:
 
 - A product and team has no funding envelope: nothing is tracked as an envelope for it, and none is made up here. An envelope comes only from the decided capital allocation (Management glossary, "Funding envelope"; [capital allocation contract](../contracts/capital-allocation.md), guarantee 5).
 - The corporation's own capital spending: it has no funding envelope, so it is not tracked here. It is planned in Team budget & profit-share allocation ([Portfolio capital is planned apart from the corporation's own capital spending](../policies/portfolio-capital-apart-from-corporate-own-spending.md)).
-- The capital allocation is not decided: nothing is recorded as an envelope.
+- The capital allocation is not decided: nothing is recorded as an envelope. It is decided only once the Management Team has agreed it by consensus and the board has approved it (Finance & Investor Relations 2); a finance system change for it is made only after that, and only when an envelope needs new accounts or forms (Finance & Investor Relations 3).
 
 Not settled; each is an open question:
 
@@ -92,12 +95,12 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. **What a funding envelope contains** (an amount, a period, conditions, phasing) is not defined (Management glossary; capital allocation entry, open question 4). Until it is, "spending and results against the envelope" cannot be stated more exactly, and whether the Business Support, Technical and Management Teams have an envelope to track is open.
 2. **How the tracking reaches Product portfolio management.** The graph ties this capability to Product portfolio management ("destination of funded-product results for the investment cases") and several journeys use it beside Investment case management, but no context-map row runs from Accounting & financial reporting to Product portfolio management. Whether the results go directly or through Capital planning is not recorded.
-3. **How the tracking reaches a team or Business Support.** Journeys speak of "notice to teams" and "release of closed actuals to teams and Business Support". The context maps carry "Team books and actuals" to Business Support and spend reports to teams from Payables; no row carries spend against an envelope from Accounting & financial reporting to a Product Team, the Technical Team or the Management Team's own budget.
+3. **How the tracking reaches a team or Business Support: partly settled.** The funding envelope itself reaches teams and Financial Advisory through Product portfolio management, and Payables sends one spend report to the team and to Financial Advisory (Finance & Investor Relations 1). Whether spend against an envelope also travels from here, or only through Product portfolio management, is not stated.
 4. **Which subdomain gives investor reporting the use of capital.** The graph says this capability does; the context map's row "Use of capital, returns" runs from Capital planning to Existing investor relations, and the row from Accounting & financial reporting carries "Financial statements". Both are inside the domain, so no contract depends on it, but the two should say the same.
 5. What happens when spending goes beyond a funding envelope: who is told, and whether anything stops. No rule exists.
 6. How a changed, released or transferred envelope is recorded in the books (capital allocation entry, open question 6).
 7. Whether figures may be given for a period that is not closed, and how they are marked. The journeys start the comparison when a period is closed.
 8. What "results" and "returns" mean for a product that is not yet profitable (Product Team domain map, open question 4, profit definitions).
-9. The Financial controller is not named on stage 4 of *Authorizing and establishing a new venture*, and that journey has no stage for opening the new team's accounts, which `mgmt:journey/venture-financial-setup` places at its stage 3. How the two journeys join is not recorded.
+9. The Financial controller is to be named on stage 4 of *Authorizing and establishing a new venture* (Finance & Investor Relations 1; graph change pending). That journey has no stage for opening the new team's accounts, which `mgmt:journey/venture-financial-setup` places at its stage 3; how the two journeys join is not recorded.
 10. Whether tracking by team needs a safeguard where a team is small enough for payroll costs to show one person's pay. For Business Support's Data management & security to say; nothing is recorded.
 11. Outside evidence is missing (US first, Delaware for the entity; then Canada): whether the accounting standards the books follow, investor agreements or credit facility covenants require the use of capital to be tracked or reported in a set way, and how long the records must be kept. None of these is in the RAG.

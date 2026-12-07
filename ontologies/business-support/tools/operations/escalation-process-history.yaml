@@ -30,7 +30,7 @@ operations:
     when_not_to_use: >-
       Do not use it when no issue has been escalated. It returns nothing that was said, no
       outcome and no view on the people. It does not say that conflict coaching was not
-      the applicable step: whether that may be shown is open.
+      the applicable step (steward survey, Coaching & Advice 2).
     inputs:
       - fact: "That an issue has been escalated"
         from: "mgmt:subdomain/governance"
@@ -52,7 +52,6 @@ operations:
       - "bss.not-ready.issue-not-escalated"
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
       - "bss.undecided.process-history-source-and-matching"
-      - "bss.undecided.coaching-not-applicable-in-process-history"
     permission: "bss:permission/escalation-process-history/check-conflict-coaching-took-place"
     callers:
       roles:
@@ -114,8 +113,6 @@ operations:
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
       - "bss.declined.process-history-gives-no-judgement"
       - "bss.undecided.process-history-source-and-matching"
-      - "bss.undecided.step-outcome-in-process-history"
-      - "bss.undecided.coaching-not-applicable-in-process-history"
       - "bss.undecided.process-history-outside-team-escalation"
     permission: "bss:permission/escalation-process-history/issue-steps-already-taken"
     callers:

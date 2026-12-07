@@ -11,6 +11,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - mgmt:catalog/capability/common-consensus-decision-making
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
 ---
 
@@ -50,7 +51,8 @@ Each responsibility considered is held by a member who agreed to take it, and th
 
 Settled by a source:
 
-- **Members do not agree who takes a responsibility.** The allocation is "a negotiated team decision" (graph mode reason), and the Consensus facilitator facilitates "the team's consensus on the allocation" (graph). The matter goes to the team's consensus decision ([Consensus decision-making](consensus-decision-making.md)); nothing is allocated until the team has decided.
+- **Who agrees an allocation.** The member and the affected colleagues; an agreed allocation needs no whole-team consensus (Technical decisions from the steward survey, Team Management 1).
+- **Members do not agree who takes a responsibility.** The allocation is "a negotiated team decision" (graph mode reason), and the Consensus facilitator facilitates "the team's consensus on the allocation" (graph). A dispute goes to the team's consensus decision ([Consensus decision-making](consensus-decision-making.md)); nothing is allocated until the team has decided (Team Management 1 keeps whole-team consensus for any dispute).
 - **What AI shows is not an allocation.** AI "can show load, skills and gaps" (graph mode reason); members agree who takes what. The operating model, as evidence only, proposes "restricted AI access for gap/dependency analysis" and says "AI must not make consequential personnel decisions".
 - **A member's long absence or departure.** Reallocation and cover planning sit in the same subdomain (Technical domain map, Decisions from review, rows on resignation and long absence). Cover has its own capability, [Responsibility cover planning](responsibility-cover-planning.md), whose first precondition this capability makes true.
 - **A change to a member's commitments.** A member's TMLU is negotiated in TMLU negotiation and reviewed in TMLU review (separate candidate capabilities); this capability does not change a TMLU.
@@ -90,7 +92,7 @@ Which member holds which responsibility, a member's load and skills, and a membe
 
 1. **Is a placed new hire a member on placement alone?** The journey's stage 1 gap: "The domain map does not say whether a new hire placed by the Management Team also needs the Technical Team's own selection (Membership & hiring) or arrives by placement alone." `tech:journey/graduate-and-developing-employee-placement` has an "Admission to membership" stage before "Allocation of initial responsibilities". Until it is decided, whether the person can be allocated responsibilities at stage 7 cannot be checked.
 2. **How do the development plan and the first responsibilities relate?** The journey's stage 7 gap: "how the development plan and the first TMLU relate is not decided". Nothing says whether a person in development takes the same kind of responsibilities as other members, or whether the plan limits or shapes them.
-3. **How is an allocation agreed?** The graph says members agree and that it is a negotiated team decision with consensus facilitation. No source says whether every allocation needs the team's consensus, or only one that members dispute.
+3. *Closed (Team Management 1, 7 December 2026):* an allocation needs the agreement of those affected (the member and affected colleagues); only a dispute goes to the whole team's consensus.
 4. **Which capability sets the team's responsibilities out** before they are allocated is not named. `tech:journey/first-tmlu-agreement` stage 1 uses Business Support's TMLU needs identification alongside this capability.
 5. **Where the allocation is recorded, and for how long.** The domain map says the team keeps its own TMLU records; it does not say whether the allocation is a separate record. The retention schedule reaches the records each team keeps itself (Technical domain map, Decisions from review).
 6. **Whether "the team allocates its own responsibilities" becomes a catalog rule**, and in which team's catalog (the same question is open in the Product Team's entry).

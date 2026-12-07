@@ -12,11 +12,14 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/contract/roadmap-prioritization
   - pt:catalog/contract/business-analytics-to-product-roadmap-improvement-usage-insights
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)
 ---
 
 # Improvement outcome review
 
 Checking, after an improvement or a new release reaches customers, whether it achieved what the roadmap intended, and feeding the result back into the roadmap (graph description, unchanged in meaning). In the journey *Agreeing the product roadmap* (`pt:journey/roadmap-cycle`) it is stage 4, "Review of earlier improvement outcomes": what earlier improvements achieved is one of the things the next roadmap round is informed by.
+
+The review compares against the measurable intended result every roadmap item states when it is handed on, and it covers product improvements only; a kaizen walk's review sits in Business Support's Team & individual coaching (decisions from the steward survey, Product Evolution 18).
 
 This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
 
@@ -62,10 +65,11 @@ Settled by the sources:
 - **A draft is not the judgement.** Nothing is fed back into the roadmap until the Roadmap steward has accepted the conclusion (graph mode reason, a candidate).
 - **The judgement does not change the roadmap by itself.** The roadmap is "a collective decision" (context map, row "team decisions"); an order is the roadmap only by the team's consensus ([Consensus, never voting](../invariants/consensus-not-voting.md)). The judgement is evidence for the next prioritization.
 - **An improvement not yet released is not reviewed.** The journey starts when the improvement "has been released to customers".
+- **A kaizen walk.** It is not reviewed here; its review sits in Business Support's Team & individual coaching (Product Evolution 18).
 
 Not settled; each is an open question:
 
-- How the intended result of a roadmap item is expressed (gap on stage 1 of `pt:journey/improvement-outcome-review`), and so what the conclusion is compared against.
+- The form of a measurable intended result (that it is stated and measurable is settled, Product Evolution 18).
 - Which evidence (usage, feedback, support signals) must be present before a conclusion is drafted, and how long after release.
 - How the release reaches the review (no context-map row from DevOps).
 
@@ -101,7 +105,7 @@ This draft was written for the first row; the others were read for triggers and 
 
 ## Open questions
 
-1. **How the intended result of a roadmap item is expressed**, and where it is stated (gap on stage 1 of `pt:journey/improvement-outcome-review`, which uses Roadmap item handoff there). Without it the conclusion has nothing defined to compare against. For the steward.
+1. **How the intended result of a roadmap item is expressed.** *Partly settled (Product Evolution 18):* every roadmap item states a measurable intended result when handed on, in Roadmap item handoff, and the conclusion compares against it. Its form is not recorded, and the gap on stage 1 of `pt:journey/improvement-outcome-review` still states the old position.
 2. **Which evidence must be present before a conclusion is drafted**, and how long after release the review is made. No period or condition is recorded.
 3. **No context-map row carries the release from DevOps** to Product roadmap & improvement, though the graph relates the capability to DevOps for "notice of when the release was deployed".
 4. **Whether the row "feedback & needs" carries customer feedback on a released change**, or only stated needs (glossary, "Stated need"). Needs agreement from `pt-customer-experience`.

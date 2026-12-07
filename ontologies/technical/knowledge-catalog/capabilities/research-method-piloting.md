@@ -17,6 +17,7 @@ sources:
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/capability/data-protection-impact-checks
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 7 and 8)
 ---
 
 # Research method piloting
@@ -98,8 +99,8 @@ The pilot result and the observations on how the method worked hold none. The pi
 
 ## Open questions
 
-1. **Who holds a pilot's research records.** Guide 4 says "The Product Team runs the research", the policy (point 7) and the Technical glossary ("Research records") say the Technical Team holds no research records, yet the graph places piloting with practitioners in Practitioner research methods and the context map gives this subdomain the external row "method pilots". Either a pilot runs inside a willing Product Team's research (the team holds the records), or the Technical Team holds pilot records itself (then the retention rule and restricted access apply to it). `tech.undecided.pilot-records-holder-not-defined`. Needs agreement from `pt-product-ontology` and `bss-data-management-security`.
-2. **What a pilot must show.** Nothing records what makes a pilot good enough for the method to be offered; the mode reason leaves it to the methodologist's judgement. `tech.undecided.pilot-success-criteria-not-defined`.
+1. **Who holds a pilot's research records.** Decided 7 December 2026 (Knowledge Engineering 7): the pilot runs inside a willing Product Team's research and that team holds the records; Practitioner research methods keeps only de-identified findings (Exceptions). Still open: how a willing team is found and agrees, and whether the external row "Domain practitioners | Practitioner research methods | method pilots" should now run through the Product Team (context map). Needs agreement from `pt-product-ontology`.
+2. **What a pilot must show.** Decided 7 December 2026 (Knowledge Engineering 8): success criteria written before the pilot starts, against which the judgement is made and recorded (Exceptions). What the criteria for a given method say is written with each pilot; no general criteria are recorded.
 3. **Finding practitioners; too few or a withdrawal.** No capability or rule covers how practitioners are found for a pilot, or what follows if too few take part or one withdraws (mirrors `pt.undecided.practitioner-recruitment` and `pt.undecided.practitioner-participation-shortfall-or-withdrawal`). `tech.undecided.pilot-practitioner-recruitment-not-defined`, `tech.undecided.pilot-participation-shortfall-or-withdrawal`.
 4. **The anti-corruption layer with domain practitioners.** The context map requires one for every external party; what it translates for a pilot is not described.
 5. **How the pilot result reaches stage 5.** Adoption documentation sits in Packaging & dissemination (Experimentation & Innovation); no context-map row runs from Practitioner research methods to it, and between domains only agreed messages cross (design principle 4). `tech.undecided.pilot-results-handover-not-agreed`.

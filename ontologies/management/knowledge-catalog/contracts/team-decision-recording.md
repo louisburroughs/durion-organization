@@ -16,9 +16,12 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1)
 ---
 
 # Team decision recording: capability contract
+
+**To be retired.** Recording a team's decision is one act with the consensus outcome, and this capability folds into Consensus decision-making (steward survey decision, Team Management 1). This contract stands until the graph change is made.
 
 Promises the members of the Management Team, and the work that follows a decision, that what the team's decision record shows as a decision is one the team reached by consensus, with its reasoning, in wording the members confirmed; and promises Records management & retention that the team carries out the retention schedule and any legal hold on its decision record. It sits in **Consensus decisions & escalation** (Management Team, Team Management). The grouping of inputs and outputs is *Proposed*.
 
@@ -107,7 +110,7 @@ No edge is reported to People strategy or Workforce planning: they come before C
 5. No retention period is recorded for the decision record.
 6. Whether work that carries a decision out rests on the consensus or on the confirmed record. The graph says "later work can rely on" the record; the journey only orders the stages.
 7. No context-map row carries the recorded decision to the domain whose matter was decided (in this journey Human Resources); what passes to Project management as work to plan is not recorded either (same domain, so no contract is needed for it).
-8. Whether recording the outcome in Consensus decision-making and the record here are one act or two.
+8. *Settled (steward survey decision, Team Management 1):* one act; the consensus outcome is the decision record.
 9. How a recorded decision is revisited, changed or replaced, and whether a decision has statuses.
 10. Whether Records management & retention is told that a record was disposed of or kept under a hold.
 11. Guarantee 5 has no scenario.

@@ -84,14 +84,14 @@ operations:
       - fact: "The borrowing capacity of the credit facilities in place"
         from: "mgmt:subdomain/capital-planning"
         personal_data: false
-        required: open
-        note: "Open: how it enters the forecast (contract Inputs)."
+        required: always
+        note: "Facility headroom, which the forecast tracks (Finance & Investor Relations 4). The form it enters in is open."
     outputs:
       - fact: "The prepared forecast, awaiting approval"
         to: "mgmt:role/treasurer"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [2, 3, 4, 6]
+    preconditions: [1, 2, 4]
+    guarantees: [2, 3, 4, 6, 7]
     errors:
       - "mgmt.not-ready.cash-receipts-or-actuals-missing"
       - "mgmt.undecided.cash-forecast-content-not-defined"
@@ -108,7 +108,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the prepared forecast stands as the corporation's cash forecast."
     open: true
-    open_note: "The forecast's content, how a credit facility's capacity enters it and whether open-period figures may be used are open (contract open question 2; entry open question 5)."
+    open_note: "The forecast tracks receipts, facility headroom and shortfalls (Finance & Investor Relations 4). Its other content, the form of the headroom and whether open-period figures may be used are open (contract open question 2; entry open question 5)."
 
   - id: "mgmt:operation/cash-flow-and-treasury-management/approve-cash-forecast"
     purpose: "Approve a prepared forecast so that it stands as the cash forecast and is available to capital allocation."
@@ -204,17 +204,20 @@ operations:
         from: "mgmt:subdomain/capital-planning"
         personal_data: false
         required: always
+      - fact: "The risk appetite"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "When a shortfall shows: one above the appetite is reported at once (Finance & Investor Relations 4)."
     outputs:
       - fact: "Financial exposure"
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [3]
-    guarantees: [5, 6]
+    guarantees: [5, 6, 8]
     errors:
       - "mgmt.not-ready.cash-forecast-not-approved"
       - "mgmt.undecided.financial-exposure-content-not-defined"
-      - "mgmt.undecided.forecast-shortfall-escalation"
-      - "mgmt.undecided.cash-movement-authority-not-defined"
     permission: "mgmt:permission/cash-flow-and-treasury-management/hand-over-financial-exposure"
     callers:
       roles:
@@ -227,7 +230,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the funding gap or commitment is reported to Enterprise risk as stated."
     open: true
-    open_note: "What counts as financial exposure, when it is reported and what else follows a shortfall are open (contract error behaviour; entry open questions 4 and 6)."
+    open_note: "A shortfall above the risk appetite is reported at once (Finance & Investor Relations 4). What counts as financial exposure otherwise is open (entry open question 6). Whether the approval before effect may delay an immediate report is not recorded."
 
 events:
   - id: "mgmt:event/cash-flow-and-treasury-management/financial-exposure-reported"
@@ -239,7 +242,7 @@ events:
     operation: "mgmt:operation/cash-flow-and-treasury-management/hand-over-financial-exposure"
 
 open_questions:
-  - "No operation moves cash: who may approve and release a movement of cash, and whether two authorizations are needed, is not recorded (mgmt.undecided.cash-movement-authority-not-defined)."
+  - "No operation moves cash: the release sits in Treasury controls administration (Finance & Investor Relations 4)."
   - "The cash receipts and the actuals are consumed as input facts from inside Finance & Investor Relations (one domain, which may share a model); no event is defined for them."
   - "Only the forecast for a capital planning round is designed. The capability's uses for payment runs, payroll, profit share funding and wind-down have no contract yet."
   - "The same candidate role proposes, approves and declines; whether the approver may be the role holder the forecast was prepared for is a role question and is not recorded."

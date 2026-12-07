@@ -7,12 +7,15 @@
 #          "How are the Management Team's own deadlocks resolved?"; 5 December 2026, "When a hiring decision has gone
 #          through consensus facilitation and escalation, does the outcome count as the team's own decision?"),
 #          ontologies/management/domain-models/journey-map.md (mgmt-own-deadlock stages 1 to 4; escalated-deadlock-resolution stage 6),
-#          ontologies/business-support/domain-models/domain-map.md (Consensus facilitation & escalation support)
+#          ontologies/business-support/domain-models/domain-map.md (Consensus facilitation & escalation support),
+#          Management domain map, Decisions from review, 7 December 2026 ("When the Management Team cannot reach consensus on
+#          its own matter and coaching has not settled it, does the CEO's or the CTO's answer settle it?"; steward survey
+#          Team Management 2)
 # rules: pt:catalog/invariant/consensus-not-voting (extended to the Management Team by its domain map). The route itself
-#        rests on the recorded decision; no policy in a catalog states it.
-# Not covered, because undecided: when a failed consensus counts as a deadlock; which of the CEO or the CTO decides a given
-# matter, and which matters are weighty enough; a deadlock the decider is party to; whether, outside hiring, the decision
-# stands without the team's consensus; what happens when the team still cannot reach consensus after direction.
+#        rests on the recorded decisions; no policy in a catalog states it.
+# Not covered, because undecided: when a failed consensus counts as a deadlock; which matters fall under which subject,
+# and which matters are weighty enough; a deadlock the decider is party to; a reserved matter on which the CEO and the CTO
+# do not agree; what happens when the team still cannot reach consensus after direction.
 # See Open questions in capabilities/own-deadlock-handling.md.
 Feature: Own-deadlock handling
   Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching
@@ -38,6 +41,38 @@ Feature: Own-deadlock handling
     Then it goes to the CEO or the CTO to decide
     And the referral carries the steps already taken
     And the referral carries no content of the coaching
+
+  Scenario Outline: On strategy or technical matters the executive's answer settles the matter
+    Given the deadlocked matter is one of <subject>
+    And coaching by Business Support has not resolved it
+    When the <executive> answers the matter
+    Then the answer settles the matter
+    And the team does not have to reach consensus on it again
+
+    Examples:
+      | subject                        | executive |
+      | strategy and product direction | CEO       |
+      | technical matters              | CTO       |
+
+  Scenario Outline: On people and hiring, finance or sales the answer is direction to the team
+    Given the deadlocked matter is one of <subject>
+    And coaching by Business Support has not resolved it
+    When the CEO or the CTO answers the matter
+    Then what they answer is direction to the team
+    And the matter is settled only when the team itself reaches consensus
+
+    Examples:
+      | subject           |
+      | people and hiring |
+      | finance           |
+      | sales             |
+
+  Scenario: A reserved matter needs both the CEO and the CTO
+    Given the deadlocked matter is a reserved matter, such as debt, equity or a sale of the company
+    And coaching by Business Support has not resolved it
+    When only one of the CEO and the CTO answers the matter
+    Then the matter is not settled
+    And no tie-breaker settles it
 
   Scenario: On a hiring decision the CEO's or the CTO's decision is direction to the team
     Given the deadlocked matter is the decision to open a vacancy or the selection of a new member

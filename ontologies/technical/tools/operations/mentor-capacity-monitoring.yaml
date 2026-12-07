@@ -65,11 +65,11 @@ operations:
         personal_data: true
         required: always
         note: "Open: who counts as a person in development (contract Inputs)."
-      - fact: "What counts as enough experienced mentors"
-        from: "open"
+      - fact: "What counts as enough experienced mentors, and when a shortfall persists"
+        from: "tech:team"
         personal_data: false
         required: always
-        note: "Open: no source sets the measure or says who does (contract precondition 3)."
+        note: "The team sets the measure (Talent Development 6); no value is recorded (contract precondition 3)."
     outputs:
       - fact: "The result of the comparison"
         to: "tech:role/talent-pathway-steward"
@@ -86,7 +86,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No measure of enough experienced mentors exists, so the check stops on tech.undecided.mentor-sufficiency-not-defined until one is set (contract open question 2). When the comparison is made is open (open question 5)."
+    open_note: "The team sets the measure (Talent Development 6) but has set none, so the check stops on tech.undecided.mentor-sufficiency-not-defined until it does (contract open question 2). When the comparison is made is open (open question 5)."
 
   - id: "tech:operation/mentor-capacity-monitoring/record-mentor-shortfall"
     purpose: "Record a mentor shortfall the comparison shows and raise it to where the staffing need is worked out."

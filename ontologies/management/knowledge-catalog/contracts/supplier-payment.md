@@ -20,11 +20,13 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 18)
 ---
 
 # Supplier payment: capability contract
 
-Promises the rest of Finance & Investor Relations, and Procurement, that a supplier is paid for a purchase of the corporation only in an approved payment run, that the corporation's matched invoices are supplied as payments due for a run, and that every payment is passed on for recording. It places no order and moves no cash on an assumed authority. Written for `mgmt:journey/cash-and-payment-run-cycle`, stage 2. The grouping of inputs and outputs is *Proposed*.
+Promises the rest of Finance & Investor Relations, and Procurement, that a supplier is paid for a purchase of the corporation only in an approved payment run that Treasury controls administration has released, by a role separate from the ones that schedule and release it, only for a purchase that has cleared the security, privacy and sanctions checks, that the corporation's matched invoices are supplied as payments due for a run, and that every payment is passed on for recording (Finance & Investor Relations 4 and 18). It places no order and moves no cash on an assumed authority. Written for `mgmt:journey/cash-and-payment-run-cycle`, stage 2. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -33,6 +35,8 @@ Promises the rest of Finance & Investor Relations, and Procurement, that a suppl
 | The purchase for payment | That an order has been placed for the corporation (Management glossary, "Purchase for payment"; procurement-to-payables contract, Exposed) | Procurement (Shared Operations) | no by kind; yes where the supplier is an individual (held in Payables) | always |
 | The matched invoice | That the supplier's invoice has been matched to the purchase and is due. Open: how matching is done and what it tolerates (`mgmt:capability/supplier-invoice-processing`, no contract yet) | Payables (same subdomain); the invoice itself comes from Suppliers (external party, through an anti-corruption layer) | as above | always |
 | The approved payment run | A payment run to execute (payment run planning contract, guarantee 1) | Capital planning (same domain) | as the payments due | always, before a supplier is paid |
+| The released payment run | That Treasury controls administration has released the run under the bank mandate (Finance & Investor Relations 4) | Capital planning (treasury controls administration; same domain) | as the payments due | always, before a supplier is paid |
+| That the purchase has cleared its checks | That the security, privacy and sanctions checks the purchase waited on are cleared (Finance & Investor Relations 18) | Procurement (Shared Operations), with the purchase for payment | no | always, before a supplier is paid |
 | The bank's confirmation | That the bank has carried out the payment (context map, Banks & lenders and Payables: "Payments") | Banks & lenders (external party, through an anti-corruption layer) | as above | before a supplier is treated as paid |
 
 ## Outputs

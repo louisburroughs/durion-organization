@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
 ---
 
 # Control remediation follow-up: capability contract
@@ -29,7 +31,8 @@ Promises Enterprise risk that every shortfall found in a control is recorded and
 | --- | --- | --- | --- | --- |
 | A shortfall from control testing | That an approved test result shows a control does not work | Compliance (`mgmt:capability/control-testing`) | no | when testing finds one |
 | The findings of an inspection | What the regulator found | Compliance (`mgmt:capability/regulatory-filings-and-inspections`; that contract's outputs) | no | when an inspection finds a shortfall |
-| The findings of an audit | What the outside auditor or a certification audit found about a control | Open: no context-map row carries them to Compliance as shortfalls (entry, open question 6) | no | when an audit finds a shortfall |
+| The findings of an audit | What the outside auditor found about a control, as given | Open: no context-map row carries the outside auditor's findings to Compliance as shortfalls (entry, open question 6) | no | when an audit finds a shortfall |
+| A certification finding, refusal or loss | A certification audit's finding, or a refusal or loss of a certification, as a shortfall | Standards, which deals with the certification body in its own journey (steward survey Risk & Compliance 9). No context-map row from Standards to Compliance yet | no | when certification finds a shortfall |
 | The operating domain's agreement | That the domain that operates the control agrees to the proposed fix | The domain that operates the control. Open: which domain and which role (entry, open question 1) | no | before a fix stands |
 | The approval or the decline | The Compliance officer's decision on a proposed fix | Compliance officer | no | before a fix stands |
 | The retest result | The approved result of testing the control again | Compliance (`mgmt:capability/control-testing`) | no | before a shortfall is closed |
@@ -44,22 +47,28 @@ Promises Enterprise risk that every shortfall found in a control is recorded and
 | Open shortfalls as control status | The shortfalls not yet closed | Enterprise risk (graph edge; context map, "Obligations; control status") | no |
 | A request to retest | That an agreed fix has been made and the control is to be tested again | Compliance (`mgmt:capability/control-testing`) | no |
 | A need to update a working standard | That a fix requires a standard to change | Standards. Open: no context-map row (entry, open question 5) | no |
+| A disagreement over a fix, for Governance | That the operating domain and Compliance disagree over a fix that does not rest on a legal obligation | Governance (steward survey Risk & Compliance 8). No context-map row yet | no |
 
 ## Preconditions
 
 1. Control testing, an audit or an inspection has found a shortfall in a required control (scenario "A shortfall that control testing finds is recorded"; graph description).
-2. Before a fix stands: the domain that operates the control has agreed to it (scenarios "A fix stands once it is agreed with the operating domain and approved" and "A fix that the operating domain has not agreed does not stand").
+2. Before a fix stands: the domain that operates the control has agreed to it (scenarios "A fix stands once it is agreed with the operating domain and approved" and "A fix that the operating domain has not agreed does not stand"), unless the fix meets a legal obligation, which binds (steward survey Risk & Compliance 8; scenario "A fix that meets a legal obligation binds the operating domain").
 3. Before a fix stands: the Compliance officer has approved it (same scenarios; graph mode, candidate).
 4. Before a shortfall is closed: the control has been retested by control testing ("A shortfall stays open until the control is retested").
 
 ## Guarantees
 
 1. A shortfall found in a required control is recorded as open against that control ("A shortfall that control testing finds is recorded").
-2. A fix stands only when the operating domain has agreed to it and the Compliance officer has approved it; a proposed fix is never given as agreed ("A fix stands once it is agreed with the operating domain and approved"; "A fix that the operating domain has not agreed does not stand").
+2. A fix stands only when the operating domain has agreed to it and the Compliance officer has approved it; a proposed fix is never given as agreed ("A fix stands once it is agreed with the operating domain and approved"; "A fix that the operating domain has not agreed does not stand"). The one exception is guarantee 7.
 3. A shortfall is open until the control has been retested; making the fix alone does not close it ("A shortfall stays open until the control is retested").
 4. Open shortfalls are part of the control status Enterprise risk takes in ("Open shortfalls show as control status in Enterprise risk").
 5. This capability makes no fix and makes no retest: the fix is made in the domain that operates the control and the retest in control testing (entry, "Where it sits" and "Exceptions").
-6. Nothing about one person is held in a shortfall record (entry, open question 8; *Proposed shape* until decided).
+6. Nothing about one person is held in a shortfall record: named control-test evidence that law requires is kept and inspected inside Human Resources (steward survey Risk & Compliance 7).
+7. A fix that meets a legal obligation binds the operating domain once the Compliance officer has approved it, without the domain's agreement; it is recorded as resting on that obligation ("A fix that meets a legal obligation binds the operating domain"; steward survey Risk & Compliance 8).
+8. Any other disagreement over a fix goes to Governance; until Governance has answered, no fix stands and the shortfall stays open ("A disagreement over a fix that rests on no legal obligation goes to Governance"; steward survey Risk & Compliance 8).
+9. A retest that still fails keeps the same shortfall open under a revised fix; no new shortfall is opened ("A failed retest keeps the same shortfall open under a revised fix"; steward survey Risk & Compliance 8).
+10. A certification finding, refusal or loss that Standards passes on is recorded as a shortfall and followed to remediation and a retest as any other; Compliance does not deal with the certification body ("A certification finding passed on by Standards is recorded as a shortfall"; steward survey Risk & Compliance 9).
+11. An outside auditor's finding is recorded as the auditor gave it, and is not reworked here (steward survey Risk & Compliance 8). No scenario here; see `mgmt:catalog/contract/control-testing`.
 
 ## Error behaviour
 
@@ -72,11 +81,9 @@ All codes are new in this run and are reported for `errors.md`.
 | The Compliance officer does not accept a proposed fix | `mgmt.declined.control-fix-not-accepted` | The fix does not stand; the shortfall stays open | A fix is proposed again |
 | A shortfall is to be closed and the control has not been retested | `mgmt.not-ready.control-not-retested` | The shortfall stays open (guarantee 3) | Has the control retested |
 | It is not recorded which domain operates the control or which role agrees a fix for it | `mgmt.undecided.operating-domain-of-control-not-recorded` | No fix is agreed with an assumed counterpart | Stops and raises the open question (entry, open question 1) |
-| The operating domain and Compliance do not agree on a fix | `mgmt.undecided.fix-disagreement-with-operating-domain` | No fix stands; the shortfall stays open | Stops and raises the open question (entry, open question 2) |
 | A fix is late or not made and it must be known what follows | `mgmt.undecided.remediation-time-limit-not-defined` | The shortfall stays open; nothing else follows | Stops and raises the open question (entry, open question 3) |
-| A retest shows the control still does not work | `mgmt.undecided.failed-retest-not-defined` | The shortfall stays open | Stops and raises the open question (entry, open question 4) |
 | A fix requires a working standard to change | `mgmt.undecided.working-standard-update-link-not-agreed` | Nothing is passed to Standards on an assumed link | Stops and raises the open question (entry, open question 5) |
-| A shortfall arrives from an audit or an inquiry over a link no context map records | `mgmt.undecided.audit-shortfall-link-not-agreed` | Open | Stops and raises the open question (entry, open question 6) |
+| A shortfall arrives from an outside audit or an inquiry over a link no context map records, or from Standards before its row is added (steward survey Risk & Compliance 9) | `mgmt.undecided.audit-shortfall-link-not-agreed` | Open | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
 
@@ -100,15 +107,15 @@ Not `requires` control testing: a shortfall may also come from an audit or an in
 - Capability entry: [`../capabilities/control-remediation-follow-up.md`](../capabilities/control-remediation-follow-up.md)
 - Specification: [`../specifications/control-remediation-follow-up.feature`](../specifications/control-remediation-follow-up.feature)
 - Rules: [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
-- Decisions: none recorded for this capability.
-- Cross-domain contracts it relies on: none. Open shortfalls pass to Enterprise risk inside the Risk & Compliance domain. The agreement of a fix with an operating domain, and the update of a working standard, have no context-map row.
+- Decisions: steward survey Risk & Compliance 8 and 9 (`ontologies/management/domain-models/decisions-steward-survey.md`).
+- Cross-domain contracts it relies on: none. Open shortfalls pass to Enterprise risk inside the Risk & Compliance domain. The agreement of a fix with an operating domain, the update of a working standard, certification shortfalls from Standards and a disagreement sent to Governance have no context-map row.
 
 ## Open questions
 
 1. The operating domain of each control and the role that agrees a fix (entry, open question 1); until then precondition 2 cannot be checked against a known counterpart.
-2. Disagreement on a fix (entry, open question 2).
+2. *Decided (steward survey Risk & Compliance 8):* a fix that meets a legal obligation binds; any other disagreement goes to Governance (guarantees 7 and 8). The hand-over to Governance has no context-map row and no error code yet (steward-survey knock-on notes).
 3. A time limit for a fix (entry, open question 3).
-4. A failed retest (entry, open question 4).
+4. *Decided (steward survey Risk & Compliance 8):* a failed retest keeps the same shortfall open under a revised fix (guarantee 9).
 5. The link to Standards for a working standard (entry, open question 5).
-6. The links that bring audit and inquiry findings in as shortfalls (entry, open question 6).
+6. The links that bring audit and inquiry findings in as shortfalls (entry, open question 6). *Decided for certification (steward survey Risk & Compliance 9):* Standards passes findings, a refusal or a loss to Compliance as shortfalls; the row is to be added.
 7. What the approval tests, and whether recording and closing need their own (entry, open question 7).

@@ -17,6 +17,8 @@ sources:
   - pt:catalog/contract/mandatory-change-planning
   - pt:catalog/contract/feature-implementation
   - pt:catalog/contract/release-deployment
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
 ---
 
 # Delivery pipeline operation
@@ -63,10 +65,11 @@ Settled by a recorded decision or a catalog rule:
 - **The team runs its own pipeline.** The Technical Team supplies pipeline tooling and CI checks and runs nothing for the team (cross-domain contract, Permitted interactions; Product Team domain map, Product Development: "the Technical Team supplies practices and tooling but runs nothing").
 - **A mandatory change is made by the team in its own product.** The Technical Team does not run it; Shared services management declares and tracks it ([mandatory cross-team change policy](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), points 1 to 3).
 - **Deployment needs an approved release.** The pipeline deploys only a release approved for deployment ([release deployment contract](../contracts/release-deployment.md), precondition 1).
+- **An adopted Technical Team check stops a failing change.** Once the team takes a check into its pipeline (row "pipeline tooling, CI checks"), it is one of this capability's checks and a failure returns the change; Catalog stewardship & change control reads ontology results (decided 7 December 2026, Product Development 8).
+- **Tooling for a mandatory change is optional.** The team may adopt it; it must make the change by the date either way (Product Development 3).
 
 Not settled; each is an open question:
 
-- Whether the team must use the Technical Team's tooling for a mandatory change, or only make the change by the date (`tech.undecided.mandatory-change-tooling-use-binding`).
 - How the tooling for a mandatory change reaches DevOps: directly on the row "pipeline tooling, CI checks", or through Shared services management (`mgmt.undecided.mandatory-change-method-and-tooling-route`).
 - What counts as evidence that the team is done, and how it reaches Shared services management (`tech.undecided.mandatory-change-completion-evidence`; journey-map gap on stage 3).
 - How progress from DevOps reaches Project management (`pt.undecided.mandatory-change-progress-handover`).
@@ -99,7 +102,7 @@ Other Technical Team journeys (from its graph; not examined for this draft): `te
 
 ## Open questions
 
-1. **Whether the tooling binds the team.** The Technical Team's contracts leave open whether a team must use the tooling for a mandatory change. Would add a precondition to stage 5 and change the scenario on a mandatory change. Needs agreement from `tech-delivery-practices-tooling`.
+1. **Whether the tooling binds the team.** Settled on 7 December 2026 (Product Development 3): it does not; it is an optional input. Needs agreement from `tech-delivery-practices-tooling`.
 2. **Completion evidence.** What the team's pipeline must show to prove the change done, and how it reaches Shared services management (journey-map gap, stage 3). Would change what this capability outputs at stage 5. Needs agreement from `tech-delivery-practices-tooling` and `mgmt-shared-operations`.
 3. **Route of the tooling.** Whether the tooling for a mandatory change travels on the row "pipeline tooling, CI checks" (whose contract now holds only the dependency watch tooling) or through Shared services management.
 4. **Who approves a pipeline change.** The graph says "a role"; this entry assumes the Delivery engineer.

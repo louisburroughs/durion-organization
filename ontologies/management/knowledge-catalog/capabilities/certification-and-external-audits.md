@@ -13,6 +13,8 @@ sources:
   - mgmt:catalog/policy/outside-audit-arranged-in-governance
   - mgmt:catalog/contract/control-testing
   - mgmt:catalog/contract/control-remediation-follow-up
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
 ---
 
 # Certification and external audits
@@ -27,8 +29,8 @@ What sits elsewhere, by the journeys that use it and recorded decisions:
 
 - Control testing, including readiness against a certification standard: Compliance (`mgmt:capability/control-testing`; *Gaining and keeping a certification*, stage 3).
 - The outside audit of Durion's books and controls, which reports to the board: Governance ([the outside audit is arranged in Governance](../policies/outside-audit-arranged-in-governance.md)).
-- Correcting what an audit finds: Compliance's control remediation follow-up, with Standards exception and non-conformance handling (*Gaining and keeping a certification*, stage 5).
-- Finding and buying the certification body as a supplier: proposed in the journey as Procurement's vendor sourcing and selection and corporate purchasing (stage 2); whether it is bought there is not decided.
+- Correcting what an audit finds: certification findings go to Compliance (decisions-steward-survey.md, Shared Operations 3), for its control remediation follow-up; they are not handled as shortfalls in Standards exception and non-conformance handling.
+- Finding and buying the certification body as a supplier: Procurement, which buys and holds the contract for anything the corporation uses (Shared Operations 7); the journey has it as vendor sourcing and selection and corporate purchasing (stage 2).
 - Records produced for an audit: Business Support's records production (stage 4).
 
 ## Roles
@@ -57,6 +59,8 @@ The certification body's outcome of the audit (the certification gained or kept,
 Settled by a recorded decision:
 
 - A certification's requirements are applied to a team as binding. They are not, unless approved as a standard: "Only approved standards bind teams" (Management domain map, Standards row).
+- The audit's findings go to Compliance (Shared Operations 3).
+- The certification body is bought, and its contract held, in Procurement (Shared Operations 7).
 
 Following from the capability's candidate mode and provider (not a decision):
 
@@ -67,8 +71,7 @@ Not settled; each is an open question:
 
 - Who decides which certifications Durion pursues (gap, *Gaining and keeping a certification*, stage 1).
 - Whether Compliance is the single point of contact with a certification body, as it is with regulators (gap, same journey, stage 4).
-- Whether the certification body is chosen and bought through Procurement.
-- How an audit's findings reach Compliance for follow-up: no context-map row carries them.
+- The row that carries an audit's findings to Compliance: decided that they go there (Shared Operations 3), but no context-map row carries them yet.
 - The body does not take the audit, is late, or does not give an outcome.
 
 ## Rules it depends on
@@ -96,8 +99,8 @@ Not settled; each is an open question:
 1. Who decides which certifications Durion pursues: the Standards steward, the Management Team by consensus, or the CEO or the CTO (gap, journey stage 1; domain map open question 6). The journey also uses Strategic theme setting at that stage; no context-map row links Strategy to Standards.
 2. Whether Compliance is the single point of contact with a certification body (gap, journey stage 4). The decision that Compliance always leads covers government agencies; a certification body is not one.
 3. How a certification audit, the outside financial audit (Governance) and control testing (Compliance) divide one cycle (gap, *Testing controls and closing shortfalls*, stage 3). The context map connects external auditors to Governance, Compliance and Accounting & financial reporting, and certification bodies to Standards.
-4. How a certification audit's findings reach Compliance's control remediation follow-up: the only row between them runs from Compliance to Standards ("Regulatory requirements").
-5. Whether the certification body is chosen and bought through Procurement (journey stage 2 proposes it; open question of the Procurement policy), and who signs the engagement (delegated signature limits not defined).
+4. **Findings to Compliance.** Decided (Shared Operations 3): certification findings go to Compliance. Still open: the only row between them runs from Compliance to Standards ("Regulatory requirements"); a row from Standards to Compliance is needed.
+5. **The certification body.** Decided (Shared Operations 7): chosen and bought, with its contract held, in Procurement. Still open: who signs the engagement (delegated signature limits not defined).
 6. How Business Support's records production supplies records for an audit (journey stage 4): no context-map row runs from Business Support to Standards for it.
 7. Which certifications Durion seeks or holds, and what each certification standard requires of its audits (surveillance and renewal), are not recorded; no certification standard is in the RAG.
 8. Whether a finding may name a person (for example a member whose access was sampled): not recorded, and nor is where such a finding would be held.

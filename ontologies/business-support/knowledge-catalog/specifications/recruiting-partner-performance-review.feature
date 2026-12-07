@@ -4,6 +4,7 @@
 # capability: bss:capability/recruiting-partner-performance-review
 # Roles named here are candidate roles from the graph; none is agreed.
 # No scenario states the measures, the collection rule or how often summaries are reviewed: none is defined.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 8)
 Feature: Recruiting partner performance review
   How engaged recruiting partners perform is tracked, so that later
   recommendations to teams are grounded in results.
@@ -34,7 +35,9 @@ Feature: Recruiting partner performance review
     And the team decides whether to renew or end the engagement
     And the review renews, ends and chooses nothing
 
-  Scenario: Partner results are at hand when the people-practice materials are reviewed
-    Given Recruiting partner sourcing holds partner performance summaries
-    When a scheduled review of the people-practice materials falls due
-    Then the people-practice trainer has the partner performance summaries among what is collected for the review
+  Scenario: A summary found wrong at review is corrected and its recommendations revisited
+    Given Recruiting partner sourcing holds a partner performance summary for a recruiting partner
+    And a recommendation of recruiting partners has been made from that summary
+    When the periodic review finds the summary wrong
+    Then the summary is corrected
+    And the recommendation made from it is revisited

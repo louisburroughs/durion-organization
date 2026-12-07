@@ -10,6 +10,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/capability/capital-allocation
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
 ---
 
 # Cash flow and treasury management
@@ -88,10 +89,10 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **Who may approve and release a movement of cash.** The graph's mode reason says a role holder approves any movement of cash; the bank mandate and the signatories are kept in Governance, and dual authorization is not recorded (gap in `mgmt:journey/cash-and-payment-run-cycle`, stage 4). No scenario covers moving cash.
+1. **Who may release a movement of cash: settled.** Treasury controls administration releases a payment run under the bank mandate, by a role separate from scheduling and paying (Finance & Investor Relations 4, 7 December 2026). This capability moves no cash. Whether the mandate needs two authorizations is Governance's to record.
 2. What the cash forecast contains: its horizon, its periods, how often it is made, and whether it is one forecast or one per purpose (planning round, payment run, payroll).
-3. What "available cash and funding sources" covers besides cash: the journey map names credit facility management in the same stage, and retained funds reach capital allocation by a liaison that no context-map row carries (capital allocation entry). How the borrowing capacity of a credit facility enters the forecast is not recorded.
-4. When a shortfall in the forecast is escalated, and what follows.
+3. What "available cash and funding sources" covers besides cash: the journey map names credit facility management in the same stage, and retained funds reach capital allocation by a liaison that no context-map row carries (capital allocation entry). The forecast tracks facility headroom (Finance & Investor Relations 4); in what form it enters is not recorded.
+4. **Shortfalls: settled.** The forecast tracks shortfalls, and one above the risk appetite triggers the immediate report (Finance & Investor Relations 4). What follows on Enterprise risk's and Governance's side is theirs.
 5. Whether the forecast may use figures of a period whose books are not closed.
 6. What counts as financial exposure, when it is reported to Enterprise risk (at each forecast, or only when a gap appears), and whether capital allocation and credit facility management also report it on the same link (capital allocation entry, open question 10).
 7. Who approves the forecast: the graph names only the accountable role. Whether the role holder who approves may be the one who had it prepared is a role question (Management domain map, open questions).

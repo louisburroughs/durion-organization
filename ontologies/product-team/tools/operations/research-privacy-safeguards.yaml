@@ -71,10 +71,10 @@ operations:
     kind: command
     when_to_use: >-
       Use it when the Practitioner researcher has decided how the research meets the published
-      requirements, before practitioners are recruited.
+      requirements, before the research method is chosen and before practitioners are recruited.
     when_not_to_use: >-
-      It does not obtain or record a practitioner's consent, which is not defined. It records no
-      practitioner's personal data and is not an approval by Business Support.
+      It records no practitioner's personal data and is not an approval by Business Support. A
+      practitioner's consent is recorded in this capability too, but by its own act, per practitioner.
     inputs:
       - fact: "The safeguards applied to the research"
         from: "pt:role/practitioner-researcher"
@@ -85,18 +85,17 @@ operations:
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 6]
+    guarantees: [1, 2, 6, 7]
     errors:
       - "bss.not-ready.privacy-requirements-not-approved"
-      - "pt.undecided.practitioner-consent-recording"
     permission: "pt:permission/research-privacy-safeguards/record-safeguards-applied"
     callers:
       roles:
         - "pt:role/practitioner-researcher"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "How consent is obtained and recorded is open (contract open question 1)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 5): recorded before the method choice. Recording each practitioner's consent here needs an operation of its own, not yet designed (contract open question 1)."
 
   - id: "pt:operation/research-privacy-safeguards/request-requirement-explanation"
     purpose: "Ask Privacy & data protection what a published requirement means for the research, or for help to meet it."
@@ -205,6 +204,6 @@ operations:
 
 open_questions:
   - "No event: the only cross-domain contract on this capability's links (privacy requirements) is owned and emitted by Business Support; the team consumes it as an input fact."
-  - "How consent is obtained and recorded is not defined, so no operation records it (contract open question 1)."
+  - "Consent is recorded in this capability, before the method choice (Product Ontology 5), but the form in which it is obtained is not defined, so no operation records it yet (contract open question 1)."
   - "The retention schedule and legal holds reach the team by no context-map row (contract open question 5)."
   - "The personal-data flags on research records have not been reviewed by Data Management & Security."

@@ -16,6 +16,8 @@ sources:
   - bss:catalog/policy/legal-advice-from-third-party-expert-service
   - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   - pt:catalog/contract/team-vendor-exit-planning
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
 ---
 
 # Vendor dependency advice
@@ -67,6 +69,8 @@ Settled by a recorded source:
 - **The vendor is one every product depends on.** Its contract and relationship are held in the Management Team's Procurement (Management domain map, Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?"), and its supplier risk and exit planning sit there (graph; `pt:catalog/contract/team-vendor-exit-planning`, guarantee 3; `bss:journey/vendor-dependency-preparation`, stage 2, "Separation from vendors every product depends on"). This capability prepares no advice on a fallback or a way out for it.
 - **The capability is asked to draft exit or data-return terms, to give notice or to end the contract.** It does not. Drafting sits in Contract support (graph); ending the contract and the transfer are Contract ending and transfer support (journey, stage 4).
 - **The capability is asked to choose the replacement.** It does not; the choice is the team's, with Sourcing options advice and the Technical Team's Build-or-buy evaluation at the same stage.
+- **Securing exit and data-return terms with the vendor.** At stage 4 of `bss:journey/vendor-dependency-preparation` that sits in Renewal and exit advice, with Contract support; this capability's advice at stages 1 and 3 feeds the team, not those terms (decisions-steward-survey.md, Procurement Advisory 8).
+- **The vendor failure was a security or data incident** (`bss:journey/vendor-failure-advice`, stage 4). The advice draws on a summary of the incident's outcome and the notification decision, never on the incident record (Procurement Advisory 10; needs agreement from `bss-data-management-security`).
 
 Not settled; each is an open question:
 

@@ -8,13 +8,27 @@
 #          ontologies/management/domain-models/journey-map.md (Running a payroll, stage 4; Managing cash
 #          and releasing payment runs, stages 2 to 4),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
-#          mgmt:catalog/contract/cash-flow-and-treasury-management
-# Covers scheduling a payment run within the cash plan and its approval.
-# Not covered, because undecided: who may release a payment run under the bank mandate; how a payroll
+#          mgmt:catalog/contract/cash-flow-and-treasury-management,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
+# Covers scheduling a payment run within the cash plan and its approval. The release under the bank
+# mandate sits in Treasury controls administration.
+# Not covered, because undecided: whether the bank mandate requires two authorizations; how a payroll
 # is funded and paid and what crosses between Payroll & benefits and Capital planning; when runs are
 # made; which payments wait when the payments due do not fit; what follows a declined run.
 # See Open questions in capabilities/payment-run-planning.md.
 Feature: Payment run planning
+
+  Scenario: Every payment due, tax included, comes through Payables
+    Given a tax payment falls due from Tax & statutory filings
+    When the payments due for a run are assembled
+    Then the tax payment reaches the run through Payables
+    And no payment due is taken into a run from any other subdomain
+
+  Scenario: Scheduling a run does not release it
+    Given a payment run has been approved within the cash plan
+    When the run is to be released at the bank
+    Then the release is made in Treasury controls administration under the bank mandate
+    And the role holder who releases it is not the one who scheduled it or the one who pays from it
 
   Scenario: An approved payment run within the cash plan is passed to Payables to execute
     Given an approved cash forecast exists as the cash plan

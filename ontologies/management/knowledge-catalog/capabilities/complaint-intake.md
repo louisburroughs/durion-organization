@@ -16,11 +16,12 @@ sources:
   - mgmt:catalog/capability/complainant-protection-and-support
   - mgmt:catalog/capability/management-member-complaint-intake
   - mgmt:catalog/contract/employee-hr-enquiries
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
 ---
 
 # Complaint intake
 
-Receives conduct and wage complaints from employees in any team, other than complaints about Management Team members, which go to Governance, and records them for handling.
+Receives conduct and wage complaints from employees in any team, former employees, applicants and contractors (steward survey Human Resources 5), other than complaints about Management Team members, which go to Governance, and records them for handling.
 
 Intake receives, records and passes on. It does not investigate, protect the complainant, decide an outcome or record one; each of those is another capability (see Used by).
 
@@ -75,12 +76,17 @@ Settled by a source:
 - **A complaint that arrives as an HR enquiry** is passed here and is not answered as an enquiry (`mgmt:catalog/contract/employee-hr-enquiries`, guarantee 3).
 - **A person receives every complaint** (graph mode reason, a candidate).
 - **Nothing about the individuals concerned leaves Human Resources**; complaint trends reach people-risk reporting in aggregate only (glossary, "Complaint trends"; [policy](../policies/people-risk-reported-in-aggregate-only.md), point 2).
+- **Who may complain:** employees, former employees, applicants and contractors (steward survey Human Resources 5).
+- **A peer disagreement** is offered conflict coaching (Business Support's Conflict coaching & advice) rather than taken in as a complaint (steward survey Human Resources 5).
+- **A complaint about a member of Governance** is a report about Governance and goes to governance report handling (steward survey Human Resources 5).
+- **A report about a C-level executive** goes to the board (steward survey Human Resources 5).
+- **Protection starts at intake**: the person who raised the complaint is handed to Organizational well-being for protection once, when the complaint is received (steward survey Human Resources 5).
+- **Someone other than the investigator decides the outcome** (steward survey Human Resources 5); intake decides nothing.
 
 Not settled; each is an open question:
 
 - What a complaint holds and in what form it is received (open question 1).
-- Whether a matter is a complaint or a peer disagreement for conflict coaching, and who says so (open question 5).
-- A complaint from someone who is not a current employee (open question 3).
+- Who says that a matter is a peer disagreement rather than a complaint (open question 5).
 - A person at intake who is named in the complaint (open question 4).
 - A complaint withdrawn by the person who raised it (open question 6).
 
@@ -114,11 +120,11 @@ A complaint is personal data about at least two people: the person who raised it
 
 1. **What a complaint holds and in what form** it is received is not recorded.
 2. **How a complaint passes from intake to investigation** (role question, parked: Management domain map, open question 7; gap in `mgmt:journey/conduct-complaint`, stage 2).
-3. **A complaint from someone who is not a current employee** (a former employee, an applicant, a contractor): the graph says "from employees in any team"; what happens otherwise is not recorded.
+3. **Closed** (steward survey Human Resources 5): former employees, applicants and contractors may complain. The graph's description ("from employees in any team") states the old scope.
 4. **A person at intake who is named in the complaint.** The recorded decision says nobody investigates a complaint about themselves; it says nothing about receiving one.
-5. **Complaint or disagreement.** The graph relates intake to Business Support's Conflict coaching & advice ("conflict coaching in peer disagreements, separately") and the journey hands disagreements to conflict coaching, but no rule says who decides that a matter is a disagreement, and no context-map row links Employment & separation with Conflict coaching & advice.
+5. **Complaint or disagreement.** Peer disagreements are offered conflict coaching (steward survey Human Resources 5). No rule says who decides that a matter is a disagreement, and no context-map row links Employment & separation with Conflict coaching & advice (listed in the knock-on notes).
 6. **A withdrawn complaint**: what happens is not recorded.
 7. **Retention**: how long a complaint record is kept, and under which records rule (Business Support's Records management & retention is not linked).
-8. **When protection starts**: the hand-off at intake is in the graph, but what the complainant is told at intake about protection is not recorded (`mgmt:catalog/capability/complainant-protection-and-support`, open questions).
+8. **When protection starts: closed** (steward survey Human Resources 5): at intake, once. What the complainant is told at intake about protection is not recorded.
 9. **Law** (US federal and the states involved, which are not listed; then Canada): any duty on receiving or keeping a conduct or wage complaint, and any protection for the person who raises it, is not in the RAG.
 10. No state model is written: the states of a complaint are not defined.

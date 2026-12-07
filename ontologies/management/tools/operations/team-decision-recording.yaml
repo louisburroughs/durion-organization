@@ -199,4 +199,4 @@ open_questions:
   - "No operation records an outcome the CEO or the CTO decided: whether and how it is recorded is open (contract open question 2); mgmt.undecided.executive-outcome-recording is raised instead."
   - "No operation changes or replaces a recorded decision: how a decision is revisited is open (contract open question 9); mgmt.undecided.recorded-decision-revisiting has no operation that raises it yet."
   - "The graph's mode reason says members confirm each record; the graph has no role id for a team member as such, so the approver named is the capability's candidate owner."
-  - "Whether propose-decision-record and the outcome recorded in Consensus decision-making are one recording or two is not settled (contract open question 8)."
+  - "Settled (steward survey decision, Team Management 1): recording is one act with the consensus outcome, and this capability folds into Consensus decision-making. This tool design stands until the graph change is made; its operations are then to be merged into the slot's single tool design (Team Management 16) or retired."

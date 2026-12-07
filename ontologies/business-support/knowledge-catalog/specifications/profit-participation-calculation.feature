@@ -6,13 +6,13 @@
 #          ontologies/business-support/domain-models/context-map.md (Management Team; Product Teams),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, "Who owns the profit participation rules?"),
 #          ontologies/product-team/domain-models/domain-map.md (Profit participation allocation),
-#          mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+#          mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
-# Written for bss:journey/new-product-economics, stage 5. Roles named here are candidates from the knowledge graph.
-# Scenarios cover only what recorded sources settle. No scenario is written for a product still running on a
-# funding envelope before profit (the journey's own gap), for the Management Team's confirmation of the figures,
-# for a period that is not closed, or for the approval before issue (a candidate mode); see the capability
-# entry's open questions.
+# Written for bss:journey/new-product-economics, stage 5, which leaves that journey by the decision of
+# 7 December 2026 (Financial Advisory 10). Roles named here are candidates from the knowledge graph.
+# Scenarios cover only what recorded sources settle.
 Feature: Profit participation calculation
   Calculates each team's profit participation under the Management Team's profit rules
   and issues the result to the team. Business Support applies the rules and does not decide them.
@@ -25,8 +25,32 @@ Feature: Profit participation calculation
     And the rules in force cover the team's product
     When the Profit participation calculator calculates the team's profit participation
     Then the calculation applies the profit participation rules in force to the product-level P&L view
-    And the team is issued its profit participation
     And the calculated allocation is returned to Accounting & financial reporting
+    And the team is issued its profit participation once Accounting & financial reporting has confirmed it
+
+  Scenario: A figure that feeds pay is reviewed and confirmed before issue
+    Given the team's profit participation has been calculated
+    When the Profit participation calculator has reviewed and accepted the result
+    And Accounting & financial reporting has not yet confirmed it against the books
+    Then nothing is issued to the team
+
+  Scenario: A figure Accounting & financial reporting does not confirm is not issued
+    Given the calculated allocation has been returned to Accounting & financial reporting
+    When Accounting & financial reporting does not confirm it against the books
+    Then nothing is issued to the team
+    And the profit participation is calculated again
+
+  Scenario: A disputed figure goes first to Financial Advisory, then to Accounting on the rules
+    Given the team has been issued its profit participation
+    When the team disputes the figure
+    Then the dispute is taken up first in Product economics & profit participation
+    And a dispute about the rules goes on to Accounting & financial reporting
+    And the Business Support Team supplies no rule of its own
+
+  Scenario: No figure is given for a product with no profit
+    Given a product that is proposed, or that runs on a funding envelope and has no profit yet
+    When a profit participation is asked for the product
+    Then no profit participation figure is calculated or issued for it
 
   Scenario: A case no rule covers is returned, not decided
     Given a case arises for the team's product that no profit participation rule in force covers

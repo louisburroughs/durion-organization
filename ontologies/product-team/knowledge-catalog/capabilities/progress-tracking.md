@@ -15,6 +15,7 @@ sources:
   - pt:catalog/contract/project-management-to-product-engineering-planned-work
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # Progress tracking
@@ -68,7 +69,7 @@ Not settled; each is an open question:
 - From which work systems status may be gathered, and how status reaches Project management from Product engineering (open question 1).
 - What "coordinating it across members" covers beyond making progress visible (open question 2).
 - Whether the progress the members see names which member carries or delivered which work (open question 3).
-- What follows when the review afterwards finds recorded status wrong (open question 4).
+- Settled: status the review afterwards finds wrong is corrected on record and the members are told; a decision that used it is reopened only by the team's consensus (steward survey, Management 7, 7 December 2026).
 
 ## Rules it depends on
 
@@ -99,7 +100,7 @@ The progress of the planned work that names no member is not personal data (*Pro
 1. **Work systems and the way back from Product engineering.** The graph says "work systems"; none is named, and no source says what an AI agent may read there about a member's work. No context-map row carries status from Product engineering to Project management (the "planned work" row runs one way). Needs agreement from `pt-product-development`.
 2. **What "coordinating it across members" covers.** The graph description names it; no source says whether it is more than making progress visible (for example pointing out work that is held up). Tracking changes no plan or match in any case.
 3. **Do the members see who delivered what?** "Coordinating it across members" may need it; no rule says who may see a member's progress.
-4. **What follows when the review afterwards finds recorded status wrong**, including progress already used in a trade-off report.
+4. Settled; no longer open: **what follows when the review afterwards finds recorded status wrong.** It is corrected on record, the members are told, and a decision that used it, a trade-off included, is reopened only by consensus (steward survey, Management 7).
 5. **Who reviews afterwards.** The mode reason says "members review the picture"; the approver written in the tool design is the candidate owner, the Work coordinator.
 6. **Whether any law on monitoring employees' work applies** to gathering status from work systems: US federal and the states involved (not listed), then Canada by province. The RAG holds no source.
 7. **Where the progress is recorded, and for how long.**

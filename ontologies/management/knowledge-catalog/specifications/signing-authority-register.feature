@@ -6,14 +6,12 @@
 #          corporation's own records and the list of who may bind it ...?"),
 #          ontologies/management/domain-models/context-map.md (section 1, Governance to Capital planning,
 #          "Signing authority and the bank mandate"),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate capability: description and edges)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate capability: description and edges),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 8)
 # rules: mgmt:catalog/policy/signing-authority-kept-in-governance
-# The third scenario rests on the capability's candidate description ("keeps it current as people and roles
-# change"); when the removal takes effect is undecided and is not stated.
 # The fourth scenario is a proposed shape: it follows the credit facility management contract, where the fact
 # received from Governance is yes or no and the signer's name stays in Governance. No decision records it.
-# Not covered, because undecided: who is on the list and for which matters; whether a change needs a board
-# resolution or whose approval; whether authority is removed on the signal alone; a signature given without
+# Not covered, because undecided: who is on the list and for which matters; a signature given without
 # authority.
 # See Open questions in capabilities/signing-authority-register.md.
 Feature: Signing authority register
@@ -32,9 +30,16 @@ Feature: Signing authority register
 
   Scenario: The list is kept current when a person with signing authority leaves
     Given the list shows a person as able to sign for the company
-    When the person leaves the corporation
-    Then the list is brought up to date so that it no longer shows the person as able to sign
+    When the signal that the person leaves the corporation is received
+    Then the list no longer shows the person as able to sign, at once
+    And no approval is waited for before the authority is removed
     And the change is made known to Capital planning for the bank controls
+
+  Scenario: A change to the signatories or the bank mandate takes effect only on the board's approval
+    Given a person is to be added to the list of who may sign, or the bank mandate is to change
+    And the board has not approved the change
+    When the list is read
+    Then the list does not show the change
 
   Scenario: A check discloses only whether a person may sign
     Given Business Support's Contract counsel prepares a contract for signature

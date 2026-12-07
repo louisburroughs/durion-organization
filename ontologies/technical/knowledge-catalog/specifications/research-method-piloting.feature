@@ -8,8 +8,8 @@
 #          guidelines/product-ontology/04-practitioner-research.md (Safeguards, Proposed; last paragraph)
 # rules: tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention (points 1, 5, 6 and 7; Proposed safeguards);
 #        tech:catalog/contract/practitioner-research-safeguards (guarantee 2)
-# Not covered, because undecided: who holds a pilot's research records; what a pilot must show for the method
-# to be offered; how practitioners are found and what follows if too few take part or one withdraws; how the
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 7 and 8)
+# Not covered, because undecided: how a willing Product Team is asked and agrees; how practitioners are found and what follows if too few take part or one withdraws; how the
 # pilot result reaches Adoption documentation; whether a data protection impact check is required.
 # See Open questions in capabilities/research-method-piloting.md.
 Feature: Research method piloting
@@ -17,6 +17,8 @@ Feature: Research method piloting
   Scenario: A designed method is piloted with domain practitioners under the set safeguards
     Given an interview or observation method has been designed
     And the Practitioner research methodologist has set the practitioner research safeguards
+    And success criteria for the pilot were written before it started
+    And a willing Product Team runs the pilot inside its own practitioner research
     When the Practitioner research methodologist pilots the method with domain practitioners
     Then informed consent and authorization are obtained before anything is recorded
     And observations on how the method worked are recorded for the methodologist to judge
@@ -45,4 +47,29 @@ Feature: Research method piloting
     Given the Practitioner research methodologist has recorded a pilot result
     When the pilot ends
     Then the method has not yet been offered to Product Teams
-    And no Product Team's research has been approved, stopped or run by the pilot
+    And no Product Team's research has been approved or stopped by the pilot
+
+  Scenario: A pilot runs inside a willing Product Team's research, which holds the records
+    Given a willing Product Team runs a pilot inside its own practitioner research
+    When the pilot's sessions are recorded
+    Then the recordings, transcripts and consent are held by that Product Team under the retention rule
+    And Practitioner research methods keeps only de-identified findings about the method
+
+  Scenario: A pilot does not start without success criteria written first
+    Given a new interview or observation method is ready to pilot
+    And no success criteria have been written for the pilot
+    When the pilot is to start
+    Then no pilot starts
+    And the Practitioner research methodologist writes the criteria first
+
+  Scenario: A pilot is judged against criteria written before it starts
+    Given success criteria were written before a pilot started
+    When the Practitioner research methodologist judges how the method worked
+    Then the judgement is made against those criteria
+    And the judgement is recorded in Practitioner research methods as passed or not passed
+
+  Scenario: A method is not offered without a pilot that passed
+    Given a new interview or observation method has no recorded pilot result that passed
+    When the method is to be passed on for its offer to Product Teams
+    Then nothing is passed on
+    And the method is piloted, or revised and piloted again

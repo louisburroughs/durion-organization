@@ -14,14 +14,24 @@ Feature: Revenue and cost forecasting
   production, for the coming periods from prices, subscriptions and planned spend.
 
   # Journeys: pt:journey/revenue-and-cost-forecast, stage 3; bss:journey/budget-planning-advice, stage 2
+  # Decisions: Finance 6 and 7.
   Scenario: A forecast is prepared from revenue expectations and planned spend and approved
     Given the Pricing steward has supplied the revenue expectations from prices, plans and subscriptions
     And the planned spend has been supplied, with the forecast of production and infrastructure costs
+    And the agreed roadmap as it stands and the people the work needs have been supplied
     And a forecast of the product's revenue and costs for the coming periods has been drafted with the assumptions it rests on
     When the Team finance steward approves the draft and its assumptions
     Then the forecast is available in Team budget & P&L
     And the forecast states the assumptions it rests on
     And the forecast includes the cost of running the product in production
+    And the forecast stands without a consensus decision of the Product Team
+
+  # Decision: Finance 6.
+  Scenario: The approved forecast is the one input to the draft operating budget
+    Given the Team finance steward has approved a forecast
+    When the operating budget is drafted
+    Then the draft is made from the forecast
+    And no cost, roadmap or people input reaches the draft except through the forecast
 
   Scenario: A drafted forecast is not the forecast until the Team finance steward has approved it
     Given a forecast has been drafted

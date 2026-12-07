@@ -7,33 +7,35 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/disagreement-mediation
 graph_nodes: [bss:capability/disagreement-mediation]
-sources: [bss:catalog/capability/disagreement-mediation, bss:catalog/specification/disagreement-mediation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/invariant/consensus-not-voting, pt:catalog/contract/member-removal-from-team, bss:catalog/contract/team-coaching, bss:catalog/contract/service-request-intake, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md]
+sources: [bss:catalog/capability/disagreement-mediation, bss:catalog/specification/disagreement-mediation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/invariant/consensus-not-voting, pt:catalog/contract/member-removal-from-team, bss:catalog/contract/team-coaching, bss:catalog/contract/service-request-intake, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, pt:catalog/policy/team-keeps-its-own-tmlu-records, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 8)]
 ---
 
 # Conflict coaching: capability contract
 
-Promises people in a disagreement who ask for it coaching and advice, by a person, on ways through it; and promises every team that the Conflict coach is never a neutral go-between within a team, settles nothing, gives no approval of or opinion on a removal, and keeps what is said behind the confidentiality wall. It sits in Conflict coaching & advice (`bss:subdomain/mediation-conflict-resolution`; the capability's id keeps the earlier name). Written for `pt:journey/member-removal`, stage 1, where the team is a Product Team. The grouping of inputs and outputs is *Proposed*.
+Promises people in a disagreement who ask for it coaching and advice, by a person, on ways through it; and promises every team that the Conflict coach is never a neutral go-between within a team, settles nothing, gives no approval of or opinion on a removal, and keeps what is said behind the confidentiality wall. It sits in Conflict coaching & advice (`bss:subdomain/mediation-conflict-resolution`; the capability's id keeps the earlier name). Written for `pt:journey/member-removal`, stage 1, where the team is a Product Team; an unfulfilled TMLU commitment is one case of it (steward survey, Coaching & Advice 8). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for conflict coaching | That people in a disagreement want conflict coaching | The team's Consensus decisions & escalation (Product Team; context-map row "conflict coaching"), through `pt:capability/facilitation-and-mediation-requests`. Open: whether it is routed through Service catalog & service levels, and who must ask (open questions 1 and 2) | yes: it shows that named people are in a disagreement. What intake may record of it is open (open question 5) | always |
+| Request for conflict coaching | That people in a disagreement, or any one member alone, want conflict coaching (steward survey, Coaching & Advice 3) | The team's own request operation in its Consensus decisions & escalation (Product Team; context-map row "conflict coaching"), `pt:capability/facilitation-and-mediation-requests`, made by a person and reaching Business Support through Service request intake as a catalog service (steward survey, Coaching & Advice 4) | yes: it shows that named people are in a disagreement. What intake may record of it is open (open question 5) | always |
 | What the people say in conflict coaching | What each person says about the disagreement | The people coached; it stays in the engagement, in Conflict coaching & advice | yes | always |
 | That a removal has been raised | That the disagreement is one in which members have raised that a member should leave the team; never the reasons | The people coached. Open: whether the Conflict coach is told at all (open question 2) | yes | Open |
+| That a TMLU commitment is unfulfilled | That the disagreement is over a member's TMLU commitment; never the TMLU record (graph: "without the TMLU record") | The people coached, or TMLU facilitation where it supported the renegotiation (context map, section 1, "unfulfilled commitments") | yes | when the disagreement is over a TMLU commitment |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The conflict coaching | The coaching and the advice on ways through the disagreement | The people who asked | no |
-| That conflict coaching took place | A fact about the engagement, never anything said and never an outcome | The people coached; held in Conflict coaching & advice; on escalation it is one of the steps already taken (`bss:capability/escalation-process-history`; graph: "source of whether conflict coaching took place"). Open: when an engagement has ended (open question 4) | yes: it is about named people |
+| That conflict coaching took place | A fact about the engagement, never anything said and never an outcome | The people coached; held in Conflict coaching & advice; on escalation only, it is one of the steps already taken (`bss:capability/escalation-process-history`; graph: "source of whether conflict coaching took place"; steward survey, Coaching & Advice 2) | yes: it is about named people |
+| That the help has ended | That Business Support's help with the request has ended, so that the record of the request closes; never whether the people settled (steward survey, Coaching & Advice 2 and 4) | The team's Consensus decisions & escalation, through Service request intake | no |
 
-A resolution is **not** an output of this capability. It is the people's own. A removal is not an output either: it is the team's consensus decision (`pt:capability/member-removal-from-team`).
+A resolution is **not** an output of this capability. It is the people's own. A removal is not an output either: it is the team's consensus decision (`pt:capability/member-removal-from-team`). A settled or revised TMLU commitment is not an output: it is agreed by the member and the team and recorded in the team's own TMLU records.
 
 ## Preconditions
 
-1. People in a disagreement have asked for conflict coaching (scenario "People in a disagreement who ask are coached and reach their own resolution"; entry, "Starts when"). Open: whether every person in the disagreement must have asked (open question 2).
+1. People in a disagreement, or one member alone, have asked for conflict coaching (scenarios "People in a disagreement who ask are coached and reach their own resolution" and "One member who asks alone is coached"; steward survey, Coaching & Advice 3). Only those who asked are coached.
 2. The matter is a disagreement between people. A collective decision of a whole team is handled in Consensus facilitation & escalation support; a conduct or wage complaint belongs to Human Resources (entry, Exceptions; `bss:capability/mediation-suitability-screening`, a candidate with no contract yet).
 
 ## Guarantees
@@ -42,9 +44,13 @@ A resolution is **not** an output of this capability. It is the people's own. A 
 2. The Conflict coach is never a neutral go-between within a team: the coach carries nothing between the people, does not stand between them as a neutral party and brings them no settlement (scenario "The Conflict coach is never a neutral go-between"; domain map, Decisions from review).
 3. The Conflict coach settles nothing and decides nothing for the people or for the team: not who is right, and not whether a member leaves the team (scenarios "People in a disagreement who ask are coached and reach their own resolution" and "Conflict coaching gives no approval of a removal and no opinion on it").
 4. Conflict coaching gives no approval of a removal and no recommendation on one, and the Conflict coach takes no part in the team's consensus decision (scenario "Conflict coaching gives no approval of a removal and no opinion on it"; context map, design principle 2). It promises nothing about whether resolution must be attempted before a removal: that is not defined (open question 3).
-5. Nothing that was said is passed on outside the engagement, including to the rest of the team; on escalation the Management Team learns only that conflict coaching took place (scenario "What is said in conflict coaching stays behind the confidentiality wall").
+5. Nothing that was said, and not whether the people settled, is passed on outside the engagement, including to the rest of the team; on escalation only, the Management Team learns that conflict coaching took place; the people coached may tell their team themselves (scenarios "What is said in conflict coaching stays behind the confidentiality wall" and "Whether the people settled is told to nobody"; steward survey, Coaching & Advice 2).
 6. No AI agent takes part in the coaching, and nothing said passes through AI (graph mode, a candidate: "confidential coaching content should not pass through AI"). No scenario.
 7. Business Support arranges no outside mediator; a team that wants one buys it itself within its limits (domain map, Decisions from review). No scenario.
+8. A member who asks alone is coached; a person who has not asked is not coached (scenario "One member who asks alone is coached"; steward survey, Coaching & Advice 3).
+9. Business Support reports when its help ends, so that the record of the request closes, and reports no outcome (scenario "Business Support reports when its help ends"; steward survey, Coaching & Advice 4).
+10. For an unfulfilled TMLU commitment, Business Support holds no TMLU record, the Conflict coach says neither whether the commitment was fulfilled nor what it should now be, and any outcome is recorded by the team (scenarios "The people concerned with an unfulfilled TMLU commitment are coached and settle it themselves" and "Conflict coaching on a TMLU commitment is given without the TMLU record"; steward survey, Coaching & Advice 8).
+11. A commitment that stays unresolved is the team's to take to consensus facilitation and then to escalation; conflict coaching gives no approval and no recommendation (scenario "An unsettled TMLU commitment goes to consensus facilitation, then escalation"; steward survey, Coaching & Advice 1).
 
 ## Error behaviour
 
@@ -54,16 +60,19 @@ A resolution is **not** an output of this capability. It is the people's own. A 
 | The Conflict coach is asked to carry proposals between the people, to stand between them as a neutral party, or to bring a settlement | `bss.declined.conflict-coach-not-a-go-between` | Nothing is carried between the people; the coaching goes on if they want it | The people work it through themselves, with coaching; a team that wants an outside mediator buys one itself |
 | The Conflict coach is asked to settle the disagreement, or to say whether a member should leave the team | `bss.declined.resolution-stays-with-the-people` | Nothing is settled or recommended | The people resolve it themselves; a removal goes to the team's own consensus decision |
 | Business Support is asked to arrange an outside mediator | `bss.declined.outside-mediator-not-arranged` | No outside party is engaged by Business Support | The team buys the service itself within its limits |
-| Somebody outside the engagement asks what was said | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said is passed on | On escalation, asks for the steps already taken (`bss:capability/escalation-process-history`) |
-| Only some of the people in the disagreement have asked, or a team asks about a member who has not asked | `bss.undecided.conflict-coaching-without-every-person` | Open: no source says those who asked are refused; none says they are coached | Raises the open question (open question 2) |
+| Somebody outside the engagement asks what was said, or whether the people settled | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said, and no outcome, is passed on | On escalation, asks for the steps already taken (`bss:capability/escalation-process-history`) |
+| A team asks for conflict coaching of a member who has not asked | `bss.not-ready.conflict-coaching-not-requested` (exists) | The member who has not asked is not coached; those who asked are (steward survey, Coaching & Advice 3) | The member may ask alone |
+| The Conflict coach is asked to keep or supply a TMLU, or to say whether a commitment was fulfilled or what it should now be | `bss.not-permitted.tmlu-record-not-held-in-business-support` (exists) | No TMLU record is held and nothing is said about the commitment | The member and the team agree it and record it themselves |
 | It matters whether resolution must be attempted before a removal | `pt.undecided.resolution-before-removal` (exists) | Open | Raises the open question (open question 3) |
-| It must be known whether an engagement has ended, or what may be kept of it | `bss.undecided.conflict-coaching-engagement-end` | Nothing said, and no outcome, is recorded | Raises the open question (open question 4) |
+| It must be known what may be kept of an engagement beyond that it took place and that help has ended | `bss.undecided.conflict-coaching-engagement-end` | Nothing said, and no outcome, is recorded | Raises the open question (open question 4) |
 | The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question (open question 5) |
 | The people withdraw or change their request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
 
 ## Rules enforced
 
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 5; error `bss.not-permitted.coaching-content-behind-confidentiality-wall`.
+- [TMLU facilitation holds no TMLU record](../policies/tmlu-facilitation-holds-no-tmlu-record.md) and [The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md): guarantee 10; error `bss.not-permitted.tmlu-record-not-held-in-business-support`. The graph's `governed_by` edges for them are on the capability being folded in (`bss:capability/tmlu-commitment-mediation`) and move here with the fold; until then they are cited by link only.
+- Steward survey, Coaching & Advice 1, 3, 4 and 8: guarantees 8, 9 and 11.
 - Business Support domain map, Decisions from review, "Does Business Support act as a neutral go-between (a mediator) inside a team?", "What happens to the Mediation & conflict resolution subdomain?" and "Does Business Support arrange outside professional mediators?": guarantees 2 and 7; errors `bss.declined.conflict-coach-not-a-go-between` and `bss.declined.outside-mediator-not-arranged`. Not catalog entries of their own (open question 7).
 - `pt:catalog/invariant/consensus-not-voting`: guarantees 3 and 4, for the removal decision; error `bss.declined.resolution-stays-with-the-people` (the name is *Proposed* shape).
 - Context-map design principle 2, "Enable, don't gate": guarantee 4. Not a catalog entry of its own.
@@ -91,10 +100,10 @@ No edge to `pt:capability/consensus-decision-making`, `pt:capability/conflict-of
 
 ## Open questions
 
-1. How a request reaches Conflict coaching & advice: the service-catalog row names Team & individual coaching as the destination of "coaching and conflict coaching services" (entry, open question 1).
-2. Who must ask and who is coached, and whether the Conflict coach is told that a removal has been raised (entry, open question 2).
+1. Closed (steward survey, Coaching & Advice 4): through Service request intake. The service-catalog row still names Team & individual coaching as the destination of "coaching and conflict coaching services" (entry, open question 1).
+2. Partly closed (steward survey, Coaching & Advice 3): any member may ask alone. Whether the Conflict coach is told that a removal has been raised is open (entry, open question 2).
 3. Whether resolution must be attempted before a removal (entry, open question 3).
-4. When an engagement ends, who says so and what is kept of it (entry, open question 4).
+4. Partly closed (steward survey, Coaching & Advice 2 and 4): Business Support reports when help ends and no outcome is told; what else is kept is open (entry, open question 4).
 5. What intake, service usage and usage reports may record of a request for a confidential service; a request for conflict coaching by itself shows that named people are in a disagreement (existing undecided codes of Service Management).
 6. What law bears on the confidentiality of what is said and on a complaint raised in conflict coaching (entry, open question 5). None is stated.
 7. Whether the go-between decision should be a policy entry (entry, open question 7), and whether it holds between teams (entry, open question 8).

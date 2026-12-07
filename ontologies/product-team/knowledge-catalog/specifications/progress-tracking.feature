@@ -10,7 +10,9 @@
 # rules: pt:catalog/invariant/consensus-not-voting; pt:catalog/policy/team-keeps-its-own-tmlu-records
 # Not specified because undecided: from which work systems status is gathered and how it comes back from
 # Product engineering; what "coordinating it across members" covers; whether the progress members see names
-# who delivered what; what follows when the review afterwards finds status wrong.
+# who delivered what.
+# Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management 7): status
+# found wrong is corrected on record, members are told, and a decision is reopened only by consensus.
 # See Open questions in capabilities/progress-tracking.md.
 Feature: Progress tracking
   Tracking the progress of the team's planned work and coordinating it across members.
@@ -47,3 +49,12 @@ Feature: Progress tracking
     When the progress is recorded
     Then the planned work, the commitment matches, the allocation of responsibilities and every member's TMLU are unchanged
     And the progress holds nothing of the content of a TMLU
+
+  # Steward survey, Management 7 (7 December 2026).
+  Scenario: Status found wrong at the review is corrected on record
+    Given the review afterwards finds that recorded status was wrong
+    And a trade-off decision of the team used that status
+    When the status is corrected
+    Then the correction is recorded with the earlier status shown as corrected
+    And the team's members are told of the correction
+    And the trade-off decision stands until the team reaches consensus to reopen it

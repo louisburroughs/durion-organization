@@ -12,6 +12,8 @@ sources:
   - mgmt:catalog/contract/people-strategy
   - mgmt:catalog/capability/collective-separation-measures
   - mgmt:catalog/invariant/only-management-ends-employment
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
 ---
 
 # Well-being programmes
@@ -40,14 +42,14 @@ Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: pro
 
 ## Starts when
 
-- In `mgmt:journey/collective-separation`: a collective separation has people affected and the journey reaches "Outplacement and well-being support" (stage 7). Whether support may start earlier, for example when the people affected are told (stage 4), is open.
+- In `mgmt:journey/collective-separation`: well-being event support starts at the announcement (stage 4, communication to the people affected and the company), not at stage 7 (steward survey Human Resources 4). The journey still places it at stage 7.
 - In `mgmt:journey/well-being-programme-cycle`: the people strategy, engagement signals or people-risk trends call for a programme.
 - In the other journeys: a long absence (`mgmt:journey/long-absence`), an employee's death (`mgmt:journey/death-in-service`), or a decision on retention actions (`mgmt:journey/engagement-and-retention-review`).
 
 ## Ends when
 
 - For a programme: the programme is running and its take-up and effect are known in aggregate (outcome of `mgmt:journey/well-being-programme-cycle`).
-- For support in a collective separation: well-being support is available to the people affected. Nothing records when that support ends; see Open questions.
+- For support in a collective separation: well-being support is available to the people who leave and to the colleagues who stay. Nothing records when that support ends; see Open questions.
 
 ## Exceptions
 
@@ -56,11 +58,13 @@ Settled by recorded statements:
 - Well-being support ends nobody's employment and decides nothing about who is affected: the decision to terminate employment is reserved to the Management Team and sits in Employment & separation ([Only the Management Team ends employment](../invariants/only-management-ends-employment.md)); who is affected is recorded in [Collective separation measures](collective-separation-measures.md).
 - A people strategy that the Management Team has not agreed is not carried into a programme (people strategy contract, guarantee 3).
 - An individual's take-up of a programme or of support is personal data and stays inside Human Resources ("Personal data stays inside this domain", Management domain map); what is known about take-up and effect is known in aggregate (journey outcome).
+- Well-being event support in a separation starts at the announcement and covers those who leave and those who stay (steward survey Human Resources 4).
+- Well-being support is delivered by outside providers. Organizational well-being chooses the providers; Procurement sources them, contracts them and holds the contract; providers are engaged in advance, not when an event happens (steward survey Human Resources 18).
 
 Not settled; each is an open question:
 
-- Support is asked for people whose employment has ended, or for the family of an employee who has died: none of them is an employee.
-- An outside provider is to deliver part of a programme or of the support: how it is engaged, and what may be given to it.
+- Support is asked for the family of an employee who has died, who are not employees.
+- What may be given to an outside provider about the people it supports.
 - The group is so small that an aggregate would show one person's take-up.
 
 ## Rules it depends on
@@ -95,10 +99,10 @@ This entry was written for the first journey; the others are listed from the gra
 
 1. What a well-being programme is and holds: no source says. No programme is recorded.
 2. Whether well-being support in an event is part of a programme, or can be given when no programme is running.
-3. Who may receive support in a collective separation: the journey's stage 7 follows the terminations (stage 5) and the final pay (stage 6), so the people affected may no longer be employees when it is reached. Whether support covers people whose employment has ended, for how long, and whether it covers the colleagues who stay, is not recorded. The same question arises for the family in `mgmt:journey/death-in-service`.
-4. When support starts in a collective separation: at stage 7 as the candidate journey orders it, or from the communication to the people affected (stage 4).
+3. Partly closed (steward survey Human Resources 4): support covers leavers and those who stay. For how long it lasts after employment ends is not recorded, nor whether it covers the family in `mgmt:journey/death-in-service`.
+4. **Closed** (steward survey Human Resources 4): support starts at the announcement. The journey's stage order is listed for the graph in the knock-on notes.
 5. Which facts about the people affected pass from Employment & separation to Organizational well-being. Both sit in Human Resources and may share a model; nothing says which facts are needed.
-6. Whether the Corporate purchasing of stage 7 serves the well-being support, the outplacement or both. No context-map row links Organizational well-being and Procurement (the same gap is recorded for benefits programme design), and none names the budget that carries the cost of a programme.
+6. Procurement contracts both the well-being and the outplacement providers that Organizational well-being chooses, in advance (steward survey Human Resources 18). No context-map row yet links Organizational well-being and Procurement (listed in the knock-on notes), and none names the budget that carries the cost of a programme.
 7. What may be given to a benefits or wellness provider about the people it supports. Runs into "Personal data stays inside this domain" and the Management domain map's parked point on its reach.
 8. The level of aggregation that keeps a person unidentifiable in a small company is not decided (the same gap as in `mgmt:journey/people-risk-reporting`, stage 1).
 9. Whether a programme needs any agreement beyond the accountable role's, for example the Management Team's consensus decision or an approval of its cost.

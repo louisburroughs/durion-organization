@@ -38,28 +38,22 @@ operations:
         personal_data: true
         required: always
         note: "Held in the team's own records, in Membership & hiring (proposed)."
-      - fact: "That resolution was attempted"
-        from: "pt:subdomain/responsibilities-tmlus"
-        personal_data: true
-        required: open
-        note: "Whether resolution must be attempted before a removal is not defined (contract open question 2)."
     outputs:
-      - fact: "That a removal is before the team for its consensus decision"
-        to: "pt:subdomain/consensus-decisions-escalation"
+      - fact: "That a removal of the member has been raised and recorded, as the occasion for a TMLU review"
+        to: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 4]
+    guarantees: [1, 4, 6]
     errors:
       - "pt.not-found.removal-person-not-a-team-member"
-      - "pt.undecided.resolution-before-removal"
     permission: "pt:permission/member-removal-from-team/record-removal-raised"
     callers:
       roles:
         - "pt:role/membership-coordinator"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 2: whether an attempt at resolution is a condition of raising a removal."
+    open: false
+    open_note: "Settled by the steward survey, Management 10 and 12 (7 December 2026): the removal is raised and recorded first, then reviewed; resolution is a condition of deciding it, not of raising it, and is checked by record-member-removed."
 
   - id: "pt:operation/member-removal-from-team/record-member-removed"
     purpose: "Record that the team has decided by consensus that the member leaves the team, so the person is no longer a member."
@@ -76,6 +70,11 @@ operations:
         personal_data: true
         required: always
         note: "From Consensus decision-making. Whether the member concerned takes part is open (contract open question 3)."
+      - fact: "That a TMLU review or a direct renegotiation was held after the removal was raised, or that the review was skipped with a recorded reason because the member has no TMLU"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "A condition before the removal is decided (steward survey, Management 10 and 12). Business Support's coaching is never a condition."
     outputs:
       - fact: "That the person is no longer a member of the team, and from when"
         to: "pt:subdomain/membership-hiring"
@@ -83,11 +82,12 @@ operations:
       - fact: "That the person is no longer a member of the team, for reallocation of the responsibilities the person held"
         to: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "pt.not-found.removal-person-not-a-team-member"
       - "pt.not-ready.removal-not-decided-by-consensus"
+      - "pt.not-ready.tmlu-review-not-held"
       - "pt.not-permitted.removal-does-not-end-employment"
       - "pt.not-permitted.team-removal-not-a-resignation"
       - "pt.undecided.personal-stake-in-decision"

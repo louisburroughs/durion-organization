@@ -25,19 +25,19 @@ operations:
       carries have changed. Nothing is published until a person approves it.
     when_not_to_use: >-
       It adapts no template for a team's product and produces no campaign or marketing
-      material. It does not retire a template or state a corporate brand rule: no rule
-      covers these, so stop and raise the open question.
+      material. It states the corporate brand's usage rules only as advice. Retiring a
+      template is a mark at the library's review, not a release.
     inputs:
       - fact: "Method need"
         from: "open"
         personal_data: false
         required: conditional
-        note: "From a Product Team's Marketing or the Management Team's Brand & corporate communications; no context-map row carries it from Service request intake to this subdomain (contract open question 7)."
+        note: "From a Product Team's Marketing or the Management Team's Brand & corporate communications; no context-map row carries it from Service request intake to this subdomain (contract open question 4)."
       - fact: "Marketing constraints to build in"
         from: "bss:subdomain/marketing-methods-training"
         personal_data: false
-        required: open
-        note: "From Marketing compliance guidance; whether it is a condition of publication is open (contract open question 6)."
+        required: always
+        note: "From Marketing compliance guidance, with the result of the check; a new or changed template is published only after the check passes (Marketing & Analytics Enablement 1)."
       - fact: "Feedback on adapting the templates"
         from: "bss:role/marketing-analytics-trainer"
         personal_data: false
@@ -53,12 +53,10 @@ operations:
         to: "bss:role/marketing-methods-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 6, 7]
     errors:
       - "bss.declined.marketing-and-analysis-stay-with-team"
-      - "bss.undecided.method-revision-or-retirement"
-      - "bss.undecided.method-check-before-publication"
-      - "bss.undecided.corporate-brand-in-marketing-methods"
+      - "bss.not-ready.marketing-constraints-not-approved"
     permission: "bss:permission/marketing-template-provision/propose-template-release"
     callers:
       roles:
@@ -70,15 +68,17 @@ operations:
       approver_role: "bss:role/marketing-methods-steward"
       moment: before_effect
       what_is_approved: "The new or revised marketing template, before any team can pick it up."
-    open: true
-    open_note: "Whether the advertising, consent and privacy stage is a condition of publication (contract open question 6), retirement (open question 2) and the corporate brand's usage rules (open question 5) are open."
+    open: false
+    open_note: "Settled: the check before publication, a superseded constraint and the corporate brand's rules (Marketing & Analytics Enablement 1, 3 and 9)."
 
   - id: "bss:operation/marketing-template-provision/approve-template-release"
     purpose: "Approve a proposed marketing template so that it is published for teams to adapt."
     kind: command
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed template and
-      judges it sound. Declining leaves what was last published as it is.
+      judges it sound, and the template's advertising, consent and privacy check has passed.
+      Approving publishes the template from this capability. Declining leaves what was last
+      published as it is.
     when_not_to_use: >-
       An AI agent never calls it. It approves a template only, never a team's adaptation,
       campaign or material, and it is not an approval a team needs before using a template.
@@ -92,12 +92,14 @@ operations:
       - fact: "Published marketing template"
         to: "pt:subdomain/marketing"
         personal_data: false
+      - fact: "Published marketing template"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
     preconditions: [2]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 6]
     errors:
       - "bss.declined.marketing-template-draft-not-accepted"
-      - "bss.undecided.method-check-before-publication"
-      - "bss.undecided.marketing-template-publication-route"
+      - "bss.not-ready.marketing-constraints-not-approved"
       - "bss.undecided.template-update-notice-to-teams"
     permission: "bss:permission/marketing-template-provision/approve-template-release"
     callers:
@@ -111,7 +113,7 @@ operations:
       moment: before_effect
       what_is_approved: "The new or revised marketing template, before any team can pick it up."
     open: true
-    open_note: "Whether a template is published through the Marketing method library or here, and whether templates cross on the rows 'marketing methods, training' (contract open questions 1 and 4); how teams using an updated template are told (open question 3)."
+    open_note: "How teams using a flagged or updated template are told is open (contract open question 2). Publication here and on the rows 'marketing methods, training' is decided (Marketing & Analytics Enablement 5)."
 
   - id: "bss:operation/marketing-template-provision/read-published-template"
     purpose: "Pick up a published marketing template to adapt for the team's own product."
@@ -132,8 +134,11 @@ operations:
       - fact: "Published marketing template"
         to: "pt:subdomain/marketing"
         personal_data: false
+      - fact: "Published marketing template"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 5, 6]
     errors:
       - "bss.not-found.no-marketing-template-published"
       - "bss.not-ready.marketing-template-not-approved"
@@ -141,14 +146,15 @@ operations:
     callers:
       roles:
         - "pt:role/product-marketer"
+        - "mgmt:role/brand-communications-steward"
         - "bss:role/marketing-methods-steward"
         - "bss:role/marketing-analytics-trainer"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Whether the Management Team's Brand & corporate communications receives templates is open (contract open question 4), so its role is not a caller."
+    open: false
+    open_note: "Settled: templates reach the Management Team's Brand & corporate communications too (Marketing & Analytics Enablement 5). A retired template is shown marked retired during its notice period (Marketing & Analytics Enablement 4)."
 
 open_questions:
-  - "No operation retires a template: no capability covers versioning, deprecation notice or retirement (contract open question 2)."
-  - "No operation tells teams using a template that it changed: how they are reached is not set out (contract open question 3)."
-  - "No event is written: whether templates cross on the row 'marketing methods, training' to a Product Team's Marketing is open (contract open question 4)."
+  - "No operation marks a template at the library's review (Marketing & Analytics Enablement 4 and 5): an operation to propose and approve the review marks is needed, as the Marketing method library has."
+  - "No operation tells teams using a template that it changed or carries a superseded constraint: the route is not set out (contract open question 2)."
+  - "No event is written: the rows 'marketing methods, training' carry templates (Marketing & Analytics Enablement 5), but the event needs the cross-domain contracts to list templates first."

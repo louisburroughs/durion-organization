@@ -19,6 +19,10 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Team work planning: capability contract
@@ -34,6 +38,9 @@ Promises the Technical Team's members that the team's work plan covers the team'
 | The method and tooling work for the change | The work the team needs to do to supply the method and the tooling | Technology portability & migration methods; CI/CD practices & pipeline tooling (graph relations; Technical domain map, Decisions from review) | no | when a mandatory change starts it |
 | Notice that a member is leaving the membership, with the reallocated responsibilities | That the plan can no longer count on a member, and which member has taken which responsibility | Membership & hiring (Membership coordinator); Responsibilities & TMLUs (`tech:catalog/contract/responsibility-allocation`, output "The allocated commitments, for planning") | yes; the team's own records, in Membership & hiring and Responsibilities & TMLUs | when a membership change starts it |
 | The team's current work plan | The work already planned | Project management | Open: whether the plan names members (open question 5) | when replanning |
+| Priorities agreed in a clash | Priorities the affected members agreed when two domains' work clashed | Project management (`tech:capability/work-coordination`); fed in directly, with no further consensus (Team Management 1) | no | when a clash was settled |
+| Unmatched work | Planned work that no member's commitment covers | Project management (`tech:capability/commitment-matching`, guarantee 4; Team Management 5) | no | when matching leaves work unmatched |
+| The team's consensus on the cycle's plan | That the whole team has agreed the cycle's plan | Consensus decisions & escalation (`tech:capability/consensus-decision-making`; Team Management 1) | no | for the cycle's plan |
 
 ## Outputs
 
@@ -43,22 +50,29 @@ Promises the Technical Team's members that the team's work plan covers the team'
 | The team's work plan | The team's own work across experiments, methods and tooling, chosen and ordered | Project management; the team's members | Open (open question 5) |
 | The planned work, for matching | The work to set against members' commitments | Project management (`tech:capability/commitment-matching`) | no |
 | The workload view from the planned work | What the planned work asks of the team | Membership & hiring (Membership coordinator; graph, the Work coordinator's contribution to Staffing needs planning, "Workload view from the team's planned work") | Open (open question 5) |
+| A gap that replanning does not close | Work the plan counts on that cannot be met in time even after replanning | Project management (`tech:capability/team-risk-reporting`; Team Management 14) | no |
+| Notice that method or tooling for a mandatory change cannot be ready in time | That the team's method or tooling work for a declared mandatory change cannot be ready by the fixed date | Shared services management, Management Team, at once; it decides what gives way (Team Management 14). The context-map row is decided and not yet added | no |
+| Unmatched work still uncovered after replanning | Work no commitment covers that replanning did not cover | The team; then Membership & hiring (`tech:capability/staffing-needs-planning`) (Team Management 5) | no |
 
 ## Preconditions
 
 1. There is something to plan from: priorities gathered from the team's domains, or a change in what the current plan counts on ("The team's own work is planned from its priorities"; "The work is replanned when a member leaves the team's membership").
 2. To plan work for a mandatory cross-team change: Shared services management has declared the change mandatory and stated its fixed date ("Method and tooling work for a mandatory cross-team change is planned in time for its fixed date"; graph relation).
-3. To change the team's work plan: a person holding the Work coordinator role takes the plan or the draft up ("What an AI agent drafts is not the team's work plan"). Whether the team's consensus is also needed is Open (open question 1).
+3. To change the team's work plan: a person holding the Work coordinator role takes the plan or the draft up ("What an AI agent drafts is not the team's work plan"). The cycle's plan also needs the whole team's consensus (Team Management 1; "The cycle's plan needs the team's consensus").
+4. To replan after a member leaves or responsibilities change: the responsibilities have been reallocated (Responsibility allocation; "replanning requires reallocation", Team Management 6).
 
 ## Guarantees
 
 1. The team's work plan covers the team's own work across its experiments, methods and tooling ("The team's own work is planned from its priorities").
 2. The planned work is available for matching to members' commitments (same scenario; Technical domain map, Project management).
 3. When a member is leaving the team's membership and the member's responsibilities have been reallocated, the replanned work no longer counts on that member, and the workload view from the planned work is available to the Membership coordinator for staffing needs planning ("The work is replanned when a member leaves the team's membership").
-4. The method work and the tooling work the team supplies for a declared mandatory change are in the plan, planned to be ready in time for the fixed date ("Method and tooling work for a mandatory cross-team change is planned in time for its fixed date"). What follows when that is not possible is Open (open question 2).
+4. The method work and the tooling work the team supplies for a declared mandatory change are in the plan, planned to be ready in time for the fixed date ("Method and tooling work for a mandatory cross-team change is planned in time for its fixed date"). When that is not possible, guarantee 8 applies.
 5. No work to run a mandatory cross-team change in a team, or to track it, is planned in the Technical Team ("The team plans no work to run or track a mandatory cross-team change"; Technical domain map, Decisions from review).
 6. What an AI agent drafts or checks does not change the team's work plan until a person holding the Work coordinator role takes it up ("What an AI agent drafts is not the team's work plan").
 7. It never matches work to a commitment, allocates a responsibility or changes a TMLU (capability entry, Exceptions; no scenario, see open question 7).
+8. When something the plan counts on cannot be met in time, the team replans; a gap that remains is reported to Team risk reporting. When it is the team's method or tooling for a mandatory change, Shared services management is told at once and decides what gives way; the team does not decide it ("Something the plan counts on cannot be met in time"; "Method or tooling for a mandatory change cannot be ready in time"; Team Management 14).
+9. Unmatched work returned from Commitment matching is replanned; what replanning does not cover goes to the team, then to Staffing needs planning ("Unmatched work is replanned, then goes to the team and to Staffing needs planning"; Team Management 5).
+10. Priorities the affected members agreed in a clash between domains are taken into the plan directly, without a further consensus decision (Team Management 1; no scenario).
 
 ## Error behaviour
 
@@ -71,8 +85,10 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | Work for a mandatory cross-team change is to be planned and Shared services management has not declared the change mandatory or stated its date | `tech.not-ready.mandatory-change-not-declared` | No work is planned as work for a mandatory change | Wait for the declaration and the date from Shared services management |
 | Work to run a mandatory cross-team change in a team, or to track it, is put forward for the plan | `tech.declined.running-or-tracking-a-mandatory-change` | That work is not planned (guarantee 5) | The change is tracked in Shared services management; each team makes its own change |
 | A draft is to stand as the team's work plan and no person holding the Work coordinator role has taken it up | `tech.not-ready.work-plan-draft-not-taken-up` | The work plan is unchanged (guarantee 6) | Put the draft to the Work coordinator |
-| A plan, or a change to it, is to stand and no rule says whether the team's consensus is needed first | `tech.undecided.work-plan-agreement-not-defined` | Open | Stop and raise the open question (open question 1) |
-| The method or tooling work for a mandatory change cannot be planned to be ready in time for its fixed date | `tech.undecided.fixed-date-cannot-be-met` | Open; the work is not shown as ready in time | Stop and raise the open question (open question 2) |
+| The cycle's plan is to stand and the team has not agreed it by consensus | No code is defined (see the notes of the survey knock-on) | The plan is unchanged | Put the plan to the team's consensus (Consensus decision-making) |
+| A replanning within the cycle is to stand and no rule says whether the team's consensus is needed first | `tech.undecided.work-plan-agreement-not-defined` | Open | Stop and raise the open question (open question 1) |
+| Replanning after a member leaves is asked for and the member's responsibilities have not been reallocated | No code is defined (see the notes of the survey knock-on) | The plan is unchanged | Reallocate the responsibilities first (Responsibility allocation) |
+| The method or tooling work for a mandatory change cannot be planned to be ready in time for its fixed date | `tech.undecided.fixed-date-cannot-be-met` | The work is not shown as ready in time; Shared services management is told at once and decides what gives way (guarantee 8) | Tell Shared services management; replan as it decides |
 
 ## Rules enforced
 
@@ -80,7 +96,7 @@ No policy or invariant in the Technical Team's catalog governs this capability.
 
 - The team plans its own work (Technical domain map, Project management); no catalog rule entry. Shows as the capability as a whole and guarantee 1.
 - The Technical Team does not run a mandatory cross-team change; it supplies the method and tooling (Technical domain map, Decisions from review); no catalog rule entry. Shows as precondition 2, guarantees 4 and 5 and the error `tech.declined.running-or-tracking-a-mandatory-change`.
-- `mgmt:catalog/capability/common-consensus-decision-making` (the slot's files govern consensus): not shown in a guarantee, because whether a plan needs the team's consensus is Open (open question 1).
+- `mgmt:catalog/capability/common-consensus-decision-making` (the slot's files govern consensus): shows as precondition 3, for the cycle's plan (Team Management 1).
 
 Guarantee 6 rests on the graph's mode and mode reason, which are candidates.
 
@@ -90,7 +106,7 @@ Edges to capabilities of `tech:journey/membership-adjustment-after-transfer` onl
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `tech:capability/responsibility-allocation` | precedes | `tech:capability/team-work-planning` | Stage 3 ("Reallocation of the member's responsibilities") comes before stage 5; the allocation's guarantee 2 makes the allocated commitments available to the Work coordinator for planning. Order only: planning is used in many journeys that do not use the allocation |
+| `tech:capability/team-work-planning` | requires | `tech:capability/responsibility-allocation` | Replanning requires reallocation (Team Management 6; precondition 4). Replaces the `precedes` edge from stage order; the graph change is for pass 2. It binds replanning after a membership change only: planning is used in many journeys that do not use the allocation |
 | `tech:capability/team-work-planning` | parallel_with | `tech:capability/staffing-needs-planning` | Both are in stage 5; the Work coordinator contributes the "Workload view from the team's planned work" to Staffing needs planning (graph). No fixed order between them: `tech:journey/staffing-plan-review` puts Staffing needs planning (stage 1) before this capability (stage 2) |
 
 Not reported: an edge from `tech:capability/tmlu-record-keeping` (stage 4) or `tech:capability/responsibility-cover-planning` (stage 3): no source relates either to the planning beyond the order of the stages. No edge from `tech:capability/membership-change-handling` (stage 2): its notice goes to the TMLU steward, not to planning.
@@ -105,9 +121,9 @@ Not reported: an edge from `tech:capability/tmlu-record-keeping` (stage 4) or `t
 
 ## Open questions
 
-1. How a plan, or a change to it, becomes the team's plan: whether every plan or replanning needs the team's consensus (entry, open question 1). Precondition 3 covers only the Work coordinator's part.
-2. What follows when the method or tooling work cannot be ready in time for the fixed date (entry, open question 3).
-3. Where mentor capacity is replanned in stage 5 of the membership-adjustment journey (entry, open question 4).
+1. Whether a replanning within the cycle needs the team's consensus. The cycle's plan does (Team Management 1); the decision lists only the cycle's plan, the staffing plan, the budget, the profit-share allocation and disputes for whole-team consensus, and does not name replanning.
+2. *Closed (Team Management 14, 7 December 2026):* replan; report a remaining gap to Team risk reporting; for a mandatory change tell Shared services management at once, which decides what gives way.
+3. *Closed (Team Management 6):* stage 5 of the membership-adjustment journey adds Mentor capacity monitoring (graph change for pass 2).
 4. No context-map row carries the priorities, the declaration of a mandatory change and its date, or the method and tooling work into Project management (entry, open question 5).
 5. Whether the plan and the workload view name members, and what an AI agent may read to draft a plan.
 6. Where the plan is recorded, and for how long; what a planning period is.

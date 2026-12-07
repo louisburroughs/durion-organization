@@ -12,6 +12,8 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
 ---
 
 # Pricing advice
@@ -29,7 +31,7 @@ The graph relates the capability to two other places:
 - **Pricing & subscriptions** (Product Team, Go-to-Market), where prices are decided, using the advice. The Product Team domain map gives that subdomain "Setting prices and plans within the Management Team's pricing limits."
 - **Service catalog & service levels** (Business Support, Service Management), where the pricing limits are published.
 
-The advice goes to the team over the context-map row "pricing, expense, budget and funding advice" (Business Support and Product Team context maps); on the Product Team side that row ends in Team budget & P&L, not in Pricing & subscriptions (Open questions, 5). The product results the advice rests on come from Product economics & profit participation, inside the same domain (row "product results": "Advice is grounded in real product results").
+The advice goes to the team over the context-map row "pricing, expense, budget and funding advice" (Business Support and Product Team context maps); on the Product Team side that row ends in Team budget & P&L, not in Pricing & subscriptions (Open questions, 5). For an existing product the advice rests on the cost driver analysis, which rests on the product-level P&L view for a closed period, both from Product economics & profit participation inside the same domain (row "product results": "Advice is grounded in real product results"). It was decided on 7 December 2026 (steward survey, Financial Advisory 1) that pricing advice requires the cost driver analysis.
 
 ## Roles
 
@@ -54,8 +56,7 @@ The askers hold pricing options and their effect, as advice within the published
 ## Exceptions
 
 - **The pricing limits have no values.** The Management Team sets the limits and Business Support publishes them in the service catalog (domain map, Decisions from review); their values are not yet defined (Management glossary, "Delegated limits"). What "within the limits" means until then is not settled (Open questions, 1).
-- **There are no product results yet.** For a proposed product there is no product-level P&L view to ground the advice in. Not settled; the Budget planning advice entry raises the same point (its open question 5).
-- **The product is only proposed.** The team pricing limit belongs to an existing product and team; whether it applies to a proposed product's pricing assumptions is not recorded (Product business model outline entry, open question 6).
+- **The product is only proposed, or has no profit yet.** It was decided on 7 December 2026 (Financial Advisory 10) that pricing advice is still given, grounded in cost estimates and comparable products instead of product results, and checked against the team pricing limit as it would apply to the product. No profit participation figure is given for the product until it has profit.
 - **The preferred price falls outside the limit.** Where that goes is not described in the domain maps (gap on stage 5 of `bss:journey/pricing-advice`). Not settled.
 - **Those who asked decide against the advice.** The decision stands; see the rules below.
 - **A service credit or refund.** Credits and refunds fall under the team pricing limit (domain map, Decisions from review), but advice on their financial effect travels on its own context-map row to Customer success & accounts and is not covered by this entry.
@@ -88,8 +89,8 @@ Only the first was examined for this draft.
 ## Open questions
 
 1. **The team pricing limit has no value** (Product Team domain map, open question 1; `bss:journey/pricing-advice`, stage 2 gap). Until it has, no option can be shown to be within it. Needs agreement from `mgmt-strategy-governance` (sets it) and `bss-service-management` (publishes it).
-2. **Does the pricing limit apply to a proposed product?** The limit is a team's; a proposal has no product and may have no team of its own. Not recorded.
-3. **What the advice is grounded in when there are no product results.** The graph has the Product economics analyst supply "product margin and cost figures"; for a proposed product none exist. Funding for products that are not yet profitable is still to define (Product Team domain map, open question 4).
+2. *Decided 7 December 2026 (Financial Advisory 10):* for a proposed product the advice is checked against the team pricing limit as it would apply.
+3. *Decided 7 December 2026 (Financial Advisory 10):* without product results the advice is grounded in cost estimates and comparable products. Where the cost estimates come from (the business model outline, the Product economics analyst, or both) is not stated by the decision.
 4. **What happens when the preferred price falls outside the limit** (gap on stage 5 of `bss:journey/pricing-advice`).
 5. **Where the advice arrives.** The context-map row ends in Team budget & P&L; the graph has the price decided in Pricing & subscriptions; in this journey the asker is the Venture proposer, whose work sits in New product & ontology proposals. No row reaches either of the last two (the Product business model outline entry reports the same, its open question 3). Needs agreement from `pt-go-to-market`, `pt-finance` and `pt-product-evolution`.
 6. **Whether the business model outline is what states the pricing question in this journey.** The stage name ("Costing of the proposed business model") suggests it; no source says it is handed over.

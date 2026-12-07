@@ -54,8 +54,8 @@ operations:
       - fact: "Technical facts about the customer's systems"
         from: "external party: customers"
         personal_data: false
-        required: open
-        note: "No context-map row carries it to Product engineering (contract open question 1)."
+        required: conditional
+        note: "Through an anti-corruption layer on Product engineering's own external-party row (Product Development 10); contact with the customer's people is arranged by Customer onboarding & education. The row is not yet in the context map."
       - fact: "The data handling rules for customer data an integration carries"
         from: "open"
         personal_data: false
@@ -69,16 +69,16 @@ operations:
         to: "pt:subdomain/customer-onboarding-education"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 4, 5]
+    guarantees: [2, 3, 4, 5, 7]
     errors:
       - "pt.not-ready.customer-integrations-not-stated"
       - "pt.not-found.customer-environment-not-found"
       - "pt.not-ready.customer-environment-not-ready-for-integrations"
       - "pt.not-permitted.setup-step-outside-integration-building"
       - "pt.not-permitted.production-access-granted-in-identity-access-management"
+      - "pt.not-permitted.customer-contact-led-in-onboarding"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
       - "pt.provider-unavailable.customer-system-not-reachable"
-      - "pt.undecided.customer-technical-contact-route"
       - "pt.undecided.integration-customer-data-handling-rules"
       - "pt.undecided.integration-unbuildable-or-unaccepted"
       - "pt.undecided.approved-standards-not-written"
@@ -94,7 +94,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built integration, before it is handed back for the customer's acceptance."
     open: true
-    open_note: "Contract open questions 1, 2, 4, 6 and 8: the customer contact route, data handling rules, an unbuildable integration, standards and the governing contract."
+    open_note: "Contract open questions 2, 4, 6 and 8: data handling rules, an unbuildable integration, standards and the governing contract. The customer contact route was settled 7 December 2026 (Product Development 10)."
 
   - id: "pt:operation/customer-integration-building/approve-customer-integration"
     purpose: "Approve a built integration, so that it is handed back to Customer onboarding as part of the setup for the customer's acceptance."
@@ -104,7 +104,9 @@ operations:
       accepts it.
     when_not_to_use: >-
       Never called by an AI agent. It is not the customer's acceptance, which
-      is led in Customer onboarding & education, and it deploys nothing.
+      is led in Customer onboarding & education, and it deploys nothing; the
+      approved integration goes to DevOps as a release and is handed back only
+      once deployed (Product Development 9).
     inputs:
       - fact: "The built integration"
         from: "pt:subdomain/product-engineering"
@@ -116,15 +118,21 @@ operations:
         personal_data: false
         required: always
         note: "Open: whether another role's view is a condition (contract open question 7)."
+      - fact: "The deployment"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: "From Release deployment, before the hand-back (Product Development 9)."
     outputs:
       - fact: "The built integration"
         to: "pt:subdomain/customer-onboarding-education"
         personal_data: true
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 4, 6]
     errors:
       - "pt.not-found.customer-integration-not-found"
       - "pt.not-ready.customer-integration-not-approved"
+      - "pt.not-ready.customer-integration-not-deployed"
     permission: "pt:permission/customer-integration-building/approve-customer-integration"
     callers:
       roles:
@@ -137,7 +145,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built integration."
     open: true
-    open_note: "Contract open questions 3, 5 and 7: no cross-domain contract carries the hand-back, release before hand-back is open, and what exactly is approved."
+    open_note: "Contract open questions 3 and 7: no cross-domain contract carries the hand-back, and what exactly is approved. Release before hand-back was settled 7 December 2026 (Product Development 9)."
 
   - id: "pt:operation/customer-integration-building/decline-customer-integration"
     purpose: "Decline a built integration, so that it does not stand and nothing is handed back."

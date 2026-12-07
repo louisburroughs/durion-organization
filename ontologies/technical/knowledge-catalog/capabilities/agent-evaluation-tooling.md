@@ -14,6 +14,10 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/capability/model-integration
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Agent evaluation tooling
@@ -54,10 +58,10 @@ The Agent tooling engineer has approved the evaluation tooling, and it is availa
 
 Settled by a recorded decision, a domain or context map, the graph (candidate) or a catalog rule:
 
-- **Tooling that is not approved is not relied on.** No team relies on evaluation tooling until a role holder has approved it (graph mode reason).
+- **Tooling that is not approved is not relied on.** No team relies on evaluation tooling until a role holder has approved it (graph mode reason). This capability approves the build and the release; a failed validation or packaging withdraws the approval, and every released version is entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1).
 - **The Product Team runs it and judges its agent.** "Each Product Team owns and oversees its own agent" (Technical domain map, Decisions from review, "Who owns AI governance for product AI agents?"). The tooling gives the team a result; it approves no release, chooses no model, halts no agent and decides nothing about the product's agent.
 - **Built and tested only in the Technical Team's tools-development sandboxes; run by the Technical Team on no product.** ([policy](../policies/tools-development-sandboxes-are-non-production.md); Technical domain map, purpose and scope decision "Production operations").
-- **It evaluates against stated criteria only.** The criteria are tied to the ontology rules agents act on (graph, contributing role) and to approved or proposed AI agent requirements (`tech:journey/agent-evaluation-tooling-release`, trigger). The tooling invents no criterion of correctness.
+- **It evaluates against criteria the Product Team supplies.** When the team runs the tooling, it supplies the criteria from its own catalog and from approved standards; drafted or proposed AI agent requirements are not criteria (decisions-steward-survey, AI & Agent Engineering 5). The tooling invents no criterion of correctness.
 - **It binds no team.** "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose); tooling the Technical Team offers is a candidate recommendation, recorded in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)).
 - **The model change itself is not handled here.** Telling teams of a model change is Model provider watch's; connecting to the replacement model is Model integration's ([Model integration](model-integration.md)); choosing it is the Product Team's (Architecture and framework selection).
 
@@ -65,7 +69,6 @@ Not settled; each is an open question:
 
 - How the tooling reaches a Product Team (Open questions 1).
 - Whether evaluation tooling must be revised or re-approved for a replacement model (Open questions 2).
-- Which AI agent requirements may serve as criteria while none is approved (Open questions 3).
 
 ## Rules it depends on
 
@@ -89,13 +92,13 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None is needed to build the tooling. When a Product Team runs it on its own agent, the agent's actions may touch customer or member data; that stays in the team's product, never here. Which data may be used to test the tooling in a sandbox is not stated (sandbox policy, Not settled).
+None is needed to build the tooling. When a Product Team runs it on its own agent, the agent's actions may touch customer or member data; that stays in the team's product, never here. No customer or personal data is used to test the tooling in a sandbox unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12); what that policy allows is not recorded.
 
 ## Open questions
 
 1. **Route to the Product Team.** The graph relates the capability to the Product Team's SRE and the journey places it beside the Product engineer, but no context-map row in either team carries agent evaluation tooling to a Product Team, nor a Product Team's request into Automation & agent tooling. Needs agreement from `pt-product-development`.
 2. **Replacement model.** Whether existing evaluation tooling serves a replacement model as it is, or must be revised and approved again, is not recorded.
-3. **Criteria while no requirement is approved.** The trigger allows "approved or proposed" AI agent requirements; whether proposed requirements may be the criteria a team relies on is not recorded.
-4. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Agent methods engineer also approves the criteria tied to ontology rules is not recorded.
+3. **Criteria while no requirement is approved.** Decided: the Product Team supplies the criteria from its catalog and approved standards; proposed requirements are not criteria (decisions-steward-survey, AI & Agent Engineering 5). The graph's trigger for `tech:journey/agent-evaluation-tooling-release` still says "Approved or proposed AI agent requirements".
+4. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Since the Product Team supplies the criteria (decisions-steward-survey, AI & Agent Engineering 5), the Agent methods engineer approves no criteria here.
 5. **Ontology consistency checks.** The graph builds the evaluation on Ontology quality & validation tooling's checks; no context-map row carries them into Automation & agent tooling.
 6. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

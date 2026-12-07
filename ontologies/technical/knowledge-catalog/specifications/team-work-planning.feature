@@ -7,11 +7,11 @@
 #          (description, mode reason and relations of the capability; the Work coordinator's edge to
 #          Staffing needs planning), ontologies/technical/domain-models/journey-map.md
 #          (membership-adjustment-after-transfer stages 3 and 5; team-work-planning-cycle;
-#          mandatory-change-work-planning)
+#          mandatory-change-work-planning),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 5, 6 and 14)
 # rules: none in the Technical Team's catalog; consensus follows mgmt:catalog/capability/common-consensus-decision-making
-# Not specified because undecided: how a plan or a change to it becomes the team's plan (consensus or not);
-# what follows when method or tooling work cannot be ready in time for the fixed date; where mentor
-# capacity is replanned; what a planning period is.
+# Not specified because undecided: whether a replanning within the cycle needs the team's consensus; where
+# mentor capacity is replanned; what a planning period is.
 # See Open questions in capabilities/team-work-planning.md.
 Feature: Team work planning
   Planning the Technical Team's own work across its experiments, methods and tooling.
@@ -45,3 +45,42 @@ Feature: Team work planning
     Given an AI agent has drafted a work plan and checked it against the fixed dates
     When no person holding the Work coordinator role has taken the draft up
     Then the team's work plan is unchanged
+
+  Scenario: The cycle's plan needs the team's consensus
+    Given the Work coordinator has taken up a plan for the team's planning cycle
+    When the team has not agreed the plan by consensus
+    Then the plan is not the team's plan for the cycle
+
+  Scenario: Replanning after a member leaves waits for the reallocation
+    Given a member is leaving the Technical Team's membership
+    And the member's responsibilities have not been reallocated
+    When the team's work is to be replanned
+    Then the work is not replanned yet
+    And the reallocation is done first in Responsibility allocation
+
+  Scenario: Priorities agreed in a clash feed the plan directly
+    Given the affected members have agreed priorities where two domains' work clashed
+    When the team's work is planned
+    Then the agreed priorities are taken into the plan
+    And no further consensus decision of the whole team is needed for them
+
+  Scenario: Something the plan counts on cannot be met in time
+    Given something the team's plan counts on cannot be met in time
+    When the team replans its work
+    And a gap remains after replanning
+    Then the remaining gap is reported to Team risk reporting
+
+  Scenario: Method or tooling for a mandatory change cannot be ready in time
+    Given Shared services management has declared a cross-team change mandatory and stated its fixed date
+    And the method or tooling work the Technical Team supplies cannot be ready in time
+    When this is found
+    Then Shared services management is told at once
+    And Shared services management decides what gives way
+    And the Technical Team does not decide it
+
+  Scenario: Unmatched work is replanned, then goes to the team and to Staffing needs planning
+    Given Commitment matching has returned planned work that no member's commitment covers
+    When the team's work is replanned
+    And the replanning does not cover that work
+    Then the work is taken to the team
+    And if the team does not cover it, it goes to Staffing needs planning

@@ -68,12 +68,22 @@ operations:
         personal_data: false
         required: open
         note: "Through the team that received it; whether this advice waits for it is open (contract open questions 4 and 6). Its personal-data flag follows that capability's contract."
+      - fact: "The notice date, as the team states it"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: conditional
+        note: "When the relationship has a notice date; before it passes the team is warned if the advice is not approved (contract guarantee 7; steward survey, Procurement Advisory 3)."
+      - fact: "Summary of a vendor incident: the outcome and the notification decision, without the incident record"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        required: conditional
+        note: "In bss:journey/vendor-failure-advice, when the failure was a security or data incident (contract guarantee 8; Procurement Advisory 10). No context-map row carries it yet."
     outputs:
       - fact: "The proposed advice, awaiting approval"
         to: "bss:role/vendor-relationship-advisor"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4, 6]
+    guarantees: [2, 4, 6, 8]
     errors:
       - "bss.not-ready.vendor-relationship-up-for-decision-not-stated"
       - "bss.declined.renewal-decision-stays-with-team"
@@ -194,7 +204,7 @@ operations:
         to: "bss:role/vendor-relationship-advisor"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 7]
     errors:
       - "bss.not-ready.renewal-and-exit-advice-not-approved"
       - "bss.not-found.no-renewal-and-exit-advice-given"
@@ -224,4 +234,5 @@ open_questions:
   - "No operation covers a customer contract: no Business Support capability advises on customer renewals (contract open question 1)."
   - "No operation records the team's decision: it is the team's, held in its own vendor record."
   - "No operation asks for or depends on a security re-check: whether one must come first is open (contract open question 5)."
+  - "No operation yet sends the team the warning that the advice is not ready before its notice date (contract guarantee 7; Procurement Advisory 3). It needs its own operation, with a permission, which pass 2 adds when the permissions are regenerated; it carries no unapproved advice."
   - "Other journeys use this capability; those uses are outside this design."

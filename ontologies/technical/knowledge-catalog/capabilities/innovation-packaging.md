@@ -15,6 +15,7 @@ sources:
   - tech:catalog/contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
   - tech:catalog/contract/component-intake
   - tech:catalog/contract/recommendation-and-adoption-register
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7)
 ---
 
 # Innovation packaging
@@ -54,6 +55,7 @@ Settled by a recorded decision or a catalog rule:
 - **An assembled package is not a release.** Nothing is released until a role holder approves the package (graph mode reason; candidate).
 - **The register is kept elsewhere.** Packaging does not record a recommendation or an adoption; the one register is in Reusable frameworks & components ([policy](../policies/one-register-of-recommendations-and-adoptions.md), point 1).
 - **A package binds no team and runs nowhere.** Teams adopt because it helps; only Standards-approved standards bind (Technical domain map, purpose). The Technical Team runs nothing in production or in a product ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1).
+- **A package goes towards a standard only through the pattern catalog.** A packaged innovation reaches a standard proposal only through the pattern catalog (Reference architectures & patterns), once it is proven in use; packaging drafts no standard proposal and sends nothing straight to Technical standards (steward survey decision, Experimentation & Innovation 7).
 
 Not settled; each is an open question:
 

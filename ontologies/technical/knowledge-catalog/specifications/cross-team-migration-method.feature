@@ -9,20 +9,21 @@
 #          (the row "The method for a mandatory change every team must make by a fixed date"),
 #          ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component,
 #          stage 5; Supplying the method for a mandatory cross-team change),
-#          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate)
+#          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 1 to 3);
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # The third scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a recorded
 # decision.
-# Not covered, because undecided: whether teams must follow the method; whether "every team" includes
-# Business Support and the Technical Team; how the declaration reaches the Technical Team and how the
-# method reaches the teams; whether the method waits for the replacement vendor's selection or must be
-# tried first; how method and tooling are matched. See Open questions in
+# Not covered, because undecided: whether "every team" includes Business Support and the Technical Team;
+# how the declaration reaches the Technical Team and how the method reaches the teams; whether the method
+# waits for the replacement vendor's selection; how method and tooling are matched. See Open questions in
 # capabilities/cross-team-migration-method.md.
 Feature: Cross-team migration method
 
   Scenario: The method for a declared mandatory change is supplied to Shared services management
     Given Shared services management has declared the move to a replacement vendor mandatory, with its fixed date
+    And Technology transfer experiments has tried the method and the trial was not declined
     When the Portability method steward has decided the method for the change
     Then the method is supplied to Shared services management for that change and its fixed date
 
@@ -42,3 +43,22 @@ Feature: Cross-team migration method
     Then the Technical Team has done no work of the change in any product and runs nothing in production
     And the change is tracked to its fixed date in Shared services management, not in the Technical Team
     And the method has selected no vendor and set no date
+
+  Scenario: A method is supplied only after a trial
+    Given a method for a declared mandatory change has been decided
+    And Technology transfer experiments has not tried it
+    When the method is to be supplied
+    Then no method is supplied for the change
+
+  Scenario: A method whose trial was declined is revised, not supplied
+    Given a method for a declared mandatory change has been tried
+    And the trial was declined
+    When the method is to be supplied
+    Then the method is not supplied
+    And it is revised and tried again
+
+  Scenario: The method is offered; only the change by the fixed date binds
+    Given the method for a declared mandatory change has been supplied
+    When a Product Team makes the change its own way
+    Then nothing requires the team to follow the method
+    And the team is still bound to make the change by the fixed date

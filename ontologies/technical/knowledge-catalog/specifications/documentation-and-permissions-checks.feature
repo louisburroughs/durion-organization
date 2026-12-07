@@ -10,11 +10,13 @@
 #          open host service; design principle 2),
 #          ontologies/product-team/domain-models/journey-map.md (Checking the ontology before a release, stage 4),
 #          guidelines/product-ontology/05-contracts-and-tools.md (Established sections),
-#          tech:catalog/contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
+#          tech:catalog/contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks,
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
 # Not covered, because undecided: what "stale" means; whether a rejection stops the team's pipeline or release;
-# whether a check may be made mandatory in Product Team pipelines; what makes a release of the checks available;
-# whether findings reach Standards or the Technical Team.
+# whether a check may be made mandatory in Product Team pipelines; whether a sandbox trial must come before a
+# release of the checks; whether findings reach Standards or the Technical Team.
 # See Open questions in capabilities/documentation-and-permissions-checks.md.
 Feature: Documentation and permissions checks
 
@@ -33,6 +35,13 @@ Feature: Documentation and permissions checks
     Then the check result is a pass
     And the team has the result before its release decision
 
+  Scenario: After a contract change the team runs the checks before deployment
+    Given a Product Team has changed a contract and updated its API documentation
+    When the team prepares to deploy the change
+    Then the team runs the documentation and permissions checks in its own pipeline after the documentation update
+    And the team has the check result before deployment
+    And the Technical Team runs nothing in the team's pipeline
+
   Scenario: A check tests only what a confirmed standards check definition states
     Given a standards check definition has not been confirmed by the Standards proposer, or the standard behind it is not approved
     When a documentation and permissions check is to be built from it
@@ -44,6 +53,13 @@ Feature: Documentation and permissions checks
     When the Pipeline tooling engineer has not approved it
     Then the checks in the release the teams have are unchanged
     And the drafted change is not made available to any Product Team
+
+  Scenario: A release of the checks is versioned and approved by an engineer other than its builder
+    Given a release of the documentation and permissions checks has been built
+    When it is to be made available to the Product Teams
+    Then it carries a Semantic Versioning version number
+    And it is approved by a Pipeline tooling engineer other than the one who built it
+    And it is offered directly on the row "pipeline tooling, CI checks"
 
   Scenario: The checks run in the team's own pipeline and the Technical Team decides nothing for the team
     Given the Technical Team has made a release of the documentation and permissions checks available to the Product Teams

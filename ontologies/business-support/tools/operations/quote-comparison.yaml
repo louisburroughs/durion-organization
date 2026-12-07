@@ -27,20 +27,19 @@ operations:
     purpose: "Give a team a like-for-like comparison of the vendor quotes it provided."
     kind: command
     when_to_use: >-
-      Use it when a team has asked for help comparing vendor quotes, has provided the quotes
-      it obtained and has settled its purchase requirements. It sets those quotes side by
-      side against the requirements and a short fixed set of elements, whether or not a
-      template is published, and hands the comparison to the team. A quote that does not
-      fit is shown as it is, its gaps flagged, with advice to query the vendor. Use it also
+      Use it when a team has asked for help comparing vendor quotes, has provided them and
+      has settled its purchase requirements: it sets the quotes side by side against the
+      requirements and a short fixed set of elements, template or not, showing a quote that
+      does not fit as it is, its gaps flagged, with advice to query the vendor. Use it also
       to issue a corrected comparison, with a notice, when one already handed over is found
       wrong, even after the team has ordered.
     when_not_to_use: >-
       Do not use it when the team has not asked or has provided no quotes. It never chooses
       a vendor, accepts or refuses a quote, asks a vendor for a quote, places an order or
-      pays. The comparison binds nobody: the team may set it aside. It assumes no figure for
-      a quote that does not fit and shows no budget or limit; that guidance is its own stage
-      after the comparison. Where the asker is not a Product Team, stop and raise the
-      question. It does not set out sourcing routes or give guidance on choosing a vendor.
+      pays, and the team may set the comparison aside. It assumes no figure for a quote that
+      does not fit and shows no budget or limit; that guidance is its own stage after the
+      comparison. Where the asker is not a Product Team, stop and raise the question. It does
+      not set out sourcing routes or give guidance on choosing a vendor.
     inputs:
       - fact: "Request for a comparison: that a team asks for help comparing vendor quotes"
         from: "pt:subdomain/purchasing-outside-services"

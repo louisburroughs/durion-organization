@@ -9,14 +9,17 @@
 #          pt:catalog/contract/tmlu-negotiation
 # rules: pt:catalog/policy/team-keeps-its-own-tmlu-records,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Not covered, because undecided: whether the team agrees a TMLU by consensus before it is recorded; the
-# retention period; who in the team may see a record; what becomes of a record when a member leaves;
+# Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management 8 and 9):
+# a TMLU is recorded only after the team's consensus with the member as a decider; TMLU facilitation is told only
+# the fact that a facilitated first TMLU was recorded.
+# Not covered, because undecided: the retention period; who in the team may see a record; what becomes of a record when a member leaves;
 # custody of the original in a termination case; producing records for a case.
 # See capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
 
   Scenario: A member's negotiated TMLU is recorded in the team's own TMLU records
     Given a member of the Product Team and the team have negotiated the member's commitments
+    And the team has agreed them by consensus, with the member as a decider
     And the negotiated commitments have been passed on to be recorded
     When the TMLU steward has them recorded
     Then the commitments are held as the member's current TMLU in the team's own TMLU records
@@ -38,3 +41,18 @@ Feature: TMLU record keeping
     Given the retention schedule sets no period for TMLU records, or the period has not passed
     When disposal of a TMLU record is asked for
     Then the record is kept
+
+  # Steward survey, Management 8 (7 December 2026).
+  Scenario: A TMLU is recorded only after the team's consensus
+    Given a member and the team have negotiated the member's commitments, first or revised
+    And the team has not agreed them by consensus
+    When the TMLU steward asks for them to be recorded
+    Then nothing is recorded as the member's TMLU
+    And any current TMLU of the member stands
+
+  # Steward survey, Management 9 (7 December 2026).
+  Scenario: Business Support's TMLU facilitation is told only that a facilitated first TMLU was recorded
+    Given Business Support's TMLU facilitation supported the negotiation of a member's first TMLU
+    When the agreed first TMLU is recorded in the team's own TMLU records
+    Then TMLU facilitation is told that the first TMLU has been recorded
+    And it is told nothing of the TMLU's content

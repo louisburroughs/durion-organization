@@ -24,6 +24,8 @@ sources:
   - tech:catalog/specification/dependency-watch-tooling
   - tech:catalog/contract/dependency-watch-tooling
   - pt:catalog/policy/team-records-the-components-its-product-ships
+  - tech:catalog/contract/pipeline-tooling-provision
+  - "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)"
 ---
 
 # Pipeline tooling and CI checks: cross-domain contract
@@ -45,7 +47,8 @@ CI/CD practices & pipeline tooling subdomain, Delivery Practices & Tooling domai
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The dependency watch tooling | Pipeline tooling that matches the components and versions a product's shipped component inventory lists against advisory, licence and support data, tells the team of each affected component, and drafts upgrades for the team's own decision | no | Once a release of it is made available (capability contract, precondition 1). Open: what makes a release available, and who approves it (open question 3) |
+| A release of pipeline tooling | Pipeline tooling and the practice it carries out, with its Semantic Versioning version number, released directly by CI/CD practices & pipeline tooling on this row (decision, Delivery Practices & Tooling 4; `tech:catalog/contract/pipeline-tooling-provision`, guarantee 7) | no | Once a Pipeline tooling engineer other than its builder has approved it; it does not wait for validation or packaging |
+| The dependency watch tooling | Pipeline tooling that matches the components and versions a product's shipped component inventory lists against advisory, licence and support data, tells the team of each affected component, and drafts upgrades for the team's own decision | no | Once a release of it is made available (capability contract, precondition 1), on the same terms as any release of pipeline tooling (decision, Delivery Practices & Tooling 4) |
 
 ## Required
 
@@ -92,5 +95,5 @@ This is a **service** (open host service) from the Technical Team to the Product
 
 1. The row also carries the subdomain's other tooling and checks (ontology checks, standards checks, the tool-catalog refresh, the inventory tooling); this contract holds only the dependency watch tooling until their capabilities are written.
 2. Whether a team must adopt the tooling: the coupling says teams run it themselves; no rule says they must.
-3. What makes a release of the tooling available to the teams, and which role approves it: not recorded.
+3. *Closed* (Delivery Practices & Tooling 4): a release is made available directly on this row, versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it.
 4. The graph relates the capability to Product engineering, where upgrades are made; this row reaches DevOps. Passing findings within the team is the Product Team's own arrangement (needs agreement from `pt-product-development`).

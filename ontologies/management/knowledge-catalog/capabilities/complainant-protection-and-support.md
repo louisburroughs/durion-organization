@@ -11,6 +11,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/capability/corrective-outcome-decisions
   - mgmt:catalog/policy/people-risk-reported-in-aggregate-only
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
 ---
 
 # Complainant protection and support
@@ -40,7 +41,7 @@ Candidate. Mode: human-only. Provider: in-house. Reason given in the graph: prot
 
 ## Starts when
 
-A complaint has been received and the person who raised it is handed over for protection and support (`mgmt:journey/management-member-complaint`, stage 2, after intake at stage 1; graph edge "Hand-off of complainants needing protection from intake and investigation").
+A complaint has been received and the person who raised it is handed over for protection and support (`mgmt:journey/management-member-complaint`, stage 2, after intake at stage 1; graph edge "Hand-off of complainants needing protection from intake and investigation"). Protection starts once, at intake, not when an investigation opens (steward survey Human Resources 5). It covers whoever may complain: employees, former employees, applicants and contractors.
 
 ## Ends when
 
@@ -53,6 +54,7 @@ Settled by recorded decisions:
 - Protection and support sit in Organizational well-being whoever the complaint is about, including a Management Team member, whose complaint is received in Governance (journey stage 2 role; Decisions from review).
 - The substance of the complaint is investigated and decided in Employment & separation, not here (Decisions from review, "Who owns employee relations ...?").
 - People-risk signals leave Organizational well-being for Enterprise risk only in aggregate, never as individual data ([People risk is reported in aggregate only](../policies/people-risk-reported-in-aggregate-only.md); Management domain map, Organizational well-being).
+- Protection starts at intake, once, for anyone intake accepts (employees, former employees, applicants and contractors), and the person reporting about Governance is covered too (steward survey Human Resources 5).
 
 Not settled; each is an open question:
 
@@ -60,7 +62,7 @@ Not settled; each is an open question:
 - When protection and support end.
 - How the complainant reaches Organizational well-being when the complaint is received in Governance (no context-map row).
 - Who protects when the person holding the protecting role is named in the complaint, or when the complaint is about a C-level executive.
-- Whether people other than the complainant (a witness, a person reporting about Governance) are covered. `mgmt:journey/governance-report-handling` uses this capability for "the person reporting".
+- Whether a witness is covered.
 
 ## Rules it depends on
 

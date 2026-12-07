@@ -21,6 +21,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/05-contracts-and-tools.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
 ---
 
 # Documentation and permissions checks: capability contract
@@ -51,7 +53,7 @@ Promises every Product Team that runs the checks in its own pipeline a result, a
 
 1. For a check to be built or changed: a standards check definition exists for the standard meant, the standard is approved, and the Standards proposer has confirmed the definition (scenario "A check tests only what a confirmed standards check definition states"; cross-domain contract "standards checks", Exposed and Permitted interactions).
 2. For a drafted change to the rules to stand: the Pipeline tooling engineer has approved it (scenario "An AI-drafted change to the check rules stands only once the Pipeline tooling engineer approves it"; graph mode reason, candidate).
-3. For a team's run: a release of the checks has been made available and the team has taken it into the pipeline it operates (scenario "The checks run in the team's own pipeline and the Technical Team decides nothing for the team"; Technical context map, open host service). Open: what makes a release available (entry, open question 4).
+3. For a team's run: a release of the checks has been made available and the team has taken it into the pipeline it operates (scenario "The checks run in the team's own pipeline and the Technical Team decides nothing for the team"; Technical context map, open host service). A release is made available directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it (decision, Delivery Practices & Tooling 4); whether a sandbox trial must come first is open (entry, open question 4).
 4. For a team's run: the team's OpenAPI document and permissions file are given (scenarios "An operation with missing documentation or no permission entry is rejected ..." and "Documentation and permissions that meet the definition pass", Given).
 5. For a check on staleness: what "stale" means is set. Open (entry, open question 1).
 
@@ -63,6 +65,8 @@ Promises every Product Team that runs the checks in its own pipeline a result, a
 4. A drafted change to the rules changes nothing in the release the teams have until the Pipeline tooling engineer approves it, and a declined draft goes nowhere (fourth scenario; graph mode reason).
 5. The checks run in the pipeline the team operates; the Technical Team runs nothing in production, runs no team's pipeline, corrects no documentation, decides no permission and approves or blocks no team's release (fifth scenario; Technical domain map, Scope decisions "DevOps, CI/CD & reliability" and "Production operations"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`; Technical context map, design principle 2).
 6. The checks change nothing in the team's OpenAPI document or permissions file, and the result stays with the team (first scenario; cross-domain contract "pipeline tooling, CI checks", Permitted interactions).
+7. When a team changes a contract, it can run the checks in its own pipeline after it updates the API documentation and have the result before deployment (scenario "After a contract change the team runs the checks before deployment"; decision, Delivery Practices & Tooling 5, needs agreement from `pt-product-development`).
+8. A release of the checks carries a Semantic Versioning version number and is approved by a Pipeline tooling engineer other than its builder (scenario "A release of the checks is versioned and approved by an engineer other than its builder"; decision, Delivery Practices & Tooling 4).
 
 Not promised, because nothing recorded supports it: what a stale entry is or that staleness is checked (precondition 5); that a rejection stops the team's pipeline or release; that any team must run the checks; that a team's result reaches Standards or the Technical Team.
 
@@ -105,6 +109,8 @@ Edges to other capabilities of `pt:journey/pre-release-ontology-check`. Report o
 | Documentation and permissions checks | precedes | Catalog change control (`pt:capability/catalog-change-control`) | Stage 4 before stage 6, where findings go before the team. Not `requires`: no source says the result is an input it needs |
 | Documentation and permissions checks | precedes | Release planning and rollback (`pt:capability/release-planning-and-rollback`) | Stage 4 before stage 6. Not `requires`: how a rejection bears on the release decision is not decided (entry, open question 2) |
 
+In `pt:journey/contract-change-implementation`, proposed from the decision (Delivery Practices & Tooling 5): API documentation (`pt:capability/api-documentation`) `precedes` Documentation and permissions checks, which `precedes` Release deployment (`pt:capability/release-deployment`). Not `requires`: how a rejection bears on deployment is not decided (entry, open question 2).
+
 ## Links
 
 - Capability entry: [`../capabilities/documentation-and-permissions-checks.md`](../capabilities/documentation-and-permissions-checks.md)
@@ -119,7 +125,7 @@ Edges to other capabilities of `pt:journey/pre-release-ontology-check`. Report o
 1. What "stale" means (entry, open question 1): precondition 5.
 2. The effect of a rejection on the team's pipeline and release (entry, open question 2).
 3. Whether a check may be made mandatory (entry, open question 3).
-4. What makes a release available, and whether a sandbox trial comes first (entry, open question 4): precondition 3.
+4. Whether a sandbox trial comes before a release (entry, open question 4): precondition 3. What makes a release available is decided (Delivery Practices & Tooling 4).
 5. Whether guide 5's *Established* documentation rules can stand as the definition a check tests (entry, open question 5).
 6. The line with Permissions file tooling and OpenAPI specification generation (entry, open question 6).
 7. Findings to Standards or to the Technical Team (entry, open question 7).

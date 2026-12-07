@@ -18,7 +18,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+realization_note: "Durion's own work on a bought billing service (steward survey, Go-to-Market 4): the standard billing service."
 
 operations:
   - id: "pt:operation/payment-terms-and-service-suspension/record-payment-terms"
@@ -57,8 +57,8 @@ operations:
         - "pt:role/delivery-engineer"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "What follows when no usable payment method is given is open (contract open question 3)."
+    open: false
+    open_note: "Settled: with no usable payment method the order stays taken and not active, and Customer success & accounts is told (steward survey, Go-to-Market 3); a self-service first fee runs unattended (Go-to-Market 4)."
 
   - id: "pt:operation/payment-terms-and-service-suspension/read-payment-terms"
     purpose: "Read how a subscription is set up to be paid."

@@ -15,6 +15,7 @@ sources:
   - tech:catalog/capability/ontology-method-coaching
   - tech:catalog/capability/tooling-needs-gathering
   - tech:catalog/capability/knowledge-graph-and-catalog-method
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9)
 ---
 
 # Ontology practice assessment
@@ -28,7 +29,7 @@ Subdomain **Ontology engineering methods**, in the Technical Team's **Knowledge 
 The graph relates the capability to two subdomains:
 
 - **Ontology quality & validation tooling** (same domain): "source of coverage, freshness and consistency measurements". Inside Knowledge Engineering the subdomains share a model (Technical context map, section 2, shared kernel), so measurements made in the Technical Team's own work reach the assessment without a cross-domain contract.
-- **Domain modeling & context mapping** (Product Team): "reports on the working of the methods on the Product Team's own product". The only context-map row between the two runs one way, "ontology methods, coaching | Out to the team" (Technical context map, section 4); no row carries a team's results or experience back (Open questions 1).
+- **Domain modeling & context mapping** (Product Team): "reports on the working of the methods on the Product Team's own product". The only context-map row between the two runs one way, "ontology methods, coaching | Out to the team" (Technical context map, section 4). A team's quality results and its experience with the methods come back instead on the row "ontology validation tooling" (Ontology quality & validation tooling and Catalog stewardship & change control), and only when the team chooses to share them (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 9); from Ontology quality & validation tooling they reach the assessment inside Knowledge Engineering's shared kernel.
 
 ## Roles
 
@@ -60,10 +61,10 @@ Settled by a domain map, a context map, the graph or a catalog rule:
 - **It changes, approves and requires nothing in a team's ontology.** [Policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 to 3: each Product Team remains accountable for its own ontology, and a measurement or finding binds a team only where a standard approved in Standards says so.
 - **A finding that should bind every team goes to the guidelines.** Only standards approved by the Management Team's Standards subdomain are binding (Technical domain map, purpose and Decisions from review); practice assessment findings are one trigger of *Revising the product-ontology guidelines* (Technical journey map).
 - **It is about the methods, not the team.** The graph description assesses how the methods are working and where the practice has gaps; the glossary's *Method lesson* is "about the method, not the team".
+- **A team's results only by its choice.** A Product Team's ontology quality results and method experience feed the assessment only when the team chooses to share them, on the row "ontology validation tooling" (Knowledge Engineering 9). Without them, the assessment rests on the Technical Team's own measurements and on what teams have shared.
 
 Not settled; each is an open question:
 
-- Whether, how and on whose consent a Product Team's measurements or experience reach the assessment (Open questions 1).
 - What coverage means and which quality criteria the measurements are read against (Open questions 2).
 - What a method lesson may hold of a team's ontology (Open questions 3).
 - How inputs from, and findings to, other Technical Team domains travel (Open questions 4).
@@ -94,7 +95,7 @@ None intended. The assessment concerns methods and the practice, not members; it
 
 ## Open questions
 
-1. **Results from Product Teams.** "Product Teams run the tooling themselves; how results are shared back is not defined, and sharing would be by consent, not a gate" (gap, `tech:journey/ontology-practice-assessment`, stage 1). The graph relates the capability to Domain modeling & context mapping for "reports on the working of the methods", but the only row runs out to the team. Until a route is agreed, no team's results are used (existing codes `tech.undecided.coverage-results-sharing-not-defined`, `tech.undecided.consistency-results-sharing-not-defined`). Needs agreement from `pt-product-ontology`.
+1. **Results from Product Teams.** Decided 7 December 2026 (Knowledge Engineering 9): only when the team chooses to share them, on "ontology validation tooling" (Exceptions). Both context maps still show that row one way; the return message is to be added. The graph's relation to Domain modeling & context mapping ("reports on the working of the methods") now has no row of its own; whether it should point to Catalog stewardship & change control is for the graph (review notes). Needs agreement from `pt-product-ontology` on the Product Team side.
 2. **What the measurements mean.** Coverage has two candidate meanings (`tech.undecided.coverage-meaning-not-agreed`) and no quality criteria are written (`tech.undecided.consistency-criteria-not-defined`); no finding is read against an assumed meaning or criterion.
 3. **Method lessons.** What a lesson from coaching may hold of the team's ontology is not agreed (`tech.undecided.coaching-lessons-content-not-agreed`); whether lessons reach the assessment as an input "no rule says how" (`tech:catalog/contract/ontology-method-coaching`, open question 4).
 4. **Crossing domains inside the Technical Team.** Stated tooling needs come from Packaging & dissemination (Experimentation & Innovation), and findings go to the team's plan (Project management, Team Management) and the research agenda (Technology research & experiments) in `tech:journey/ontology-practice-assessment`, stage 4. No context-map row carries any of them to or from Ontology engineering methods (new code `tech.undecided.practice-assessment-route-not-agreed`).

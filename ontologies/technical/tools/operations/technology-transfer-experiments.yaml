@@ -112,7 +112,7 @@ operations:
         to: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 5]
     errors:
       - "tech.not-ready.trial-transfer-not-judged"
       - "tech.not-found.trial-transfer-not-found"
@@ -129,7 +129,7 @@ operations:
       moment: before_effect
       what_is_approved: "The steward's judgement of the trial, as recorded with the method it tried."
     open: true
-    open_note: "Contract open question 1: what 'without losing its ontology' is measured against is not defined."
+    open_note: "The measure is decided (Experimentation & Innovation 9: a product's catalog and graph before the transfer), but how it applies to a trial on a sample application is open (contract open question 1)."
 
   - id: "tech:operation/technology-transfer-experiments/decline-trial-result"
     purpose: "Decline a trial result as not a reliable account of the trial, so that nothing is recorded as judged."
@@ -211,5 +211,5 @@ events: []
 open_questions:
   - "No event is defined: the trials stay inside Experimentation & Innovation, and no cross-domain contract carries them."
   - "No operation receives the declared change or the replacement vendor as an event: no context-map row carries them here; they are input facts only."
-  - "No operation records a trial as showing the ontology preserved: the measure is not defined (contract open question 1)."
+  - "No operation records a trial as showing the ontology preserved: the measure is decided (Experimentation & Innovation 9) but how it applies to a trial on a sample is open (contract open question 1)."
   - "Other journeys use this capability (tech:journey/migration-method-development, stage 3); those uses are outside this design."

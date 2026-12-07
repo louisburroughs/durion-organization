@@ -79,7 +79,7 @@ It promises nothing about who tells customers or individuals of a breach, throug
 
 ## Error behaviour
 
-`pt.not-found.support-request-not-found`, `pt.not-permitted.breach-notification-decision-sits-in-privacy`, `pt.undecided.breach-notice-route-to-customers` and `pt.undecided.privacy-request-routing-from-support` are new with this contract and proposed in the notes. The others exist (Product Team, Business Support and Management error vocabularies). The code marked "proposed; not yet in errors.md" carries the steward survey decision (Customer Experience 6) and replaces `pt.undecided.support-case-limits-for-ai` in this contract. No scenario covers the `undecided` rows; they stop and raise the open question.
+`pt.not-found.support-request-not-found`, `pt.not-permitted.breach-notification-decision-sits-in-privacy`, `pt.undecided.breach-notice-route-to-customers` and `pt.undecided.privacy-request-routing-from-support` are new with this contract and proposed in the notes. The others exist (Product Team, Business Support and Management error vocabularies). `pt.not-ready.support-service-design-not-agreed` (defined for Support service design) carries the steward survey decision (Customer Experience 6) here and replaces `pt.undecided.support-case-limits-for-ai` in this contract; its meaning in errors.md should name Support request handling too. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -92,7 +92,7 @@ It promises nothing about who tells customers or individuals of a breach, throug
 | A message is to be delivered as an emergency message and no emergency is declared | `mgmt.not-ready.emergency-not-declared` | The team's own customer messages stay the team's | Handles it as an ordinary message of the team |
 | A message is to be delivered as the emergency message and Brand & corporate communications has not approved it | `mgmt.not-ready.communication-not-approved` | It is not delivered as the emergency message (guarantee 5) | Waits for the approved message |
 | The team needs to adapt or add to the approved emergency message | `mgmt.undecided.emergency-message-adaptation` | The approved message is not changed by assumption | Stops and raises the open question (open question 7) |
-| AI is to answer a request and the team has agreed no support service design, or the request is outside the limits it sets (precondition 5) | pt.not-ready.support-service-design-not-agreed (proposed; not yet in errors.md) | The request is not answered by AI alone (guarantee 3) | The Support specialist takes it |
+| AI is to answer a request and the team has agreed no support service design, or the request is outside the limits it sets (precondition 5) | `pt.not-ready.support-service-design-not-agreed` | The request is not answered by AI alone (guarantee 3) | The Support specialist takes it |
 | A support request concerns an individual's personal data (for example, asks what is held about a person) | `pt.undecided.privacy-request-routing-from-support` | It is not answered as an ordinary request on an assumed rule | Stops and raises the open question (open question 5) |
 
 ## Rules enforced

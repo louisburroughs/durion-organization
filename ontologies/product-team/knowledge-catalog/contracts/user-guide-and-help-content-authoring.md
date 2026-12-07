@@ -19,6 +19,10 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 11)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19)
 ---
 
 # User guide and help content authoring: capability contract
@@ -33,7 +37,7 @@ Promises Customer support, the team's launch readiness check and, through public
 | The published language | The approved catalog, as the product's language | Catalog stewardship & change control ([cross-domain contract](catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge.md)) | no | always, for any description of what the product does |
 | What a release changes | Notice of what the release changes | Release planning and rollback, DevOps. Open: that contract tells Customer support only, and no context-map row runs from DevOps to Customer Experience (open question 3) | no | when the content is for a release; Open |
 | The impact report | The help content a change of meaning reaches | Change impact tracing, Catalog stewardship & change control (graph role edge to the Education content author). Open: no context-map row carries it (change impact tracing contract, open question 4) | no | when a change of meaning is traced; not a condition |
-| Accessibility requirements for help content | What the content must meet to be accessible | Open: no capability covers it (open question 1) | no | Open |
+| Accessibility guidance for help content | How content a customer uses is made accessible | Technical Team, accessibility practice guidance (`tech:capability/accessibility-practice-guidance`), on a new context-map row to Customer onboarding & education; Product design & UX, Accessibility design (same team) (steward survey, Customer Experience 11 and Go-to-Market 11). Open: the row is not yet in either team's context map, and which standard binds in law is not in the RAG (open question 1) | no | always, at the check before approval |
 | The approval of the content | That the accountable role, having checked the content, approves or declines it | Education content author (candidate role) | no | always, before publication |
 
 ## Outputs
@@ -41,7 +45,7 @@ Promises Customer support, the team's launch readiness check and, through public
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The draft content | A guide or piece of help content awaiting the accountable role's check | Education content author | no, as *Proposed*; Open (open question 7) |
-| The approved content | A guide or piece of help content the accountable role approved for publication | Customers. Open: no context-map row runs from Customer onboarding & education to Customers (open question 4) | no, as *Proposed*; Open (open question 7) |
+| The approved content | A guide or piece of help content the accountable role approved for publication, published from one source | Customers, through the support desk's help centre and as in-product help, and any further channel the team adds (steward survey, Shared Operations other 19, answered by Customer Experience). Open: no context-map row runs from Customer onboarding & education to Customers (open question 4) | no, as *Proposed*; Open (open question 7) |
 | Notice of what the published content says | That approved content has been published, and what it now says | Customer support; Support specialist (Customer Experience shared kernel; `pt:journey/help-content-update`, stage 5) | no |
 | The state of the content for a release | Whether the help content asked for a release has been approved | Product launch coordination, Marketing (`pt:journey/product-launch`, stage 4; `pt:journey/release-education-readiness`, stage 4). Open: no context-map row carries it (open question 2) | no |
 

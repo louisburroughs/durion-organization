@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # Progress tracking: capability contract
@@ -65,7 +66,9 @@ Codes with the prefix `pt` are defined in the Product Team's [`errors.md`](error
 | The status of planned work cannot be read from the work systems | `pt.provider-unavailable.work-status-not-readable` | No status is recorded on a guess; the work is shown as not known (guarantee 2) | Try again; the gap is seen at the review afterwards |
 | Status is to be gathered from a work system, or from Product engineering, or about a member's work, and no source says which work systems, what may be read or which link carries it | `pt.undecided.work-systems-for-tracking-not-defined` | Open; nothing is gathered from that system | Stop and raise the open question (open question 1) |
 | Progress is to be shown naming who carries or delivered which work, and no rule says who may see it | `pt.undecided.member-progress-visibility-not-defined` | Open; the progress is shown without naming members | Stop and raise the open question (open question 3) |
-| The review afterwards finds recorded status wrong, and no rule says what follows (correction, telling the members, a trade-off report that already used it) | `pt.undecided.tracked-status-found-wrong-at-review` | Open; the record stands as recorded | Stop and raise the open question (open question 4) |
+| A decision that used status later found wrong is to be reopened by the correction alone | `pt.not-ready.no-consensus-decision-to-record` | The decision stands until the team reaches consensus to reopen it (guarantee 6) | Take the reopening to the team's consensus decision (steward survey, Management 7) |
+
+The earlier row for `pt.undecided.tracked-status-found-wrong-at-review` was removed by the steward survey decision Management 7 (7 December 2026): wrong status is corrected on record, the members are told, and a decision is reopened only by consensus.
 | Tracking is asked to choose an option in a trade-off, to decide something about a member, or to change the planned work, a match, an allocation or a TMLU | `pt.declined.outside-progress-tracking` | Nothing of these changes (guarantees 4 and 5) | Trade-off reporting and Consensus decision-making for trade-offs; Work planning for planned work; Commitment and capacity matching for matches; Responsibility allocation for responsibilities; TMLU negotiation or TMLU review for commitments |
 | The content of a member's TMLU is asked for through tracking, or is to be put into the progress | `pt.not-permitted.tmlu-content-stays-in-team` (exists) | Nothing of the content is given (guarantee 5) | Ask for a fact about it only; the content is handled in TMLU negotiation, TMLU review and TMLU record keeping |
 
@@ -104,7 +107,7 @@ No edge to `pt:capability/responsibility-allocation` (stage 3): no source relate
 1. From which work systems status may be gathered, what an AI agent may read there about a member's work, and which link carries status from Product engineering to Project management (none in the context map). Needs agreement from `pt-product-development`.
 2. What "coordinating it across members" covers beyond making progress visible.
 3. Whether the progress the members see names who carries or delivered which work, and so whether the matches are an input.
-4. What follows when the review afterwards finds recorded status wrong, including a trade-off report that already used it.
+4. Settled; no longer open: status found wrong at the review is corrected on record, the members are told, and a decision that used it is reopened only by consensus (guarantee 6; steward survey, Management 7).
 5. Who reviews afterwards: the mode reason says "members"; the Work coordinator is the candidate owner.
 6. Where the progress is recorded, and for how long.
 7. Whether any law on monitoring employees' work applies to gathering status (US federal and the states involved, not listed; Canada by province). The RAG holds no source.

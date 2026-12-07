@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)
 ---
 
 # Improvement outcome review: capability contract
@@ -28,7 +29,7 @@ Promises a Product Team that what its earlier improvements achieved reaches the 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The released improvement | Which roadmap improvement has reached customers, and when | DevOps (graph: "notice of when the release was deployed"). Open: no context-map row carries it (open question 3) | no | always |
-| The intended result | What the roadmap intended the improvement to achieve | Product roadmap & improvement (stage 1 of `pt:journey/improvement-outcome-review`, Roadmap item handoff). Open: how it is expressed is not decided (open question 1) | no | always |
+| The intended result | The measurable result the roadmap item stated when it was handed on | Product roadmap & improvement (Roadmap item handoff, which states it for every item; Product Evolution 18). Its exact form is not recorded (open question 1) | no | always |
 | Usage insights after release | Analysis of how the product is used and of its results since the release | Business analytics; Business analyst (row "usage insights"; [cross-domain contract](business-analytics-to-product-roadmap-improvement-usage-insights.md)) | Open (that contract, open question 3) | Open (open question 2) |
 | Customer feedback on the change | What customers said about the released change | Customer feedback & discovery; Customer insight steward (row "feedback & needs"; open question 4) | Open | Open (open question 2) |
 | The acceptance or the decline | That the Roadmap steward accepts or declines the drafted conclusion | Roadmap steward | no | always, before a conclusion takes effect |
@@ -43,8 +44,9 @@ Promises a Product Team that what its earlier improvements achieved reaches the 
 ## Preconditions
 
 1. The improvement has been released to customers (scenario "An improvement not yet released is not reviewed"; trigger of `pt:journey/improvement-outcome-review`). How the release is known here is Open (open question 3).
-2. What the roadmap intended for the improvement has been stated (scenario "An accepted conclusion is recorded and fed back into the roadmap", second Given; stage 1 of `pt:journey/improvement-outcome-review`). How it is expressed is Open (open question 1).
+2. The measurable intended result the roadmap item stated when it was handed on is available (scenario "An accepted conclusion is recorded and fed back into the roadmap", second Given; Product Evolution 18). Its exact form is Open (open question 1).
 3. To accept or decline: a drafted outcome conclusion exists (scenarios "A drafted conclusion is not the judgement until it is accepted" and "A declined conclusion does not stand").
+4. The review is of a product improvement; a kaizen walk is not reviewed here (scenario "A kaizen walk is not reviewed here"; Product Evolution 18).
 
 Which evidence must be present before a conclusion is drafted is Open (open question 2).
 
@@ -55,6 +57,7 @@ Which evidence must be present before a conclusion is drafted is Open (open ques
 3. A declined conclusion does not stand ("A declined conclusion does not stand").
 4. An outcome judgement changes no agreed roadmap by itself; the roadmap changes only when the team reaches consensus on a new order through Roadmap prioritization ("An outcome judgement does not change the roadmap by itself"; `pt:catalog/invariant/consensus-not-voting`; `pt:catalog/contract/roadmap-prioritization`, guarantees 1 to 3).
 5. No conclusion is drafted for an improvement that has not been released to customers ("An improvement not yet released is not reviewed").
+6. Every conclusion compares what the improvement achieved with the measurable intended result stated for its roadmap item, and the review covers product improvements only; a kaizen walk's review sits in Business Support's Team & individual coaching ("A kaizen walk is not reviewed here"; Product Evolution 18).
 
 It promises nothing about how long after a release the review is made, which evidence it rests on, or whether the team agrees the judgement by consensus (open questions 1, 2 and 6).
 
@@ -66,7 +69,8 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | --- | --- | --- | --- |
 | An outcome review is asked for and the improvement has not been released to customers (precondition 1) | `pt.not-ready.improvement-not-released` | No conclusion is drafted (guarantee 5) | Wait for the release |
 | No intended result has been stated for the improvement (precondition 2) | `pt.not-ready.intended-result-not-stated` | No conclusion is drafted | Have the intended result stated in Product roadmap & improvement |
-| The comparison depends on how an intended result is expressed | `pt.undecided.intended-result-form-not-defined` | Open; nothing is concluded on an assumed form | Stop and raise the open question (open question 1) |
+| The comparison depends on how an intended result is expressed | `pt.undecided.intended-result-form-not-defined` | Open; nothing is concluded on an assumed form. That the result is measurable is settled (Product Evolution 18); its form is not | Stop and raise the open question (open question 1) |
+| A review of a kaizen walk is asked for (precondition 4) | Proposed code pt.not-permitted.kaizen-walk-not-reviewed-here (not yet in errors.md; Product Evolution 18) | Nothing is reviewed here (guarantee 6) | Take it to Team & individual coaching (Business Support Team) |
 | It must be said which evidence must be present, or how long after release, before a conclusion is drafted | `pt.undecided.outcome-evidence-required-not-defined` | Open; no evidence is treated as required or as enough on an assumption | Stop and raise the open question (open question 2) |
 | Usage insights are looked for and none are recorded | `pt.not-found.usage-insights-not-found` (exists) | Nothing is concluded from absent insights | Ask the Business analyst, or raise open question 2 |
 | The usage data has not been prepared | `pt.not-ready.analytics-data-not-prepared` (exists) | No insights are used | Wait for the data to be prepared |
@@ -95,7 +99,9 @@ Edges within `pt:journey/roadmap-cycle` only. Proposed, not in a graph.
 | `pt:capability/improvement-outcome-review` | precedes | `pt:capability/operating-budget-planning` | Stage 4 before stage 5. Mere order |
 | `pt:capability/improvement-outcome-review` | precedes | `pt:capability/r-d-fund-allocation` | Stage 4 before stage 5. Mere order |
 
-Not reported: `requires` from Roadmap prioritization (no source makes a judgement a condition of an order; that contract, open question 4) and from Roadmap item handoff for the intended result (stage 1 of a different journey; open question 1).
+| `pt:capability/improvement-outcome-review` | requires | `pt:capability/roadmap-item-handoff` | Precondition 2: the measurable intended result is stated in every item handed on (Product Evolution 18); stage 1 of `pt:journey/improvement-outcome-review`. To be applied in the graph |
+
+Not reported: `requires` from Roadmap prioritization (no source makes a judgement a condition of an order; that contract, open question 4).
 
 ## Links
 
@@ -110,7 +116,7 @@ Not reported: `requires` from Roadmap prioritization (no source makes a judgemen
 
 For the steward:
 
-1. **How the intended result of a roadmap item is expressed, and where it is stated** (gap on stage 1 of `pt:journey/improvement-outcome-review`). The answer decides what a conclusion is compared against and what Roadmap item handoff must carry.
+1. **How a measurable intended result is expressed.** *Partly settled (Product Evolution 18):* every roadmap item states a measurable intended result when it is handed on, in Roadmap item handoff, and the review compares against it. The form of the result is not recorded.
 
 Parked:
 

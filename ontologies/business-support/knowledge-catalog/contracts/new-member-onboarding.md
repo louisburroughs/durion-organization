@@ -18,6 +18,8 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)
 ---
 
 # New member onboarding: capability contract
@@ -49,8 +51,9 @@ Readiness of devices, accounts and access is not a precondition any source state
 ## Guarantees
 
 1. The new member is brought into the team's ways of working and is passed on for the allocation of first responsibilities ("A new member is brought into the team's ways of working").
-2. Onboarding never allocates responsibilities and never negotiates, records or holds the content of a TMLU: the first TMLU is negotiated with the rest of the team in Responsibilities & TMLUs and kept in the team's own TMLU records ("The first TMLU is negotiated and kept by the team, not by onboarding").
+2. Onboarding never allocates responsibilities and never negotiates, records or holds the content of a TMLU: in Responsibilities & TMLUs the team allocates the first responsibilities by consensus, then the first TMLU is negotiated and agreed by consensus, then recorded in the team's own TMLU records; the same for a transferred member ("The first TMLU is negotiated and kept by the team, not by onboarding"; steward survey, Team Management 5).
 3. Onboarding never employs, pays, equips or tests the person: the employee record, payroll, benefits and devices are the Management Team's, and access is granted in Identity & access management ("Onboarding does not employ or equip the new member").
+4. Coaching is not built into the introduction: it is offered on request, by a Coaching & Advice member not party to the matter ("Coaching is offered on request, not built into the introduction"; steward survey, Team Management 16).
 
 ## Error behaviour
 
@@ -91,7 +94,7 @@ Hand-overs to Responsibility allocation, TMLU negotiation and TMLU record keepin
 ## Open questions
 
 1. No context-map row carries the employee handed back from Talent acquisition to the Business Support Team's Membership & hiring, so no cross-domain contract was written and the tool design has no event.
-2. No context-map row carries onboarding training and materials, or team coaching, to Membership & hiring (the Team Management subdomains have no recorded links inside Business Support).
+2. No context-map row carries onboarding training and materials, or team coaching, to Membership & hiring (the Team Management subdomains have no recorded links inside Business Support). That coaching is on request, by a member not party to the matter, is settled (guarantee 4; steward survey, Team Management 16).
 3. No context-map row carries "devices, accounts and access are ready" to Membership & hiring.
 4. What is handed over with a member who arrives by transfer from the Technical Team, and through which link.
 5. What onboarding must cover, who judges that it has ended, and whether any record of it is kept beyond the two outputs.

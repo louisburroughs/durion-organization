@@ -5,13 +5,14 @@
 # sources: ontologies/technical/domain-models/domain-map.md (Talent Development),
 #          ontologies/technical/domain-models/journey-map.md (Keeping enough experienced mentors;
 #          Hiring a Technical Team member, stage 1),
-#          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026)
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6)
 # rules: none in a catalog (see the entry, Rules it depends on)
-# Not covered, because undecided: what counts as enough experienced mentors, and who sets it (every
-# scenario assumes a measure has been set and says nothing about its value); mentor load and
-# availability that are missing or out of date; when the comparison is made; whether a person looks
-# at a shortfall before it is raised; what closes or withdraws a raised shortfall; a persistent
-# shortfall; what a shortfall means for a placement by the Management Team.
+# Not covered, because undecided: what counts as enough experienced mentors and when a shortfall persists
+# (the team sets both; every scenario assumes the measure has been set and says nothing about its value);
+# mentor load and availability that are missing or out of date; when the comparison is made; whether a
+# person looks at a shortfall before it is raised; what closes or withdraws a raised shortfall; what a
+# shortfall means for a placement by the Management Team.
 # See Open questions in capabilities/mentor-capacity-monitoring.md.
 Feature: Mentor capacity monitoring
 
@@ -41,3 +42,11 @@ Feature: Mentor capacity monitoring
     And no staffing need is stated by the shortfall alone
     And no vacancy is opened on the shortfall alone
     And the team's own budget check and its consensus to open a vacancy still come before any vacancy
+
+  Scenario: A persistent shortfall is stated and passed on for reporting
+    Given the Technical Team has set when a mentor shortfall counts as persistent
+    And a mentor shortfall has been raised
+    When mentor capacity is compared again and the shortfall persists against the team's measure
+    Then it is stated that the shortfall persists
+    And the statement passes to Advancement and transfer reporting for the Management Team
+    And the shortfall is not escalated to the Management Team on that statement alone

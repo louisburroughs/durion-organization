@@ -78,7 +78,8 @@ operations:
     kind: command
     when_to_use: >-
       Use it when the Site reliability engineer has checked the drafted result
-      against the approved requirements and accepts it.
+      against the approved requirements, or until they are approved against
+      the team's own recorded targets, and accepts it.
     when_not_to_use: >-
       Never called by an AI agent. A shortfall is never confirmed as met.
     inputs:
@@ -87,6 +88,11 @@ operations:
         personal_data: false
         required: always
         note: ""
+      - fact: "The team's own recorded recovery targets"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "While no backup and recovery requirements are approved (Product Development 6)."
     outputs:
       - fact: "A recorded recovery result"
         to: "pt:subdomain/sre"
@@ -95,11 +101,11 @@ operations:
         to: "pt:role/delivery-engineer"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 5]
     errors:
       - "pt.not-ready.recovery-result-not-confirmed"
       - "pt.not-ready.backup-and-recovery-requirements-not-approved"
-      - "pt.undecided.go-live-without-met-recovery-rehearsal"
+      - "pt.not-ready.go-live-recovery-rehearsal-not-passed"
     permission: "pt:permission/recovery-exercising/approve-recovery-result"
     callers:
       roles:
@@ -111,8 +117,8 @@ operations:
       approver_role: "pt:role/site-reliability-engineer"
       moment: before_effect
       what_is_approved: "The drafted result, as met or as a shortfall."
-    open: true
-    open_note: "Contract open question 4: whether a failed first rehearsal stops the product going live."
+    open: false
+    open_note: "Settled 7 December 2026 (Product Development 6): no go-live without a passed rehearsal, against approved requirements or the team's recorded targets."
 
   - id: "pt:operation/recovery-exercising/decline-recovery-result"
     purpose: "Decline a drafted rehearsal result so that it does not stand."

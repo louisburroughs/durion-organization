@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/dispute-case-support
 graph_nodes: [bss:capability/dispute-case-support]
-sources: [bss:catalog/capability/dispute-case-support, bss:catalog/specification/dispute-case-support, bss:catalog/policy/legal-supports-disputes-run-by-the-management-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/contract/legal-hold-handling, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml]
+sources: [bss:catalog/capability/dispute-case-support, bss:catalog/specification/dispute-case-support, bss:catalog/policy/legal-supports-disputes-run-by-the-management-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/contract/legal-hold-handling, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)"]
 ---
 
 # Dispute case support: capability contract

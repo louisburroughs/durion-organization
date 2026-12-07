@@ -17,6 +17,10 @@ sources:
   - bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
   - tech:catalog/contract/member-transfer-handover
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)
 ---
 
 # TMLU negotiation
@@ -55,14 +59,14 @@ One of, from the journeys that use it:
 
 - A new member has joined the Business Support Team and has been passed on from onboarding for the first TMLU (`bss:journey/new-member-onboarding`, stage 4, after the allocation of first responsibilities at stage 3; [New member onboarding](new-member-onboarding.md), "Ends when"). In `tech:journey/transfer-to-business-support`, stage 6, "Onboarding into the Business Support Team", the new member is one who has moved from the Technical Team with a handover.
 - A review shows commitments that no longer fit (`bss:journey/tmlu-review-cycle`, stage 4).
-- A commitment that is not being met is to be renegotiated (`bss:journey/unfulfilled-commitment-resolution`, stage 2).
+- A commitment that is not being met is to be renegotiated (`bss:journey/unfulfilled-commitment-resolution`, stage 2), only after a TMLU review of it has been held (steward survey, Team Management 7, 7 December 2026).
 - A member is to cover a responsibility (`bss:journey/key-person-cover-planning`, stage 2), or responsibilities have been reallocated after a change in services (`bss:journey/responsibility-reallocation`, stage 3).
 
 ## Ends when
 
-The member and the rest of the team have negotiated the member's commitments, and the negotiated commitments have been passed to TMLU record keeping (`bss:capability/tmlu-record-keeping`) to be recorded in the team's own TMLU records (`bss:journey/new-member-onboarding`, stage 4, "Negotiation and recording of the first TMLU"; outcome "a recorded first TMLU").
+The member and the rest of the team have negotiated the member's commitments, the team has agreed them by consensus, and the agreed commitments have been passed to TMLU record keeping (`bss:capability/tmlu-record-keeping`) to be recorded in the team's own TMLU records (`bss:journey/new-member-onboarding`, stage 4, "Negotiation and recording of the first TMLU"; outcome "a recorded first TMLU").
 
-*Proposed:* "passed to TMLU record keeping" as the end point. The Business Support journeys put negotiation and recording in one stage and have no separate stage for the team's agreement of a TMLU, unlike the Technical Team's `tech:journey/first-tmlu-agreement`; whether the team agrees a TMLU by consensus is not recorded (open question 5).
+For a first TMLU, of a new or transferred member, the order is decided: first responsibilities are allocated by the team's consensus, then the first TMLU is negotiated and agreed by consensus, then recorded, all in Responsibilities & TMLUs (steward survey, Team Management 5, 7 December 2026). The Business Support journeys still put negotiation and recording in one stage, with no separate agreement stage (listed for the graph).
 
 ## Exceptions
 
@@ -74,12 +78,17 @@ Settled by a source:
 - **Facilitation is never a condition of a TMLU.** The member and the team may negotiate without it (`bss:catalog/contract/tmlu-commitment-negotiation-support`, guarantee 5, promised to every team).
 - **The procedures are not the team's.** The TMLU procedures sit in Governance, Management Team (Management domain map, Decisions from review, "Who owns the TMLU procedures?"). No catalog entry holds them.
 
+Settled by the steward survey (7 December 2026):
+
+- **A first TMLU is agreed by the team's consensus before it is recorded,** after the first responsibilities have been allocated by consensus, for a transferred member too (Team Management 5).
+- **A transferred member's first TMLU the member and the team cannot agree does not undo the transfer.** The transfer stands; the TMLU goes to mediation by a Coaching & Advice member who steps outside the debate, then to Governance (Management Team) for a new perspective, and returns to the team, which must then agree it itself; the transfer is reported with the TMLU marked pending (Team Management 6).
+- **Renegotiation follows a held review.** A commitment missed by its agreed date is renegotiated only after a TMLU review of it has been held (Team Management 7).
+- **Business Support may facilitate its own team's negotiation,** by a Coaching & Advice member not party to the matter, when the team asks; facilitation is still never a condition (Team Management 16).
+
 Not settled; each is an open question:
 
-- Whether the Business Support Team's TMLU facilitation facilitates a negotiation inside its own team. The facilitation contract leaves it undecided (`bss.undecided.tmlu-facilitation-of-own-team`), so no scenario is written for it.
 - What becomes of a transferred member's earlier TMLU with the Technical Team, and whether anything of it comes with the member.
-- Whether the first responsibilities of a member who arrives by transfer are allocated before the negotiation: the transfer journey's stage 6 uses no allocation capability.
-- The member and the rest of the team do not reach negotiated commitments.
+- A new hire's first TMLU, or a renegotiated TMLU, that the member and the team cannot agree.
 
 ## Rules it depends on
 
@@ -112,11 +121,11 @@ A member's TMLU, the commitments proposed and negotiated, and what is said in th
 ## Open questions
 
 1. **What becomes of a transferred member's earlier TMLU.** No source says whether the member's TMLU with the Technical Team ends, stays closed in that team's records, or informs the first TMLU here. The Technical Team's contracts leave the same point open (membership change handling, open question 8).
-2. **First responsibilities of a member who arrives by transfer.** `tech:journey/transfer-to-business-support`, stage 6, uses New member onboarding and TMLU negotiation only; `bss:journey/new-member-onboarding` allocates first responsibilities (stage 3) before the first TMLU (stage 4). Whether Responsibility allocation belongs in the transfer journey's stage 6 is for the steward.
-3. **Facilitation of the team's own negotiation.** The graph relates this capability to TMLU facilitation "when asked" and the Business Support journeys name the TMLU facilitator; no context-map row carries TMLU facilitation to the team's own Responsibilities & TMLUs, and whether Business Support facilitates its own negotiation is undecided (the like point for hiring is parked in the domain map, Decisions from review, 5 December 2026).
+2. Settled; no longer open: a transferred member's first responsibilities are allocated by the team's consensus before the first TMLU (steward survey, Team Management 5). `tech:journey/transfer-to-business-support`, stage 6, still uses no allocation capability (listed for the Technical Team's graph).
+3. Settled; no longer open: Business Support may facilitate its own team's negotiation by a member not party to the matter (steward survey, Team Management 16). Still open: no context-map row carries TMLU facilitation to the team's own Responsibilities & TMLUs.
 4. **The TMLU procedures.** They are not in a catalog, and the only context-map row brings them to TMLU facilitation, not to Responsibilities & TMLUs. What they require of a negotiation (who takes part, how commitments are accepted, the review cadence) is Open.
-5. **With whom the member negotiates, and how the TMLU is agreed.** The graph says "with the rest of the team"; the operating model says "with affected colleagues". Whether the whole team agrees every TMLU by consensus is not recorded for this team.
-6. **What happens when the member and the rest of the team do not reach negotiated commitments** on a first TMLU.
+5. **With whom the member negotiates.** The graph says "with the rest of the team"; the operating model says "with affected colleagues". Settled for a first TMLU: the team agrees it by consensus (steward survey, Team Management 5). Whether a renegotiated TMLU also needs the team's consensus is not recorded.
+6. **What happens when the member and the rest of the team do not reach negotiated commitments.** Settled for a transferred member's first TMLU (steward survey, Team Management 6; Exceptions). Still open for a new hire's first TMLU and for a renegotiation.
 7. **Whether the handover of a transferred member's skills and remaining development needs bears on the commitments.** It reaches Membership & hiring, not Responsibilities & TMLUs; no source says it is used in the negotiation.
 8. **Which law applies to a TMLU as an employment record**, and whether negotiated commitments bear on the employment agreement when an employee moves between teams: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.
 9. **Role question, parked:** who holds the Business Support TMLU record keeper role is a role question for the Management domain map's open questions.

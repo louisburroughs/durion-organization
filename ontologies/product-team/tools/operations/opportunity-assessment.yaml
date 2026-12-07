@@ -106,8 +106,8 @@ operations:
       - fact: "The opportunity assessment: who the product serves and why it falls outside the existing product's scope"
         to: "pt:subdomain/new-product-ontology-proposals"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "pt.declined.opportunity-assessment-not-accepted"
       - "pt.declined.idea-within-existing-product-scope"
@@ -121,9 +121,9 @@ operations:
       required: true
       approver_role: "pt:role/venture-proposer"
       moment: before_effect
-      what_is_approved: "The assembled case and its claims about who the product would serve, before it supports a proposal."
-    open: true
-    open_note: "Contract open question 5: whether the team agrees the assessment by consensus, or only the proposal."
+      what_is_approved: "The assembled case, its evidence of customer needs with its basis and its claims about who the product would serve, before it supports a proposal."
+    open: false
+    open_note: "Settled: the Venture proposer approves alone, consensus is for the proposal (Product Evolution 1); evidence of customer needs is a condition (Product Evolution 8). The code for missing evidence is not yet in errors.md."
 
   - id: "pt:operation/opportunity-assessment/read-opportunity-assessment"
     purpose: "Read the opportunity assessment for a new product idea and whether it is approved."

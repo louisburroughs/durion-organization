@@ -9,9 +9,10 @@
 #          ontologies/product-team/domain-models/domain-map.md (Purchasing & outside services; SRE),
 #          pt:catalog/contract/customer-support-to-sre-reported-incidents
 # rules: pt:catalog/invariant/consensus-not-voting
-# Not covered, because undecided: promised service levels; whether the design sets the limits for AI answering;
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6)
+# Not covered, because undecided: how promised service levels are read (the read link has no row yet);
 # how the proposal reaches and the decision returns from Consensus decisions & escalation; escalation alignment
-# with SRE beyond reported incidents; the self-service channel; support hours and on-call; what a design contains.
+# with SRE beyond reported incidents; support hours and on-call; what else a design contains.
 # See Open questions in capabilities/support-service-design.md.
 Feature: Support service design
 
@@ -44,3 +45,19 @@ Feature: Support service design
     When customer reports point to a product incident
     Then the escalation passes them to SRE as reported incidents
     And the incident is handled in SRE, not in Customer support
+
+  Scenario: The agreed design sets the AI limits and what makes a case escalated, disputed or sensitive
+    Given the team has agreed a support service design
+    When Support request handling triages and answers requests
+    Then it takes the design as an input
+    And AI answers on its own only within the limits the design sets, and a person takes the cases it makes escalated, disputed or sensitive
+
+  Scenario: Until the first design is agreed, a person handles every request
+    Given the team has not yet agreed a first support service design
+    When support requests arrive
+    Then a person handles every request
+
+  Scenario: A design is made against the promised service levels
+    Given service levels have been promised to customers and are kept in the contract register
+    When a support service design is proposed
+    Then it is designed against those promised service levels

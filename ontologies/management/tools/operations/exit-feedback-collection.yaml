@@ -19,7 +19,8 @@ operations:
     kind: command
     when_to_use: >-
       Use it when offboarding has signalled the departure of a person who is resigning or
-      retiring. The person may give reasons or not.
+      retiring, before the person's access is recovered. Answering is voluntary (steward survey
+      Human Resources 4).
     when_not_to_use: >-
       Do not use it on a team's removal of a member, or before a departure is signalled.
       Do not use it after a termination, a collective separation or a death until it is decided
@@ -35,12 +36,11 @@ operations:
         to: "open"
         personal_data: true
     preconditions: [1]
-    guarantees: [6]
+    guarantees: [6, 7, 8]
     errors:
       - "mgmt.not-ready.departure-not-signalled-for-exit-feedback"
       - "mgmt.not-ready.departure-not-established"
       - "mgmt.undecided.exit-feedback-for-other-departures"
-      - "mgmt.undecided.exit-feedback-timing"
       - "mgmt.undecided.exit-feedback-limits-not-set"
     permission: "mgmt:permission/exit-feedback-collection/request-exit-feedback"
     callers:
@@ -54,7 +54,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that the people asked were people whose departure had been signalled, and that the asking stayed within the set limits."
     open: true
-    open_note: "When the person is asked, how a person is reached once access is removed, and the limits AI works within are open (contract error behaviour; entry open questions 2 and 3). The destination is the person who leaves, who holds no role."
+    open_note: "The person is asked before access is recovered and may decline (steward survey Human Resources 4). The limits AI works within are open (entry open question 3). The destination is the person who leaves, who holds no role."
 
   - id: "mgmt:operation/exit-feedback-collection/record-exit-feedback"
     purpose: "Record the reasons a person gave for leaving."
@@ -142,7 +142,8 @@ operations:
       work in aggregate.
     when_not_to_use: >-
       Never use it to pass what one person said, or an aggregate that still points to one
-      person. Do not use it to tell a team why a member left.
+      person. Do not use it to tell a team why a member left: teams receive aggregates only
+      (steward survey Human Resources 4).
     inputs:
       - fact: "The exit feedback"
         from: "mgmt:subdomain/talent-retention"
@@ -153,11 +154,11 @@ operations:
         to: "mgmt:subdomain/organizational-well-being"
         personal_data: false
     preconditions: [1]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 9]
     errors:
       - "mgmt.not-found.exit-feedback-not-recorded"
       - "mgmt.undecided.exit-feedback-aggregation"
-      - "mgmt.undecided.exit-feedback-to-a-team"
+      - "mgmt.not-permitted.individual-exit-feedback-requested"
     permission: "mgmt:permission/exit-feedback-collection/hand-over-aggregate-signal"
     callers:
       roles:

@@ -56,9 +56,10 @@ Promises the Technical Team's Technical standards and Agent evaluation tooling t
 2. A draft binds no team; it stays advice until Standards approves it, and an approved version in force is unchanged by a draft (scenario "Drafted AI agent requirements bind no team"; Technical domain map, Decisions from review, "Who approves technical standards?" and "Who owns AI governance for product AI agents?").
 3. The draft applies the published security and privacy policies as published, keeps no version of its own and changes nothing in them (scenario "The draft applies the published security and privacy policies as they are"; Business Support policy, points 3 and 4).
 4. The draft sets no team's autonomy level, judges no team's agent and approves no release; each Product Team owns and oversees its own agent (scenario "The Product Team keeps owning and overseeing its own agent"; Product Team policy, points 1 and 2).
-5. Nothing is submitted to Standards from here: putting the draft forward is Technical standards' (graph relation; Technical context map, section 4, the row "AI agent and backup-and-recovery requirements proposed for approval" is Technical standards').
+5. Nothing is submitted to Standards from here: AI agent requirements are drafted only here, AI agent standards proposal hands the finished draft to Technical standards, and Technical standards submits it (scenario "A confirmed draft is handed on through AI agent standards proposal, not submitted from here"; decisions-steward-survey, AI & Agent Engineering 5 and Architecture & Standards 4; Technical context map, section 4, the row "AI agent and backup-and-recovery requirements proposed for approval" is Technical standards').
+6. A draft is not offered as criteria for agent evaluation tooling; the criteria come from the Product Team's own catalog and approved standards (scenario "A draft is not used as evaluation criteria"; decisions-steward-survey, AI & Agent Engineering 5).
 
-Not promised, because nothing recorded supports it: the route to Technical standards (open question 1); that a draft may serve as evaluation criteria (open question 3).
+Not promised, because nothing recorded supports it: the context-map row to Technical standards (open question 1).
 
 ## Error behaviour
 
@@ -74,8 +75,7 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | The capability is asked to set a team's autonomy level, judge or halt a team's agent, approve a release, submit to Standards, or require a team to adopt the draft | `tech.declined.outside-agent-requirements-drafting` | None of it is done here (guarantees 4 and 5) | The Product Team oversees its agent; Technical standards proposes; Standards approves |
 | The confirmed draft is to go to Technical standards and no context-map row carries it | `tech.undecided.agent-requirements-route-to-technical-standards` | Nothing crosses on an assumed link; the draft stays recorded here | Stops and raises the open question (open question 1) |
 | The security and privacy policies are to be taken in here and no context-map row carries them to Automation & agent tooling | `tech.undecided.policy-route-to-agent-requirements-drafting` | No policy is taken in on an assumed link | Stops and raises the open question (open question 2) |
-| A draft not yet approved is to serve as criteria for evaluation tooling a team relies on | `tech.undecided.proposed-requirements-as-evaluation-criteria` (existing) | The draft is not offered as approved criteria | Stops and raises the open question (open question 3) |
-| It is needed whether a draft is written here or in AI agent standards proposal | `tech.undecided.agent-requirements-drafting-and-proposal-split` | No second draft is written on an assumed split | Stops and raises the open question (open question 4) |
+| A draft not yet approved is to serve as criteria for evaluation tooling a team relies on | `tech.declined.draft-requirements-not-evaluation-criteria` | The draft is not offered as criteria (guarantee 6) | The Product Team supplies criteria from its catalog and approved standards |
 
 ## Rules enforced
 
@@ -91,7 +91,8 @@ Edges to other capabilities of `tech:journey/agent-evaluation-tooling-release` o
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Agent requirements drafting | parallel_with | Standards check definition (`tech:capability/standards-check-definition`) | Both in stage 1; check definition works only on approved standards (its precondition 1), drafting on requirements not yet approved; no source shows either using the other's output |
-| Agent requirements drafting | precedes | Agent evaluation tooling (`tech:capability/agent-evaluation-tooling`) | Stage 1 before stage 2; drafted requirements are one source of the evaluation criteria (its Inputs). Not `requires`: a Product Team's request or ontology rules can also call for and supply criteria, and whether a draft may serve is open (open question 3) |
+| Agent requirements drafting | precedes | Agent evaluation tooling (`tech:capability/agent-evaluation-tooling`) | Order only: stage 1 before stage 2. A draft is not a source of evaluation criteria (guarantee 6; decisions-steward-survey, AI & Agent Engineering 5); whether the edge and the stage 1 use stay is listed for the graph |
+| AI agent standards proposal (`tech:capability/ai-agent-standards-proposal`) | requires | Agent requirements drafting | AI agent standards proposal hands on only a finished draft written here (guarantee 5; decisions-steward-survey, AI & Agent Engineering 5 and Architecture & Standards 4). Outside this journey. Needs agreement from `tech-architecture-standards` |
 
 ## Links
 
@@ -103,7 +104,7 @@ Edges to other capabilities of `tech:journey/agent-evaluation-tooling-release` o
 
 ## Open questions
 
-1. The route of the confirmed draft to Technical standards (entry, open question 1). Needs agreement from `tech-architecture-standards`.
+1. The context-map row of the confirmed draft to AI agent standards proposal in Technical standards (entry, open question 1). Needs agreement from `tech-architecture-standards`.
 2. The route of the security and privacy policies to this subdomain (entry, open question 2). Needs agreement from `bss-data-management-security`.
-3. Whether a draft may serve as evaluation criteria before approval (entry, open question 3).
-4. The line with AI agent standards proposal (entry, open question 4).
+3. Decided: a draft is not evaluation criteria (decisions-steward-survey, AI & Agent Engineering 5).
+4. Decided: drafting is here; AI agent standards proposal hands on the finished draft (decisions-steward-survey, AI & Agent Engineering 5 and Architecture & Standards 4).

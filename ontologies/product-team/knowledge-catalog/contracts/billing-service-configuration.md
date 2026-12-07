@@ -19,60 +19,61 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
 ---
 
 # Billing service configuration (Product Team): capability contract
 
-Promises customers and the team that what the billing service charges is what the team agreed: the plans and prices set up are the agreed ones, and nothing changes in billing until a person has approved the setup. It states no law, and does not draw the line with the Management Team's capability of the same name. The grouping of inputs and outputs is *Proposed*.
+Promises customers and the team that what the billing service is configured with is what the team agreed: the team hands over its agreed prices and plans, a person approves the hand-over before it goes, and Revenue collection & billing operations (Management Team) configures them as a service without re-checking the price (steward survey, Go-to-Market 5). It states no law. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The product's plans | The plans the team has agreed and what each includes | Pricing & subscriptions (Plan and subscription design) | no | always |
-| The product's prices | The prices the team has agreed | Pricing & subscriptions (Price setting) | no | always |
-| The setup as it stands | What is set up in the billing service now | Pricing & subscriptions, through the embedded billing integration (DevOps) | no | always |
-| The approval or the decline | The Pricing steward's decision on a proposed setup | Pricing steward | no | for a setup to take effect |
+| The product's plans | The plans the team has agreed by consensus and what each includes | Pricing & subscriptions (Plan and subscription design) | no | always |
+| The product's prices | The prices the team has agreed by consensus | Pricing & subscriptions (Price setting) | no | always |
+| The configuration as it stands | What is configured in the billing service now | Revenue collection & billing operations (Management Team) | no | when a change is handed over |
+| The approval or the decline | The Pricing steward's decision on a proposed hand-over | Pricing steward | no | for a hand-over to go |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The proposed setup | How the agreed plans and prices would be set up, and what would change | Pricing steward | no |
-| The plans and prices as set up in the billing service | What can be ordered and at what price | Pricing & subscriptions (Subscription order handling); DevOps (the Delivery engineer, for the integration). Open: Revenue collection & billing operations (question 1) | no |
+| The proposed hand-over | The agreed plans and prices, and what would change in the billing service | Pricing steward | no |
+| The agreed prices and plans, handed over | What the team agreed, to be configured in the billing service | Revenue collection & billing operations (Management Team; steward survey, Go-to-Market 5). Open: no context-map row carries it | no |
 
 ## Preconditions
 
-1. The team has agreed the plans and prices to be set up (`pt:capability/consensus-decision-making`, on proposals from `pt:capability/price-setting` and `pt:capability/plan-and-subscription-design`; scenario "Agreed plans and prices are set up in the billing service").
-2. The embedded billing integration is running (`pt:capability/billing-integration-operation`; graph: "running of the embedded billing integration").
-3. For a setup to take effect: the Pricing steward has approved the proposed setup (same scenario).
+1. The team has agreed the plans and prices to be handed over by consensus (`pt:capability/consensus-decision-making`, on proposals from `pt:capability/price-setting` and `pt:capability/plan-and-subscription-design`; scenario "Agreed plans and prices are handed over for configuration"; steward survey, Go-to-Market 6).
+2. For a hand-over to go: the Pricing steward has approved the proposed hand-over (same scenario).
 
 ## Guarantees
 
-1. The plans and prices set up in the billing service are the ones the team agreed ("Agreed plans and prices are set up in the billing service").
-2. Nothing changes in the billing service until the Pricing steward approves the proposed setup ("A proposed setup changes nothing until it is approved").
-3. A declined proposal leaves the billing service unchanged and does not stand ("A declined setup does not stand").
-4. Nothing is set up for a price or plan the team has not agreed; configuration sets no price and designs no plan ("Only what the team has agreed is set up").
+1. The plans and prices handed over are the ones the team agreed ("Agreed plans and prices are handed over for configuration").
+2. Nothing is handed over until the Pricing steward approves the proposed hand-over ("A proposed hand-over goes nowhere until it is approved").
+3. A declined proposal is not handed over and does not stand ("A declined hand-over does not stand").
+4. Nothing is handed over for a price or plan the team has not agreed; the hand-over sets no price and designs no plan ("Only what the team has agreed is handed over").
+5. The team does not configure the billing service itself; Revenue collection & billing operations configures what is handed over as a service and does not re-check the price ("Revenue collection & billing operations configures without re-checking the price"; "The team does not configure the billing service itself"; steward survey, Go-to-Market 5).
 
 ## Error behaviour
 
-`pt.provider-unavailable.billing-service-not-reachable` is also defined with the contracts of *Winning a customer*; `pt.not-ready.prices-and-plans-not-agreed` is defined with the Price setting contract; the other codes are new with this contract.
+`pt.not-ready.prices-and-plans-not-agreed` is defined with the Price setting contract; the other codes are new with this contract. The undecided codes for the split with central billing and for existing subscribers are no longer used here (steward survey, Go-to-Market 5 and 14).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A setup is asked for a price or plan the team has not agreed | `pt.not-ready.prices-and-plans-not-agreed` | Nothing is set up (guarantee 4) | Takes the price or plan to the team's consensus decision |
-| A setup is to take effect, or is relied on, and the Pricing steward has not approved it | `pt.not-ready.billing-setup-not-approved` | The billing service is as it was (guarantee 2) | Takes the proposed setup to the Pricing steward |
-| The Pricing steward declined the proposed setup | `pt.declined.billing-setup-not-accepted` | The billing service is unchanged (guarantee 3) | Corrects the proposal and proposes it again |
-| A proposed setup, or the setup of a plan, is looked for and none is recorded | `pt.not-found.billing-setup-not-found` | Nothing is returned | Has a setup proposed |
-| Configuration is asked to set or change a price, or to define a plan | `pt.not-permitted.billing-setup-sets-no-prices` | No price or plan is set here (guarantee 4) | Takes it to Price setting or Plan and subscription design |
-| It must be known whether a part of the billing service's setup is the team's or Revenue collection & billing operations' | `pt.undecided.billing-configuration-split-with-central-billing` | Nothing outside plans and prices is changed on an assumption | Stops and raises the open question (entry, open question 1) |
-| A changed price or plan is to take effect for existing subscribers | `pt.undecided.revised-price-for-existing-subscribers` | No existing subscriber's price or plan is changed on an assumption | Stops and raises the open question (entry, open question 3) |
-| The billing service cannot be reached | `pt.provider-unavailable.billing-service-not-reachable` | Nothing is set up or changed | Tries again; tells the Delivery engineer |
+| A hand-over is asked for a price or plan the team has not agreed | `pt.not-ready.prices-and-plans-not-agreed` | Nothing is handed over (guarantee 4) | Takes the price or plan to the team's consensus decision |
+| A hand-over is to go, or is relied on, and the Pricing steward has not approved it | `pt.not-ready.billing-setup-not-approved` | Nothing is handed over (guarantee 2) | Takes the proposed hand-over to the Pricing steward |
+| The Pricing steward declined the proposed hand-over | `pt.declined.billing-setup-not-accepted` | Nothing is handed over (guarantee 3) | Corrects the proposal and proposes it again |
+| A proposed hand-over is looked for and none is recorded | `pt.not-found.billing-setup-not-found` | Nothing is returned | Has a hand-over proposed |
+| The hand-over is asked to set or change a price, or to define a plan | `pt.not-permitted.billing-setup-sets-no-prices` | No price or plan is set here (guarantee 4) | Takes it to Price setting or Plan and subscription design |
 
 ## Rules enforced
 
 - `pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit` (point 1): precondition 1, guarantees 1 and 4.
-- `pt:catalog/invariant/consensus-not-voting`: precondition 1 (a reading: see Price setting, open question 3).
+- `pt:catalog/invariant/consensus-not-voting`: precondition 1 (every new price, plan and price change is agreed by consensus; steward survey, Go-to-Market 6).
+- Product Team steward-survey decision, Go-to-Market 5: guarantee 5. Not yet a catalog rule.
 - Guarantees 2 and 3 rest on the graph's mode (candidate).
 
 ## Related capabilities
@@ -81,24 +82,23 @@ Edges to capabilities of `pt:journey/price-and-plan-change`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Billing service configuration (Product Team) | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | Only plans and prices the team has agreed are set up (precondition 1) |
-| Billing service configuration (Product Team) | requires | Billing integration operation (`pt:capability/billing-integration-operation`) | The setup is made through the embedded billing integration (precondition 2) |
-| Billing service configuration (Product Team) | parallel_with | Billing service configuration (`mgmt:capability/billing-service-configuration`) | Both are stage 6 and the split between them is not drawn |
-| Subscription order handling (`pt:capability/subscription-order-handling`) | requires | Billing service configuration (Product Team) | An order is activated only on a plan and price set up in the billing service (that contract's precondition 2) |
-| Billing service configuration (Product Team) | precedes | Revenue expectation forecasting (`pt:capability/revenue-expectation-forecasting`) | Stage 6 before stage 8; the forecast rests on the prices and plans the team set, not on the setup |
+| Billing service configuration (Product Team) | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | Only plans and prices the team has agreed are handed over (precondition 1) |
+| Billing service configuration (`mgmt:capability/billing-service-configuration`) | requires | Billing service configuration (Product Team) | Revenue collection & billing operations configures what the team hands over (steward survey, Go-to-Market 5). Replaces the earlier `parallel_with` |
+| Subscription order handling (`pt:capability/subscription-order-handling`) | requires | Billing service configuration (`mgmt:capability/billing-service-configuration`) | An order is activated only on a plan and price configured in the billing service. Replaces the earlier `requires` on this capability |
+| Billing service configuration (Product Team) | precedes | Revenue expectation forecasting (`pt:capability/revenue-expectation-forecasting`) | Stage 6 before stage 8; the forecast rests on the prices and plans the team set, not on the configuration |
+
+The earlier `requires` edge to Billing integration operation (`pt:capability/billing-integration-operation`) no longer holds: the team does not configure through the integration (steward survey, Go-to-Market 5).
 
 ## Links
 
 - Capability entry: [`../capabilities/billing-service-configuration.md`](../capabilities/billing-service-configuration.md)
 - Specification: [`../specifications/billing-service-configuration.feature`](../specifications/billing-service-configuration.feature)
 - Rules: [`../policies/prices-and-plans-within-the-team-pricing-limit.md`](../policies/prices-and-plans-within-the-team-pricing-limit.md), [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions: none on the split
-- Cross-domain contracts it relies on: none. The billing data that follows from subscriptions crosses under [`pricing-subscriptions-to-revenue-collection-billing-operations-billing-data`](pricing-subscriptions-to-revenue-collection-billing-operations-billing-data.md); no row carries a plan's setup to Revenue collection & billing operations or to DevOps.
+- Decisions: Product Team steward-survey decisions, Go-to-Market 5, 6 and 14.
+- Cross-domain contracts it relies on: none written. The hand-over needs a row and a cross-domain contract from Pricing & subscriptions to Revenue collection & billing operations; the billing data that follows from subscriptions crosses under [`pricing-subscriptions-to-revenue-collection-billing-operations-billing-data`](pricing-subscriptions-to-revenue-collection-billing-operations-billing-data.md).
 
 ## Open questions
 
-1. The split with `mgmt:capability/billing-service-configuration` (entry, open question 1). Needs agreement from `mgmt-finance-investor-relations`.
-2. Whether anything is needed from central billing before a setup is live (entry, open question 2).
-3. Existing subscribers (entry, open question 3).
-4. A setup found wrong after billing (entry, open question 4).
-5. No context-map row carries the setup between Pricing & subscriptions and DevOps; the two are in different domains of the team. Needs agreement from `pt-product-development`.
+1. No context-map row carries the hand-over of agreed prices and plans to Revenue collection & billing operations (entry, open question 7). Needs agreement from `mgmt-finance-investor-relations`.
+2. A configuration found wrong after billing (entry, open question 4).
+3. The graph's label, description and mode reason still describe the team configuring the billing service (entry, open question 1).

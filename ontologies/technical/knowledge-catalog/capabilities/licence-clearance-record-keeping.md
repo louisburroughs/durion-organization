@@ -13,11 +13,15 @@ sources:
   - tech:catalog/capability/vendor-and-licence-assessment
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
 ---
 
 # Licence clearance record keeping
 
-Keeps the record of the licence assessment behind each component the Technical Team recommends, so the basis for the recommendation can be shown later. It keeps a record; it assesses nothing, gives no legal opinion on a licence and records nothing about what a product ships.
+Keeps the record of the licence assessment and sourcing decision behind each component the Technical Team recommends, pointing to Business Support's licence clearance record for the licence advice, so the basis for the recommendation can be shown later. It keeps a record; it assesses nothing, gives no legal opinion on a licence and records nothing about what a product ships.
+
+It was decided that there are two records (steward survey, Architecture & Standards 7): Business Support's licence clearance record holds the licence advice and is authoritative on the licence; this record holds the sourcing decision and points to Business Support's record.
 
 The graph marks this capability `basis: proposal`: it was proposed by the domain agent and is named in no domain map.
 
@@ -27,7 +31,7 @@ Subdomain **Component sourcing (build or buy)**, in the Technical Team's **Archi
 
 The graph relates the capability to:
 
-- Business Support's **Intellectual property support** ("the open-source licence advice the record cites"). No context-map row runs between Component sourcing and Intellectual property support (Open questions 4).
+- Business Support's **Intellectual property support** ("the open-source licence advice the record cites"). The advice is recorded in Business Support's licence clearance record when it arrives, and this record points to it (decided). No context-map row runs between Component sourcing and Intellectual property support (Open questions 4).
 - Business Support's **Records management & retention** ("setting of the retention and legal-hold rules the record follows"). No context-map row carries those rules to the Technical Team (Open questions 4; the retention policy's own open question 2).
 
 ## Roles
@@ -50,20 +54,21 @@ Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason
 
 ## Ends when
 
-The licence record holds the approved assessment against its component, citing the licence advice it rests on where advice was given; or the basis behind a recommended component has been shown to whoever asked.
+The licence record holds the approved assessment and the sourcing decision against its component, pointing to Business Support's licence clearance record where advice was given; or the basis behind a recommended component has been shown to whoever asked. A licence record is a condition of Component intake (steward survey, Architecture & Standards 8).
 
 ## Exceptions
 
 Settled by the graph (candidate), a recorded decision or a catalog rule:
 
 - **Only an approved assessment is kept.** A drafted assessment the Sourcing analyst has not approved is not an assessment (Vendor and licence assessment, guarantee 2) and is not kept here (graph mode reason: "each approved assessment").
-- **The record gives no legal opinion.** It cites the licence advice Business Support gave, where advice was given (graph); the advice itself is Business Support's ([Open-source licence advice](../../../business-support/knowledge-catalog/capabilities/open-source-licence-advice.md)), and the assessment states technical fit only (Vendor and licence assessment, guarantee 4).
+- **The record gives no legal opinion.** It points to Business Support's licence clearance record, where advice was given (graph; steward survey, Architecture & Standards 7); the advice itself is Business Support's ([Open-source licence advice](../../../business-support/knowledge-catalog/capabilities/open-source-licence-advice.md)), and the assessment states technical fit only (Vendor and licence assessment, guarantee 4).
+- **Two records; Business Support's is authoritative on the licence.** Where the two seem to differ on a licence, Business Support's licence clearance record governs; this record holds the sourcing decision (steward survey, Architecture & Standards 7).
+- **No intake without a licence record.** Component intake requires a licence record for the component (steward survey, Architecture & Standards 8).
 - **Not the record of what a product ships.** Each Product Team records the third-party and open-source components its own product ships, using tooling the Technical Team provides (Technical domain map, Decisions from review; [policy](../policies/one-register-of-recommendations-and-adoptions.md), point 3).
 - **Retention and legal hold.** The record is one the Technical Team keeps itself; Records management & retention sets the rules and the holder carries them out, including suspending disposal under a legal hold ([policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), points 1 and 2).
 
 Not settled; each is an open question:
 
-- Whether this record and Business Support's licence clearance record are one record or two (Open questions 1).
 - Which components it covers: only recommended ones, or also those checked for a trial or a packaged innovation (Open questions 2).
 - What happens to an earlier record when the assessment is redone (Open questions 3).
 - How long a record is kept (Open questions 5).
@@ -93,10 +98,10 @@ None is needed. Vendors, components and licences are facts about organizations a
 
 ## Open questions
 
-1. **One record or two.** "Both teams have a licence-clearance record capability; whether they are one record or two is not stated" (gap, `tech:journey/build-or-buy-decision`, stage 5); "which record is authoritative is not decided" (gap, `bss:journey/open-source-licence-clearance`, stage 3). If they are one, stage 5 of this journey has one capability, not two.
+1. **One record or two.** Decided (steward survey, Architecture & Standards 7): two records; Business Support's holds the advice and is authoritative on the licence; this one holds the sourcing decision and points to it; advice is recorded on receipt and is an input to build-or-buy. Stage 5 of `tech:journey/build-or-buy-decision` keeps this capability; Business Support's recording moves to when the advice arrives (graph change listed in the survey knock-on notes; needs agreement from `bss-legal`).
 2. **Which components.** The graph description says "each component the Technical Team recommends". `tech:journey/technology-scouting-to-experiment` (stage 3, a licence check for a trial) and `tech:journey/innovation-packaging-and-release` (stage 2, before anything is recommended) also use it. Whether a record is kept for a component that is not, or not yet, recommended is not recorded.
 3. **A redone assessment.** When a licence changes and the assessment is redone (`tech:journey/recommended-component-watch`), whether the earlier record is kept beside the new one or replaced is not recorded. Nothing is overwritten by assumption.
 4. **Links the graph has and the context maps do not:** licence advice from Intellectual property support into the record; the retention and legal-hold rules from Records management & retention. Between domains only agreed messages cross.
 5. **Retention.** No period is set for the record (the retention policy's own open question 1), and how the team learns of a legal hold is not recorded.
-6. **Link to the register.** The Component maintainer links each register entry to its licence record (graph, contributing role). Whether a recommendation may be entered in the register before its licence record exists is not recorded.
+6. **Link to the register.** The Component maintainer links each register entry to its licence record (graph, contributing role). A component is not taken into the maintained set without a licence record (decided; steward survey, Architecture & Standards 8); whether a recommendation may be entered in the register before its licence record exists is still not recorded.
 7. **Role question, parked:** who holds the Sourcing analyst role is a role question for the Management domain map's open questions.

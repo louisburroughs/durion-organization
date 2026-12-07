@@ -70,6 +70,7 @@ operations:
       Use it when the members have introduced the new member to the team's ways of working.
     when_not_to_use: >-
       It records no assessment of the person and nothing a member said. It does not allocate a responsibility and records nothing of a TMLU.
+      Team coaching is not part of the introduction unless asked for (steward survey, Team Management 16), and nothing of a coaching session is recorded here.
     inputs:
       - fact: "That a person has been handed to the team as its new member"
         from: "bss:subdomain/membership-hiring"
@@ -86,7 +87,7 @@ operations:
         to: "bss:subdomain/membership-hiring"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 3]
+    guarantees: [1, 3, 4]
     errors:
       - "bss.not-ready.new-member-not-handed-over"
       - "bss.undecided.onboarding-coverage-and-completion"

@@ -19,11 +19,13 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
 ---
 
 # Health and safety obligation tracking: capability contract
 
-Promises the corporation that its workplace health and safety obligations are tracked in Compliance exactly as published, that Organizational well-being knows them, that the health and safety content of a filing or report comes only from what Organizational well-being recorded and reported back, and that nothing is reported to an authority until a role holder has approved it. It runs no day-to-day health and safety and states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the corporation that its workplace health and safety obligations are tracked in Compliance exactly as published, that Organizational well-being knows them, that the health and safety content of a filing or report comes only from what Organizational well-being recorded and reported back, and that nothing is reported to an authority from here: every report goes through Regulatory filings and inspections with one approval of the whole filing (steward survey Risk & Compliance 10). It runs no day-to-day health and safety and states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 

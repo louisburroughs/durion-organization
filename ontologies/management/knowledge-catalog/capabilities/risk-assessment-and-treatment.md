@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/risk-assessment-and-treatment]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk)
   - ontologies/management/domain-models/context-map.md (rows into Enterprise risk; Enterprise risk and Compliance; All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md

@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 5)
 ---
 
 # Support performance measurement: capability contract
@@ -41,6 +42,7 @@ Promises the Support specialist, the Customer insight steward and Customer feedb
 | --- | --- | --- | --- |
 | Support performance results | Each measure of handling for a period, computed by its rule | Support specialist; held in Customer support | no, once computed as measures; Open whether any result names a customer (open question 2) |
 | Satisfaction results | Customers' satisfaction with handling and resolution for a period | Customer feedback & discovery; Customer insight steward (graph relation "destination of satisfaction results as customer signals"; same domain, shared model) | Open (open question 2) |
+| Complaint results | Complaints for a period, reported apart from ordinary requests, each with the remedy chosen or the dispute referral | Support specialist; Customer feedback & discovery, which turns them into needs (steward survey, Customer Experience 5; row "questions & complaints") | no, once computed as measures; Open whether any result names a customer (open question 2) |
 
 ## Preconditions
 
@@ -53,12 +55,13 @@ Promises the Support specialist, the Customer insight steward and Customer feedb
 2. Satisfaction results are available to Customer feedback & discovery as customer signals, for the Customer insight steward ("Satisfaction results reach Customer feedback & discovery as customer signals"; graph relation and contributing edge).
 3. Results are never given as a decision on how support changes or on the roadmap, nor as a stated need ("Results inform the team and decide nothing"; `pt:catalog/invariant/consensus-not-voting`; *Designing and reviewing the support service*, stage 5).
 4. The measuring stays with the team in Customer support; Business Support's published analytics methods may be used without approval ("The team measures its own support"; `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`).
+5. Support requests marked as complaints are reported apart from ordinary requests, each with the remedy chosen or the dispute referral, and are available to Customer feedback & discovery to be turned into needs ("Complaints are reported separately, with their remedy or referral"; steward survey, Customer Experience 5).
 
-It promises nothing about which measures are taken, how satisfaction is gathered, whether complaints are measured apart from ordinary requests, measurement against promised service levels, or how long results are kept (open questions 1 to 3, 5 and 7).
+It promises nothing about which measures are taken, how satisfaction is gathered, measurement against promised service levels, or how long results are kept (open questions 1, 2, 5 and 7).
 
 ## Error behaviour
 
-`pt.not-found.support-performance-results-not-found`, `pt.not-ready.support-records-not-available`, `pt.declined.support-measures-are-not-a-decision`, `pt.undecided.support-measures-undefined`, `pt.undecided.satisfaction-gathering-not-agreed`, `pt.undecided.complaint-not-distinguished-from-request` and `pt.undecided.support-data-to-business-analytics-handover-not-agreed` are new with this contract and are proposed in the notes. The other codes exist. No scenario covers the `undecided` rows; they stop and raise the open question.
+`pt.not-found.support-performance-results-not-found`, `pt.not-ready.support-records-not-available`, `pt.declined.support-measures-are-not-a-decision`, `pt.undecided.support-measures-undefined`, `pt.undecided.satisfaction-gathering-not-agreed` and `pt.undecided.support-data-to-business-analytics-handover-not-agreed` are new with this contract and are proposed in the notes. The other codes exist. `pt.undecided.complaint-not-distinguished-from-request` is no longer used here: the steward survey settled it (Customer Experience 5). No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -69,7 +72,6 @@ It promises nothing about which measures are taken, how satisfaction is gathered
 | Support performance is to be measured and no measures or rules are recorded | `pt.undecided.support-measures-undefined` | Nothing is computed on an assumed measure | Stops and raises the open question (open question 1) |
 | Customers' satisfaction is to be gathered, and how, through which channel or whether a response may be tied to a customer contact is not decided | `pt.undecided.satisfaction-gathering-not-agreed` | No customer is asked, and no response is held, on an assumed rule | Stops and raises the open question (open question 2) |
 | A satisfaction result would carry a customer's or a customer contact's details into Customer feedback & discovery | `pt.undecided.customer-feedback-personal-data` | Nothing that names a person is passed on an assumed rule | Stops and raises the open question (open questions 2 and 7) |
-| Complaint handling is to be measured apart from ordinary support requests | `pt.undecided.complaint-not-distinguished-from-request` | No complaint measure is given on an assumed distinction | Stops and raises the open question (open question 3) |
 | Support data is to pass from Customer support to Business analytics | `pt.undecided.support-data-to-business-analytics-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (open question 4) |
 | Analysis of support data is to come from Business analytics to Customer support | `pt.undecided.analysis-findings-handover-not-agreed` | Nothing is taken in on an unrecorded link | Stops and raises the open question (open question 4) |
 
@@ -104,7 +106,7 @@ Not reported: an edge with Service credit and refund decisions or Customer dispu
 
 1. Which measures of handling and satisfaction are taken, by which rules, and whether they must follow Business Support's analytics methods.
 2. How customers' satisfaction is gathered (through the support channel or otherwise), and whether a response or a result may name a customer or a customer contact. No privacy requirement is published and no law is stated (US federal and state law, states not listed; Canada federal and provincial; no source in the RAG).
-3. Whether a complaint is recorded apart from an ordinary support request (journey gap at stage 1 of *Resolving a customer complaint*).
+3. Settled (steward survey, Customer Experience 5): a complaint is a support request marked as a complaint, reported separately here with its remedy or referral.
 4. No context-map row carries support data to Business analytics or analysis back to Customer support.
 5. Whether handling is measured against service levels promised to a customer in the contract register (Sales & customer contracts); no row reaches Customer support.
 6. Whether the row "questions & complaints" carries satisfaction results, or the domain's shared model is enough.

@@ -39,7 +39,12 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "Open: no context-map row carries audit findings to Compliance as shortfalls (contract open question 6)."
+        note: "Open: no context-map row carries the outside auditor's findings to Compliance as shortfalls (contract open question 6). They are recorded as given (steward survey Risk & Compliance 8)."
+      - fact: "A certification finding, refusal or loss"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "Passed on by Standards as a shortfall (steward survey Risk & Compliance 9); the context-map row is not yet added."
     outputs:
       - fact: "The shortfall record"
         to: "mgmt:subdomain/compliance"
@@ -48,7 +53,7 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 4, 6]
+    guarantees: [1, 4, 6, 10, 11]
     errors:
       - "mgmt.undecided.audit-shortfall-link-not-agreed"
       - "mgmt.undecided.operating-domain-of-control-not-recorded"
@@ -64,7 +69,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the shortfall stands as recorded against the control."
     open: true
-    open_note: "How findings of the outside auditor, a certification audit or a government inquiry arrive is open (contract open question 6). Whether recording needs an approval of its own is open (open question 7)."
+    open_note: "How findings of the outside auditor or a government inquiry arrive is open (contract open question 6); certification findings come from Standards (steward survey Risk & Compliance 9) once the row is added. Whether recording needs an approval of its own is open (open question 7)."
 
   - id: "mgmt:operation/control-remediation-follow-up/propose-control-fix"
     purpose: "Propose a fix for an open shortfall, to be agreed with the domain that operates the control and approved by the Compliance officer."
@@ -136,11 +141,10 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 7, 8]
     errors:
       - "mgmt.not-found.control-shortfall-not-found"
       - "mgmt.not-ready.fix-not-agreed-with-operating-domain"
-      - "mgmt.undecided.fix-disagreement-with-operating-domain"
     permission: "mgmt:permission/control-remediation-follow-up/approve-control-fix"
     callers:
       roles:
@@ -151,9 +155,9 @@ operations:
       required: true
       approver_role: "mgmt:role/compliance-officer"
       moment: before_effect
-      what_is_approved: "The fix, as the one agreed with the domain that operates the control."
+      what_is_approved: "The fix, as the one agreed with the domain that operates the control, or as resting on a legal obligation, which binds without that agreement."
     open: true
-    open_note: "What the approval tests, and what follows a disagreement, are open (contract open questions 2 and 7)."
+    open_note: "What the approval tests is open (contract open question 7). Decided 7 December 2026 (steward survey Risk & Compliance 8): a fix that meets a legal obligation binds, and any other disagreement goes to Governance (contract guarantees 7 and 8); the hand-over to Governance has no operation, context-map row or error code yet."
 
   - id: "mgmt:operation/control-remediation-follow-up/decline-control-fix"
     purpose: "Decline a proposed fix, so that it does not stand and the shortfall stays open."
@@ -201,8 +205,8 @@ operations:
       Use it when control testing has retested the control after the agreed fix was made.
     when_not_to_use: >-
       Do not use it because the fix was made: a shortfall stays open until the retest. It
-      makes no retest; control testing does. What follows a retest that still fails is not
-      decided.
+      makes no retest; control testing does. A retest that still fails keeps the same
+      shortfall open under a revised fix.
     inputs:
       - fact: "The shortfall record"
         from: "mgmt:subdomain/compliance"
@@ -220,11 +224,10 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1, 4]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 9]
     errors:
       - "mgmt.not-found.control-shortfall-not-found"
       - "mgmt.not-ready.control-not-retested"
-      - "mgmt.undecided.failed-retest-not-defined"
     permission: "mgmt:permission/control-remediation-follow-up/record-shortfall-closure"
     callers:
       roles:
@@ -237,7 +240,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the shortfall is closed on the retest result."
     open: true
-    open_note: "What follows a failed retest, and whether closing needs an approval of its own, are open (contract open questions 4 and 7)."
+    open_note: "Whether closing needs an approval of its own is open (contract open question 7). A failed retest keeps the same shortfall open under a revised fix (steward survey Risk & Compliance 8; contract guarantee 9); its refusal to close has no error code of its own yet."
 
   - id: "mgmt:operation/control-remediation-follow-up/list-open-shortfalls"
     purpose: "List the shortfalls that are open, each with its control and whether a fix is agreed."

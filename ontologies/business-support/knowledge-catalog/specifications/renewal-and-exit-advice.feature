@@ -8,7 +8,7 @@
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/contract-renewal-renegotiation-termination, stage 2;
 #          bss:journey/vendor-renewal-or-exit-advice),
 #          bss:catalog/contract/contract-obligation-advice (guarantee 2), pt:catalog/contract/team-vendor-management (guarantee 4),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3 and 10)
 # How long before the notice date the warning is given is not recorded; the last scenario does not state it.
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/legal-advice-from-third-party-expert-service
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
@@ -62,3 +62,10 @@ Feature: Renewal and exit advice
     Then the team is warned that the renewal and exit advice is not ready
     And no unapproved advice is released to the team
     And whether to renew, renegotiate or end, and whether to give notice, stay the team's decision
+
+  Scenario: Advice after a vendor incident draws on a summary, not the incident record
+    Given the team's vendor has had a security or data incident
+    And a summary of the incident's outcome and the notification decision has been passed on
+    When renewal and exit advice is prepared for the team
+    Then the advice takes account of the summary
+    And the incident record itself is not read

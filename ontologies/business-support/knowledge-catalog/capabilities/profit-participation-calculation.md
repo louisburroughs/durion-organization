@@ -16,6 +16,9 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
   - mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
 ---
 
 # Profit participation calculation
@@ -47,22 +50,27 @@ All roles are candidates from the graph; none is agreed.
 
 Candidate, from the graph: mode **AI-led and human-approved**, secondary mode **deterministic**, provider **in-house**. Reason given there: "The calculation follows Management's rules in code, but each result feeds people's pay, so an accountable role approves it before issue."
 
+It was decided on 7 December 2026 (steward survey, Financial Advisory 9) that figures that feed pay are reviewed by a Business Support role **and** confirmed against the books by Accounting & financial reporting (Management Team) before they are issued to a team. A team that disputes a figure takes it first to Product economics & profit participation, then to Accounting & financial reporting on the rules.
+
 ## Starts when
 
-A product-level P&L view exists for the product and the profit participation rules in force apply to it. In `bss:journey/new-product-economics` (stage 5, "Inclusion in profit participation") that is once the new product has been opened in the books (stage 3) and cost allocation and the product P&L have been extended to it (stage 4).
+A product-level P&L view exists for the product for a closed period (Financial Advisory 1) and the profit participation rules in force apply to it.
+
+It was decided on 7 December 2026 (Financial Advisory 10) that no profit participation figure is given for a proposed or pre-profit product until it has profit, and that stage 5 ("Inclusion in profit participation") leaves `bss:journey/new-product-economics`, the journey this entry was first written for.
 
 ## Ends when
 
-The team has been issued its profit participation, and the calculated allocation has been returned to Accounting & financial reporting. The capability ends with a calculated figure issued: it allocates nothing inside the team and pays nothing.
+The calculated allocation has been reviewed by the accountable Business Support role, returned to Accounting & financial reporting and confirmed there against the books, and the team has then been issued its profit participation (Financial Advisory 9). The capability ends with a confirmed figure issued: it allocates nothing inside the team and pays nothing.
 
 ## Exceptions
 
-- **The product still runs on a funding envelope, before any profit.** How the profit rules treat it is not in the repository (gap on stage 5 of the journey). Not settled; this is the case the journey is about (Open questions, 1).
+- **The product still runs on a funding envelope, before any profit.** No figure is calculated or issued until the product has profit (Financial Advisory 10). Whether the rules need a pre-profit rule of their own is for Accounting & financial reporting.
+- **Accounting & financial reporting does not confirm the figure against the books.** Nothing is issued to the team; the figure is calculated again (Financial Advisory 9).
+- **A team disputes its figure.** The dispute comes first to Product economics & profit participation; a dispute about the rules then goes to Accounting & financial reporting (Financial Advisory 9).
 - **No profit participation rule is in force.** Nothing is calculated (Management cross-domain contract for the rules, Error behaviour).
 - **A case no rule covers**, or a rule that turns on a definition that is not set (distributable profit, losses, reserves). Business Support supplies no rule of its own; the case goes back as undecided (same contract, Permitted interactions and Error behaviour).
-- **The period is not closed.** Whether a participation may be calculated from a period that is not closed is not settled; the Product P&L reporting contract raises the same point for the view.
-- **The Management Team does not agree with the calculated figures.** Whether it confirms them before issue, and where a disagreement goes, is not stated (gap on stage 4 of `bss:journey/profit-participation-calculation`).
-- **A team questions its figure.** That is `bss:journey/profit-participation-query`, not covered here.
+- **The period is not closed.** No product-level P&L view is built for it (Financial Advisory 1), so nothing is calculated.
+- **A team questions its figure.** The route is set out above; the journey is `bss:journey/profit-participation-query`, not covered here.
 
 ## Rules it depends on
 
@@ -76,7 +84,7 @@ The profit participation rules themselves are in no knowledge catalog (the Manag
 
 ## Used by
 
-- `bss:journey/new-product-economics`, "Setting up the economics of a new product", **stage 5**, "Inclusion in profit participation".
+- `bss:journey/new-product-economics`, "Setting up the economics of a new product", **stage 5**, "Inclusion in profit participation". By the decision of 7 December 2026 (Financial Advisory 10) this stage leaves the journey; the use is to be removed from the graph.
 - Other Business Support journeys: `bss:journey/profit-participation-calculation` (stages 3, 4 and 5), `bss:journey/profit-participation-query` (2 and 4), `bss:journey/credit-refund-financial-effect` (6), `bss:journey/product-end-economics` (5), `bss:journey/profit-rule-or-limit-change-impact` (2), `bss:journey/profit-share-allocation` (1).
 - Management Team journeys: `mgmt:journey/profit-participation-determination` (2), `mgmt:journey/profit-participation-rule-change` (5), `mgmt:journey/product-financial-wind-down` (5), `mgmt:journey/profit-share-bonus-payout` (1), `mgmt:journey/mgmt-profit-share-allocation` (1).
 - Product Team journey: `pt:journey/profit-share-allocation` (2). Technical Team journey: `tech:journey/profit-share-allocation-cycle` (1).
@@ -93,12 +101,12 @@ Only the first was examined for this draft.
 
 ## Open questions
 
-1. **How the profit rules treat a product still running on a funding envelope, before profit** (gap on stage 5 of the journey). Until it is recorded, what "inclusion in profit participation" produces for a new product is not known: a figure of nothing, no figure, or a figure under a rule of its own. Funding for products that are not yet profitable is still to define (Product Team domain map, open question 4). Needs agreement from `mgmt-finance-investor-relations`.
+1. *Decided 7 December 2026 (Financial Advisory 10):* no figure until the product has profit; stage 5 leaves `bss:journey/new-product-economics`. From which point a product counts as having profit, and whether the rules need a pre-profit rule, is for Accounting & financial reporting (`mgmt-finance-investor-relations`).
 2. **The rules themselves are not recorded**, nor are the definitions they turn on: distributable profit, cost allocation, the treatment of losses and reserves, payout timing (Management policy, open questions). The calculation cannot be specified beyond "under the rules in force".
-3. **Does the Management Team confirm the calculated figures before they are issued to the team?** Not stated (gap on stage 4 of `bss:journey/profit-participation-calculation`; the Management cross-domain contract, open question 4). The order of "returned" and "issued" depends on it.
+3. *Decided 7 December 2026 (Financial Advisory 9):* Accounting & financial reporting confirms the calculated figures against the books before they are issued to the team; so the allocation is returned first and the figure is issued after confirmation. Needs agreement from `mgmt-finance-investor-relations`, whose cross-domain contract (its open question 4) and graph need the confirming step.
 4. **The profit participation statement is not defined.** The context map lists it as a message still to define as a catalog entry ("Next steps", 2). What is issued to a team is described here only as "its profit participation".
-5. **When and how often the calculation is made**, and whether it may rest on a period that is not closed. Not recorded.
-6. **When the new product enters the calculation**: from the period it is opened in the books, from its first revenue, or from another point. Not recorded.
+5. **When and how often the calculation is made.** Not recorded. It rests on a view for a closed period only (Financial Advisory 1).
+6. **When the new product enters the calculation**: once it has profit (Financial Advisory 10); what counts as having profit is not recorded.
 7. **Whether a calculated allocation ever names a member.** The maps say "each team's share" (Management cross-domain contract, open question 3). Treated here as per team and not personal data; if it can name a member, it is personal data and feeds a person's pay.
 8. **Teams without a product.** The domain map says "each team's profit participation"; the Technical and Business Support Teams are funded by a share of company profits, and the graph gives no destination in the Management Team. What the calculation starts from for those teams (there is no product-level P&L) is not recorded. No context-map row carries profit participation to Business Support's own Team budget & profit-share allocation or to the Management Team's.
 9. **How service credits and refunds enter the amount.** The graph has the Service credit financial advisor contribute it; no rule says how.

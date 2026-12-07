@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
 ---
 
 # Certification and external audits: capability contract
@@ -30,7 +32,7 @@ Promises the Management Team, and every team whose work a certification covers, 
 | --- | --- | --- | --- | --- |
 | The decision to seek a certification | That Durion seeks a given certification | Open: who decides is not set (journey *Gaining and keeping a certification*, stage 1 gap) | no | when a certification is first sought |
 | The audit that falls due | That a surveillance or renewal audit of a certification Durion holds is due | Standards & certification bodies (external party, through an anti-corruption layer); Standards | no | when an audit of a held certification is due |
-| The certification body engaged | Which outside body certifies Durion for the certification | Open: whether it is chosen and bought in Procurement is not decided (journey stage 2; Procurement policy, open question) | no | always, before an audit is handed over |
+| The certification body engaged | Which outside body certifies Durion for the certification | Procurement, which chooses and buys it and holds the contract (Shared Operations 7) | no | always, before an audit is handed over |
 | The audit evidence | What shows that the certification's requirements are met. From the workplace systems and asset register (Workplace technology administrator, same domain); technical input (Chief technology officer); records (Business Support's records production; Open: no context-map row); readiness results (Compliance's control testing; Open: no context-map row) | Open as noted | Open: whether evidence may show a person (entry, open question 8) | when an audit is handed over |
 | The body's outcome | The certification gained, kept, or not, and the findings of the audit | Standards & certification bodies (external party, through an anti-corruption layer; context map, "Certifications, audits") | Open, as for the evidence | when the body has audited |
 
@@ -40,7 +42,7 @@ Promises the Management Team, and every team whose work a certification covers, 
 | --- | --- | --- | --- |
 | The audit handed over, with the reviewed evidence | That an audit and its evidence went to the certification body | Standards & certification bodies (external party, through an anti-corruption layer) | Open, as for the evidence |
 | The certification status | Which certifications stand as gained or kept, on the body's outcome | Standards (held). Open: who else receives it | no |
-| The findings, for follow-up | What the certification body found to correct | Compliance, for control remediation follow-up. Open: no context-map row carries it (entry, open question 4) | Open, as for the evidence |
+| The findings, for follow-up | What the certification body found to correct | Compliance, for control remediation follow-up (Shared Operations 3). Open: no context-map row carries it yet (entry, open question 4) | Open, as for the evidence |
 
 ## Preconditions
 
@@ -56,6 +58,8 @@ Promises the Management Team, and every team whose work a certification covers, 
 3. A certification stands as gained or kept only on the certification body's outcome, recorded with its findings as coming from the body ("A certification stands as gained or kept only on the certification body's outcome").
 4. A certification's requirement binds no team unless it has been approved as a standard in Standards ("A certification's requirements bind no team until approved as a standard"; Management domain map, Standards row, "Only approved standards bind teams").
 5. No control status is set and no finding is closed here: control status is approved in Compliance (control testing contract) and findings are corrected in control remediation follow-up (journey stage 5). From the entry; no scenario.
+6. The audit's findings go to Compliance, and are not handled as shortfalls in Standards ("The audit's findings go to Compliance"; Shared Operations 3).
+7. The certification body is engaged through Procurement, which holds its contract ("The certification body is bought in Procurement"; Shared Operations 7).
 
 ## Error behaviour
 
@@ -73,14 +77,13 @@ Codes marked (existing) are in the Management `contracts/errors.md`; the others 
 | It is needed whether Compliance is the single point of contact with the certification body | `mgmt.undecided.certification-body-contact-point` | Open | Stops and raises the open question (entry, open question 2) |
 | It must be known whether a test belongs to the outside financial audit, a certification audit or control testing | `mgmt.undecided.audit-and-control-testing-split-not-defined` (existing) | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
 | The findings are to reach Compliance for follow-up and no agreed link carries them | `mgmt.undecided.audit-shortfall-link-not-agreed` (existing) | The findings stay recorded in Standards; nothing is passed on an assumed link | Stops and raises the open question (entry, open question 4) |
-| It is needed whether the certification body is chosen and bought in Procurement | `mgmt.undecided.outside-provider-choice-owner` (existing) | Open | Stops and raises the open question (entry, open question 5) |
 | The engagement may need a signature, and who signs is not recorded | `mgmt.undecided.purchase-contract-and-signature` (existing) | Open; the delegated signature limits are not defined | Stops and raises the open question (entry, open question 5) |
 | Records from Business Support, or readiness results from Compliance, are needed as evidence and no agreed link carries them | `mgmt.undecided.certification-evidence-link-not-agreed` | Nothing is asked for on an assumed link | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
 
 - Management domain map, Standards row, "Only approved standards bind teams" (no catalog entry): guarantee 4 and the not-permitted error.
-- `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: its open question on outside expert services shows as `mgmt.undecided.outside-provider-choice-owner`.
+- `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: point 1, with Shared Operations 7 (Procurement buys and holds the contract for what the corporation uses), in guarantee 7.
 - `mgmt:catalog/policy/outside-audit-arranged-in-governance`: the outside audit of the books and controls is not this capability (entry, "Where it sits").
 - External parties connect through an anti-corruption layer (Management context map, section 3; no catalog rule): the external-party rows of Inputs and Outputs.
 
@@ -90,7 +93,9 @@ Edges to other capabilities of `mgmt:journey/control-testing-cycle` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Certification and external audits | precedes | Control remediation follow-up (`mgmt:capability/control-remediation-follow-up`) | Order of the journey only (stage 3, then stage 4). Not `requires`: no agreed link carries a certification audit's findings to Compliance (`mgmt.undecided.audit-shortfall-link-not-agreed`) |
+| Certification and external audits | precedes | Control remediation follow-up (`mgmt:capability/control-remediation-follow-up`) | Order of the journey (stage 3, then stage 4); the findings go to Compliance (Shared Operations 3). Not `requires` until a context-map row carries them (`mgmt.undecided.audit-shortfall-link-not-agreed`) |
+
+In `mgmt:journey/certification-and-external-audit`, the edge from this capability to Standards exception and non-conformance handling is proposed for removal: findings go to Compliance, not to Standards (Shared Operations 3).
 
 Control testing and Outside auditor arrangement are in the same stage. Whether a certification audit runs beside them, in an order, or is part of the same testing is the recorded gap of stage 3, so no edge is reported.
 
@@ -107,7 +112,7 @@ Control testing and Outside auditor arrangement are in the same stage. Whether a
 1. Who decides to seek a certification (entry, open question 1).
 2. Whether Compliance is the single point of contact with a certification body (entry, open question 2).
 3. How a certification audit, the outside audit and control testing divide one cycle (entry, open question 3). Needs agreement from `mgmt-risk-compliance` and `mgmt-strategy-governance`.
-4. How findings reach Compliance, and records reach Standards from Business Support (entry, open questions 4 and 6). Needs agreement from `mgmt-risk-compliance` and `bss-data-management-security` (Records management & retention).
-5. How the body is engaged and who signs (entry, open question 5).
+4. The row that carries findings to Compliance (they go there: Shared Operations 3), and how records reach Standards from Business Support (entry, open questions 4 and 6). Needs agreement from `mgmt-risk-compliance` and `bss-data-management-security` (Records management & retention).
+5. Who signs the engagement; the body is bought in Procurement (Shared Operations 7; entry, open question 5).
 6. Whether the link with the certification bodies should have a contract of its own: the template allows an external party as one end of a cross-domain contract, and the standing brief covers hand-overs to another domain only.
 7. What a certification standard requires of its audits, and which certifications Durion seeks: no source in the RAG.

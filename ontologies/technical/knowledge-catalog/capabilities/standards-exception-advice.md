@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/capability/standards-exception-and-non-conformance-handling
   - mgmt:catalog/contract/standards-exception-and-non-conformance-handling
   - mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 6)
 ---
 
 # Standards exception advice
@@ -77,6 +78,7 @@ No catalog policy or invariant governs this capability, and none was written. Re
 
 - `pt:journey/external-change-into-roadmap`, stage 4, "Request for an exception, where needed", with Standards exception and non-conformance handling. The specification and contract are written for this journey.
 - Also, in the graphs, not taken through phase 5 here: `tech:journey/standards-exception-advice` (stage 2), `mgmt:journey/standard-exception-request` (stage 2), `mgmt:journey/standard-non-conformance` (stage 2), `pt:journey/standards-exception` (stage 2) and `bss:journey/policy-non-conformance` (stage 3).
+- Decided, not yet in the graph: `mgmt:journey/certification-and-external-audit`, a new stage between the external audit (stage 4) and the correction of findings (stage 5), so that Standards decides an exception arising from an audit only after this advice (steward survey, Architecture & Standards 6; needs agreement from `mgmt-shared-operations`).
 
 ## Specification
 

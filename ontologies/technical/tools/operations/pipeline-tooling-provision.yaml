@@ -84,11 +84,12 @@ operations:
     purpose: "Approve a drafted release, so that it may be made available to the Product Teams."
     kind: command
     when_to_use: >-
-      Use it when a person holding the Pipeline tooling engineer role has examined the drafted release
-      and its test in the sandbox and agrees teams may take it up.
+      Use it when a person holding the Pipeline tooling engineer role, who did not build the release,
+      has examined the drafted release and its test in the sandbox and agrees teams may take it up.
     when_not_to_use: >-
-      Never called by an AI agent. It binds no team to take the release up, records no recommendation
-      and does not make the release available by itself.
+      Never called by an AI agent, and never by the engineer who built the release. It binds no team
+      to take the release up, records no recommendation and does not make the release available by
+      itself.
     inputs:
       - fact: "The drafted release, awaiting approval"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
@@ -103,7 +104,7 @@ operations:
         to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
     preconditions: [3]
-    guarantees: [2]
+    guarantees: [2, 7]
     errors:
       - "tech.not-found.pipeline-tooling-release-not-found"
     permission: "tech:permission/pipeline-tooling-provision/approve-release"
@@ -116,9 +117,9 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "That the drafted release may be made available to the Product Teams."
-    open: true
-    open_note: "Which role approves is not named in the graph; the accountable role is assumed (contract open question 3)."
+      what_is_approved: "That the drafted release may be made available to the Product Teams; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4)."
+    open: false
+    open_note: "The error code for an approval by the builder is proposed and not yet in errors.md (tech.declined.pipeline-tooling-release-approved-by-builder)."
 
   - id: "tech:operation/pipeline-tooling-provision/decline-release"
     purpose: "Decline a drafted release, so that no team receives it."
@@ -169,32 +170,28 @@ operations:
       into its own pipeline.
     when_not_to_use: >-
       It runs no team's pipeline, deploys nothing and tells no team it must take the release up. It
-      records no recommendation or adoption; that is the register's. How a release is versioned, and
-      whether it waits for validation and packaging, is open.
+      records no recommendation or adoption; that is the register's. A release without a Semantic
+      Versioning version number is not made available; it does not wait for validation or packaging.
     inputs:
       - fact: "The drafted release, awaiting approval"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
         required: always
-        note: "Approved drafts only."
+        note: "Approved drafts only, each with a Semantic Versioning version number (decision, Delivery Practices & Tooling 4)."
       - fact: "The approval or the decline of a drafted release"
         from: "tech:role/pipeline-tooling-engineer"
         personal_data: false
         required: always
+        note: "From a Pipeline tooling engineer other than the builder."
     outputs:
       - fact: "The release of pipeline tooling"
         to: "pt:subdomain/devops"
         personal_data: false
-      - fact: "The release for validation and packaging"
-        to: "open"
-        personal_data: false
     preconditions: [4]
-    guarantees: [3, 4, 5, 6]
+    guarantees: [3, 4, 5, 6, 7]
     errors:
       - "tech.not-ready.pipeline-tooling-release-not-approved"
       - "tech.declined.pipeline-tooling-is-provided-not-run"
-      - "tech.undecided.pipeline-tooling-release-practice-not-defined"
-      - "tech.undecided.pipeline-tooling-route-not-agreed"
     permission: "tech:permission/pipeline-tooling-provision/publish-release"
     callers:
       roles:
@@ -205,9 +202,9 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "The release being made available, before any team receives it."
-    open: true
-    open_note: "The release practice and the route to validation and packaging are open (contract open questions 1 and 2)."
+      what_is_approved: "The release being made available, before any team receives it, by a Pipeline tooling engineer other than its builder."
+    open: false
+    open_note: "Released directly on the row 'pipeline tooling, CI checks', with Semantic Versioning (decision, Delivery Practices & Tooling 4). The error code for a release without a version number is proposed and not yet in errors.md (tech.not-ready.pipeline-tooling-release-not-versioned)."
 
   - id: "tech:operation/pipeline-tooling-provision/read-release"
     purpose: "Read an available release of pipeline tooling and the practice it carries out."
@@ -257,6 +254,5 @@ events:
     operation: "tech:operation/pipeline-tooling-provision/publish-release"
 
 open_questions:
-  - "The release and versioning practice, and whether a release waits for validation and packaging, are open (contract open question 1)."
-  - "No operation takes in a need, an experiment result or a sandbox, or passes a release to validation, packaging or the register, over an agreed link: no context-map row carries them (contract open question 2)."
+  - "No operation takes in a need, an experiment result or a sandbox, or passes a release to the register, over an agreed link: no context-map row carries them (contract open question 2)."
   - "The cross-domain contract for the row \"pipeline tooling, CI checks\" names only the dependency watch tooling in its Exposed table; the release of pipeline tooling is to be added there."

@@ -16,6 +16,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
 ---
 
 # Responsibility allocation: capability contract
@@ -29,7 +30,7 @@ Promises the Technical Team's members that each responsibility considered is hel
 | The team's responsibilities, set out | The responsibilities the team has to cover | Responsibilities & TMLUs (specification, Background). Which capability sets them out is Open (open question 4) | no | always |
 | The members available to hold them | Who is a member of the team and what each already holds | Responsibilities & TMLUs. In the journey, the new member arrives from Onboarding & capability assessment; no context-map row carries it (open question 1) | yes; held in the team's own records, in Responsibilities & TMLUs | always |
 | The members' load and skills, and the gaps in the allocation | What an AI agent may show to help the members agree | Open: what may be read is not decided (open question 6) | yes | Open |
-| The member's agreement to take a responsibility | Agreement given or not given | Responsibilities & TMLUs (the member concerned; no role in the graph stands for a member) | yes; held in the team's own records | always |
+| The member's agreement to take a responsibility | Agreement given or not given, by the member and the affected colleagues (Team Management 1) | Responsibilities & TMLUs (the member concerned and the affected colleagues; no role in the graph stands for a member) | yes; held in the team's own records | always |
 | The development plan | Open: whether and how it bears on the first responsibilities (open question 2) | Onboarding & capability assessment | yes | Open |
 
 ## Outputs
@@ -47,7 +48,7 @@ Promises the Technical Team's members that each responsibility considered is hel
 
 ## Guarantees
 
-1. Each responsibility allocated is held by a member who agreed to take it ("A new member's first responsibilities are allocated by agreement").
+1. Each responsibility allocated is held by a member who agreed to take it, with the affected colleagues' agreement; an agreed allocation needs no whole-team consensus ("A new member's first responsibilities are allocated by agreement"; "An agreed allocation needs no whole-team consensus"; Team Management 1).
 2. The allocated commitments are available to the Work coordinator for planning the team's work (same scenario; graph relation to Project management).
 3. No responsibility is allocated to a member who has not agreed to take it, and the responsibilities already allocated stand ("No responsibility is allocated to a member who has not agreed to take it").
 4. A disagreement over who takes a responsibility is brought to the team's consensus decision, and the responsibility is not allocated until the team has decided ("A disagreement over who takes a responsibility goes to the team's consensus decision").
@@ -101,7 +102,7 @@ No edge to `tech:capability/development-planning` beyond the order of the stages
 
 1. Whether a new hire placed by the Management Team is a member on placement alone, or only after the team's own selection or admission (journey stage 1, gap; entry, open question 1). Precondition 2 cannot be checked fully until it is decided.
 2. How the development plan and the first responsibilities relate (journey stage 7, gap; entry, open question 2).
-3. Whether every allocation needs the team's consensus or only a disputed one (entry, open question 3). The fourth error row covers both readings.
+3. *Closed (Team Management 1):* only a disputed allocation goes to the team's consensus; an agreed one needs the agreement of those affected only.
 4. Which capability sets the team's responsibilities out (precondition 1).
 5. Where the allocation is recorded, and for how long.
 6. What an AI agent may read to show load, skills and gaps; TMLUs are confidential to the team.

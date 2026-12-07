@@ -11,7 +11,7 @@ context_map_link:
   carries: The customer off-boarding process the team carries out
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/contract-support, pt:subdomain/customer-success-accounts]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/off-boarding-process-development, bss:catalog/specification/off-boarding-process-development, pt:catalog/policy/team-carries-out-customer-off-boarding, pt:catalog/contract/customer-off-boarding]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/off-boarding-process-development, bss:catalog/specification/off-boarding-process-development, pt:catalog/policy/team-carries-out-customer-off-boarding, pt:catalog/contract/customer-off-boarding, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13)"]
 ---
 
 # Contract support to Customer success & accounts, the customer off-boarding process: cross-domain contract
@@ -43,11 +43,11 @@ Contract support (Business Support Team, Legal) owns the meaning of the off-boar
 
 ## Permitted interactions
 
-Open which kind of interface this is: a **service** the team uses, or a **published constraint with help to meet it** (open question 2). It is never a routine approval gate (context-map design rules).
+Both kinds, by part (decided 7 December 2026, Legal 13): the data rules, legal holds and contract obligations inside the process are **published constraints with help to meet them**, which bind the team; the rest of the process is a **service** the team may depart from with a recorded reason. At each ending the team reads the published process; it is not developed again. It is never a routine approval gate (context-map design rules).
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Customer success & accounts (Product Team) | Read the current process; ask for help with it; carry out the off-boarding of its customer | Treat the process as an approval or a refusal of an off-boarding |
+| Customer success & accounts (Product Team) | Read the current process; ask for help with it; carry out the off-boarding of its customer; depart from a part that is not a data rule, a legal hold or a contract obligation, recording its reason | Treat the process as an approval or a refusal of an off-boarding; depart from a data rule, a legal hold or a contract obligation |
 | Contract support | Publish the process and its revisions, and explain them | End a subscription, close an environment or handle customer data; approve or refuse an off-boarding; set a data rule; make its sign-off a step of the team's off-boarding |
 
 ## Shared meaning
@@ -64,7 +64,7 @@ Open which kind of interface this is: a **service** the team uses, or a **publis
 | --- | --- | --- |
 | The process is asked for and none is published | `bss.not-found.no-off-boarding-process-published` | Asks Contract support; prepares no case on an assumed process |
 | The team asks for its off-boarding to be carried out, approved or refused | `bss.declined.off-boarding-carried-out-by-the-product-team` | Carries it out and decides itself |
-| The team asks to depart from the published process | `bss.undecided.departure-from-off-boarding-process` | Stops and raises the open question |
+| The team departs from a binding part of the process (a data rule, a legal hold or a contract obligation) | Code needed: see the survey knock-on notes for `bss-legal` (replacing `bss.undecided.departure-from-off-boarding-process`) | Follows the binding part; departs only from the rest, recording its reason |
 | Feedback is to come back | `bss.undecided.contract-support-handover-message` | Stops and raises the open question |
 
 ## Links
@@ -77,6 +77,6 @@ Open which kind of interface this is: a **service** the team uses, or a **publis
 ## Open questions
 
 1. The row is one-way. The graph names "feedback on how the process works in use" from Customer success & accounts, and `bss:journey/customer-off-boarding-process-development`, stage 6, collects it; no row carries it back.
-2. Whether the process binds the team or is a service it may depart from (capability entry, open question 1). The Product Team's contract promises to follow it "and no other". Needs agreement from `pt-customer-experience`.
+2. *Closed by Legal 13:* the data rules, legal holds and contract obligations inside it bind; the rest is a service. The Product Team's contract ("and no other") now states an old position; listed for `pt-customer-experience`. Where the team records its reason is open.
 3. The row ends in Customer success & accounts. The decision names DevOps and Pricing & subscriptions for steps of the process; no row carries the process to either. Needs agreement from `pt-product-development` and `pt-go-to-market`.
 4. Where the process is published: the journey uses service catalog publication, and no row links Contract support to Service catalog & service levels.

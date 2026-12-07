@@ -21,6 +21,20 @@ Feature: Cross-team improvement sharing
     When the Business Support work coordinator offers the process change for the walk
     Then the process change is shown to the other teams at the walk
 
+  # Steward survey, Team Management 4 (7 December 2026).
+  Scenario: Offering a change to show needs no consensus of its own
+    Given the Business Support Team has carried out a process change it adopted by consensus
+    When the Business Support work coordinator offers it for a kaizen and gemba walk
+    Then no separate consensus of the team is asked for to show it
+
+  # Steward survey, Team Management 14 (7 December 2026).
+  Scenario: A walk shows only the process
+    Given a carried-out process change touches the team's coaching or conflict-coaching work, or shows one member's work
+    When it is shown at a kaizen and gemba walk
+    Then only the process is shown
+    And no coaching content is shown
+    And nothing that identifies a member is shown unless that member agrees
+
   Scenario: A process change not yet adopted or carried out is not shown
     Given a process change has been proposed to the team but not adopted, or adopted but not carried out
     When it is offered to show at a kaizen and gemba walk

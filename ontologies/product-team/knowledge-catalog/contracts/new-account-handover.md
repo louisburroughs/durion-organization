@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
 ---
 
 # New account handover: capability contract
@@ -28,7 +29,7 @@ Promises Customer success & accounts that a won customer reaches it as a new acc
 | --- | --- | --- | --- | --- |
 | The won customer | Which customer has been won | Sales & customer contracts (an opportunity closed as won) | Open: yes where the customer is a person or a contact person is named | always |
 | The agreed terms | What the confirmed register entry holds: what the contract obliges and the service levels promised | Sales & customer contracts (Customer contract register) | Open, as above | always |
-| That the subscription is active | A fact about the customer's subscription | Pricing & subscriptions | no | Open (entry, open question 1) |
+| The state of the subscription | Active, or taken and not active after a failed activation | Pricing & subscriptions (Subscription order handling) | no | when known; not a condition (steward survey, Go-to-Market 3) |
 
 ## Outputs
 
@@ -47,6 +48,7 @@ Promises Customer success & accounts that a won customer reaches it as a new acc
 1. The new account and its agreed terms are passed to Customer success & accounts ("A won customer and its agreed terms are passed to customer success").
 2. The agreed terms passed are the ones the register holds; the handover agrees nothing, changes no term and signs nothing ("The handover changes no term").
 3. The Customer success partner reviews the handover afterwards; the handover does not wait for the review ("Customer success reviews the handover afterwards"; rests on the candidate mode).
+4. The handover does not wait for an active subscription: a customer whose activation failed is still won and is handed over with the subscription's state ("A failed activation does not stop the handover"; steward survey, Go-to-Market 3).
 
 ## Error behaviour
 
@@ -62,7 +64,6 @@ Promises Customer success & accounts that a won customer reaches it as a new acc
 | A handover is looked for and none is recorded | `pt.not-found.new-account-handover-not-found` | Nothing is returned | Checks whether the customer was won and handed over |
 | The handover is asked to agree or change a term with the customer | `pt.not-permitted.handover-changes-no-terms` | No term is agreed or changed (guarantee 2) | Takes it to Customer terms negotiation |
 | The new account is to go to Customer onboarding & education | `pt.undecided.handover-to-onboarding-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 2) |
-| The handover is asked for before the subscription is active | `pt.undecided.handover-before-subscription-active` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
 
 ## Rules enforced
 
@@ -76,7 +77,7 @@ Edges to capabilities of `pt:journey/lead-to-signed-contract`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | New account handover | requires | Customer contract register (`pt:capability/customer-contract-register`) | The agreed terms handed over are read from the confirmed register entry (precondition 2) |
-| Subscription order handling (`pt:capability/subscription-order-handling`) | precedes | New account handover | Stage 7 comes before stage 8; no rule makes an active subscription a condition |
+| Subscription order handling (`pt:capability/subscription-order-handling`) | precedes | New account handover | Stage 7 comes before stage 8; an active subscription is not a condition (steward survey, Go-to-Market 3) |
 
 ## Links
 
@@ -88,7 +89,7 @@ Edges to capabilities of `pt:journey/lead-to-signed-contract`.
 
 ## Open questions
 
-1. What starts the handover (entry, open question 1).
+1. What starts the handover (entry, open question 1). Settled in part: not an active subscription (steward survey, Go-to-Market 3).
 2. No context-map row to Customer onboarding & education (entry, open question 2). Needs agreement from `pt-customer-experience`.
 3. What a handover holds, and personal data in it (entry, open question 3).
 4. Self-service customers (entry, open question 4).

@@ -17,18 +17,21 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
 ---
 
 # Licence clearance record keeping: capability contract
 
-Promises whoever must later show why the Technical Team recommends a component (the Sourcing analyst, the Component maintainer linking the register to it) that the licence record holds the approved vendor and licence assessment behind the component, citing the licence advice it rests on where advice was given; and promises that the record gives no legal opinion, holds no draft, and is not a product's record of what it ships. Written for `tech:journey/build-or-buy-decision`, stage 5. The grouping of inputs and outputs, and the term "licence record", are *Proposed*.
+Promises whoever must later show why the Technical Team recommends a component (the Sourcing analyst, the Component maintainer linking the register to it) that the licence record holds the approved vendor and licence assessment and the sourcing decision behind the component, pointing to Business Support's licence clearance record where advice was given; and promises that the record gives no legal opinion, holds no draft, and is not a product's record of what it ships. Written for `tech:journey/build-or-buy-decision`, stage 5. The grouping of inputs and outputs, and the term "licence record", are *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The approved assessment | The vendor and licence assessment the Sourcing analyst approved, and the component it is for | Vendor and licence assessment, same subdomain (`tech:catalog/contract/vendor-and-licence-assessment`, guarantee 1) | no; yes where the vendor is a sole trader or a maintainer is named, held in Component sourcing | always |
-| The licence advice | That Business Support's licence advice was given on the component, and what it concerns | Intellectual property support, Business Support (graph: "the open-source licence advice the record cites"). Open: no context-map row carries it (entry, open question 4) | no | when advice was given |
+| The build-or-buy outcome | The sourcing decision for the component | Build-or-buy evaluation, same subdomain (steward survey, Architecture & Standards 7) | no | always |
+| A pointer to Business Support's licence clearance record | Where the licence advice on the component is recorded; Business Support's record is authoritative on the licence (steward survey, Architecture & Standards 7) | Intellectual property support, Business Support. Open: no context-map row carries it (entry, open question 4) | no | when advice was given |
 | A request to show the basis | Which recommended component's basis is asked for | Sourcing analyst; Component maintainer (graph, contributing role) | no | when the basis is asked for |
 | The retention and legal-hold rules | How long a record is kept; that a legal hold covers a record, or no longer does | Records management & retention, Business Support (no context-map row; entry, open question 4) | no | Open: no period is set |
 
@@ -36,7 +39,7 @@ Promises whoever must later show why the Technical Team recommends a component (
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The licence record | The approved assessment kept against its component, with the licence advice it cites | Component sourcing (build or buy) | as for the approved assessment |
+| The licence record | The approved assessment and the sourcing decision kept against the component, pointing to Business Support's licence clearance record | Component sourcing (build or buy); Component intake, which requires it (steward survey, Architecture & Standards 8) | as for the approved assessment |
 | The basis for a recommendation | What the licence record shows for a recommended component | Sourcing analyst; Component maintainer, to link the register entry (Reusable frameworks & components) | no |
 | That a record has been disposed of | That the retention rules were carried out | Component sourcing (build or buy). Open: whether Records management & retention is told | no |
 
@@ -48,13 +51,14 @@ Promises whoever must later show why the Technical Team recommends a component (
 
 ## Guarantees
 
-1. Each approved assessment is kept against its component, citing the licence advice given on it, where advice was given ("An approved assessment is kept against its component").
+1. Each approved assessment is kept with the sourcing decision against its component, pointing to Business Support's licence clearance record where advice was given ("An approved assessment is kept against its component"; steward survey, Architecture & Standards 7).
 2. Nothing is kept from a draft the Sourcing analyst has not approved ("A drafted assessment is not kept as a licence record").
-3. For a recommended component, the licence record shows the approved assessment and the advice it cites, and gives no legal opinion of its own ("The basis for a recommendation can be shown later").
+3. For a recommended component, the licence record shows the approved assessment, the sourcing decision and where the advice is recorded, and gives no legal opinion of its own ("The basis for a recommendation can be shown later").
 4. The licence record never stands in for a product's own record of the components it ships ("The licence record does not stand in for a product's own record of what it ships"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 3).
 5. A record under a legal hold is not disposed of ("A licence record under a legal hold is not disposed of").
+6. On the licence itself, Business Support's licence clearance record is authoritative; this record answers only for the sourcing decision ("Business Support's licence clearance record is authoritative on the licence"; steward survey, Architecture & Standards 7).
 
-It promises nothing about whether this record or Business Support's is authoritative, about records for components not (yet) recommended, about earlier records when an assessment is redone, or about how long a record is kept (open questions 1 to 4).
+It promises nothing about records for components not (yet) recommended, about earlier records when an assessment is redone, or about how long a record is kept (open questions 2 to 5).
 
 ## Error behaviour
 
@@ -69,10 +73,10 @@ All codes but `tech.not-ready.vendor-assessment-not-approved` and `tech.not-foun
 | The record is asked to hold, or to answer for, what a product ships | `tech.declined.licence-record-is-not-the-shipped-component-record` | It holds no such record (guarantee 4) | The Product Team's own record of what its product ships |
 | A record is to be disposed of and a legal hold covers it | `tech.declined.licence-record-under-legal-hold` | The record is kept (guarantee 5) | Waits until the hold is lifted |
 | A record is to be disposed of and it is needed how long licence records are kept | `tech.undecided.licence-record-retention-period` | Nothing is disposed of on an assumption | Stops and raises the open question (entry, open question 5) |
-| It is needed whether this record or Business Support's licence clearance record is the authoritative one | `tech.undecided.licence-record-authority-not-decided` | The record is kept as it stands; neither is treated as superseding the other | Stops and raises the open question (entry, open question 1) |
+| The record is asked what a licence allows | `tech.declined.licence-record-gives-no-legal-opinion` | Nothing is answered on the licence here (guarantee 6) | Reads Business Support's licence clearance record, which is authoritative |
 | A record is to be kept for a component the Technical Team does not, or not yet, recommend | `tech.undecided.licence-record-scope-not-defined` | Nothing is kept on an assumption | Stops and raises the open question (entry, open question 2) |
 | An assessment is redone for a component that already has a record, and it is needed whether the earlier record is kept or replaced | `tech.undecided.licence-record-on-reassessment` | The earlier record is not overwritten | Stops and raises the open question (entry, open question 3) |
-| Licence advice is to be cited and no link carries it from Intellectual property support | `tech.undecided.licence-advice-hand-over-not-defined` | The record is kept without the citation and says that advice is not cited | Stops and raises the open question (entry, open question 4) |
+| Business Support's licence clearance record is to be pointed to and no link carries it from Intellectual property support | `tech.undecided.licence-advice-hand-over-not-defined` | The record is kept without the pointer and says that advice is not pointed to | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -87,21 +91,22 @@ Edges to other capabilities of `tech:journey/build-or-buy-decision`. Report only
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Licence clearance record keeping | requires | Vendor and licence assessment (`tech:capability/vendor-and-licence-assessment`) | Precondition 1 holds only because that capability produced an approved assessment (graph mode reason; its guarantee 1) |
-| Open-source licence advice (`bss:capability/open-source-licence-advice`) | precedes | Licence clearance record keeping | Order only: stage 2 before stage 5; the advice is cited where it was given, and is not a precondition |
-| Licence clearance record keeping | parallel_with | Licence clearance recording (`bss:capability/licence-clearance-recording`) | Same stage (5); no source makes one wait for the other, and whether they are one record is open (open question 1) |
-| Licence clearance record keeping | precedes | Component intake (`tech:capability/component-intake`) | Order only: stage 5 before stage 6. Not `requires`: no source makes a licence record a condition of intake |
+| Open-source licence advice (`bss:capability/open-source-licence-advice`) | precedes | Licence clearance record keeping | Order only: stage 2 before stage 5; the advice is pointed to where it was given, and is not a precondition |
+| Licence clearance recording (`bss:capability/licence-clearance-recording`) | precedes | Licence clearance record keeping | Business Support records the advice on receipt (steward survey, Architecture & Standards 7), so its record exists before this one points to it. Replaces the earlier `parallel_with` at stage 5 |
+| Component intake (`tech:capability/component-intake`) | requires | Licence clearance record keeping | Intake requires a licence record (steward survey, Architecture & Standards 8). Replaces the earlier `precedes` |
+| Licence clearance record keeping | requires | Build-or-buy evaluation (`tech:capability/build-or-buy-evaluation`) | The record holds the sourcing decision (steward survey, Architecture & Standards 7) |
 
 ## Links
 
 - Capability entry: [`../capabilities/licence-clearance-record-keeping.md`](../capabilities/licence-clearance-record-keeping.md)
 - Specification: [`../specifications/licence-clearance-record-keeping.feature`](../specifications/licence-clearance-record-keeping.feature)
 - Rules: [`../policies/one-register-of-recommendations-and-adoptions.md`](../policies/one-register-of-recommendations-and-adoptions.md); [retention schedule and legal holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support)
-- Decisions: Technical domain map, Decisions from review, "Who records the third-party and open-source components products ship?", "How far do legal holds and the retention schedule reach?"
+- Decisions: Technical domain map, Decisions from review, "Who records the third-party and open-source components products ship?", "How far do legal holds and the retention schedule reach?"; steward survey, Architecture & Standards 7 and 8.
 - Cross-domain contracts it relies on: none. No context-map row carries licence advice or the retention rules into Component sourcing.
 
 ## Open questions
 
-1. Whether this record and Business Support's licence clearance record are one record or two, and which is authoritative (entry, open question 1).
+1. Decided: two records, Business Support's authoritative on the licence (Architecture & Standards 7); a licence record is a condition of intake (Architecture & Standards 8).
 2. Whether a record is kept for a component not, or not yet, recommended (entry, open question 2).
 3. What happens to an earlier record when an assessment is redone (entry, open question 3).
 4. The hand-overs with no context-map row: licence advice from Intellectual property support; the retention rules and legal holds from Records management & retention (entry, open question 4).

@@ -5,12 +5,13 @@
 # sources: ontologies/management/domain-models/domain-map.md (Compliance; Decisions from review, independent audit),
 #          ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance, "Obligations;
 #          control status"; External auditors and Compliance, "Control testing"),
-#          ontologies/management/knowledge-graph/graph.yaml
+#          ontologies/management/knowledge-graph/graph.yaml,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 8),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
 # Not covered, because undecided: what a test consists of and how often it is made; the statuses a control
-# can have; how evidence reaches Compliance from the domain that operates a control; whether the outside
-# auditor's result needs the Compliance officer's approval; the auditor's testing being late; the split
-# between the outside financial audit, certification audits and control testing.
+# can have; how evidence reaches Compliance from the domain that operates a control; the auditor's testing
+# being late; the split between the outside financial audit and control testing.
 # See Open questions in capabilities/control-testing.md.
 Feature: Control testing
 
@@ -42,3 +43,15 @@ Feature: Control testing
     When the control status is reported
     Then the shortfall is passed to control remediation follow-up
     And control testing agrees no fix itself
+
+  Scenario: An outside auditor's result stands as given
+    Given the outside auditor has tested a required control
+    When the auditor's result reaches Compliance
+    Then it is recorded as the control status as the auditor gave it
+    And it is neither reworked nor put to the Compliance officer's approval
+
+  Scenario: A certification audit is not tested here
+    Given Standards is dealing with a certification body for a certification audit
+    When the certification audit finds a shortfall, or a certification is refused or lost
+    Then no control test is opened for it here
+    And the shortfall reaches Compliance from Standards for remediation and a retest

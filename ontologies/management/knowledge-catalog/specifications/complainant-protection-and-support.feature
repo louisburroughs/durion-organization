@@ -6,7 +6,8 @@
 #          ontologies/management/domain-models/domain-map.md (Organizational well-being; Decisions from review:
 #          employee relations; complaints about Management Team members),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/management-member-complaint stage 2;
-#          mgmt:journey/conduct-complaint stages 3 and 6)
+#          mgmt:journey/conduct-complaint stages 3 and 6),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
 # rules: mgmt:catalog/policy/people-risk-reported-in-aggregate-only
 # Not covered, because undecided: which protection and support measures exist; when protection ends; how a
 # complainant reaches Organizational well-being from Governance; who protects when the protecting role is
@@ -20,6 +21,12 @@ Feature: Complainant protection and support
     When protection and support are taken up
     Then a person, not an AI agent, takes them up
     And the record that they were taken up is kept in Organizational well-being
+
+  Scenario: Protection starts once, at intake
+    Given a former employee, an applicant or a contractor has raised a complaint
+    When the complaint is received at intake
+    Then protection is taken up from intake
+    And it is not started again when an investigation opens
 
   Scenario: The person who raised a complaint about a Management Team member is protected in Organizational well-being
     Given a complaint about a Management Team member has been received in Governance

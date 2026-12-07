@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/contract/enterprise-risk-register
   - tech:catalog/capability/technical-risk-reporting
   - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Team risk reporting
@@ -71,7 +72,7 @@ Not settled; each is an open question:
 - What a risk to the team's work, commitments or budget is, and how it is described (Open questions 2).
 - When reporting happens, and whether a report is given when there is nothing to report (Open questions 3).
 - Whether the team agrees the report before it goes (Open questions 4).
-- Risks that other journeys bring here: a breached sandbox isolation, a fixed date that cannot be met, a budget that diverges (Open questions 5 and 6).
+- Risks that other journeys bring here: a breached sandbox isolation, a budget that diverges (Open questions 5). A gap that remains after Team work planning has replanned for something the plan cannot meet in time is reported here (Technical decisions from the steward survey, Team Management 14).
 
 ## Rules it depends on
 
@@ -106,7 +107,7 @@ No law is stated here.
 3. **When reporting happens**: at each enterprise risk reporting period, at a reporting point of the team's own, on each new risk, or all of these; and whether a report saying "no risk" is given.
 4. **Whether the team agrees the report.** The graph makes one role accountable for what Management is told; the team decides by consensus (domain map, Consensus decisions & escalation). Nothing says whether a risk report is a collective decision.
 5. **What the other journeys ask of this capability.** `tech:journey/sandbox-isolation-breach`, stage 3, names Business Support's roles only and reports "to security and risk"; security risk is Business Support's to report (Technical domain map, scope decision "Security, identity & compliance"). Whether a breach of sandbox isolation is also a team risk reported here is not recorded. Needs agreement from `tech-experimentation-innovation` and `bss-data-management-security`.
-6. **A fixed date that cannot be met.** `tech:journey/mandatory-change-work-planning`, stage 4, has risk reporting; who is told when the method or tooling work cannot be ready (Enterprise risk, Shared services management, or both) is not recorded (see also `tech:catalog/capability/team-work-planning`, open question 3).
+6. *Closed (Team Management 14, 7 December 2026):* when the method or tooling work for a mandatory change cannot be ready, Team work planning tells Shared services management at once, which decides what gives way; a gap that remains after replanning in other work is reported here.
 7. **The line between this capability and Technical risk reporting.** Two capabilities, two accountable roles (Work coordinator, Reference architect), one destination. `mgmt:journey/enterprise-risk-reporting-cycle`, stage 1, names only the Work coordinator for the Technical Team. Whether the team sends one report or two is not recorded. Role question, parked in the Management domain map's open questions.
 8. **People risk in the team.** A dependency on a single member is a delivery risk; aggregate people risk is reported by the Management Team's Organizational well-being (`mgmt:capability/aggregate-people-risk-reporting`). Whether a dependency without cover is reported here, and in what form, is not recorded.
 9. **What comes back.** `mgmt:journey/enterprise-risk-reporting-cycle`, stage 6, returns risk insight to the reporting teams; no context-map row carries it to the Technical Team's Project management, and how an agreed treatment reaches the team's plans rests on a candidate journey only.

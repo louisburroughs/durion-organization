@@ -14,6 +14,7 @@ sources:
   - pt:catalog/contract/customer-need-synthesis
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7)
 ---
 
 # Feedback loop closure
@@ -53,6 +54,7 @@ Settled by the sources:
 
 - A reply is to be given before a person has approved it. It is not (graph mode reason; *Proposed* reading: every reply, since the mode puts every command behind an approval, not only replies on what was not taken up).
 - A reply is to rest on a prioritization proposal or an order the team has not agreed. It does not: a proposed order is never the roadmap until the team has agreed it (`pt:catalog/contract/roadmap-prioritization`, guarantee 2; [consensus, not voting](../invariants/consensus-not-voting.md)).
+- A reply is to be given about feedback that is not in the body of feedback. It is not: feedback loop closure requires feedback collection and consolidation, and such feedback is added to the body of feedback before the team replies (Decisions from review, steward survey, Customer Experience 7).
 
 Not settled; each is an open question:
 

@@ -6,12 +6,12 @@
 #          ontologies/management/domain-models/domain-map.md (Human Resources: "Personal data stays inside this
 #          domain"; Organizational well-being: aggregate signals, never individual data),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/voluntary-separation stage 6;
-#          mgmt:journey/engagement-and-retention-review stage 2)
+#          mgmt:journey/engagement-and-retention-review stage 2),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
 # rules: none in a catalog; the recorded statements are listed in capabilities/exit-feedback-collection.md
-# Not covered, because undecided: a person who gives no reasons; when the person is asked (before or after
-# access is removed); the limits AI works within; a termination, a collective separation or a death; how
-# feedback is made aggregate when few people leave; what the leaver's own team learns; feedback that holds a
-# complaint; how long the feedback is kept.
+# Not covered, because undecided: whether a person who declines is asked again; the limits AI works
+# within; a termination, a collective separation or a death; how feedback is made aggregate when few
+# people leave; feedback that holds a complaint; how long the feedback is kept.
 # See Open questions in capabilities/exit-feedback-collection.md.
 Feature: Exit feedback collection
 
@@ -39,6 +39,23 @@ Feature: Exit feedback collection
     When the feedback is passed to Organizational well-being as an engagement signal
     Then the Well-being and safety coordinator receives it in aggregate
     And what one person said does not leave Human Resources
+
+  Scenario: Exit feedback is voluntary
+    Given a departure has been signalled from offboarding
+    When the person is asked for exit feedback and declines
+    Then nothing is recorded as the person's reasons
+    And the departure goes on as before
+
+  Scenario: Exit feedback is asked before access is recovered
+    Given a departure has been signalled from offboarding
+    When the person's access is to be recovered
+    Then the person has already been asked for exit feedback
+
+  Scenario: Teams receive exit feedback in aggregate only
+    Given exit feedback has been recorded in Talent retention
+    When a team, the leaver's own team included, asks to learn from departures
+    Then the team receives an aggregate only
+    And nothing the team receives is what one person said
 
   Scenario: No exit feedback is asked for without a departure
     Given no departure of the person has been signalled from offboarding

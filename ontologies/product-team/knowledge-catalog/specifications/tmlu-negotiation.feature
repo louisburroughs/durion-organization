@@ -9,10 +9,12 @@
 #          ontologies/management/domain-models/journey-map.md ("Rebuilding a Product Team", stage 5);
 #          ontologies/product-team/domain-models/journey-map.md ("Forming or rebuilding a team's membership", stage 3);
 #          pt:catalog/contract/team-rebuild-cooperation (guarantee 3); pt:catalog/contract/new-member-onboarding (guarantee 2)
-# Not specified because undecided: how a negotiated TMLU becomes the member's TMLU (consensus of the whole team, or
-#          agreement with the colleagues affected); who "the team" is when most or all members of a rebuilt team are
-#          new; what happens when the member and the team cannot agree; what the TMLU procedures require; the line
-#          between TMLU negotiation and TMLU review; whether Responsibility allocation must come first; what AI may
+# Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management 8): a TMLU
+#          is negotiated by the member and the team, agreed by team consensus with the member as a decider, and
+#          recorded only after; revisions follow the same route; a member's disagreement follows the consensus-failure
+#          route.
+# Not specified because undecided: who "the team" is when most or all members of a rebuilt team are new; what the
+#          TMLU procedures require; whether Responsibility allocation must come first; what AI may
 #          draft. See Open questions in capabilities/tmlu-negotiation.md.
 Feature: TMLU negotiation
   Negotiating each member's TMLU with the team, including new members' first commitments.
@@ -49,3 +51,17 @@ Feature: TMLU negotiation
     When a member's TMLU is negotiated
     Then the negotiation may draw on the agreed bonus structure
     And the bonus structure is not changed by the negotiation
+
+  # Steward survey, Management 8 (7 December 2026).
+  Scenario: A negotiated TMLU is agreed by the team's consensus with the member as a decider
+    Given a member and the team have negotiated the member's commitments, as a first TMLU or as a revision
+    When the negotiated TMLU is put to the team
+    Then it becomes the member's TMLU only when the team reaches consensus on it, with the member deciding with the others
+    And it is recorded only after that agreement
+
+  # Steward survey, Management 8 (7 December 2026).
+  Scenario: A member who disagrees with a TMLU follows the consensus-failure route
+    Given a member's negotiated TMLU, first or revised, has been put to the team
+    When the member does not agree to it
+    Then no TMLU is agreed or recorded
+    And the matter follows the consensus-failure route, first to Business Support's consensus facilitation, then by escalation

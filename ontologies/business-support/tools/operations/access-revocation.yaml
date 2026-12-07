@@ -67,23 +67,32 @@ operations:
     open_note: "No access policy is written, so there is nothing to check against yet (contract open question 4)."
 
   - id: "bss:operation/access-revocation/withdraw-access"
-    purpose: "Remove from an employee who has moved the access the access policy does not set for their role in the new team."
+    purpose: "Remove access on Joiner and leaver setup's signal for a leaver, a move or a hire that does not go ahead, or directly on a review finding or a system retirement, and change the shared secrets the team named."
     kind: command
     when_to_use: >-
-      Use it at the journey's stage "Change of access for the new team", when the move is
-      confirmed and the access policy sets the access for the employee's role in the new team.
-      It follows the rule and waits for no approval.
+      Use it when Joiner and leaver setup signals a leaver, a move or a hire that does not go
+      ahead, once the team's handover is done; or directly on a review finding or a system
+      retirement. It follows the rule and waits for no approval.
     when_not_to_use: >-
-      Never use it to remove access the policy sets for the new team, to close an account
-      (accounts sit in Workplace technology & support) or to change emergency (break-glass)
-      access, which is held there too. Not for a person who leaves or for a risk that is found:
-      this design does not cover them.
+      Never use it before the team's handover, to remove access the policy sets for the new
+      team, to close an account (accounts sit in Workplace technology & support) or to change
+      emergency (break-glass) access, which is held there too. It reallocates no
+      responsibility and records no membership change.
     inputs:
-      - fact: "The agreed move"
-        from: "open"
+      - fact: "The leaver or move signal"
+        from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
-        required: always
-        note: "An input fact, not a request to be approved. Open: where it comes from; no context-map row carries a move to Identity & access management (contract open question 1)."
+        required: conditional
+        note: "An input fact, not a request to be approved. Decided (Data Management & Security 8): Joiner and leaver setup triggers revocation; the context-map row that carries it is not yet added (contract open question 1)."
+      - fact: "A review finding or a system retirement"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: conditional
+      - fact: "That the team's handover is done"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "For a leaver or a move (Data Management & Security 8)."
       - fact: "The employee's role in the new team"
         from: "open"
         personal_data: true
@@ -106,11 +115,18 @@ operations:
       - fact: "The pointer to Workplace technology & support"
         to: "open"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+      - fact: "The shared secrets changed"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: false
+      - fact: "That the access is revoked"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 7, 8, 9, 10]
     errors:
       - "bss.not-ready.team-move-not-confirmed"
       - "bss.undecided.team-move-signal-not-defined"
+      - "bss.not-ready.handover-not-done"
       - "bss.undecided.access-policy-not-defined"
       - "bss.undecided.access-change-order-on-move"
       - "bss.undecided.access-on-member-exchange"
@@ -123,7 +139,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Proposed, not decided: an AI agent may remove access by rule with no person present, because the graph's mode is deterministic and gives speed as the reason (entry open question 10). What starts the removal, which fact confirms the move, the order with access provisioning and who is told are open (contract open questions 1, 2, 3 and 5)."
+    open_note: "Decided: the triggers, the handover first and the change of shared secrets (Data Management & Security 8 and 9). Proposed, not decided: an AI agent may remove access by rule with no person present, because the graph's mode is deterministic and gives speed as the reason (entry open question 10). The row that carries the signal, which fact confirms a move, the order with access provisioning and who is told are open (contract open questions 1, 2, 3 and 5)."
 
   - id: "bss:operation/access-revocation/read-access-removal"
     purpose: "Read what access revocation removed for an employee's move and what it left in place."
@@ -161,9 +177,9 @@ operations:
     open_note: "Who may read what was removed, beyond the two roles the journey names at stage 5, is not decided; nor is who is told (contract open question 5)."
 
 open_questions:
-  - "No event is defined: no context-map row carries a move between teams to Identity & access management, so no cross-domain contract exists for what starts the removal or for telling anyone it is done (contract open question 1)."
+  - "No event is defined: Joiner and leaver setup's signal is decided (Data Management & Security 8) but no context-map row carries it yet, so no cross-domain contract exists for what starts the removal or for telling anyone it is done (contract open question 1)."
   - "The access policy is not written, so check-access-to-remove and withdraw-access have nothing to apply yet (contract open question 4)."
   - "The capability is rule-driven, but the template names only roles and AI agents as callers: whether removal runs by rule with nobody calling it is not expressible here."
   - "The order with access provisioning at the same stage is not recorded (contract open question 3)."
-  - "No operation restores access when a move does not go ahead or is reversed (contract open question 6)."
-  - "The cases 'a person leaves' and 'a risk is found' need operations of their own when their journeys are written."
+  - "No operation restores access when a move is reversed (contract open question 6)."
+  - "withdraw-access now serves a leaver, a move, a hire that does not go ahead, a review finding and a system retirement (Data Management & Security 8); check-access-to-remove and read-access-removal were written for a move only."

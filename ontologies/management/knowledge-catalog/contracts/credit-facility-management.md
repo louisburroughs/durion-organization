@@ -88,7 +88,7 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Credit facility management | parallel_with | Cash flow and treasury management (`mgmt:capability/cash-flow-and-treasury-management`) | Both are used in stage 2; no source says how the one's result enters the other's |
+| Cash flow and treasury management (`mgmt:capability/cash-flow-and-treasury-management`) | requires | Credit facility management | The forecast tracks facility headroom (Finance & Investor Relations 4). Replaces the earlier `parallel_with`; not yet in the graph |
 | Credit facility management | precedes | Capital allocation (`mgmt:capability/capital-allocation`) | Order only: stage 2 comes before stage 4 in the journey map. Capital allocation's precondition 3 names the forecast, not the facilities |
 | Credit facility management | requires | Board reporting (`mgmt:capability/board-reporting`) | Precondition 4 (Finance & Investor Relations 2). Proposed; not yet in the graph |
 | Credit facility management | requires | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | Precondition 4 (Finance & Investor Relations 2). Proposed; not yet in the graph |

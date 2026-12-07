@@ -2,11 +2,13 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/outside-service-contracting
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team; mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance; bss:catalog/contract/contract-drafting
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team; mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance; bss:catalog/contract/contract-drafting; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
 # Roles are candidates from the graphs. No amount or limit value is stated because none is recorded.
+# Decided 7 December 2026 (steward survey, Finance 11 to 13): one limit check against the service catalog; the signature
+#          result comes back here; a provider is a team vendor only once signed; shared vendors are considered first.
 # Not specified because undecided: who signs within the delegated limits; whether engaging a provider or accepting
 #          terms needs the team's consensus; what follows when a commitment does not fit the budget; whether a team
-#          may contract separately with a vendor every product depends on; renewals, terminations and notices.
+#          may hold a separate contract of its own with a shared vendor; renewals, terminations and notices.
 Feature: Outside service contracting
   Agreeing terms with outside service providers, with contract support, and routing
   anything above the delegated limits for signature.
@@ -40,6 +42,34 @@ Feature: Outside service contracting
     When the contract is passed on for signature
     Then the contract is signed under the delegated authority
     And the contract is not brought to the Management Team for signature
+
+  # Decision: Finance 12.
+  Scenario: The signature result comes back to the team
+    Given a vendor contract has been passed on for signature
+    When it is signed, or returned unsigned with reasons
+    Then the result reaches Outside service contracting
+    And the provider becomes a team vendor in Purchasing & outside services only if the contract is signed
+
+  # Decision: Finance 12.
+  Scenario: A contract returned with reasons leaves the provider outside the team's vendors
+    Given a vendor contract has been returned unsigned with reasons
+    Then the provider is not a team vendor
+    And the team may change the terms and pass the contract on again, or withdraw
+
+  # Decision: Finance 13. Needs agreement from mgmt-shared-operations.
+  Scenario: Shared vendors are considered first but do not bind the team
+    Given Procurement of the Management Team has published which vendors are shared
+    When the Product Team looks for an outside service provider
+    Then the Team purchasing coordinator reads the published list first
+    And the team considers a shared vendor that covers the need first
+    And the team may choose another provider
+
+  # Decision: Finance 11. The limits are not yet defined.
+  Scenario: A contract is tested by the one check of the limit
+    Given the Team purchasing coordinator has agreed terms with the outside service provider
+    When the contract is tested against the delegated signature limit
+    Then the one check of that limit against the value published in the service catalog is used
+    And no second check of the same limit is made here
 
   # Rule: bss contract contract-drafting, guarantee 6; bss policies/procurement-advice-is-advisory
   Scenario: Contract support leaves the deal with the team

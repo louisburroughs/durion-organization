@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/off-boarding-process-development
 graph_nodes: [bss:capability/off-boarding-process-development]
-sources: [bss:catalog/capability/off-boarding-process-development, bss:catalog/specification/off-boarding-process-development, pt:catalog/policy/team-carries-out-customer-off-boarding, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/contract/subscription-end-data-handling, bss:catalog/contract/contract-obligation-advice, pt:catalog/contract/customer-off-boarding, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml]
+sources: [bss:catalog/capability/off-boarding-process-development, bss:catalog/specification/off-boarding-process-development, pt:catalog/policy/team-carries-out-customer-off-boarding, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/contract/subscription-end-data-handling, bss:catalog/contract/contract-obligation-advice, pt:catalog/contract/customer-off-boarding, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13)"]
 ---
 
 # Off-boarding process development: capability contract
@@ -52,6 +52,9 @@ No customer's contract and no customer data leaves this capability. This file na
 5. A revised process, once published, is the current one for Product Teams and for Automation & agent tooling ("A revised process replaces the published one for everyone who uses it"). It promises nothing about an off-boarding already under way (open question 6).
 6. Nothing drafted with AI help is published except by a person holding the Contract counsel role (graph, mode reason; first scenario, When. *Proposed* shape for the unattended case; no scenario covers it).
 7. The current process and the record of its publication can be read afterwards (Outputs; *Proposed* shape, no scenario covers it).
+8. The published process marks which of its parts bind a Product Team (the data rules, legal holds and contract obligations it carries) and which are a service the team may depart from with a recorded reason (Legal 13; scenarios "The data rules, legal holds and contract obligations in the process bind" and "A team may depart from the rest of the process with a recorded reason").
+9. At each ending the published process is read, not developed again (Legal 13; scenario "At an ending the published process is read, not developed again").
+10. A customer non-renewal recorded in Sales & customer contracts' register enters the process like any other ending (Legal 9; scenario "A customer non-renewal goes to off-boarding").
 
 ## Error behaviour
 
@@ -69,7 +72,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet. No s
 | A customer contract's ending terms and a data rule differ | `bss.undecided.data-rule-against-contract-term` | Neither is set aside on an assumption | Stops and raises the open question (open question 4) |
 | The ending terms, the data rules, feedback or the process are to cross between Contract support and a subdomain no context-map row links to it for that purpose, or the process is to be published through the service catalog | `bss.undecided.contract-support-handover-message` | Nothing is reported as handed over on an unrecorded link | Stops and raises the open question (open question 1) |
 | It must be said whether one process serves every product, or how it covers a product's retirement or a subscription stopped for non-payment | `bss.undecided.off-boarding-process-scope` (*new*) | No process is stated as covering a case no source places in it | Stops and raises the open question (open questions 2 and 5) |
-| A team asks to depart from the published process | `bss.undecided.departure-from-off-boarding-process` (*new*) | Nothing is granted or refused | Stops and raises the open question (entry, open question 1) |
+| A team departs from a part of the process that binds (a data rule, a legal hold or a contract obligation) | Code needed: see the survey knock-on notes for `bss-legal` (proposed *not-permitted* class, replacing `bss.undecided.departure-from-off-boarding-process`) | The binding part still applies (guarantee 8) | Follows the binding part; departs only from the rest, with a recorded reason |
 | The process is revised while an off-boarding is under way | `bss.undecided.off-boarding-under-way-on-revision` (*new*) | Nothing is assumed about which version the off-boarding follows | Stops and raises the open question (open question 6) |
 
 ## Rules enforced
@@ -110,5 +113,5 @@ No edge is reported to `bss:capability/retention-schedule-management` (same stag
 4. Which prevails where a contract's ending terms and a data rule differ (entry, open question 4). Needs agreement from `bss-data-management-security`.
 5. How the process covers a product's retirement and a subscription stopped for non-payment (entry, open questions 7 and 8).
 6. What happens to an off-boarding under way when the process is revised (entry, open question 9).
-7. Whether the published process binds a team, and who besides the Contract counsel releases it (entry, open questions 1 and 6).
+7. *Partly closed by Legal 13:* the data rules, legal holds and contract obligations inside the process bind; the rest is a service. Where a team's recorded reason is kept, and who besides the Contract counsel releases the process (entry, open question 6), stay open.
 8. What the law requires, in the US (federal and the states involved, not listed) and in Canada: no source in the RAG.

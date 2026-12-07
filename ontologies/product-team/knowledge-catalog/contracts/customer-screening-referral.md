@@ -55,7 +55,7 @@ Promises Compliance (Management Team) that a prospective customer is referred to
 
 ## Error behaviour
 
-`pt.undecided.prospect-data-safeguards` exists; the other codes are new with this contract. `pt.not-ready.screening-not-cleared` and `pt.declined.prospect-blocked-by-screening` are new with the steward-survey decisions and are to be added to `errors.md`; they replace `pt.undecided.terms-before-screening-result`, `pt.undecided.adverse-screening-result-action` and `pt.undecided.self-service-sign-up-screening`.
+`pt.undecided.prospect-data-safeguards` exists; the other codes are new with this contract. `pt.not-ready.screening-not-cleared` and `pt.declined.prospect-blocked-by-screening` are new with the steward-survey decisions and are to be added to `errors.md`; they replace the undecided codes for terms before a result, the action on an adverse result and self-service screening.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

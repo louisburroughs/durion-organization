@@ -15,6 +15,9 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
 ---
 
 # Budget planning advice: capability contract
@@ -27,13 +30,15 @@ Promises a team that asks for it a review of its draft operating budget against 
 | --- | --- | --- | --- | --- |
 | Request for advice | That a team asks for budget planning advice (entry, "Starts when") | Team budget & P&L (Product Team); candidate role Team finance steward | no | always |
 | Draft operating budget | The team's draft budget, or a change to it; in the hiring journey, with the planned hire in it (specification, Background) | Team budget & P&L (Product Team) | no: a planned hire is a role, not a person. Whether a draft budget shows any member's own pay is not recorded (Open question 6) | always |
-| Product results | The product's actual figures (glossary, "Product results") | Product economics & profit participation (Business Support) | no | always; when none exist, see Error behaviour |
+| Product results | The product's actual figures (glossary, "Product results"), as the team shares them with its request (Financial Advisory 7) | Team budget & P&L (Product Team), assembled by the team | no | when the team has them; without them partial advice goes out (Financial Advisory 5) |
+| Revenue and cost forecast | The team's forecast, as the team shares it with its request (Financial Advisory 7) | Team budget & P&L (Product Team), assembled by the team | no | when the team has one; not required (Financial Advisory 5) |
+| Recorded spend | The spend Payables reports against the team's budget, as the team shares it with its request (Financial Advisory 7); Financial Advisory reads no spend report directly | Team budget & P&L (Product Team), assembled by the team | no | when the team has it |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Advice on fit | Whether the planned hire fits the team's operating budget (fits / does not fit), from the review against product results | Team budget & P&L (Product Team) | no |
+| Advice on fit | Whether the planned hire fits the team's operating budget (fits / does not fit), from the review against product results; without product results or a forecast, partial advice on the budget effect alone, naming the missing inputs (Financial Advisory 5) | Team budget & P&L (Product Team) | no |
 | Offer of alternatives | When it does not fit: that funding, phasing or cost alternatives are offered. The alternatives themselves come from Funding and phasing options (`bss:capability/funding-and-phasing-options`), which has no catalog entry yet | Team budget & P&L (Product Team) | no |
 | Record of the advice | Open (entry, open question 6) | Open | Open |
 
@@ -42,7 +47,7 @@ Promises a team that asks for it a review of its draft operating budget against 
 1. The team has asked for the advice. Nothing requires a team to ask (entry, open question 2).
 2. A draft operating budget exists and is held in Team budget & P&L; made true by Operating budget planning (`pt:capability/operating-budget-planning`).
 3. In the hiring journey: the team has identified, by consensus, a need for a new member (specification, Background; journey trigger and stage 1, Consensus decision-making).
-4. Product results for the team's product are available from Product economics & profit participation (specification, scenario 1; context map, row "Product economics & profit participation → Pricing, budgeting & expense advisory: product results").
+4. *Removed by the decision of 7 December 2026 (Financial Advisory 5):* product results are no longer a precondition. They are used when the team shares them (Financial Advisory 7); without them partial advice goes out.
 
 ## Guarantees
 
@@ -52,8 +57,11 @@ Promises a team that asks for it a review of its draft operating budget against 
 4. A hire that does not fit is stated as such and comes with an offer of funding, phasing or cost alternatives; the choice among them stays with the team. Scenario: "A hire that does not fit leads to options, not a refusal".
 5. The team is not charged for the advice. Scenario: "The team is not charged for the advice"; domain map, scope decision "Funding".
 6. It never sets pay and never goes beyond the Management Team's limits (entry, "Rules it depends on"; policy, "What it does not change").
+7. Without product results or a forecast, the team still receives partial advice on the effect on its budget alone, naming the missing inputs. Scenario: "Without product results or a forecast, partial advice still goes out" (Financial Advisory 5).
+8. The advice rests only on what the team shared with its request; the Business Support Team reads no forecast or spend report of the team directly. Scenario: "The advisor works from what the team shares" (Financial Advisory 7).
+9. Nothing is given to the team until a Business Support role has reviewed the advice. Scenario: "The advice is reviewed before the team receives it" (Financial Advisory 4).
 
-"Does not fit" is an output (guarantee 4), not an error.
+"Does not fit" is an output (guarantee 4), not an error; so is partial advice when product results or a forecast are missing (guarantee 7), which replaces the error `bss.undecided.no-product-results-baseline` here.
 
 ## Error behaviour
 
@@ -62,7 +70,6 @@ Codes are defined in [`errors.md`](errors.md). No scenario covers any of these; 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | No draft operating budget is handed over (precondition 2) | `bss.not-ready.draft-budget-missing` | No advice is given; nothing is decided for the team | Drafts the budget in Operating budget planning, then asks again |
-| No actual product results exist yet, for example a new product (precondition 4) | `bss.undecided.no-product-results-baseline` | No advice on fit is given as if a baseline existed; the team's decision stays its own | Open: waits on entry open question 5 |
 | The team asks whether the hire fits the corporate personnel and budget procedures | `bss.undecided.corporate-budget-procedures-not-defined` | Advice covers only the team's own operating budget | Open: waits on Product Team domain map, open question 3 |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` | Open | Open: entry open question 3 |
 
@@ -97,13 +104,13 @@ Edges within `pt:journey/member-hiring` only.
 For the steward (the answer would change a stage or a specification outcome):
 
 1. Is asking for this advice required before a hire, or optional? (entry, open question 2). If required, the edge to stage 3 becomes `requires` and a `not-ready` outcome is needed in the Management Team's hiring procedures.
-2. What happens when there are no actual product results (entry, open question 5; waits on Product Team domain map, open question 4).
+2. *Decided 7 December 2026 (Financial Advisory 5):* partial advice on the budget effect alone, naming the missing inputs (guarantee 7). Needs agreement from `pt-finance`.
 3. The corporate personnel and budget procedures a hire must fit (Product Team domain map, open question 3): already raised; this contract cannot say what the advice checks beyond the team's own budget.
 
 Parked:
 
 4. Whether, where and for how long the advice is recorded (entry, open question 6; Records management & retention).
-5. Which teams other than Product Teams may ask (entry, open question 3), the service level (open question 7), the candidate mode and role names (open questions 8 and 9).
+5. Which teams other than Product Teams may ask (entry, open question 3), the service level (open question 7), the candidate role names (open question 9). Review before issue is decided (Financial Advisory 4; guarantee 9).
 6. Whether a draft operating budget shows individual members' pay. If it does, the input is personal data and this contract's column changes. Not recorded anywhere.
 7. How a planned hire is costed (entry, open question 4; needs agreement from `mgmt-finance-investor-relations` and `mgmt-human-resources`).
 8. Funding and phasing options has no catalog entry or contract; the hand-over to it in guarantee 4 rests on the specification alone.

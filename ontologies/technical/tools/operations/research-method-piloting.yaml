@@ -5,8 +5,9 @@
 #
 # Scope: tech:journey/practitioner-research-method-release, stage 4, and the capability contract only.
 # Kept visible: an AI agent may help prepare and draft only in a session a person is driving; the pilot
-# result is the Practitioner research methodologist's judgement. No operation holds or disposes of a
-# pilot's research records (who holds them is open), offers the method to Product Teams, or runs,
+# result is the Practitioner research methodologist's judgement against success criteria written before
+# the pilot (Knowledge Engineering 8). No operation holds or disposes of a pilot's research records (the
+# piloting Product Team holds them; Knowledge Engineering 7), offers the method to Product Teams, or
 # approves or stops a team's research. No operation's output carries personal data.
 
 id: "tech:tools/operations/research-method-piloting"
@@ -25,14 +26,15 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/research-method-piloting/check-pilot-readiness"
-    purpose: "Check that a designed method exists to pilot and that the practitioner research safeguards have been set."
+    purpose: "Check that a designed method exists to pilot, that the practitioner research safeguards have been set and that success criteria have been written."
     kind: query
     when_to_use: >-
       Use it before planning a pilot with domain practitioners. An AI agent may run it in a session the
       Practitioner research methodologist or the Agent methods engineer is driving.
     when_not_to_use: >-
       It changes nothing and approaches no practitioner. It does not judge whether the method is good,
-      and does not treat a drafted safeguard as set.
+      does not treat a drafted safeguard as set, and gives no pilot as ready without success criteria
+      written before it starts (Knowledge Engineering 8).
     inputs:
       - fact: "The method to pilot"
         from: "tech:subdomain/practitioner-research-methods"
@@ -43,15 +45,20 @@ operations:
         from: "tech:subdomain/practitioner-research-methods"
         personal_data: false
         required: always
+      - fact: "The success criteria"
+        from: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+        required: always
     outputs:
       - fact: "Whether a pilot may be planned"
         to: "tech:role/practitioner-research-methodologist"
         personal_data: false
-    preconditions: [1, 2]
+    preconditions: [1, 2, 6]
     guarantees: [1]
     errors:
       - "tech.not-found.research-method-to-pilot-not-found"
       - "tech.not-ready.research-safeguards-not-set"
+      - "tech.not-ready.pilot-success-criteria-not-written"
     permission: "tech:permission/research-method-piloting/check-pilot-readiness"
     callers:
       roles:
@@ -70,14 +77,19 @@ operations:
       Agent methods engineer for the agent side of an agent-run session.
     when_not_to_use: >-
       Never before the safeguards are set or before the practitioners have consented. It records no
-      recording, transcript or consent, and no practitioner's personal details: where those are held is
-      not decided.
+      recording, transcript or consent, and no practitioner's personal details: the piloting Product
+      Team holds those (Knowledge Engineering 7).
     inputs:
       - fact: "Practitioners' agreement and consent"
         from: "external party: domain practitioners"
         personal_data: true
         required: open
-        note: "How consent is obtained and recorded, and where it is held, are open (contract open questions 1 and 3)."
+        note: "Held by the piloting Product Team (Knowledge Engineering 7); how consent is obtained and recorded is open (contract open question 3)."
+      - fact: "A willing Product Team's research"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: always
+        note: "How a team is asked and agrees is open (contract open question 1)."
       - fact: "Observations on how the method worked"
         from: "tech:role/practitioner-research-methodologist"
         personal_data: false
@@ -86,12 +98,12 @@ operations:
       - fact: "Observations on how the method worked"
         to: "tech:subdomain/practitioner-research-methods"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 3, 4]
+    preconditions: [1, 2, 3, 6, 7]
+    guarantees: [1, 3, 4, 6]
     errors:
       - "tech.not-ready.research-safeguards-not-set"
       - "tech.undecided.consent-recording-not-defined"
-      - "tech.undecided.pilot-records-holder-not-defined"
+      - "tech.declined.outside-research-method-piloting"
       - "bss.not-found.no-retention-period-published"
       - "bss.undecided.privacy-jurisdictions-in-scope"
       - "tech.undecided.pilot-practitioner-recruitment-not-defined"
@@ -105,7 +117,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Consent, the holder of the pilot's research records, recruitment and withdrawal are open (contract open questions 1, 3 and 7)."
+    open_note: "Consent, how a willing team agrees, recruitment and withdrawal are open (contract open questions 1, 3 and 7). The holder of the records is settled (Knowledge Engineering 7)."
 
   - id: "tech:operation/research-method-piloting/propose-pilot-assessment"
     purpose: "Draft an assessment of how a piloted method worked, from the recorded observations, for the methodologist to judge."
@@ -139,11 +151,11 @@ operations:
     open_note: ""
 
   - id: "tech:operation/research-method-piloting/record-pilot-result"
-    purpose: "Record the Practitioner research methodologist's judgement of how the piloted method worked."
+    purpose: "Record the Practitioner research methodologist's judgement of how the piloted method worked, against the success criteria written before the pilot, as passed or not passed."
     kind: command
     when_to_use: >-
-      Use it when a person holding the Practitioner research methodologist role has judged the pilot,
-      with or without a drafted assessment.
+      Use it when a person holding the Practitioner research methodologist role has judged the pilot
+      against its success criteria, with or without a drafted assessment.
     when_not_to_use: >-
       Never on an AI agent's own initiative, and never to record a draft as the result. It offers the
       method to no team and passes nothing to Adoption documentation: no row carries the result there.
@@ -156,15 +168,19 @@ operations:
         from: "tech:role/practitioner-research-methodologist"
         personal_data: false
         required: always
+      - fact: "The success criteria"
+        from: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+        required: always
     outputs:
       - fact: "The pilot result"
         to: "tech:subdomain/practitioner-research-methods"
         personal_data: false
-    preconditions: [4]
-    guarantees: [2, 3, 4, 5]
+    preconditions: [4, 6]
+    guarantees: [2, 3, 4, 5, 7, 8]
     errors:
       - "tech.not-ready.pilot-assessment-not-made"
-      - "tech.undecided.pilot-success-criteria-not-defined"
+      - "tech.not-ready.pilot-success-criteria-not-written"
       - "tech.not-permitted.practitioner-details-in-pilot-report"
       - "tech.undecided.pilot-results-handover-not-agreed"
       - "tech.declined.outside-research-method-piloting"
@@ -175,7 +191,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a pilot must show, and how the result reaches Adoption documentation, are open (contract open questions 2 and 5)."
+    open_note: "How the result reaches Adoption documentation is open (contract open question 5). What a pilot must show is settled: criteria written before it starts (Knowledge Engineering 8)."
 
   - id: "tech:operation/research-method-piloting/read-pilot-result"
     purpose: "Read the recorded pilot result of a method."
@@ -208,7 +224,8 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No operation holds, restricts or disposes of a pilot's recordings, transcripts or consent: who holds them is not decided (contract open question 1)."
+  - "No operation holds, restricts or disposes of a pilot's recordings, transcripts or consent: the piloting Product Team holds them (Knowledge Engineering 7)."
+  - "No operation records the success criteria before a pilot starts; they are an input fact from the methodologist (Knowledge Engineering 8)."
   - "No operation passes the pilot result to Adoption documentation: no context-map row carries it (contract open question 5)."
   - "No operation finds practitioners for a pilot: no route is defined (contract open question 3)."
   - "Other journeys use this capability; those uses are outside this design."

@@ -14,6 +14,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
 ---
 
 # Release deployment
@@ -65,7 +66,7 @@ Settled by a recorded decision or a catalog rule:
 
 Not settled; each is an open question:
 
-- Who approves a release, and how the team agrees one carrying higher risk (journey gap, `pt:journey/production-release`, stage 1).
+- How the team agrees a release carrying higher risk (journey gap, `pt:journey/production-release`, stage 1). Settled on 7 December 2026 (Product Development 9): the Product engineer approves every change bound for production, customer integrations and mandatory changes included, and it counts as done only once deployed here; DevOps then runs it and SRE supports it.
 - What delivery risk is reported to Enterprise risk, and when (journey gap, same journey, stage 7).
 - What happens when the team will miss the mandatory change's date (mandatory change policy, open question 2).
 
@@ -106,7 +107,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 
 ## Open questions
 
-1. **Who approves a release for deployment**, and how the team agrees a release carrying higher risk (gap, `pt:journey/production-release`, stage 1). Release planning and rollback has no entry yet.
+1. **How the team agrees a release carrying higher risk** (who approves a release was settled on 7 December 2026: the Product engineer, Product Development 9) (gap, `pt:journey/production-release`, stage 1). Release planning and rollback has no entry yet.
 2. **What delivery risk is**, and when it is reported (gap, same journey, stage 7).
 3. **Progress of a mandatory change.** The switch-over is deployed here, but progress goes back to the Management Team through Project management, and no context-map row links DevOps with Project management.
 4. **A missed date.** What happens when the team cannot switch over by the fixed date is not set (mandatory change policy, open question 2). Needs agreement from `mgmt-shared-operations`.

@@ -38,6 +38,7 @@ Promises a team that asks for it advice on whether and how to renew, renegotiate
 | Alternative sources | A comparison with alternative sources at renewal (graph, Sourcing advisor's contribution) | Sourcing & purchasing advice (same domain) | no | Open: when alternatives were reviewed |
 | The vendor's standing against current security requirements | The result of a re-check of the vendor (graph, Vendor security liaison's contribution) | Vendor management advice (`bss:capability/vendor-security-requirements-guidance`) | no | Open (Open question 5) |
 | Contract obligation advice | What the signed contract obliges, as approved by the Contract counsel | Contract support, through the team that received it. Open: no row to Vendor management advice (Open question 4) | Open (that contract, open question 3) | Open (Open question 6) |
+| Summary of a vendor incident | A summary of the outcome of a security or data incident at the team's vendor and of the notification decision, without the incident record (decisions-steward-survey.md, Procurement Advisory 10) | Security operations & incident response (Business Support). No context-map row carries it yet | no: the record does not cross | conditional: in `bss:journey/vendor-failure-advice` (stage 4), when the failure was such an incident |
 
 ## Outputs
 
@@ -64,6 +65,9 @@ Promises a team that asks for it advice on whether and how to renew, renegotiate
 5. Where the team decides otherwise than the advice suggests, the relationship is renewed, renegotiated or ended as the team decided. Scenario: "The team decides otherwise than the advice suggests and its decision stands".
 6. It gives no reading of what the signed contract obliges; that is contract obligation advice, in Contract support. Scenario: "The advice gives no reading of what the signed contract obliges".
 7. Where the team has stated a notice date and the advice is not approved before it, the team is warned, before the date passes, that the advice is not ready; unapproved advice is not released, and the decision and any notice stay the team's. Scenario: "The team is warned before its notice date that the advice is not ready"; decisions-steward-survey.md, Procurement Advisory 3. How long before the date the warning goes is not recorded.
+8. Where the advice follows a vendor incident, it draws on the summary of the incident's outcome and the notification decision and never on the incident record. Scenario: "Advice after a vendor incident draws on a summary, not the incident record"; Procurement Advisory 10.
+
+At stage 4 of `bss:journey/vendor-dependency-preparation`, advice on securing exit and data-return terms with a vendor sits here, with Contract support drafting the terms (Procurement Advisory 8). That journey was not examined for this contract; the guarantees above apply to it as to any use, and no scenario of its own is written.
 
 ## Error behaviour
 

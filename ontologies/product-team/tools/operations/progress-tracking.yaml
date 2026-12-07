@@ -49,12 +49,11 @@ operations:
         to: "pt:role/work-coordinator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 6]
     errors:
       - "pt.not-found.planned-work-not-found"
       - "pt.provider-unavailable.work-status-not-readable"
       - "pt.undecided.work-systems-for-tracking-not-defined"
-      - "pt.undecided.tracked-status-found-wrong-at-review"
       - "pt.declined.outside-progress-tracking"
     permission: "pt:permission/progress-tracking/record-work-status"
     callers:
@@ -68,7 +67,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the recorded status is accurate; never anything about a member's commitments."
     open: true
-    open_note: "Contract open questions 1, 4 and 5: which work systems, what follows when the review finds status wrong, and who reviews."
+    open_note: "Contract open questions 1 and 5: which work systems, and who reviews. Settled by the steward survey, Management 7 (7 December 2026): status found wrong at the review is corrected on record and the members are told; a decision that used it is reopened only by consensus."
 
   - id: "pt:operation/progress-tracking/publish-team-progress"
     purpose: "Make the progress of the planned work visible to the team's members."
@@ -155,7 +154,7 @@ events: []
 open_questions:
   - "No event is written: the progress goes to Trade-off reporting and Consensus decisions & escalation inside the Management domain, where no cross-domain contract is needed."
   - "No operation gathers status from Product engineering: no context-map row carries it back (contract open question 1)."
-  - "No operation corrects a status found wrong at the review afterwards: what follows is not recorded (contract open question 4)."
+  - "Settled by the steward survey, Management 7 (7 December 2026): status found wrong at the review is corrected on record and the members are told (contract guarantee 6). The correction is made through record-work-status after the review; no separate operation is written, and telling the members goes through publish-team-progress."
   - "The graph has no role id for a team member as such, so 'the members see and review the picture' cannot be expressed in callers.roles or approver_role; the Work coordinator stands in, as a proposal (contract open question 5)."
   - "The secondary mode (deterministic) has no operation of its own: which part of tracking is plain code is not recorded."
   - "Other journeys use this capability (mandatory change delivery and implementation, TMLU review); those uses are outside this design."

@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 9)
 ---
 
 # Privileged access register: capability contract
@@ -38,8 +39,8 @@ The capability is a proposal in the graph. The access policy for privileged acco
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The register | Who holds administrative access to each critical system, account or shared secret | Held in Identity & access management. Open: who may read it (entry, open question 8) | yes |
-| The single-holder flags | Which critical systems, accounts or shared secrets are held by a single person or a single team | Held in Identity & access management. The graph names Enterprise risk (Management Team) as destination, "as a risk"; no context-map row carries it (open question 3) | yes |
+| The register | Who holds administrative access to each critical system, account or shared secret | Held in Identity & access management; readable by the holding team for what it holds and by Workplace technology & support for break-glass (Data Management & Security 9) | yes |
+| The single-holder flags | Which critical systems, accounts or shared secrets are held by a single person or a single team | The holding team, not Enterprise risk (Data Management & Security 9). Open: no context-map row carries it yet (open question 3) | yes |
 | The pointer to Workplace technology & support | That emergency access is held there, not here | Open: who receives it | no |
 
 ## Preconditions
@@ -56,6 +57,9 @@ The capability is a proposal in the graph. The access policy for privileged acco
 4. The register grants and removes no access ("The register grants and removes no access").
 5. Emergency (break-glass) access is never arranged here; the matter is pointed to Workplace technology & support ("Emergency access for a flagged account is not arranged in the register").
 6. The register is brought up to date by rule and waits for no role's approval (graph mode and reason, candidate; no scenario of its own).
+7. A single-holder flag goes to the holding team and is not reported to Enterprise risk ("A single-holder flag goes to the holding team, not to Enterprise risk"; Data Management & Security 9).
+8. Sole-held access a leaver's team named in its handover is not removed until the team has a second holder ("Sole-held access is not removed until the team has a second holder"; Data Management & Security 9).
+9. Outside Identity & access management, only the holding team (for what it holds) and Workplace technology & support (for break-glass) read the register ("Only the holding team and Workplace technology & support read the register outside Identity & access management").
 
 ## Error behaviour
 
@@ -63,9 +67,9 @@ The capability is a proposal in the graph. The access policy for privileged acco
 | --- | --- | --- | --- |
 | It is not defined what counts as administrative access, a critical system or a shared secret | `bss.undecided.privileged-access-not-defined` | Nothing is recorded on an assumed definition | Stops and raises the open question with Security policy & risk (entry, open question 1) |
 | A team's accounts that the register cannot see have not been declared | `bss.not-ready.privileged-accounts-not-declared` | The register shows only what Identity & access management holds; it is not reported as complete for that team | Open: how a declaration is made (entry, open question 2) |
-| A flag is to be passed outside Identity & access management | `bss.undecided.single-holder-flag-handover-message` | The flag stays in the register | Stops and raises the open question (entry, open questions 3 and 4) |
-| The register is asked what happens to a shared secret a person who left still knows | `bss.undecided.shared-secret-handover-on-departure` | Open | Stops and raises the open question (entry, open question 5) |
-| A critical system, account or shared secret is left with no holder | `bss.undecided.privileged-access-left-without-holder` | Open | Stops and raises the open question (entry, open question 6) |
+| A flag is to be passed to the holding team and no context-map row carries it yet | `bss.undecided.single-holder-flag-handover-message` | The flag stays in the register and the holding team is told directly | Raises the open question (entry, open question 3); where the flag goes is decided |
+| Sole-held access is to be removed and the team has no second holder yet | `bss.not-ready.second-holder-not-found` (*new*) | The access is not removed (guarantee 8) | The team finds a second holder |
+| Someone other than the holding team or Workplace technology & support asks to read the register | `bss.not-permitted.privileged-access-register-read` (*new*) | Nothing is returned (guarantee 9) | Asks the holding team |
 | The register holds nothing for the person, team or system named | `bss.not-found.no-privileged-access-recorded` | Nothing is returned | Checks what was named; if nothing is recorded, nothing is to be done |
 | Emergency (break-glass) access is asked for | `bss.declined.emergency-access-not-held-here` (existing) | Nothing is changed (guarantee 5) | Takes it to Workplace technology & support (Management Team) |
 

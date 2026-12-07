@@ -8,13 +8,25 @@
 #          Enterprise risk; section 2, All domains to Risk & Compliance),
 #          ontologies/management/domain-models/journey-map.md (Allocating capital and funding envelopes
 #          across the product portfolio, stage 2),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
 # Covers the cash forecast, its tracking and the report of financial exposure.
-# Not covered, because undecided: who may approve and release a movement of cash; what the forecast
-# contains (horizon, periods, frequency); how a credit facility's borrowing capacity enters it; when a
-# shortfall is escalated; whether figures of an open period may be used; what follows a declined forecast.
+# Not covered, because undecided: what the forecast contains beyond receipts, headroom and shortfalls
+# (horizon, periods, frequency); in what form facility headroom enters it; whether figures of an open
+# period may be used; what follows a declined forecast.
 # See Open questions in capabilities/cash-flow-and-treasury-management.md.
 Feature: Cash flow and treasury management
+
+  Scenario: The forecast tracks receipts, facility headroom and shortfalls
+    Given the cash receipts, the actuals and the headroom on the credit facilities in place have been supplied
+    When the cash forecast is built
+    Then it shows the receipts, the facility headroom and any shortfall
+
+  Scenario: A shortfall above the risk appetite is reported at once
+    Given an approved cash forecast shows a shortfall above the risk appetite
+    When the shortfall is found
+    Then it is reported to Enterprise risk as financial exposure at once
+    And it is not left for the next periodic report
 
   Scenario: An approved cash forecast is available to capital allocation
     Given Revenue collection & billing operations has supplied the cash receipts

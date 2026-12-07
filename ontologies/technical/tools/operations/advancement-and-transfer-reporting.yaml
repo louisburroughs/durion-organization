@@ -30,10 +30,10 @@ operations:
       unselected for a long time until a measure of a long time has been set.
     inputs:
       - fact: "That a member has advanced"
-        from: "tech:subdomain/advancement-transfer-pathways"
+        from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: conditional
-        note: "Open: who decides an advancement (contract open question 4)."
+        note: "The team's consensus on the advancement (Talent Development 1). No context-map row carries it yet."
       - fact: "That a member has transferred"
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
@@ -44,12 +44,17 @@ operations:
         personal_data: true
         required: conditional
         note: "From Transfer candidate availability, in the same subdomain."
+      - fact: "A persistent mentor shortfall"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: false
+        required: conditional
+        note: "As Mentor capacity monitoring states it (Talent Development 6)."
     outputs:
-      - fact: "The outcomes and unselected ready members there are to report"
+      - fact: "The outcomes, unselected ready members and persistent shortfalls there are to report"
         to: "tech:role/talent-pathway-steward"
         personal_data: true
     preconditions: []
-    guarantees: [3]
+    guarantees: [3, 6]
     errors:
       - "tech.not-found.nothing-to-report"
       - "tech.undecided.long-unselected-not-defined"
@@ -69,14 +74,15 @@ operations:
       Use it when there is an outcome to report, or a reporting point is reached. The compiled report
       reports nothing: nothing reaches the Management Team until it is approved.
     when_not_to_use: >-
-      Do not use it to report a transfer no receiving team has selected, or a persistent mentor
-      shortfall. It decides no advancement, no transfer and no pay.
+      Do not use it to report a transfer no receiving team has selected or whose TMLU is not closed,
+      to name a member for anything but an advancement or a transfer, or to escalate. It decides no
+      advancement, no transfer and no pay.
     inputs:
       - fact: "That a member has advanced"
-        from: "tech:subdomain/advancement-transfer-pathways"
+        from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: conditional
-        note: "When an advancement is reported. Open: who decides it."
+        note: "When an advancement is reported; the team's consensus (Talent Development 1)."
       - fact: "That a member has transferred"
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
@@ -87,6 +93,16 @@ operations:
         personal_data: true
         required: conditional
         note: "When a transfer is reported."
+      - fact: "That the member's Technical Team TMLU is closed"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When a transfer is reported (Talent Development 4). No context-map row carries it yet."
+      - fact: "A persistent mentor shortfall"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: false
+        required: conditional
+        note: "When a persistent shortfall is reported (Talent Development 6)."
       - fact: "Ready members still available"
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
@@ -106,15 +122,13 @@ operations:
       - fact: "A compiled report, awaiting approval"
         to: "tech:role/talent-pathway-steward"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [1, 3, 5]
+    preconditions: [1, 2, 5, 6]
+    guarantees: [1, 3, 5, 6, 7, 8]
     errors:
       - "tech.not-ready.outcome-not-reached"
       - "tech.not-found.nothing-to-report"
-      - "tech.undecided.advancement-decision-not-defined"
       - "tech.undecided.long-unselected-not-defined"
-      - "tech.undecided.outcome-report-individual-or-aggregate"
-      - "tech.undecided.mentor-shortfall-report-not-defined"
+      - "tech.declined.outside-advancement-and-transfer-reporting"
     permission: "tech:permission/advancement-and-transfer-reporting/propose-outcome-report"
     callers:
       roles:
@@ -127,7 +141,7 @@ operations:
       moment: before_effect
       what_is_approved: "The compiled report, before anything in it reaches the Management Team."
     open: true
-    open_note: "Individual or aggregate, the measure of a long time, who decides an advancement and whether a mentor shortfall is reported here are open (contract open questions 1 to 4)."
+    open_note: "The measure of a long time is not set (contract open question 2), and the code for a transfer whose TMLU is not closed is still to be added. Named or counted, who decides an advancement and the mentor shortfall are decided (Talent Development 1, 5 and 6)."
 
   - id: "tech:operation/advancement-and-transfer-reporting/approve-outcome-report"
     purpose: "Approve a compiled report, so that the advancement and transfer outcomes in it are reported to the Management Team."
@@ -149,16 +163,18 @@ operations:
         personal_data: true
       - fact: "Ready members long unselected"
         to: "mgmt:subdomain/talent-retention"
-        personal_data: true
+        personal_data: false
+      - fact: "A persistent mentor shortfall, reported"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: false
       - fact: "The approved report, back into the team's talent practices"
         to: "tech:role/talent-pathway-steward"
         personal_data: true
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    preconditions: [1, 2, 3, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "tech.not-ready.outcome-report-not-compiled"
       - "tech.declined.outcome-report-not-accepted"
-      - "tech.undecided.outcome-report-individual-or-aggregate"
       - "tech.declined.outside-advancement-and-transfer-reporting"
     permission: "tech:permission/advancement-and-transfer-reporting/approve-outcome-report"
     callers:
@@ -172,7 +188,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the compiled report is reported to the Management Team as it stands."
     open: true
-    open_note: "Whether what crosses names a member or is an aggregate is open (contract open question 1); the personal-data flags on the outputs are set to true until it is decided."
+    open_note: "Named only for an advancement or a transfer, counts otherwise (Talent Development 5); the outputs' personal-data flags follow it. Still open: the measure of a long time (contract open question 2) and what a transfer outcome says about role and pay (contract open question 6)."
 
   - id: "tech:operation/advancement-and-transfer-reporting/read-outcome-report"
     purpose: "Read an approved report of advancement and transfer outcomes."
@@ -197,10 +213,9 @@ operations:
         to: "tech:role/capability-assessor"
         personal_data: true
     preconditions: [4]
-    guarantees: [1]
+    guarantees: [1, 6]
     errors:
       - "tech.not-ready.outcome-report-not-approved"
-      - "tech.undecided.outcome-report-individual-or-aggregate"
     permission: "tech:permission/advancement-and-transfer-reporting/read-outcome-report"
     callers:
       roles:
@@ -210,7 +225,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who on the Management side may read a report that names a member, and whether Organizational well-being reads it too, is open (contract open questions 1 and 7)."
+    open_note: "Who on the Management side may read a named outcome, and whether Organizational well-being reads the report too, is open (contract open question 7)."
 
 events:
   - id: "tech:event/advancement-and-transfer-reporting/advancement-or-transfer-outcome-reported"
@@ -222,9 +237,10 @@ events:
     operation: "tech:operation/advancement-and-transfer-reporting/approve-outcome-report"
 
 open_questions:
-  - "tech:journey/mentor-capacity, stage 5 (report of a persistent shortfall to the Management Team): no operation reports a mentor shortfall, because the capability's description and the context-map row do not carry one; propose-outcome-report stops on tech.undecided.mentor-shortfall-report-not-defined (contract open question 3)."
-  - "Individual or aggregate is undecided (contract open question 1); the event's personal-data flag is true until it is."
-  - "No operation records that an advancement was recognised: who decides an advancement is not recorded (contract open question 4)."
+  - "tech:journey/mentor-capacity, stage 5: a persistent shortfall is now reported here (Talent Development 6); the context-map row 'advancement & transfer outcomes' does not yet name it, and no event of its own is defined."
+  - "The event carries named advancement and transfer outcomes only (Talent Development 5), so its personal-data flag stays true; counts cross in the approved report."
+  - "No operation records the team's consensus on an advancement: it sits in Consensus decisions & escalation (Talent Development 1), and no context-map row carries it here yet (contract open question 4)."
+  - "The code for a transfer whose TMLU is not closed (tech.not-ready.tmlu-not-closed-before-transfer-report) is still to be added to the error vocabulary and to propose-outcome-report."
   - "No operation sets the measure of a long time unselected; no source says who sets it (contract open question 2)."
   - "The Management side's intake (mgmt:capability/advancement-outcome-intake) may name the consumed event differently; the two sides' ids are to be aligned by the main session."
   - "No review of the personal-data flags by Data Management & Security has been done."

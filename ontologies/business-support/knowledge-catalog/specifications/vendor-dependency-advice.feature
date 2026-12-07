@@ -10,7 +10,8 @@
 #          relationship with a vendor every product depends on, such as the billing provider?"),
 #          ontologies/product-team/domain-models/journey-map.md (pt:journey/team-vendor-exit, stage 2),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/vendor-dependency-preparation),
-#          pt:catalog/contract/team-vendor-exit-planning (guarantees 1, 3 and 4)
+#          pt:catalog/contract/team-vendor-exit-planning (guarantees 1, 3 and 4),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
 # rules: bss:catalog/policy/procurement-advice-is-advisory, mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Roles named here are candidates from the knowledge graph. The capability itself is a proposal (basis: proposal).
 # Scenarios cover only what recorded sources settle.
@@ -57,3 +58,10 @@ Feature: Vendor dependency advice
     When the team asks the Business Support Team for advice on the vendor dependency
     Then no advice on a fallback source or a way out is prepared for that vendor
     And the team is told that supplier risk and exit planning for that vendor sit in Procurement, in the Management Team
+
+  Scenario: Advice after a vendor incident draws on a summary, not the incident record
+    Given the team's vendor has had a security or data incident
+    And a summary of the incident's outcome and the notification decision has been passed on
+    When vendor dependency advice is prepared for the team
+    Then the advice takes account of the summary
+    And the incident record itself is not read

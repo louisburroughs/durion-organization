@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
 ---
 
 # Roadmap prioritization: capability contract
@@ -33,6 +34,7 @@ Promises a Product Team, and whoever plans or budgets from its roadmap, that the
 | Usage insights | Analysis of how the product is used and of its results | Business analytics; Business analyst (context-map row "usage insights") | no (*Proposed*, as above) | Open (open question 4) |
 | The R&D fund | What the team has committed from its profit share to R&D | Profit participation allocation; Profit participation steward (context-map row "R&D fund") | no | when the team has committed one |
 | The improvements to order | Candidate improvements to the product within its existing scope | Product roadmap & improvement; Roadmap steward | no | always |
+| The assessment of an imposed change | Product engineering's report of what a mandatory cross-team change, a retired standard or an ending AI model does to the product, with any binding date | Product engineering, Product Development (Product Evolution 3). Which Product engineering capability makes it, and the row that carries it, are not recorded (open question 9) | no | always, when the roadmap is re-ordered for an imposed change |
 | The team's decision on the proposed order | That the team reached consensus on the order, or did not | Consensus decisions & escalation (context-map row "team decisions"; `pt:capability/consensus-decision-making`) | no | always, before a proposed order is the roadmap |
 
 Portfolio decisions, funding and capacity from the Management Team reach the subdomain over the two-way row "product results ⇄ portfolio decisions, funding, capacity", but the graph does not relate this capability to it, so they are not an input here (open question 5).
@@ -50,7 +52,9 @@ Portfolio decisions, funding and capacity from the Management Team reach the sub
 1. The improvements to be ordered lie within the product's existing scope (spec scenario "An improvement beyond the product's existing scope is not ordered as an improvement"; domain map, Product roadmap & improvement). An improvement that changes the scope is taken up by `pt:capability/scope-change-initiation`. How the scope is stated is Open (open question 3).
 2. Before a proposed order is the agreed roadmap: the team has reached consensus on it (scenarios "The team agrees the order of improvements by consensus" and "A proposed order is not the roadmap until the team has agreed it"; made true by `pt:capability/consensus-decision-making`; `pt:catalog/invariant/consensus-not-voting`, point 1).
 
-Which of the informing inputs must be present before an order is proposed is Open: no source makes any of them a condition (open question 4).
+3. Before an order is proposed for an imposed change: Product engineering's assessment of the change is in hand (scenario "An imposed change is re-prioritized only on Product engineering's assessment"; Product Evolution 3).
+
+Which of the other informing inputs must be present before an order is proposed is Open: no source makes any of them a condition (open question 4).
 
 ## Guarantees
 
@@ -59,6 +63,7 @@ Which of the informing inputs must be present before an order is proposed is Ope
 3. Without consensus on a new order, an earlier agreed roadmap is unchanged and the matter stays undecided in the team (scenario "Without consensus the roadmap stays as it was"; invariant, point 3).
 4. An improvement known to go beyond the product's existing scope is not placed in the order by this capability (scenario "An improvement beyond the product's existing scope is not ordered as an improvement").
 5. Strategic themes inform the prioritization and never approve or decline it; the prioritization does not wait for themes that have not been set (scenario "Strategic themes inform the roadmap and do not approve it"; Management Team's cross-domain contract, Permitted interactions and Error behaviour).
+6. An imposed change is placed in the order only on Product engineering's assessment; a declared mandatory change then goes to Mandatory change planning, and any other imposed change to Roadmap item handoff with its binding date (scenario "An imposed change is re-prioritized only on Product engineering's assessment"; Product Evolution 3).
 
 It promises nothing about what the roadmap contains beyond the order, the period it covers, the cost of its items, what the operating budget takes from it, or what the team does when it still cannot reach consensus (open questions 1, 2 and 8). It commits no spend and agrees no budget: the operating budget is agreed by its own consensus decision (`pt:catalog/contract/operating-budget-planning`).
 
@@ -73,6 +78,7 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | A vote or tie-breaker is proposed to settle the order | `pt.declined.vote-or-tie-breaker` (same contract) | The order is not decided | Return to seeking consensus |
 | An improvement known to go beyond the existing scope is put forward for the order (precondition 1) | `pt.declined.improvement-outside-existing-scope` | It is not placed in the order (guarantee 4) | Take it up as a scope change (Scope change initiation) |
 | It cannot be said whether an improvement is inside or outside the existing scope | `pt.undecided.new-product-scope-boundary` (existing code) | Open: where the line falls is not defined | Stop and raise the open question (open question 3) |
+| An order is to be proposed for an imposed change and Product engineering's assessment is not in hand (precondition 3) | Proposed code pt.not-ready.imposed-change-not-assessed (not yet in errors.md; Product Evolution 3) | No order is proposed for the change (guarantee 6) | Ask Product engineering for its assessment |
 | The agreed roadmap is looked for and the product has none | `pt.not-found.roadmap-not-found` | Nothing is returned as a roadmap | Have one prioritized and agreed |
 | A prioritization proposal is looked for and none exists | `pt.not-found.prioritization-proposal-not-found` | Nothing is returned as a proposal | Have one prepared |
 | Strategic themes are looked for and none has been set | `mgmt.not-found.themes-and-goals-not-set` (Management Team's code) | The prioritization goes on without them (guarantee 5) | Carry on with the team's own roadmap |
@@ -122,4 +128,4 @@ Parked:
 6. **No context-map row carries the prioritization proposal** from Product roadmap & improvement to Consensus decisions & escalation; the row between them runs the other way ("team decisions").
 7. **Whether a stated need or a usage insight can identify a customer or a person.** If so, the personal-data columns above change.
 8. **What follows when the team still cannot reach consensus on the roadmap**: the escalation procedure and deadlock criteria are open (domain map, open question 2), and the decision of 5 December 2026 on failed consensus speaks of hiring decisions only.
-9. **How an agreed roadmap is revisited or replaced**, and how long earlier roadmaps are kept.
+9. **How an agreed roadmap is revisited or replaced**, and how long earlier roadmaps are kept. With it: which Product engineering capability assesses an imposed change, and the row that carries its report to Product roadmap & improvement (Product Evolution 3 places the assessment in Product engineering but names no capability). Needs `pt-product-development`.

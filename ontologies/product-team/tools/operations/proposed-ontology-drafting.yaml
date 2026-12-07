@@ -103,7 +103,7 @@ operations:
         to: "pt:subdomain/new-product-ontology-proposals"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 3, 4]
+    guarantees: [1, 3, 4, 6, 7]
     errors:
       - "pt.declined.idea-within-existing-product-scope"
       - "pt.undecided.proposed-ontology-content"
@@ -117,9 +117,9 @@ operations:
       required: true
       approver_role: "pt:role/venture-proposer"
       moment: before_effect
-      what_is_approved: "That the outline is the proposed ontology, and nothing else."
-    open: true
-    open_note: "Contract open question 3: whether the Venture proposer's approval is enough or the team's consensus is needed. Which Domain modeling & context mapping receives it is open in the cross-domain contract (question 1)."
+      what_is_approved: "That the outline is the proposed ontology, and nothing else. The Venture proposer's approval is enough (Product Evolution 1)."
+    open: false
+    open_note: "Settled: the Venture proposer's approval is enough, consensus is for submitting the proposal (Product Evolution 1); the proposing team's Domain modeling & context mapping receives it and keeps it as a draft until authorization (Product Evolution 2)."
 
   - id: "pt:operation/proposed-ontology-drafting/decline-ontology-outline"
     purpose: "Returns an outline that is not approved, with what is to change."

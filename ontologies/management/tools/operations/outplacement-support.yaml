@@ -18,11 +18,12 @@ operations:
     purpose: "Prepare the arrangement of outplacement help for one departing employee."
     kind: command
     when_to_use: >-
-      Use it when a person's departure is established and an outplacement provider is under contract.
+      Use it when Durion has separated a person and the outplacement provider engaged in advance is
+      under contract; anyone Durion separates is offered the help (steward survey Human Resources 4).
       The proposal goes to the accountable role for approval.
     when_not_to_use: >-
-      Do not use it to decide who is offered the help or with what scope: neither is recorded.
-      It contracts no provider and hands nobody over.
+      Do not use it to decide the scope of the help: it is not recorded. It chooses and contracts
+      no provider (Organizational well-being chooses, Procurement contracts) and hands nobody over.
     inputs:
       - fact: "The departing employee"
         from: "mgmt:subdomain/employment-separation"
@@ -37,11 +38,8 @@ operations:
       - fact: "The proposed arrangement"
         to: "mgmt:role/employment-and-separation-officer"
         personal_data: true
-      - fact: "The request to contract a provider"
-        to: "mgmt:subdomain/procurement"
-        personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 6]
     errors:
       - "mgmt.not-ready.departure-not-established"
       - "mgmt.not-ready.no-outplacement-provider-contracted"
@@ -58,7 +56,7 @@ operations:
       moment: before_effect
       what_is_approved: "The arrangement of outplacement help for this departure."
     open: true
-    open_note: "Who is offered the help, with what scope and at whose cost are open (contract error behaviour; entry, open questions 1 and 5)."
+    open_note: "Anyone Durion separates is offered the help, with a provider engaged in advance (steward survey Human Resources 4 and 18). Whether a resignation or retirement counts, the scope and the cost are open (contract error behaviour; entry, open questions 1 and 5)."
 
   - id: "mgmt:operation/outplacement-support/approve-outplacement-arrangement"
     purpose: "Approve the arrangement of outplacement help for one departure."

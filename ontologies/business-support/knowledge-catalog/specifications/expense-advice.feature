@@ -4,11 +4,13 @@
 # capability: bss:capability/expense-advice
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; scope decision "Funding"; Decisions from review),
 #          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams; row "product results"),
-#          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft)
+#          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
 # rules: bss:catalog/policy/financial-advice-is-advisory, bss:catalog/policy/alternatives-when-a-plan-does-not-fit,
 #        pt:catalog/invariant/consensus-not-voting
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle;
-# whether a role reviews the advice before or after the team receives it is an open question in the capability entry.
+# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
 Feature: Expense advice
   Advises a team on planned and recurring expenses and how they affect its product economics and budget.
   The team decides; advice never becomes approval.
@@ -19,7 +21,7 @@ Feature: Expense advice
     And the Team finance steward holds the team's draft operating budget
 
   Scenario: A team is shown how an expense affects its product economics and its budget
-    Given the product results for the team's product are available from Product economics & profit participation
+    Given the team has shared its product results with its advisor
     When the team asks the Business Support Team for expense advice
     Then the team receives advice on how the expense affects its product economics
     And the team receives advice on how the expense affects its operating budget
@@ -42,3 +44,19 @@ Feature: Expense advice
     When the team receives expense advice
     Then no payment, reimbursement or entry in the books is made by the Business Support Team
     And no charge for the advice is made to the team
+
+  Scenario: Without product results or a forecast, partial advice still goes out
+    Given the team has no product results or no forecast to share
+    When the team asks the Business Support Team for expense advice
+    Then the team receives partial advice on how the expense affects its budget alone
+    And the advice names the inputs that were missing
+
+  Scenario: The advisor works from what the team shares
+    When the team asks the Business Support Team for expense advice
+    Then the advice rests on the product results, forecast and recorded spend the team shared with its request
+    And the Business Support Team reads no forecast or spend report of the team directly
+
+  Scenario: The advice is reviewed before the team receives it
+    Given expense advice has been prepared for the team
+    When the Pricing and budget advisor has not yet reviewed it
+    Then the advice is not given to the team

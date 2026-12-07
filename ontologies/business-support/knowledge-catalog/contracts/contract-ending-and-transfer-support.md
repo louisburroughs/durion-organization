@@ -7,18 +7,19 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/contract-ending-and-transfer-support
 graph_nodes: [bss:capability/contract-ending-and-transfer-support]
-sources: [bss:catalog/capability/contract-ending-and-transfer-support, bss:catalog/specification/contract-ending-and-transfer-support, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:catalog/policy/product-level-and-company-level-moves, mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team, mgmt:catalog/contract/product-sale-and-spin-off, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/contract-ending-and-transfer-support, bss:catalog/specification/contract-ending-and-transfer-support, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:catalog/policy/product-level-and-company-level-moves, mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team, mgmt:catalog/contract/product-sale-and-spin-off, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)"]
 ---
 
 # Contract ending and transfer support: capability contract
 
-Promises the Product Team and the Management Team that, when a product is retired, sold or spun off, every customer and vendor contract listed as affected has a prepared notice, termination or assignment, prepared by the third-party expert service and handed over only after the Contract counsel has approved it; and promises them that preparing a document gives no notice, ends or transfers no contract and signs nothing. It sits in Contract support. It states no law.
+Promises the Product Team and the Management Team that, for any contract ending they ask support for (a product's retirement, sale or spin-off, a single team vendor's exit, or another ending; Legal 11), every customer and vendor contract listed as affected has a prepared notice, termination or assignment, prepared by the third-party expert service and handed over only after the Contract counsel has approved it; and promises them that preparing a document gives no notice, ends or transfers no contract and signs nothing. It sits in Contract support. It states no law.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The portfolio decision | That a product is to be retired, sold or spun off, and which | Product portfolio management (Management Team), Portfolio steward. Open: no context-map row carries it (open question 1) | no | always |
+| The portfolio decision | That a product is to be retired, sold or spun off, and which | Product portfolio management (Management Team), Portfolio steward. Open: no context-map row carries it (open question 1) | no | for a product's ending |
+| The request for an ending | That a team, or the Management Team, has decided to end a contract and asks support for it (for example a team vendor's exit, Legal 11; a customer non-renewal where the contract requires a written notice, Legal 9) | The team that decided: Purchasing & outside services or Sales & customer contracts (Product Team), or the Management Team. Open: no row | Open, as below | for an ending that is not a product's |
 | The affected customer contracts | Which signed customer contracts the decision affects | Sales & customer contracts (Product Team; graph: "the register of signed customer contracts affected"). Open: no row | Open: yes where a customer is a person or a contact is named (entry, open question 6) | when customer contracts are affected |
 | The affected vendor contracts | Which of the team's vendor contracts the decision affects | Purchasing & outside services (Product Team; graph). Open: no row | Open, as above | when vendor contracts are affected |
 | The terms of the transfer | For a sale or spin-off: which contracts pass, and to whom | Product portfolio management. Open: how a buyer or spin-off entity is identified (entry, open question 5) | Open | for a sale or spin-off |
@@ -31,11 +32,12 @@ Promises the Product Team and the Management Team that, when a product is retire
 | The instruction to the outside service | The affected contracts and what is to happen to each | External party: the third-party expert service | Open (entry, open question 6) |
 | The prepared notices, terminations and assignments | One prepared document for each affected contract, not signed and not carried out | Product succession & continuity (Product Team) or the Management Team, whichever carries it out; terminations and assignments first to signature routing (`bss:capability/signature-routing`). Open: no row for the hand-over to either team | Open, as above |
 | The need for an IP assignment | That the sale or spin-off needs the product's intellectual property to pass | Intellectual property support (inside Legal) | no |
+| What a vendor contract obliges on data return | What the ending vendor contract requires the vendor to return or give up of Durion's data | The capability that recovers the data (Legal 11). Open: which capability, and no row | Open |
 | The record of the Contract counsel's approval | That the Contract counsel approved each document before it was handed over | Contract support | no |
 
 ## Preconditions
 
-1. The Management Team has decided to retire, sell or spin off the product (journey trigger; scenario "Every affected contract has a prepared notice, termination or assignment"). Open: whether, for a sale, preparation may start before the transaction is approved and signed (entry, open question 2).
+1. For a product's ending, the Management Team has decided to retire, sell or spin off the product (journey trigger; scenario "Every affected contract has a prepared notice, termination or assignment"); for any other ending, a team or the Management Team has decided to end the contract and asked for support (Legal 11; scenario "A single team vendor's exit is supported"). Open: whether, for a sale, preparation may start before the transaction is approved and signed (entry, open question 2).
 2. The customer and vendor contracts the decision affects have been listed by the team that holds them (journey stage 2; same scenario).
 3. The third-party expert service can be instructed (`bss:catalog/policy/legal-advice-from-third-party-expert-service`). Open: which capability puts the service in place.
 4. Before a prepared document is handed over: the Contract counsel has approved it (scenario "A prepared document is handed over only after the Contract counsel has approved it").
@@ -45,9 +47,11 @@ Promises the Product Team and the Management Team that, when a product is retire
 1. Every contract listed as affected has a prepared notice, termination or assignment, ready for the Product Team or the Management Team to carry out (scenario "Every affected contract has a prepared notice, termination or assignment").
 2. Each document is the one the third-party expert service prepared, and none is handed over until the Contract counsel has approved it (scenario "A prepared document is handed over only after the Contract counsel has approved it").
 3. Preparing carries nothing out: no customer or vendor is given notice, and no contract ends or passes to anyone else by it (scenario "Preparing a notice ends no contract").
-4. Nothing is signed here: a prepared termination or assignment goes to the check against the delegated signature limits (scenario "A prepared termination or assignment is not signed here").
+4. Nothing is signed here: a prepared termination or assignment goes to the check against the delegated signature limits, except a sale's terminations and assignments, which go straight to Management Team signature (Legal 1; scenarios "A prepared termination or assignment is not signed here" and "A sale's terminations and assignments go straight to Management Team signature").
 5. The product's intellectual property is never passed by an assignment of a contract: the need is handed to Intellectual property support, and the assignment is approved by the Management Team (scenario "The product's intellectual property does not pass by an assignment of a contract").
 6. It promises nothing about contracts that were not listed as affected, and nothing about whether a contract can be ended or assigned in law (entry, Exceptions and Evidence; no scenario).
+7. For a vendor contract that ends, what it obliges on the return of Durion's data is passed to the capability that recovers the data (Legal 11; scenario "A single team vendor's exit is supported").
+8. For a customer non-renewal, a notice is prepared only where the contract requires a written one; otherwise nothing is prepared here and the non-renewal goes from Sales & customer contracts' register to off-boarding (Legal 9; scenario "A customer non-renewal needs a prepared notice only where the contract requires one").
 
 ## Error behaviour
 
@@ -64,7 +68,6 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | The delegated signature limit is needed and has no value | `bss.undecided.delegated-limit-values` | Open | Stops and raises the open question |
 | The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is handed over, and no document is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 10) |
 | The decision, the list of affected contracts or the prepared documents are to cross to or from another domain and no agreed message carries them | `bss.undecided.contract-support-handover-message` (*new*) | Open | Stops and raises the open question (entry, open question 3) |
-| The capability is asked for where no product is retired, sold or spun off | `bss.undecided.contract-ending-outside-product-ending` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
 | The sale is abandoned after documents were prepared | `mgmt.withdrawn.product-sale-abandoned` | Nothing prepared has been carried out by this capability (guarantee 3). Open: what else follows | Open (entry, Exceptions) |
 | The instruction would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` (*new*) | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 6) |
 
@@ -100,7 +103,7 @@ No edge is reported to `bss:capability/ip-assignment-preparation` (the two journ
 
 1. Three hand-overs cross a team boundary with no context-map row: the portfolio decision in, the lists of affected contracts in, and the prepared documents out. Reported, not invented.
 2. Whether, for a sale, documents are prepared before the transaction is approved and signed (entry, open question 2); precondition 1 says only that a decision exists.
-3. Whether the capability is wider than its description (entry, open question 1).
+3. *Closed by Legal 11:* the capability covers any contract ending a team or the Management Team asks support for; the graph description is to be widened. Which capability recovers a vendor's data, and the row that carries the data-return terms to it, are open.
 4. Who gives a notice or signs a termination or an assignment, and whether the delegated limits apply (entry, open question 4).
 5. Personal data in customer contracts and what may go to the outside service (entry, open question 6).
 6. What follows an abandoned sale, a contract that cannot be assigned, or a contract found after the list was made.

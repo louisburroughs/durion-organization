@@ -19,6 +19,7 @@ sources:
   - tech:catalog/capability/design-method-guidance
   - tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 6)
 ---
 
 # Accessibility practice guidance
@@ -79,6 +80,7 @@ Not settled; each is an open question:
 
 - `pt:journey/help-content-update`, stage 4, "Accessibility check of the content", with Accessibility design (Product Team). The journey map records a gap there: no capability covers the accessibility of help content and training. The specification and contract are written for this journey.
 - Also, in the graphs, not taken through phase 5 here: `pt:journey/design-system-upkeep` (stage 1) and `tech:journey/design-and-accessibility-practice-update` (stages 1 and 2).
+- Decided, not yet in the graph: `pt:journey/feature-delivery`, stage 3, "Design of the user experience", beside Accessibility design and Design method guidance (steward survey, Architecture & Standards 6; needs agreement from `pt-product-development`).
 
 ## Specification
 

@@ -11,6 +11,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/knowledge-graph/graph.yaml
   - pt:catalog/capability/backup-and-restore-operation
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
 ---
 
 # Recovery exercising
@@ -70,12 +71,12 @@ Settled by a recorded decision or the context map:
 - **The requirements are approved elsewhere.** The team meets the approved backup and recovery requirements (domain map, Decisions from review, "Who owns the product's AI agent in production?"); Standards approves them (graph).
 - **The Technical Team runs nothing for the team** (context map, section 4): it supplies practice and tooling, and the rehearsal is the team's.
 - **Collecting the corporate plan's results is not here.** Exercising the corporate continuity plan sits in Enterprise risk (`mgmt:capability/continuity-plan-exercising`, graph).
+- **No go-live without a passed rehearsal.** Before first customers, a go-live readiness check in SRE requires a passed recovery rehearsal and working monitoring; until backup and recovery requirements are approved, the rehearsal is confirmed against the team's own recorded targets (decided 7 December 2026, Product Development 6).
 
 Not settled; each is an open question:
 
-- The approved requirements are not written, so no result can be confirmed against them.
+- The approved requirements are not written; until they are, results are confirmed against the team's own recorded targets.
 - Whether a rehearsal may touch production, or runs only in a non-production environment.
-- Whether a failed first rehearsal stops the product going live.
 - How the results reach Enterprise risk.
 
 ## Rules it depends on
@@ -101,7 +102,7 @@ Product Team journeys:
 
 ## Open questions
 
-1. **A failed first rehearsal.** Whether a product may serve its first customers when its first recovery rehearsal did not meet the requirements, or before any rehearsal, is not recorded. For the steward: it decides the outcome of stage 4 of this journey (the journey's last stage notes that no capability covers a go-live readiness check).
+1. **A failed first rehearsal.** Settled on 7 December 2026 (Product Development 6): a product does not serve its first customers without a passed rehearsal and working monitoring, checked in a go-live readiness check in SRE. No capability for that check is in the graph yet.
 2. **Recovery results to Enterprise risk.** The graph and the assurance journey's outcome send them there, but no context-map row carries them from SRE to Enterprise risk, and the assurance journey's stage 8 uses no capability. Needs agreement from `mgmt-risk-compliance`.
 3. **The approved requirements are not written** (see [Backup and restore operation](backup-and-restore-operation.md), open question 1).
 4. **Whether a rehearsal may touch production.** A restore overwrites production data and needs the Delivery engineer's approval (Backup and restore operation); whether a rehearsal uses production, a copy or one of SRE's non-production environments is not recorded.

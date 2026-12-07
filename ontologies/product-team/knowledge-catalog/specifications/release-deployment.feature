@@ -2,10 +2,10 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/release-deployment
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/technical/domain-models/journey-map.md; mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management; tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/technical/domain-models/journey-map.md; mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management; tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
 # Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
-# "Approved release" rests on the graph's mode reason; who approves a release is not recorded.
-# Not specified because undecided: who approves a release and how a higher-risk release is agreed; what delivery
+# "Approved release" rests on the graph's mode reason and on Product Development 9 (approved by the Product engineer).
+# Not specified because undecided: how a higher-risk release is agreed; what delivery
 #          risk is reported and when; what happens when a team will miss a mandatory change's date; the state of
 #          production after a failed deployment.
 Feature: Release deployment
@@ -23,6 +23,20 @@ Feature: Release deployment
     When its deployment is asked for
     Then nothing is deployed
     And production runs as before
+
+  # Product Team decisions-steward-survey.md, Product Development 9.
+  Scenario: Every change bound for production counts as done only once deployed here
+    Given a change bound for production, such as a customer integration or a mandatory change
+    And the Product engineer has approved it
+    When DevOps deploys it through Release deployment
+    Then it may be handed back or reported as carried out
+    And DevOps runs it and SRE supports it like the rest of the product
+
+  # Product Team decisions-steward-survey.md, Product Development 9.
+  Scenario: A change not yet deployed is not handed back or reported as carried out
+    Given a customer integration or a mandatory change has been approved but not deployed through Release deployment
+    When its hand-back or its completion is asked for
+    Then it is not handed back and not reported as carried out
 
   # Journey tech:journey/shared-vendor-reselection, stage 6. Rules: mgmt policies/mandatory-cross-team-change-declared-in-shared-services-management (points 2 and 3); tech policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement (point 4).
   Scenario: The team switches its own product to a replacement vendor's integration

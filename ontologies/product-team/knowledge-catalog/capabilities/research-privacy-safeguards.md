@@ -15,6 +15,8 @@ sources:
   - bss:catalog/contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
   - guidelines/product-ontology/04-practitioner-research.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
 ---
 
 # Research privacy safeguards
@@ -40,7 +42,9 @@ Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-
 ## Starts when
 
 - In `bss:journey/privacy-requirements-lifecycle`, stage 5 ("Building of requirements into product practice"): privacy requirements have been published or changed and are to be built into the team's practitioner research.
-- In `pt:journey/practitioner-research-round`: at stage 3, before practitioners are recruited; at stage 7, when research records are to be kept or disposed of.
+- In `pt:journey/practitioner-research-round`: first, before the research method is chosen and before practitioners are recruited (Product Ontology 5; the journey still has it at stage 3, after the method choice); at stage 7, when research records are to be kept or disposed of.
+- In `tech:journey/new-product-ontology-start`, at stage 5 (Product Ontology 5).
+- When an existing knowledge inventory passes on material holding personal data, listed by kind (Product Ontology 4).
 
 ## Ends when
 
@@ -54,9 +58,11 @@ Settled by a recorded decision or catalog rule:
 - Research records under a legal hold are not disposed of; the team, as holder, carries the hold out ([retention schedule and legal holds reach everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), point 2).
 - Asking Privacy & data protection for an explanation or help is not asking for approval: nothing approves or refuses the team's research through that link (same cross-domain contract).
 
+Decided 7 December 2026 (steward survey, Product Ontology 5): the safeguards, including recording each practitioner's consent, come before the research method is chosen; no practitioner is recorded before consent is recorded.
+
 Not settled (open questions):
 
-- How a practitioner's consent is obtained and recorded (gap in `pt:journey/practitioner-research-round`, stage 3).
+- In what form a practitioner's consent is obtained, and under which law (gap in `pt:journey/practitioner-research-round`, stage 3).
 - Which US state privacy law applies, which depends on where practitioners are (same gap); whether Canadian law applies.
 - How long research records are kept: no retention period is written anywhere in the repository.
 - A practitioner who withdraws, or asks about the data held about them (`pt:journey/research-participant-data-request` uses this capability; not examined here).
@@ -82,7 +88,7 @@ Not settled (open questions):
 
 ## Open questions
 
-1. How a practitioner's consent is obtained and recorded (journey gap, `pt:journey/practitioner-research-round`, stage 3). Guide 4 proposes informed consent; it is not ratified, and no law on it is in the RAG.
+1. *Where* consent is recorded is decided (here, before the method choice; Product Ontology 5). *In what form* it is obtained is still open: guide 4 proposes informed consent; it is not ratified, and no law on it is in the RAG.
 2. Which jurisdictions' privacy law applies to practitioner research: the US states where practitioners are, and whether Canada applies, are not recorded. No source on US federal or state, or Canadian, law for research interviews or recordings is in the RAG.
 3. No retention period is set for research records (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1), so no disposal can be carried out on a period.
 4. Whether the safeguards the Technical Team sets (`tech:capability/practitioner-research-safeguards`) bind the team or are offered for adoption. The Technical Team "demonstrates rather than polices", and guide 4 says the safeguards "follow Business Support's privacy and records policies"; the line between the two is not recorded.

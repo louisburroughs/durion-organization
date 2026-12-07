@@ -12,6 +12,9 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/contract/board-reporting
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
 ---
 
 # Corporate records keeping
@@ -56,14 +59,16 @@ Settled by a recorded decision or a map:
 - A change to the board's membership is kept in the register of directors (domain map, "Where do changes to the board's membership ... sit?" "**Governance**, which keeps the register of directors").
 - Official notices that create obligations or open an inquiry go to Compliance, and lawsuits and claims served on the corporation go to Disputes & claims (graph edges of this capability; no context-map row carries either, see Open questions).
 - The retention schedule and legal holds reach the corporate records, and are carried out in Governance on the records held there ([retention policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md); graph edge).
+- Official mail is received and routed by rule, with no approval (Strategy & Governance 8).
+- A matter about a person is recorded only as "a decision was made" (Strategy & Governance 8).
+- The shareholder register is kept here, with the corporate records in Governance; the Corporate secretary role certifies votes (Strategy & Governance 8).
+- Every company-level transaction is in the board's reserved set (Strategy & Governance 1), so its board resolution is kept here; a failed vote or signature is recorded as abandoned, with its reasons (Strategy & Governance 9).
 
 Not settled; each is an open question:
 
 - The board has not decided, or has not approved, the matter. Board reporting never brings such a matter back as approved (its contract, guarantee 4); what the corporate records keep about a matter the board declined is not stated.
 - The accountable role holder declines a drafted entry. *Proposed:* it does not become part of the corporate records.
-- A matter about a person (for example a complaint about a C-level executive). The journey map records the gap: "Personal data stays in Human Resources; only that a decision was made belongs in corporate records, if at all."
 - An item of official mail of a kind no source names a destination for.
-- A request to record shareholders: where the shareholder register is kept is not stated (`mgmt:journey/capital-raise`, stage 8, gap).
 
 ## Rules it depends on
 
@@ -89,10 +94,10 @@ Not settled; each is an open question:
 ## Open questions
 
 1. What the corporate records must hold, in what form, and for how long: this depends on Delaware law (US, for the entity) and the corporate documents, neither of which is in the RAG. Where Canada would differ (for example if Durion registers to do business in a province) is not researched. No scenario rests on a legal rule.
-2. Which company-level transactions need the board's approval, and so a resolution to keep (gap in `mgmt:journey/company-restructuring-or-transaction`, stage 4). The same gap stops Corporate restructuring and transactions (`mgmt.undecided.corporate-transaction-approval`).
-3. Whether the receipt and routing of official mail waits for the accountable role holder's approval, or follows rules with no approval (the graph's secondary mode, "filing and mail routing follow rules"). An approval that delays an item served on the corporation matters; nothing recorded says which applies.
-4. What the corporate records keep about a matter concerning a person: only that a decision was made, or nothing (gap in `mgmt:journey/management-member-complaint`, stage 6).
-5. Where the shareholder register is kept: "Governance keeps directors and officers, but the share register is not named" (gap in `mgmt:journey/capital-raise`, stage 8).
+2. Settled on 7 December 2026 (Strategy & Governance 1): company-level transactions are in the board's reserved set. Whether Delaware (US) law or the corporate documents also require a shareholder vote for a given transaction is evidence still to gather.
+3. Settled on 7 December 2026 (Strategy & Governance 8): official mail is received and routed by rule, with no approval. The tool design cannot yet show this: the capability's primary mode (AI-led and human-approved) requires an approval on every command; the routing follows the secondary mode (deterministic). Reported in the survey knock-on notes.
+4. Settled on 7 December 2026 (Strategy & Governance 8): only "a decision was made".
+5. Settled on 7 December 2026 (Strategy & Governance 8): the shareholder register is kept here. No capability of this run writes to it yet; how a share issue reaches it from `mgmt:journey/capital-raise` stage 8 is to be modelled.
 6. No context-map row carries official notices to Compliance, lawsuits and claims to Disputes & claims, the corporate records to Tax & statutory filings, or the retention rules and legal holds from Records management & retention to Governance; the graph edges are the only source. No capability tracks the owner's acknowledgement of a routed item, and no anti-corruption layer is named for a registered agent held by an outside provider (gap in `mgmt:journey/official-mail-and-service-routing`, stage 4).
 7. Who may read the corporate records, and what a prospective investor is shown in due diligence (`mgmt:journey/capital-raise`, stage 4), is not recorded.
 8. Whether the record of who the registered agent is (its appointment and contact details, context map) is changed by a board resolution or otherwise.

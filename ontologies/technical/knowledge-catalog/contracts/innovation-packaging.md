@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7)
 ---
 
 # Innovation packaging: capability contract
@@ -56,6 +57,7 @@ Promises Adoption documentation, Reusable frameworks & components and, through t
 3. No package is assembled for an item without an approved validation result showing it works beyond its origin ("Only a validated innovation is packaged").
 4. Packaging records nothing in the recommendation and adoption register; that stays in Reusable frameworks & components ("Packaging records nothing in the register and binds no team"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1).
 5. A packaged innovation obliges no team to adopt it, and the Technical Team runs it in no product (same scenario; Technical domain map, purpose; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
+6. Packaging drafts no standard proposal and sends nothing straight to Technical standards; a packaged innovation goes towards a standard proposal only through the pattern catalog in Reference architectures & patterns, once proven in use ("A packaged innovation goes towards a standard only through the pattern catalog"; steward survey decision, Experimentation & Innovation 7).
 
 Not promised, because nothing recorded supports it: what a package holds (entry, open question 1); a readiness judgement before packaging (open question 2); that every packaged innovation is taken into the maintained component set (open question 3); that the register holds the Technical Team's own tooling (open question 4); a licence check before packaging (open question 5); an announcement to the teams (open question 6).
 
@@ -71,6 +73,7 @@ Not promised, because nothing recorded supports it: what a package holds (entry,
 | A packaged innovation is asked for and none has been approved for the item | `tech.not-found.packaged-innovation-not-found` | Nothing is returned; no assembled package is returned in its place | Checks whether the item has been validated and its package approved |
 | Packaging is asked to put the package into a product, run it, or make a team take it | `tech.declined.components-are-provided-not-run` | Nothing is run and nothing is required of any team (guarantee 5) | The Product Team embeds and runs by its own choice; a requirement on every team comes only from a standard approved in Standards |
 | Packaging is asked to record the item, or its adoption, in the register | `tech.declined.packaging-is-not-registering` | Nothing is recorded here (guarantee 4) | Has the recommendation entered by Recommendation and adoption register |
+| Packaging is asked to draft a standard proposal, or to send a packaged innovation straight to Technical standards | Code to be defined (proposed in the survey knock-on notes) | Nothing is drafted or sent (guarantee 6) | Offers the item to Pattern catalog curation once it is proven in use; a team's request for a standard goes to the one intake in Technical standards |
 | It is needed what a package holds, to assemble or approve one | `tech.undecided.package-contents-not-defined` | No package is judged against an invented criterion | Stops and raises the open question (entry, open question 1) |
 | It is needed whether a readiness judgement must come before packaging | `tech.undecided.reuse-readiness-before-packaging` | Nothing is refused or packaged on that ground on an assumption | Stops and raises the open question (entry, open question 2) |
 | It is needed whether the packaged tooling is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` | Nothing is handed over as a recommendation on an assumption | Stops and raises the open question (entry, open question 4) |

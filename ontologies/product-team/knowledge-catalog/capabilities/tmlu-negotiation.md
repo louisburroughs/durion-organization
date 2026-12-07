@@ -17,6 +17,7 @@ sources:
   - pt:catalog/contract/new-member-onboarding
   - pt:catalog/contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 8)
 ---
 
 # TMLU negotiation
@@ -63,10 +64,10 @@ Settled by the sources:
 - **Commitments are not set for the member from outside the negotiation.** Not in onboarding (`pt:catalog/contract/new-member-onboarding`, guarantee 3), not in Team rebuild cooperation (`pt:catalog/contract/team-rebuild-cooperation`, guarantee 3), and not by the TMLU facilitator, who facilitates while "the team keeps the record" (graph description of `bss:capability/tmlu-commitment-negotiation-support`).
 - **The content of a TMLU stays in the team.** It is kept in the team's own TMLU records and is not copied to another team, another capability's records or this repository ([the team keeps its own TMLU records](../policies/team-keeps-its-own-tmlu-records.md)).
 - **The bonus structure is drawn on, not changed.** Responsibilities & TMLUs may use the team's agreed bonus structure and may not change it; that takes the team's consensus (`pt:catalog/contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure`, Permitted interactions).
+- **Agreement and recording.** The negotiated TMLU, first or revised, is agreed by the team's consensus with the member as a decider and is recorded only after; if the member disagrees, the consensus-failure route applies (steward survey, Management 8, 7 December 2026).
 
 Not settled; each is an open question:
 
-- The member and the team do not come to agreement on the commitments.
 - A rebuilt team in which most or all members are new, so that nearly every TMLU is a first TMLU negotiated at the same time and few or no standing members are there to negotiate with.
 - A member with a personal stake in another member's TMLU (the graph's Conflict of interest handling names "a TMLU review" as an example, not a negotiation).
 - The member leaves the team, or the employment does not hold, while a negotiation is open.
@@ -74,7 +75,7 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [The team keeps its own TMLU records](../policies/team-keeps-its-own-tmlu-records.md) (Product Team, draft).
-- [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team, draft): how the team agrees, where the agreement of a TMLU is a collective decision (Open questions, 1).
+- [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team, draft): how the team agrees a TMLU, with the member as a decider (steward survey, Management 8).
 - [Bonus structure within corporate rules](../policies/bonus-structure-within-corporate-rules.md) (Product Team, draft): the structure the negotiation draws on.
 - [Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md) (Management Team, draft): no outcome of a negotiation ends anyone's employment.
 - The TMLU procedures sit in Governance (Management Team; Management domain map, Decisions from review, "Who owns the TMLU procedures?"). No catalog entry states them yet; it is the Management Team's to write (Open questions, 3).
@@ -101,10 +102,10 @@ A member's commitments, and the fact that a named member's negotiation is open, 
 
 ## Open questions
 
-1. **How a negotiated TMLU becomes the member's TMLU.** `pt:journey/tmlu-agreement` (candidate) has the team agree it by consensus in Consensus decision-making; the operating model (evidence) has the member "agree expectations with affected colleagues" and its template is signed by the member and "affected colleagues", with "acceptance procedures to be ratified". Whether agreement is a collective decision of the whole team or an agreement with the colleagues affected is not decided. The two rebuild journeys carry no agreement or recording stage at all.
+1. Settled; no longer open: **how a negotiated TMLU becomes the member's TMLU.** The team agrees it by consensus, with the member as a decider, and it is recorded only after; revisions follow the same route (steward survey, Management 8, 7 December 2026). Still open: the two rebuild journeys carry no agreement or recording stage (listed for the graph).
 2. **Who "the team" is in a rebuilt team.** When most or all members are new, nobody says who negotiates with whom, in what order, or whether the Portfolio steward (who chose the members) takes any part. Compare `pt:catalog/contract/team-rebuild-cooperation`, open question 4.
 3. **The TMLU procedures.** Governance owns them; their content is not recorded, so nothing says what a negotiation must cover, whether the operating model's template applies, or what "review cadence" a first TMLU carries.
-4. **When the member and the team cannot agree.** The operating model's progression (direct discussion, renegotiation, Business Support mediation, corrective commitments, a consensus-based membership decision) is proposed for a commitment *not fulfilled*, not for a negotiation that fails; no source covers the second.
+4. Settled; no longer open: **when the member and the team cannot agree**, the consensus-failure route applies: Business Support's consensus facilitation, then escalation (steward survey, Management 8).
 5. **The line between TMLU negotiation and TMLU review** when responsibilities change.
 6. **Whether Responsibility allocation comes first.** `pt:journey/tmlu-agreement` puts it a stage earlier; `pt:journey/new-member-integration` and `pt:journey/team-rebuild` put the two in one stage.
 7. **What the negotiation does with the bonus structure** (written into the TMLU, considered, or only kept alongside) is not recorded (`pt:catalog/contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure`, question 1).

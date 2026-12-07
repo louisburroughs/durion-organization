@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 13)
 ---
 
 # Cross-team improvement sharing: capability contract
@@ -39,7 +40,7 @@ Promises the Technical Team's members, and the teams it walks with, that the Tec
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The Technical Team's improvements shown | The agreed process changes the team shows at the walk, as its own | The walk, in Team & individual coaching (Improvement walk host); the other teams taking part | no |
-| A lesson from another team's walk | An improvement another team showed, brought back as input; changes nothing by itself | Project management (`tech:capability/team-process-improvement`), and Consensus decisions & escalation for the team's decision on what to adopt | no |
+| A lesson from another team's walk | An improvement another team showed, brought back as input; changes nothing by itself | Project management (`tech:capability/team-process-improvement`) first, which puts any change to the team's consensus in Consensus decisions & escalation (Team Management 13) | no |
 
 ## Preconditions
 
@@ -55,6 +56,8 @@ Promises the Technical Team's members, and the teams it walks with, that the Tec
 3. Material an AI agent prepared is shown or kept as the team's lesson only once the Work coordinator has taken it up; no AI agent shows or brings back an improvement with no person present ("Material an AI agent prepared is not shown or brought back on its own"; graph mode and mode reason).
 4. This capability neither schedules nor hosts a walk, and judges no walk; with no planned walk, nothing is shown through it ("The walk is organized and hosted by the Business Support Team"; Technical domain map, Decisions from review).
 5. It never changes another team's processes and never adopts anything on another team's behalf ("No other team's processes are changed here"; Technical domain map, "Each team improves its own processes. ... There is no central quality function.").
+6. At a walk the Technical Team shows what it chooses to offer; it is never required to show an improvement ("The team shows only what it chooses to offer"; Team Management 13).
+7. A lesson brought back goes first to Team process improvement, never straight to a consensus decision; Team process improvement puts any change to the team's consensus ("An improvement another team showed is brought back, not adopted"; Team Management 13).
 
 ## Error behaviour
 

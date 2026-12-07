@@ -4,11 +4,13 @@
 # capability: bss:capability/disagreement-mediation
 # Roles named here are candidate roles from the graph; none is agreed.
 # The capability's label is "Conflict coaching"; its id keeps the earlier name.
-# Written for pt:journey/member-removal, stage 1, where the team is a Product Team.
-# No scenario covers whether resolution must be attempted before a removal, who must ask and
-# whether one side may be coached without the other, how the request reaches the subdomain,
-# when an engagement ends and what is kept of it, or a complaint raised in conflict coaching:
-# all are open questions in the capability entry or belong to other capabilities.
+# Written for pt:journey/member-removal, stage 1, where the team is a Product Team. The case of
+# an unfulfilled TMLU commitment is one case of this capability (steward survey, Coaching &
+# Advice 8); its scenarios come from the former specification of TMLU commitment conflict
+# coaching. Who may ask, how a request arrives and closes, and what is told follow Coaching &
+# Advice 2 to 4. No scenario covers whether resolution must be attempted before a removal, what
+# else is kept of an engagement, or a complaint raised in conflict coaching: all are open
+# questions in the capability entry or belong to other capabilities.
 Feature: Conflict coaching
   The people in a disagreement are coached, at their request, and advised on ways through it,
   so that they reach their own resolution.
@@ -36,3 +38,42 @@ Feature: Conflict coaching
     When somebody outside the engagement asks what was said
     Then nothing that was said is passed on
     And on escalation the Management Team learns only that conflict coaching took place
+
+  Scenario: One member who asks alone is coached
+    Given two members of a team are in a disagreement
+    And only one of them has asked for conflict coaching
+    When the request reaches Conflict coaching & advice through Service request intake
+    Then the member who asked is coached
+    And the member who did not ask is not coached
+
+  Scenario: Whether the people settled is told to nobody
+    Given people in a disagreement have been given conflict coaching
+    When the team, or the Management Team on escalation, asks whether they settled
+    Then whether they settled is not told
+    And the people coached may tell their team themselves
+
+  Scenario: Business Support reports when its help ends
+    Given people in a disagreement have been given conflict coaching at their request
+    When the conflict coaching ends
+    Then Business Support reports that its help has ended, so that the record of the request closes
+    And no outcome is reported
+
+  Scenario: The people concerned with an unfulfilled TMLU commitment are coached and settle it themselves
+    Given a team has found that a member's TMLU commitment is not being fulfilled
+    And the people concerned have asked for conflict coaching
+    When the Conflict coach coaches them and advises them on ways through it
+    Then any settlement is the people's own
+    And the Conflict coach does not say whether the commitment was fulfilled or what it should now be
+    And a commitment is agreed only by the member and the team
+
+  Scenario: Conflict coaching on a TMLU commitment is given without the TMLU record
+    Given the people concerned with an unfulfilled TMLU commitment have been given conflict coaching
+    When the matter is settled or left unsettled
+    Then Business Support holds no TMLU record
+    And any outcome is recorded by the team in its own TMLU records
+
+  Scenario: An unsettled TMLU commitment goes to consensus facilitation, then escalation
+    Given the people concerned have been given conflict coaching and the commitment stays unresolved
+    When the team cannot settle it by consensus
+    Then the team may ask for consensus facilitation, then escalate to the Management Team (Governance)
+    And no approval and no recommendation from Conflict coaching & advice is given

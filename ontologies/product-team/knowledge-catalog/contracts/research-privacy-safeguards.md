@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - guidelines/product-ontology/04-practitioner-research.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
 ---
 
 # Research privacy safeguards: capability contract
@@ -35,13 +36,14 @@ Promises the team, and Business Support's Privacy & data protection and Records 
 | The retention period for research records | How long each kind of research record is kept | Records management & retention (Business Support Team). Open: no context-map row carries it, and no period is set (open questions 3 and 5) | no | before records are disposed of |
 | A legal hold on research records | That a hold covers the records | Records management & retention. Open: no row carries it (open question 5) | no | when one is placed |
 | The research records | What practitioners said and were observed doing, and who took part | Held in Knowledge acquisition & practitioner research | yes | when records are kept or disposed of |
-| The practitioner's consent | That the practitioner agreed to take part and to be recorded | Open: how it is obtained and recorded is not defined (open question 1) | yes | open |
+| The practitioner's consent | That the practitioner agreed to take part and to be recorded | External party: domain practitioners; recorded here, as part of the safeguards (Product Ontology 5). Open: in what form it is obtained (open question 1) | yes | always, before a practitioner is recorded |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The safeguards applied to the research | Which published requirements the research applies, and how the team meets them (what is collected, how it is kept) | Practitioner researcher; Practitioner interviews and observation | no |
+| The safeguards applied to the research | Which published requirements the research applies, and how the team meets them (what is collected, how it is kept), recorded before the research method is chosen (Product Ontology 5) | Practitioner researcher; Practitioner interviews and observation | no |
+| The consent record | That a practitioner's consent to take part and to be recorded has been recorded | Practitioner interviews and observation (same subdomain) | yes |
 | A question about a requirement | What the team wants to know, or what help it asks for | Privacy & data protection (the "Required" of the cross-domain contract) | no |
 | Research records kept or disposed of | That a record has been kept for its period, or disposed of when its period has passed | Held in Knowledge acquisition & practitioner research. Open: whether Records management & retention is told (open question 5) | yes |
 
@@ -59,6 +61,8 @@ Promises the team, and Business Support's Privacy & data protection and Records 
 4. Research records are kept for the period Records management & retention sets for their kind; the team sets no period of its own (scenario "Research records are kept by the retention schedule, not by a period of the team's own").
 5. Research records under a legal hold are never disposed of until the hold is lifted (scenario "Research records under a legal hold are not disposed of").
 6. No AI agent obtains consent or decides what to collect without a person: the capability is AI-assisted (graph mode and mode reason; candidate). No scenario.
+7. The safeguards are recorded before the research method is chosen and before anyone is recruited (scenario "The safeguards come before the research method is chosen"; Product Ontology 5).
+8. No practitioner is recorded until the practitioner's consent has been recorded as part of the safeguards (scenario "Consent is recorded as part of the safeguards before anyone is recorded"; Product Ontology 5).
 
 ## Error behaviour
 
@@ -74,7 +78,8 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; B
 | Disposal of research records is asked for and a legal hold covers them | `pt.declined.research-records-under-legal-hold` (*new*) | The records are kept (guarantee 5) | Wait for Records management & retention to lift the hold |
 | Disposal of research records is asked for and no period is set for their kind | `pt.undecided.research-records-retention-period` (*new*) | Nothing is disposed of on an assumed period | Stop and raise the open question with Records management & retention (open question 3) |
 | Disposal is asked for before the period set has passed | `pt.not-ready.research-records-retention-period-not-passed` (*new*) | The records are kept (guarantee 4) | Wait until the period has passed |
-| A practitioner is to be recorded and how consent is obtained and recorded is not defined | `pt.undecided.practitioner-consent-recording` (*new*) | Nothing is recorded on an assumed consent | Stop and raise the open question (open question 1) |
+| A practitioner is to be recorded and the form in which consent is obtained is not defined | `pt.undecided.practitioner-consent-recording` | Nothing is recorded on an assumed consent | Stop and raise the open question (open question 1); where consent is recorded is decided (guarantee 8) |
+| A practitioner is to be recorded and no consent has been recorded | pt.not-ready.practitioner-consent-not-recorded (*to be defined*, survey knock-on) | The practitioner is not recorded (guarantee 8) | Record the consent first |
 | The Technical Team's safeguards are to be applied as binding, and whether they bind is not recorded | `pt.undecided.technical-research-safeguards-binding` (*new*) | The published privacy requirements still apply (guarantee 1) | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
@@ -99,12 +104,12 @@ Edges within `bss:journey/privacy-requirements-lifecycle` only. Proposed; not in
 - Capability entry: [`../capabilities/research-privacy-safeguards.md`](../capabilities/research-privacy-safeguards.md)
 - Specification: [`../specifications/research-privacy-safeguards.feature`](../specifications/research-privacy-safeguards.feature)
 - Rules: [`privacy-requirements-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md); [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
-- Decisions: Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"
+- Decisions: Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"; steward survey, Product Ontology 5 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: [`privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements`](../../../business-support/knowledge-catalog/contracts/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements.md) (owned by Business Support). None for the retention schedule or legal holds: no row exists.
 
 ## Open questions
 
-1. How a practitioner's consent is obtained and recorded (entry, open question 1; journey gap). Would add a precondition before recording.
+1. Where consent is recorded is decided (here, before the method choice; Product Ontology 5; guarantees 7 and 8). In what form it is obtained, and under which law, is still open.
 2. Which US states' (and whether Canadian) privacy law applies to practitioner research; nothing in the RAG covers it (entry, open question 2).
 3. No retention period is set for research records, so guarantee 4 cannot yet be carried out by a period.
 4. Whether the Technical Team's safeguards bind the team (entry, open question 4).

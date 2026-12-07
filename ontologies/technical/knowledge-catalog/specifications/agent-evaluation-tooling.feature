@@ -7,12 +7,12 @@
 #          for product AI agents?"),
 #          ontologies/product-team/domain-models/journey-map.md (Adapting the product to an AI model change),
 #          ontologies/technical/domain-models/journey-map.md (Providing agent evaluation tooling),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; contributing role)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; contributing role),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 5 and 8)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # Not covered, because undecided: how the tooling reaches a Product Team; whether tooling must be revised for a
-# replacement model; whether proposed AI agent requirements may serve as criteria. See Open questions in
-# capabilities/agent-evaluation-tooling.md.
+# replacement model. See Open questions in capabilities/agent-evaluation-tooling.md.
 Feature: Agent evaluation tooling
 
   Scenario: Evaluation tooling is not relied on until the Agent tooling engineer approves it
@@ -39,6 +39,24 @@ Feature: Agent evaluation tooling
     Given evaluation tooling is being built
     When no ontology rule or AI agent requirement states what a correct action is
     Then the tooling adds no criterion of its own
+
+  Scenario: The Product Team supplies the criteria from its catalog and approved standards
+    Given the Agent tooling engineer has approved evaluation tooling
+    And AI agent requirements have been drafted but not approved by Standards
+    When a Product Team runs the tooling on its agent
+    Then the team supplies the criteria from its own catalog and from approved standards
+    And the drafted requirements are not used as criteria
+
+  Scenario: A failed validation or packaging withdraws the approval
+    Given the Agent tooling engineer has approved evaluation tooling
+    When a later validation or packaging of it fails
+    Then the approval is withdrawn
+    And the tooling is not available as released to any team
+
+  Scenario: A released version is entered in the one register
+    Given the Agent tooling engineer has approved the release of evaluation tooling
+    When it is released
+    Then the version is entered in the one register of recommendations and adoptions, with the teams that adopt it
 
   Scenario: Approved tooling binds no team
     Given the Agent tooling engineer has approved evaluation tooling

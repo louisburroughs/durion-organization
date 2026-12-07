@@ -7,12 +7,12 @@
 #          ontologies/technical/domain-models/context-map.md (Management Team, "advancement & transfer outcomes"),
 #          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
 #          Advancing a member within the Technical Team; Responding to a ready member who stays unselected),
-#          ontologies/management/domain-models/context-map.md (Technical Team, Talent retention)
+#          ontologies/management/domain-models/context-map.md (Technical Team, Talent retention),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1, 4, 5 and 6)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team, mgmt:catalog/policy/published-roles-and-base-pay
-# Not covered, because undecided: whether an outcome is reported about a named member or in aggregate;
-# what counts as a long time unselected (the third scenario holds only once it has been set); who decides
-# an advancement; whether a persistent mentor shortfall is reported here (tech:journey/mentor-capacity,
-# stage 5); when reporting happens; whether a transfer outcome says anything about role and pay; the
+# Not covered, because undecided: what counts as a long time unselected (the third scenario holds only once
+# it has been set); the measure a mentor shortfall is held against (set by the team; its value is not
+# recorded); when reporting happens; whether a transfer outcome says anything about role and pay; the
 # member's say in being reported.
 # See Open questions in capabilities/advancement-and-transfer-reporting.md.
 Feature: Advancement and transfer reporting
@@ -20,23 +20,44 @@ Feature: Advancement and transfer reporting
   Scenario: A transfer outcome is reported to the Management Team once the report is approved
     Given a Product Team has selected a ready member
     And the member has moved to the Product Team with a transfer hand-over
+    And the member's Technical Team TMLU has been closed
     And a report of the transfer outcome has been compiled
     When the Talent pathway steward approves the report
-    Then the transfer outcome is reported to the Management Team
+    Then the transfer outcome is reported to the Management Team, naming the member
     And the Reward and retention specialist can take the advancement or transfer outcome in
 
+  Scenario: A transfer is not reported before the member's Technical Team TMLU is closed
+    Given a receiving team has selected a member and the member has moved with a hand-over
+    And the member's Technical Team TMLU has not been closed
+    When the transfer outcome is to be reported
+    Then the transfer outcome is not reported to the Management Team
+
   Scenario: An advancement outcome is reported once the report is approved
-    Given a member's advancement has been recognised
+    Given the Technical Team has decided a member's advancement by consensus
     And a report of the advancement outcome has been compiled
     When the Talent pathway steward approves the report
-    Then the advancement outcome is reported to the Management Team
+    Then the advancement outcome is reported to the Management Team, naming the member
 
   Scenario: Ready members who have stayed unselected for a long time are not left out of the report
     Given what counts as a long time unselected has been set
     And a ready member has been available for selection and unselected for that long
     And a report has been compiled
     When the Talent pathway steward approves the report
-    Then the report tells the Management Team that a ready member has remained unselected for a long time
+    Then the report tells the Management Team how many ready members have remained unselected for a long time
+    And the report names none of them
+
+  Scenario: A persistent mentor shortfall is reported, not escalated
+    Given Mentor capacity monitoring has stated that a mentor shortfall persists against the measure the team set
+    And a report has been compiled
+    When the Talent pathway steward approves the report
+    Then the report tells the Management Team of the persistent shortfall, naming no member
+    And the shortfall is not escalated to the Management Team unless the team's consensus on it has failed
+
+  Scenario: Records of development stay in the Technical Team
+    Given members have assessments, development plans, readiness findings and course records
+    When a report is sent to the Management Team
+    Then none of these records is in the report
+    And they stay in the Technical Team's own record
 
   Scenario: A compiled report reports nothing until the Talent pathway steward has approved it
     Given a report of advancement and transfer outcomes has been compiled

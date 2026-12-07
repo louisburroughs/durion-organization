@@ -36,19 +36,24 @@ operations:
         from: "pt:subdomain/domain-modeling-context-mapping"
         personal_data: false
         required: always
+        note: "A modeling or context-boundary choice, or a business rule's decision from Rule classification and state modeling (Product Ontology 3)."
       - fact: "The modeling discussion"
         from: "pt:role/domain-modeler"
         personal_data: false
         required: always
+      - fact: "A linked ADR"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: conditional
+        note: "When an architecture decision implements the choice; the ADR stays in Product engineering's ADR set and is only linked (Product Ontology 3)."
     outputs:
       - fact: "A drafted record"
         to: "pt:role/domain-modeler"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 5]
     errors:
       - "pt.not-ready.modeling-choice-not-made"
-      - "pt.undecided.model-decision-record-scope"
     permission: "pt:permission/model-decision-record/propose-record"
     callers:
       roles:
@@ -62,8 +67,8 @@ operations:
       approver_role: "pt:role/domain-modeler"
       moment: before_effect
       what_is_approved: "That the drafted record states the reasons of the people who made the choice."
-    open: true
-    open_note: "Whether business-rule and architecture decisions are in scope is open (contract open questions 1 and 2)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 3): modeling and boundary choices and each business rule's decision (as a Domain Decision Record) are in scope; ADRs stay in Product engineering's ADR set, linked both ways. An error code for an ADR offered for recording here is still to be defined."
 
   - id: "pt:operation/model-decision-record/approve-record"
     purpose: "Confirm that a drafted record states the reasons of the people who made the choice, so that it stands and is filed with the agreed model."

@@ -6,14 +6,16 @@
 #          ontologies/technical/domain-models/domain-map.md (Technology portability & migration methods;
 #          Tools-development sandboxes; scope decision "Production operations"; Decisions from review),
 #          ontologies/technical/domain-models/journey-map.md (Supplying the method for a mandatory
-#          cross-team change, stage 3; Developing a technology migration method, stage 3)
+#          cross-team change, stage 3; Developing a technology migration method, stage 3),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8 and 9)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (points 1 and 2);
 #        mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 1 to 3)
 # The second scenario rests on the graph's candidate mode (AI-led and human-approved) and its reason, not
 # on a recorded decision.
-# Not covered, because undecided: what 'without losing its ontology' is measured against; whether a
-# method for a mandatory change must be tried before it is supplied; what is transferred in a trial and
-# with what data. See Open questions in capabilities/technology-transfer-experiments.md.
+# Not covered, because undecided: how the measure of 'without losing its ontology' (a product's catalog and
+# graph before the transfer, Experimentation & Innovation 9) applies to a trial on a sample application;
+# what is transferred in a trial and with what data. See Open questions in
+# capabilities/technology-transfer-experiments.md.
 Feature: Technology transfer experiments
 
   Scenario: A method for a declared mandatory change is tried in a tools-development sandbox
@@ -46,3 +48,9 @@ Feature: Technology transfer experiments
     When the Product Teams make the change
     Then the Technical Team has done no work of the change in any product
     And the trial has supplied, recommended and required nothing of any team
+
+  Scenario: A method for a mandatory change is tried before it is supplied
+    Given a method for a declared mandatory change has been decided in Cross-team migration method
+    When the Portability method steward has judged its trial and has not declined it
+    Then the judged trial is available to Cross-team migration method, which may then supply the method
+    And a method whose trial was declined is revised and not supplied

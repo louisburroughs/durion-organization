@@ -14,6 +14,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml (bss:capability/kaizen-and-gemba-walk-organization; bss:role/improvement-walk-host)
   - mgmt:catalog/capability/consensus-decision-making
   - pt:catalog/invariant/consensus-not-voting
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 4)
 ---
 
 # Cross-team improvement sharing
@@ -66,11 +67,11 @@ Settled by a source:
 - **What is taken back changes nothing until the team adopts it.** Each team decides for itself what to adopt (domain map, Decisions from review; `bss:journey/kaizen-gemba-walk`, stage 4); the Management Team decides by consensus, never by a vote (`pt:catalog/invariant/consensus-not-voting`, extended to the Management Team by its domain map).
 - **What the Management Team shows binds no other team.** Each team improves its own processes (domain map, Decisions from review). A shown improvement is not a Management-approved standard, which is the only kind of Management constraint a team must accept as it is (CLAUDE.md, context-map design rules).
 - **No central quality function** decides or approves what is shared or adopted (domain map, Decisions from review).
+- **The team decides by consensus what is shown.** Which of the Management Team's improvements are shown at a walk is the team's consensus decision, not the work coordinator's (steward survey decision, Team Management 4).
+- **A process may be shown; confidential content never is.** A process may be shown, including one that touches reserved authority, but confidential content (personnel, investor, legal or deal matters) is never shown (same decision).
 
 Not settled; each is an open question:
 
-- Who in the team decides which improvements are shown, and whether that is a consensus decision.
-- Whether an improvement to a Management process that touches reserved authority or confidential matters may be shown to other teams.
 - Whether what is shown or taken back may show an individual member's work.
 - How often walks happen and what form a walk takes for a remote workforce (gaps on `bss:journey/kaizen-gemba-walk`, stages 1 and 2; Business Support's to settle).
 
@@ -100,8 +101,8 @@ An improvement describes how the team works, not who did what; whether it may sh
 
 ## Open questions
 
-1. **Who decides what is shown**: the Management Team by consensus, or the accountable role. No source says.
-2. **Confidential or reserved matters.** The Management Team holds reserved authority (governance, capital, investors, employment). Whether an improvement to such a process may be shown at a walk, and in how much detail, is not recorded.
+1. *Settled (steward survey decision, Team Management 4):* the Management Team decides by consensus. Whether this adds a consensus stage before stage 4 of `mgmt:journey/mgmt-process-improvement` is for the graph.
+2. *Settled (same decision):* a process touching reserved authority may be shown; confidential content (personnel, investor, legal or deal matters) never is. How much detail of such a process may be shown beyond that is not recorded.
 3. **Members' work in what is shown.** Whether an improvement or a summary of a walk may show an individual member's work is not recorded (the Business Support contract has the same question for its process measures).
 4. **Team process improvement has no entry.** `mgmt:capability/team-process-improvement` is where an improvement is measured and proposed and where one taken back would be looked at; it has no catalog entry or contract yet, so the hand-over to it rests only on the graph and the journey.
 5. **Direct sharing with another team's Project management.** The graph relates the capability to Project management in each other team; no context-map row carries anything between them directly. Whether sharing happens only through the walks is not recorded.

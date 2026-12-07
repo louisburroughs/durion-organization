@@ -4,10 +4,13 @@
 # capability: pt:capability/research-privacy-safeguards
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/business-support/domain-models/journey-map.md
 #          (Setting and maintaining privacy requirements, stage 5); ontologies/product-team/domain-models/journey-map.md
-#          (Running a round of practitioner research, stages 3 and 7)
+#          (Running a round of practitioner research, stages 3 and 7);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
 # rules: bss:catalog/policy/privacy-requirements-published-once-for-every-team,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Not covered, because undecided: how a practitioner's consent is obtained and recorded; which US state
+# Decided 7 December 2026 (Product Ontology 5): the safeguards, including recording consent, come before the research
+# method is chosen; a new product's start uses them at its stage 5.
+# Not covered, because undecided: in what form a practitioner's consent is obtained; which US state
 # (or Canadian) law applies; how long research records are kept; whether the Technical Team's safeguards
 # bind the team; a practitioner who withdraws. See Open questions in capabilities/research-privacy-safeguards.md.
 Feature: Research privacy safeguards
@@ -42,3 +45,15 @@ Feature: Research privacy safeguards
     When their disposal is considered
     Then the records are kept
     And they are not disposed of until the hold is lifted
+
+  Scenario: The safeguards come before the research method is chosen
+    Given the team plans a round of practitioner research
+    When the safeguards applied to the research have not been recorded
+    Then no research method is chosen for the round
+    And no practitioner is recruited
+
+  Scenario: Consent is recorded as part of the safeguards before anyone is recorded
+    Given the safeguards applied to the research have been recorded
+    And a practitioner's consent to take part and to be recorded has not been recorded
+    When the practitioner is to be interviewed, observed or recorded
+    Then the practitioner is not recorded

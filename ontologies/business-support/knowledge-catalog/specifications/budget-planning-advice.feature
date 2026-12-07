@@ -4,7 +4,10 @@
 # capability: bss:capability/budget-planning-advice
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; Service Management; scope decisions),
 #          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams),
-#          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft)
+#          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
 # rules: bss:catalog/policy/financial-advice-is-advisory, pt:catalog/invariant/consensus-not-voting
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle;
 # see the capability entry's open questions for the rest.
@@ -17,7 +20,7 @@ Feature: Budget planning advice
     And the Team finance steward holds the team's draft operating budget with the planned hire in it
 
   Scenario: A planned hire is reviewed against the team's actual product results
-    Given the product results for the team's product are available from Product economics & profit participation
+    Given the team has shared its product results with its advisor
     When the team asks the Business Support Team for budget planning advice
     Then the Pricing and budget advisor reviews the draft operating budget against the actual product results
     And the team receives advice on whether the planned hire fits its operating budget
@@ -39,3 +42,19 @@ Feature: Budget planning advice
   Scenario: The team is not charged for the advice
     When the team receives budget planning advice
     Then no charge for the advice is made to the team
+
+  Scenario: Without product results or a forecast, partial advice still goes out
+    Given the team has no product results or no forecast to share
+    When the team asks the Business Support Team for budget planning advice
+    Then the team receives partial advice on the effect on its budget alone
+    And the advice names the inputs that were missing
+
+  Scenario: The advisor works from what the team shares
+    When the team asks the Business Support Team for budget planning advice
+    Then the advice rests on the product results, forecast and recorded spend the team shared with its request
+    And the Business Support Team reads no forecast or spend report of the team directly
+
+  Scenario: The advice is reviewed before the team receives it
+    Given budget planning advice has been prepared for the team
+    When the Pricing and budget advisor has not yet reviewed it
+    Then the advice is not given to the team

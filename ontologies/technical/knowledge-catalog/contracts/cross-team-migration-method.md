@@ -18,11 +18,13 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - tech:catalog/contract/technology-transfer-experiments
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
 ---
 
 # Cross-team migration method: capability contract
 
-Promises the Management Team's Shared services management, and through it the teams that must make a declared change, that the method for the change is supplied only for a declared change and only once a person has decided it; and promises every team that supplying it runs, tracks, selects and dates nothing. The grouping of inputs and outputs is *Proposed*.
+Promises the Management Team's Shared services management, and through it the teams that must make a declared change, that the method for the change is supplied only for a declared change, only after a trial and only once a person has decided it; and promises every team that the method is offered, not required, and that supplying it runs, tracks, selects and dates nothing. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -32,6 +34,7 @@ Promises the Management Team's Shared services management, and through it the te
 | The replacement vendor or component | Which vendor or component the teams are to move to | Component sourcing (build or buy) (`tech:capability/shared-vendor-selection`, stage 2; graph relation). Open: no context-map row, and whether the method waits for it (entry, open question 5) | no | when the change replaces a vendor or component |
 | Early notice of a provider change | That a provider change may lead to a fixed-date change | Model provider watcher (`tech:role/model-provider-watcher`), contributing role in the graph | no | when given |
 | The tooling for the change | The pipeline tooling with which teams make and show the change | CI/CD practices & pipeline tooling (`tech:capability/mandatory-change-tooling`). Open: no row links the two subdomains (entry, open question 7) | no | Open |
+| The judged trial of the method | That the method has been tried in a tools-development sandbox and how the Portability method steward judged the trial | Technology transfer experiments, same subdomain (`tech:catalog/contract/technology-transfer-experiments`, output "The judged trial"; steward survey decision, Experimentation & Innovation 8) | no | always, for the method to be supplied |
 
 ## Outputs
 
@@ -45,6 +48,7 @@ Promises the Management Team's Shared services management, and through it the te
 1. The change has been declared mandatory, with its fixed date, in Shared services management ("The method for a declared mandatory change is supplied to Shared services management", Given; "No method is supplied for a change that has not been declared mandatory"; Management contract, guarantee 1).
 2. For the method to be supplied: a person holding the Portability method steward role has decided it ("A method drafted with AI help is not supplied until a person has decided it"; graph mode reason).
 3. For the method to be read: it has been supplied (guarantee 1).
+4. For the method to be supplied: it has been tried in Technology transfer experiments, and the trial was not declined ("A method is supplied only after a trial"; "A method whose trial was declined is revised, not supplied"; steward survey decision, Experimentation & Innovation 8).
 
 ## Guarantees
 
@@ -53,7 +57,10 @@ Promises the Management Team's Shared services management, and through it the te
 3. No method is supplied until the Portability method steward has decided it; a draft prepared with AI help is not a method ("A method drafted with AI help is not supplied until a person has decided it"). Rests on the graph's candidate mode.
 4. Supplying the method does no work of the change in any product, runs nothing in production, tracks nothing, selects no vendor and sets no date ("Supplying the method runs and tracks nothing"; Technical domain map, Decisions from review; Management policy, points 1 to 3; `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`).
 
-Not promised, because nothing recorded supports it: that teams must follow the method (entry, open question 1); that the method reaches each team, or by which route (entry, open question 4); that the method has been tried before it is supplied (entry, open question 6); that it is matched with the tooling (entry, open question 7).
+5. The method is offered, not required: only the change by the fixed date binds a team, and nothing here tells a team it must follow the method or stops a team that makes the change its own way ("The method is offered; only the change by the fixed date binds"; steward survey decision, Experimentation & Innovation 8).
+6. No method is supplied until it has been tried in Technology transfer experiments; a method whose trial was declined is revised and not supplied (same scenarios; same decision).
+
+Not promised, because nothing recorded supports it: that the method reaches each team, or by which route (entry, open question 4); that it is matched with the tooling (entry, open question 7).
 
 ## Error behaviour
 
@@ -66,7 +73,9 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | A method is asked for a change and none has been supplied | `tech.not-found.migration-method-not-found` | Nothing changes | Asks which change is meant, or waits for the method |
 | The Technical Team is asked to run the change in a team, to do its work in a product, or to track it to the date | `tech.declined.running-or-tracking-a-mandatory-change` (existing) | Nothing is run or tracked here (guarantee 4) | Each team makes its own change; Shared services management tracks it |
 | The method is asked to select the replacement vendor, to set or move the fixed date, or to supply the tooling | `tech.declined.outside-cross-team-migration-method` | Nothing is selected, dated or supplied as tooling here (guarantee 4) | Goes to Component sourcing for the vendor, to Shared services management for the date, to CI/CD practices & pipeline tooling for the tooling |
-| A team is to be told it must follow the method, or a team makes the change its own way, and no rule says whether the method binds | `tech.undecided.migration-method-binding-on-teams` | The method stands as supplied; nothing is required of a team on its own authority | Stops and raises the open question (entry, open question 1) |
+| A method is to be supplied and no transfer experiment has tried it | `tech.not-ready.migration-method-not-tried` (existing) | Nothing is supplied (guarantee 6) | Asks Technology transfer experiments to try it |
+| A method is to be supplied and its trial was declined | Code to be defined (proposed in the survey knock-on notes) | Nothing is supplied (guarantee 6) | Revises the method and has it tried again |
+| A team is to be told it must follow the method | Code to be defined (proposed in the survey knock-on notes) | Nothing is required of the team; only the change by the fixed date binds (guarantee 5) | Offers the method and help through Technology transfer support; the team may make the change its own way |
 | It is needed whether the change, and so the method, reaches Business Support or the Technical Team | `mgmt.undecided.mandatory-change-team-scope` (existing, Management) | The method is supplied for the teams the declaration names | Stops and raises the open question (entry, open question 2) |
 | The declaration is to reach the Technical Team, the method is to reach the teams, the replacement vendor is to come from Component sourcing, or the tooling is to be matched, by a link no context-map row carries | `tech.undecided.migration-method-route-not-agreed` | Nothing crosses on an assumed link; the method supplied to Shared services management stands | Stops and raises the open question (entry, open questions 3, 4, 5 and 7) |
 
@@ -84,6 +93,7 @@ Edges to other capabilities of `tech:journey/shared-vendor-reselection` only. Re
 | --- | --- | --- | --- |
 | `tech:capability/cross-team-migration-method` | requires | `mgmt:capability/mandatory-cross-team-change-coordination` | Precondition 1 holds only because Mandatory cross-team change coordination declared the change and its date (Management contract, guarantees 1 and 2); both in stage 5 |
 | `tech:capability/shared-vendor-selection` | precedes | `tech:capability/cross-team-migration-method` | Journey order (stage 2, then stage 5); also `tech:journey/mandatory-change-method-supply` (stage 2, then stage 3). Not `requires`: whether the method waits for the selection is open (entry, open question 5) |
+| `tech:capability/cross-team-migration-method` | requires | `tech:capability/technology-transfer-experiments` | Precondition 4 holds only because Technology transfer experiments tried the method and the steward judged the trial (its guarantees 2 and 3; steward survey decision, Experimentation & Innovation 8). Replaces the `parallel_with` edge between the two in `tech:journey/mandatory-change-method-supply` |
 | `tech:capability/cross-team-migration-method` | precedes | `tech:capability/mandatory-change-tooling` | Both in stage 5; method before tooling in `tech:journey/mandatory-change-tooling-supply` (stages 2 and 3) and `tech:journey/mandatory-change-method-supply` (stages 3 and 4). Not `requires`: whether the tooling waits for the method is open (entry, open question 7) |
 | `tech:capability/cross-team-migration-method` | precedes | `pt:capability/release-deployment` | Journey order (stage 5, then stage 6, switch-over in each product). Order only: how the method reaches the teams is open (entry, open question 4) |
 
@@ -97,7 +107,7 @@ Edges to other capabilities of `tech:journey/shared-vendor-reselection` only. Re
 
 ## Open questions
 
-1. Whether teams must follow the method (entry, open question 1).
+1. Settled (Experimentation & Innovation 8): the method is offered, and it is supplied only after a trial. The two error codes the decision needs are not yet defined in `errors.md`.
 2. How the declaration reaches the Technical Team and how the method reaches the teams (entry, open questions 3 and 4): the first input's route and the second output are open.
-3. Whether the method waits for the replacement vendor, must be tried first, and is matched with the tooling (entry, open questions 5 to 7): the second and fourth inputs are open.
+3. Whether the method waits for the replacement vendor and is matched with the tooling (entry, open questions 5 and 7): the second and fourth inputs are open.
 4. Guarantee 3 rests on the graph's candidate mode; guarantees 1, 2 and 4 on recorded decisions and draft catalog entries.

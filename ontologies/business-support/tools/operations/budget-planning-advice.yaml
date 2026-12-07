@@ -47,23 +47,32 @@ operations:
         personal_data: false
         required: always
         note: "A planned hire is a role, not a person. Whether a draft budget shows any member's own pay is not recorded (contract open question 6); if it does, this flag changes."
-      - fact: "Product results: the product's actual figures"
-        from: "bss:subdomain/product-economics-profit-participation"
+      - fact: "Product results: the product's actual figures, as the team shares them with its request"
+        from: "pt:subdomain/team-budget-pl"
         personal_data: false
-        required: always
-        note: "When none exist, the operation stops with the undecided error; what the baseline is then is open (contract open question 2)."
+        required: conditional
+        note: "When the team has them; without them the advice is partial and names the missing input (survey decisions, Financial Advisory 5 and 7)."
+      - fact: "Revenue and cost forecast, as the team shares it with its request"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: conditional
+        note: "Used when the team has one; not required (survey decision, Financial Advisory 5)."
+      - fact: "Recorded spend, as the team shares it with its request"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: conditional
+        note: "Financial Advisory reads no spend report directly (survey decision, Financial Advisory 7)."
     outputs:
-      - fact: "Proposed advice on fit: whether the planned hire fits the team's operating budget (fits / does not fit), awaiting approval"
+      - fact: "Proposed advice on fit: whether the planned hire fits the team's operating budget (fits / does not fit), or partial advice on the budget effect alone naming the missing inputs, awaiting approval"
         to: "bss:role/pricing-and-budget-advisor"
         personal_data: false
       - fact: "Proposed offer of alternatives: that funding, phasing or cost alternatives are to be offered, when the plan does not fit"
         to: "bss:role/pricing-and-budget-advisor"
         personal_data: false
-    preconditions: [1, 2, 3, 4]
-    guarantees: [1, 6]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 6, 7, 8, 9]
     errors:
       - "bss.not-ready.draft-budget-missing"
-      - "bss.undecided.no-product-results-baseline"
       - "bss.undecided.corporate-budget-procedures-not-defined"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/budget-planning-advice/propose-budget-advice"
@@ -97,7 +106,7 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "Advice on fit: whether the planned hire fits the team's operating budget (fits / does not fit), from the review against product results"
+      - fact: "Advice on fit: whether the planned hire fits the team's operating budget (fits / does not fit), from the review against product results, or partial advice on the budget effect alone naming the missing inputs"
         to: "pt:subdomain/team-budget-pl"
         personal_data: false
       - fact: "Offer of alternatives: that funding, phasing or cost alternatives are offered, when the plan does not fit"
@@ -106,8 +115,8 @@ operations:
       - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided; contract open question 4)"
         to: "open"
         personal_data: false
-    preconditions: [1, 2, 4]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors: []
     permission: "bss:permission/budget-planning-advice/approve-budget-advice"
     callers:
@@ -142,7 +151,8 @@ events:
 open_questions:
   - "No operation for the team to make the request: under this mode's rule every command needs an approval before effect, which on a team's request would read as a gate, against the policy financial-advice-is-advisory. The request arrives as the consumed event. The id of that event is this file's guess at the Product Team's side; needs agreement from pt-finance."
   - "Whether asking for the advice is required before a hire (contract open question 1); if it is, a later stage needs a way to check that advice was given, and no such operation is designed here."
-  - "No actual product results (contract open question 2): the propose operation stops with the undecided error and no fallback is designed."
+  - "No actual product results or forecast: the propose operation prepares partial advice on the budget effect alone, naming the missing inputs (survey decision, Financial Advisory 5)."
+  - "Product results, forecast and recorded spend arrive with the team's request; no operation reads the team's forecast or Payables' spend report directly (survey decision, Financial Advisory 7)."
   - "Record of the advice (contract open question 4): no read or list operation is designed, because nothing says the advice is kept."
   - "Hand-over to Funding and phasing options (bss:capability/funding-and-phasing-options) when the plan does not fit: no catalog entry, contract or cross-domain contract carries it (contract open question 8), so no hand-over operation or event is designed."
   - "What happens when the approving role does not confirm proposed advice: the contract names no outcome and no error code, so no decline operation is designed; the proposal is prepared again."
