@@ -49,3 +49,9 @@ Feature: Workplace user support
     When the suspicion arises
     Then the matter is handed to Business Support's Security incident response
     And support does not investigate or contain the incident itself
+
+  Scenario: An effect that cannot be undone waits for a person
+    Given an AI agent is resolving a support request with no person present
+    And the resolution would wipe a device, order a replacement or have another effect that cannot be undone or that reaches outside
+    When the effect is about to be made
+    Then nothing takes effect until a person holding the Workplace support agent role confirms it

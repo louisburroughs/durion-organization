@@ -11,6 +11,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
   - mgmt:catalog/contract/joiner-and-leaver-setup
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
 ---
 
 # Workplace user support
@@ -53,7 +54,8 @@ The problem is resolved or the request fulfilled, and the person confirms (outco
 
 None of these is settled by a recorded decision; each is an open question.
 
-- The request cannot be resolved within the limits set for AI: a person takes it (graph mode reason, candidate). What the limits are is not set.
+- The request cannot be resolved within the limits set for AI: a person takes it (graph mode reason, candidate). The limits are those of the capability's approved offering (decisions-steward-survey.md, Shared Operations 15); what they are is not yet stated.
+- A resolution worked by AI with no person present would have an effect that cannot be undone or that reaches outside (such as wiping a device or ordering a replacement): a person confirms it first (Shared Operations 15; needs agreement from `mgmt-finance-investor-relations` and `bss-coaching-advice`).
 - The request needs administrative access: it passes to the Workplace technology administrator (graph relation, candidate).
 - The person does not confirm, or withdraws the request.
 - The new employee cannot reach support at all because the device or the accounts do not work.

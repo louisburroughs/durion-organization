@@ -41,6 +41,7 @@ Promises the rest of Finance & Investor Relations that what is given as the comp
 | The drafted statements, for approval | Statements drafted from the closed books | Financial controller | no |
 | The company's financial statements | The approved statements for the period | Existing investor relations (context map: "Financial statements"); New investor relations, for a due diligence answer (same domain; graph, the Financial controller's contribution to due diligence support) | no |
 | Financial records | The records filings come from (context map) | Tax & statutory filings (same domain) | Open (entry, open question 6) |
+| The board-approved financial statements | The statements once the board has approved them, for a statutory financial filing that needs final figures (Finance & Investor Relations 12) | Tax & statutory filings (statutory financial filing; same domain) | no |
 | Answers to the auditor | Statements and records the auditor asked for | External auditors (external party, through an anti-corruption layer) | Open (entry, open question 6) |
 
 The auditor's findings are not an output of this capability: they are reported to the board (context map, External auditors and Governance).
@@ -58,6 +59,7 @@ The auditor's findings are not an output of this capability: they are reported t
 3. Approved statements are available to Existing investor relations, and the financial records to Tax & statutory filings ("The company's financial statements are produced from the closed books").
 4. The outside auditor Governance arranged is answered from the books by the accountable role holder, and the auditor's findings go to the board ("The audit of the statements is supported and its findings go to the board").
 5. Supplying statements to New investor relations releases nothing outside the company; a release is approved in due diligence support, after the disclosure gate ("Statements supplied for due diligence leave nothing by themselves").
+6. Once the board has approved the statements, they are passed to Tax & statutory filings for any filing that needs final figures ("Board-approved statements reach Tax & statutory filings"; Finance & Investor Relations 12).
 
 ## Error behaviour
 

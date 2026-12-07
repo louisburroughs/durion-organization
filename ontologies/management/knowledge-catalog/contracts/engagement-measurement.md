@@ -40,8 +40,9 @@ Promises Talent retention and the work inside Organizational well-being that use
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Engagement signals | Engagement signals (Management glossary), as gathered | Organizational well-being; held there. The Well-being and safety coordinator reviews them afterwards | Open: whether what is held is tied to a person (entry, open question 1) |
-| Engagement signals shared with retention | Engagement signals. Open: whether anything other than aggregates is shared inside Human Resources (entry, open question 5) | Talent retention (Reward and retention specialist) | Open, as in the cell to the left; the pay and reward decisions contract takes them in aggregate |
+| Engagement signals | Engagement signals (Management glossary), from anonymous surveys | Organizational well-being; held there. The Well-being and safety coordinator reviews them afterwards | no |
+| Engagement signals shared with retention | Engagement signals in aggregate only (steward survey Human Resources 17) | Talent retention (Reward and retention specialist) | no |
+| Engagement signals for benefits advisers | Aggregates only (steward survey Human Resources 17) | Benefits advisers (no context-map row names them) | no |
 | Engagement signals for the review of the benefits programme | Engagement signals in aggregate | Benefits programme design (Organizational well-being) | no. Open where a group is small (entry, open question 4) |
 | Engagement signals for a well-being programme | Engagement signals in aggregate | Well-being programmes (Organizational well-being) | no. Open where a group is small |
 | What a team learns about itself | Open (entry, open question 9); no context-map row | Open | Open |
@@ -58,18 +59,19 @@ Promises Talent retention and the work inside Organizational well-being that use
 3. Benefits programme design receives engagement signals in aggregate, with nothing about one person ("The review of the benefits programme uses engagement signals in aggregate"; benefits programme design contract, Inputs).
 4. What one person answered or showed does not leave Human Resources ("What one person answered does not leave Human Resources"; Management domain map, "Personal data stays inside this domain").
 5. Nothing is gathered outside the set privacy limits (graph mode reason, candidate; no scenario, because the limits are not recorded).
+6. Engagement is gathered by anonymous surveys, and signals leave the gathering in aggregate only, to Talent retention as to anyone else; benefits advisers receive aggregates only ("Engagement signals come from anonymous surveys and are shared in aggregate only"; steward survey Human Resources 17).
+7. Patterns from coaching are taken in only after a privacy check ("Coaching patterns arrive only after a privacy check"; steward survey Human Resources 17).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Signals are to be gathered and how engagement is measured is not decided | `mgmt.undecided.engagement-measurement-method` | Nothing is asked of, or observed about, anyone on this contract | Stops and raises the open question (entry, open question 1) |
+| Signals are to be gathered and what the anonymous survey asks, of whom or how often, is not decided | `mgmt.undecided.engagement-measurement-method` | Nothing is asked of anyone on this contract | Stops and raises the open question (entry, open question 1) |
 | The privacy limits the gathering runs within, or what a person reviews afterwards, are needed | `mgmt.undecided.engagement-privacy-limits-not-set` | Nothing is gathered without a person present (guarantee 5) | Stops and raises the open question (entry, open question 2) |
 | A person does not take part | `mgmt.undecided.engagement-participation` | Nothing is recorded as that person's answer. Open: whether the person is asked again | Stops and raises the open question (entry, open question 7) |
 | Engagement signals are asked for and none has been gathered | `mgmt.not-found.engagement-signals-not-gathered` | Nothing is returned as a signal | Asks for signals to be gathered. Open: how long a signal stays current |
 | What one person answered or showed is asked for from outside Human Resources | `mgmt.not-permitted.individual-engagement-data-requested` | Nothing about an individual is returned (guarantee 4) | Asks for the signals in aggregate |
 | A group is so small that an aggregate could show one person | `mgmt.undecided.engagement-signal-aggregation-level` | No aggregate is returned for that group (guarantees 3 and 4) | Stops and raises the open question (entry, open question 4) |
-| Whether Talent retention may receive anything that is not aggregate is needed | `mgmt.undecided.engagement-signals-shared-within-human-resources` | Only aggregates are shared meanwhile | Stops and raises the open question (entry, open question 5) |
 | A team, or a role in another team, asks for engagement signals about its own members | `mgmt.undecided.engagement-signals-to-a-team` | Nothing is passed to the team | Stops and raises the open question (entry, open question 9) |
 | A signal holds a complaint about conduct or pay, or a health and safety report | `mgmt.undecided.complaint-raised-in-engagement-signal` | It is not treated as a complaint or report received, and is not passed on, on this contract alone | Stops and raises the open question (entry, open question 8) |
 
