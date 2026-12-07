@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/contract-template-maintenance
 graph_nodes: [bss:capability/contract-template-maintenance]
-sources: [bss:catalog/capability/contract-template-maintenance, bss:catalog/specification/contract-template-maintenance, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/contract/contract-drafting, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+sources: [bss:catalog/capability/contract-template-maintenance, bss:catalog/specification/contract-template-maintenance, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/contract/contract-drafting, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)"]
 ---
 
 # Contract template maintenance: capability contract
@@ -19,7 +19,8 @@ Promises a team that asks for a contract the current standard template for that 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The kind of contract asked for | Whether the contract is with a customer, a partner or a vendor, and for what | The team that asks, through the contract request (`bss:journey/contract-request-to-signature`, stage 1). Open: no context-map row carries a template request (open question 2) | no | for a choice of template |
-| The reason for a change | That a review falls due, the law or an obligation changed, or negotiations showed a clause no longer works | Contract support; Regulatory & compliance advisory (`bss:journey/contract-template-upkeep`, stage 1) | no | for a change |
+| The reason for a change | That a review falls due, the law or an obligation changed, or negotiations showed a clause no longer works | Contract support; for a law or obligation change, Compliance's obligations register (Management Team; the single source, Legal 14) with Regulatory & compliance advisory's assessment (`bss:journey/contract-template-upkeep`, stage 1) | no | for a change |
+| The assessment of the law change | That the law change behind a template's regulatory terms has been assessed | Regulatory & compliance advisory (`bss:capability/legal-obligation-tracking`; Legal 4) | no | for a change to a template carrying regulatory terms |
 | The regulatory terms | The terms a kind of contract must carry | Regulatory & compliance advisory (context map, section 1, "regulatory terms") | no | when a template must carry them |
 | The outside service's drafted wording | The template or clause as drafted, in the service's own terms | External party: the third-party expert service | no | for a change |
 
@@ -40,6 +41,7 @@ A template holds no personal data: it names no counterparty and no signatory. Sh
 2. For a change: the third-party expert service can be instructed (`bss:catalog/policy/legal-advice-from-third-party-expert-service`). Open: which capability puts the service in place.
 3. Before a change takes effect: the Contract counsel has approved it (scenario "A change to a template or clause takes effect only after the Contract counsel has approved it").
 4. Where a template must carry regulatory terms: Regulatory & compliance advisory has supplied them (scenario "Standard regulatory clauses and IP ownership clauses follow their own subdomains").
+5. For a change to a template carrying regulatory terms: the law change behind those terms has been assessed (Legal 4; scenario "A template carrying regulatory terms is held until the law change is assessed"). No other template waits on an assessment.
 
 ## Guarantees
 

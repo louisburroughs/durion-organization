@@ -35,16 +35,16 @@ operations:
         required: always
         note: "From the referring team's subdomain over its context-map row (Product Teams and the Technical Team, Consensus decisions & escalation; Business Support, Security operations & incident response). A Management domain's referral has no agreed message (contract open question 6). What about people may be recorded is open (open question 7)."
       - fact: "The decision to declare"
-        from: "open"
+        from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "Who may declare is open (contract open question 1)."
+        note: "Enterprise risk declares (steward survey Risk & Compliance 1); which role declares is a role question (contract open question 1)."
     outputs:
       - fact: "The declared emergency"
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 10]
     errors:
       - "mgmt.not-ready.emergency-referral-not-received"
       - "mgmt.not-permitted.emergency-decision-only-by-a-person"
@@ -59,7 +59,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who may declare and the criteria for declaring are open (contract open questions 1 and 2); the calling role records a declaration and is not thereby the one who may declare."
+    open_note: "Enterprise risk declares, and a second referral of the same situation joins the open case (steward survey Risk & Compliance 1 and 2); the criteria for declaring stay open (contract open question 2), and a referral of a situation already open has no error code yet."
 
   - id: "mgmt:operation/emergency-declaration-and-coordination/decline-emergency-referral"
     purpose: "Record that a person has decided a referred incident is not a declared emergency, so that it stays with the team that handles it."
@@ -76,10 +76,10 @@ operations:
         required: always
         note: "As for the declaration."
       - fact: "The decision not to declare"
-        from: "open"
+        from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "Who decides is open (contract open question 1)."
+        note: "Enterprise risk decides (steward survey Risk & Compliance 1); which role is a role question (contract open question 1)."
     outputs:
       - fact: "The record that a referral was not declared"
         to: "open"
@@ -100,7 +100,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who decides and on which criteria are open (contract open questions 1 and 2)."
+    open_note: "The criteria for declaring are open (contract open question 2)."
 
   - id: "mgmt:operation/emergency-declaration-and-coordination/record-binding-decision"
     purpose: "Record a binding decision a person made in coordinating a declared emergency, and the teams it binds."
@@ -116,7 +116,7 @@ operations:
         from: "open"
         personal_data: true
         required: always
-        note: "Who decides and what it may cover are open (contract open questions 1 and 4)."
+        note: "Taken by the CEO or the CTO, by the emergency's domain, or by the other if one is unavailable, for the emergency's duration only (steward survey Risk & Compliance 1). Who decides when both domains are touched, and what it may cover, are open (contract open questions 1 and 4)."
       - fact: "The declared emergency"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
@@ -131,7 +131,7 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: true
     preconditions: [2]
-    guarantees: [1, 5, 6, 7]
+    guarantees: [1, 5, 6, 7, 8]
     errors:
       - "mgmt.not-found.declared-emergency-not-found"
       - "mgmt.not-permitted.emergency-decision-only-by-a-person"
@@ -144,10 +144,12 @@ operations:
     callers:
       roles:
         - "mgmt:role/continuity-and-emergency-coordinator"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who makes binding decisions and what they may cover are open (contract open questions 1 and 4); whether a decision may name people is open (open question 7)."
+    open_note: "The CEO or the CTO takes binding decisions by domain (steward survey Risk & Compliance 1); who decides when both domains are touched and what a decision may cover are open (contract open questions 1 and 4); whether a decision may name people is open (open question 7)."
 
   - id: "mgmt:operation/emergency-declaration-and-coordination/hand-over-emergency-loss-notice"
     purpose: "Give the Enterprise risk officer notice of a loss or incident from a declared emergency that may be covered by insurance."
@@ -249,6 +251,6 @@ events:
 
 open_questions:
   - "The capability is human-only, so every operation, the query included, allows no AI agent. The graph's secondary mode (AI-assisted: coordination support and record-keeping) has no operation until its limits are set (entry, open question 7)."
-  - "No operation closes an emergency: how it is closed and returned to the teams is not defined (contract open question 3; mgmt.undecided.emergency-closure)."
+  - "No operation closes an emergency yet. Closing in Enterprise risk, with the binding decisions stopping and marked for review afterwards, was decided on 7 December 2026 (contract guarantee 9); a closing operation and its permission are to be added when the tool design is next assembled (steward-survey knock-on notes)."
   - "No event is written for the decision not to declare or for binding decisions reaching the teams; the cross-domain contracts expose them, and the referring teams' tool designs do not yet consume any emitted fact."
   - "The notice of a loss stays inside Enterprise risk; no cross-domain contract or event is needed."

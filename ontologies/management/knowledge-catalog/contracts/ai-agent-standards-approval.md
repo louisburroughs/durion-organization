@@ -16,11 +16,13 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
 ---
 
 # AI agent standards approval: capability contract
 
-Promises the Technical Team, Standards publication and versioning and every Product Team that proposed AI agent requirements are either approved by a person in Standards and passed to publication, or returned with reasons; that nothing unapproved binds a team; and that approval never takes a team's agent out of its own hands.
+Promises the Technical Team, Technical standards approval and every Product Team that proposed AI agent requirements are reviewed, with the check against security policies and obligations, and passed to Technical standards approval, where the Management Team decides them by consensus with the CTO's agreement (decisions-steward-survey.md, Shared Operations 1 and 2); that nothing unapproved binds a team; and that approval never takes a team's agent out of its own hands.
 
 ## Inputs
 
@@ -28,32 +30,31 @@ Promises the Technical Team, Standards publication and versioning and every Prod
 | --- | --- | --- | --- | --- |
 | The proposed AI agent requirements | The requirements for agent behaviour, autonomy and checks, new or revised, as the Technical Team proposes them. Open: what they hold (entry, open question 7) | Technical standards (Technical Team; Standards proposer), on the row "AI agent and backup-and-recovery requirements proposed for approval" | no | always |
 | The agent methods the requirements build on | The methods for domain agents the proposal rests on | Domain-agent methods (Technical Team; graph `relates_to`). Open: no context-map row carries them to Standards | no | Open |
-| Technical judgement | The Chief technology officer's view of the proposal | Chief technology officer (`mgmt:role/chief-technology-officer`) | no | Open: whether it is a condition of approval (entry, open question 4) |
+| The published security policies and obligations | What the proposal is checked against before the decision | Security policy & risk (Business Support) and Compliance (Shared Operations 2); no context-map row yet carries the security policies to Standards | no | always |
 | The approved AI agent requirements in force | The requirements and version already published | Standards (Standards publication and versioning) | no | for a revision |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved AI agent requirements | The requirements as approved in Standards | Standards publication and versioning (same subdomain), which publishes them to the teams | no |
-| The return of a proposal | That the proposal is not approved, with reasons | Technical standards (Technical Team). Open: no context-map row carries it (entry, open question 5) | no |
-| The prepared review | AI's preparation of the review of a proposal, for the Standards steward | Standards steward (`mgmt:role/standards-steward`) | no |
+| The prepared review | The review of a proposal, prepared with AI help, with the check against security policies and obligations and the Product Teams' comments the proposal records | Technical standards approval (`mgmt:capability/technical-standards-approval`, same subdomain), for the Management Team's decision (Shared Operations 1) | no |
 | Whether something falls within the approved requirements | The approved requirements that apply, for a check | Whoever checks against them (entry, Used by). Open: whether this sits here (entry, open question 8) | no |
 
 ## Preconditions
 
 1. AI agent requirements have been proposed through Technical standards (`tech:capability/ai-agent-standards-proposal`; context-map row "AI agent and backup-and-recovery requirements proposed for approval"; scenario "Proposed AI agent requirements are approved and pass to publication", Given).
-2. For approval or return: the Standards steward has decided (scenario "AI supports the review and a person decides"; graph candidate mode).
+2. For the review to pass to the decision: the check against Business Support's security policies and Compliance's obligations has been made (Shared Operations 2; scenario "The review includes the check against security policies and obligations").
 3. For a revision: the requirements being revised are approved and published (`mgmt:catalog/contract/standards-publication-and-versioning`, precondition 2).
 
 ## Guarantees
 
-1. Approved AI agent requirements pass to Standards publication and versioning, to bind every Product Team's agent (scenario "Proposed AI agent requirements are approved and pass to publication").
-2. A proposal that is not approved is returned to the Technical Team with reasons, and nothing of it passes to publication (scenario "A proposal that is not approved is returned with reasons"; journey outcome).
+1. The review passes to Technical standards approval; requirements the Management Team approves there by consensus with the CTO's agreement pass to Standards publication and versioning, to bind every Product Team's agent (scenarios "Proposed AI agent requirements are reviewed and passed to the decision" and "Approved AI agent requirements pass to publication"; Shared Operations 1).
+2. Nothing is approved or returned in this review; a return, with reasons, is made in Technical standards approval (scenario "Proposed AI agent requirements are reviewed and passed to the decision"; Shared Operations 1).
 3. Proposed requirements bind no team before approval (scenario "Proposed requirements bind no team before approval"; domain map, Standards row).
 4. Approval sets the requirements only: the Product Team still owns and oversees its own agent, and Standards does not oversee any agent (scenario "Approval sets the requirements and leaves each team's agent with the team"; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, point 1).
-5. Nothing is approved or returned without the Standards steward's decision; AI only prepares the review (scenario "AI supports the review and a person decides"; graph mode reason).
+5. AI only prepares the review; the decision is the Management Team's (scenario "AI supports the review and the decision is the Management Team's"; graph mode reason; Shared Operations 1).
 6. Approved requirements do not restate or change a published security policy or obligation (entry, Rules it depends on: the two "published once" policies).
+7. The review records the check against security policies and obligations and the Product Teams' comments the proposal carries; Standards runs no consultation of its own (scenario "The review includes the check against security policies and obligations"; Shared Operations 2).
 
 ## Error behaviour
 

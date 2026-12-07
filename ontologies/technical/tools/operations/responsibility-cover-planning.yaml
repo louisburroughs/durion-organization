@@ -146,9 +146,9 @@ operations:
       required: true
       approver_role: "tech:role/tmlu-steward"
       moment: before_effect
-      what_is_approved: "That the cover arrangement is recorded as the covering member agreed to it."
-    open: true
-    open_note: "What the approval covers beyond the member's agreement, and whether it is wanted at all, are open (contract open question 3)."
+      what_is_approved: "The covering member's own agreement, which is the approval (Team Management 4); the approver role records it. Which role records it stays parked (Management open question 7)."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/responsibility-cover-planning/record-cover-gap"
     purpose: "Record a dependency no present member can cover and pass it on as a cover gap that needs a new member."
@@ -173,7 +173,6 @@ operations:
     guarantees: [1, 3, 4]
     errors:
       - "tech.not-ready.responsibilities-not-recorded"
-      - "tech.not-ready.cover-not-approved"
     permission: "tech:permission/responsibility-cover-planning/record-cover-gap"
     callers:
       roles:
@@ -184,13 +183,13 @@ operations:
       required: true
       approver_role: "tech:role/tmlu-steward"
       moment: before_effect
-      what_is_approved: "That the dependency is recorded as a cover gap that needs a new member and passed to Membership & hiring."
+      what_is_approved: "That the dependency is recorded once as a cover gap that needs a new member and, in the same act, passed to Membership & hiring (Team Management 4). Which role records it stays parked (Management open question 7)."
     open: true
-    open_note: "What makes a cover gap one that needs a new member, and what happens when the member asked does not agree, are open (contract open questions 5 and 6)."
+    open_note: "What makes a cover gap one that needs a new member, and whether an unsettled refusal to cover is by itself one, are open (contract open questions 5 and 6)."
 
 open_questions:
   - "No event is written: the hand-over of a cover gap stays inside the Team Management domain, and no cross-domain contract or context-map row carries the notice of a long absence or the break-glass hand-over (contract open question 1)."
   - "No operation passes critical accounts with a single holder to Workplace technology & support: what is passed is open and no context-map row carries it (contract outputs; open question 1)."
-  - "The mode's rule asks that approving be its own approve- operation; record-cover-gap carries its approval in its own block only, because no source describes a separate proposal of a gap. Whether a propose and approve pair is wanted for the gap is for the method and the steward."
+  - "A cover gap is recorded and passed on in one act (Team Management 4), so record-cover-gap stays one operation with its approval in its own block."
   - "No operation records the hand-back of responsibilities on return from a long absence, or a revision of a TMLU: not in the contract (open question 7)."
-  - "No operation records that the member asked did not agree, or that the TMLU steward withheld approval: the grounds and the consequence are open (contract open questions 3 and 5)."
+  - "No operation refers a member's disagreement to the team (Team Management 4): the team's consensus is in Consensus decision-making, in the same domain; no operation here carries it."

@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 5)
 ---
 
 # Team rebuild cooperation: capability contract
@@ -31,12 +32,15 @@ Promises Product portfolio management (Management Team) that, while it forms a t
 | The product's continuity needs | What the product needs to stay supported during the rebuild | Product succession & continuity (Continuity steward) | no | when a team is rebuilt |
 | The formed members | The identity of each person chosen, once the person has joined the team | Product portfolio management, Management Team. How it reaches the team is Open (open question 1) | yes; held in Human Resources (Management Team), and in Membership & hiring once the person has joined | always |
 | The return of membership decisions | That membership decisions have passed back to the team | Product portfolio management, Management Team. What shows it is Open (open question 3) | no | to end the capability |
+| A remaining member's objection | A remaining member's objection, with reasons, to a person proposed to join | The remaining members (the team's own) | yes; held in the team's own records, and in Product portfolio management once given | when a member objects in a rebuild (steward survey, Management 5) |
+| The answer to an objection | Product portfolio management's answer on record to each objection | Product portfolio management, Management Team. No context-map row carries it (open question 1) | yes | for each objection made |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The team's account for the rebuild | The team's remaining membership and the product's continuity needs | Portfolio steward, Product portfolio management, Management Team. No context-map row carries it (open question 1) | yes; held in the team's own records, and in Product portfolio management once given |
+| Members' objections | Each remaining member's objection, with reasons, to a person proposed to join | Portfolio steward, Product portfolio management, Management Team. No context-map row carries it (open question 1) | yes |
 | New members | That a formed member has joined the team | Responsibilities & TMLUs (context map, "new members"); New member onboarding, in Membership & hiring | yes; held in Membership & hiring |
 | Membership back in the team's hands | That the team holds its own membership again | Membership & hiring (the team) | no |
 
@@ -53,6 +57,7 @@ Promises Product portfolio management (Management Team) that, while it forms a t
 3. A formed member who has joined is passed on to New member onboarding and to Responsibilities & TMLUs; this capability sets no commitment and holds no TMLU (scenario "Formed members negotiate their commitments with the team").
 4. Once membership decisions have returned to the team, the team selects its own members by consensus and they are not chosen in Product portfolio management (scenario "After membership has returned to the team, the team chooses its own members"). The capability promises nothing about when the return happens.
 5. It never ends a person's employment (capability entry, Rules it depends on; no scenario).
+6. In a rebuild, each remaining member's objection, with reasons, reaches Product portfolio management, and the team receives an answer on record to each; Product portfolio management still decides, and an objection does not stop the choice (scenario "The remaining members are consulted and may object with reasons"; steward survey, Management 5).
 
 ## Error behaviour
 
@@ -70,6 +75,7 @@ Promises Product portfolio management (Management Team) that, while it forms a t
 - `pt:catalog/invariant/consensus-not-voting`: guarantee 4 (how the team then decides).
 - `pt:catalog/policy/team-keeps-its-own-tmlu-records`: guarantee 3.
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 5.
+- Guarantee 6 rests on the steward survey decision Management 5 (7 December 2026); no policy states it yet.
 - Precondition 1 and guarantee 1 rest on the decision "Who forms the first members of a new Product Team, or rebuilds a team that has lost most of its people? Product portfolio management" (Product Team and Management domain maps, Decisions from review); no policy or invariant in a catalog states it yet.
 
 ## Related capabilities
@@ -95,7 +101,7 @@ Report only; proposed, not in a graph.
 ## Open questions
 
 1. No context-map row carries the notice of a formation or rebuild, the team's account, the formed members or the return of membership between Membership & hiring and Product portfolio management; and no agreed message tells Business Support that a team is being established or rebuilt (gap on stage 1 of `bss:journey/new-team-hiring-readiness`).
-2. Whether the remaining members have a say in who is chosen (consulted, agreeing by consensus, or able to object) is not recorded.
+2. Settled; no longer open: the remaining members are consulted and may object with reasons; Product portfolio management answers each objection on record and decides (guarantee 6; steward survey, Management 5). Still open: the message that carries objections and answers (open question 1).
 3. The point at which membership decisions pass back to the team, and what shows it, are not defined (gaps in `pt:journey/team-rebuild`, stage 4, and `mgmt:journey/product-team-rebuild`, stage 6).
 4. Who holds the team's side when a new team has no members yet or most have left, and who makes hiring decisions before a new team has enough members to reach consensus (gap on stage 5 of `bss:journey/new-team-hiring-readiness`).
 5. Whether the team's own selection and hiring run while a formation or a rebuild is under way: the Management capability chooses members "until the team can select and hire for itself again"; the Business Support journey has the team make its own hiring decisions meanwhile.

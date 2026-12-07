@@ -247,9 +247,9 @@ operations:
       required: true
       approver_role: "pt:role/delivery-engineer"
       moment: before_effect
-      what_is_approved: "The roll-back of the release."
-    open: true
-    open_note: "Contract open question 1: who approves a roll-back during a product incident."
+      what_is_approved: "The roll-back of the release; during a product incident, the Incident coordinator's decision, carried out by the Delivery engineer."
+    open: false
+    open_note: "Settled 7 December 2026 (Product Development 1)."
 
   - id: "pt:operation/release-planning-and-rollback/issue-release-notice"
     purpose: "Tell Customer support what a release changes before it goes to production."

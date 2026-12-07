@@ -25,6 +25,16 @@ Feature: Team rebuild cooperation
     And the Membership coordinator has given the Portfolio steward what the team knows of its remaining membership
     And the Continuity steward has given the product's continuity needs during the rebuild
 
+  # Steward survey, Management 5 (7 December 2026).
+  Scenario: The remaining members are consulted and may object with reasons
+    Given a Product Team that has lost most of its people
+    And Product portfolio management is rebuilding the team
+    When the Portfolio steward consults the remaining members on a person to join
+    And a remaining member objects with reasons
+    Then the objection and its reasons are passed to Product portfolio management
+    And Product portfolio management answers the objection on record
+    And Product portfolio management decides who joins
+
   Scenario: The first members of a new team are formed in Product portfolio management
     Given a new Product Team whose first members are being formed
     When the Portfolio steward forms the first members

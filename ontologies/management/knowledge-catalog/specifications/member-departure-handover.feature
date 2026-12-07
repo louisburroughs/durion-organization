@@ -8,12 +8,12 @@
 #          decisions of 5 December 2026),
 #          ontologies/management/domain-models/journey-map.md (voluntary-separation stage 3; mgmt-member-departure-handover
 #          stages 3 to 7; mgmt-member-long-absence-cover stage 2),
-#          ontologies/business-support/domain-models/journey-map.md (person-access-lifecycle stage 6)
+#          ontologies/business-support/domain-models/journey-map.md (person-access-lifecycle stage 6),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
 # rules: mgmt:catalog/invariant/only-management-ends-employment; the decisions named above (no catalog policy states them yet)
-# Not covered, because undecided: whether the handover or Responsibility allocation decides who takes a responsibility (the
-# scenarios name nobody who decides); what the handover does about access or a shared secret only the member holds; whether
-# the handover comes before or after access is removed; a member who cannot hand over in person; what makes an absence long;
-# the return from a long absence; how the team learns of a departure other than a resignation.
+# Not covered, because undecided: whether the handover comes before or after access is removed; what is done with a shared
+# secret the member can still hand over; what makes an absence long; the return from a long absence; how the team learns of a
+# departure other than a resignation.
 # See Open questions in capabilities/member-departure-handover.md.
 Feature: Member departure handover
   Reallocating a departing or long-absent Management Team member's responsibilities, planning cover

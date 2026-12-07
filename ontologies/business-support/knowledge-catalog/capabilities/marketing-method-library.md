@@ -14,6 +14,13 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
 ---
 
 # Marketing method library
@@ -49,13 +56,21 @@ One of these, each from a journey map (candidates):
 
 ## Ends when
 
-A marketing method is published in the shared library and kept current, and the teams that want it hold it and run their own marketing with it (`bss:journey/marketing-method-lifecycle`, outcome). At a scheduled review, each method has been marked to keep or revise and the result is ready to be reflected in the offer in the service catalog (`bss:journey/method-library-review`, outcome). Retirement is named in both outcomes and no capability covers it (see Open questions).
+A marketing method is published in the shared library and kept current, and the teams that want it hold it and run their own marketing with it (`bss:journey/marketing-method-lifecycle`, outcome). At a scheduled review, each method has been marked to keep, revise or retire, and Service catalog & service levels receives all three marks (`bss:journey/method-library-review`, outcome; decided, Marketing & Analytics Enablement 4). A method marked to retire stays readable, marked retired, for a notice period, so that teams can move off it. Templates and training are reviewed at the same stage by their own capabilities, Marketing template provision and the two training deliveries (decided, Marketing & Analytics Enablement 5).
 
 ## Exceptions
 
 Settled by recorded text:
 
 - Business Support is asked to run a team's marketing or the Management Team's corporate communications: it declines; the team still holds the methods and runs its own marketing ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)). The corporate brand and corporate communications stay with the Management Team and product brands with Product Teams (Management domain map); supplying a method moves neither.
+
+Settled by decision (Business Support, `decisions-steward-survey.md`):
+
+- **Check before publication** (Marketing & Analytics Enablement 1): a new or changed method is published only after its advertising, consent and privacy check (Marketing compliance guidance) has passed; an unchecked or failed method is not published, and what was last published stays.
+- **A rule built into a published method changes** (Marketing & Analytics Enablement 3): the method stays available, flagged as carrying a superseded constraint, until a revised release is approved; teams are told, and each team re-checks its own material. A legal obligation binds the team directly, not through the method.
+- **Retirement** (Marketing & Analytics Enablement 4): a scheduled review may mark a method to keep, revise or retire. A retired method stays readable, marked retired, for a notice period; Service catalog & service levels receives all three marks.
+- **Corporate brand rules** (Marketing & Analytics Enablement 9): a method may carry the corporate brand's usage rules as advice; they bind a method only if approved as a standard. Product marketing passes no disclosure gate. Needs agreement from `mgmt-strategy-governance`.
+- **A legal question raised while helping a team apply a method** (Marketing & Analytics Enablement 15): the Marketing methods steward refers it to Legal (Regulatory & compliance advisory); the alternatives go to the team subdomain that asked; if no compliant path is found, the team decides with Legal's advice on record, and legal obligations still bind.
 
 Resting on the graph's mode (candidate):
 
@@ -64,15 +79,14 @@ Resting on the graph's mode (candidate):
 
 Not settled; each is an open question:
 
-- A published method is to be retired, or teams still using it are to be told.
-- A method is to carry the corporate brand's usage rules.
+- How long the notice period for a retired method is.
 - A team's own practice that is product-specific or competitively sensitive is offered for the library.
 - A draft method is to be tried with a team before it is published.
 
 ## Rules it depends on
 
 - [Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md) (Business Support Team, draft). Its `graph_nodes` do not yet list this capability.
-- [Privacy requirements published once for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): `bss:journey/marketing-method-lifecycle`, stage 3, builds advertising, consent and privacy constraints into a method before it is published (stage 5). How that shows in this capability is open.
+- [Privacy requirements published once for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): `bss:journey/marketing-method-lifecycle`, stage 3, builds advertising, consent and privacy constraints into a method before it is published (stage 5). Publication waits for that check to pass (Marketing & Analytics Enablement 1).
 - Business Support context map, design principles 1 and 2 ("Product Teams are customers", "Enable, don't gate"), and section 2, "Marketing & Analytics Enablement → Product Teams and Management Team", open host service: a team needs no approval to use a published method. No catalog entry states the principles yet.
 
 ## Used by

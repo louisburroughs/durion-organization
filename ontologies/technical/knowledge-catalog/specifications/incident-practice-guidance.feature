@@ -22,6 +22,20 @@ Feature: Incident practice guidance
     Given an incident handling or post-incident review practice has been drafted with the help of AI
     When the Reliability practice engineer accepts the practice
     Then the practice is offered to every Product Team
+    And it reaches the team's SRE and DevOps on the row "reliability and observability practices & tooling"
+
+  Scenario: A lesson from a team's post-incident review comes in directly
+    Given a Product Team's post-incident review points to a gap in shared practice or tooling
+    When the team shares the lesson with the Technical Team
+    Then Incident practice guidance takes the lesson in as an input
+    And the lesson does not pass through Product Team innovation intake
+    And a lesson about a reliability practice or runbooks is passed to Reliability practice guidance
+
+  Scenario: Runbook practice is pointed to, not offered here
+    Given a Product Team looks for a practice on writing or keeping up runbooks
+    When it reads the offered incident practices
+    Then they point to the runbook practice in Reliability practice guidance
+    And no separate runbook practice is offered by Incident practice guidance
 
   Scenario: A drafted practice that is not accepted, or is declined, is offered to no team
     Given an incident practice has been drafted

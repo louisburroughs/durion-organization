@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
 ---
 
 # Delegated limit setting: capability contract
@@ -28,21 +30,23 @@ Promises every team that a delegated limit in force is one the Management Team d
 | --- | --- | --- | --- | --- |
 | A ground for setting or revising a limit | That limits are first needed, are due for review, or that a team or Finance shows a limit no longer fits | Governance (journey trigger; candidate); a team, as a request. Open: no context-map row carries a team's request | no | when a limit is set or revised |
 | Evidence on the current limits | Spend against budgets, and what teams were advised on pricing and buying; in aggregate, never about a person | Payables; Business Support's Pricing, budgeting & expense advisory (journey stage 1; candidates). Open: no context-map row carries either to Governance | no | Open: whether a limit may be drafted without it |
-| Risk and capital input | The risk a candidate limit carries and what the capital position allows | Enterprise risk (context-map row "Risk appetite reporting"); Capital planning. Open: no row from Capital planning to Governance | no | Open: as above |
+| The board-approved risk appetite | That the board has approved the risk appetite, and what it is | Enterprise risk (context-map row "Risk appetite reporting") | no | always, before drafting (Strategy & Governance 5) |
+| Capital input | What the capital position allows | Capital planning. Open: no row from Capital planning to Governance | no | Open: whether a limit may be drafted without it |
 | A drafted limit | A draft; never the limit | Governance rules steward (graph; candidate) | no | always |
-| The decision on the drafted limit | That the Management Team has decided it. Open: whether the board must approve (entry, open question 2) | The Management Team's consensus decision (journey stage 4; candidate) | no | before a limit is in force |
+| The decision on the drafted limit | That the Management Team has decided it by consensus; the board does not approve it (Strategy & Governance 1) | The Management Team's consensus decision (journey stage 4) | no | before a limit is in force |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The delegated limits in force | The limits for outside buying, delegated contract signature and team pricing, as set | Service catalog & service levels, Business Support (context-map row; [cross-domain contract](governance-to-service-catalog-service-levels-delegated-limits.md)). Open: Product Teams directly (entry, open question 4) | no |
+| The delegated limits in force | The limits for outside buying, delegated contract signature (with credits and refunds under pricing) and team pricing, as set, with the one limit-check rule each team's routing applies | Service catalog & service levels, Business Support, the only publication (context-map row; [cross-domain contract](governance-to-service-catalog-service-levels-delegated-limits.md); Strategy & Governance 5) | no |
 | The decided limits, for documentation | The text to document as an operating rule | Operating procedure documentation (Governance; journey stage 6) | no |
 
 ## Preconditions
 
-1. For a limit to be in force: the Management Team has decided it ("A decided limit is in force and is passed on for publication as it was set"). Open: by whom exactly, and whether the board must approve.
+1. For a limit to be in force: the Management Team has decided it by consensus ("A decided limit is in force and is passed on for publication as it was set").
 2. For a limit to be read: one is in force ("A drafted limit that is not decided is not a limit"). Open: none has a value yet.
+3. For a limit to be drafted: the board has approved the risk appetite ("Drafting waits for the board-approved risk appetite").
 
 ## Guarantees
 

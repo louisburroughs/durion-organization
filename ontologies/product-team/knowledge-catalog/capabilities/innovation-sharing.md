@@ -51,7 +51,7 @@ Whether a local trial, or the recording of intellectual property, must come firs
 
 ## Ends when
 
-The Innovation liaison has approved the write-up and the innovation is with the Technical Team, in Technology research & experiments (Product Team context map, Technical Team: "Local innovation | innovations discovered locally | Out to the Technical Team"); or the Innovation liaison has declined the write-up and nothing is handed over. Local innovation's journey ends at this hand-over to the Technical Team's journey *Generalizing and validating an innovation* (`tech:journey/innovation-generalization-and-validation`), which validates and generalizes the innovation and reports the outcome and the credit for the discovery back to Local innovation (Product Evolution 5).
+The Innovation liaison has approved the write-up and the innovation is with the Technical Team, in Technology research & experiments (Product Team context map, Technical Team: "Local innovation | innovations discovered locally | Out to the Technical Team"; Technical context map, Product Teams: "Technology research & experiments | innovations discovered locally | Into the Technical Team"); or the Innovation liaison has declined the write-up and nothing is handed over. Local innovation's journey ends at this hand-over to the Technical Team's journey *Generalizing and validating an innovation* (`tech:journey/innovation-generalization-and-validation`), which validates and generalizes the innovation and reports the outcome and the credit for the discovery back to Local innovation (Product Evolution 5).
 
 The Innovation liaison passes the innovation on alone; sharing does not wait for the team's consensus, which is needed only where a result commits the team (Product Evolution 1). When the product's team has lost most of its people, the remaining members speak for it in a harvest; if none remain, the role in Product portfolio management that holds the rebuild does, with the people arranged as cover (Product Evolution 11).
 
@@ -68,8 +68,7 @@ Not settled; each is an open question:
 - No trial of the innovation has been run.
 - The innovation has not been recorded as Durion IP.
 - The write-up would hold customer information or name a person.
-- The Technical Team does not take the innovation in.
-- At a retirement, there is reusable knowledge that was never recorded as an innovation.
+- The Technical Team does not take the innovation in (it reports the outcome back, Product Evolution 5, but whether it may decline at intake is not recorded).
 - The innovation also points beyond the product's scope and is being referred as a new product idea.
 
 ## Rules it depends on
@@ -100,9 +99,9 @@ Not settled; each is an open question:
 2. Whether a local trial must come before sharing (`pt:capability/local-innovation-trials`: "before sharing or proposing it"; the Technical journey's trigger says "discovered and trialled locally"). No rule makes it a condition.
 3. Whether, and when, an innovation must be recorded as Durion IP before it is shared (`pt:journey/local-innovation-sharing`, stage 4, gap: "When a local innovation needs to be recorded as Durion IP is not decided").
 4. What a write-up must contain, and whether it may hold customer information or name the member who made the discovery. *Proposed:* it describes the innovation and names no person and no customer; not reviewed by Data Management & Security.
-5. Whether the team must agree by consensus what is shared, or the Innovation liaison's approval suffices (the graph's mode reason names a role holder; the Product Evolution domain is a partnership and "the roadmap and proposals are collective decisions" names neither innovations nor sharing).
-6. Whether the Technical Team may decline to take an innovation in, and whether the team learns the outcome. The Technical journey records a gap: "No capability covers reporting the findings back to the origin team"; `pt:journey/local-innovation-sharing`, stage 7, uses the Technical Team's Innovation adoption reporting.
-7. At a retirement: what "reusable knowledge" is beyond the innovations already held in Local innovation, and where it comes from. No source says.
-8. At a retirement: the harvest is stage 8, after records are kept or disposed of (stage 6) and the product is switched off (stage 7). Whether what the harvest needs still exists by then, and whether the harvest should come earlier, is not decided.
-9. At a retirement: who holds the Innovation liaison role, and where an innovation's record goes, once the product is retired (the journey's stage 9 gap: "What happens to the team and its members after retirement is not decided").
+5. *Settled (Product Evolution 1):* the Innovation liaison's approval suffices to pass an innovation on; the team's consensus is not needed for sharing.
+6. Whether the Technical Team may decline to take an innovation in. *Partly settled (Product Evolution 5):* the team learns the outcome and gets the credit through the Technical Team's generalization and validation journey; the capability that reports it is the Technical Team's to name (that journey's stage 5 gap).
+7. *Settled (Product Evolution 10):* at a retirement, reusable knowledge means the product's ontology and lessons as well as the innovations held; Innovation capture gathers them.
+8. *Settled (Product Evolution 10):* the harvest comes before records are disposed of and the product is switched off. The journey's stage order and edges still show it after them (graph change listed in the survey knock-on notes).
+9. At a retirement: who holds the Innovation liaison role is a role question, parked. *Partly settled (Product Evolution 11):* the remaining members speak for a team that has lost most of its people; if none remain, the role in Product portfolio management that holds the rebuild does, with the people arranged as cover. Where an innovation's record goes once the product is retired is not decided.
 10. Whether an innovation referred as a new product idea is also shared with the Technical Team, and in which order (also open in `pt:catalog/capability/new-product-idea-referral`, open question 6).

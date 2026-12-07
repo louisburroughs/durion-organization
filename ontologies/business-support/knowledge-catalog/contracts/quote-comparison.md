@@ -24,7 +24,7 @@ sources:
 
 # Quote comparison: capability contract
 
-Promises a team that asks for it a comparison, on a like-for-like basis, of the vendor quotes the team provided, handed back as help with the team's own choice. It never promises, and never returns, a choice of vendor, an accepted or refused quote, a request to a vendor, an order, a payment or an approval. Written for `bss:journey/purchase-advice`, stage 6; the capability's other journeys were not examined (capability entry, "Used by").
+Promises a team that asks for it a comparison, on a like-for-like basis built on its purchase requirements, of the vendor quotes the team provided, handed back as help with the team's own choice, and a correction if it is later found wrong. It never promises, and never returns, a choice of vendor, an accepted or refused quote, a request to a vendor, an order, a payment or an approval. Written for `bss:journey/purchase-advice`, stage 6; the capability's other journeys were not examined (capability entry, "Used by").
 
 ## Inputs
 
@@ -110,14 +110,14 @@ No edge is reported to the Technical Team's capabilities of stage 3: whether quo
 
 ## Open questions
 
-Questions 1, 2 and 4 are for the steward (the answer would change a specification outcome or a stage); the rest are parked.
+Questions 2, 4 and the second half of 8 were settled by the steward survey (decisions-steward-survey.md, Procurement Advisory 1 to 3), and question 1 in part; the rest are parked.
 
-1. What "like-for-like" rests on: no template is written and no source lists the elements compared, or says whether the purchase requirements are the basis (entry, open question 1). Until then guarantee 1 has no agreed basis.
-2. What is done with a quote that cannot be put on the same basis as the others (entry, open question 2). Would add a scenario.
+1. Which elements make up the short fixed set every quote is compared on (Procurement Advisory 1 settles the basis but does not list them; entry, open question 1).
+2. Settled: a quote that does not fit is shown as it is, with its gaps flagged and advice to query the vendor (guarantee 7).
 3. The team's request and quotes travel against a one-way row (cross-domain contract for "sourcing and vendor advice", open question 1).
-4. Whether the comparison shows the quotes against the team's budget and the outside-buying limits, or leaves that to stage 5 (entry, open question 4). Would add a precondition on Budget and limit guidance and a scenario.
+4. Settled: the comparison does not show budget and limits; that guidance is its own stage after the comparison (guarantee 8).
 5. Which teams may ask (entry, open question 6).
 6. What a quote may hold and who may see it: personal data, confidentiality, and where quotes and comparisons are kept (entry, open question 7).
 7. What passes to Vendor management advice over "vendors chosen", and when (entry, open question 8).
-8. The sampling afterwards and what follows when it finds a comparison wrong (entry, open question 5).
+8. What the sampling afterwards covers and how often (entry, open question 5). What follows when a comparison is found wrong is settled (guarantee 9).
 9. Whether quotes are compared before or after the Technical Team's build-or-buy decision for a technical component (entry, open question 9); the service level and where the template is published (entry, open question 10).

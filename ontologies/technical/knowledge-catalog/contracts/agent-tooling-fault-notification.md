@@ -20,6 +20,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
 ---
 
 # Agent tooling fault notification: capability contract
@@ -33,7 +35,7 @@ Promises the teams that adopted an agent framework, automation tool or model int
 | The suspected fault | Which recommended agent tooling (framework, automation tool or model integration) and which version, what is wrong with it and what shows it; in this journey, the analysis of a Product Team's post-incident findings (stage 3) | Automation & agent tooling, same subdomain (Agent evaluation tooling, Model integration); Domain agent methods, same domain (Agent-led domain research). Open: the findings themselves come from a Product Team's SRE on no context-map row (entry, open question 1) | no | always |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing the corrected version | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build the corrected version |
 | Incident data to reproduce the fault | Data from the incident used to reproduce the fault in a sandbox | Open: which data may enter a sandbox is not stated (sandbox policy, Not settled; entry, open question 9) | Open | Open |
-| The adopting teams | Which teams the register shows as having adopted the tooling | Reusable frameworks & components (register contract, Outputs, "The adopting teams of an item"). Open: no context-map row between the domains, and whether agent tooling is in the register (entry, open questions 4 and 6) | no | to send |
+| The adopting teams | Which teams the register shows as having adopted the tooling | Reusable frameworks & components (register contract, Outputs, "The adopting teams of an item"). Every released version of agent tooling is in the register (decisions-steward-survey, AI & Agent Engineering 1). Open: no context-map row between the domains yet (entry, open question 4) | no | to send |
 | The decision on the draft | The Agent tooling engineer's confirmation of the fault and approval of the warning and corrected version, or the decline | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before anything is sent |
 
 ## Outputs
@@ -53,7 +55,7 @@ The notice names teams, never a person.
 1. The tooling is an agent framework, automation tool or model integration that the Technical Team recommended and teams adopted (graph description; entry, Exceptions; `tech:journey/agent-tooling-fault-correction`, description, "found faulty after adoption").
 2. To draft: the suspected fault is stated, with what shows it (specification, first scenario, Given; journey stage 3).
 3. To build or test the corrected version: a tools-development sandbox is ready (sandbox policy, point 1).
-4. To send: the register shows the teams that adopted the tooling (third scenario, Given; register contract, guarantee 3). Open: whether agent tooling is in the register (entry, open question 6).
+4. To send: the register shows the teams that adopted the tooling (third scenario, Given; register contract, guarantee 3). Every released version of agent tooling is entered there (decisions-steward-survey, AI & Agent Engineering 1).
 5. To send: the Agent tooling engineer has confirmed the fault and approved the warning and the corrected version (first and third scenarios; graph mode reason).
 
 ## Guarantees
@@ -62,7 +64,7 @@ The notice names teams, never a person.
 2. A fault the Agent tooling engineer does not confirm, or a draft declined, is not notified, and the recommended tooling stands as it was ("A fault the Agent tooling engineer does not confirm is not notified").
 3. An approved notice is sent to every adopting team the register shows, with the corrected version, and names teams, never a person ("An approved notice reaches every team the register shows as having adopted the tooling"; graph description).
 4. The corrected version is built and tested only in the Technical Team's tools-development sandboxes; the Technical Team changes nothing in any product, and the adopting team applies the correction itself ("The adopting team applies the correction in its own product"; sandbox policy, point 1; graph relation to Product engineering).
-5. The notice by itself requires nothing of a team (same scenario; Technical domain map, purpose, "Demonstrate, don't police").
+5. The notice by itself requires nothing of a team: it is advised, not required, to take up the corrected version (same scenario; decisions-steward-survey, AI & Agent Engineering 2; Technical domain map, purpose, "Demonstrate, don't police").
 6. The notice judges no team's agent, reviews no incident and does not stand in for the Product Team's own report of its agent risk ("The team keeps oversight of its own agent and its own risk report"; Technical domain map, Decisions from review, "Who owns AI governance for product AI agents?" and "Who watches the risk from AI agents...").
 7. Tracking a vulnerability and responding to a security incident are not done here (Technical domain map, scope decision "Security, identity & compliance"). No scenario states it.
 

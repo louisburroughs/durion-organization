@@ -59,14 +59,16 @@ Promises a Product Team that its standing bonus structure is its own, set by con
 
 ## Guarantees
 
-1. A bonus structure is the team's only when the team has reached consensus on it; never by a majority vote or a tie-breaker (scenarios "The team sets its bonus structure by consensus within corporate rules" and "Without consensus there is no bonus structure and nothing is sent to be paid").
+1. A bonus structure is the team's only when the team has reached consensus on it; never by a majority vote or a tie-breaker. It stands until the team agrees a new one, and a rebuilt team keeps it until then (scenarios "The team sets a standing bonus structure by consensus within corporate rules", "Without consensus there is no new bonus structure" and "A rebuilt team keeps the existing structure until it agrees a new one"; Finance 1).
 2. A structure that does not stay within corporate rules is not set, whatever the members agree (scenario "A structure outside corporate rules is not set").
-3. The agreed structure is available to Responsibilities & TMLUs (scenario "The team sets its bonus structure by consensus within corporate rules"; context-map link "bonus structure"). It promises nothing about what is done with it there, and never changes a member's TMLU.
+3. The agreed structure is available to Responsibilities & TMLUs (scenario "The team sets a standing bonus structure by consensus within corporate rules"; context-map link "bonus structure"). It promises nothing about what is done with it there, and never changes a member's TMLU.
 4. The structure leaves the published base pay of every role unchanged (same scenario; `mgmt:catalog/policy/published-roles-and-base-pay`, point 6).
-5. Nobody who is not a member of the team takes part in the team's decision on the structure (scenario "Only members of the team take part in defining its bonus structure").
-6. Allocations are sent only when preconditions 4 and 5 hold: without an agreed structure, an agreed bonus portion and agreed allocations, nothing is sent to be paid (scenarios "Without consensus there is no bonus structure and nothing is sent to be paid" and "Agreed bonus allocations are sent to Payroll & benefits to be paid").
-7. The agreed allocations reach Payroll & benefits, and only Payroll & benefits; the team pays no bonus itself (scenario "Agreed bonus allocations are sent to Payroll & benefits to be paid"; policy point 5).
-8. It promises nothing about: what the corporate rules require; the size of the bonus portion (Profit share allocation); whether the allocations use up the bonus portion (question 4); payment, its timing, tax withholding or the charging of the cost to the team (Management Team: `mgmt:capability/bonus-payout`, `mgmt:capability/payroll-processing`, `mgmt:capability/payroll-tax-withholding`).
+5. Nobody who is not a member of the team takes part in the team's decision on the structure (scenario "Only members of the team take part in defining its bonus structure"). A stake every member shares is declared and does not stop the decision; only a stake particular to one member counts under Governance's conflict-of-interest rule (scenarios "A stake every member shares does not stop the bonus decision" and "A stake particular to one member counts under the conflict-of-interest rule"; Finance 2).
+6. Allocations follow by rule from the standing structure and the agreed bonus portion, need no consensus of their own, and are kept in Profit participation allocation's own record; the team decision record holds only the structure and the split (scenario "Allocations follow by rule from the standing structure and are sent to Payroll & benefits"; Finance 1 and 4). Without a structure and an agreed bonus portion nothing is sent.
+7. The allocations reach Payroll & benefits, and only Payroll & benefits; the team pays no bonus itself (same scenario; policy point 5). When no allocation results, "nothing allocated" is reported and the bonus portion is held (scenario "Nothing allocated for the period"; Finance 4).
+8. A correction or withdrawal before payment goes back to the team's consensus only if it changes the split of the profit share; otherwise it is sent without a new consensus (scenarios "A correction before payment that changes the split returns to consensus" and "A correction before payment that leaves the split unchanged is sent without a new consensus"; Finance 4).
+9. Payroll & benefits' check is a check of facts, not an approval: only a failing item comes back, with reasons, and no role approves or changes the team's choice (scenario "Payroll & benefits returns only a failing item, with reasons"; Finance 3; needs agreement from `mgmt-human-resources`).
+10. It promises nothing about: what the corporate rules require; the size of the bonus portion (Profit share allocation); what happens to a held bonus portion (question 4); payment, its timing, tax withholding or the charging of the cost to the team (Management Team: `mgmt:capability/bonus-payout`, `mgmt:capability/payroll-processing`, `mgmt:capability/payroll-tax-withholding`).
 
 ## Error behaviour
 
@@ -81,28 +83,30 @@ New codes are proposed in the notes for the team's `contracts/errors.md`.
 | A vote or a tie-breaker is proposed to settle the structure or the allocations | `pt.declined.vote-or-tie-breaker` (existing) | Nothing is set or sent | Return to seeking consensus |
 | Allocations are asked for and the team has no bonus structure agreed by consensus | `pt.not-ready.bonus-structure-not-agreed` (new) | No allocations are calculated or sent | Agree a structure first |
 | Allocations are asked for and the team has not agreed the bonus portion of its profit share | `pt.not-ready.bonus-portion-not-agreed` (new) | No allocations are calculated or sent | Agree the split of the profit share first (`pt:journey/profit-share-allocation`) |
-| Allocations are to be sent and the team has not agreed them by consensus | `pt.not-ready.bonus-allocations-not-agreed` (new) | Nothing is sent to Payroll & benefits (guarantee 6) | Bring the allocations to the team's consensus decision |
-| A member's own interest in the structure or in an allocation is raised | `pt.undecided.personal-stake-in-decision` (existing; Consensus decision-making) | Open: no source says how this changes the decision | Stop and raise the open question (question 2) |
-| An allocation is for a person whose membership changed within the period, or who is no longer a member or an employee | `pt.undecided.bonus-coverage-on-membership-change` (new) | Open: no source says whether the person is covered | Stop and raise the open question (question 6) |
-| The allocations do not add up to the agreed bonus portion, or the profit participation for the period is nil or a loss | `pt.undecided.bonus-portion-remainder` (new) | Open: no rule exists | Stop and raise the open question (question 4; domain map open question 4) |
+| A correction to sent allocations would change the split of the profit share and the team has not agreed the changed split | `pt.not-ready.allocation-correction-changes-split` (new) | The correction is not sent; the allocations already sent stand (guarantee 8) | Bring the changed split to the team's consensus decision (Profit share allocation) |
+| A stake particular to one member in the bonus decision is raised | `pt.undecided.personal-stake-in-decision` (existing; Consensus decision-making) | Open: how a particular stake is handled is the content of Governance's rule, not recorded. A stake every member shares raises no error (guarantee 5) | Stop and raise the open question (question 2) |
+| An allocation is for a person whose membership changed within the period | `pt.undecided.bonus-coverage-on-membership-change` (existing) | Open: the structure's coverage for part of a period is not recorded. A person who is not a current employee or member is returned by Payroll as a failing item (guarantee 9) | Stop and raise the open question (question 6) |
+| Payroll & benefits returns a failing item | Payroll's code (Management Team; defined by `mgmt:catalog/contract/bonus-payout`) | Only that item is not paid; the rest of the allocations stand (guarantee 9) | Correct the item; a correction that changes the split goes to consensus (guarantee 8) |
+| A held bonus portion is to be used, or the profit participation for the period is a loss | `pt.undecided.bonus-portion-remainder` (existing) | Open: no rule exists for what is held | Stop and raise the open question (question 4; domain map open question 4) |
 
 What happens when Payroll & benefits cannot pay an allocation it has received is defined by `mgmt:catalog/contract/bonus-payout` (expected id), not here.
 
 ## Rules enforced
 
 - `pt:catalog/policy/bonus-structure-within-corporate-rules`: preconditions 1 and 2; guarantees 1, 2, 5 and 7.
-- `pt:catalog/invariant/consensus-not-voting`: preconditions 3 and 5; guarantees 1 and 6.
+- `pt:catalog/invariant/consensus-not-voting`: preconditions 3 and 5; guarantees 1 and 8.
 - `mgmt:catalog/policy/published-roles-and-base-pay` (the Management Team's rule; honoured from the team's side): guarantee 4.
+- Steward survey decisions Finance 1 to 4 (Product Team, Decisions from review): guarantees 1 and 5 to 9.
 
 ## Related capabilities
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `mgmt:capability/role-and-pay-frameworks` | precedes | `pt:capability/bonus-structure-design` | Stage 1 before stage 2. Not `requires`: no source shows that the frameworks hold the corporate rules for bonuses (question 1) |
+| `mgmt:capability/role-and-pay-frameworks` | precedes | `pt:capability/bonus-structure-design` | Stage 1 before stage 2. Not `requires`: the corporate bonus rules are set in Governance, not in the frameworks (Finance 3); the Governance capability that holds them is not in the graph (question 1) |
 | `bss:capability/role-and-pay-framework-alignment` | precedes | `pt:capability/bonus-structure-design` | Stage 1 before stage 2 |
-| `pt:capability/bonus-structure-design` | requires | `pt:capability/consensus-decision-making` | Preconditions 3 and 5: a structure is the team's, and allocations are sent, only on a consensus decision. The draft itself is written before the consensus (stage 2 before stage 3) |
-| `pt:capability/bonus-structure-design` | precedes | `pt:capability/team-decision-record` | Stage 2 before stage 3; no source shows this capability uses the record |
-| `pt:capability/bonus-structure-design` | triggers | `mgmt:capability/bonus-payout` | Guarantee 7: sending the agreed allocations starts the payout (context-map link "bonus allocations"; trigger of `mgmt:journey/profit-share-bonus-payout`) |
+| `pt:capability/bonus-structure-design` | requires | `pt:capability/consensus-decision-making` | Precondition 3: a structure is the team's only on a consensus decision. Allocations under it need none (Finance 1) |
+| `pt:capability/bonus-structure-design` | precedes | `pt:capability/team-decision-record` | Stage 2 before stage 3; the record holds the structure, not the allocations (Finance 4) |
+| `pt:capability/bonus-structure-design` | triggers | `mgmt:capability/bonus-payout` | Guarantee 7: sending the allocations at stage 4 starts the payout (context-map link "bonus allocations"; trigger of `mgmt:journey/profit-share-bonus-payout`; Finance 4). The graph has `precedes`; `triggers` is listed for the graph |
 
 No typed edge is reported to `pt:capability/responsibility-allocation` (same stage). The context map sends the bonus structure to Responsibilities & TMLUs and the journey names the TMLU steward, but no source shows that either capability waits for, starts or runs alongside the other (question 5). `pt:capability/profit-share-allocation` makes precondition 4 true but is not used by this journey, so no edge is reported here.
 
@@ -116,10 +120,10 @@ No typed edge is reported to `pt:capability/responsibility-allocation` (same sta
 
 ## Open questions
 
-1. **The corporate rules a bonus structure must stay within are not recorded**, nor the subdomain that sets them (Governance per the graph; Role and pay frameworks per the journey's stage 1). No context-map row brings bonus rules into Profit participation allocation. Precondition 2 and guarantee 2 cannot be checked until they are.
-2. **How a member's own interest in the structure and in their allocation is handled.** The conflict-of-interest rule is Governance's and is not in a catalog (journey gap on stage 3).
-3. **Whether allocations need a consensus of their own each time** (journey stage 3, followed in precondition 5) or follow by rule from an agreed structure (the graph's reason for the deterministic secondary mode).
-4. **What the allocations must add up to**, what happens to a remainder of the bonus portion, and what happens when the profit participation is nil or a loss (domain map open question 4).
+1. **The content of the corporate bonus rules is not recorded.** Governance sets them (Finance 3), but no Governance capability or catalog entry holds them and no context-map row brings them into Profit participation allocation. Precondition 2 and guarantee 2 cannot be checked until they are.
+2. **How a stake particular to one member is handled** is the content of Governance's conflict-of-interest rule, not recorded. A shared stake is settled (Finance 2).
+3. Settled (Finance 1): allocations follow by rule from the standing structure.
+4. **What happens to a held bonus portion** (Finance 4 holds it when nothing is allocated) and when the profit participation is a loss (domain map open question 4).
 5. **What a structure may be based on**, whether it names members, and how responsibilities and TMLUs enter it. Until then the "Personal data" column for the structure stays Open.
 6. **Who the structure covers when membership changes within a period**, and whether a former member or a former employee can receive an allocation.
 7. **Timing:** how long an agreed structure stands, the period allocations are made for, and by when they must reach Payroll & benefits.

@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/contract/common-consensus-decision-making
   - mgmt:catalog/capability/common-member-selection
   - pt:catalog/invariant/consensus-not-voting
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7)
 ---
 
 # Conduct and conflict-of-interest application
@@ -67,13 +68,14 @@ Settled by a source:
 - **Investigating a conduct complaint.** Not this capability. Receiving conduct complaints, investigating them and deciding outcomes short of termination sit in Human Resources, mainly Employment & separation, and Human Resources uses the code in investigations (Management domain map, Decisions from review, "Who owns employee relations ...?" and "Who sets the code of conduct ...?").
 - **A member who has stood aside does not turn the decision into a vote.** The decision is still reached by consensus ([consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md), worded for a Product Team; the Technical domain map states consensus for this team).
 - **An AI agent declaring or standing aside for a member.** Never: the mode is human-only (graph; candidate).
+- **An interest declared in a selection, until Governance's rule is recorded.** The member who declares it stands aside and the other members select. If too few remain to reach consensus, the route for a failed hiring decision applies: Business Support's consensus facilitation, then Governance, with the matter returned to the team, which must then agree itself (Technical decisions from the steward survey, Team Management 7; Management domain map, Decisions from review, 5 December 2026).
 
 Not settled; each is an open question:
 
-- What counts as an interest, and when a member must stand aside: the rule's content is not recorded (Open questions 1).
+- What counts as an interest, and, outside a selection, when a member must stand aside: the rule's content is not recorded (Open questions 1).
 - An interest that is identified by someone other than the member who holds it (the journey's stage 1 is named "Declaration or identification of the interest"; nothing says what follows) (Open questions 3).
 - A candidate for membership who has a tie to a member, seen from the candidate's side (the common contract's error row speaks of "a member, or a candidate for membership") (Open questions 4).
-- Whether the decision can still be completed when so many members stand aside that few or none remain (Open questions 5).
+- Outside a selection, whether the decision can still be completed when so many members stand aside that few or none remain (Open questions 5).
 - A decision already taken when an interest comes to light (Open questions 5).
 
 ## Rules it depends on
@@ -109,7 +111,7 @@ That a named member has an interest in a matter, what kind of interest it is, an
 2. **No catalog entry states that every team applies the code and the rule Governance sets.** The decision is in the Management domain map only. Whether a Management policy should state it is for the Management catalog.
 3. **An interest the member has not declared.** Who may raise it, and what follows, is not recorded.
 4. **Candidates.** Whether a candidate's tie to a member is the member's interest to declare, the candidate's, or both; and whether it is asked of candidates at all. In hiring this touches applicant records, which sit in Business Support.
-5. **The decision after standing aside.** Whether consensus of the remaining members is the team's consensus in every case, what happens when too few remain, and what happens to a decision taken before an interest came to light. For a selection: whether the route for a failed hiring consensus (Business Support's consensus facilitation, then escalation; decision of 5 December 2026) is also the route when the selection cannot be completed for this reason. Not recorded.
+5. **The decision after standing aside.** For a selection this is settled until Governance's rule is recorded (Team Management 7): the member stands aside, the others select, and if too few remain the failed-hiring route applies. Still not recorded: whether consensus of the remaining members is the team's consensus in other matters, what happens there when too few remain, and what happens to a decision taken before an interest came to light.
 6. **No context-map row carries a conduct complaint** from the Technical Team's Consensus decisions & escalation to Employment & separation (complaint intake). The graph relation and `tech:journey/conflict-of-interest-declaration`, stage 3, show the hand-over; the link is not on either team's map. Who decides that a conduct concern has become a complaint is not recorded either.
 7. **Where declarations are recorded and for how long.** `tech:journey/conflict-of-interest-declaration`, stage 2, uses Team decision record keeping (`tech:capability/team-decision-record-keeping`), which has no catalog entry; retention follows Business Support's rules, which no context-map row carries to this subdomain.
 8. **Law.** Whether any law bears on declaring interests in a hiring decision (for example on relatives of members as candidates) is not stated here: the RAG holds no source. US federal law first, then the states involved, which are not listed; Canada differs by province.

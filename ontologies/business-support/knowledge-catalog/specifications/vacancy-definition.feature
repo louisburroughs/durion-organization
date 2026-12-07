@@ -31,7 +31,7 @@ Feature: Vacancy definition
     Given the result of the team's own check is that the planned hire fits the team's existing operating budget
     And the Business Support Team has agreed by consensus to open a vacancy
     And the role the team needs to fill is in the published role and pay frameworks
-    And the role description has been approved
+    And the Business Support Team has agreed the role description by consensus
     When the Business Support membership coordinator asks for the vacancy to be opened
     Then the vacancy is opened within corporate hiring procedures for that published role
     And the vacancy carries the published base pay for the role

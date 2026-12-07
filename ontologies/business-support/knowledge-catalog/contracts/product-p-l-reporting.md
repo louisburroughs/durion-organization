@@ -16,6 +16,9 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
 ---
 
 # Product P&L reporting: capability contract
@@ -27,18 +30,18 @@ Promises Pricing, budgeting & expense advisory, and whoever else in Financial Ad
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Team books and actuals | The team's books and actuals as the Management Team keeps them (context-map row "team books & actuals"; Management glossary, "Actuals") | Accounting & financial reporting (Management Team) | Open: payroll costs are recorded in each team's books (Management context map); whether what is handed over shows one person's pay is not recorded (Open question 5). Treated as "no" until then | always |
-| Cost allocation method | The one method for assigning shared and direct costs to products (domain map: "consistent cost allocation") | Product economics & profit participation (Business Support; Cost allocation, same subdomain) | no | always; its content is Open (Open question 2) |
-| Reporting standards | The standards teams report by (context-map row "reporting standards") | Business analytics methods & training (Business Support) | no | Open (Open question 3) |
-| Report definitions | The fixed rules the view is built by (graph, reason for the mode) | Product economics & profit participation; candidate role Product economics analyst | no | always; their content is Open (Open question 4) |
-| The period the view covers | Open (Open question 1) | Open | no | Open |
+| Cost allocation method | The one method for assigning shared and direct costs to products (domain map: "consistent cost allocation"); until it is agreed, an interim method stated in the view (Financial Advisory 2) | Product economics & profit participation (Business Support; Cost allocation, same subdomain) | no | always; its agreed content is Open (Open question 2) |
+| Reporting standards | The standards teams report by (context-map row "reporting standards") | Business analytics methods & training (Business Support) | no | when agreed; until then the interim method applies (Financial Advisory 2; Open question 3) |
+| Report definitions | The fixed rules the view is built by (graph, reason for the mode); until they are agreed, the interim method stated in the view (Financial Advisory 2) | Product economics & profit participation; candidate role Product economics analyst | no | always; their agreed content is Open (Open question 4) |
+| The closed period the view covers | The period, once closed in the Management Team's books (Financial Advisory 1) | Accounting & financial reporting (Management Team), with the team books and actuals | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Product-level P&L view | The product's results for the team, as the books and actuals record them, with costs assigned by the cost allocation method | Product economics & profit participation (held there) | no (subject to Open question 5) |
-| Product results | The same view, as the actual figures advice is grounded in (glossary, "Product results"; context-map row "product results") | Pricing, budgeting & expense advisory (Business Support; same domain) | no |
-| The view for the team | Open: the row "team P&L explained, profit participation" goes out to the team; in the graph that is Product results explanation's hand-over, not this capability's (Open question 6) | Open | Open |
+| Product-level P&L view | The product's results for the team for a closed period, as the books and actuals record them, with costs assigned by the cost allocation method; when the interim method is used, the method is stated and the view is labelled provisional | Product economics & profit participation (held there) | no (subject to Open question 5) |
+| Product results | The same view, as the actual figures advice is grounded in (glossary, "Product results"; context-map row "product results") | Pricing, budgeting & expense advisory (Business Support; same domain); Cost driver analysis (same subdomain), for which it is the standing basis (Financial Advisory 1) | no |
+| The view for the team | Carried in the message "team P&L explained", which Product results explanation sends (Financial Advisory 3) | Team budget & P&L (Product Team) | no |
 | Record of the view | Open (entry, open question 9) | Open | Open |
 
 ## Preconditions

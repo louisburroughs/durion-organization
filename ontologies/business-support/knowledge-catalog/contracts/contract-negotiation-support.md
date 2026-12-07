@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/contract-negotiation-support
 graph_nodes: [bss:capability/contract-negotiation-support]
-sources: [bss:catalog/capability/contract-negotiation-support, bss:catalog/specification/contract-negotiation-support, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/contract-negotiation-support, bss:catalog/specification/contract-negotiation-support, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)"]
 ---
 
 # Contract negotiation support: capability contract
@@ -74,7 +74,7 @@ Only edges to capabilities of `mgmt:journey/product-sale-or-spin-off`.
 | `bss:capability/ip-assignment-preparation` | precedes | `bss:capability/contract-negotiation-support` | Stage 2 before stage 3. Order only |
 | `bss:capability/contract-negotiation-support` | precedes | `mgmt:capability/above-limit-contract-signature` | Stage 3 before stage 4, "Board approval and signature" |
 
-No edge is reported to `bss:capability/contract-drafting` or `bss:capability/contract-ending-and-transfer-support`: the three share stage 3 and no source orders them (entry, open question 3).
+No edge is reported to `bss:capability/contract-ending-and-transfer-support`, which shares stage 3. With `bss:capability/contract-drafting`, Legal 5 settles that the two alternate (guarantee 6); the graph change this needs is in the survey knock-on notes for `bss-legal`.
 
 ## Links
 

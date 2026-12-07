@@ -4,14 +4,14 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/contract-template-maintenance]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/capability/contract-drafting]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/capability/contract-drafting, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)"]
 ---
 
 # Contract template maintenance
 
 Keeps standard contract templates and clauses that teams can start from, with outside counsel's drafting translated at the edge.
 
-The capability is a proposal in the graph (`basis: proposal`), not a responsibility a domain map names.
+The capability is a proposal in the graph (`basis: proposal`). The steward survey decided on 7 December 2026 (Legal 4) that keeping standard contract templates is part of drafting in Contract support, that no template is a precondition of drafting, and that only a template carrying regulatory terms is held until the law change behind it is assessed.
 
 ## Where it sits
 
@@ -48,10 +48,11 @@ Settled by a recorded source:
 - **Standard regulatory clauses come from Regulatory & compliance advisory** (context map, section 1, "regulatory terms": "Contracts carry the legal constraints").
 - **Standard IP ownership clauses pass to Intellectual property support** (context map, section 1, "IP clauses": "Contracts decide who owns what"; graph, "destination of the IP clauses that decide who owns what").
 - **The deal stays with the team.** Product Teams are customers and the interface is a service, never an approval gate (context map, design principles). Nothing recorded obliges a team to start from a template.
+- **No template is a precondition of drafting** (Legal 4). Where no standard template exists for the kind of contract, drafting goes ahead without one.
+- **A template carrying regulatory terms is held while the law change behind it is unassessed** (Legal 4). Other templates may change without waiting. A law change reaches this capability from Compliance's obligations register, which is the single source (Legal 14), with Regulatory & compliance advisory's assessment.
 
 Not settled; each is an open question:
 
-- No standard template exists for the kind of contract a team needs.
 - The outside service cannot deliver, or delivers late.
 - The Contract counsel does not accept a change.
 - A team uses a template with no contract drafting (`pt:journey/self-service-subscription`, stage 1).
@@ -63,7 +64,7 @@ Not settled; each is an open question:
 - [Contract support prepares; signature is under delegated authority or by the Management Team](../policies/contract-signature-by-delegated-authority-or-the-management-team.md) (Business Support Team, draft).
 - "Enable, don't gate" (context map, design principles). Recorded, but no catalog entry states it as a rule.
 
-No rule in a domain map, a "Decisions from review" row or the operating model states that templates are kept or must be used, so no policy was written for it (open question 1).
+The steward survey (Legal 4) records that templates are kept as part of drafting; nothing states that they must be used, so no policy was written for it.
 
 ## Used by
 
@@ -84,8 +85,8 @@ The RAG holds no source on contract law, in the US (the states involved are not 
 
 ## Open questions
 
-1. **Is keeping standard templates a responsibility of Contract support at all?** The domain map names "drafting and negotiating" contracts; the capability rests on a graph proposal and on the context map's mention of "a law firm's templates". If it is not agreed, stage 2 of `bss:journey/contract-request-to-signature` has no capability.
-2. What happens when no template fits the kind of contract: whether contract drafting starts without one (contract drafting entry, open question 8), and whether that leads to a new template.
+1. *Closed by Legal 4:* keeping standard templates is part of drafting in Contract support. Stage 2 of `bss:journey/contract-request-to-signature` stays, and is not a precondition of drafting.
+2. *Partly closed by Legal 4:* where no template fits, drafting starts without one. Whether that leads to a new template stays open.
 3. No context-map row carries a template to a Product Team. The one row with Sales & customer contracts reads "contract drafts for deals"; `pt:journey/self-service-subscription` uses a template at stage 1 with no drafting, in a domain (Pricing & subscriptions is its likely home) with no row to Contract support.
 4. Where the templates are published (the journey's outcome says "published"; no source says where, and the service catalog is not named for it) and who may read them.
 5. Whether a team may use a template without Contract support, and for which kinds of contract.

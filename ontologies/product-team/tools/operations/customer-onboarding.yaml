@@ -43,23 +43,29 @@ operations:
         personal_data: true
         required: always
         note: "No context-map row from customers to this subdomain (contract open question 9)."
+      - fact: "The request for setup on an expansion"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+        note: "For an expansion that needs new configuration, data migration or integration; the Onboarding specialist confirms the scope (steward survey, Customer Experience 2)."
+      - fact: "The acceptance criteria"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+        note: "Agreed with the customer when setup starts and recorded with the plan (steward survey, Customer Experience 1)."
     outputs:
       - fact: "The onboarding plan and setup requirements"
         to: "pt:role/onboarding-specialist"
         personal_data: true
-      - fact: "The training need"
-        to: "pt:role/education-content-author"
-        personal_data: false
       - fact: "A request beyond the agreed terms"
         to: "pt:role/customer-success-partner"
         personal_data: true
-    preconditions: [1]
-    guarantees: [1, 4, 5]
+    preconditions: [1, 5]
+    guarantees: [1, 4, 10]
     errors:
       - "pt.not-ready.agreed-terms-not-received"
       - "pt.not-permitted.onboarding-agrees-no-terms"
       - "pt.undecided.handover-to-onboarding-not-agreed"
-      - "pt.undecided.expansion-setup-need-not-defined"
     permission: "pt:permission/customer-onboarding/record-onboarding-plan"
     callers:
       roles:
@@ -67,7 +73,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 4: whether an expansion calls for setup and who decides, and how the agreed terms arrive."
+    open_note: "Contract open question 4: how the agreed terms arrive. Proposed code pt.not-ready.expansion-setup-not-requested is not yet in errors.md (steward survey, Customer Experience 2)."
 
   - id: "pt:operation/customer-onboarding/request-setup-work"
     purpose: "Ask DevOps for the environment and data migration, and Product engineering for the integrations, that the recorded setup calls for."
@@ -144,10 +150,12 @@ operations:
     kind: command
     when_to_use: >-
       Use it when the product is configured and every part asked of DevOps and Product engineering has been handed back, the migration result approved.
-      The Onboarding specialist puts the setup to the customer and records its answer.
+      The Onboarding specialist puts the setup to the customer and records its sign-off against the criteria agreed when setup started, or the defect list.
+      On acceptance the training need is passed to Customer training delivery.
     when_not_to_use: >-
       Never with no person present, and never before every part has been handed back.
-      It does not define what acceptance requires or what follows when the customer does not accept.
+      It records no acceptance against criteria that were not agreed when setup started.
+      It decides no remedy: a second refusal goes to Customer success & accounts.
     inputs:
       - fact: "The migration result"
         from: "pt:subdomain/devops"
@@ -168,31 +176,38 @@ operations:
       - fact: "The setup put for acceptance, and the customer's answer"
         to: "pt:role/account-executive"
         personal_data: true
-    preconditions: [2, 3]
-    guarantees: [3]
+      - fact: "The defect list"
+        to: "pt:role/onboarding-specialist"
+        personal_data: true
+      - fact: "A second refusal, for a remedy"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+      - fact: "The training need"
+        to: "pt:role/education-content-author"
+        personal_data: false
+    preconditions: [2, 3, 4]
+    guarantees: [3, 5, 7, 8]
     errors:
       - "pt.not-ready.onboarding-plan-not-recorded"
       - "pt.not-ready.setup-not-handed-back"
       - "pt.not-ready.migration-result-not-approved"
-      - "pt.undecided.customer-acceptance-criteria"
-      - "pt.undecided.failed-migration-or-unaccepted-setup"
     permission: "pt:permission/customer-onboarding/record-customer-acceptance"
     callers:
       roles:
         - "pt:role/onboarding-specialist"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 1: what acceptance requires and what follows a customer that does not accept."
+    open: false
+    open_note: "Settled by the steward survey (Customer Experience 1). Proposed codes pt.not-ready.acceptance-criteria-not-agreed, pt.declined.setup-not-accepted and pt.declined.setup-refused-twice are not yet in errors.md."
 
   - id: "pt:operation/customer-onboarding/hand-over-to-customer-success"
     purpose: "Record that onboarding has ended and pass the customer's ongoing relationship to Customer success & accounts."
     kind: command
     when_to_use: >-
-      Use it when the customer has accepted its setup and onboarding is to end.
+      Use it when a new customer has accepted its setup and its users have had their first training.
     when_not_to_use: >-
-      Never with no person present.
-      When onboarding ends is not defined, so it records nothing as ended on an assumption.
+      Never with no person present, and never before acceptance and first training.
+      Not for an expansion: an existing customer never left Customer success & accounts.
     inputs:
       - fact: "The setup put for acceptance, and the customer's answer"
         from: "pt:subdomain/customer-onboarding-education"
@@ -203,10 +218,9 @@ operations:
       - fact: "That onboarding has ended"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: false
-    preconditions: [3]
-    guarantees: [3]
+    preconditions: [6]
+    guarantees: [9]
     errors:
-      - "pt.undecided.customer-onboarding-end-not-defined"
       - "pt.not-found.customer-onboarding-not-found"
     permission: "pt:permission/customer-onboarding/hand-over-to-customer-success"
     callers:
@@ -214,8 +228,8 @@ operations:
         - "pt:role/onboarding-specialist"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 3: when onboarding ends and passes to Customer success & accounts."
+    open: false
+    open_note: "Settled by the steward survey (Customer Experience 1). Proposed code pt.not-ready.setup-not-accepted is not yet in errors.md."
 
   - id: "pt:operation/customer-onboarding/read-onboarding"
     purpose: "Read a customer's onboarding: the plan, what was asked of DevOps and Product engineering, what has been handed back and the customer's answer."

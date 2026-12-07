@@ -18,11 +18,14 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/05-contracts-and-tools.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 9)
 ---
 
 # Agent tool exposure: capability contract
 
-Promises the team, MCP catalog generation and Product engineering that a capability is exposed to the product's AI agent only when it has an approved contract, falls within the approved AI standards (or Standards has granted an exception) and people have decided it, with the permissions its tool requires named; and that leaving a tool off the list is never offered as access control.
+Promises the team, MCP catalog generation and Product engineering that a capability is exposed to the product's AI agent only when it has an approved contract, falls within the approved AI standards (or Standards has granted an exception; or, while no AI agent standard is approved, meets Business Support's security and privacy policies and is recorded as provisional) and the team has decided it by consensus, with the permissions its tool requires named; and that leaving a tool off the list is never offered as access control.
 
 ## Inputs
 
@@ -30,7 +33,9 @@ Promises the team, MCP catalog generation and Product engineering that a capabil
 | --- | --- | --- | --- | --- |
 | The request for a tool | A member or customer need for the product's AI agent to perform a capability | A member of the team, or a customer need as the team receives it (trigger of `pt:journey/agent-tool-exposure-request`) | no | when the capability starts from a request |
 | The approved contract | The capability contract that stands for the capability | Contracts & MCP tool catalog (Contract definition) | no | always |
-| The approved AI standards | The requirements for agent behaviour, autonomy and checks | Standards, Management Team (`mgmt:capability/ai-agent-standards-approval`). Open: none is written, and the row carrying approved standards lands in Product engineering (open questions 1 and 4) | no | always |
+| The approved AI standards | The requirements for agent behaviour, autonomy and checks | Standards, Management Team (`mgmt:capability/ai-agent-standards-approval`). None is written yet; the row carrying approved standards lands in Product engineering (open question 4). The standards cover the production agent only (Product Ontology 9) | no | once one is approved |
+| Business Support's security and privacy policies | The policies a provisional exposure is checked against | Data Management & Security, Business Support Team. Open: which row carries them to this subdomain (open question 4) | no | while no AI agent standard is approved (Product Ontology 9) |
+| The team's consensus decision | That the team has agreed by consensus to expose the capability, or not | Consensus decisions & escalation (Consensus decision-making). Open: no context-map row runs this way | no | always (Product Ontology 1) |
 | The permissions a tool would require | What each operation of the tool requires | Contracts & MCP tool catalog (Permissions catalog maintenance); Product engineer (`pt:role/product-engineer`) | no | always |
 | Standards' decision on an exception | Granted or refused | Standards, Management Team. Open: no row from Standards to this subdomain (open question 4) | no | when an exception was asked |
 | What a wrong action was traced to | That a tool's exposure was the cause of a wrong action by the agent | SRE (Production AI agent oversight; `pt:journey/ai-agent-misbehaviour`, stage 4). Open: no row (open question 6) | no | when the capability starts from a wrong action |
@@ -40,7 +45,7 @@ Promises the team, MCP catalog generation and Product engineering that a capabil
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The candidate list | Capabilities AI lists as candidate tools, each with the result of its check against the AI standards | Contract and tool curator (`pt:role/contract-and-tool-curator`) | no |
-| The exposure decision | For each capability: exposed or not, and the permissions its tool requires | Contracts & MCP tool catalog (MCP catalog generation); Product engineering (enforcement). Open: the cross-domain contract does not list it (open question 5) | no |
+| The exposure decision | For each capability: exposed or not, provisional or not, and the permissions its tool requires | Contracts & MCP tool catalog (MCP catalog generation); Product engineering (enforcement). Open: the cross-domain contract does not list it (open question 5) | no |
 | A declined request | That the request is declined, with its reasons | The member who asked | no |
 | A request for an exception | That an exposure falls outside the approved AI standards and the team asks for an exception | Standards, Management Team. Open: no row from this subdomain (open question 4) | no |
 

@@ -45,10 +45,9 @@ operations:
         to: "bss:subdomain/identity-access-management"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 2, 5, 6]
+    guarantees: [1, 2, 5, 6, 8, 9]
     errors:
       - "bss.not-ready.joiner-signal-not-received"
-      - "bss.undecided.identity-and-account-boundary"
     permission: "bss:permission/identity-lifecycle-management/issue-identity"
     callers:
       roles:
@@ -56,31 +55,26 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Whether an identity is something other than the accounts created in Workplace technology & support is not decided (contract open question 1). Proposed, not decided: an AI agent may create an identity by rule with no person present, because the graph's mode is deterministic (entry open question 9)."
+    open_note: "Decided that an identity is not an account and comes at or before the account stage (Data Management & Security 2); still open: which facts the joiner signal carries. Proposed, not decided: an AI agent may create an identity by rule with no person present, because the graph's mode is deterministic (entry open question 9)."
 
   - id: "bss:operation/identity-lifecycle-management/withdraw-identity"
     purpose: "Retire the identity of a person who has left Durion, so that no access is granted to it again."
     kind: command
     when_to_use: >-
       Use it at the journey's stage "Retirement of the identity and handover of shared
-      secrets", when a person who held an identity has left. It follows the rule and waits
-      for no approval.
+      secrets", when a person who held an identity has left and access revocation has removed
+      their access. It follows the rule and waits for no approval.
     when_not_to_use: >-
       It removes no access, which is access revocation, and closes no account, which sits in
       Workplace technology & support. Never use it for a person who changes team or
       responsibilities and stays. It disposes of nothing: what is kept of a retired identity
       is not decided.
     inputs:
-      - fact: "That the person has left"
-        from: "open"
-        personal_data: true
-        required: always
-        note: "An input fact, not a request to be approved. No context-map row carries a leaver signal to Identity & access management (contract open question 2)."
-      - fact: "The access the identity still holds"
+      - fact: "That the person has left, and that their access is revoked"
         from: "bss:subdomain/identity-access-management"
         personal_data: true
-        required: open
-        note: "Whether retirement waits for access revocation is not decided (contract open question 3)."
+        required: always
+        note: "An input fact, not a request to be approved. Retirement requires access revocation, which Joiner and leaver setup triggers for a leaver (Data Management & Security 8); no context-map row yet carries that leaver signal (contract open question 2)."
     outputs:
       - fact: "The identity retired"
         to: "bss:subdomain/identity-access-management"
@@ -89,10 +83,10 @@ operations:
         to: "bss:subdomain/identity-access-management"
         personal_data: true
     preconditions: [2, 3]
-    guarantees: [3, 4, 5, 6]
+    guarantees: [3, 4, 5, 6, 10]
     errors:
       - "bss.undecided.leaver-signal-not-defined"
-      - "bss.undecided.identity-retirement-before-access-removed"
+      - "bss.not-ready.identity-still-holds-access"
       - "bss.not-found.no-identity-held-for-person"
       - "bss.undecided.retired-identity-record"
     permission: "bss:permission/identity-lifecycle-management/withdraw-identity"
@@ -102,7 +96,49 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What starts retirement, whether it waits for access revocation, what is kept of a retired identity and who is told are open (contract open questions 2, 3, 4 and 6). Proposed, not decided: an AI agent may retire an identity by rule with no person present (entry open question 9)."
+    open_note: "Decided that retirement waits for access revocation (Data Management & Security 8). Still open: the row that carries the leaver signal, what is kept of a retired identity and who is told (contract open questions 2, 4 and 6). Proposed, not decided: an AI agent may retire an identity by rule with no person present (entry open question 9)."
+
+  - id: "bss:operation/identity-lifecycle-management/record-agent-identity-suspension"
+    purpose: "Suspend an AI agent's identity once triage confirms a security incident involving it, and lift the suspension once the owning team restores the agent with the Security incident responder's agreement."
+    kind: command
+    when_to_use: >-
+      Use it when triage in Security operations & incident response has confirmed an incident
+      involving an AI agent that its owning team's halt control has already stopped. Use it
+      again to lift the suspension once the owning team restores the agent and the Security
+      incident responder has agreed. Corporate agents are treated as Product Team agents.
+    when_not_to_use: >-
+      It is not the first stop: the owning team's halt control stops the agent first. Never
+      suspend before triage confirms an incident, and never lift a suspension without the
+      Security incident responder's agreement.
+    inputs:
+      - fact: "That triage confirms a security incident involving an AI agent"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        required: always
+      - fact: "The Security incident responder's agreement to restore"
+        from: "bss:role/security-incident-responder"
+        personal_data: false
+        required: conditional
+        note: "When the suspension is lifted."
+    outputs:
+      - fact: "The agent's identity suspended"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: false
+    preconditions: [3, 4, 5]
+    guarantees: [11, 12]
+    errors:
+      - "bss.not-ready.incident-not-confirmed"
+      - "bss.not-ready.restoration-not-agreed"
+      - "bss.not-found.no-identity-held-for-person"
+    permission: "bss:permission/identity-lifecycle-management/record-agent-identity-suspension"
+    callers:
+      roles:
+        - "bss:role/access-administrator"
+        - "bss:role/security-incident-responder"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    note: "Added from Data Management & Security 3 (7 December 2026); needs agreement from tech-ai-agent-engineering and pt-product-development. Confirmation needs for agents are declared in permissions.yaml."
 
   - id: "bss:operation/identity-lifecycle-management/check-identity"
     purpose: "Tell whether a person has an identity to which access can be granted, or whether it is retired."
@@ -141,8 +177,8 @@ operations:
     open_note: "Who may check a person's identity beyond the accountable and the contributing role is not decided; nor is who is told (contract open question 6)."
 
 open_questions:
-  - "No event is defined: the context-map row for the joiner signal and the accounts created has no cross-domain contract, and it is for the Management side to write (contract open question 5); no row carries a leaver signal (contract open question 2)."
+  - "No event is defined: the context-map row for the joiner signal and the accounts created has no cross-domain contract, and it is for the Management side to write (contract open question 5); no row yet carries the leaver signal that Data Management & Security 8 has Joiner and leaver setup send (contract open question 2)."
   - "No operation maintains an identity when a person's responsibilities change: what 'maintains' covers is not recorded (entry open question 5)."
   - "No operation disposes of the record of a retired identity: what is kept and for how long is not decided (contract open question 4)."
   - "The capability is rule-driven, but the template names only roles and AI agents as callers: whether creation and retirement run by rule with nobody calling them is not expressible here."
-  - "The identities of services and AI agents need operations of their own when bss:journey/agent-and-service-identity-lifecycle is written."
+  - "Persons, AI agents and services share one specification (Data Management & Security 2), so issue-identity and withdraw-identity serve all three; only the suspension of an agent's identity has its own operation."

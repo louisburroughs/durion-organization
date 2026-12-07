@@ -17,6 +17,10 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/context-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
 ---
 
 # Innovation sharing: capability contract

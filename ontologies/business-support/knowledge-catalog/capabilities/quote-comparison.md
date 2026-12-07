@@ -49,11 +49,11 @@ Candidate, from the graph: mode **AI-autonomous**, secondary mode **deterministi
 
 ## Starts when
 
-A team that holds quotes from vendors asks for help comparing them. In `bss:journey/purchase-advice` that is stage 6, "Comparison of vendor quotes", after the definition of the purchase requirements (stage 2), the review of sourcing options (stage 4) and the guidance on budget and outside-buying limits (stage 5). The journey's trigger is "A Product Team asks Business Support for help buying a good or outside service for its product".
+A team that holds quotes from vendors, and has settled its purchase requirements, asks for help comparing them. In `bss:journey/purchase-advice` that is "Comparison of vendor quotes", after the definition of the purchase requirements (stage 2) and the review of sourcing options (stage 4); the guidance on budget and outside-buying limits comes after the comparison, as its own stage (decisions-steward-survey.md, Procurement Advisory 2; the graph still lists it first). The journey's trigger is "A Product Team asks Business Support for help buying a good or outside service for its product".
 
 ## Ends when
 
-The team holds a comparison of the quotes it provided, on a like-for-like basis, and makes its own choice with it (stage 7, "Team decision and placing of the order"). The capability ends with a comparison handed to the team: never with a vendor chosen, a quote accepted or refused, a price negotiated, an order placed or anything paid.
+The team holds a comparison of the quotes it provided, on a like-for-like basis, and makes its own choice with it (stage 7, "Team decision and placing of the order"). If the comparison is later found wrong, a corrected comparison and a notice reach the team, even after it has ordered (Procurement Advisory 3). The capability ends with a comparison handed to the team: never with a vendor chosen, a quote accepted or refused, a price negotiated, an order placed or anything paid.
 
 ## Exceptions
 
@@ -108,11 +108,11 @@ Nothing in the Business Support or Management RAG covers the handling of vendors
 
 ## Open questions
 
-1. **What "like-for-like" rests on.** The graph has a "quote-comparison template" kept by the Procurement guidance curator, and a secondary deterministic mode ("extraction and arithmetic"). No template is written and no source lists the elements compared, so the basis of the comparison cannot be stated today. Whether the team's purchase requirements (stage 2) are that basis is not recorded.
-2. **A quote that cannot be compared.** What is done when a quote cannot be put on the same basis as the others, or leaves out what the others state (shown as it is, queried with the vendor by the team, or left out), is not recorded.
+1. **Which elements are compared.** The basis is settled: the team's purchase requirements and a short fixed set of elements, with no template precondition (decisions-steward-survey.md, Procurement Advisory 1). Which elements make up the fixed set is not listed, and the quote-comparison template the Procurement guidance curator keeps is not written.
+2. **A quote that cannot be compared.** Settled: shown as it is, gaps flagged, the team advised to query the vendor (Procurement Advisory 1).
 3. **The team's request and quotes travel against a one-way row** ("sourcing and vendor advice"; that cross-domain contract, open question 1).
-4. **Budget and limits in the comparison.** Stage 5 gives guidance on budget and outside-buying limits before the quotes are compared. Whether the comparison shows each quote against them is not recorded; the limits have no values. Needs agreement from `bss-financial-advisory` for the budget.
-5. **The sampling afterwards.** What the Sourcing advisor samples, how often, and what follows when a comparison already handed over is found wrong, is not recorded.
+4. **Budget and limits in the comparison.** Settled: the comparison does not show them; Budget and limit guidance is its own stage after the comparison (Procurement Advisory 2). In the graph the journey's stages 5 and 6 are still in the old order; the change is listed for the graph.
+5. **The sampling afterwards.** What the Sourcing advisor samples, and how often, is not recorded. What follows when a comparison already handed over is found wrong is settled: it is corrected and the team notified, even after ordering (Procurement Advisory 3).
 6. **Which teams may ask.** The domain map scopes the help to Product Teams; other journeys use the capability for Business Support's own buying. Needs agreement from `mgmt-shared-operations` and `tech-architecture-standards`.
 7. **What a quote may hold and who may see it.** A quote is a vendor's document given to the team. Whether it may hold personal data (a vendor's contact, or a vendor who is one person), whether it may be confidential to the team, and where and for how long quotes and comparisons are kept, are not recorded. Needs agreement from `bss-data-management-security`.
 8. **What passes to Vendor management advice.** The Vendor selection guidance contract takes "Compared quotes" as an input "when quotes were compared"; what passes and when over the row "vendors chosen" is open (`bss.undecided.vendors-under-consideration-handover`).
