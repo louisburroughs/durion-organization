@@ -85,6 +85,7 @@ operations:
     when_not_to_use: >-
       Never use it before authorization or before a receiver is known.
       It assigns no intellectual property, forms no team and moves no member: those sit in Product portfolio management.
+      Do not use it while an assignment of IP from outside Durion that the venture needs is not executed.
       It hands over nothing of the proposing team's existing product or mandate.
     inputs:
       - fact: "The gathered venture material"
@@ -97,6 +98,11 @@ operations:
         personal_data: true
         required: always
         note: "The identity of the first members; held in Product portfolio management. No context-map row carries it (contract open question 3)."
+      - fact: "That the assignment of IP from outside Durion is executed"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "When the venture needs IP from outside Durion; the hand-over waits for it (Strategy & Governance 13). The proposed code for a missing assignment is not yet in errors.md."
     outputs:
       - fact: "The proposal, the drafted ontology and what the proposing team learned"
         to: "open"
@@ -104,8 +110,8 @@ operations:
       - fact: "That the venture has been handed over"
         to: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "pt.not-ready.venture-not-authorized"
       - "pt.not-ready.venture-receiver-not-known"

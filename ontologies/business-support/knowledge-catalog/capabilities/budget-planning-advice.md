@@ -16,6 +16,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
 ---
 
 # Budget planning advice
@@ -49,7 +51,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, provider **in-hou
 
 ## Starts when
 
-A team asks for advice on a draft or a change to its operating budget. In `pt:journey/member-hiring` (stage 2) that is when the team, having agreed by consensus that it needs a new member, checks the hire against its budget.
+A team asks for advice on a draft or a change to its operating budget. It was decided on 7 December 2026 (Product Team, Finance 5) that the budget is drafted in Team budget & P&L, then Business Support advises on the draft, then the team agrees it by consensus: the advice comes on the draft and before the consensus. A person reviews the advice before it reaches the team (Product Team, Finance other 16; Financial Advisory 4). In `pt:journey/member-hiring` (stage 2) that is when the team, having agreed by consensus that it needs a new member, checks the hire against its budget.
 
 ## Ends when
 

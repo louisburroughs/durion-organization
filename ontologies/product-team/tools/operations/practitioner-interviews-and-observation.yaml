@@ -93,7 +93,6 @@ operations:
       - "pt.not-ready.research-safeguards-not-applied"
       - "pt.undecided.practitioner-consent-recording"
       - "pt.undecided.practitioner-participation-shortfall-or-withdrawal"
-      - "pt.undecided.technical-research-safeguards-binding"
     permission: "pt:permission/practitioner-interviews-and-observation/record-session"
     callers:
       roles:

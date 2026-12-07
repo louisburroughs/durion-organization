@@ -8,13 +8,14 @@
 #          components, "sourced or built components"),
 #          ontologies/technical/domain-models/journey-map.md (Deciding to build or buy a technical component),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate roles and mode),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7, 8 and 13)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7, 8 and 13),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15;
+#          Procurement Advisory 4)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # Not covered, because undecided: whether the outcome is a decision or a recommendation that needs agreement
-# elsewhere when money is spent; who buys a component sourced for shared use; what the options are weighed
-# against; whether building the billing service is still weighed; what a Product Team or Business Support
-# asks of this capability for a team's own purchase. See Open questions in capabilities/build-or-buy-evaluation.md.
+# elsewhere when money is spent; what the options are weighed against.
+# See Open questions in capabilities/build-or-buy-evaluation.md.
 Feature: Build-or-buy evaluation
 
   Scenario: The Sourcing analyst decides whether a technical component is sourced or built
@@ -61,3 +62,21 @@ Feature: Build-or-buy evaluation
     When a Product Team chooses a different component for its own product
     Then the Product Team's choice stands
     And the build-or-buy outcome is unchanged
+
+  Scenario: A component for shared use is bought in Procurement
+    Given a build-or-buy outcome says a component used across teams is to be sourced
+    When the component is to be bought
+    Then it is bought, and its contract held, in the Management Team's Procurement
+    And nothing is bought in Component sourcing
+
+  Scenario: A team reaches build-or-buy evaluation by service request
+    Given a Product Team or Business Support needs a technical component weighed
+    When it sends a service request for an evaluation
+    Then the evaluation is made in Component sourcing
+    And the outcome obliges the team to nothing
+
+  Scenario: Building the billing service is not weighed
+    Given the component need is the standard billing service
+    When the options are compared
+    Then only bought products are compared
+    And no option to build the billing service is weighed

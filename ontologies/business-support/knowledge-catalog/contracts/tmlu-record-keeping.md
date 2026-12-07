@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
 ---
 
 # TMLU record keeping: capability contract
@@ -63,7 +64,7 @@ Promises the Business Support Team and each of its members that a negotiated TML
 3. A TMLU record a legal hold covers is not disposed of while the hold applies ("A legal hold suspends the disposal of TMLU records"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
 4. A TMLU record is not disposed of before the retention schedule allows it; where the schedule sets no period, the record is kept ("A TMLU record is not disposed of before the retention schedule allows it"; same policy).
 5. The team carries the retention schedule and any legal hold out on its TMLU records and sets neither (same policy, point 2: "The holder carries the rule out"). No scenario.
-6. A legal hold is recorded as applied to, or lifted from, the team's TMLU records only once the Business Support TMLU record keeper has approved it ("A legal hold suspends the disposal of TMLU records", Given; graph mode reason, a candidate). What the approval covers is Open (open question 10).
+6. A legal hold Records management & retention places or lifts is recorded as applied to, or lifted from, the team's TMLU records with no approval of the team or of a role in it; the team cannot withhold it ("A legal hold needs no approval in the team"; steward survey, Coaching & Advice 12).
 7. No individual TMLU, and nothing of its content, is recorded in this repository (graph description). No scenario.
 8. Work-to-commitment matching receives only facts about members' commitments (capacity, availability), never the content of a TMLU ("Matching receives commitment facts only"; steward survey, Team Management 8).
 9. Evidence of delivered work is received by the Business Support TMLU record keeper and kept with the team's own TMLU records, for the member's TMLU review (steward survey, Team Management 8; no scenario).
@@ -82,7 +83,6 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The content of a member's TMLU is asked for by another member of the team, and no rule says who in the team may see it | `bss.undecided.own-tmlu-record-access-within-the-team` | Open | Stop and raise the open question (open question 3) |
 | A record is to be closed and the member has not left, and is not leaving, the team | `bss.not-ready.own-member-departure-not-known` | The record stays current | For a resignation, have it received in Membership & hiring; otherwise wait until the team is told |
 | A record is to be closed for a member who transfers, or it must be known what closing does | `bss.undecided.own-tmlu-record-closing` | Open; the record is kept in the team and nothing of it passes on | Stop and raise the open question (open question 6) |
-| A legal hold is to be recorded as applied or lifted and the Business Support TMLU record keeper has not approved it | `bss.not-ready.own-tmlu-legal-hold-not-approved` | Nothing is recorded as applied or lifted; no record the hold names is disposed of meanwhile (*Proposed*, from guarantee 3) | Put it to the Business Support TMLU record keeper |
 | Disposal is asked for and a legal hold covers the record | `bss.declined.records-under-legal-hold` (exists) | The record is kept | Wait for Records management & retention to lift the hold |
 | Disposal is asked for and the retention period has not passed | `bss.not-ready.retention-period-not-passed` (exists) | The record is kept | Wait |
 | Disposal is asked for and the retention schedule sets no period for TMLU records | `bss.undecided.own-tmlu-record-retention-period` | The record is kept | Stop and raise the open question with Records management & retention (open question 2) |
@@ -96,7 +96,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: guarantees 3 to 5 and precondition 3.
 - The TMLU procedures sit in Governance (Management domain map, Decisions from review, "Who owns the TMLU procedures?"); not in a catalog. Would show as what a record holds and how agreement is shown; Open until they are.
 
-Guarantee 6 rests on the graph's mode reason, which is a candidate. Guarantees 8 and 9 and precondition 1's consensus rest on the steward survey, Team Management 5 and 8 (7 December 2026). `bss.undecided.own-tmlu-agreement-before-recording` and `bss.undecided.own-tmlu-commitments-for-matching` are no longer used here.
+Guarantee 6 rests on the steward survey, Coaching & Advice 12 (7 December 2026); the graph's mode reason, which still asks for a role holder's approval of a hold, states the old position. Guarantees 8 and 9 and precondition 1's consensus rest on the steward survey, Team Management 5 and 8 (7 December 2026). `bss.undecided.own-tmlu-agreement-before-recording`, `bss.undecided.own-tmlu-commitments-for-matching` and `bss.not-ready.own-tmlu-legal-hold-not-approved` are no longer used here.
 
 ## Related capabilities
 
@@ -128,6 +128,6 @@ The edge `bss:capability/work-to-commitment-matching` requires `bss:capability/t
 7. When and how custody of an original passes to Governance in a termination case, and what stays with the team.
 8. Settled; no longer open: Project management reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8, 7 December 2026). Which facts beyond capacity and availability count is not listed.
 9. How the team confirms a hold or a disposal to Records management & retention, and how it learns a hold is lifted.
-10. What the record keeper's approval of a legal hold covers, and whether it can be withheld.
+10. Settled; no longer open: a legal hold needs no approval in the team and cannot be withheld (steward survey, Coaching & Advice 12, 7 December 2026).
 11. Guarantees 5, 7 and 9 and precondition 2 have no scenario.
 12. Employment-record law for a TMLU: none is stated (US federal and the states involved, not listed; Canada by province). The RAG holds no source on TMLUs as records.

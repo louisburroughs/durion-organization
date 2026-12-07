@@ -13,6 +13,10 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md (Exiting or replacing a team vendor; Adapting the product to an AI model change)
   - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - tech:catalog/policy/model-providers-watched-in-automation-agent-tooling
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 19)
 ---
 
 # Model provider watch
@@ -60,10 +64,11 @@ Settled by a recorded decision, a domain map or a context-map row:
 - **The notice is not a gate.** Interfaces to Product Teams are services or published constraints with help to meet them, never routine approval gates (context-map design rules). Whether to replace or exit a provider is the team's (`pt:journey/team-vendor-exit`, stage 2).
 - **A change every team must make by a fixed date is not run or tracked here.** The Management Team tracks it in Shared services management; the Technical Team supplies the method and tooling (Technical domain map, Decisions from review).
 - **A vendor that is not an AI model provider is not watched here.** The capability's description covers AI model providers only; other vendor failures reach `pt:journey/team-vendor-exit` by the team's own monitoring and purchasing.
+- **Which teams depend on a model is read from the products' shipped-component records.** Each Product Team records the AI models it depends on with the components it ships; the watch reads those records, and the one register does not keep model dependencies (Technical decisions-steward-survey, Architecture & Standards 9; Product Team decisions-steward-survey, Finance other 18).
+- **The notice goes to Product engineering**, which passes it to Purchasing & outside services and SRE inside the team (Finance other 18).
 
 Not settled; each is an open question:
 
-- Which teams depend on a model (Open questions 1).
 - A missed or false alert found at the review afterwards (Open questions 5).
 - The provider's announcements cannot be read (Open questions 7).
 
@@ -93,12 +98,12 @@ None is needed. A notice names a provider's model and what changes; the teams to
 
 ## Open questions
 
-1. **Which teams depend on which model.** "No capability keeps a record of which products depend on which model; the recommendation register shows adopters of the integration but not models used outside it" (gap, `tech:journey/model-integration-provision`, stage 6; the same gap in `tech:journey/model-change-notice`, stage 2). Until it is decided where that record sits, "the teams that depend on the model" can only mean the teams known from the register of adopted integrations.
-2. **Where the notice arrives for a vendor exit.** The context-map row ends in Product engineering. `pt:journey/team-vendor-exit`, stage 1, names the Site reliability engineer and the Team purchasing coordinator, and the vendor exit plan sits in Purchasing & outside services; no row carries the notice there (the Product Team's contract for Team vendor exit planning records the same gap). Needs agreement from `pt-finance` and `pt-product-development`.
+1. **Which teams depend on which model.** Decided: each Product Team records the AI models it depends on with the components it ships, and model provider watch reads those shipped-component records; model dependencies are not kept in the register (Architecture & Standards 9; Finance other 18). Still open: the context-map row that carries the records to the watch.
+2. **Where the notice arrives for a vendor exit.** Decided: the notice goes to Product engineering, which passes it to Purchasing & outside services and SRE inside the team (Finance other 18). Which Product engineering capability passes it on is the Product Team's.
 3. **The limits.** The mode reason says "routine within set limits"; no limit is recorded (which providers and models, what counts as a change worth a notice, when a person is asked first).
 4. **What a notice holds, and how soon.** The role is described as telling teams "in time to act"; no period is recorded. Whether migration guidance is part of the notice or a later step (journey stage 4 names the Portability method steward) is not recorded. Needs agreement from `tech-experimentation-innovation`.
 5. **The review afterwards.** What the Model provider watcher's review covers, and what follows a missed or a false alert (a correction to the teams told, for example), is not recorded.
 6. **Other receivers.** The graphs use the capability in journeys of the Management Team (`mgmt:journey/mandatory-cross-team-change`, stage 1; `mgmt:journey/ai-agent-risk-reporting`, stage 2) and of the Technical Team's Experimentation & Innovation domain (scouting; migration method development). No context-map row carries the notice to Shared services management, Enterprise risk, Technology research & experiments or Technology portability & migration methods.
-7. **Provider side.** Who holds an AI model provider's account and contract is not decided (gap, `tech:journey/model-integration-provision`, stage 3), and so neither is through whom the provider's announcements are received, nor what happens when they cannot be read.
+7. **Provider side.** Decided: the Management Team's Procurement holds a shared contract with an AI model provider and each team has its own account under it (AI & Agent Engineering 7; Coaching & Advice 19). Still open: through whom the provider's announcements are received, and what happens when they cannot be read.
 8. **Whether the watch reports to Enterprise risk itself.** Raised from the other side as open question 10 of `tech:catalog/capability/technical-risk-reporting`. The decision gives the watch one duty (telling the teams); nothing more is recorded. Needs agreement from `tech-architecture-standards` and `mgmt-risk-compliance`.
 9. **Is a change of model provider a team purchase or vendor change?** "Not stated" (gap, `pt:journey/ai-model-change`, stage 3). It decides whether a model ending always opens `pt:journey/team-vendor-exit`. The Product Team's question; parked there.

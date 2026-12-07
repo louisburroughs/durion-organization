@@ -20,6 +20,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
 ---
 
 # Build-or-buy evaluation: capability contract
@@ -30,7 +32,7 @@ Promises whoever acts on it (Shared vendor selection, Reusable frameworks & comp
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The component need | Which technical component is needed and what it must do | Component sourcing (build or buy). Open: how a need from a Product Team or Business Support arrives (entry, open question 4) | no | always |
+| The component need | Which technical component is needed and what it must do | Component sourcing (build or buy); from a Product Team or Business Support, by service request (Procurement Advisory 4) | no | always |
 | Estimate of the build and upkeep effort | What building and keeping up the component would take | Component maintainer (`tech:role/component-maintainer`; graph, contributing role) | no | always |
 | Fit with the reference architectures | How each option fits the reference architectures | Reference architect (`tech:role/reference-architect`; graph, contributing role) | no | always |
 | Assessments of vendors, open-source components and licences | The technical fit of each option to source | Vendor and licence assessment, same subdomain (`tech:journey/build-or-buy-decision`, stage 2) | no | when an option to source exists |
@@ -65,22 +67,22 @@ Promises whoever acts on it (Shared vendor selection, Reusable frameworks & comp
 6. Recorded licence advice on an option to source is taken into the decision ("Licence advice is an input to the decision"; steward survey, Architecture & Standards 7).
 7. When an outcome is withdrawn, pending intake of the component stops and a review of components already in the maintained set starts; nothing is removed automatically ("A withdrawn outcome stops pending intake and starts a review without removal"; steward survey, Architecture & Standards 8).
 8. A changed recommendation after a watch finding stands only once the Sourcing analyst approves it here ("A watch finding triggers a review and a changed recommendation is approved here"; steward survey, Architecture & Standards 13).
+9. An outcome of "source" for a component used across teams is bought, and its contract held, in the Management Team's Procurement; a Product Team buys and holds its own model provider account within its limits ("A component for shared use is bought in Procurement"; Business Support steward-survey decisions, Procurement Advisory 4).
+10. A Product Team or Business Support reaches this capability by service request, and the outcome obliges it to nothing (guarantee 4; "A team reaches build-or-buy evaluation by service request"; Procurement Advisory 4).
+11. Building the billing service is not weighed: it is a bought product ("Building the billing service is not weighed"; Business Support steward-survey decisions, Coaching & Advice 15).
 
 ## Error behaviour
 
-All codes but `tech.undecided.billing-third-party-not-decided` are new and are proposed in this run's notes. No scenario covers the `undecided` and `withdrawn` rows.
+The codes are proposed in this run's notes. No scenario covers the `undecided` and `withdrawn` rows. Guarantees 9 to 11 replace three undecided rows (Procurement Advisory 4; Coaching & Advice 15); no code is defined for a request to weigh building the billing service.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | An evaluation is asked for and no component need is stated | `tech.not-ready.component-need-not-stated` | Nothing is compared or decided | States the need |
 | An outcome is to be recorded, read as standing or acted on, and the Sourcing analyst has not decided | `tech.not-ready.build-or-buy-not-decided` | No outcome stands (guarantee 1) | Puts the comparison to the Sourcing analyst |
 | An outcome is asked about and none is recorded for the component | `tech.not-found.no-build-or-buy-outcome` | Nothing is returned as an outcome; a comparison is not returned in its place | Asks for an evaluation |
-| The capability is asked to buy, to draft, sign or hold a contract, to select a vendor, or to build the component | `tech.declined.evaluation-buys-and-builds-nothing` | None of it is done here (guarantee 3) | Shared vendor selection for a vendor every product depends on; Procurement, or the team within its limits, for buying; Reusable frameworks & components for a built component |
+| The capability is asked to buy, to draft, sign or hold a contract, to select a vendor, or to build the component | `tech.declined.evaluation-buys-and-builds-nothing` | None of it is done here (guarantees 3 and 9) | Shared vendor selection for a vendor every product depends on; Procurement for a component used across teams, or the team within its limits for its own buying; Reusable frameworks & components for a built component |
 | An outcome is to be acted on and it is needed whether it is a decision or needs agreement elsewhere when money is spent | `tech.undecided.build-or-buy-outcome-standing` | The outcome stays as recorded; nothing is bought on it by assumption | Stops and raises the open question (entry, open question 1) |
-| An outcome says "source" for a component for shared use and it is needed who buys it | `tech.undecided.shared-component-buyer-not-defined` | Nothing is bought on an assumption | Stops and raises the open question (entry, open question 2) |
 | A comparison needs criteria, weights or thresholds and none is recorded | `tech.undecided.build-or-buy-criteria-not-defined` | No option is ranked by an invented criterion | Stops and raises the open question (entry, open question 6) |
-| The component is the billing service and it is needed whether building it is still an option | `tech.undecided.billing-third-party-not-decided` | No option is ruled in or out by assumption | Stops and raises the open question (entry, open question 3) |
-| A Product Team or Business Support asks for an evaluation of a team's own purchase | `tech.undecided.evaluation-for-a-team-own-purchase` | Nothing is promised on this contract; the team's own choice stands (guarantee 4) | Stops and raises the open question (entry, open question 4); Business Support's sourcing advice serves the team meanwhile |
 | An outcome is withdrawn, for example when the need falls away or a recommended component is reviewed | `tech.withdrawn.build-or-buy-outcome-withdrawn` | The outcome no longer stands; Reusable frameworks & components is told, pending intake stops and a review of components already in starts, without automatic removal (guarantee 7) | Asks for a new evaluation if the need remains |
 
 ## Rules enforced
@@ -114,9 +116,9 @@ No edge to Shared vendor selection or Billing service sourcing (same stage) is r
 ## Open questions
 
 1. Whether the outcome is a decision or a recommendation that needs agreement elsewhere when money is spent (entry, open question 1): guarantee 1 and the first scenario rest on the graph description.
-2. Who buys a component sourced for shared use (entry, open question 2).
-3. Whether building the billing service is still weighed (entry, open question 3).
-4. What a Product Team or Business Support asks of this capability, and on which link (entry, open question 4): four of their journeys use it and nothing is promised to them here.
+2. Settled: Procurement buys a component used across teams (Procurement Advisory 4; guarantee 9).
+3. Settled: building the billing service is not weighed (Coaching & Advice 15; guarantee 11).
+4. Settled in part: a Product Team or Business Support reaches this capability by service request (Procurement Advisory 4; guarantee 10). No context-map row yet carries the request.
 5. The graph relates the capability to Business Support's Sourcing & purchasing; no context-map row runs there (entry, open question 5).
 6. What the options are weighed against (entry, open question 6).
 7. The order of the four Technical Team capabilities in stage 1 (entry, open question 7).

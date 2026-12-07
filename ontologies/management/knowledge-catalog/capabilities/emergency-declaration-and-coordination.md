@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
 ---
 
 # Emergency declaration and coordination
@@ -70,6 +71,7 @@ Settled by a recorded decision:
 - A binding decision is taken by the CEO or the CTO, by the emergency's domain, or by the other if one is unavailable; it binds for the emergency's duration only and is reviewed afterwards (steward survey Risk & Compliance 1; domain map, Decisions from review, 7 December 2026).
 - A binding decision cannot require the Technical Team to run anything in production (domain map, decision on keeping a product running when its team cannot; steward survey, Risk & Compliance, already decided).
 - A referral does not wait for the referring team's consensus: any member holding the incident role may refer. Security operations & incident response may also refer a security case. Nobody waits for the Privacy officer's notification assessment. The first referral opens the case and a later referral of the same situation joins it. The Technical Team refers only incidents in its own tooling (steward survey Risk & Compliance 2).
+- An out-of-hours security alert or report that no role on Business Support's on-call rotation answers comes to the Management Team's emergency route as a referral, over the row "Emergency referrals to the Management Team"; how long Business Support waits before it escalates is decided there (steward survey, Business Support, Data Management & Security 5).
 - A possibly insured loss is taken in by Insurance programme management from any incident or team, not only from a declared emergency (steward survey Risk & Compliance 3).
 
 Following from the capability's candidate mode (not a decision):

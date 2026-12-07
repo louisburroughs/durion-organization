@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
 ---
 
 # Authorized venture handover: capability contract
@@ -33,6 +34,7 @@ Promises whoever takes up an authorized venture that they receive the proposal, 
 | The venture proposal | The submitted proposal with its parts | New product & ontology proposals (`pt:capability/new-venture-proposal`) | no | always |
 | The drafted ontology | The proposed ontology as modelled | Domain modeling & context mapping (graph: "home of the modeled proposed ontology that is handed over") | no | always |
 | What the proposing team learned | Findings from preparing the proposal, by kind | The proposing team; Venture proposer (candidate role) | Open (open question 4); *Proposed:* no, it names no person | always |
+| That the assignment of IP from outside Durion is executed | That intellectual property the venture needs from outside Durion has been assigned to Durion: approved in Product portfolio management and signed by a listed signatory (Strategy & Governance 13) | Product portfolio management (Management Team; `mgmt:capability/ip-ownership-and-assignment-approval`). No context-map row carries it (open question 3) | no | when the venture needs IP from outside Durion |
 | What passes with the venture | What the proposing team and the Portfolio steward agree passes (`pt:journey/authorized-venture-handover`, stage 2) | Venture proposer and Portfolio steward (candidate roles) | Open (members joining is undecided; open question 1) | Open |
 
 ## Outputs
@@ -47,6 +49,7 @@ Promises whoever takes up an authorized venture that they receive the proposal, 
 1. The Management Team has authorized the venture (scenario "An authorized venture is handed over to those who take it up", first Given; made true by `mgmt:capability/new-venture-authorization`).
 2. A venture proposal was submitted and is held with its parts (`pt:catalog/contract/new-venture-proposal`, guarantees 1 and 4).
 3. Whoever takes up the venture is known: for a new Product Team, Product portfolio management has formed its first members (same scenario, second Given; made true by `mgmt:capability/venture-establishment`). For any other receiver: Open (open question 2).
+4. Where the venture needs intellectual property from outside Durion, its assignment to Durion has been executed (scenario "The hand-over waits for the assignment of IP from outside Durion"; Strategy & Governance 13).
 
 ## Guarantees
 
@@ -55,6 +58,7 @@ Promises whoever takes up an authorized venture that they receive the proposal, 
 3. The hand-over assigns no intellectual property; approving an IP assignment stays in Product portfolio management ("The hand-over assigns no intellectual property").
 4. The proposing team's existing product and its mandate are not handed over ("The proposing team keeps its own product"; journey outcome: "the proposing team's product is unaffected").
 5. The capability forms no team, moves no member and commits no funding: forming the first members sits in Product portfolio management (domain map, Decisions from review; no scenario).
+6. Nothing is handed over while an assignment of IP from outside Durion that the venture needs is not executed (precondition 4; scenario "The hand-over waits for the assignment of IP from outside Durion"; Strategy & Governance 13).
 
 It promises nothing about whether members of the proposing team join the venture, or about what the proposing team owes the venture afterwards (open questions 1 and 7).
 
@@ -66,6 +70,7 @@ It promises nothing about whether members of the proposing team join the venture
 | A hand-over is asked for and nobody is known to take up the venture | `pt.not-ready.venture-receiver-not-known` | Nothing is handed over | Wait for Product portfolio management to form the first members (venture establishment) |
 | A hand-over is asked for and no proposal is held | `pt.not-found.venture-proposal-not-found` (New venture proposal's code) | Nothing is handed over | Check whether a proposal was submitted |
 | A hand-over is looked for and none exists for the venture | `pt.not-found.venture-handover-not-found` | Nothing is returned as a hand-over | Check whether the venture was authorized |
+| A hand-over is asked for and an assignment of IP from outside Durion that the venture needs is not executed | Proposed code pt.not-ready.venture-ip-assignment-not-executed (not yet in errors.md) | Nothing is handed over (guarantee 6) | Wait for Product portfolio management to approve the assignment and a listed signatory to sign it, then ask again |
 | The hand-over is to assign intellectual property, form the team or move a member | `pt.not-permitted.matter-reserved-outside-team` (existing code) | Nothing of the kind is done here (guarantees 3 and 5) | Take it to Product portfolio management |
 | A member of the proposing team is to pass to the venture with the hand-over | `pt.undecided.proposing-member-joining-venture` | Open: no member passes by this capability | Stops and raises the open question (open question 1) |
 | The venture is taken up by the proposing team itself or another existing team | `pt.undecided.venture-receiver-other-than-new-team` | Open | Stops and raises the open question (open question 2) |
@@ -83,7 +88,7 @@ Edges to capabilities of `mgmt:journey/new-venture-to-running-team` only.
 | Authorized venture handover | requires | New venture authorization (`mgmt:capability/new-venture-authorization`) | Precondition 1: it starts "once the Management Team has authorized it" (graph description) |
 | Authorized venture handover | requires | New venture proposal (`pt:capability/new-venture-proposal`) | Precondition 2 |
 | Authorized venture handover | requires | Venture establishment (`mgmt:capability/venture-establishment`) | Precondition 3: the first members who take the venture up are formed there (stage 5; graph edge "formation of the first members who take it up"). Venture establishment is also used at stage 7, after the hand-over; the edge concerns stage 5 only |
-| Authorized venture handover | precedes | IP ownership and assignment approval (`mgmt:capability/ip-ownership-and-assignment-approval`) | `pt:journey/authorized-venture-handover`, stage 3 before stage 4. Mere order; the Management journey places both in stage 6 (open question 6) |
+| Authorized venture handover | requires | IP ownership and assignment approval (`mgmt:capability/ip-ownership-and-assignment-approval`) | Precondition 4: the hand-over waits for the executed assignment of IP from outside Durion (Strategy & Governance 13). Replaces the earlier `precedes` in the other direction (stage 3 before stage 4 of `pt:journey/authorized-venture-handover`); to be applied in the graph |
 
 ## Links
 
@@ -100,6 +105,6 @@ Edges to capabilities of `mgmt:journey/new-venture-to-running-team` only.
 3. No context-map row carries the hand-over to a new Product Team or to Product portfolio management, or the identity of the first members to the proposing team; so no cross-domain contract was written and the tool design has no event.
 4. What "what the proposing team learned" holds and whether it may contain personal data.
 5. Whether the receiver acknowledges the hand-over, and what shows it is complete.
-6. The order of the hand-over and the IP assignment.
+6. The order of the hand-over and the IP assignment. *Partly settled (Strategy & Governance 13):* the hand-over waits for the assignment of IP from outside Durion; the order for IP Durion already owns is not stated.
 7. What the proposing team still owes the venture afterwards.
 8. Whether handing the modelled ontology to the new team belongs here or to Proposed ontology drafting.

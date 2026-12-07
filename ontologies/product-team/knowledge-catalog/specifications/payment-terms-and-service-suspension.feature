@@ -5,10 +5,10 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review: customer credit and
 #          non-payment; who stops and resumes service), ontologies/product-team/domain-models/context-map.md
 #          (status of service stopped or resumed for non-payment),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
 # rules: pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
-# Not covered, because undecided: a later change of payment method; how the work divides with the
-# Management Team's non-payment capabilities.
+# Not covered, because undecided: a later change of payment method.
 # See Open questions in capabilities/payment-terms-and-service-suspension.md.
 Feature: Subscription payment terms
 
@@ -34,8 +34,9 @@ Feature: Subscription payment terms
   Scenario: The team does not stop or resume service for non-payment
     Given a customer has not paid
     When service is stopped or resumed and the customer is told
-    Then Revenue collection & billing operations does it
-    And the Product Team takes no action
+    Then Revenue collection & billing operations sets the stop or resumption and tells the customer
+    And the product's billing integration applies it automatically and reports back
+    And no member of the Product Team takes any action
 
   Scenario: The team can see what has happened to its customer
     Given service has been stopped or resumed for a customer's non-payment

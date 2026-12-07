@@ -20,6 +20,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
 ---
 
 # Emergency declaration and coordination: capability contract
@@ -33,6 +34,7 @@ Promises the teams, Brand & corporate communications and Insurance programme man
 | The emergency referral | That an incident crosses teams or cannot wait for consensus, and what is known of it | Product Teams (Consensus decisions & escalation), Business Support (Security operations & incident response), Technical Team (Consensus decisions & escalation), per the context-map rows; a Management domain (journey trigger; no agreed message, open question 6) | Open: may concern people affected or involved; held by the referring team (open question 8) | always, for a declaration |
 | The decision to declare, or not to declare | That a person has decided the incident is, or is not, a declared emergency | Enterprise risk (decided 7 December 2026; which role is a role question, open question 1) | no | before a declaration |
 | A binding decision | What is decided in coordinating the response, and which teams it binds | The CEO or the CTO, by the emergency's domain; the other if one is unavailable (decided 7 December 2026); a matter touching both domains is open (open question 1); its scope beyond its duration is open (open question 4) | Open | during the emergency |
+| An unanswered out-of-hours security alert or report | That no role on Business Support's out-of-hours security rotation answered an alert or report, and what is known of it; it arrives as an emergency referral | Business Support (Security operations & incident response, `bss:capability/out-of-hours-security-response`), over the row "Emergency referrals to the Management Team" (steward survey, Business Support, Data Management & Security 5) | Open (as the referral) | when no role on call answers |
 | A further referral of the same situation | That the owning team or Security operations & incident response refers a situation already open as a case | As the emergency referral | Open (as the referral) | when a second source refers |
 | The corporate continuity plan | The plan as last approved | Enterprise risk (`mgmt:capability/corporate-continuity-planning`; same subdomain) | no | when the response uses it |
 | A loss or incident the emergency brought | That a loss or incident has occurred that may be covered by insurance | Continuity and emergency coordinator, from the coordination of the response | no: the loss, not the person | for the notice of a loss |

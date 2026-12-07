@@ -21,6 +21,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
 ---
 
 # Profit-share allocation: capability contract

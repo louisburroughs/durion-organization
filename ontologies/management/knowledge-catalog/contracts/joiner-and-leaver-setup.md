@@ -18,6 +18,11 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
 ---
 
 # Joiner and leaver setup: capability contract
@@ -28,13 +33,16 @@ Promises that, on the signal that a selected person has been taken on, the new e
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The joiner signal | That a selected person has been taken on. Open: which facts about the person it carries, and when it is given (entry, open question 1) | Talent acquisition (New-hire intake); the record stays in Human Resources. Open: no context-map row carries it | yes | always |
+| The joiner signal | That a selected person has been taken on; given on signing (Human Resources 6). Open: which facts about the person it carries (entry, open question 1) | Talent acquisition (New-hire intake); the record stays in Human Resources. Open: no context-map row carries it | yes | always |
 | The security and access policies | Published policies | Security policy & risk and Identity & access management (Business Support Team). Open: no context-map row carries them to the Management Team | no | always |
 | That the device is issued | That the new employee has a working workplace device | Device provisioning and lifecycle (Workplace technology & support) | yes; held in Workplace technology & support | before the setup is complete |
 | That the access is granted | That the new employee holds the access asked for | Identity & access management (Business Support Team; `bss:capability/access-provisioning`), which grants, reviews and revokes access under the access policy; the accounts themselves are created in this capability (decided 4 December 2026) | yes; held in Identity & access management | before the setup is complete |
 | The approval of payroll, finance or billing access | That access to the payroll, finance or billing system is approved; no other access needs a per-joiner approval (Shared Operations 13) | Identity & access management (Business Support Team), where it is granted | yes; held in Identity & access management | only for payroll, finance or billing access |
 | That a missing licence is bought | That the licence the standard bundle needs has been bought | Corporate purchasing (Procurement, same domain) (Shared Operations 13) | no | when a licence is missing |
-| The leaver signal | That a person is leaving | Open: no context-map row carries it (entry, open question 7) | yes | for a departure |
+| The person's identity | That the identity the accounts are linked to exists (Data Management & Security 2) | Identity & access management (Business Support Team; `bss:capability/identity-lifecycle-management`). Open: no context-map row carries it | yes; held in Identity & access management | before any account is created |
+| The leaver signal | That a person is leaving | Offboarding (`mgmt:capability/offboarding`, Employment & separation) (Human Resources 2). Open: no context-map row carries it | yes | for a departure |
+| That a move or a hire not going ahead calls for revocation | That a person moves between teams, or that a hire does not go ahead after the setup has started (Data Management & Security 8) | Open: which subdomain signals it | yes | for a move or a hire that does not go ahead |
+| Access nobody else holds | Access a departing Management Team member holds that nobody else holds (Team Management 5) | Member departure handover (`mgmt:capability/member-departure-handover`, Membership & hiring). Open: no context-map row carries it | no | when the handover names such access |
 | That the legal hold check has cleared | That no legal hold stops accounts being closed, licences released or the device wiped (Shared Operations 14) | Records management & retention (Business Support Team; `bss:capability/legal-hold-handling`, as in the equipment disposal contract). Open: no context-map row carries it | no | for a departure, before closing, releasing or wiping |
 
 ## Outputs
@@ -45,13 +53,14 @@ Promises that, on the signal that a selected person has been taken on, the new e
 | The request for access for a new employee | Which new employee needs access. Open: what it says about the access needed (entry, open question 5) | Identity & access management (Business Support Team). Open: no cross-domain contract yet (open question 3) | yes |
 | That the new employee is equipped | That the device, the company software and the accounts are in place | Open: who is told (entry, open question 6) | yes |
 | The need for a purchase of a missing licence | Which licence the standard bundle lacks; never a fact about the joiner | Corporate purchasing (Procurement, same domain) (Shared Operations 13) | no |
-| The request to revoke a leaver's access | That the leaver's access is to be revoked at once (Shared Operations 14) | Identity & access management (Business Support Team). Open: no cross-domain contract | yes |
+| The request to revoke a leaver's access | That the access of a leaver, of a person moving between teams, or of a hire that does not go ahead is to be revoked (Shared Operations 14; Data Management & Security 8); for a leaver, at once | Access revocation (`bss:capability/access-revocation`, Identity & access management, Business Support Team). Open: no cross-domain contract | yes |
 | A sole-held account for custody | An account only the leaver held, to be taken into break-glass custody (Shared Operations 14) | Break-glass access custody (Workplace technology & support, same subdomain) | no |
 
 ## Preconditions
 
-1. Talent acquisition has signalled that a selected person has been taken on (`mgmt:capability/new-hire-intake`; "Equipping starts on the signal that a selected person has been taken on").
+1. Talent acquisition has signalled, on signing, that a selected person has been taken on (`mgmt:capability/new-hire-intake`; Human Resources 6; "Equipping starts on the signal that a selected person has been taken on").
 2. Business Support's security and access policies for workplace technology are published (`mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`; "The joiner setup stays within the security and access policies"). Open: their content is not in the repository.
+3. Before an account is created, the person's identity exists in Identity & access management; the accounts are linked to it (Data Management & Security 2; "No account is created before the identity exists").
 
 ## Guarantees
 
@@ -60,7 +69,9 @@ Promises that, on the signal that a selected person has been taken on, the new e
 3. The device, the company software and the accounts are set up within Business Support's security and access policies ("The joiner setup stays within the security and access policies").
 4. A standard software bundle is installed with no per-joiner approval; only payroll, finance or billing access needs an approval, and it is granted in Identity & access management (Shared Operations 13; "The standard bundle is installed with no per-joiner approval").
 5. When a licence the bundle needs is missing, a corporate purchase is started for it and the set-up waits for it (Shared Operations 13; "A missing licence starts a corporate purchase and set-up waits").
-6. On a departure, the leaver's access is revoked at once; no account is closed, licence released or device wiped until the legal hold check has cleared; and an account only the leaver held goes into break-glass custody first (Shared Operations 14; "On a departure access is revoked at once and nothing is closed before the legal hold check clears").
+6. On a departure, the leaver's access is revoked at once; no account is closed, licence released or device wiped until the legal hold check has cleared; and an account only the leaver held goes into break-glass custody first (Shared Operations 14; "On a departure access is revoked at once and nothing is closed before the legal hold check clears"). The leaver steps start on the leaver signal from Offboarding (Human Resources 2), after the team's handover (Data Management & Security 8).
+7. For a move between teams, and for a hire that does not go ahead after the setup has started, access revocation is triggered in Identity & access management (Data Management & Security 8; "A move or a hire that does not go ahead triggers access revocation").
+8. Access a departing Management Team member's handover names as held by nobody else is taken in here and treated as a sole-held account under guarantee 6 (Team Management 5; "Access nobody else holds is taken into custody").
 
 ## Error behaviour
 
@@ -75,7 +86,7 @@ Promises that, on the signal that a selected person has been taken on, the new e
 | A licence the standard bundle needs is missing | mgmt.not-ready.licence-not-bought (new, to be defined in errors.md) | The set-up waits; a corporate purchase has been started (guarantee 5) | Waits for corporate purchasing |
 | Leaver steps are asked for a person for whom no leaver signal has been given | `mgmt.not-ready.no-leaver-signal` (existing) | Nothing is revoked or taken into custody | Waits for the leaver signal |
 | An account is to be closed, a licence released or a device wiped for a leaver and the legal hold check has not cleared | mgmt.not-ready.legal-hold-check-not-cleared (new, to be defined in errors.md) | Nothing is closed, released or wiped; access stays revoked (guarantee 6) | Waits for the legal hold check |
-| The hire does not go ahead after the setup has started | `mgmt.withdrawn.selected-person-withdrew` (existing), or `mgmt.undecided.eligibility-unverified-after-agreement` (existing), passed on | Open: recovering the device and closing the accounts is the leaver side, not covered by this draft | Open (entry, open question 7) |
+| The hire does not go ahead after the setup has started | `mgmt.withdrawn.selected-person-withdrew` (existing), or `mgmt.undecided.eligibility-unverified-after-agreement` (existing), passed on | Access revocation is triggered in Identity & access management (guarantee 7). Open: what happens to the device and the accounts already created | Open (entry, open question 7) |
 
 ## Rules enforced
 
@@ -107,4 +118,4 @@ Stage 9 uses New-hire intake again for the hand-over to the team; no edge back t
 3. The hand-overs across a domain or team boundary (see Links). Next step: write the cross-domain contract for the access hand-over between Workplace technology & support and Identity & access management, once its context-map row (being added with the decision of 4 December 2026) is in both teams' maps. The joiner signal and the security and access policies still have no context-map row.
 4. Who is told that the new employee is equipped, and whether the hand-over to the team waits for it (entry, open question 6).
 5. How "personal data stays inside this domain" (Human Resources) fits a joiner signal that names a person to Shared Operations and, from there, to Business Support. Runs into the parked point in the Management domain map, open question 8, second item.
-6. The leaver side (Shared Operations 14): how the legal hold clearance reaches here from Records management & retention, where the leaver signal comes from, and the cross-domain contract for revoking access. Needs `bss-data-management-security` and `mgmt-human-resources` (the leaver signal).
+6. The leaver side (Shared Operations 14): how the legal hold clearance reaches here from Records management & retention, and the cross-domain contract for revoking access. Decided: the leaver signal comes from Offboarding (Human Resources 2); revocation is triggered for a leaver, a move and a hire that does not go ahead (Data Management & Security 8). Still open: which subdomain signals a move or a hire that does not go ahead, and no context-map row carries the leaver signal, the identity or the sole-held access from a handover. Needs `bss-data-management-security` and `mgmt-human-resources`.

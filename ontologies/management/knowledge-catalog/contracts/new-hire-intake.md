@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
 ---
 
 # New-hire intake: capability contract
@@ -65,6 +66,7 @@ Promises a team that the person it has selected is approved against the publishe
 8. The joiner signal goes when the employment agreement is signed, and access follows by rule ("The joiner signal goes when the employment agreement is signed"; steward survey Human Resources 6).
 9. The person is handed to the team on the first day and never before eligibility is verified; benefits enrolment may finish later and devices are not a condition ("The team receives the new hire on the first day, after eligibility is verified"; "No new hire is handed to the team before eligibility is verified").
 10. Every team's selected hire reaches intake by the same route, with no approver between selection and intake; a hire for the CEO or CTO founder role is handled by the board, and any other C-suite role is filled through the Management Team's own hiring ("Every team's selected hire reaches intake by the same route"; "A hire for a CEO or CTO founder role is not taken in through a team's hiring"; steward survey Human Resources 8).
+11. A Business Support Team hire is received only from the Business Support Team itself, which alone hands its selected hire over; a screened person put forward by anyone else is not taken in ("A Business Support hire is received only from the team"; Business Support Team Management 3).
 
 ## Error behaviour
 

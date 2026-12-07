@@ -24,6 +24,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10)
 ---
 
 # Product launch coordination: capability contract
@@ -39,7 +40,7 @@ Promises the team, and those who sell, support and educate customers on a releas
 | Approved marketing material for the release | Material the Product marketer approved | Marketing (`pt:capability/marketing-materials-production`, same subdomain) | no | before readiness is confirmed |
 | The plans and prices for the release | Plans and prices the team agreed, and their setup in billing | Pricing & subscriptions (`pt:capability/plan-and-subscription-design`, `pt:capability/billing-service-configuration`; same domain, shared kernel) | no | before readiness is confirmed; whether the billing setup is a condition is Open (open question 2) |
 | Sales readiness | Sales's explicit confirmation that it is ready to sell the release | Sales & customer contracts; Account executive (graph edge; same domain) | no | before readiness is confirmed |
-| Support and education readiness | Each area's explicit confirmation that it is ready for the release | Customer support; Customer onboarding & education (`pt:journey/release-education-readiness`, stage 4). Open: no context-map row (open question 4) | no | before readiness is confirmed |
+| Support and education readiness | The result of release education readiness: Customer Experience's explicit confirmation that support and education are each ready for the release. The only way stage 4 reaches support and training readiness (steward survey, Customer Experience 10) | Customer Experience (`pt:journey/release-education-readiness`, stage 4). Open: no context-map row (open question 4) | no | before readiness is confirmed |
 | What the release changes | The release plan's account of what is changing | DevOps (`pt:capability/release-planning-and-rollback`). Open: its notice goes to Customer support only; no row to Marketing | no | when available |
 | Post-launch results | Insights on what the launch did | Business analytics; Business analyst (row "Business analytics / Marketing / insights") | no | before the launch review is recorded |
 | The launch decision | The team's go or no-go, and, where an area is not ready, its choice to wait or to go without that area | The team by consensus, recorded in the Team decision record (`pt:capability/team-decision-record`; Management, inside the team; steward survey, Go-to-Market 10) | no | before the market launch |
@@ -70,6 +71,7 @@ Promises the team, and those who sell, support and educate customers on a releas
 4. Every launch that has run is reviewed by this capability on stage 6 and the review recorded in Marketing; the review changes no agreed roadmap ("The launch is reviewed afterwards"; Go-to-Market 10).
 5. Launch coordination deploys nothing and rolls nothing back; those sit in DevOps (`pt:catalog/contract/release-deployment`; `pt:catalog/contract/release-planning-and-rollback`). No scenario.
 6. No market launch goes ahead without the team's recorded consensus; where an area is not ready, the launch waits unless the team has decided by consensus to go without it, and the recorded launch says which area it went without ("The team decides the launch by consensus"; "An area that is not ready: the team decides to wait or go without it"; Go-to-Market 10; `pt:catalog/invariant/consensus-not-voting`).
+7. Support and education readiness are taken only from the result of release education readiness; launch coordination calls no support readiness or training readiness capability directly ("Support and education readiness come from release education readiness"; steward survey, Customer Experience 10).
 
 It promises nothing about whether the billing setup is a condition of readiness, or the order of market launch and deployment (open questions 2 and 5).
 
@@ -114,7 +116,7 @@ Edges within `pt:journey/product-launch` only.
 | `pt:capability/product-launch-coordination` | requires | `pt:capability/plan-and-subscription-design` | Precondition 2: readiness needs the plans for the release agreed (journey outcome, "plans ... in place") |
 | `pt:capability/billing-service-configuration` | precedes | `pt:capability/product-launch-coordination` | Stage 3 before stage 4. Not `requires`: no source makes the billing setup a condition of readiness |
 | `pt:capability/product-launch-coordination` | parallel_with | `pt:capability/release-planning-and-rollback` | Same stage (4); no source orders them |
-| `pt:capability/product-launch-coordination` | triggers | `pt:capability/user-guide-and-help-content-authoring` | Launch coordination asks Customer Experience to prepare guides for the release (`pt:journey/release-education-readiness`, trigger and stage 2; graph relation "preparation of guides and training for the release") |
+| `pt:capability/product-launch-coordination` | triggers | `pt:capability/user-guide-and-help-content-authoring` | Launch coordination asks Customer Experience to prepare guides for the release (`pt:journey/release-education-readiness`, trigger and stage 2; graph relation "preparation of guides and training for the release"). Since Customer Experience 10 the launch reaches this content only through release education readiness; whether this edge stays is for the graph (Customer Experience's notes) |
 | `pt:capability/product-launch-coordination` | precedes | `pt:capability/campaign-management` | Stage 4 before stage 5, "Market launch" |
 | `pt:capability/product-launch-coordination` | precedes | `pt:capability/lead-generation` | Stage 4 before stage 5 |
 | `pt:capability/product-launch-coordination` | requires | `pt:capability/team-decision-record` | Precondition 5: the market launch needs the team's consensus recorded (Go-to-Market 10). Not yet in the graph |

@@ -18,6 +18,7 @@ sources:
   - bss:catalog/contract/tmlu-negotiation
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
 ---
 
 # TMLU record keeping
@@ -46,7 +47,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **deterministic**, with an **AI-led and human-approved** secondary mode; provider **in-house**. Reason given there: "Storage, access and retention follow fixed rules; applying or lifting a legal hold needs a role holder's approval."
+Candidate, from the graph: mode **deterministic**, with an **AI-led and human-approved** secondary mode; provider **in-house**. Reason given there: "Storage, access and retention follow fixed rules; applying or lifting a legal hold needs a role holder's approval." The second half is superseded: a legal hold needs no approval in the team (steward survey, Coaching & Advice 12).
 
 The fixed rules themselves (what a record holds, who may see it, how long it is kept) are not recorded yet (open questions 2 to 4).
 
@@ -71,7 +72,7 @@ Settled by a source:
 - **Not in TMLU facilitation.** Business Support's TMLU facilitation holds no TMLU record ([policy](../policies/tmlu-facilitation-holds-no-tmlu-record.md)); the team's own records are kept here, in Team Management.
 - **Not in this repository.** No individual TMLU is ever recorded here (graph description: "outside this repository").
 - **The team sets no retention rule and no hold.** Records management & retention sets the rules and whoever holds the record carries them out ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)). Legal, Disputes & claims and Compliance may each request a hold from Records management & retention (domain map, Decisions from review).
-- **A legal hold needs a role holder's approval before it is applied or lifted on the team's records** (graph mode reason, a candidate).
+- **A legal hold needs no approval in the team.** Records management & retention sets hold rules and the team, as holder, carries them out; no role in the team approves or can withhold a hold (steward survey, Coaching & Advice 12, 7 December 2026). The graph's mode reason, which asks for a role holder's approval, states the old position.
 - **The original for a termination case is the Management Team's to hold** (domain map, Decisions from review).
 - **A TMLU is agreed by consensus before it is recorded.** First responsibilities are allocated by consensus, then the first TMLU is negotiated and agreed by consensus, then recorded (steward survey, Team Management 5, 7 December 2026).
 - **Matching receives commitment facts only.** Work-to-commitment matching, in Project management, receives capacity and availability, never the content of a TMLU; evidence of delivered work comes to the Business Support TMLU record keeper (steward survey, Team Management 8).
@@ -119,7 +120,7 @@ A member's TMLU and everything in it are personal to the member and confidential
 5. Settled; no longer open: the team agrees a TMLU by consensus before it is recorded (steward survey, Team Management 5, 7 December 2026).
 6. **What closing a record does**, and what becomes of the record of a member who transfers to another team.
 7. **Custody of the original in a termination case**: when and how it passes, and what stays with the team (`bss:journey/unfulfilled-commitment-resolution`, stage 5, gap).
-8. **What the approval of a legal hold covers.** The hold is requested from and placed by Records management & retention; the graph's mode reason asks for a role holder's approval in the team. Whether the team's role holder can withhold it is not recorded, and a hold the team could refuse would not be a hold.
+8. Settled; no longer open: a legal hold needs no approval in the team and cannot be withheld (steward survey, Coaching & Advice 12, 7 December 2026).
 9. **Records and holds inside one team.** Records management & retention is a subdomain of the same team as the records' holder; no source says whether that changes anything.
 10. **Employment-record law for a TMLU** (how long it must be kept, a member's right to see it): none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source on TMLUs as records.
 11. **Role question, parked:** who holds the Business Support TMLU record keeper role is a role question for the Management domain map's open questions.

@@ -17,6 +17,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
 ---
 
 # Capability assessment
@@ -54,6 +55,10 @@ Settled by a recorded decision (Technical steward survey, 7 December 2026):
 
 - The assessment stays in the Technical Team's own record; nothing from it is reported to the Management Team except as part of a named advancement or transfer outcome, from Advancement and transfer reporting (Talent Development 5). Needs agreement from `mgmt-human-resources` and `bss-data-management-security`.
 - The person assessed has already been admitted to the Technical Team by consensus before onboarding (Talent Development 7).
+
+Settled by a recorded decision (Business Support steward survey, 7 December 2026, Data Management & Security 18):
+
+- The Technical Team records the person's consent before the assessment is recorded, and keeps the assessment's personal data in its own restricted store under the retention schedule, with sensitivity set by Business Support's data classification. A privacy referral to Privacy & data protection runs alongside the assessment and does not stop it. Where the restricted store sits needs agreement from `bss-data-management-security`.
 
 Settled by the catalog:
 
@@ -97,7 +102,7 @@ Only the first has been taken through phases 5 to 8.
 
 ## Personal data
 
-An assessment, the evidence behind it and a Mentor's observations are facts about an identifiable employee. They are held where the work sits, in Onboarding & capability assessment, and never in this repository.
+An assessment, the evidence behind it and a Mentor's observations are facts about an identifiable employee. They are held where the work sits, in Onboarding & capability assessment, in the Technical Team's own restricted store under the retention schedule, with the person's consent recorded (Data Management & Security 18), and never in this repository.
 
 ## Open questions
 

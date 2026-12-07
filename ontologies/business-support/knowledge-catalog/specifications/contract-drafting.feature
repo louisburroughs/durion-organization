@@ -8,7 +8,9 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Roles named here are candidate roles from the graph; none is agreed.
@@ -74,3 +76,17 @@ Feature: Contract drafting
     Given no approved standard template fits the contract asked for
     When a team asks for the contract
     Then drafting goes ahead without a template
+
+  Scenario: A draft carries the security and privacy terms the team adopted
+    Given the security and privacy checks have given recommended terms for the contract
+    And the team has adopted some of them and brings them with its request
+    When the contract is drafted
+    Then the draft carries the terms the team adopted
+    And drafting does not choose which recommended terms the team adopts
+
+  Scenario: Drafting waits for the party's screening result
+    Given a team has asked for a contract
+    And Compliance's screening result for the counterparty is not on record
+    When the contract would be drafted
+    Then nothing is drafted
+    And drafting goes ahead once the screening result is on record

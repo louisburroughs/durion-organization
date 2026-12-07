@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
 ---
 
 # Lawsuit and claim intake: capability contract
@@ -34,6 +36,7 @@ Promises the corporation that every lawsuit, claim or legal demand by or against
 | A customer dispute that has become a claim | That a customer disagreement has become a dispute or claim | Product Team, Customer success & accounts, straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet | Open: yes where the customer is a person | for such a claim |
 | A claim by an employee or former employee | That an employee or former employee has brought a claim | Employment & separation (Human Resources), straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet | yes: held in Disputes & claims | for such a claim |
 | A fraud finding that caused a loss | That a party owes the corporation for a loss found in an investigation | Accounting & financial reporting, straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet | Open | for such a claim |
+| A contract-obligation question that has become a dispute | The whole matter: the question, the contract and what Contract support has advised so far | Business Support, Contract support (Legal domain), passed whole to Disputes & claims (steward survey, Business Support, Legal 7). Contract support continues only as dispute case support. No context-map row of its own; the row "Legal advice and case support on disputes and litigation" is the nearest | Open: yes where the other party is a person | for such a dispute |
 | A first legal reading of the claim | What the claim is in law, as first read | Regulatory & compliance advisory (Business Support; `bss:capability/dispute-case-support`; context-map row "Legal advice and case support on disputes and litigation") | no | beside intake; intake does not wait for it (steward survey Risk & Compliance 15) |
 | The confirmation of the claim record | That the accountable role holder has confirmed, or not accepted, the prepared record | Disputes and claims coordinator | no | before a claim is recorded |
 | The confirmation of the legal hold request | That the accountable role holder has confirmed the prepared request | Disputes and claims coordinator | no | before a hold is requested |
@@ -65,6 +68,8 @@ Promises the corporation that every lawsuit, claim or legal demand by or against
 7. Intake decides nothing about the claim: it is not a view on liability, a direction of the defence or an agreement to anything. No scenario; it follows from the graph description.
 8. Intake runs beside Business Support's first legal reading and does not wait for it ("Intake runs beside Legal's first reading"; steward survey Risk & Compliance 15).
 9. A claim from Customer success & accounts, Employment & separation or Accounting & financial reporting comes straight to Disputes & claims and is taken in like any other ("A claim by an employee comes straight from Employment & separation"; steward survey Risk & Compliance 15).
+10. A contract-obligation question that has become a dispute is taken in whole from Contract support, which keeps no part of it except dispute case support; it is taken in like any other claim ("A contract-obligation question that has become a dispute is taken in whole"; steward survey, Business Support, Legal 7).
+11. Disputes & claims asks Records management & retention to lift only a hold Disputes & claims itself requested, through its own capabilities; a hold placed at another requester's request (Compliance, Legal) is never lifted at Disputes & claims' request (steward survey, Business Support, Data Management & Security 13). When a hold of its own is released is still open (open question 4). No scenario of its own.
 
 ## Error behaviour
 

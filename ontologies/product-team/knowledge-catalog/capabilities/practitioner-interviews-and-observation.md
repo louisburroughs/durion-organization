@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
 ---
 
 # Practitioner interviews and observation
@@ -79,7 +80,7 @@ Not settled (open questions):
 ## Rules it depends on
 
 - [Evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md) (Product Team, draft).
-- [Practitioner research safeguards: consent, minimal data, restricted access, defined retention](../../../technical/knowledge-catalog/policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md) (Technical Team, draft; the safeguards themselves are *Proposed*, and whether they bind the team is open).
+- [Practitioner research safeguards: consent, minimal data, restricted access, defined retention](../../../technical/knowledge-catalog/policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md) (Technical Team, draft; the safeguards themselves are *Proposed*; they are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy, Knowledge Engineering 1).
 - [Privacy requirements are published once, for every team](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) and [the retention schedule and legal holds reach everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft), applied through [Research privacy safeguards](research-privacy-safeguards.md).
 
 ## Used by
@@ -103,4 +104,4 @@ Not settled (open questions):
 4. What follows when too few practitioners take part, or one withdraws or asks about the data held about them (`pt:journey/research-participant-data-request`, not examined).
 5. *Decided (Product Ontology 4):* a pseudonymous research record in the RAG.
 6. Whether a practitioner may be a customer's staff, a Durion member or anyone else (Product Team glossary, "Practitioner").
-7. Whether the Technical Team's safeguards bind the team or are offered for adoption (`pt.undecided.technical-research-safeguards-binding`).
+7. Settled (Knowledge Engineering 1): the Technical Team's safeguards are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy.

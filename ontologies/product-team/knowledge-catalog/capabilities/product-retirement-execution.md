@@ -19,6 +19,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
 ---
 
 # Product retirement execution
@@ -28,6 +30,8 @@ Carrying out a retirement the Management Team has decided: giving customers noti
 In the journey *Ending and transfer of contracts on product retirement, sale or spin-off* (stage 6, Carrying out of the retirement or transfer) it is where the notices and terminations Business Support has prepared, and that have been signed where a signature is needed, are carried out for a product that is retired. For a product that is sold, spun off or transferred, the same stage uses Product handover instead.
 
 It holds the retirement plan and orders the product's switch-off; Production infrastructure operation, in DevOps, carries the switch-off out, and Work planning only schedules the plan's steps (decisions from the steward survey, Product Evolution 13). The harvest of innovations and reusable knowledge comes before records are disposed of and before the product is switched off (Product Evolution 10).
+
+It opens one off-boarding case per customer in Customer success & accounts, and each customer's environment closure is called for and approved per customer (Customer Experience 9). Ending the team's vendors at the product's end sits here: it hands their final invoices to Payables and the paying company cards to Company card administration (Management Team, Payables), and each card records the vendors it pays (Management Team's decisions from the steward survey, Finance & Investor Relations 8).
 
 ## Where it sits
 
@@ -74,7 +78,7 @@ Settled by a recorded decision or by the sources:
 Not settled; each is an open question:
 
 - What a customer notice must hold and when it must be given (gap on stage 3 of `pt:journey/product-retirement`).
-- Which parts of the retirement are done here and which in Customer off-boarding, Customer environment closure, the ending of subscriptions, Team vendor exit planning and Production infrastructure operation.
+- Which parts of the retirement are done here and which in Customer off-boarding, Customer environment closure, the ending of subscriptions, Team vendor exit planning and Production infrastructure operation. *Partly settled:* ending the team's vendors is done here (Finance & Investor Relations 8), and each customer's off-boarding is a case opened here and carried out in Customer success & accounts (Customer Experience 9).
 - A customer who does not answer, or who disputes the ending of the contract.
 - What happens to the team and its members afterwards (gap on stage 9 of `pt:journey/product-retirement`; gap on stage 5 of `mgmt:journey/product-succession-or-retirement`).
 - Telling the shared model registry that the governing team is gone (gap on stage 1 of `tech:journey/shared-model-governance-handover`).

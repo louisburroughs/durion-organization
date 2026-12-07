@@ -74,18 +74,18 @@ operations:
     when_to_use: >-
       Use it after an announcement is recorded and before a notice is given, to find whom to tell.
     when_not_to_use: >-
-      It changes nothing. It is not a record of which products use which model: it returns only
-      what is known from adopted integrations, and it assumes no dependency.
+      It changes nothing. It is not a record of which products use which model: it reads the
+      products' shipped-component records, not the one register, and it assumes no dependency.
     inputs:
       - fact: "The provider announcement"
         from: "tech:subdomain/automation-agent-tooling"
         personal_data: false
         required: always
       - fact: "The teams known to depend on the model"
-        from: "open"
+        from: "pt:subdomain/product-engineering"
         personal_data: false
-        required: open
-        note: "Known only from the register of adopted integrations; no context-map row carries it and no record covers models used outside an integration (contract open question 1)."
+        required: always
+        note: "Read from each product's shipped-component record (Architecture & Standards 9; Product Team Finance other 18). Open: no context-map row carries the records to the watch (contract open question 1)."
     outputs:
       - fact: "The teams known to depend on the model"
         to: "tech:role/model-provider-watcher"
@@ -94,11 +94,10 @@ operations:
         to: "tech:role/model-provider-watcher"
         personal_data: false
     preconditions: [1]
-    guarantees: [5]
+    guarantees: [5, 6]
     errors:
       - "tech.not-found.no-provider-announcement"
       - "tech.not-found.no-team-known-to-depend-on-model"
-      - "tech.undecided.model-dependency-record"
     permission: "tech:permission/model-provider-watch/list-teams-known-to-depend-on-model"
     callers:
       roles:
@@ -107,7 +106,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: where the record of which products depend on which model sits."
+    open_note: "Contract open question 1: where the records sit is decided (the products' shipped-component records); the context-map row that carries them to the watch is not."
 
   - id: "tech:operation/model-provider-watch/issue-model-change-notice"
     purpose: "Tell a team known to depend on a model which model is affected and what the provider announced."
@@ -118,18 +117,19 @@ operations:
     when_not_to_use: >-
       Do not use it on an assumed dependency. It changes nothing in the product, chooses no
       replacement and reports nobody's risk. It is not a mandatory change and not an approval
-      gate: the team decides what to do. Where the notice is wanted in another subdomain, stop
-      and raise the question.
+      gate: the team decides what to do. Product engineering passes the notice to Purchasing &
+      outside services and SRE inside the team; do not send it there from here. Where the notice
+      is wanted in another subdomain, stop and raise the question.
     inputs:
       - fact: "The provider announcement"
         from: "tech:subdomain/automation-agent-tooling"
         personal_data: false
         required: always
       - fact: "The teams known to depend on the model"
-        from: "open"
+        from: "pt:subdomain/product-engineering"
         personal_data: false
         required: always
-        note: "See the list operation; contract open question 1."
+        note: "Read from the products' shipped-component records; see the list operation."
     outputs:
       - fact: "The model change notice"
         to: "pt:subdomain/product-engineering"
@@ -141,11 +141,10 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "tech.not-found.no-provider-announcement"
       - "tech.not-found.no-team-known-to-depend-on-model"
-      - "tech.undecided.model-dependency-record"
       - "tech.undecided.model-watch-limits-not-set"
       - "tech.undecided.model-notice-handover-not-agreed"
       - "tech.undecided.model-notice-timing-and-guidance"
@@ -162,7 +161,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the notice given was true to the provider's announcement and went to the teams known to depend on the model; never what a team does with it."
     open: true
-    open_note: "Contract open questions 1, 2, 3, 4 and 6: who depends on the model, receivers other than Product engineering, the limits, timing and guidance."
+    open_note: "Contract open questions 1, 3, 4 and 6: the row carrying the shipped-component records, the limits, timing and guidance, and receivers outside the Product Team."
 
   - id: "tech:operation/model-provider-watch/list-model-change-notices"
     purpose: "List the announcements detected and the notices given, for the review afterwards or for a team asking what it was told."
@@ -210,8 +209,8 @@ events:
     operation: "tech:operation/model-provider-watch/issue-model-change-notice"
 
 open_questions:
-  - "pt:journey/team-vendor-exit, stage 1, names the Site reliability engineer and the Team purchasing coordinator; the only recorded row ends in Product engineering, so no operation serves those roles (contract open question 2)."
-  - "No operation records which products depend on which model: no capability keeps that record (contract open question 1)."
+  - "pt:journey/team-vendor-exit, stage 1, names the Site reliability engineer and the Team purchasing coordinator; decided that Product engineering passes the notice to them inside the team (Finance other 18), so no operation here serves those roles."
+  - "No operation records which products depend on which model: each Product Team records it with the components it ships, and the watch only reads it (Architecture & Standards 9; Finance other 18)."
   - "No operation corrects a notice found false at the review: what follows is not recorded (contract open question 5)."
   - "The secondary mode (deterministic) has no operation of its own: which part of the watch is plain code is not recorded."
   - "No operation carries the notice to the Management Team or to Experimentation & Innovation: no context-map row (contract open question 6)."

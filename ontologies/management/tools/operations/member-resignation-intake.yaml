@@ -27,7 +27,8 @@ operations:
     kind: command
     when_to_use: >-
       Use it when the person who takes resignations in the Management Team has received a member's
-      resignation from the member, so that it can be passed on for the employment side.
+      resignation or retirement from the member, so that it can be passed on for the employment side.
+      A C-suite member's resignation is recorded the same way (steward survey decision, Human Resources 2).
     when_not_to_use: >-
       It passes nothing on and ends nothing.
       Do not use it for a member of another team, for a removal from the team or for any departure
@@ -49,10 +50,9 @@ operations:
         to: "mgmt:subdomain/membership-hiring"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [3, 4, 5, 6]
+    guarantees: [3, 4, 5, 6, 7, 8]
     errors:
       - "mgmt.not-permitted.resignation-of-another-teams-member"
-      - "mgmt.undecided.retirement-intake"
       - "mgmt.undecided.resignation-recipient-not-named"
       - "mgmt.undecided.resignation-content-and-timing"
     permission: "mgmt:permission/member-resignation-intake/record-resignation"
@@ -62,7 +62,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2 and 4: what a resignation holds, whether a retirement is received here, and who receives it."
+    open_note: "Contract open questions 1 and 4: what a resignation holds, and who receives it when the role holder resigns. A retirement and a C-suite resignation are settled (steward survey decision, Human Resources 2)."
 
   - id: "mgmt:operation/member-resignation-intake/hand-over-resignation"
     purpose: "Pass a resignation received in the team to Employment & separation for the employment side, and tell the responsibilities steward that the member's responsibilities need reallocating."
@@ -88,7 +88,7 @@ operations:
         to: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "mgmt.not-ready.resignation-not-received"
       - "mgmt.not-permitted.employment-side-outside-membership-hiring"

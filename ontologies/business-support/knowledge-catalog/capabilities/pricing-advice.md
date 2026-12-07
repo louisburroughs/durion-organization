@@ -14,6 +14,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
 ---
 
 # Pricing advice
@@ -57,7 +58,7 @@ The askers hold pricing options and their effect, as advice within the published
 
 - **The pricing limits have no values.** The Management Team sets the limits and Business Support publishes them in the service catalog (domain map, Decisions from review); their values are not yet defined (Management glossary, "Delegated limits"). What "within the limits" means until then is not settled (Open questions, 1).
 - **The product is only proposed, or has no profit yet.** It was decided on 7 December 2026 (Financial Advisory 10) that pricing advice is still given, grounded in cost estimates and comparable products instead of product results, and checked against the team pricing limit as it would apply to the product. No profit participation figure is given for the product until it has profit.
-- **The preferred price falls outside the limit.** Where that goes is not described in the domain maps (gap on stage 5 of `bss:journey/pricing-advice`). Not settled.
+- **The preferred price falls outside the limit.** It was decided on 7 December 2026 (Product Team, Go-to-Market 7) that the pricing-limit check is Price setting's own step and that a price outside the limit goes to Governance as a request. The advice never offers such a price as an option and never makes the request on the team's behalf. What Governance's answer does is not decided.
 - **Those who asked decide against the advice.** The decision stands; see the rules below.
 - **A service credit or refund.** Credits and refunds fall under the team pricing limit (domain map, Decisions from review), but advice on their financial effect travels on its own context-map row to Customer success & accounts and is not covered by this entry.
 

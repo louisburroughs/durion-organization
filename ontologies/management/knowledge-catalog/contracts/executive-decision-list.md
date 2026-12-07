@@ -14,6 +14,10 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
 ---
 
 # Executive decision list: capability contract
@@ -26,7 +30,8 @@ Promises the Management Team one list in force of the decisions that belong to t
 | --- | --- | --- | --- | --- |
 | A matter to check | The kind of decision a matter calls for; never its content | Consensus decisions & escalation (Management consensus facilitator); Governance, for a complaint's routing and outcome. Open: no context-map row from Consensus decisions & escalation | no | when a matter is checked |
 | A proposed change to the list | That a kind of decision should belong to the CEO or the CTO, or no longer should | The Management Team or the board (journey trigger); the CEO and the CTO propose the decisions named for them (graph) | no | when a change starts |
-| The decision on the change | That the change was decided. Open: whether the board must approve | Consensus decisions & escalation (Management Team consensus, change journey stage 2) | no | before a change is approved |
+| The decision on the change | That the Management Team decided the change by consensus | Consensus decisions & escalation (Management Team consensus, change journey stage 2) | no | before a change goes to the board |
+| The board's approval of the change | That the board approved the change (Team Management 12) | Board member (`mgmt:role/board-member`; candidate) | no | before a change is in force |
 | The board's decision on a C-level role | That a C-level role was set, changed or filled | Governance (board reporting; corporate records) | no | in the C-level role change journey |
 | The approval of the updated list | That the updated list states the change as it was decided | Corporate secretary | no | before a change is in force |
 
@@ -41,9 +46,9 @@ Promises the Management Team one list in force of the decisions that belong to t
 
 ## Preconditions
 
-1. For a change to be approved and come into force: it has been decided ("A proposed change is not in force until it is decided and approved"; change journey, stage 2). Open: whether the board must approve.
+1. For a change to be approved and come into force: the Management Team has decided it by consensus and the board has approved it ("A proposed change is not in force until it is decided and approved"; change journey, stage 2; Team Management 12).
 2. For a matter to be answered: a list is in force. Recorded so far: one entry (Management domain map, Decisions from review).
-3. For a matter to be answered as belonging to one executive: the list names which. Open for the one recorded entry, which names "the C-level executives".
+3. For a matter to be answered as belonging to one executive: the list names which. Each entry names one executive, except the outcome of a complaint about a member below C-level, which the CEO and the CTO decide jointly (Team Management 12).
 
 ## Guarantees
 
@@ -54,6 +59,8 @@ Promises the Management Team one list in force of the decisions that belong to t
 5. A decided change comes into force only once the corporate secretary approves the updated list, and is then published and passed on for the corporate records and for announcement ("A decided change is approved and published").
 6. The list takes no decision on a matter and is not a route for a deadlock; a deadlock goes to Own-deadlock handling (policy, item 6). No scenario.
 7. The list leaves the definition of reserved authority as it is; it stands beside it (Management glossary, "Executive decision list"). No scenario.
+8. A matter found on the list is answered with the executive it names, and the team's consensus journey ends for that matter; the answer rests on the version of the list in force when the matter was checked, even if the list changes afterwards ("A matter on the list goes to the named executive under the list checked"; Team Management 13).
+9. An executive the list names who is a party to the matter is not given the matter; for the joint complaint outcome, the other executive decides ("An executive who is a party steps aside"; Team Management 12).
 
 ## Error behaviour
 
@@ -64,9 +71,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). All are new
 | The team sets out to decide by consensus a matter the list gives to the CEO or the CTO | `mgmt.not-permitted.matter-on-executive-decision-list` | The team takes no consensus decision on it (guarantee 2) | Takes the matter to the executive the list names |
 | A change is to be approved or published and it has not been decided | `mgmt.not-ready.executive-decision-list-change-not-decided` | The list in force stands (guarantee 4) | Takes the change to decision |
 | The corporate secretary finds the updated list does not state the change as decided | `mgmt.declined.executive-decision-list-change-not-approved` | The list in force stands; the draft is set aside | Redrafts from the decision as it was given |
-| It must be known whether the board approves a change to the list | `mgmt.undecided.executive-decision-list-board-approval` | No change comes into force on an assumed rule | Stops and raises the open question (entry, open question 2) |
-| A listed decision is to be taken and the list does not say whether the CEO, the CTO or both decide it | `mgmt.undecided.listed-decision-holder` | Nothing is answered on an assumed rule | Stops and raises the open question (entry, open question 3) |
-| The executive the list names is a party to the matter | `mgmt.undecided.listed-decider-party-to-matter` | The matter is not given to that executive on the list's account | Stops and raises the open question (entry, open question 4) |
+| The executive a single-executive entry names is a party to the matter | `mgmt.undecided.listed-decider-party-to-matter` | The matter is not given to that executive on the list's account (guarantee 9) | Stops and raises the open question: who decides in its place is not recorded (entry, open question 4) |
 
 ## Rules enforced
 
@@ -93,8 +98,8 @@ Edges inside `mgmt:journey/mgmt-consensus-decision`.
 
 ## Open questions
 
-1. Whether the board must approve a change (entry, open question 2); precondition 1 cannot be fully stated until it is answered.
-2. Whether a listed decision belongs to the CEO, the CTO or both (entry, open question 3); precondition 3.
+1. *Settled* (Team Management 12): the board approves a change.
+2. *Settled* (Team Management 12): one executive per entry, except the joint complaint outcome. Who replaces a single named executive who is a party is still open.
 3. No context-map row carries the list or a checked matter between Governance and the Management Team's Consensus decisions & escalation, or to Employment & separation (entry, open question 5).
 4. Guarantees 6 and 7 have no scenario.
 5. In `mgmt:journey/executive-decision-list-change` the change is decided by consensus (stage 2) before it is published here (stage 3), so this capability would `require` Consensus decision-making there, the opposite direction to the edge above. Which edge the graph keeps is for the steward.

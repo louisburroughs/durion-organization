@@ -18,6 +18,7 @@ sources:
   - bss:catalog/policy/financial-advice-is-advisory
   - mgmt:catalog/capability/team-and-consolidated-bookkeeping
   - pt:catalog/contract/product-results-reporting
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
 ---
 
 # Product P&L review
@@ -33,7 +34,7 @@ Subdomain **Team budget & P&L**, in the Product Team's **Finance** domain (`pt:s
 The graph relates the capability to two subdomains of other teams:
 
 - **Accounting & financial reporting** (Management Team, Finance & Investor Relations): "the books the P&L is drawn from". No context-map row carries the books from there to a Product Team; the Management Team's bookkeeping entry records the same gap (`mgmt:catalog/capability/team-and-consolidated-bookkeeping`, open question 5).
-- **Product economics & profit participation** (Business Support Team, Financial Advisory): "explanation of the team P&L and product economics". The row that carries it is "team P&L explained, profit participation", which the Product Team context map ends in **Profit participation allocation**, not in Team budget & P&L. Both subdomains are in the Finance domain, whose subdomains share a kernel that includes the P&L (context map, "Inside each domain": "Budget, P&L, profit share, purchase"), so the explanation can be used here without a row of its own. The difference between the graph and the map is recorded as an open question in Business Support's entries and here (open question 1).
+- **Product economics & profit participation** (Business Support Team, Financial Advisory): "explanation of the team P&L and product economics". It was decided (Business Support survey decisions, Financial Advisory 3) that Financial Advisory's explanations reach a Product Team as one message, "team P&L explained", landing in **Team budget & P&L**; Profit participation allocation and Pricing & subscriptions read it there. The Product Team context map still ends the row "team P&L explained, profit participation" in Profit participation allocation until it is moved.
 
 ## Roles
 
@@ -113,7 +114,7 @@ Other teams' journeys (from their graphs):
 
 ## Open questions
 
-1. **Where the explained P&L arrives in the team.** The graph relates this capability (and Business Support's explanation) to Team budget & P&L; the Product Team context map ends the row "team P&L explained, profit participation" in Profit participation allocation. Inside the Finance domain the two share a model, so nothing is blocked; whether the row should name Team budget & P&L is for the maps' owners. Needs agreement from `bss-financial-advisory`.
+1. *Settled* (Financial Advisory 3): the explained P&L arrives in Team budget & P&L as one message, "team P&L explained"; Profit participation allocation and Pricing & subscriptions read it there. The context-map row is still to be moved.
 2. **Whether the team reads its own books**, or only the P&L Business Support reports and explains. The graph says the P&L is read "from the books the Management Team keeps"; no row carries the books to a Product Team. Needs agreement from `mgmt-finance-investor-relations`.
 3. **How the reading reaches Product results reporting** (stage 2 of this journey). No context-map row runs between Team budget & P&L and Product roadmap & improvement. Needs agreement from `pt-product-evolution`.
 4. **What a reading must contain, and for which period.** No report definitions or reporting standards are recorded (Business Support's open questions on the P&L view), and the budget period is not recorded.

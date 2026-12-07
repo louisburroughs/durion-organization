@@ -24,6 +24,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 6)
 ---
 
 # Advancement and transfer reporting
@@ -73,6 +74,7 @@ Settled by a recorded decision or a catalog rule:
 - **Names only where employment changes.** An advancement or a transfer outcome is reported about the named member; everything else (ready members long unselected, a persistent mentor shortfall) is reported in counts and names nobody. Assessments, plans, readiness findings and course records stay in the Technical Team's own record and are not reported (Talent Development 5).
 - **An advancement outcome exists only on the team's consensus.** The Technical Team decides each advancement by consensus; the Management Team is informed by this report (Talent Development 1).
 - **A transfer is reported only once the TMLU is closed.** On a transfer out, the member's Technical Team TMLU ends and its record stays closed in Responsibilities & TMLUs; closing finishes before the outcome is reported (Talent Development 4).
+- **A transfer to the Business Support Team stands without an agreed first TMLU there.** If the member and the Business Support Team have not yet agreed the member's first TMLU, the transfer is still reported, with that TMLU marked pending (Business Support steward survey, Team Management 6).
 - **A persistent mentor shortfall is reported, not escalated.** Mentor capacity monitoring states whether a shortfall persists against the measure the team sets, and this capability carries it to the Management Team; escalation follows only a failed consensus (Talent Development 6).
 
 Not settled; each is an open question:

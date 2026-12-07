@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
 ---
 
 # Capability assessment: capability contract
@@ -33,6 +34,7 @@ Promises a person placed in the Technical Team, and development planning that wo
 | The technical skills framework | The technical skills and levels, as approved | Onboarding & capability assessment (Technical skills framework) | no | always |
 | Evidence of the person's work | What the person did in exercises and in work in the lab environment. Open: what counts as evidence (entry, open question 1) | The person assessed; Capability assessor (role); held in Onboarding & capability assessment | yes | always |
 | Observations of the person's work | What a Mentor has observed of the person's work | Mentor (role); Mentoring & skill growth | yes | when the assessment is a periodic one. Open: when one is due (entry, open question 6) |
+| The person's consent | That the person assessed has consented, recorded by the Technical Team, which does the assessment (Data Management & Security 18) | The person assessed; recorded in Onboarding & capability assessment | yes | always |
 
 ## Outputs
 
@@ -45,6 +47,7 @@ Promises a person placed in the Technical Team, and development planning that wo
 
 1. For an initial assessment: the person is placed in the Technical Team, has been onboarded and has passed on to capability assessment (`tech:capability/new-hire-onboarding`, its contract's guarantee 5; specification, "An onboarded person is assessed against the approved technical skills framework"). Open: what holds in its place for a reassessment or a periodic assessment (entry, Starts when).
 2. A technical skills framework has been approved (`tech:capability/technical-skills-framework`, its contract's precondition 1 and guarantee 1; specification, "No assessment is measured against a framework that is not approved").
+3. The person's consent to the assessment has been recorded by the Technical Team ("Consent is recorded and the assessment is kept in the team's restricted store"; Data Management & Security 18).
 
 ## Guarantees
 
@@ -54,6 +57,7 @@ Promises a person placed in the Technical Team, and development planning that wo
 4. A recorded assessment passes on to mentor matching, which matches a mentor from it, and to development planning, where the person and the matched mentor agree the plan ("An assessment passes on to mentor matching and development planning"; Talent Development 8).
 5. An assessment never makes, changes or ends the person's employment or placement, and sets no published role and no base pay ("An assessment leaves employment, role and base pay as the Management Team set them").
 6. An assessment is kept in the Technical Team's own record and is not reported to the Management Team; only named advancement and transfer outcomes are, from Advancement and transfer reporting ("An assessment stays in the Technical Team's own record"; Talent Development 5).
+7. The personal data of an assessment is kept in the Technical Team's own restricted store under the retention schedule, with its sensitivity set by Business Support's data classification; a privacy referral to Privacy & data protection runs alongside the assessment and does not stop it ("Consent is recorded and the assessment is kept in the team's restricted store"; "A privacy referral does not stop the assessment"; Data Management & Security 18).
 
 ## Error behaviour
 
@@ -62,6 +66,7 @@ Promises a person placed in the Technical Team, and development planning that wo
 | An initial assessment is asked for a person who has not been onboarded and passed on | `tech.not-ready.person-not-onboarded` | No assessment is recorded | Waits for onboarding to pass the person on (`tech:catalog/contract/new-hire-onboarding`, guarantee 5) |
 | No technical skills framework has been approved | `tech.not-found.technical-skills-framework-not-approved-yet` | No assessment is recorded and no draft is used in the framework's place (guarantee 2) | Asks for the framework to be drafted and approved |
 | Prepared evidence is to stand as the assessment and the Capability assessor has made no judgement | `tech.not-ready.assessment-not-judged-by-assessor` | Nothing is given as the assessment (guarantee 3) | Puts the prepared evidence to the Capability assessor |
+| An assessment is to be recorded and the person's consent has not been recorded | code to add: tech.not-ready.assessment-consent-not-recorded | No assessment is recorded (precondition 3) | Records the person's consent first |
 | The person disagrees with the assessment | `tech.undecided.assessment-disputed-by-person` | Open | Stops and raises the open question (entry, open question 3) |
 | The person leaves, or the placement ends, before the assessment is made | `tech.withdrawn.person-left-during-development` | Open; guarantee 5 still holds | Open (entry, Exceptions) |
 
@@ -71,6 +76,7 @@ Promises a person placed in the Technical Team, and development planning that wo
 - `mgmt:catalog/policy/published-roles-and-base-pay`: point 1 (guarantee 5).
 - No policy or invariant on assessment itself exists (entry, Rules it depends on). Guarantee 3 rests on the candidate mode only.
 - Technical steward survey decisions of 7 December 2026: Talent Development 8 (guarantee 4), Talent Development 5 (guarantee 6).
+- Business Support steward survey decision of 7 December 2026: Data Management & Security 18 (precondition 3, guarantee 7). Where the restricted store sits needs agreement from `bss-data-management-security`.
 
 ## Related capabilities
 
@@ -100,4 +106,4 @@ No edge is reported to the capabilities of stages 1 and 2: they reach this capab
 3. A disputed assessment (entry, open question 3): `tech.undecided.assessment-disputed-by-person` stands in for the answer.
 4. Precondition 1 is written for the initial assessment only; a reassessment and a periodic assessment have no recorded precondition (entry, open question 6).
 5. *Partly closed (Talent Development 5):* nothing from the assessment is reported to the Management Team. Whether Team Management reads the assessment before the first responsibilities and TMLU stays open (entry, open question 7); the first TMLU takes the development plan and the mentor match (Talent Development 9).
-6. Whether any law bears on the assessment or its record (entry, open question 9). No source is in the RAG, so no check is in this contract.
+6. Whether any law bears on the assessment or its record (entry, open question 9). No source is in the RAG, so no check is in this contract. Consent, the restricted store and the privacy referral are decided (Data Management & Security 18); what the retention schedule sets for an assessment is not.

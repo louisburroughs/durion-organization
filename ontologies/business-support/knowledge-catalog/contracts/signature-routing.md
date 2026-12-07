@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/signature-routing
 graph_nodes: [bss:capability/signature-routing]
-sources: [bss:catalog/capability/signature-routing, bss:catalog/specification/signature-routing, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, mgmt:catalog/contract/above-limit-contract-signature, bss:catalog/contract/contract-support-to-governance-contracts-above-delegated-limits, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)"]
+sources: [bss:catalog/capability/signature-routing, bss:catalog/specification/signature-routing, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, mgmt:catalog/contract/above-limit-contract-signature, bss:catalog/contract/contract-support-to-governance-contracts-above-delegated-limits, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)"]
 ---
 
 # Signature routing: capability contract
@@ -32,7 +32,7 @@ Promises a team whose final contract is ready for signature a plain answer to on
 | The routing result | Whether the contract is within the delegated signature limit or above it | The team that asked; the Contract counsel | no |
 | The contract for signature | The final contract, with the fact that it exceeds the delegated signature limit | Governance (Management Team); context-map row "contracts above delegated limits" | Open, as the final contract |
 | The record of the routing | The result, and that the contract was or was not sent on | Contract support. Open: whether and how long it is kept (entry, open question 8) | no |
-| The signature outcome | Signed, or returned with reasons | The team that asked | no (who signed stays in Governance) |
+| The signature outcome | Signed, or returned with reasons | The team that asked; for a Product Team's vendor contract, Outside service contracting (`pt:capability/outside-service-contracting`, Purchasing & outside services; Finance 12) | no (who signed stays in Governance) |
 
 ## Preconditions
 
@@ -52,6 +52,8 @@ Promises a team whose final contract is ready for signature a plain answer to on
 6. What comes back from Governance for a contract that was sent on, signed or returned with reasons, is recorded and made known to the team that asked (entry, "Ends when"; rests on the Management contract's guarantee 1; no scenario of its own).
 7. There is one check against the delegated signature limit: Sales & customer contracts and Purchasing & outside services call this one and keep none of their own (Legal 1; scenario "A Product Team's contract is checked by the one check in Contract support").
 8. A contract with a required result missing is neither signed nor sent on, and the team that asked is told which result is missing; the check never judges a result (Legal 2; scenario "A contract with a required result missing is not routed for signature").
+9. Sending a contract above the limit to Management Team signature is routing, not an approval: the check reads the one limit Governance sets and Service catalog & service levels publishes, and approves or refuses no contract (Service Management 7; scenario "Routing above the limit is not an approval").
+10. For a Product Team's vendor contract, the signature outcome, signed or returned with reasons, goes to Outside service contracting in Purchasing & outside services (Finance 12; scenario "A vendor contract's signature outcome returns to Outside service contracting").
 
 ## Error behaviour
 

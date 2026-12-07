@@ -9,10 +9,10 @@
 #          ontologies/technical/domain-models/journey-map.md (first-tmlu-agreement stage 4;
 #          transfer-to-product-team stage 5; team-records-retention-and-hold),
 #          tech:catalog/contract/tmlu-negotiation (guarantee 2),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 9 and 10)
-# Not specified because undecided: whether the TMLU record moves with a member who transfers or stays closed
-# in the Technical Team; how the original is handed over once a termination case opens; how long a TMLU record is kept;
-# who in the team may see the content of another member's TMLU; how a hold or a disposal is confirmed to
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 9 and 10;
+#          Talent Development 4 and other 12)
+# Not specified because undecided: how the original is handed over once a termination case opens; how long a TMLU
+# record is kept; whether an AI agent may read TMLU records; how a hold or a disposal is confirmed to
 # Records management. See Open questions in capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
   Keeping the Technical Team's own TMLU records current and accessible to the team, and carrying out the
@@ -67,3 +67,19 @@ Feature: TMLU record keeping
     When the original is asked for
     Then nothing passes to Governance
     And the record stays in the team's own TMLU records
+
+  Scenario: Only the member, the affected colleagues and the record holder read a TMLU
+    Given a member has a current TMLU in the Technical Team's own TMLU records
+    And another member of the team is neither that member nor an affected colleague, and does not hold the TMLU record
+    When that other member asks for the content of the TMLU
+    Then nothing of the content is given
+    And only a fact about the record may be given
+
+  Scenario: The TMLU of a member who transfers out is closed before the outcome is reported
+    Given a member is transferring out of the Technical Team
+    And the membership change is recorded
+    When the member's TMLU record is closed
+    Then the member's Technical Team TMLU ends
+    And the record stays closed in the team's own TMLU records
+    And nothing of it passes to the receiving team, which negotiates a new TMLU with the member
+    And Advancement and transfer reporting is told only that the TMLU is closed, before the outcome is reported

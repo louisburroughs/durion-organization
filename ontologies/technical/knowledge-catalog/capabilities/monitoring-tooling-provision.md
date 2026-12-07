@@ -18,6 +18,9 @@ sources:
   - tech:catalog/capability/agent-action-observability
   - tech:catalog/capability/agent-action-trail-tooling
   - pt:catalog/contract/reliability-monitoring
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
 ---
 
 # Monitoring tooling provision
@@ -63,12 +66,15 @@ Settled by a recorded decision or a catalog rule:
 - **Provided, not run.** The Technical Team runs nothing in production; Product Teams build, deploy and run their own products (Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). So this capability installs, operates and monitors nothing in a product, sets no product's targets and handles no incident.
 - **Offered, not required.** "Demonstrate, don't police"; only standards approved by the Management Team's Standards subdomain bind a team (Technical domain map, purpose and Decisions from review, "Who approves technical standards?"). The tooling offered here binds no team.
 - **Each version is approved before it is offered.** A role approves each version because teams rely on it in production (graph mode reason; candidate).
+- **The trail is fitted, not built.** Agent action trail tooling (Automation & agent tooling) builds the trail and its reader; this capability fits it into the monitoring tooling only after it has been demonstrated in a sandbox and released, and builds no trail of its own (decision, AI & Agent Engineering 6).
+- **Released by this domain.** The tooling is released by the domain that builds it, here: the owning capability approves the build and the release; it does not pass through Component maintenance and release, which handles shared components products embed (decision, Architecture & Standards 10).
+- **Faults are warned about from here.** A fault in tooling supplied here that is not a packaged innovation is handled by this subdomain, which warns its adopters using the one register, not through Adopter fault notification; a team's failed change caused by the tooling is reported here as a tooling fault, with help through Technology transfer support (decision, Experimentation & Innovation 4).
 - **Retention is carried out by the holder.** Where the tooling carries an agent's action trail (stage 3 of *Providing agent action trail tooling*), legal holds and the retention schedule reach AI agent logs; Records management & retention sets the rules and whoever holds the record carries them out (Technical domain map, Decisions from review; [Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)). The Product Team holding the logs carries them out; this capability sets no retention period and disposes of nothing.
 
 Not settled; each is an open question:
 
 - The line with Observability pattern adoption (open question 1).
-- The line with Agent action observability, and how the agent action trail is fitted (open question 2).
+- The line with Agent action observability (open question 2).
 - How a team's monitoring need reaches this subdomain (open question 3).
 - What the approval of a version checks, and the Reliability practice engineer's part (open question 4).
 - What personal data the tooling may capture, and which security and privacy policy applies (open question 5).
@@ -110,7 +116,7 @@ None is held here. The capability builds and offers tooling and runs nothing, so
 ## Open questions
 
 1. **For the steward: the line with Observability pattern adoption.** The row carries "observability practices & tooling"; the cross-domain contract and Observability pattern adoption's contract leave open whether tooling for a practice is provided there or here (`tech.undecided.observability-tooling-split`). This entry treats tooling as this capability's and practices as Observability pattern adoption's. The answer would change which capability owns the tooling half of the row and the outcome of both specifications.
-2. **For the steward: the line with Agent action observability.** Agent action observability (same subdomain) "provides practices and monitoring tooling" for a product AI agent's actions, and its entry's open question 6 asks whether it is part of this capability. Stage 3 of `tech:journey/agent-action-trail-tooling-release` names both; this entry writes no scenario on what is fitted for the agent trail beyond offering an approved version. Needs agreement from `tech-ai-agent-engineering` for the trail's side (Agent action trail tooling's entry, open question 3).
+2. **For the steward: the line with Agent action observability.** *Partly closed* (AI & Agent Engineering 6): the trail component is built in Automation & agent tooling and fitted here only after sandbox demonstration and release; this capability builds no trail. Still open: Agent action observability (same subdomain) "provides practices and monitoring tooling" for a product AI agent's actions, and its entry's open question 6 asks whether it is part of this capability. Stage 3 of `tech:journey/agent-action-trail-tooling-release` names both; this entry writes no scenario on what is fitted for the agent trail beyond offering an approved version. Needs agreement from `tech-ai-agent-engineering` for the trail's side (Agent action trail tooling's entry, open question 3).
 3. **A team's monitoring need.** The trigger of `tech:journey/monitoring-tooling-lifecycle` includes "teams report a monitoring need"; the row is one-way, out to the team (cross-domain contract, open question 3), so no row brings that need here.
 4. **What the approval checks.** What a version is checked against before approval, and whether the Reliability practice engineer's alerting needs must be met first, is not recorded.
 5. **Personal data in what the tooling captures.** Which facts the tooling may capture, and which security and privacy policy applies. Needs agreement from `bss-data-management-security`. No source is in the RAG; no law is stated (US federal and the states involved, not listed; Canada).

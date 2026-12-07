@@ -21,6 +21,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
 ---
 
 # Monitoring tooling provision: capability contract
@@ -32,7 +34,7 @@ Promises every Product Team's SRE that a version of the monitoring tooling offer
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The call for a version | An observability pattern gained by a reference architecture, a team's monitoring need, agent action trail tooling to be fitted, release health to be linked, practice to be revised after incidents, or a fault to be corrected (journey triggers and stages; entry, Starts when) | Patterns: Reference architectures & patterns (context-map row "observability patterns"). A team's need: Open, no row carries it (entry, open question 3). The others: the Technical Team journeys that name them | no | always |
-| The agent action trail tooling | Tooling that records what a product's agent did, to be fitted to the monitoring tooling | Agent action trail tooling, Automation & agent tooling (`tech:journey/agent-action-trail-tooling-release`, stage 2 to stage 3). Open: no subdomain row carries it (entry, open question 7) | no | Open |
+| The agent action trail tooling | Tooling that records what a product's agent did, to be fitted to the monitoring tooling | Agent action trail tooling, Automation & agent tooling (`tech:journey/agent-action-trail-tooling-release`, stage 2 to stage 3). Open: no subdomain row carries it (entry, open question 7) | no | when the trail is to be fitted, and only once it has been demonstrated in a sandbox and released (decision, AI & Agent Engineering 6) |
 | Alerting needs | Alerting needs derived from the service-level targets | Reliability practice engineer (`tech:role/reliability-practice-engineer`; graph, contributing role) | no | Open: whether needed before approval (entry, open question 4) |
 | A built version | The version of the tooling assembled with AI | Reliability & observability practices, same subdomain | no | always |
 | The approval or the decline of the version | The Observability tooling engineer's decision on the built version | Observability tooling engineer (`tech:role/observability-tooling-engineer`) | no | always, before a version is offered |
@@ -51,6 +53,7 @@ Promises every Product Team's SRE that a version of the monitoring tooling offer
 1. A call for a version exists (entry, Starts when; scenario 1, Given). For this journey it is made true by Agent action trail tooling (stage 2), which built the trail tooling to be fitted; for a pattern, by Observability pattern design through the row "observability patterns".
 2. A version of the tooling has been built with AI (scenarios 1 and 2, Given; graph mode reason).
 3. For a version to be offered: the Observability tooling engineer has approved it (scenario 1; rests on the capability's candidate mode, "a role approves each version").
+4. For the agent action trail to be fitted: Agent action trail tooling has demonstrated the trail component in a sandbox and released it (decision, AI & Agent Engineering 6; no scenario states it).
 
 ## Guarantees
 

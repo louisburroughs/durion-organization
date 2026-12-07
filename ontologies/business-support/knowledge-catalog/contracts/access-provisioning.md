@@ -15,6 +15,9 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
 ---
 
 # Access provisioning: capability contract
@@ -44,7 +47,7 @@ Decided on 4 December 2026 (Business Support domain map, Decisions from review):
 
 ## Preconditions
 
-1. Joiner setup (`mgmt:capability/joiner-and-leaver-setup`) has triggered access provisioning for a new employee (Decisions from review, 4 December 2026), or access is requested for a new employee, at the journey's stage "Provision of devices and accounts" (`mgmt:journey/new-hire-employment`, stage 8; scenario "A new employee is granted the access the access policy sets"). Open: which fact marks the person as a new employee who may be given access; the journey only places this stage after the agreement, the eligibility verification and the opening of the employee record (entry, open question 6).
+1. Joiner setup (`mgmt:capability/joiner-and-leaver-setup`) has triggered access provisioning for a new employee (Decisions from review, 4 December 2026), or access is requested for a new employee, at the journey's stage "Provision of devices and accounts" (`mgmt:journey/new-hire-employment`, stage 8; scenario "A new employee is granted the access the access policy sets"). The joiner signal goes on signing and access follows by rule (Management steward survey, Human Resources 6); whether any access waits for eligibility verification is not recorded (entry, open question 6).
 2. The access policy sets the access for the new employee's role (`bss:catalog/policy/access-follows-access-policy`; same scenario, second Given). Not yet true: no access policy is written (entry, open question 5).
 3. The new employee has an identity to which access can be granted (`bss:capability/identity-lifecycle-management`, graph description; entry, open question 4).
 
@@ -55,6 +58,8 @@ Decided on 4 December 2026 (Business Support domain map, Decisions from review):
 3. For a request outside the policy's rules or for privileged access, nothing is granted until the Access administrator has approved it ("Access outside the policy's rules, or privileged access, is granted only once a role approves it").
 4. A request that is not approved is declined with the access policy behind it named, and the requester is helped to find a path within the policy ("A request that is not approved is explained and a path within policy is offered").
 5. Emergency (break-glass) access is never granted here; the requester is pointed to Workplace technology & support ("Emergency access is not granted through access provisioning").
+6. For a new joiner, access to payroll, finance or billing systems is granted only once approved here; the standard software bundle joiner setup installs needs no per-joiner approval (Management steward survey, Shared Operations 13; "Payroll, finance or billing access for a new joiner needs approval").
+7. On a transfer between teams, the receiving team's access is granted while the sending team's is still held, for an overlap; the sending team's access is then revoked through Access revocation (Product Team steward survey, Product Evolution 15; "On a transfer, access is granted for an overlap").
 
 ## Error behaviour
 

@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
 ---
 
 # Member resignation intake: capability contract
@@ -28,7 +29,7 @@ Promises a Management Team member who resigns, and Employment & separation, that
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The member's resignation | That a Management Team member has told the team the member is resigning. Open: which further facts (an intended last day, reasons) are taken in (entry, open question 1) | The resigning member, to the Management Team membership steward (candidate; who takes it is a parked role question) | yes; held in Membership & hiring | always |
-| That the member retires | Open: whether a retirement is received here (entry, open question 2) | Open | yes | Open |
+| That the member retires | A retirement, received as a resignation is (steward survey decision, Human Resources 2) | The retiring member, to the Management Team membership steward (candidate) | yes; held in Membership & hiring | when the member retires |
 
 ## Outputs
 
@@ -51,6 +52,8 @@ Promises a Management Team member who resigns, and Employment & separation, that
 4. Nothing is passed on as a resignation unless the member has resigned; a team's removal of a member is not a resignation ("A team's removal of a member is not a resignation").
 5. The intake is not an approval: no source gives the team or Employment & separation a decision on whether a member may resign (invariant wording, "the member's own act"; no scenario).
 6. The resignation is received by a person; no AI agent receives, records or passes it on (entry, "How it is done"; no scenario; rests on the candidate mode).
+7. A retirement is received and passed on as a resignation is ("A retirement follows the resignation route"; steward survey decision, Human Resources 2).
+8. A C-suite member's resignation is received in the team and passed to Employment & separation like any other; for the CEO and CTO founder roles, Governance also takes it to the board, which sets the C-level roles. This capability does not take it to the board ("A C-suite member's resignation starts in the team"; same decision, as amended in review). How it reaches Governance is Open.
 
 ## Error behaviour
 
@@ -64,8 +67,7 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | The intake is asked to end, settle or change the member's employment | `mgmt.not-permitted.employment-side-outside-membership-hiring` | Nothing of the employment changes (guarantee 3) | Employment & separation handles it |
 | The member withdraws a resignation | `mgmt.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded (entry, open question 3) | Tells Employment & separation if it has been passed on, and raises the open question |
 | What a resignation passed on holds, or within what time it is passed on, has to be known | `mgmt.undecided.resignation-content-and-timing` | Only the fact that the member has resigned is passed on | Stops and raises the open question (entry, open questions 1 and 4) |
-| A retirement is to be received as a resignation | `mgmt.undecided.retirement-intake` | Nothing is passed on as a resignation | Stops and raises the open question (entry, open question 2) |
-| The resigning member is a C-level executive, or holds the role that takes resignations | `mgmt.undecided.resignation-recipient-not-named` | Nothing is assumed about who receives it | Stops and raises the open question (entry, open questions 5 and 6) |
+| The resigning member holds the role that takes resignations | `mgmt.undecided.resignation-recipient-not-named` | Nothing is assumed about who receives it | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
@@ -95,8 +97,8 @@ Edges to capabilities of `mgmt:journey/voluntary-separation` only.
 ## Open questions
 
 1. What a resignation holds when it is passed on, and any time within which it is passed on (entry, open questions 1 and 4).
-2. Whether a retirement is received here (entry, open question 2).
+2. *Settled (steward survey decision, Human Resources 2):* a retirement is received here (guarantee 7); `mgmt.undecided.retirement-intake` is no longer used.
 3. A withdrawn resignation (entry, open question 3).
-4. Who receives the resignation: the parked role question, the case where the role holder resigns, and a C-level executive's resignation (entry, open questions 5 and 6).
+4. Who receives the resignation: the parked role question and the case where the role holder resigns (entry, open question 5). A C-suite member's resignation is settled (guarantee 8); how a founder-role resignation reaches Governance is open, and `mgmt.undecided.resignation-recipient-not-named` narrows to the role-holder case.
 5. What Employment & separation tells the team afterwards, and when and by whom the rest of the team is told (entry, open questions 7 and 8).
 6. The receiving side: the offboarding contract (cross-domain links) says the four rows that carry a resignation into Employment & separation "have no cross-domain contract"; the Technical Team's and this one now exist, and that line would need updating by its owner.

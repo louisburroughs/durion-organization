@@ -18,6 +18,7 @@ sources:
   - bss:catalog/capability/consensus-decision-making
   - bss:catalog/contract/consensus-decision-making
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)
 ---
 
 # Escalation to Management Team
@@ -77,9 +78,10 @@ Settled by a source:
 - **The team does not lead an emergency that crosses teams.** "Does Business Support lead emergencies that cross teams? No. The Management Team declares and coordinates them and makes the binding decisions. Business Support keeps coordinating security incidents below that level" (Business Support domain map, Decisions from review). The capability refers; it does not declare.
 - **What the Management Team learns of the earlier steps is the process history only.** "Only that process history is shared, not the content of coaching" (Business Support domain map, Decisions from review, "What is shared on escalation?"; [Coaching content stays behind the confidentiality wall](../policies/coaching-content-stays-behind-confidentiality-wall.md)). That report sits in Consensus facilitation & escalation support (`bss:capability/escalation-process-history`), not here; the escalation record drafted here names steps, never what was said in coaching.
 
+- **The team's own disagreement is facilitated like any other team's.** A Coaching & Advice member who is not party to the matter facilitates it, so the step that comes before a hiring decision is escalated can be tried for this team too (steward survey, Coaching & Advice 6, 7 December 2026; the earlier "parked, not decided" is settled).
+
 Not settled; each is an open question:
 
-- Whether Business Support can facilitate its own disagreement ("Parked, not decided", same decision of 5 December 2026). Until it is decided, the step that must come before a hiring decision is escalated cannot be shown to have been tried.
 - When a failed consensus counts as a persistent deadlock, and the escalation procedure ("To define: escalation procedure, criteria for persistent deadlock", operating model, evidence only).
 - Whether consensus facilitation or conflict coaching must come first for a matter that is not a hiring decision.
 - What the Management Team's resolution is for the team when the matter is not a hiring decision: a binding decision, or direction that returns the matter.
@@ -123,7 +125,7 @@ What an escalated issue holds depends on the matter. A hiring decision concerns 
 
 1. **No context-map row carries the escalation of a matter that is not a hiring decision** from Consensus decisions & escalation. The domain map says "Unresolved issues go to the Management Team"; the only row is for hiring decisions. No row carries the Management Team's resolution or direction back to the team for any matter; the hiring row runs "Out to the team" only.
 2. **No context-map row carries an emergency referral from this subdomain.** The Business Support map's row is "Security operations & incident response | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way"; the Management map's row names the Business Support Team as a whole. Whether a team matter that "crosses teams or cannot wait for consensus" leaves through that row, a new one, or is not this subdomain's to refer, is not recorded; nor is what makes an issue one that cannot wait.
-3. **Whether Business Support can facilitate its own disagreement** (parked, Business Support domain map, 5 December 2026). The route for the team's own hiring decision needs that step first.
+3. Settled; no longer open: Business Support's own disagreement is facilitated by a Coaching & Advice member who is not party to it (steward survey, Coaching & Advice 6, 7 December 2026).
 4. **The escalation procedure and the criteria for persistent deadlock** are still to define (operating model; `bss:catalog/contract/consensus-decision-making`; `bss:journey/unresolved-issue-escalation`, stage 1, gap).
 5. **Which steps must come first for a matter that is not a hiring decision**, and **what the resolution is for the team** on such a matter: `bss:journey/unresolved-issue-escalation` says "The Management Team has resolved the issue, and the team has recorded and applied the resolution"; the decision that an outcome only returns the matter speaks of hiring decisions only.
 6. **Whether an unresolved service complaint between teams is escalated here** (`bss:journey/service-complaint-resolution`, stage 4, gap: conflict coaching, shared services management or escalated deadlock resolution is not decided).

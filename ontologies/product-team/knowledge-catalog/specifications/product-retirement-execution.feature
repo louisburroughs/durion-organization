@@ -13,7 +13,9 @@
 #          ontologies/business-support/domain-models/journey-map.md ("Ending and transfer of contracts on product
 #          retirement, sale or spin-off", stage 6);
 #          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode);
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10, 12 and 13)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10, 12 and 13;
+#          Customer Experience 9);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
 # The step "an accountable person gives the notice" rests on the graph's candidate mode and its reason.
 # Not specified because undecided: what a customer notice holds and when it is given; which steps other than the
 #          switch-off are done here and which in Customer off-boarding, Customer environment closure, Pricing &
@@ -59,6 +61,21 @@ Feature: Product retirement execution
     When the product's records are to be disposed of or the product switched off
     Then no disposal and no switch-off is ordered
     And they are ordered once the harvest has been handed over
+
+  Scenario: One off-boarding case is opened per customer
+    Given the Management Team has decided to retire the product
+    And the product has several customers
+    When the retirement is carried out
+    Then one off-boarding case is opened in Customer success & accounts for each customer
+    And each customer's environment closure is called for and approved for that customer
+
+  Scenario: Vendors are ended and their final invoices and cards handed to Payables
+    Given the Management Team has decided to retire the product
+    And the team has vendors that serve only the product
+    When the product's vendors are ended
+    Then each vendor is ended in Product retirement execution
+    And its final invoice is handed to Payables
+    And the company card that pays it is handed to Company card administration with the vendors it pays
 
   Scenario: Nothing is carried out without the Management Team's decision
     Given the Management Team has not decided to retire the product

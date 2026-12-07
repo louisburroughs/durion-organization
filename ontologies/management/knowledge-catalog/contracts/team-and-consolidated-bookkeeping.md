@@ -16,11 +16,15 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
 ---
 
 # Team and consolidated bookkeeping: capability contract
 
-Promises every team and the corporation that the revenue, payments and payroll costs supplied for recording stand in the books of the team they belong to and in the consolidated accounts, and that the recording decides nothing about a team's budget or spending. Written for `pt:journey/operating-budget-setting`, stage 6, where the one thing asked of it (registering a team's agreed budget) is not decided; the capability's other journeys were not examined (entry, "Used by").
+Promises every team and the corporation that the revenue, payments and payroll costs supplied for recording stand in the books of the team they belong to and in the consolidated accounts, and that the recording decides nothing about a team's budget or spending. Written for `pt:journey/operating-budget-setting`, stage 6, where it registers a team's agreed budget as a fact the team owns (Product Team decision Finance 8); the capability's other journeys were not examined (entry, "Used by").
 
 ## Inputs
 
@@ -30,7 +34,8 @@ Promises every team and the corporation that the revenue, payments and payroll c
 | A payment | A payment made, with the team it belongs to (context map: "Payments") | Payables (same domain) | Open; flagged yes until decided: an expense belongs to an employee and a card to a card holder (entry, Personal data) | when a payment is recorded |
 | Payroll costs | Payroll costs, with the team they belong to (context map: "Payroll costs") | Payroll & benefits (Human Resources) | Open; flagged yes until decided: whether they arrive per person or per team (entry, open question 8). Held in Payroll & benefits | when payroll costs are recorded |
 | The team's accounts in the books | That the team has its own accounts | Accounting & financial reporting. Open: which capability opens them (entry, open question 2) | no | always |
-| A team's agreed operating budget | Open: no agreed message carries it (entry, open question 1) | Open (Team budget & P&L in a Product Team holds it; candidate role Team finance steward) | no | Open |
+| A team's agreed operating budget | The operating budget the team agreed by consensus and recorded, as an agreed message (Finance 8; Team Management 11; Talent Development other 16) | Team budget & P&L (Product Team; candidate role Team finance steward); the Business Support, Technical and Management Teams' own budget subdomains | no | when a team has agreed or revised its budget |
+| An issued service credit or refund | A credit or refund issued to a team's customer, with the team it belongs to | Revenue collection & billing operations (same domain) | no | when it is issued (Finance 10) |
 | The wish to read a team's books and actuals | Which team and which period; an input fact, not a request that is approved | Product economics & profit participation (Business Support Team); subdomains of Finance & Investor Relations | no | when the books are read |
 
 ## Outputs
@@ -40,6 +45,7 @@ Promises every team and the corporation that the revenue, payments and payroll c
 | The entry in the team's books | The item as recorded in the accounts of the team it belongs to, and in the consolidated accounts | Accounting & financial reporting | follows the input |
 | Team books and actuals | A team's books and its actuals (context map: "Team books and actuals, so Business Support can explain each team's numbers") | Product economics & profit participation (Business Support Team) | Open; flagged yes until decided (entry, Personal data) |
 | Actuals | Spending and results as recorded in the books (context map: "Actuals") | Capital planning (same domain) | no |
+| The team's actuals | Revenue and cost actuals from the books: payroll cost, supplier, expense and card spend, and issued credits and refunds as costs that reduce net subscription profit (Finance 8 and 10; Team Management 11) | Team budget & P&L (Product Team); the Business Support, Technical and Management Teams' own budget subdomains | Open; flagged yes until decided (entry, Personal data) |
 | Financial records | The records filings come from (context map: "Financial records") | Tax & statutory filings (same domain) | Open |
 | Entries held for review at the close | Entries recorded without a posting rule | Financial controller | follows the input |
 
@@ -48,6 +54,7 @@ Promises every team and the corporation that the revenue, payments and payroll c
 1. The team the item belongs to has its accounts in the books (specification, "Revenue, payments and payroll costs are recorded in the books of the team they belong to", Given; domain map, "per-team and consolidated accounts"). Open: which capability makes this true (entry, open question 2).
 2. The item is supplied by the subdomain where it arises, with the team it belongs to (context map, the three rows into Accounting & financial reporting; same scenario, When).
 3. For reading: the team and the period asked for have entries in the books (specification, "Business Support has each team's books and actuals to explain the team's numbers", Given).
+4. For registering a budget: the team agreed it by consensus and recorded the decision (specification, "A team's agreed operating budget is registered in the books as a fact the team owns", Given; Finance 8).
 
 ## Guarantees
 
@@ -58,7 +65,8 @@ Promises every team and the corporation that the revenue, payments and payroll c
 5. An entry recorded without a posting rule is reviewed by the accountable role holder at the close ("An entry that no rule posts is reviewed at the close"; rests on the capability's candidate mode).
 6. The team books and actuals are available to Business Support's Product economics & profit participation ("Business Support has each team's books and actuals to explain the team's numbers"; policy, point 4).
 7. Recording an item never approves or refuses a team's spending and never changes a team's budget ("Keeping the books decides nothing for a team"; policy, point 5).
-8. Nothing is entered in the books as a team's budget on an unrecorded link: until it is decided whether and how an agreed budget is registered, the request stops (entry, open question 1; no scenario).
+8. A team's agreed operating budget is registered in its books as a fact the team owns; registering it never changes it, and only the team changes it, by consensus ("A team's agreed operating budget is registered in the books as a fact the team owns"; Finance 8; Team Management 11; Talent Development other 16).
+9. The team's revenue and cost actuals go back to the team from the books, all of them (payroll cost, supplier, expense and card spend), and an issued credit or refund is among them as a cost that reduces net subscription profit ("A team's actuals come back from the books, credits and refunds included"; Finance 8 and 10; Team Management 11).
 
 ## Error behaviour
 
@@ -68,7 +76,6 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | --- | --- | --- | --- |
 | The team the item belongs to has no accounts in the books | `mgmt.not-ready.team-accounts-not-opened` | Nothing is recorded against another team's accounts | Have the accounts opened in Accounting & financial reporting, then start again |
 | An item is supplied without the team it belongs to | `mgmt.not-ready.book-entry-team-not-stated` (*new*) | The item is not put in any team's accounts by guess | The supplying subdomain states the team, then supplies it again |
-| A team's agreed operating budget is to be registered in the books | `mgmt.undecided.team-budget-registration-in-books` (*new*) | Nothing is entered as the team's budget (guarantee 8); the team's own record of its budget stands | Stops and raises the open question (entry, open question 1) |
 | An item belongs to a period that is closed | `mgmt.undecided.entry-for-closed-period` (*new*) | The closed period's actuals are unchanged | Stops and raises the open question (entry, open question 3) |
 | A cost belongs to several teams, or to none | `mgmt.undecided.cost-attribution-across-teams` (*new*) | The cost is not split by guess | Stops and raises the open question (entry, open question 4) |
 | An item no rule posts is to be coded and the limits AI works within are not set | `mgmt.undecided.bookkeeping-ai-limits-not-set` (*new*) | Open | Stops and raises the open question (entry, open question 7) |
@@ -88,8 +95,8 @@ Edges to other capabilities of the journey *Setting the team's operating budget*
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Consensus decision-making (`pt:capability/consensus-decision-making`) | precedes | Team and consolidated bookkeeping | Order only: the budget is agreed at stage 5, the registration is stage 6. Not `requires`: no agreed message carries the budget, so no precondition here rests on the agreement |
-| Team decision record (`pt:capability/team-decision-record`) | precedes | Team and consolidated bookkeeping | Order only: stage 5 before stage 6, for the same reason |
+| Consensus decision-making (`pt:capability/consensus-decision-making`) | precedes | Team and consolidated bookkeeping | The budget is agreed at stage 5, the registration is stage 6. Precondition 4 now rests on the agreement (Finance 8); a change to `requires` is for the graph (pass 2 notes) |
+| Team decision record (`pt:capability/team-decision-record`) | precedes | Team and consolidated bookkeeping | Stage 5 before stage 6; as above |
 
 ## Links
 
@@ -101,7 +108,7 @@ Edges to other capabilities of the journey *Setting the team's operating budget*
 
 ## Open questions
 
-1. Whether and how a team's agreed operating budget is registered in the books (entry, open question 1). It is the only thing `pt:journey/operating-budget-setting` asks of this capability, and it is not decided; guarantee 8 and `mgmt.undecided.team-budget-registration-in-books` mark it.
+1. *Settled* (Finance 8; Team Management 11; Talent Development other 16): the agreed budget is registered (guarantee 8). Still open: the context-map rows carrying it, and the actuals, between the books and each team's budget subdomain.
 2. Precondition 1 has no capability recorded that makes it true (entry, open question 2).
 3. The personal-data cells follow from what Payroll & benefits and Payables hand over, which is not stated (entry, Personal data and open question 8).
 4. Guarantee 5 rests on the graph's reason for the candidate mode only; what the review tests is not recorded (entry, open question 6).

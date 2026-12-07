@@ -36,7 +36,7 @@ operations:
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "The row ends in Profit participation allocation; used here inside the Finance domain's shared kernel (contract open question 1)."
+        note: "Lands in Team budget & P&L, where Profit participation allocation and Pricing & subscriptions read it (Financial Advisory 3; contract open question 1, settled)."
       - fact: "The product-level P&L view"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
@@ -64,7 +64,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 2: where the explained P&L arrives in the team, and whether the team reads its own books."
+    open_note: "Contract open question 2: whether the team reads its own books. (Open question 1, where the explained P&L arrives, is settled by Financial Advisory 3.)"
 
   - id: "pt:operation/product-p-l-review/record-p-l-reading"
     purpose: "Record the team's reading of its product P&L for the closed period: its results and what drove them."

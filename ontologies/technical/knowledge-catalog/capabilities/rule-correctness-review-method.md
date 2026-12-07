@@ -19,6 +19,8 @@ sources:
   - pt:catalog/policy/domain-agents-propose-stewards-decide
   - pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
   - tech:catalog/capability/ontology-rule-correction-method
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 20)
 ---
 
 # Rule correctness review method
@@ -54,7 +56,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 *Proposed* outline, drawn from the Product Team's written review and the journey, not from a decision:
 
-1. Start from an approved rule and a stated reason: a due review, or a flag from coverage or freshness measures (`pt:journey/rule-correctness-review`, trigger and stage 1; `pt:catalog/contract/rule-correctness-review`, preconditions 1 and 2).
+1. Start from an approved rule and a stated reason: a due review, or a flag from coverage or freshness measures (`pt:journey/rule-correctness-review`, trigger and stage 1; `pt:catalog/contract/rule-correctness-review`, preconditions 1 and 2). The method carries the criteria by which a team picks rules for review (decided 7 December 2026, Product Ontology 12); what the criteria say is not yet written.
 2. Weigh the rule against practitioner evidence and real cases, each with its provenance; consistency with the rest of the catalog is never enough on its own (graph description; `pt:catalog/contract/rule-correctness-review`, guarantee 3).
 3. AI may gather and compare the evidence; a person judges (`pt:catalog/policy/domain-agents-propose-stewards-decide`, point 2; guide 6, "AI-generated work stays subject to human accountability", Proposed).
 4. End with one of the review's outcomes: confirmed, passed to Catalog error correction, or passed to remodeling (`pt:journey/rule-correctness-review`, outcome; names *Proposed* in the Product Team's entry). A rule found wrong is corrected with the correction method from Ontology engineering methods, not with this one.
@@ -78,12 +80,13 @@ Settled by a domain map, a context map, a recorded decision, the guidelines or a
 - **Consistent is not right.** The method never lets a rule pass on consistency alone (graph description, "not only consistent"); the consistency checks are a different capability (`tech:capability/ontology-consistency-checking`).
 - **Correcting is not this method.** A rule found wrong is corrected with the method from Ontology engineering methods (graph relation; `tech:capability/ontology-rule-correction-method`).
 - **A team's case is shared only by its choice.** Whether the team shares a case is the Product Team's choice (`tech:journey/wrong-rule-lesson-feedback`, stage 2, gap).
+- **It governs a review, and a team may review without it.** The method governs a rule review in Catalog stewardship & change control; the team picks rules by the method's criteria, and may review without the method, recording that it did (decided 7 December 2026, Product Team survey decisions, Product Ontology 12).
+- **It is the method at confirmation when a team corrects a catalog error.** A Product Team correcting a catalog error uses this method at confirmation (stage 2 of `pt:journey/catalog-error-correction`), and then the ontology rule correction method for the correction and tracing; the Product Team stays accountable for its catalog (decided 7 December 2026, Management survey decisions, Shared Operations other 20).
 
 Not settled; each is an open question:
 
-- What selects a rule for review (1).
+- What the selection criteria say (1).
 - Where a review outcome, especially a confirmation, is recorded (2).
-- Which Technical Team method applies at stage 2 of `pt:journey/catalog-error-correction` (3).
 - How a team learns of a new version (4).
 - How a shared case reaches the Technical Team (5).
 
@@ -120,9 +123,9 @@ None in the method. The evidence a team weighs (a practitioner's account, a cust
 
 ## Open questions
 
-1. **What selects a rule for review** (risk, age, use) is not decided (gap, `pt:journey/rule-correctness-review`, stage 1). The method has no selection step until it is (code `pt.undecided.rule-review-selection-not-defined`).
+1. **What the selection criteria say.** Decided 7 December 2026 (Product Ontology 12): the team picks rules for review by the method's criteria. What they weigh (risk, age, use) is not yet written (gap, `pt:journey/rule-correctness-review`, stage 1); until it is, the method states no criterion on an assumption (code `pt.undecided.rule-review-selection-not-defined`, which can retire once the criteria are written).
 2. **Where the outcome is recorded.** Stage 4 records it in Catalog version history and Model decision record, but Catalog version history records only approved meaning; where a confirmation is recorded is not defined (`pt:catalog/contract/rule-correctness-review`, open question 3). The method names no place.
-3. **Which method at stage 2 of `pt:journey/catalog-error-correction`.** The decision supplies this method; that stage uses the correction method instead (`pt:catalog/capability/rule-correctness-review`, open question 1). Needs agreement from `pt-product-ontology`.
+3. **Which method at stage 2 of `pt:journey/catalog-error-correction`.** Decided 7 December 2026 (Shared Operations other 20): this method at confirmation, then the ontology rule correction method (Exceptions). The journey's stage 2 still uses the correction method in the graph; the graph change is for the Product Team's steward (needs agreement from `pt-product-ontology`).
 4. **Notice of a new version.** How a team learns that the method changed is not defined; no capability covers it.
 5. **Shared cases.** No route is defined for a case a team chooses to share (`tech:journey/wrong-rule-lesson-feedback`, stage 2, gap).
 6. **Agents' rule proposals.** The graph relates the Agent methods engineer for "consistency with how domain agents propose rules for stewards"; how the two methods are kept consistent is not recorded. Needs agreement from `tech-ai-agent-engineering`.

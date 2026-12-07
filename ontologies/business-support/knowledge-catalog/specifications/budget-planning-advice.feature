@@ -7,7 +7,9 @@
 #          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
 # rules: bss:catalog/policy/financial-advice-is-advisory, pt:catalog/invariant/consensus-not-voting
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle;
 # see the capability entry's open questions for the rest.
@@ -58,3 +60,10 @@ Feature: Budget planning advice
     Given budget planning advice has been prepared for the team
     When the Pricing and budget advisor has not yet reviewed it
     Then the advice is not given to the team
+
+  Scenario: The advice comes on the team's draft, before its consensus
+    Given the team has drafted its operating budget in Team budget & P&L
+    And the team has not yet agreed the budget by consensus
+    When the team asks the Business Support Team for budget planning advice
+    Then the advice is given on the draft
+    And the team agrees its budget by consensus only after it has the advice

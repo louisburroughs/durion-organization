@@ -13,6 +13,9 @@
 # Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management 11): every
 #          request for help in a disagreement goes through this capability, which gains a check of remaining steps; the
 #          Consensus facilitator may also offer it after a failed facilitation; any member may ask alone.
+#          (ontologies/business-support/domain-models/decisions-steward-survey.md, Coaching & Advice 4): a person asks
+#          and AI may only draft; the team's own operation is the request; the team's record closes when Business
+#          Support reports that the help has ended.
 # Not specified because undecided: by which context-map link the request reaches Business Support; what the request says about the matter and the members; what
 #          happens when a request is withdrawn or changed; whether a matter that is not a hiring decision must go to
 #          facilitation before escalation. See Open questions in capabilities/facilitation-and-mediation-requests.md.
@@ -64,3 +67,17 @@ Feature: Facilitation, coaching and advice requests
     When the Consensus facilitator offers a check of the steps that remain before escalation, or a member asks for one
     Then the check is asked of Business Support through Facilitation, coaching and advice requests
     And the team still decides whether to escalate
+
+  # Business Support steward survey, Coaching & Advice 4 (7 December 2026).
+  Scenario: A person asks and AI only drafts the request
+    Given a member wants Business Support's help in a disagreement
+    When an AI agent has drafted the request
+    Then the request is made only when a person asks
+    And the team's own request is the request Business Support receives
+
+  # Business Support steward survey, Coaching & Advice 4 (7 December 2026).
+  Scenario: The team's record of a request closes when Business Support reports that the help has ended
+    Given the team has asked Business Support for help and the request is open
+    When Business Support reports that the help has ended
+    Then the team's record of the request is closed
+    And nothing that was said in the help is added to the team's records

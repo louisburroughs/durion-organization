@@ -13,6 +13,10 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-catalog/glossary.md (The books; Actuals; Closed period)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
 ---
 
 # Team and consolidated bookkeeping
@@ -40,13 +44,13 @@ Candidate. Mode: AI-autonomous, with a deterministic secondary mode. Provider: i
 
 Revenue, a payment or payroll costs are supplied for recording, by Revenue collection & billing operations, Payables or Payroll & benefits (Management context map, section 1).
 
-In `pt:journey/operating-budget-setting`, stage 6 ("Registration of the agreed budget in the books"), it would start when a team has agreed its operating budget by consensus and recorded the decision (stage 5). Nothing recorded carries the budget here: the stage carries the gap "No agreed message carries the team's agreed budget to the Management Team's books; the context map only shows spend reported back against it". See Open questions 1.
+In `pt:journey/operating-budget-setting`, stage 6 ("Registration of the agreed budget in the books"), it starts when a team has agreed its operating budget by consensus and recorded the decision (stage 5): Team budget & P&L sends the agreed budget to Accounting & financial reporting as an agreed message (Product Team decision Finance 8). Every team's agreed budget is written to the books in the same way (Business Support decision Team Management 11; Technical decision Talent Development other 16).
 
 ## Ends when
 
 The item stands in the books of the team it belongs to, and the corporation's consolidated accounts are kept from the same records (domain map: "per-team and consolidated accounts"). The team books and actuals are available to Business Support, so it can explain each team's numbers (context map).
 
-The journey's stated outcome is "An agreed operating budget is recorded by the team and known to the Management Team's books". The second half has no source behind it yet (Open questions 1).
+The journey's stated outcome is "An agreed operating budget is recorded by the team and known to the Management Team's books". The agreed budget stands in the books as a fact the team owns: the team still owns and changes it by consensus, and spend is reported against it. Revenue and cost actuals go back to the team from the books (all actuals: payroll cost, supplier, expense and card spend), and an issued service credit or refund reaches the team as a cost that reduces net subscription profit (Product Team decisions Finance 8 and 10; Business Support decision Team Management 11).
 
 ## Exceptions
 
@@ -54,10 +58,10 @@ Settled by a map, a decision or a catalog entry:
 
 - Billing data is not the books: the standard billing service is separate from the finance system, and its configuration and data sit in Revenue collection & billing operations (domain map, Decisions from review, "Is the standard billing service part of the finance system?"). Revenue reaches the books as "revenue by team".
 - Keeping the books decides nothing for a team ([policy](../policies/books-kept-per-team-and-consolidated.md), point 5).
+- A team's agreed operating budget is registered in the books as a fact the team owns; registering it never changes it (Finance 8; Team Management 11; Talent Development other 16).
 
 Not settled; each is an open question:
 
-- A team's agreed operating budget is to be registered in the books (Open questions 1).
 - The team has no accounts in the books yet (a newly formed team): which capability opens them is not recorded (Open questions 2).
 - An item belongs to a period that is closed (Open questions 3).
 - A cost belongs to several teams, or to none (Open questions 4).
@@ -94,7 +98,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **Is a team's agreed operating budget registered in the books, and how?** No agreed message carries it (journey gap, stage 6; Product Team entry for operating budget planning, open question 6). The graph description of this capability names revenue, payments and payroll costs, not budgets. Whether the budget is held here, in Payables (which reports spend "against the team's budget"), or only by the team is not decided. No scenario covers it; the contract stops on `mgmt.undecided.team-budget-registration-in-books`.
+1. *Settled* (Product Team decision Finance 8; Business Support decision Team Management 11; Technical decision Talent Development other 16): every team's agreed operating budget is sent to Accounting & financial reporting as an agreed message and registered here as a fact the team owns. Still open: the context-map rows that carry it from the Business Support, Technical and Management Teams' budget subdomains, and the graph description, which names revenue, payments and payroll costs only.
 2. Which capability opens a team's accounts. Earlier contracts name this one (team spend reporting, precondition 1); `mgmt:journey/venture-financial-setup` places the opening at its stage 3. Not recorded as a capability of its own.
 3. What is done with an item that belongs to a closed period. The glossary calls a closed period "closed and final"; no rule says where the item then goes.
 4. How a cost that belongs to several teams, or to none, is attributed, including whether Business Support services are charged to a team (journey gap, stage 2).
@@ -102,4 +106,4 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 6. Which accounting policies and standards the books follow, and what "reviewed at the close" tests (the graph's reason is the only source for the review).
 7. The limits AI works within when it codes an entry no rule posts (which entries, up to what size, and what is held for a person) are not set.
 8. No contributing role is named for payroll costs, and the row "Payroll & benefits to Accounting & financial reporting, Payroll costs" crosses from Human Resources, where "personal data stays inside this domain". What crosses (totals per team, or more) is for Human Resources to state in the contract for that row.
-9. The Management, Business Support and Technical Teams have budgets of their own; whether stage 6 of their budget journeys raises the same question as 1 was not examined.
+9. The Management, Business Support and Technical Teams have budgets of their own; each team's agreed budget is written to these books in the same way (Team Management 11; Talent Development other 16). Their budget journeys' stages were not examined.

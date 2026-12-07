@@ -11,7 +11,7 @@ context_map_link:
   carries: "Notice when an AI model provider changes a model or ends support"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/automation-agent-tooling, pt:subdomain/product-engineering]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, tech:catalog/policy/model-providers-watched-in-automation-agent-tooling, tech:catalog/capability/model-provider-watch, tech:catalog/specification/model-provider-watch, tech:catalog/contract/model-provider-watch]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, tech:catalog/policy/model-providers-watched-in-automation-agent-tooling, tech:catalog/capability/model-provider-watch, tech:catalog/specification/model-provider-watch, tech:catalog/contract/model-provider-watch, "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)"]
 ---
 
 # Automation & agent tooling to Product engineering, model change notice: cross-domain contract
@@ -29,7 +29,7 @@ The two maps word what crosses the same way. The Technical map names no receivin
 
 Automation & agent tooling (Technical Team, AI & Agent Engineering) owns the meaning of the notice. Product engineering (Product Team) is its customer and owns what follows in the product. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
-Source capability: `tech:capability/model-provider-watch`. Receiving journeys: `pt:journey/ai-model-change` (stage 1) and `pt:journey/external-change-into-roadmap` (stage 1); in `pt:journey/team-vendor-exit` (stage 1) the receiving roles sit in other subdomains (open question 1).
+Source capability: `tech:capability/model-provider-watch`. Receiving journeys: `pt:journey/ai-model-change` (stage 1) and `pt:journey/external-change-into-roadmap` (stage 1); in `pt:journey/team-vendor-exit` (stage 1) the receiving roles sit in other subdomains, and Product engineering passes the notice to Purchasing & outside services and SRE inside the team (Product Team decisions-steward-survey, Finance other 18).
 
 ## Exposed
 
@@ -42,7 +42,7 @@ Source capability: `tech:capability/model-provider-watch`. Receiving journeys: `
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Which models the team's product depends on | Open: nothing is recorded as flowing back on this row, which is one-way; the watch knows a team only from the register of adopted integrations (open question 2) | no | Open |
+| Which models the team's product depends on | The AI models the Product Team records with the components it ships, read by the watch from the product's shipped-component record; not kept in the one register (Technical decisions-steward-survey, Architecture & Standards 9; Finance other 18). Open: whether this row or another carries it (open question 2) | no | To tell the team |
 
 ## Permitted interactions
 

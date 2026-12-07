@@ -13,6 +13,8 @@ sources:
   - bss:catalog/policy/who-may-request-a-legal-hold
   - mgmt:catalog/contract/corporate-records-keeping
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
 ---
 
 # Lawsuit and claim intake
@@ -52,6 +54,8 @@ Settled by the sources:
 - Nothing is recorded as a claim, and no legal hold is requested, until a role holder has confirmed it (graph, mode; candidate).
 - The legal hold is requested directly; what it covers is set in Records management & retention (policy, point 5; `bss:catalog/contract/legal-hold-handling`, guarantee 1).
 - A notice that opens a government inquiry or audit is not a claim; it goes to Compliance ([policy](../policies/compliance-leads-every-government-inquiry.md)).
+- When a question about what a contract obliges becomes a dispute, Business Support's Contract support passes it whole to Disputes & claims and continues only as dispute case support (steward survey, Business Support, Legal 7). This holds in `mgmt:journey/customer-dispute-claim` and `mgmt:journey/supplier-or-third-party-claim` as in any other.
+- Disputes & claims asks to lift only the legal holds it requested itself, through its own capabilities; a hold placed by Compliance or Legal is not lifted at its request (steward survey, Business Support, Data Management & Security 13).
 
 Not settled; each is an open question:
 
@@ -59,7 +63,7 @@ Not settled; each is an open question:
 - A claim by an employee or former employee, which the journey says "leads to" Employment & separation.
 - When a vendor issue becomes a claim.
 - What must be done by when after service: no law is in the RAG.
-- Who asks for the hold to be released, and when.
+- When a hold Disputes & claims requested is released.
 
 ## Rules it depends on
 
@@ -86,7 +90,7 @@ Not settled; each is an open question:
 1. No context-map row carries a lawsuit or claim served on the corporation from Governance to Disputes & claims; the graph and `mgmt:catalog/contract/corporate-records-keeping` (Outputs) both name the hand-over. Needs agreement from `mgmt-strategy-governance`.
 2. How a claim by an employee or former employee is shared with Employment & separation, and what personal data crosses. *Decided in part 7 December 2026 (steward survey Risk & Compliance 15):* a context-map row runs from Employment & separation straight to Disputes & claims (as do rows from Customer success & accounts and Accounting & financial reporting); what passes back is not stated. Needs agreement from `mgmt-human-resources`.
 3. No context-map row carries the claim's exposure to Accounting & financial reporting for a provision (stage 4); Enterprise risk is in the same domain.
-4. Who asks for the legal hold to be released, and when (`mgmt:journey/legal-hold`, stage 4, gap).
+4. When the legal hold is released (`mgmt:journey/legal-hold`, stage 4, gap). *Decided in part (steward survey, Business Support, Data Management & Security 13):* only Disputes & claims, which requested the hold, may ask to lift it, through its own capabilities.
 5. What a legal hold request must hold is not recorded (`bss:catalog/policy/who-may-request-a-legal-hold`, open question 3).
 6. *Decided (steward survey Risk & Compliance 15):* intake runs beside the first legal reading from Business Support and does not wait for it (both are at stage 2).
 7. Whether a threatened claim, or a demand not yet made formally, is taken in, and whether a hold is requested for it.

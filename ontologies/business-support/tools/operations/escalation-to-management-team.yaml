@@ -95,7 +95,7 @@ operations:
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
         required: conditional
-        note: "When the issue is a hiring decision. Open for other matters (contract open question 5); facilitation of the team's own disagreement is parked (open question 3)."
+        note: "When the issue is a hiring decision. Open for other matters (contract open question 5). The team's own disagreement is facilitated by a Coaching & Advice member not party to it (steward survey, Coaching & Advice 6)."
     outputs:
       - fact: "That the Business Support Team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
         to: "mgmt:subdomain/governance"
@@ -109,7 +109,6 @@ operations:
       - "bss.not-ready.own-consensus-not-sought"
       - "bss.not-ready.own-failed-consensus-not-judged-by-members"
       - "bss.not-ready.own-consensus-facilitation-not-tried"
-      - "bss.undecided.consensus-facilitation-of-own-team"
       - "bss.undecided.own-persistent-deadlock-criteria"
       - "bss.undecided.own-escalation-procedure-not-defined"
       - "bss.undecided.own-service-complaint-escalation-route"
@@ -237,7 +236,7 @@ events:
 
 open_questions:
   - "No event is written for an escalated matter that is not a hiring decision, for the Management Team's outcome coming back, or for an emergency referral: no context-map row and no cross-domain contract carries any of them from this subdomain (contract open questions 1 and 2)."
-  - "No operation asks for consensus facilitation or for escalation readiness guidance: those are Coaching & Advice capabilities; that facilitation was tried is an input fact. Whether Business Support can facilitate its own disagreement is parked (contract open question 3)."
+  - "No operation asks for consensus facilitation or for escalation readiness guidance: those are Coaching & Advice capabilities; that facilitation was tried is an input fact. Business Support's own disagreement is facilitated by a Coaching & Advice member not party to it (steward survey, Coaching & Advice 6)."
   - "The members' judgement that consensus has failed must come from the members, but the graph has no role id for a team member as such; the caller is the candidate Business Support consensus steward role only."
   - "Whether the event carries personal data depends on what an escalated hiring decision holds, which is open (cross-domain contract, open question 2); it is flagged true until decided."
   - "No operation withdraws an escalation; what happens when the team resolves the issue itself after escalating is open (contract open question 10)."

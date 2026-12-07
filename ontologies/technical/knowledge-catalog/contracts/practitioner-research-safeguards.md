@@ -23,6 +23,8 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/04-practitioner-research.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
 ---
 
 # Practitioner research safeguards: capability contract
@@ -63,6 +65,8 @@ Promises every Product Team that runs practitioner research a set of safeguards,
 5. The Technical Team approves or stops nothing of a team's research, obtains no consent from practitioners and holds no team's research records; the team holds them and carries out the retention rule ("The safeguards approve no team's research and hold no research records"; policy, point 7; retention policy, point 2; Technical context map, design principles 1 and 2).
 6. The safeguards hold no personal data (entry, Personal data).
 7. The safeguards are offered for adoption; they bind a Product Team only where Standards approves them or where they carry Business Support's privacy policy ("The safeguards are offered for adoption and bind only where approved or carrying privacy policy"; decided 7 December 2026, Knowledge Engineering 1).
+8. The safeguards state that the team doing the research records consent and keeps the personal data in its own restricted store under the retention schedule, with sensitivity following Business Support's data classification, and that a privacy referral to Privacy & data protection runs alongside the research without stopping it (policy, point 9; decided 7 December 2026, Data Management & Security 18).
+9. The safeguards state that practitioner evidence is attributed to a pseudonymous research record in the RAG, with names kept in the team's restricted research store (policy, point 10; decided 7 December 2026, Product Ontology 4).
 
 Not promised, because nothing recorded supports it: how consent is obtained or recorded (entry, open question 1); which jurisdictions' law the safeguards meet (open question 2); that teams are told when a safeguard changes (open question 5); that the safeguards meet any law.
 
@@ -110,7 +114,7 @@ Edges to other capabilities of `bss:journey/privacy-requirements-lifecycle` only
 
 ## Open questions
 
-1. How consent is obtained and recorded (entry, open question 1).
+1. In what form consent is recorded (entry, open question 1); who records it is decided (guarantee 8).
 2. Which jurisdictions' law applies (entry, open question 2); no source in the RAG.
 3. The retention period for research recordings and transcripts (entry, open question 3).
 4. How a changed privacy or retention rule reaches Practitioner research methods (entry, open question 4): precondition 3 and the third input are open.

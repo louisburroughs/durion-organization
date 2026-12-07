@@ -15,6 +15,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 2)
 ---
 
 # Role and pay frameworks: capability contract
@@ -26,7 +28,7 @@ Promises every team that each role it may hire into is published with a known ba
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A reason to set or revise roles or rates | A workforce plan, a new country or region, or a market review | Talent acquisition (people strategy and workforce planning) | no | when roles or rates are set or revised |
-| The yearly inflation adjustment | The costed change to the published rates, agreed by Management Team consensus (steward survey Human Resources 11) | Consensus decisions & escalation (Team Management); the costing source is not named | no | yearly |
+| The yearly inflation adjustment | The costed change to the published rates, agreed by Management Team consensus (steward survey Human Resources 11) | Consensus decisions & escalation (Team Management); the planned adjustment is costed in Pricing, budgeting & expense advisory (Business Support), not in cost allocation (Financial Advisory 1) | no | yearly |
 | A team's request for a role that is not published | The role a team needs (steward survey Human Resources 12) | The requesting team's Membership & hiring | no | when a team requests a role |
 | The role competencies | The competencies of each role, published with it | Role competency definition (Talent acquisition) | no | always (steward survey Human Resources 12) |
 | The Technical Team's skills framework | The skills framework, read to check it fits the competencies | Technical Team (no context-map row names it) | no | when the frameworks are set or revised (steward survey Human Resources 12) |
@@ -41,6 +43,7 @@ Promises every team that each role it may hire into is published with a known ba
 | The same frameworks, for training and materials | Role and pay frameworks | People-practice training & materials (Business Support) | no |
 | The answer to a team's request for a role | Whether the Management Team publishes the role | The requesting team's Membership & hiring | no |
 | That the frameworks are published, for announcement | A fact that names nobody | Internal corporate announcements (Brand & corporate communications) | no |
+| The published role and pay framework, read for advancement criteria | Published roles and rates, as published; the Technical Team's criteria are not published before it (Talent Development 2) | Advancement criteria definition (Technical Team, Advancement & transfer pathways) | no |
 
 No output states the pay of a named person: the rate belongs to the role.
 
@@ -81,6 +84,9 @@ No output states the pay of a named person: the rate belongs to the role.
 | New-hire intake (`mgmt:capability/new-hire-intake`) | requires | Role and pay frameworks | The employee holds the published role at its published rate (intake specification, "The new employee's role and base pay are the published ones") |
 | Employment agreements (`mgmt:capability/employment-agreements`) | requires | Role and pay frameworks | The agreement carries the published role and rate (agreements specification, first scenario) |
 | Role and pay frameworks | parallel_with | Hiring procedures (`mgmt:capability/hiring-procedures`) | Both are published for stage 3; neither is produced from the other |
+| Advancement criteria definition (`tech:capability/advancement-criteria-definition`) | requires | Role and pay frameworks | Criteria are published only after the role and pay framework is published, and read it (Talent Development 2; edge proposed in the Technical notes) |
+
+The frameworks and the Technical Team's skills framework are drafted in parallel; neither waits for the other (Talent Development 2). Only publication is ordered: the frameworks are published before the advancement criteria.
 
 ## Links
 

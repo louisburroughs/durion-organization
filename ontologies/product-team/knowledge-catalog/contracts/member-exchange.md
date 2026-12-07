@@ -29,7 +29,7 @@ Promises the team that an exchange of members is its own agreement, made by cons
 | The proposal of an exchange | Which teams, and which member would leave and which would join | Membership & hiring (Membership coordinator), or the other team. From where in the other team is Open (open question 2) | yes; held in Membership & hiring | always |
 | The team's consensus decision on the exchange | That the team agrees to the exchange, or that the matter is undecided | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | yes; held in Membership & hiring | always |
 | The other team's agreement | That the other team has agreed to the exchange, by its own decision | Open: no context-map row carries it, and how it is recorded is not defined (open question 2) | yes; held in Membership & hiring | always |
-| The agreement of each member concerned | That the member agrees to move | Open (open question 1) | yes | Open: no rule says it is a condition |
+| The agreement of each member concerned | That the member agrees to move, or withdraws that agreement before the move takes effect | The member concerned (Management steward survey, Human Resources 10) | yes | always |
 
 ## Outputs
 
@@ -37,12 +37,14 @@ Promises the team that an exchange of members is its own agreement, made by cons
 | --- | --- | --- | --- |
 | The agreed exchange | Which teams, which member leaves and which joins | Responsibilities & TMLUs (TMLU steward; context map, "new members"). To the other team, the Management Team and Business Support: Open, no context-map row carries it (open question 3) | yes; held in Membership & hiring |
 | No exchange | That no exchange was agreed | The team | no |
+| The agreed move, reported | The agreed exchange, with each moving member's agreement, and any withdrawal before the move takes effect | Advancement outcome intake, Talent retention, Management Team (`mgmt:capability/advancement-outcome-intake`; Management steward survey, Human Resources 10). No context-map row carries it yet | yes |
 
 ## Preconditions
 
 1. An exchange of members has been proposed, by the team or by another team (specification, Background; trigger of `pt:journey/member-exchange`).
 2. To record an agreed exchange: the team has reached consensus on the exchange (scenario "An exchange agreed in each team is the agreed exchange"; made true by `pt:capability/consensus-decision-making`).
 3. To record an agreed exchange: the other team has agreed to it (scenarios "An exchange agreed in each team is the agreed exchange" and "The team cannot arrange an exchange alone"). What makes it true in the other team, and how it is shown, is Open (open question 2).
+4. To record an agreed exchange: each member who moves has agreed to the move (scenario "No member moves without agreeing"; Management steward survey, Human Resources 10).
 
 No vacancy, published role, budget result or approval is a precondition here: none is recorded for an exchange. Whether any should be is open question 4.
 

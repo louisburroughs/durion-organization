@@ -5,7 +5,8 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition),
 #          ontologies/management/domain-models/context-map.md (Product Teams and Talent acquisition;
 #          Talent acquisition and Talent retention, new-hire handover),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6, 8)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6, 8),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: a selection that does not fit the procedures, the budget or the
 # published rate; a selected person who withdraws; eligibility and identity checks; where the offer falls
@@ -102,6 +103,13 @@ Feature: New-hire intake
       | Business Support Team |
       | Technical Team        |
       | Management Team       |
+
+  Scenario: A Business Support hire is received only from the team
+    Given a person has been screened for a Business Support Team vacancy
+    And the Business Support Team has not handed the person over
+    When the person is put to new-hire intake by anyone other than the team
+    Then intake does not take the person in
+    And intake waits for the team's own hand-over of its selected hire
 
   Scenario: A hire for a CEO or CTO founder role is not taken in through a team's hiring
     Given a hire is for the CEO or CTO founder role

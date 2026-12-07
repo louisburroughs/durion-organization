@@ -114,7 +114,6 @@ operations:
     errors:
       - "pt.not-found.subscription-payment-terms-not-found"
       - "pt.not-permitted.service-stop-sits-in-central-billing"
-      - "pt.undecided.payment-terms-split-with-central-billing"
     permission: "pt:permission/payment-terms-and-service-suspension/read-service-stop-status"
     callers:
       roles:
@@ -124,7 +123,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Where the team reads the status, and the split with the Management Team's non-payment capabilities, are open (contract open questions 1 and 2)."
+    open_note: "The split with central billing is settled (steward survey, Finance & Investor Relations 5: Revenue collection sets the stop or resumption, the billing integration applies it and reports back, Pricing & subscriptions activates subscriptions). Where the team reads the status is still open (contract open question 2)."
 
 open_questions:
   - "No event is defined: the status row is owned on the Management side and no cross-domain contract for it is written."

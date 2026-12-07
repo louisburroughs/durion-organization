@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/application-intake]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1)]
 ---
 
 # Application intake
@@ -33,6 +33,8 @@ Candidate, from the graph: **deterministic**, **in-house**. "Receiving, acknowle
 
 An application from a candidate, or a candidate shortlist from a recruiting partner, arrives for a team's open role. Both flows are recorded in the context map, section 3: "Candidates | Candidate screening support | applications | Into Business Support" and "Recruiting partners & agencies | Candidate screening support | candidate shortlists | Into Business Support". Both come through an anti-corruption layer.
 
+For every open role of the Business Support Team, intake and the applicant record start at the first application, whether or not the team has asked for screening; Candidate screening support is added only when the team asks (decided 7 December 2026, steward survey Team Management 1).
+
 ## Ends when
 
 The application or shortlist has been filed against the open role in Candidate screening support, where the applicant record is kept ([applicant record keeping](applicant-record-keeping.md)).
@@ -41,7 +43,7 @@ The application or shortlist has been filed against the open role in Candidate s
 
 - Intake makes no judgement: it neither filters candidates nor selects or rejects one. Filtering is [preliminary candidate screening](preliminary-candidate-screening.md); the hiring decision is the team's.
 - Applications are never stored in this repository.
-- Not decided, so not specified: an application or shortlist that arrives for a role that is not open; a shortlist from a partner the team has not engaged; whether intake runs for a role the team has not asked to have screened; what a candidate is told on receipt.
+- Not decided, so not specified: an application or shortlist that arrives for a role that is not open; a shortlist from a partner the team has not engaged; whether intake runs for another team's role that the team has not asked to have screened (for the Business Support Team's own roles it does: Team Management 1); what a candidate is told on receipt.
 
 ## Rules it depends on
 
@@ -74,7 +76,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 
 ## Open questions
 
-1. Does intake run only for a role the team has asked to have screened, or for every open role? The domain map gives Candidate screening support "preliminary filtering of candidates at a team's request"; `bss:journey/member-hiring` places intake at stage 4, before screening "on request" at stage 5. The answer would change the journey's stages.
+1. *Decided 7 December 2026 for the Business Support Team's own roles (Team Management 1):* intake and the applicant record run for every open role of the Business Support Team from the first application, and screening is added only on request, which matches `bss:journey/member-hiring` (intake at stage 4, screening "on request" at stage 5). For other teams' roles that are not to be screened it is still open.
 2. Where job adverts are published, and where that sits, is not placed in any domain map (gap in `bss:journey/candidate-screening-request`, stage 3). Without it, how a candidate's application reaches intake is not described.
 3. What happens to an application or shortlist that arrives for a role that is not open, or from a partner the team has not engaged. It holds personal data, so the answer depends on the privacy requirements (Privacy & data protection) and on the jurisdiction.
 4. What a candidate is told on receipt (acknowledgement, privacy notice) and what may be collected: privacy requirements are not written. US federal and the states involved, which are not listed; Canada after.

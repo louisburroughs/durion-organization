@@ -16,11 +16,12 @@ sources:
   - tech:catalog/policy/one-standard-billing-service-for-every-product
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
   - tech:catalog/contract/shared-vendor-selection
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
 ---
 
 # Billing service sourcing
 
-Sources the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. It sources; it holds no contract with the provider, configures nothing in the service, runs no billing and collects no revenue.
+Sources the one standard billing service for every product. The billing service is a bought product (Business Support steward-survey decisions, Coaching & Advice 15), so card data and sales-tax handling stay with the provider. It sources; it holds no contract with the provider, configures nothing in the service, runs no billing and collects no revenue.
 
 ## Where it sits
 
@@ -30,7 +31,7 @@ The graph relates the capability to:
 
 - the Management Team's **Revenue collection & billing operations** ("setting of the billing requirements; destination of the service"). The context maps carry it: Technical context map, Management Team, "Component sourcing (build or buy) | billing requirements ⇄ standard billing service | Two-way"; Management context map, "Technical Team | Revenue collection & billing operations | Billing requirements out; the standard billing service back | Two-way".
 - the Management Team's **Procurement** ("the contract and the relationship with the billing provider"). The row that reaches Procurement is "Selection of vendors every product depends on", which [Shared vendor selection](shared-vendor-selection.md) carries, not this capability.
-- the Product Team's **Pricing & subscriptions** ("use of the provider for subscriptions and invoices"). No context-map row runs between Component sourcing and Pricing & subscriptions (Open questions 6).
+- the Product Team's **Pricing & subscriptions** ("use of the provider for subscriptions and invoices"). Subscriptions are put in place in Pricing & subscriptions, and a non-payment stop is carried out in the billing service by Revenue collection & billing operations (Coaching & Advice 15); neither is this capability's work. No context-map row runs between Component sourcing and Pricing & subscriptions (Open questions 6).
 - **Billing service providers**, an external party (Technical context map, External parties: "Billing service providers | Component sourcing (build or buy) | standard billing service | Two-way"), always through an anti-corruption layer: a provider's own product model is translated into Durion's terms at the edge.
 
 ## Roles
@@ -63,11 +64,12 @@ Settled by a recorded decision or a catalog rule:
 - **Sourcing holds no contract.** The contract with the provider is held and the relationship owned in Procurement ([policy](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md), point 2).
 - **Sourcing runs and configures nothing.** The service's configuration and data sit in Revenue collection & billing operations, staff access to the provider's console in Workplace technology & support (Management domain map, Decisions from review, "Is the standard billing service part of the finance system?"); each product runs its own billing and revenue is collected centrally ([policy](../policies/one-standard-billing-service-for-every-product.md), point 4).
 - **A comparison prepared with AI is not a result.** A person leads (graph mode reason; candidate).
+- **The billing service is bought.** Building it is not weighed; candidates are bought products (Coaching & Advice 15; Open questions 2, settled).
+- **Subscriptions and non-payment stops are not sourcing's.** Pricing & subscriptions puts subscriptions in place; Revenue collection & billing operations carries out a non-payment stop in the billing service (Coaching & Advice 15).
 
 Not settled; each is an open question:
 
 - Which part of choosing the provider is this capability's and which is Shared vendor selection's (Open questions 1).
-- Whether a third party is decided or only expected (Open questions 2).
 - What the billing requirements hold, and what is handed back and when (Open questions 3).
 - Whose agreement the choice needs (Open questions 4).
 
@@ -98,7 +100,7 @@ None is needed. Billing requirements and candidate services are facts about orga
 ## Open questions
 
 1. **The split with Shared vendor selection.** Both are used in stage 1 here and in stage 3 of `tech:journey/billing-service-sourcing-and-integration`. This entry proposes that the provider is decided and handed over for contracting in Shared vendor selection and that this capability takes in the requirements, compares the candidate services and hands the service back; no source states the split. If the choice of provider is made here instead, the outcomes of both specifications change.
-2. **Third party: decided or expected.** The recorded wording is "most likely a third party". Whether building the billing service is still an option to weigh in Build-or-buy evaluation is not recorded.
+2. **Third party: decided or expected.** Settled: the billing service is a bought product (Business Support steward-survey decisions, Coaching & Advice 15). Building it is not weighed in Build-or-buy evaluation.
 3. **What the billing requirements hold and what comes back.** The row says only "billing requirements ⇄ standard billing service". What "the standard billing service back" hands to Revenue collection & billing operations (a selection, a contracted service, a service ready to configure) and when is not recorded.
 4. **Whose agreement the choice needs.** The graph mode reason speaks of "several teams' agreement"; which teams, on what, and how it is recorded is not stated.
 5. **Which US states' (and later Canadian provinces') sales-tax handling the provider must support** depends on where customers are, which is not listed (gap, `tech:journey/billing-service-sourcing-and-integration`, stage 2).

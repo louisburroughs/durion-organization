@@ -17,6 +17,8 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
 ---
 
 # Research privacy safeguards
@@ -60,6 +62,10 @@ Settled by a recorded decision or catalog rule:
 
 Decided 7 December 2026 (steward survey, Product Ontology 5): the safeguards, including recording each practitioner's consent, come before the research method is chosen; no practitioner is recorded before consent is recorded.
 
+Decided 7 December 2026 (steward survey, Knowledge Engineering 1, Technical Team): the Technical Team's practitioner research safeguards are offered for adoption; they bind the team only where Standards approves them or where they carry Business Support's privacy policy.
+
+Decided 7 December 2026 (steward survey, Data Management & Security 18, Business Support Team): the team records consent and keeps the personal data from its research in its own restricted store under the retention schedule; its sensitivity follows Business Support's data classification; a privacy referral to Privacy & data protection runs alongside the research and does not stop it.
+
 Not settled (open questions):
 
 - In what form a practitioner's consent is obtained, and under which law (gap in `pt:journey/practitioner-research-round`, stage 3).
@@ -71,7 +77,7 @@ Not settled (open questions):
 
 - [Privacy requirements are published once, for every team, with help to meet them](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the requirements are accepted as they are, with an explanation and help.
 - [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): the period is set in Records management & retention; the team, as holder, carries it out.
-- Product ontology guidelines, guide 4, Safeguards (*Proposed*, not ratified): informed consent and authorization before recording; minimal sensitive data; restricted access to recordings and transcripts; defined retention and deletion; personal details kept out of the catalog and the graph. Drawn from the operating model ("Proposed safeguards"). No catalog entry states them; whether and where one should is an open question (the Technical Team's Practitioner research safeguards sets the safeguards).
+- Product ontology guidelines, guide 4, Safeguards (*Proposed*, not ratified): informed consent and authorization before recording; minimal sensitive data; restricted access to recordings and transcripts; defined retention and deletion; personal details kept out of the catalog and the graph. Drawn from the operating model ("Proposed safeguards"). No catalog entry states them; whether and where one should is an open question (the Technical Team's Practitioner research safeguards sets the safeguards, which are offered for adoption; Knowledge Engineering 1).
 
 ## Used by
 
@@ -91,7 +97,8 @@ Not settled (open questions):
 1. *Where* consent is recorded is decided (here, before the method choice; Product Ontology 5). *In what form* it is obtained is still open: guide 4 proposes informed consent; it is not ratified, and no law on it is in the RAG.
 2. Which jurisdictions' privacy law applies to practitioner research: the US states where practitioners are, and whether Canada applies, are not recorded. No source on US federal or state, or Canadian, law for research interviews or recordings is in the RAG.
 3. No retention period is set for research records (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1), so no disposal can be carried out on a period.
-4. Whether the safeguards the Technical Team sets (`tech:capability/practitioner-research-safeguards`) bind the team or are offered for adoption. The Technical Team "demonstrates rather than polices", and guide 4 says the safeguards "follow Business Support's privacy and records policies"; the line between the two is not recorded.
+4. Settled (Knowledge Engineering 1): the safeguards the Technical Team sets (`tech:capability/practitioner-research-safeguards`) are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy. Which of them carry the privacy policy is not listed.
 5. No context-map row carries the retention schedule or a legal hold from Records management & retention to Knowledge acquisition & practitioner research; the graph has the relation ("the retention and legal-hold rules the team carries out for the research records it holds").
 6. The privacy requirements row lands in Knowledge acquisition & practitioner research only, while `bss:journey/privacy-requirements-lifecycle`, stage 5, also names the Product engineer (Business Support cross-domain contract, open question 1).
-7. Whether the capability also covers customer discovery research, which has its own undecided safeguards (`pt.undecided.customer-research-privacy-safeguards`, `pt:catalog/contract/customer-discovery-research`).
+7. Whether the capability also covers customer discovery research, which has its own undecided safeguards (`pt.undecided.customer-research-privacy-safeguards`, `pt:catalog/contract/customer-discovery-research`), or usability session material, which may sit in the research repository with restricted access and its own retention (Product Development 15).
+8. Where the team's own restricted store for research personal data sits (Data Management & Security 18 says only that it is the team's own and restricted).

@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
 ---
 
 # Pay and reward decisions: capability contract
@@ -30,7 +31,7 @@ Promises Payroll & benefits that every pay and reward decision it is asked to pa
 | --- | --- | --- | --- | --- |
 | The employee the decision is about, and the published role the employee holds or moves into | The employee's identity; which published role | Employee record keeping (Employment & separation); held there. Open: whether the record holds the role (record entry, open question 1) | yes | always |
 | The published pay rate for that role | Published pay rate | Role and pay frameworks (Talent acquisition) | no | always |
-| The yearly inflation adjustment of the published rates | That the published rates are adjusted for the year, as changed frameworks agreed by Management Team consensus once costed (steward survey Human Resources 11). Open: the measure, the reference market and the adjustment point (entry, open question 2) | Role and pay frameworks (Talent acquisition) | no | when the decision applies the yearly adjustment |
+| The yearly inflation adjustment of the published rates | That the published rates are adjusted for the year, as changed frameworks agreed by Management Team consensus once costed (steward survey Human Resources 11). The planned adjustment is costed in Business Support's Pricing, budgeting & expense advisory, not in cost allocation (Financial Advisory 1). Open: the measure, the reference market and the adjustment point (entry, open question 2) | Role and pay frameworks (Talent acquisition) | no | when the decision applies the yearly adjustment |
 | That the loaded rate has taken effect | That the HR/payroll system change carrying the rate was tested and the rate has taken effect | HR/payroll system configuration (Payroll & benefits) | no | when the decision applies a changed rate |
 | An advancement or transfer outcome | That an employee has advanced or transferred, and into which published role | Advancement outcome intake (Talent retention), from the Technical Team's Advancement & transfer pathways | yes | when the decision follows an advancement or transfer |
 | Engagement signals | Signals in aggregate. Open: how they inform a decision within published rates (entry, open question 5) | Organizational well-being | no | Open |

@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/specification/common-need-identification
   - mgmt:catalog/contract/common-need-identification
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 15)
 ---
 
 # Membership need identification
@@ -60,6 +61,7 @@ This capability has no specification, contract or tool design of its own. The sl
 | The team's role that holds the view of work against members' commitments (contributing) | Not bound in the graph: no role `relates_to` this capability. The journey's stage 1 lists the TMLU steward (`pt:role/tmlu-steward`) beside the Membership coordinator (open question 2). |
 | "A need for a new member" | *Membership need* (Product Team glossary). |
 | Stage 1 (`need`) | `pt:journey/member-hiring`, stage 1, "Identification of the membership need". |
+| The people strategy and workforce plan (Talent acquisition, Management Team) | May inform the team's need; it binds the team to nothing, and the team states its need itself (Management steward survey, Human Resources 15, 7 December 2026). |
 
 Other Product Team capabilities it meets, from the graph:
 

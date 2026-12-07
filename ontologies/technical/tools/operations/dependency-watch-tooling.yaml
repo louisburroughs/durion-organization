@@ -6,7 +6,8 @@
 # Scope: bss:journey/vulnerability-remediation, stage 1, and the capability contract only.
 # Kept visible: the tooling runs in each Product Team's own pipeline; the Technical Team only makes
 # it available. No operation patches, upgrades or runs anything in a product, requires anything of
-# a team, or passes a finding to Business Support (no context-map row). The mode is deterministic;
+# a team. A security-relevant finding goes once to Vulnerability tracking (Business Support;
+# decisions Data Management & Security 6, Experimentation & Innovation 5). The mode is deterministic;
 # the approval block on the drafted upgrade is the Product Team's own approval (secondary mode,
 # AI-led and human-approved), given in its Live product maintenance. No vendor or product is named.
 
@@ -116,10 +117,13 @@ operations:
     kind: event
     when_to_use: >-
       Use it when a check finds a vulnerability, a licence change or an end of support for a
-      component and version the team's inventory lists. The notice stays within the team.
+      component and version the team's inventory lists. A security-relevant finding goes once to
+      Vulnerability tracking in Business Support's Security operations & incident response, which
+      notifies the owning team (decisions, Data Management & Security 6 and Experimentation &
+      Innovation 5); other findings are told to the team.
     when_not_to_use: >-
-      It requires the team to do nothing and changes nothing in the product. It is not passed to
-      Security operations & incident response: no context-map row carries it.
+      It requires the team to do nothing and changes nothing in the product. It sends no second
+      security notice by another route.
     inputs:
       - fact: "A dependency watch finding"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
@@ -130,12 +134,14 @@ operations:
       - fact: "A dependency watch finding"
         to: "pt:role/product-engineer"
         personal_data: false
+      - fact: "A dependency watch finding"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 8]
     errors:
       - "tech.not-found.dependency-watch-finding-not-found"
       - "tech.declined.dependency-watch-requires-nothing"
-      - "tech.undecided.dependency-watch-handover-not-agreed"
     permission: "tech:permission/dependency-watch-tooling/notify-component-finding"
     callers:
       roles:
@@ -143,7 +149,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Whether a finding also reaches Security operations & incident response (contract open question 3), and how soon a team is told (open question 6)."
+    open_note: "Which findings are security-relevant (contract open question 1), and how soon a team is told (open question 6). The route of a security-relevant finding is decided (Data Management & Security 6; Experimentation & Innovation 5)."
 
   - id: "tech:operation/dependency-watch-tooling/propose-upgrade"
     purpose: "Draft an upgrade of an affected component for the Product Team's own decision."
@@ -199,7 +205,7 @@ events:
     operation: "tech:operation/dependency-watch-tooling/publish-watch-tooling"
 
 open_questions:
-  - "No operation receives advisories from, or passes findings to, Business Support's Security operations & incident response, or takes licence advice from Intellectual property support: no context-map row (contract open question 3)."
+  - "No operation receives advisories from Business Support's Security operations & incident response, or takes licence advice from Intellectual property support: no context-map row (contract open question 3). Security-relevant findings go once to Vulnerability tracking (Data Management & Security 6; Experimentation & Innovation 5); no event is declared for it until a cross-domain contract exists."
   - "Which advisory, licence and support data are read, and what counts as a finding, are not set (contract open question 1)."
   - "Whether a team must act on a vulnerability finding is not this tooling's to say and is not recorded anywhere (contract open question 2)."
   - "Other journeys use this capability; those uses are outside this design."

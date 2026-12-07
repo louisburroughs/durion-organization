@@ -22,6 +22,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 11)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
 ---
 
 # Government inquiry response: capability contract
@@ -34,6 +37,8 @@ Promises the corporation that an inquiry or audit a government agency opens, on 
 | --- | --- | --- | --- | --- |
 | The notice that opens an inquiry or audit | What the agency has opened, on which subject, and what it asks for | Regulators & government agencies (external party, through Compliance's anti-corruption layer); passed on inside Compliance by `mgmt:capability/regulatory-filings-and-inspections`. Open: how official mail received in Governance reaches Compliance (no context-map row) | Open: depends on the notice | always |
 | Facts and records for a government inquiry | What the subdomain that knows the subject supplies | Tax & statutory filings; Payroll & benefits (context-map rows). Open, no row: Employment & separation, Governance, Privacy & data protection (Business Support) | Open: yes where the subject is a person's employment, pay or data (entry, open question 8); the record stays with the subdomain that holds it | to prepare a response |
+| The facts for an authority's later inquiry into a breach | What Privacy & data protection knows of the breach and the notice it gave; the notice itself went from Privacy & data protection on the Data protection authorities row | Privacy & data protection (Business Support; `bss:capability/breach-notification`, guarantee 8; steward survey, Business Support, Data Management & Security 7). Open: no context-map row | Open (as that contract's output) | when a data protection authority follows a breach notice with an inquiry |
+| A securities regulator's inquiry on an offering filing or periodic disclosure | That the securities regulator has raised an inquiry on a filing or disclosure that New or Existing investor relations submitted; Compliance takes it over and those subdomains supply the facts | New investor relations; Existing investor relations (steward survey Finance & Investor Relations 14). Open: no context-map row | no | when the securities regulator raises an inquiry |
 | The records handed over | The company records the inquiry calls for, as produced | Records management & retention (Business Support; `bss:capability/records-production`). Open: no context-map row | Open: depends on the records | when records are called for |
 | The need for a legal hold | That a tax matter makes it necessary to preserve records | Tax & statutory filings (context-map row "The need for a legal hold") | no | when Tax & statutory filings needs a hold |
 | Advice on the legal position | The legal constraints that apply to the response | Regulatory & compliance advisory (Business Support; `bss:capability/legal-constraint-explanation`); outside counsel, instructed for the inquiry in Disputes & claims (`mgmt:capability/outside-counsel-instruction`; steward survey Risk & Compliance 14) | no | Open |
@@ -76,6 +81,8 @@ Promises the corporation that an inquiry or audit a government agency opens, on 
 11. No penalty or settlement is agreed with the agency here: it is decided in Disputes & claims within delegated limits, by the CEO above a limit once Governance lists it, or by the board for a material matter, and signed in Governance; Compliance carries out the outcome once decided ("A penalty or settlement with the agency is decided in Disputes & claims, not here"; steward survey Risk & Compliance 13).
 12. An AI agent that searches a restricted repository for the inquiry does so only on a time-limited grant recorded on its own identity, with a person accountable for its use (steward survey Risk & Compliance 11). No scenario here: the grant is given under Business Support's identity and access rules.
 13. The tax assessment journey is a concrete case of this one: a tax authority's assessment, enquiry or audit is led here as any other inquiry (steward survey Risk & Compliance 10).
+14. Compliance asks Records management & retention to lift only a hold Compliance itself requested, through this capability; a hold placed at another requester's request (Disputes & claims, Legal) is never lifted at Compliance's request (steward survey, Business Support, Data Management & Security 13). No scenario of its own.
+15. A data protection authority's later inquiry into a breach, and a securities regulator's inquiry on an offering filing or periodic disclosure, are led here as any other inquiry; Privacy & data protection, and New or Existing investor relations, supply the facts and are not the contact (steward survey, Business Support, Data Management & Security 7; steward survey Finance & Investor Relations 14). No scenario of its own.
 
 ## Error behaviour
 

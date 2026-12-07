@@ -43,19 +43,18 @@ operations:
       - fact: "The safeguards practitioner research must follow"
         from: "tech:subdomain/practitioner-research-methods"
         personal_data: false
-        required: open
-        note: "Whether a row carries them and whether they bind is open (contract open question 4)."
+        required: conditional
+        note: "On the 'practitioner research methods' row. Offered for adoption; they bind only where Standards approves them or where they carry Business Support's privacy policy (Knowledge Engineering 1; contract guarantee 9)."
     outputs:
       - fact: "The safeguards applied to the research"
         to: "pt:role/practitioner-researcher"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 9]
     errors:
       - "bss.not-ready.privacy-requirements-not-approved"
       - "bss.not-found.no-privacy-requirement-published"
       - "bss.undecided.privacy-jurisdictions-in-scope"
-      - "pt.undecided.technical-research-safeguards-binding"
     permission: "pt:permission/research-privacy-safeguards/check-research-against-requirements"
     callers:
       roles:
@@ -64,7 +63,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Which jurisdictions apply and whether the Technical Team's safeguards bind are open (contract open questions 2 and 4)."
+    open_note: "Which jurisdictions apply is open (contract open question 2). Whether the Technical Team's safeguards bind was decided 7 December 2026 (Knowledge Engineering 1)."
 
   - id: "pt:operation/research-privacy-safeguards/record-safeguards-applied"
     purpose: "Record how a round of practitioner research applies the published requirements: what is collected and how it is kept."
@@ -187,7 +186,7 @@ operations:
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
     preconditions: [2, 3]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 10]
     errors:
       - "pt.not-found.research-records-not-found"
       - "pt.declined.research-records-under-legal-hold"
@@ -207,3 +206,4 @@ open_questions:
   - "Consent is recorded in this capability, before the method choice (Product Ontology 5), but the form in which it is obtained is not defined, so no operation records it yet (contract open question 1)."
   - "The retention schedule and legal holds reach the team by no context-map row (contract open question 5)."
   - "The personal-data flags on research records have not been reviewed by Data Management & Security."
+  - "Research personal data is kept in the team's own restricted store at the data classification's sensitivity, and a privacy referral runs alongside the research (Data Management & Security 18; contract guarantees 10 and 11). Where the store sits is not recorded."

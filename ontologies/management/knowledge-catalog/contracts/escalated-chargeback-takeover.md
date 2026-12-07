@@ -24,7 +24,7 @@ sources:
 
 # Escalated chargeback takeover: capability contract
 
-Promises Revenue collection & billing operations and the Product Teams that a card chargeback or payment dispute which the third-party billing provider has handed back to Durion is taken over in Disputes & claims with its evidence and history, stands as a legal claim only once the Disputes and claims coordinator has accepted it, and is handled from then on as a claim; and that a chargeback not handed back is never taken over. Written for `pt:journey/customer-dispute-referral`, stage 2. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises Revenue collection & billing operations and the Product Teams that a card chargeback or payment dispute which the third-party billing provider has handed back to Durion is recorded as a claim through Lawsuit and claim intake on the hand-back alone, with its evidence and history, and is handled from then on as a claim; that the Disputes and claims coordinator may only send the file back for correction; that the books change at the claim's outcome; and that a chargeback not handed back is never taken over (steward survey, Product Team, Go-to-Market 17). Written for `pt:journey/customer-dispute-referral`, stage 2. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 

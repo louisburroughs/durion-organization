@@ -8,7 +8,8 @@
 #          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
 #          Advancing a member within the Technical Team; Responding to a ready member who stays unselected),
 #          ontologies/management/domain-models/context-map.md (Technical Team, Talent retention),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1, 4, 5 and 6)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1, 4, 5 and 6),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 6)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: what counts as a long time unselected (the third scenario holds only once
 # it has been set); the measure a mentor shortfall is held against (set by the team; its value is not
@@ -31,6 +32,14 @@ Feature: Advancement and transfer reporting
     And the member's Technical Team TMLU has not been closed
     When the transfer outcome is to be reported
     Then the transfer outcome is not reported to the Management Team
+
+  Scenario: A transfer is reported with the receiving team's first TMLU marked pending
+    Given the Business Support Team has selected a ready member and the member has moved with a hand-over
+    And the member's Technical Team TMLU has been closed
+    And the member and the Business Support Team have not yet agreed the member's first TMLU there
+    When the Talent pathway steward approves the report of the transfer
+    Then the transfer outcome is reported to the Management Team, naming the member
+    And the report marks the member's first TMLU with the Business Support Team as pending
 
   Scenario: An advancement outcome is reported once the report is approved
     Given the Technical Team has decided a member's advancement by consensus

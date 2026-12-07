@@ -12,6 +12,10 @@ sources:
   - mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list
   - mgmt:catalog/capability/reserved-authority-definition
   - mgmt:catalog/capability/consensus-decision-making
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
 ---
 
 # Executive decision list
@@ -65,12 +69,15 @@ Settled by a source:
 - **The outcome of a complaint about a member below C-level** is decided by the C-level executives; **a complaint about a C-level executive** is decided by the board and is not on the list (same, "Who decides the outcome of a complaint about a Management Team member?").
 - **A deadlock is not a listed decision.** The CEO or the CTO decides a deadlock only after Business Support's coaching has not resolved it; that is [Own-deadlock handling](own-deadlock-handling.md), not this list (same, "How are the Management Team's own deadlocks resolved?").
 
+- **The board approves a change to the list**, because the list defines reserved authority; the Management Team decides the change by consensus first (steward survey decisions, Team Management 12; Strategy & Governance 1).
+- **Each entry names one executive**, except the outcome of a complaint about a member below C-level, which the CEO and the CTO decide jointly. An executive who is a party to the matter steps aside (Team Management 12).
+- **A claim decision above a delegated limit** (to pursue, settle or withdraw a claim, or agree an agency penalty) is the CEO's once Governance adds it to the list; until the change is decided and approved, it is not on the list in force (Risk & Compliance 13). The board decides material matters.
+- **A matter found on the list** is handed to the executive the list names, and the consensus journey ends for the team; the version of the list in force when the matter was checked holds (Team Management 13).
+
 Not settled; each is an open question:
 
 - Which other decisions belong to the CEO or the CTO (open question 6 of the domain map, tabled).
-- Whether the board must approve a change to the list.
-- Whether a listed decision belongs to the CEO, to the CTO, or to both together.
-- What happens when the executive the list names is a party to the matter.
+- Who decides a single-executive entry when that executive is a party to the matter: Team Management 12 says the party steps aside, but names a replacement only for the joint complaint outcome.
 
 ## Rules it depends on
 
@@ -101,9 +108,9 @@ None in the list: it names kinds of decision and roles, never people. A matter c
 ## Open questions
 
 1. **Which other decisions are on the list** (Management domain map, open question 6, tabled). Until it is answered the list holds one entry, and every other matter of the Management Team is a consensus decision.
-2. **Who decides a change to the list.** The change journey decides it by the team's consensus with Reserved authority definition (stage 2); whether the board must approve, given that it sets the C-level roles, is not decided (gap in that stage).
-3. **CEO, CTO, or both.** The one entry gives the outcome to "the C-level executives". Whether each listed decision names one executive, and how the two decide together where it names both, is not recorded.
-4. **An executive who is party to the matter.** How a C-level executive steps out of a decision about a peer is not modelled (gap in `mgmt:journey/management-member-complaint`, stage 5).
+2. *Settled* (Team Management 12): the Management Team decides a change by consensus and the board approves it.
+3. *Settled* (Team Management 12): each entry names one executive; the one joint entry is the outcome of a complaint about a member below C-level.
+4. *Partly settled* (Team Management 12): an executive who is a party steps aside. For the joint entry the other executive decides; for a single-executive entry, who decides in its place is not recorded.
 5. **No context-map row** carries the list from Governance to the Management Team's Consensus decisions & escalation, or to Employment & separation. Both are relations in the graph only.
 6. **Keeping the list and the reserved-authority definition consistent** is not recorded (Reserved authority definition, open question 6).
 7. **What the board's decision on a C-level role does to the list** (`mgmt:journey/c-level-role-change`, stage 4): whether a listed decision follows the role or must be decided again is not recorded.

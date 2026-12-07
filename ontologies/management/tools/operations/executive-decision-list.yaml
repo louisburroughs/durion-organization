@@ -35,10 +35,9 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [1, 2, 3, 4, 6]
+    guarantees: [1, 2, 3, 4, 6, 8, 9]
     errors:
       - "mgmt.not-permitted.matter-on-executive-decision-list"
-      - "mgmt.undecided.listed-decision-holder"
       - "mgmt.undecided.listed-decider-party-to-matter"
     permission: "mgmt:permission/executive-decision-list/check-matter"
     callers:
@@ -49,7 +48,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Whether the one entry belongs to the CEO, the CTO or both, and what happens when the named executive is party to the matter, are open (contract open question 2; entry open question 4)."
+    open_note: "Who decides a single-executive entry when that executive is a party to the matter is open (entry open question 4); one executive per entry and the joint complaint outcome are settled (Team Management 12)."
 
   - id: "mgmt:operation/executive-decision-list/read-list"
     purpose: "Read the executive decision list in force."
@@ -109,8 +108,7 @@ operations:
         personal_data: false
     preconditions: []
     guarantees: [4, 7]
-    errors:
-      - "mgmt.undecided.executive-decision-list-board-approval"
+    errors: []
     permission: "mgmt:permission/executive-decision-list/propose-list-change"
     callers:
       roles:

@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/capability/joiner-and-leaver-setup
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
 ---
 
 # Access revocation
@@ -68,11 +69,11 @@ Settled by a recorded decision or the graph:
 - Identity retirement requires revocation: the identity of a person who leaves is retired in [Identity lifecycle management](identity-lifecycle-management.md) only after revocation (Data Management & Security 8).
 - Shared secrets the person knew, named by the team in its handover, are changed in Identity & access management at revocation (Data Management & Security 9).
 - The team reallocates the person's responsibilities by consensus and records the membership change in Membership & hiring; neither happens here (Data Management & Security 8).
+- On a transfer, both teams hold access for an overlap: the access for the new team is granted first in [Access provisioning](access-provisioning.md), and the former team's access is revoked here when the overlap ends, under Business Support's policy (Product Team steward survey, Product Evolution 15). How long the overlap lasts is not recorded.
 
 Not settled; each is an open question:
 
 - No access policy says which access a role in either team carries, so there is no rule to remove by.
-- Whether access to the former team's systems and data is removed before, together with or after the access for the new team is granted, and whether the two may overlap for a time.
 - What "promptly" means: no period is recorded.
 - A member exchange, where the move may not be lasting.
 - The agreed move is reversed after access was removed.
@@ -105,7 +106,7 @@ No rule in a catalog states that access must be removed on a move, or within wha
 2. **Which fact confirms the move.** Partly decided: the signal comes from Joiner and leaver setup, after the team's handover. Which of the journey's facts (updated agreement, updated record, start in the new team) Joiner and leaver setup acts on is not recorded.
 3. **The access policy has no content in the repository**, so which access is to be removed is not defined, nor whether the rules go by published role, by the responsibilities the team allocates, or both. "Promptly" has no period.
 4. **The split on a move.** Decided (Data Management & Security 8): Joiner and leaver setup triggers this capability on a move, as joiner setup triggers access provisioning for a new employee. What else Joiner and leaver setup does at stage 5 of this journey (accounts changed, devices or software changed, nothing) is not written.
-5. **Order with access provisioning.** Both are used at stage 5 and no source orders them. Removing first may leave the employee unable to work or to hand work over; granting first leaves them, for a time, with the access of both teams.
+5. **Order with access provisioning.** Decided (Product Team steward survey, Product Evolution 15): during a transfer both teams hold access for an overlap, so the new access is granted first and the former team's is revoked after. The length of the overlap is not recorded.
 6. **Member exchange.** Whether an exchange is lasting, and what happens to access when a member returns, is not recorded (the graph says only "Arranging exchanges of members with other teams").
 7. **A move from the Technical Team into a Product Team.** The Technical Team runs nothing in production; whether access to a product's production systems follows this capability or the Product Team's own journey (`pt:journey/production-access`) is not recorded.
 8. **Who is told** that the access was removed (the employee, the former team, the new team, Human Resources), and whether the journey's end waits for it.

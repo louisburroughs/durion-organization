@@ -6,6 +6,7 @@ version: 0.1.0
 graph_nodes: [pt:capability/product-launch-coordination]
 sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10)
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -72,6 +73,10 @@ Settled by decision (steward survey, Go-to-Market 10):
 - **Readiness.** Each area (sales, support, education) confirms its own readiness explicitly.
 - **An area is not ready.** The team decides by consensus to wait or to go without it.
 - **The launch review** is run by this capability, on stage 6 of the journey.
+
+Settled by decision (steward survey, Customer Experience 10):
+
+- **Support and education readiness come only through release education readiness.** Stage 4 calls the result of `pt:journey/release-education-readiness` (Customer Experience's confirmation that support and education are ready, its stage 4); launch coordination does not use support readiness or training readiness capabilities directly.
 
 Settled by the graph, the maps or the catalog:
 

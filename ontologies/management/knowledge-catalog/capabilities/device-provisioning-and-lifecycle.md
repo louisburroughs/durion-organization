@@ -10,6 +10,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 8; Equipping a new joiner, stage 2)
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6)
 ---
 
 # Device provisioning and lifecycle

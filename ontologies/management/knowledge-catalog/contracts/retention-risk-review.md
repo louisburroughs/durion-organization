@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)
 ---
 
 # Retention risk review: capability contract
@@ -67,7 +68,7 @@ Promises the capabilities that decide retention actions that what reaches them f
 6. A review of ready members long unselected requires no team to select a member and decides no advancement or transfer; the member remains a member of the Technical Team until a team selects the member ("A report of a ready member long unselected is reviewed without requiring any team to select"; `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`; `pt:catalog/policy/team-selects-its-own-members`; `tech:catalog/contract/advancement-and-transfer-reporting`, guarantee 5).
 7. Nothing a member said in coaching is taken into a review (same scenario; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
 8. A report of a ready member long unselected is answered by one of three responses only: the report is noted, a suggestion is made, or action is taken within the published pay rates ("The response to a ready member long unselected is noting, a suggestion, or action within published rates"; steward survey Human Resources 17).
-9. Engagement signals are used in aggregate only, and coaching patterns only after a privacy check (steward survey Human Resources 17).
+9. Engagement signals are used in aggregate only, and coaching patterns only after a privacy check (steward survey Human Resources 17). Anonymised coaching patterns are bound by `mgmt:catalog/policy/people-risk-reported-in-aggregate-only` (point 4) as well as by Business Support's rule on what may be shared as a pattern (steward survey Coaching & Advice 11).
 
 ## Error behaviour
 
@@ -85,7 +86,7 @@ Promises the capabilities that decide retention actions that what reaches them f
 
 ## Rules enforced
 
-- `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`: guarantees 4 and 5; the aggregation-level error.
+- `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`: guarantees 4, 5 and 9 (anonymised patterns, point 4); the aggregation-level error.
 - `mgmt:catalog/policy/published-roles-and-base-pay`: guarantee 3 (the review sets no pay).
 - `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team` and `pt:catalog/policy/team-selects-its-own-members`: guarantee 6 and the `declined` error.
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 7.

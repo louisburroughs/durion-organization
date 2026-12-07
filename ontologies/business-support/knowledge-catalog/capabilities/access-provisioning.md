@@ -12,6 +12,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
 ---
 
 # Access provisioning
@@ -53,6 +57,10 @@ Settled by a recorded decision or the graph:
 - A request for emergency (break-glass) access is not granted here: it is held in Workplace technology & support, Management Team ([emergency access is not held in Identity & access management](../policies/emergency-access-not-held-in-identity-access-management.md)).
 - A request outside the policy's rules, or for privileged access, needs a role's approval before anything is granted (graph, candidate).
 - A request that is not approved is explained, not only refused: Business Support "explains [the policies] and helps teams meet them" (context map), and "If a path is blocked, help find a viable path forward. Do not simply say no." (domain map, Purpose).
+- For a new joiner, the standard software bundle that joiner setup installs needs no per-joiner approval; only payroll, finance or billing access needs approval, and it is granted here (Management steward survey, Shared Operations 13).
+- The joiner signal goes on signing and access follows by rule (Management steward survey, Human Resources 6).
+- On a transfer between teams, both teams hold access for an overlap; Identity & access management grants the receiving team's access and revokes the sending team's under Business Support's policy (Product Team steward survey, Product Evolution 15).
+- Giving a newly placed Technical Team person access to the lab sits here: the person joins an existing tools-development sandbox, and the request is part of Sandbox provisioning (Technical steward survey, Talent Development other 14).
 
 Not settled; each is an open question:
 
@@ -86,7 +94,7 @@ Not settled; each is an open question:
 3. The hand-over from joiner setup. The decision of 4 December 2026 settles that joiner setup triggers access provisioning; a context-map row for the hand-over between Workplace technology & support and Identity & access management is being added with the decision. No cross-domain contract is written for it yet, so what the trigger carries is not recorded. No row carries anything from Talent acquisition or Employment & separation.
 4. Access is granted to an identity. Identity lifecycle management (`bss:capability/identity-lifecycle-management`) creates it, and is not a capability of this journey's stage 8.
 5. The access policy has no content in the repository: what a role's standard access is, and what counts as privileged, are not written.
-6. At which moment access may be granted (agreement signed, eligibility verified, employee record open, first day) is not recorded. The journey only orders the stages.
+6. At which moment access may be granted: settled in part (Management steward survey, Human Resources 6): the joiner signal goes on signing and access follows by rule. Whether any access waits for eligibility verification is not recorded.
 7. What happens to access already granted when the person does not start is not recorded; Access revocation (`bss:capability/access-revocation`) is not a capability of this journey.
 8. Whether an AI agent may ask for or grant a person's access is not recorded. The tool design proposes that no agent grants access with no person present.
 9. No outside evidence has been gathered for access control (US federal and the states involved first, then Canada); see the run notes, `evidence_needed`.

@@ -7,7 +7,7 @@
 #          "Preparing customers and support for a release", stage 4);
 #          pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-item-handoff;
 #          pt:catalog/contract/release-deployment; pt:catalog/contract/release-planning-and-rollback;
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10; Customer Experience 10)
 # Not specified because undecided: whether the billing setup is a condition of readiness; whether the market launch
 #          waits for deployment; whether launch messages pass the disclosure gate. See Open questions in capabilities/product-launch-coordination.md.
 Feature: Product launch coordination
@@ -32,6 +32,12 @@ Feature: Product launch coordination
     When one of sales, support or education has not confirmed its readiness
     Then the launch readiness is not recorded as confirmed
     And Marketing does not confirm that area's readiness on its behalf
+
+  Scenario: Support and education readiness come from release education readiness
+    Given a launch has been taken in
+    When the launch's readiness check needs support and education readiness
+    Then it takes Customer Experience's result of release education readiness
+    And it does not call a support readiness or training readiness capability directly
 
   Scenario: AI tracks readiness and drafts the review but decides nothing
     Given AI has tracked the readiness checklists and drafted a launch review

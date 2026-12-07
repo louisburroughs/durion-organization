@@ -28,6 +28,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3)
 ---
 
 # TMLU review: capability contract
@@ -45,7 +46,8 @@ Promises a member and the team that the member's TMLU is reviewed by people agai
 | Evidence of delivered work against the commitments | What has been delivered, set against the member's commitments | Project management (context map, "who does what"; `pt:journey/tmlu-review`, stage 1, Progress tracking), same domain | yes | Open: no source says a review cannot be held without it |
 | A comparison prepared with the help of AI | Commitments compared with delivered work, for the people who review | Open: what an AI agent may read is not decided (open question 6). Never for a review held on a raised removal (steward survey, Management 12) | yes | Open; never on a removal |
 | The review conversation | That the member and the team have held the review, and what they found | The member concerned and the members who take part. Who takes part is Open (open question 2) | yes; held in the team's own TMLU records | always, for a result |
-| The team's request for facilitation or coaching | That the team asks Business Support to facilitate a review, or for coaching | The team (TMLU steward) | no content of a TMLU; that a named member's review is open is personal data | when the team wants it |
+| The team's request for facilitation | That the team asks Business Support to facilitate a review | The team (TMLU steward) | no content of a TMLU; that a named member's review is open is personal data | when the team wants it |
+| The member's request for coaching | That the member concerned asks for individual coaching; the team or its TMLU steward may only suggest it (Business Support steward survey, Coaching & Advice 3) | The member concerned | no content of a TMLU; personal data | when the member wants it |
 
 ## Outputs
 
@@ -56,7 +58,7 @@ Promises a member and the team that the member's TMLU is reviewed by people agai
 | That a revision is needed | A fact about the review, for the revising of the commitments | Responsibilities & TMLUs (TMLU negotiation), then Consensus decisions & escalation for the team's agreement with the member as a decider (context map, "commitments & gaps"; `pt:journey/tmlu-review`, stage 4; steward survey, Management 8) | yes |
 | A fact about the review | That the member's TMLU has been reviewed and which result it had; never the content of the TMLU or what was said | Roles of the team that need it (Membership coordinator, Consensus facilitator, Work coordinator) | yes |
 | The request for facilitation of a review | That the team asks for facilitation of a TMLU review | TMLU facilitation, Business Support Team (both context maps, "TMLU negotiation & reviews") | Open: what the facilitator is told about the member |
-| The request for coaching | That the team or a member asks for coaching | Team & individual coaching, Business Support Team (both context maps, "coaching") | Open |
+| The request for coaching | That the member concerned asks for individual coaching; never asked by the team for the member (Business Support steward survey, Coaching & Advice 3) | Team & individual coaching, Business Support Team (both context maps, "coaching") | Open |
 
 ## Preconditions
 
@@ -76,6 +78,7 @@ Promises a member and the team that the member's TMLU is reviewed by people agai
 8. A review, or a direct renegotiation, is the team's own step that must come before it decides a removal or escalates an unfulfilled commitment; Business Support's coaching stays offered and is never a condition ("A review is held before a removal is decided or a commitment escalated"; steward survey, Management 10).
 9. When a removal is raised, it is recorded first and is the occasion of the review; a member with no TMLU skips the review with a recorded reason; a review already open closes as overtaken; no AI agent prepares the comparison on this occasion ("A review on a raised removal"; the member removal specification, "A member with no TMLU skips the review with a recorded reason"; steward survey, Management 12).
 10. A revision the review finds needed follows the route of a first TMLU: negotiated by the member and the team, agreed by the team's consensus with the member as a decider, then recorded; a member who disagrees follows the consensus-failure route (steward survey, Management 8).
+11. Individual coaching is asked for only by the member concerned; the team and its TMLU steward may suggest it but never ask for it on the member's behalf (Business Support steward survey, Coaching & Advice 3). No scenario.
 
 ## Error behaviour
 

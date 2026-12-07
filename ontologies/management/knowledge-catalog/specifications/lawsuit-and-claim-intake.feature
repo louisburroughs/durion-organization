@@ -7,7 +7,8 @@
 #          ontologies/management/domain-models/context-map.md (sections 1 and 3),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 2 and 3),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7; Data Management & Security 13)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims,
 #        bss:catalog/policy/who-may-request-a-legal-hold
 # Not covered, because undecided: how served papers pass from Governance; what passes back to Employment &
@@ -60,3 +61,10 @@ Feature: Lawsuit and claim intake
     When Employment & separation passes it on
     Then it reaches Disputes & claims directly
     And it is taken in as any other claim
+
+  Scenario: A contract-obligation question that has become a dispute is taken in whole
+    Given Contract support has been advising on what a contract obliges
+    And the question has become a dispute
+    When Contract support passes the matter to Disputes & claims
+    Then the whole matter is taken in as a claim in Disputes & claims
+    And Contract support continues only as dispute case support

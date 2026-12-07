@@ -16,18 +16,21 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 20)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
 ---
 
 # Billing integration operation: capability contract
 
-Promises a Product Team, and Revenue collection & billing operations which collects its revenue, that a subscription activated in the product is put in place in the standard billing service through the embedded integration, that the integration changes only on the accountable role's approval, and that it collects no revenue and stops nobody's service. Written for `pt:journey/lead-to-signed-contract`, stage 7 ("Activation of the subscription"); the capability's other journeys were read for inputs and triggers only. The capability sits in **DevOps** (`pt:subdomain/devops`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
+Promises a Product Team, and Revenue collection & billing operations which collects its revenue, that the standard billing service stays embedded and the integration running so that Subscription order handling can put subscriptions in place (Go-to-Market 3), that a stop or resumption set by Revenue collection & billing operations is applied automatically and reported back (Finance & Investor Relations 5), that the integration changes only on the accountable role's approval, and that it collects no revenue and decides nobody's stop. Billing is Durion's own work with the one standard billing service the Technical Team sources, with revenue collected centrally (Product Evolution 20). Written for `pt:journey/lead-to-signed-contract`, stage 7 ("Activation of the subscription"); the capability's other journeys were read for inputs and triggers only. The capability sits in **DevOps** (`pt:subdomain/devops`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The standard billing integration | The component that embeds the standard billing service in a product | Reusable frameworks & components, Technical Team (graph edge; the context-map row ends in Product engineering) | no | always |
-| The subscription order | That a customer is to have a subscription on a plan and price the team has set | Pricing & subscriptions; Subscription order handling (graph edge). Open: no context-map row carries it (open question 3) | Open: yes where the customer or the person paying is an individual; which facts pass is not recorded (open question 4). Held in Pricing & subscriptions and in the standard billing service | when a subscription is activated |
+| A stop or resumption of a customer's service | That Revenue collection & billing operations has set the customer's service to stop or to resume | Revenue collection & billing operations, Management Team (Finance & Investor Relations 5) | Open: yes where the customer is an individual (open question 4) | when one is set |
 | A drafted change to the integration | What is to change in how the product is connected to the standard billing service | DevOps; Product engineer | no | when the integration is to change |
 | The approval of the change | That the accountable role approves or declines the drafted change | Delivery engineer | no | always, before a change takes effect |
 
@@ -35,24 +38,23 @@ Promises a Product Team, and Revenue collection & billing operations which colle
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The subscription in place in the standard billing service | That the customer's subscription exists there, on the plan ordered | Pricing & subscriptions; Revenue collection & billing operations, Management Team (`mgmt:journey/subscription-billing-to-cash`, stage 1) | Open, as for the subscription order |
-| Billing data from the product's embedded billing | What Revenue collection & billing operations collects revenue from | Revenue collection & billing operations, Management Team. The context-map row starts in Pricing & subscriptions (open question 3) | Open (open question 4) |
-| Whether the integration is embedded and running | A fact about the product | DevOps; the Delivery engineer | no |
+| Report that a stop or resumption was applied | That the customer's service was stopped or resumed in the product as set, or that it could not be applied | Revenue collection & billing operations, Management Team (Finance & Investor Relations 5) | Open (open question 4) |
+| Whether the integration is embedded and running | A fact about the product | DevOps; the Delivery engineer; Subscription order handling (Pricing & subscriptions) | no |
 
 ## Preconditions
 
-1. The standard billing service is embedded in the product and the integration is running (specification, scenario "A new customer's subscription is put in place in the standard billing service"; made true by this capability at `pt:journey/production-environment-establishment`, stage 5).
-2. To put a subscription in place: a subscription order for the customer has come from Subscription order handling (same scenario; graph edge to Pricing & subscriptions; made true by `pt:capability/subscription-order-handling`).
+1. The standard billing service is embedded in the product and the integration is running (specification, scenario "The integration is kept running so that Subscription order handling can put a subscription in place"; made true by this capability at `pt:journey/production-environment-establishment`, stage 5).
+2. To apply a stop or a resumption: Revenue collection & billing operations has set it (scenario "A stop or resumption set by central billing is applied automatically and reported back"; Finance & Investor Relations 5).
 3. Before a change takes effect: the Delivery engineer has approved it (scenario "A change to the integration takes effect only once the Delivery engineer has approved it"; rests on the candidate secondary mode and its reason in the graph).
 
 ## Guarantees
 
-1. A subscription that is activated is in place in the standard billing service, and billing data from the product's embedded billing is available to Revenue collection & billing operations (scenario "A new customer's subscription is put in place in the standard billing service").
-2. Fees are billed through the standard billing service only; the product and the Product Team's roles collect no revenue (scenario "The integration bills through the standard billing service and collects nothing itself"; domain map, Pricing & subscriptions).
-3. No role of the Product Team stops or resumes a customer's service for non-payment through this capability, and no service credit or refund is issued by it (scenario "No role of the Product Team stops or resumes service for non-payment"; Decisions from review).
+1. While the product is sold, the integration is kept running so that Subscription order handling can put subscriptions in place in the standard billing service; this capability does not itself activate a subscription or put it in place (scenario "The integration is kept running so that Subscription order handling can put a subscription in place"; Go-to-Market 3).
+2. Fees are billed through the one standard billing service only; the product and the Product Team's roles collect no revenue, which is collected centrally (scenario "The integration bills through the standard billing service and collects nothing itself"; domain map, Pricing & subscriptions; Product Evolution 20).
+3. A stop or resumption set by Revenue collection & billing operations is applied automatically and reported back to it; no role of the Product Team decides a stop or a resumption, and no service credit or refund is issued here (scenarios "A stop or resumption set by central billing is applied automatically and reported back" and "No role of the Product Team decides a stop or resumption for non-payment"; Finance & Investor Relations 5; Decisions from review).
 4. A drafted change is never carried by the integration before the Delivery engineer has approved it; a declined change does not stand and the integration bills as before (scenario "A change to the integration takes effect only once the Delivery engineer has approved it").
 
-It promises nothing about what happens when the standard billing service cannot be reached, about which configuration is the team's and which is central billing's, or about what data on a customer's means of payment the product holds (open questions 1, 2 and 4).
+It promises nothing about which configuration is the team's and which is central billing's, or about what data on a customer's means of payment the product holds (open questions 2 and 4).
 
 ## Error behaviour
 
@@ -60,20 +62,20 @@ Codes are proposed in the notes for the team's `contracts/errors.md`. No scenari
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A subscription is to be put in place and the standard billing service is not embedded or the integration is not running (precondition 1) | `pt.not-ready.billing-integration-not-running` | No subscription is recorded as in place | Have the integration embedded or restored, then start again |
-| A subscription is to be put in place and no subscription order has come from Subscription order handling (precondition 2) | `pt.not-ready.subscription-order-not-received` | No subscription is put in place | Have the order placed in Pricing & subscriptions |
-| The standard billing service cannot be reached, or does not confirm the subscription | `pt.provider-unavailable.standard-billing-service-not-reachable` | No subscription is recorded as in place (guarantee 1 is not met). Open: whether the customer is served meanwhile (open question 1) | Try again; if it persists, stop and raise open question 1 |
+| The integration is asked about, or a stop or resumption is to be applied, and the standard billing service is not embedded or the integration is not running (precondition 1) | `pt.not-ready.billing-integration-not-running` | Nothing is applied; the report back says so (guarantee 3) | Have the integration embedded or restored, then start again |
+| The standard billing service cannot be reached when a stop or resumption is to be applied | `pt.provider-unavailable.standard-billing-service-not-reachable` | The stop or resumption is not applied; the report back to Revenue collection & billing operations says so | Try again; if it persists, Revenue collection & billing operations decides what follows |
 | A change is to be carried by the integration and the Delivery engineer has not approved it (precondition 3) | `pt.not-ready.billing-integration-change-not-approved` | The integration bills as before (guarantee 4) | Take the draft to the Delivery engineer |
 | The Delivery engineer declines a drafted change | `pt.declined.billing-integration-change-not-accepted` | The draft does not stand; the integration bills as before (guarantee 4) | Change the draft and propose it again |
 | A drafted change is looked for and none exists | `pt.not-found.billing-integration-change-not-found` | Nothing is changed | Have the change drafted |
-| The capability is asked to collect revenue, to stop or resume a customer's service for non-payment, or to issue a service credit or refund | `pt.not-permitted.collection-and-service-stop-sit-in-central-billing` | None of it is done here (guarantees 2 and 3) | Take it to Revenue collection & billing operations (Management Team); a credit or refund is decided in Customer success & accounts first |
+| The capability is asked to collect revenue, to decide a stop or resumption of a customer's service for non-payment, or to issue a service credit or refund | `pt.not-permitted.collection-and-service-stop-sit-in-central-billing` | None of it is done here (guarantees 2 and 3) | Take it to Revenue collection & billing operations (Management Team); a credit or refund is decided in Customer success & accounts first |
 | A change needs configuration of the billing service and no rule says whether that configuration is the team's or central billing's | `pt.undecided.billing-service-configuration-split` | Open; nothing is configured | Stop and raise the open question (open question 2) |
 
 ## Rules enforced
 
 No catalog policy or invariant covers this capability yet.
 
-- Guarantees 2 and 3 rest on the Product Team domain map (Pricing & subscriptions) and on Decisions from review ("Who decides customer credit and what happens on non-payment?", "Who stops and resumes service on non-payment, and who tells the customer?", "Which Product Team subdomain decides a service credit or refund for a customer?").
+- Guarantees 2 and 3 rest on the Product Team domain map (Pricing & subscriptions), on Decisions from review ("Who decides customer credit and what happens on non-payment?", "Who stops and resumes service on non-payment, and who tells the customer?", "Which Product Team subdomain decides a service credit or refund for a customer?"), on Product Evolution 20 and on Finance & Investor Relations 5 (Management `decisions-steward-survey.md`).
+- Guarantee 1 rests on Go-to-Market 3.
 - Precondition 3 and guarantee 4 rest on the candidate mode in the graph, not on a catalog rule.
 
 ## Related capabilities
@@ -82,7 +84,7 @@ Edges within `pt:journey/lead-to-signed-contract` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/billing-integration-operation` | requires | `pt:capability/subscription-order-handling` | Both in stage 7. Precondition 2: the subscription order comes from Subscription order handling (graph edge to Pricing & subscriptions, "source of plans, prices and subscriptions"). The split inside stage 7 is not stated by any source (open question 5) |
+| `pt:capability/billing-integration-operation` | requires | `pt:capability/subscription-order-handling` | Both in stage 7. The graph still has this edge; since Go-to-Market 3 Subscription order handling puts the subscription in place and this capability only keeps the integration running, so the edge no longer holds (listed for the graph) |
 | `pt:capability/billing-integration-operation` | parallel_with | `pt:capability/payment-terms-and-service-suspension` | Both in stage 7; no source shows either using the other's output |
 | `pt:capability/customer-contract-register` | precedes | `pt:capability/billing-integration-operation` | Stage 6 before stage 7. Mere order |
 | `pt:capability/billing-integration-operation` | precedes | `pt:capability/new-account-handover` | Stage 7 before stage 8. Mere order |

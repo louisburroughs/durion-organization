@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
 ---
 
 # Access revocation: capability contract
@@ -66,6 +67,7 @@ Identity & access management "grants, reviews and revokes access under the acces
 8. For a leaver or a move, no access is removed before the team's handover is done ("The team's handover comes before revocation").
 9. Shared secrets the team named in its handover are changed at revocation ("Shared secrets are changed at revocation"; Data Management & Security 9).
 10. Revocation reallocates no responsibility and records no membership change: the team does both, by consensus and in Membership & hiring ("Responsibilities and membership stay with the team"; Data Management & Security 8).
+11. On a transfer, the former team's access is revoked only when the overlap ends, after the new team's access is granted in Access provisioning ("On a transfer, the former team's access is revoked after the overlap"; Product Team steward survey, Product Evolution 15).
 
 ## Error behaviour
 
@@ -113,7 +115,7 @@ Not reported: an edge from the stage 1 capabilities of the transfer journey (Mem
 
 1. The context-map row that carries Joiner and leaver setup's leaver, move and hire-not-going-ahead signal to Identity & access management; the trigger itself is decided (Data Management & Security 8; entry, open questions 1 and 4). Needs agreement from `bss-team-management` and `mgmt-shared-operations`.
 2. Which of the journey's facts Joiner and leaver setup acts on for a move (entry, open question 2).
-3. The order with Access provisioning, and whether the access of both teams may be held for a time (entry, open question 5). The `parallel_with` edge states only that no order is recorded.
+3. The order with Access provisioning is decided (Product Team steward survey, Product Evolution 15): both teams' access is held for an overlap, then the former team's is revoked (guarantee 11). The `parallel_with` edge in the graph still states that no order is recorded; the length of the overlap is not recorded.
 4. Precondition 2 is not yet true: no access policy is written, and "promptly" has no period (entry, open question 3).
 5. Who is told that access was removed, and whether the journey's end waits for it (entry, open question 8).
 6. Member exchange, and a move that is reversed (entry, open questions 6 and 11). A hire that does not go ahead is decided (guarantee 7).

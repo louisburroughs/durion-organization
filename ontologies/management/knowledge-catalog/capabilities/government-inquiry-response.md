@@ -9,6 +9,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 11)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from review, who leads a government inquiry or audit; who may request a legal hold)
   - ontologies/management/domain-models/context-map.md (section 1, Tax & statutory filings and Payroll & benefits to Compliance; section 3, Regulators & government agencies and Compliance; External legal counsel and Compliance; Business Support Team and Compliance)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/government-inquiry-response, stages 1, 2, 3 and 5)
@@ -54,6 +57,9 @@ Settled by the sources:
 - A need for a legal hold in Tax & statutory filings is requested through Compliance (policy, point 3; `bss:catalog/policy/who-may-request-a-legal-hold`).
 - A hold is placed, and its scope set, in Records management & retention, not here (`bss:catalog/contract/legal-hold-handling`, guarantee 1).
 - A response to an agency is something leaving the company ([disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md); journey stage 5 uses the outbound disclosure compliance check).
+- A data protection authority's later inquiry into a breach is led here; Privacy & data protection gave the breach notice and supplies the facts (steward survey, Business Support, Data Management & Security 7).
+- A securities regulator's inquiry on an offering filing or periodic disclosure is taken over here; New and Existing investor relations supply the facts (steward survey Finance & Investor Relations 14).
+- Compliance asks to lift only the holds it requested, through this capability; a hold another requester placed is not lifted at Compliance's request (steward survey, Business Support, Data Management & Security 13).
 
 Not settled; each is an open question:
 

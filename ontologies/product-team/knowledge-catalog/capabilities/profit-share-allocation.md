@@ -69,10 +69,10 @@ Agreeing the split pays nobody and commits no fund to a use.
 ## Exceptions
 
 - **No calculated profit participation.** There is nothing to split.
-- **The team does not reach consensus.** No split stands; the route is that of Consensus decision-making (`pt.declined.consensus-not-reached`).
+- **The team does not reach consensus.** No split stands and nothing goes toward Bonus payout while consensus fails (Human Resources 13); the route is the common one of Consensus decision-making: Business Support's consensus facilitation, then escalation to Governance, which returns the matter to the team (`pt.declined.consensus-not-reached`; Team Management 2, Technical Team).
 - **A vote is proposed.** It settles nothing ([`consensus-not-voting`](../invariants/consensus-not-voting.md)).
 - **Someone outside the team would allocate the share.** The allocation is the team's own ([`team-allocates-its-own-profit-participation`](../policies/team-allocates-its-own-profit-participation.md)).
-- **A member has a personal stake.** Every member has one: the split affects members' own pay (graph mode reason). A stake every member shares is declared but does not stop the decision; only a stake particular to one member counts under Governance's conflict-of-interest rule (Finance 2).
+- **A member has a personal stake.** Every member has one: the split affects members' own pay (graph mode reason). A stake every member shares is declared but does not stop the decision; only a stake particular to one member counts under Governance's conflict-of-interest rule (Finance 2), and that member declares it and stands aside (Management other 18).
 - **The calculated share is nil or a loss.** Not recorded (domain map, open question 4). When no bonus allocation results, "nothing allocated" is reported and the share is held (Finance 4; Bonus structure design).
 - **A correction to sent bonus allocations would change the split.** It comes back here for the team's consensus before it is sent (Finance 4).
 

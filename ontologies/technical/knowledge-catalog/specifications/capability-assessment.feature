@@ -7,7 +7,8 @@
 #          the Technical Team, stages 4 and 5), tech:catalog/contract/new-hire-onboarding (guarantee 5),
 #          tech:catalog/contract/technical-skills-framework (guarantees 1 and 2),
 #          graph mode and mode reason of tech:capability/capability-assessment (candidate),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5 and 8)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5 and 8),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
 # rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: what an assessment consists of; a person who disagrees with the
 # assessment; an assessment that finds the person does not fit the team; a framework revised while an
@@ -47,6 +48,23 @@ Feature: Capability assessment
     When the assessment is recorded
     Then the assessment is kept in the Technical Team's own record
     And nothing from the assessment is reported to the Management Team
+
+  Scenario: Consent is recorded and the assessment is kept in the team's restricted store
+    Given a person placed in the Technical Team is to be assessed
+    When the Technical Team records the person's consent and the Capability assessor assesses the person
+    Then the assessment's personal data is kept in the Technical Team's own restricted store under the retention schedule
+    And its sensitivity follows Business Support's data classification
+
+  Scenario: No assessment is recorded without the person's consent
+    Given a person placed in the Technical Team is to be assessed
+    And the person's consent has not been recorded
+    When the assessment is to be recorded
+    Then no assessment is recorded for the person
+
+  Scenario: A privacy referral does not stop the assessment
+    Given an assessment of a person placed in the Technical Team is under way
+    When a privacy question about it is referred to Privacy & data protection
+    Then the assessment goes on while the referral runs alongside it
 
   Scenario: An assessment leaves employment, role and base pay as the Management Team set them
     Given the Capability assessor has assessed a person placed in the Technical Team

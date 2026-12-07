@@ -98,6 +98,11 @@ operations:
         personal_data: true
         required: conditional
         note: "When a transfer is reported (Talent Development 4). No context-map row carries it yet."
+      - fact: "Whether the first TMLU with the receiving team is agreed"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: conditional
+        note: "When a transfer to the Business Support Team is reported; if not yet agreed, the report marks it pending (Business Support Team Management 6). No context-map row carries it yet."
       - fact: "A persistent mentor shortfall"
         from: "tech:subdomain/mentoring-skill-growth"
         personal_data: false
@@ -123,7 +128,7 @@ operations:
         to: "tech:role/talent-pathway-steward"
         personal_data: true
     preconditions: [1, 2, 5, 6]
-    guarantees: [1, 3, 5, 6, 7, 8]
+    guarantees: [1, 3, 5, 6, 7, 8, 10]
     errors:
       - "tech.not-ready.outcome-not-reached"
       - "tech.not-found.nothing-to-report"
@@ -171,7 +176,7 @@ operations:
         to: "tech:role/talent-pathway-steward"
         personal_data: true
     preconditions: [1, 2, 3, 5, 6]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     errors:
       - "tech.not-ready.outcome-report-not-compiled"
       - "tech.declined.outcome-report-not-accepted"

@@ -11,7 +11,7 @@ context_map_link:
   carries: Business Support's own hiring decisions escalated when consensus is still not reached after facilitation
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/consensus-decisions-escalation, mgmt:subdomain/governance]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/capability/escalation-to-management-team, bss:catalog/specification/escalation-to-management-team, bss:catalog/contract/escalation-to-management-team, mgmt:catalog/contract/common-consensus-decision-making]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/capability/escalation-to-management-team, bss:catalog/specification/escalation-to-management-team, bss:catalog/contract/escalation-to-management-team, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)]
 ---
 
 # Consensus decisions & escalation to Governance, own hiring decisions escalated: cross-domain contract
@@ -68,7 +68,6 @@ The Management Team learns which earlier steps have been taken from Consensus fa
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A hiring decision is to be escalated and consensus facilitation has not been tried | `bss.not-ready.own-consensus-facilitation-not-tried` | Nothing; nothing is escalated |
-| Consensus facilitation of the team's own hiring decision cannot be shown to have been tried, because facilitating its own disagreement is parked | `bss.undecided.consensus-facilitation-of-own-team` | Nothing; nothing is escalated until the open question is answered |
 | The team's members have not judged that consensus has failed | `bss.not-ready.own-failed-consensus-not-judged-by-members` | Nothing; nothing is escalated |
 | The outcome is to be used as the team's decision | `bss.declined.own-escalation-outcome-not-the-teams-decision` | Nothing; the team returns to its own consensus |
 | The team reaches consensus after escalating | `bss.withdrawn.own-escalated-issue-resolved-in-team` | Open: the handling is not recorded (open question 4) |
@@ -86,6 +85,6 @@ The Management Team learns which earlier steps have been taken from Consensus fa
 2. What an escalated hiring decision holds, and whether anything about a candidate crosses. Not recorded.
 3. Which Management role receives and resolves it.
 4. What happens when the team reaches consensus after escalating, and when it still cannot after the matter is returned.
-5. Whether Business Support can facilitate its own disagreement (parked): until decided, the condition "after facilitation" cannot be shown to hold for this team.
+5. Settled; no longer open: Business Support's own disagreement is facilitated by a Coaching & Advice member who is not party to it, so "after facilitation" holds for this team as for the others (steward survey, Coaching & Advice 6, 7 December 2026).
 6. Whether the rows of the three teams (Product Team, Business Support, Technical) should be one contract written once.
 7. Whether the escalation of matters that are not hiring decisions gets a row and a contract of its own, or this row is widened.

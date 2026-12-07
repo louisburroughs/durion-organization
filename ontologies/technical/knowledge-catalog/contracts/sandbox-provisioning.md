@@ -16,29 +16,34 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Sandbox provisioning: capability contract
 
-Promises the Technical Team's members who need a sandbox, and the onboarding of a person placed in the team, that a non-production environment is set up from its definition and is ready for use, and that nothing set up here is production or serves a Product Team's product development.
+Promises the Technical Team's members who need a sandbox, and the onboarding of a person placed in the team, that a non-production environment is set up from its definition and is ready for use, that a person placed in the team joins an existing sandbox on a request made here and granted in Business Support's Identity & access management, and that nothing set up here is production or serves a Product Team's product development.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The need for a sandbox | That an experiment, a validation or the development of a tool needs a sandbox, or that a person placed in the team is to be introduced to the lab environment | A Technical Team role: the Agent tooling engineer and the Ontology quality toolsmith (graph); in the onboarding journey, the Onboarding guide (Onboarding & capability assessment). Open: how the need reaches the capability (entry, open question 1) | no | always |
-| The person the lab environment is for | That the lab environment is for a particular person being onboarded | Onboarding & capability assessment (Technical Team); held there | yes | Open: only in the onboarding journey, and whether the capability needs to know the person at all depends on where access sits (entry, open question 2) |
+| The person the lab environment is for | That the lab environment is for a particular person being onboarded, named in the lab-access request | Onboarding & capability assessment (Technical Team); held there | yes | in the onboarding journey, for the lab-access request (steward survey decision, Talent Development other 14) |
+| The existing sandbox the person joins | Which existing tools-development sandbox the person is to join | Tools-development sandboxes (a provisioned sandbox, guarantee 1); Sandbox steward | no | in the onboarding journey |
+| That lab access was granted | That Identity & access management has granted the person access to the existing sandbox | Identity & access management (Business Support Team). Open: no context-map row carries it to this subdomain (see the survey knock-on notes) | no | before the lab environment is shown as ready for the person |
 | Sandbox requirements | What the sandbox must offer for the work | Agent tooling engineer (agent framework trials); Ontology quality toolsmith (validation tool development) | no | when the work has requirements of its own |
 | The sandbox definition | The definition from which the sandbox is set up. Open: what it holds (entry, open question 5) | Sandbox steward; Tools-development sandboxes | no | always |
 | That sandbox infrastructure is available | A fact about the infrastructure the sandbox is set up on | Open: the Technical Team's own budget or the Management Team's workplace technology and procurement (entry, open question 4) | no | always |
-| The rules for data in a sandbox | Which data may enter a sandbox | Security policy & risk (Business Support Team). Open: not stated, and no context-map row carries them to this subdomain (entry, open question 3) | no | Open |
+| The rules for data in a sandbox | Which data may enter a sandbox: no customer or personal data unless Business Support's policy allows it (steward survey decision, AI & Agent Engineering 12) | Security policy & risk (Business Support Team). Open: what that policy allows, and no context-map row carries it to this subdomain (entry, open question 3) | no | when data is to be placed in the sandbox |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The ready sandbox | That a non-production sandbox is set up from its definition and is ready for use | The role that stated the need; Technology research & experiments (context-map row "sandboxes for experiments"). To another domain's roles: open, no context-map row (entry, open question 6) | no |
-| A lab environment ready for the person | That a tools-development sandbox is ready for a person being onboarded | Onboarding & capability assessment (the Onboarding guide). Open: no context-map row carries it (entry, open question 6). The person's identity stays in Onboarding & capability assessment | no |
+| The lab-access request | That a named person placed in the team is to be given access to a named existing tools-development sandbox | Identity & access management (Business Support Team), which grants the access (steward survey decision, Talent Development other 14). Open: no context-map row from this subdomain (see the survey knock-on notes) | yes |
+| A lab environment ready for the person | That the person has joined an existing tools-development sandbox and it is ready for them | Onboarding & capability assessment (the Onboarding guide). Open: no context-map row carries it (entry, open question 6). The person's identity stays in Onboarding & capability assessment | no |
 | The provisioned sandbox, for isolation and upkeep | That a sandbox exists and is to be kept separate, usable and current | Tools-development sandboxes (Non-production isolation; Sandbox upkeep), inside the subdomain | no |
 
 ## Preconditions
@@ -47,15 +52,17 @@ Promises the Technical Team's members who need a sandbox, and the onboarding of 
 2. A definition exists for the sandbox that is needed (graph mode reason of `tech:capability/sandbox-provisioning`, candidate). Open: what makes one exist (entry, open question 5).
 3. Sandbox infrastructure is available. Open: where it comes from (`tech:journey/sandbox-lifecycle`, stage 2, gap; entry, open question 4).
 4. The need is for the Technical Team's tools development: it is neither for production nor for a Product Team's product development (`tech:catalog/policy/tools-development-sandboxes-are-non-production`).
+5. For a lab environment to be ready for a person: an existing tools-development sandbox has been provisioned for the person to join, and Identity & access management has granted the person access to it ("A person being onboarded joins an existing sandbox, with access granted in Identity & access management"; steward survey decision, Talent Development other 14).
 
 ## Guarantees
 
 1. A sandbox is set up from its definition and is ready for use ("A sandbox is set up from its definition for the Technical Team's tools development").
-2. In the onboarding journey, a lab environment is ready for the person, and the Onboarding guide can learn that it is ready ("A lab environment is ready for a person being onboarded").
+2. In the onboarding journey, the person joins an existing tools-development sandbox, a lab environment is ready for the person once Identity & access management has granted the access, and the Onboarding guide can learn that it is ready ("A lab environment is ready for a person being onboarded"; steward survey decision, Talent Development other 14).
 3. What is set up is a non-production environment; nothing is set up or run in production ("Nothing that is provisioned is production").
 4. No sandbox is set up for a Product Team's product development ("No sandbox is set up here for a Product Team's product development").
+5. No new sandbox is set up for a person being onboarded, and this capability grants no access: it makes the lab-access request, and the access is granted in Identity & access management ("A person being onboarded joins an existing sandbox, with access granted in Identity & access management"; same decision; `bss:catalog/policy/access-follows-access-policy`).
 
-Not promised, because nothing recorded supports it: that a person has access to the sandbox (entry, open question 2); anything about the data a sandbox holds beyond its being non-production (entry, open question 3); how long provisioning takes (entry, open question 8).
+Not promised, because nothing recorded supports it: anything about the data a sandbox holds beyond its being non-production and holding no customer or personal data unless Business Support's policy allows it (entry, open question 3); how long provisioning takes (entry, open question 8); how long Identity & access management takes to grant the access.
 
 ## Error behaviour
 
@@ -68,8 +75,9 @@ Codes marked new are reported in the run notes for `errors.md`.
 | No sandbox infrastructure is available | `tech.not-ready.sandbox-infrastructure-not-available` (new) | No sandbox is set up | Waits for the infrastructure, then tries again |
 | Infrastructure is missing and has to be obtained; no rule says through whom | `tech.undecided.sandbox-infrastructure-sourcing` (new) | Open | Stops and raises the open question (entry, open question 4) |
 | The environment is asked for production use, or for a Product Team's product development | `tech.declined.not-a-tools-development-sandbox` (new) | No sandbox is set up; guarantees 3 and 4 hold | A Product Team uses its own sandboxes; nothing of the Technical Team's runs in production |
-| Data is to be placed in the sandbox when it is set up, and no rule says which data may enter | `tech.undecided.sandbox-data-rules-not-stated` (new) | Open; the sandbox may be set up without the data | Stops and raises the open question (entry, open question 3) |
-| A person is to be given access to the sandbox, and no rule says whether that is done here or in Business Support's Access provisioning | `tech.undecided.sandbox-access-for-a-person` (new) | Open; no access is granted by this capability | Stops and raises the open question (entry, open question 2) |
+| Data is to be placed in the sandbox when it is set up, and it is not known whether Business Support's policy allows it | `tech.undecided.sandbox-data-rules-not-stated` (new) | No customer or personal data enters; the sandbox may be set up without the data | Stops and raises the open question (entry, open question 3) |
+| This capability is asked to grant a person access to a sandbox, or to set up a new sandbox for a person being onboarded | Code to be defined (proposed in the survey knock-on notes) | No access is granted and no sandbox is set up for the person (guarantee 5) | Makes the lab-access request to Identity & access management for an existing sandbox |
+| A lab environment is to be shown as ready for a person and Identity & access management has not granted the access | Code to be defined (proposed in the survey knock-on notes) | The lab environment is not shown as ready (precondition 5) | Waits for the grant from Identity & access management |
 | A sandbox is asked about and none is known for that need | `tech.not-found.sandbox-not-found` (new) | Nothing changes | States the need, or asks about another sandbox |
 
 When no lab environment is ready, New-hire onboarding raises its own code, `tech.not-ready.lab-environment-not-available` (`tech:catalog/contract/new-hire-onboarding`); this capability does not raise it.
@@ -77,7 +85,7 @@ When no lab environment is ready, New-hire onboarding raises its own code, `tech
 ## Rules enforced
 
 - `tech:catalog/policy/tools-development-sandboxes-are-non-production`: precondition 4, guarantees 3 and 4, and the error `tech.declined.not-a-tools-development-sandbox`.
-- `bss:catalog/policy/access-follows-access-policy`: not enforced here. It is the reason this contract promises no access to a person; see the error `tech.undecided.sandbox-access-for-a-person`.
+- `bss:catalog/policy/access-follows-access-policy`: not enforced here. It is the reason access is granted in Identity & access management and not here (guarantee 5; steward survey decision, Talent Development other 14).
 
 ## Related capabilities
 
@@ -86,7 +94,7 @@ Edges to other capabilities of `tech:journey/new-hire-onboarding-and-assessment`
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | New-hire onboarding (`tech:capability/new-hire-onboarding`) | requires | Sandbox provisioning | Precondition 3 of the onboarding contract ("A lab environment is ready for the person") holds only because this capability made it ready (guarantee 2; journey stage 3) |
-| Access provisioning (`bss:capability/access-provisioning`) | precedes | Sandbox provisioning | Order only: set-up of equipment and access is stage 2, the lab environment stage 3. Whether the lab environment needs the access granted first is open (entry, open question 2) |
+| Access provisioning (`bss:capability/access-provisioning`) | precedes | Sandbox provisioning | Order only: set-up of equipment and access is stage 2, the lab environment stage 3. The lab access itself is granted in Identity & access management on this capability's request, before the lab environment is shown as ready (precondition 5; steward survey decision, Talent Development other 14); which Identity & access management capability grants it is not named |
 | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) | precedes | Sandbox provisioning | Order only, as above |
 | Device provisioning and lifecycle (`mgmt:capability/device-provisioning-and-lifecycle`) | precedes | Sandbox provisioning | Order only, as above |
 

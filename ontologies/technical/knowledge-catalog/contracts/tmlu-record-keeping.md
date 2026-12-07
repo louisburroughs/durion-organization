@@ -25,6 +25,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
 ---
 
 # TMLU record keeping: capability contract
@@ -46,7 +48,8 @@ Promises the Technical Team and each of its members that an agreed TMLU is held 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The member's current TMLU, as recorded | The content of the TMLU the team agreed | Responsibilities & TMLUs only (the team's own TMLU records; TMLU steward). Who else in the team may read it is Open (open question 3) | yes; never leaves the team's own records |
+| The member's current TMLU, as recorded | The content of the TMLU the team agreed | Responsibilities & TMLUs only (the team's own TMLU records). Only the member, the affected colleagues and whoever holds the TMLU record in Responsibilities & TMLUs read it (Talent Development other 12; the role is parked, Management open question 7) | yes; never leaves the team's own records |
+| That the TMLU is closed on transfer | That a member who transfers out no longer has a Technical Team TMLU, and that the record stays closed in the team; never its content | Advancement & transfer pathways (`tech:capability/advancement-and-transfer-reporting`), before the outcome is reported (Talent Development 4). No context-map row inside the team carries it yet | yes |
 | A fact about a record | That a member has, or has no longer, a current TMLU in the team, and when it was last agreed; never its content | Roles of the Technical Team that need it (Work coordinator, Consensus facilitator, Membership coordinator) | yes |
 | That a record is held, kept or disposed of | That a legal hold is applied or lifted on the team's TMLU records, or that a record has been disposed of | Responsibilities & TMLUs. Confirmation to Records management & retention is Open (open question 7) | Open |
 | The original TMLU, in a termination case | Custody of the original of the member's TMLU; the team keeps a copy | Governance, Management Team, only when a termination case opens (Team Management 10) | yes |
@@ -54,7 +57,7 @@ Promises the Technical Team and each of its members that an agreed TMLU is held 
 ## Preconditions
 
 1. For recording a TMLU: the person is a member of the Technical Team, and those affected (the member and affected colleagues) have agreed the TMLU ("An agreed TMLU is held in the team's own TMLU records"; "Nothing is recorded as a member's TMLU before the team has agreed it"; made true by `tech:capability/tmlu-negotiation`, guarantees 1 and 2). Whole-team consensus in `tech:capability/consensus-decision-making` is needed only for a dispute (Team Management 1). No TMLU procedures need be in force for a first TMLU (Team Management 9).
-2. For closing a record: the member has left, or will leave, the team's membership (made true by `tech:capability/membership-change-handling`, guarantee 3 of its contract; `tech:journey/transfer-to-product-team`, stage 5). What closing does is Open (open question 5).
+2. For closing a record: the member has left, or will leave, the team's membership (made true by `tech:capability/membership-change-handling`, guarantee 3 of its contract; `tech:journey/transfer-to-product-team`, stage 5). On a transfer out, closing ends the member's Technical Team TMLU and the record stays closed in the team (Talent Development 4; guarantee 9).
 3. For disposal: the period the retention schedule sets for the record has passed, and no legal hold covers it ("A TMLU record is not disposed of before the retention schedule allows it"; "A legal hold suspends the disposal of TMLU records"; rules set in Records management & retention).
 
 ## Guarantees
@@ -65,8 +68,9 @@ Promises the Technical Team and each of its members that an agreed TMLU is held 
 4. A TMLU record a legal hold covers is not disposed of while the hold applies ("A legal hold suspends the disposal of TMLU records"; Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?").
 5. A TMLU record is not disposed of before the retention schedule allows it; where the schedule sets no period, the record is kept ("A TMLU record is not disposed of before the retention schedule allows it"; same decision).
 6. The team itself carries out the retention schedule and any legal hold on its TMLU records; it sets neither ("whoever holds the record carries them out", same decision). No scenario.
-7. The records are accessible to the team (graph description). No scenario: who in the team may see what is Open (open question 3).
+7. Only the member, the affected colleagues and whoever holds the TMLU record in Responsibilities & TMLUs read the content of a member's TMLU; no other member of the team reads it (Talent Development other 12; the role is parked, Management open question 7). Whether an AI agent may read TMLU records for gap and dependency analysis stays Open (open question 3).
 8. A first TMLU agreed and recorded before the TMLU procedures are in force stands, and is reviewed against them at its next review in TMLU review ("A first TMLU is recorded before the TMLU procedures are in force"; Team Management 9).
+9. When a member transfers out, the member's Technical Team TMLU ends and its record stays closed in Responsibilities & TMLUs; nothing of it passes to the receiving team, which negotiates a new TMLU with the member; closing finishes before the transfer outcome is reported, and Advancement and transfer reporting is told only that the TMLU is closed (Talent Development 4).
 
 ## Error behaviour
 
@@ -78,9 +82,10 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | Negotiated commitments are to be recorded as a member's TMLU and those affected have not agreed the TMLU | `tech.not-ready.tmlu-not-agreed-by-team` | Nothing is recorded as the member's TMLU; a current TMLU stands | Have the member and affected colleagues agree it; a dispute goes to the team's consensus |
 | A record is asked for, closed, held or disposed of, and the team keeps no TMLU record for that member | `tech.not-found.tmlu-record-not-found` | Nothing changes | Check which member is meant; a member with no agreed TMLU has no record |
 | The content of a member's TMLU is asked for outside the team's own TMLU records | `tech.not-permitted.tmlu-content-stays-in-the-team` | Nothing of the content is given | Ask for a fact about the record only; originals for termination cases are Governance's |
-| The content of a member's TMLU is asked for by another member of the team, and no rule says who in the team may see it | `tech.undecided.tmlu-record-access-within-the-team` | Open | Stop and raise the open question (open question 3) |
+| The content of a member's TMLU is asked for by a member of the team who is neither the member nor an affected colleague, and does not hold the TMLU record | No code is defined | Nothing of the content is given (guarantee 7) | Ask for a fact about the record only (Talent Development other 12) |
+| The content of a member's TMLU is asked for by an AI agent for gap and dependency analysis | `tech.undecided.tmlu-record-access-within-the-team` | Open | Stop and raise the open question (open question 3) |
 | A record is to be closed and the member has not left, and is not leaving, the team's membership | `tech.not-ready.membership-change-not-recorded` | The record stays current | Have the membership change recorded first (Membership change handling) |
-| A record is to be closed for a member who transfers, and no rule says whether it moves with the member or stays closed in the team | `tech.undecided.tmlu-record-on-transfer` | Open; the record is kept in the team and nothing of it passes to the receiving team | Stop and raise the open question (open question 5) |
+| The record of a member who has transferred out is asked to move to the receiving team | `tech.not-permitted.tmlu-content-stays-in-the-team` | Nothing passes; the record stays closed in the team (guarantee 9) | The receiving team negotiates a new TMLU with the member (Talent Development 4) |
 | Disposal is asked for and a legal hold covers the record | `tech.declined.tmlu-records-under-legal-hold` | The record is kept | Wait for Records management & retention to lift the hold |
 | Disposal is asked for and the retention period has not passed | `tech.not-ready.tmlu-retention-period-not-passed` | The record is kept | Wait |
 | Disposal is asked for and the retention schedule sets no period for TMLU records | `tech.undecided.tmlu-record-retention-period` | The record is kept | Stop and raise the open question with Records management & retention (open question 2) |
@@ -100,13 +105,14 @@ Guarantee 7 rests on the graph's description, which is a candidate.
 
 ## Related capabilities
 
-Edges to capabilities of `tech:journey/transfer-to-product-team` only.
+Edges to capabilities of `tech:journey/transfer-to-product-team`, and the edge Talent Development 4 implies.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `tech:capability/membership-change-handling` | precedes | `tech:capability/tmlu-record-keeping` | Precondition 2: the record of a member who transfers is dealt with once the member leaves the team's membership (both in stage 5; `tech:journey/membership-adjustment-after-transfer`, stages 2 and 4; the Membership change handling entry lists closing the TMLU record as a capability that follows). Not `requires`: precondition 2 holds for closing a record only, and this capability is used in `tech:journey/first-tmlu-agreement` without it |
+| `tech:capability/tmlu-record-keeping` | precedes (proposed) | `tech:capability/advancement-and-transfer-reporting` | Guarantee 9: closing the TMLU of a member who transfers out finishes before the outcome is reported (Talent Development 4; the edge is listed in Talent Development's pass 1 notes for the graph) |
 
-No edge to `tech:capability/responsibility-cover-planning` beyond sharing stage 5, and none to `pt:capability/tmlu-negotiation` (stage 6): whether the Product Team's negotiation draws on the Technical Team's record is open (open question 5).
+No edge to `tech:capability/responsibility-cover-planning` beyond sharing stage 5, and none to `pt:capability/tmlu-negotiation` (stage 6): the Product Team's negotiation does not draw on the Technical Team's record, which stays closed in the team (Talent Development 4).
 
 ## Links
 
@@ -121,9 +127,9 @@ No edge to `tech:capability/responsibility-cover-planning` beyond sharing stage 
 
 1. No context-map row carries the retention schedule or a legal hold to Responsibilities & TMLUs (Technical Team), any confirmation back, the TMLU procedures in, an original out to Governance, or the membership change from Membership & hiring. Every such input above rests on the graph relations, the journeys and the recorded decisions only.
 2. How long a TMLU record is kept, from when the period runs, and whether earlier versions follow it. Precondition 3 cannot be checked until the schedule sets a period.
-3. Who in the team may see the content of a member's TMLU, and whether an AI agent may read TMLU records for gap and dependency analysis (operating model, proposed, evidence only).
+3. Whether an AI agent may read TMLU records for gap and dependency analysis (operating model, proposed, evidence only). Who in the team reads a TMLU is settled: the member, the affected colleagues and whoever holds the record (Talent Development other 12).
 4. What the TMLU procedures require of a record. Not in a catalog yet; Governance records them in the Management catalog and tells the team directly (Team Management 10).
-5. Whether the record moves with a member who transfers or stays closed in the Technical Team, and what closing does to the record (journey gap). No scenario covers closing.
+5. Settled for a transfer (Talent Development 4): the TMLU ends, the record stays closed in the team and closing comes before the outcome report (guarantee 9). What closing does on a resignation is not stated.
 6. How custody of an original passes to Governance once a termination case opens. Settled (Team Management 10): only then, and the team keeps a copy. The manner of the hand-over is not recorded, and no context-map row carries it.
 7. How the team confirms a hold or a disposal to Records management & retention, and how it learns a hold is lifted (journey gap).
 8. Guarantees 6 and 7 have no scenario.

@@ -7,7 +7,9 @@
 #          ontologies/business-support/domain-models/context-map.md
 #          (Security policy & risk to Identity & access management, access policies),
 #          ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 8),
-#          graph node bss:capability/access-provisioning (description and mode reason, candidate)
+#          graph node bss:capability/access-provisioning (description and mode reason, candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13; Human Resources 6),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
 # rules: bss:catalog/policy/access-follows-access-policy, bss:catalog/policy/emergency-access-not-held-in-identity-access-management
 # Scope: a new employee getting access (mgmt:journey/new-hire-employment, stage 8) only.
 # Decided on 4 December 2026 (Business Support domain map, Decisions from review): split. Identity & access
@@ -46,3 +48,17 @@ Feature: Access provisioning
     When the request reaches access provisioning
     Then the emergency access is not granted
     And the requester is pointed to Workplace technology & support, where emergency access is held
+
+  # Management steward survey, Shared Operations 13.
+  Scenario: Payroll, finance or billing access for a new joiner needs approval
+    Given joiner setup has installed the standard software bundle for a new joiner
+    When access to a payroll, finance or billing system is asked for the new joiner
+    Then nothing is granted to that system until it is approved
+    And the standard software bundle itself needed no per-joiner approval
+
+  # Product Team steward survey, Product Evolution 15.
+  Scenario: On a transfer, access is granted for an overlap
+    Given a person is transferring from one team to another
+    When the receiving team's access is granted
+    Then the sending team's access is still held during the overlap
+    And the sending team's access is revoked through access revocation when the overlap ends

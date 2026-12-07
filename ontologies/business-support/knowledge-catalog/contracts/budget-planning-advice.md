@@ -18,6 +18,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
 ---
 
 # Budget planning advice: capability contract
@@ -59,7 +61,8 @@ Promises a team that asks for it a review of its draft operating budget against 
 6. It never sets pay and never goes beyond the Management Team's limits (entry, "Rules it depends on"; policy, "What it does not change").
 7. Without product results or a forecast, the team still receives partial advice on the effect on its budget alone, naming the missing inputs. Scenario: "Without product results or a forecast, partial advice still goes out" (Financial Advisory 5).
 8. The advice rests only on what the team shared with its request; the Business Support Team reads no forecast or spend report of the team directly. Scenario: "The advisor works from what the team shares" (Financial Advisory 7).
-9. Nothing is given to the team until a Business Support role has reviewed the advice. Scenario: "The advice is reviewed before the team receives it" (Financial Advisory 4).
+9. Nothing is given to the team until a Business Support role has reviewed the advice. Scenario: "The advice is reviewed before the team receives it" (Financial Advisory 4; Product Team decision Finance other 16).
+10. The advice is given on the team's draft budget, drafted in Team budget & P&L, and before the team agrees its budget by consensus; the consensus comes after the advice. Scenario: "The advice comes on the team's draft, before its consensus" (Product Team decision Finance 5).
 
 "Does not fit" is an output (guarantee 4), not an error; so is partial advice when product results or a forecast are missing (guarantee 7), which replaces the error `bss.undecided.no-product-results-baseline` here.
 

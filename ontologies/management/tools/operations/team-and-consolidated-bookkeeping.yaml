@@ -3,8 +3,9 @@
 # Written from mgmt:catalog/contract/team-and-consolidated-bookkeeping, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: recording decides nothing for a team, and nothing is entered as a team's
-# budget until it is decided whether and how an agreed budget is registered in the books.
+# Kept visible: recording decides nothing for a team. A team's agreed budget is registered
+# as a fact the team owns and is never changed here (Product Team Finance 8; Business Support
+# Team Management 11; Technical Talent Development other 16).
 
 id: "mgmt:tools/operations/team-and-consolidated-bookkeeping"
 status: draft

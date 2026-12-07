@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
 ---
 
 # Product P&L review: capability contract
@@ -31,7 +32,7 @@ Promises a Product Team a reading of its product P&L for a closed period, made f
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Team P&L explained | What drove the period's results and how the team's profit participation was derived (Business Support glossary, "Team P&L explained") | Product economics & profit participation (Business Support Team; `bss:capability/product-results-explanation`), over the row "team P&L explained, profit participation", which the Product Team context map ends in Profit participation allocation; used here inside the Finance domain's shared kernel (open question 1) | no. Open whether it can ever name a member (open question 6) | always (spec scenario 1) |
+| Team P&L explained | What drove the period's results and how the team's profit participation was derived (Business Support glossary, "Team P&L explained") | Product economics & profit participation (Business Support Team; `bss:capability/product-results-explanation`), as one message landing in Team budget & P&L, where Profit participation allocation and Pricing & subscriptions read it (Financial Advisory 3; open question 1) | no. Open whether it can ever name a member (open question 6) | always (spec scenario 1) |
 | The product-level P&L view | The team's product results for the period, built from the team books and actuals (Business Support glossary) | Product economics & profit participation (`bss:capability/product-p-l-reporting`). Open: who may read the view outside Financial Advisory is undecided there (`bss.undecided.p-l-view-readers`) | no (as above) | Open |
 | That the period is closed | The period's books are closed and final (Management glossary, "Closed period") | Accounting & financial reporting (Management Team), through Business Support's reporting; no row carries it to the team directly | no | always (spec scenario 2) |
 | Interpretation of subscription revenue lines | What the Pricing steward contributes (graph, contributing role) | Pricing & subscriptions; Pricing steward (Go-to-Market). Open: no context-map row carries it into Team budget & P&L | no | Open |
@@ -102,7 +103,7 @@ Edges within `pt:journey/product-results-and-portfolio-exchange` only.
 
 Questions 2 and 3 are for the steward; the rest are parked.
 
-1. **Where the explained P&L arrives in the team.** The graph says Team budget & P&L; the Product Team context map ends the row in Profit participation allocation. Inside the Finance domain the two share a model, so nothing is blocked here. Needs agreement from `bss-financial-advisory`.
+1. *Settled* (Business Support survey decisions, Financial Advisory 3): "team P&L explained" lands in Team budget & P&L; Profit participation allocation and Pricing & subscriptions read it there. The Product Team context-map row and Business Support's cross-domain contract still name Profit participation allocation until they are moved.
 2. **For the steward. Whether the team reads its own books**, or only the P&L Business Support reports and explains. The graph says the P&L is read "from the books the Management Team keeps", and `pt:journey/product-p-l-review` stage 1 uses the Management Team's bookkeeping; no row carries the books to a Product Team. The answer would change that journey's stage 1 and this contract's inputs. Needs agreement from `mgmt-finance-investor-relations`.
 3. **For the steward. How the reading reaches Product results reporting** at stage 2 of this journey. No row runs between Team budget & P&L and Product roadmap & improvement in either direction (the same gap as `pt:catalog/contract/product-results-reporting`, open question 3). The answer would change the hand-over between stages 1 and 2. Needs agreement from `pt-product-evolution`.
 4. **What a reading must contain, and for which period.** No report definitions, reporting standards or budget period are recorded.

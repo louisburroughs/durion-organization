@@ -8,7 +8,9 @@
 #          delegated limits"), ontologies/management/domain-models/context-map.md,
 #          ontologies/business-support/knowledge-graph/graph.yaml,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
 # Roles named here are candidate roles from the graph; none is agreed.
@@ -71,6 +73,17 @@ Feature: Signature routing
     When the contract is checked against the delegated signature limit
     Then the result says only whether the contract is within the limit or above it
     And whether to enter the deal and on what terms stays with the team that asked
+
+  Scenario: Routing above the limit is not an approval
+    Given a final contract has been found above the delegated signature limit
+    When it is sent to the Management Team for signature
+    Then the sending neither approves nor refuses the contract
+    And the only limit read is the one Governance set and the service catalog published
+
+  Scenario: A vendor contract's signature outcome returns to Outside service contracting
+    Given a Product Team's vendor contract was put forward for signature
+    When it is signed, or returned with reasons
+    Then the outcome goes to Outside service contracting in Purchasing & outside services
 
   Scenario: The check and the sending bind nobody
     Given a contract has been sent to the Management Team for signature

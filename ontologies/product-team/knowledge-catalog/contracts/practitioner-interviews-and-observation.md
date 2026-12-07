@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
 ---
 
 # Practitioner interviews and observation: capability contract
@@ -85,7 +86,6 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | Findings are to be passed on with a practitioner's personal details | `pt.not-permitted.practitioner-details-in-findings` (*new*) | The details stay in the research records (guarantee 5) | Remove them and pass the findings on |
 | Research records asked for are not held | `pt.not-found.research-records-not-found` | Nothing is returned | Check which records are meant |
 | A requirement depends on a US state or Canadian province that is not recorded | `bss.undecided.privacy-jurisdictions-in-scope` (passed on) | Nothing is assumed about the jurisdiction | Stop and raise the open question (open question 3) |
-| The Technical Team's safeguards are to be applied as binding, and whether they bind is not recorded | `pt.undecided.technical-research-safeguards-binding` | The published privacy requirements still apply | Stop and raise the open question (open question 6) |
 
 ## Rules enforced
 
@@ -118,5 +118,5 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 3. Which US states' (and whether Canadian federal or provincial) law applies to interviewing, observing and recording practitioners; the RAG holds no source.
 4. What follows when too few practitioners take part, or one withdraws or asks about their data.
 5. *Decided* (Product Ontology 4): a pseudonymous research record (guarantee 6).
-6. Whether the Technical Team's safeguards bind the team.
+6. Settled (Knowledge Engineering 1): the Technical Team's safeguards are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy (`pt:catalog/contract/research-privacy-safeguards`, guarantee 9).
 7. What the anti-corruption layer with domain practitioners translates (context map rule; nothing describes it).

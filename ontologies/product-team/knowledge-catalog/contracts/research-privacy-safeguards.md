@@ -19,6 +19,8 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - guidelines/product-ontology/04-practitioner-research.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
 ---
 
 # Research privacy safeguards: capability contract
@@ -32,10 +34,11 @@ Promises the team, and Business Support's Privacy & data protection and Records 
 | The published privacy requirements | The requirements every team must meet, each with the jurisdiction of the law behind it | Privacy & data protection (Business Support Team), through [`privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements`](../../../business-support/knowledge-catalog/contracts/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements.md) | no | always |
 | An explanation of a requirement, or help to meet it | Which requirements bear on the research, and the help offered | Privacy & data protection, through the same contract | no | when the team asks |
 | The planned research | What the team means to collect from practitioners, and how (interviews, observation) | Knowledge acquisition & practitioner research (Practitioner interviews and observation, `pt:capability/practitioner-interviews-and-observation`) | no | always |
-| The safeguards practitioner research must follow | The safeguards set by the Technical Team | Practitioner research methods (Technical Team; `tech:capability/practitioner-research-safeguards`). Open: whether the row "practitioner research methods" carries them, and whether they bind (open question 4) | no | open |
+| The safeguards practitioner research must follow | The safeguards set by the Technical Team | Practitioner research methods (Technical Team; `tech:capability/practitioner-research-safeguards`), on the "practitioner research methods" row. They are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy (Knowledge Engineering 1; guarantee 9) | no | where they bind, always; otherwise when the team adopts them |
 | The retention period for research records | How long each kind of research record is kept | Records management & retention (Business Support Team). Open: no context-map row carries it, and no period is set (open questions 3 and 5) | no | before records are disposed of |
 | A legal hold on research records | That a hold covers the records | Records management & retention. Open: no row carries it (open question 5) | no | when one is placed |
-| The research records | What practitioners said and were observed doing, and who took part | Held in Knowledge acquisition & practitioner research | yes | when records are kept or disposed of |
+| The research records | What practitioners said and were observed doing, and who took part | Held in Knowledge acquisition & practitioner research, in the team's own restricted store (Data Management & Security 18) | yes | when records are kept or disposed of |
+| The data classification | How sensitive each kind of personal data is | Data governance & stewardship (Business Support Team; `bss:capability/data-classification`). No context-map row named for it here | no | when personal data is kept |
 | The practitioner's consent | That the practitioner agreed to take part and to be recorded | External party: domain practitioners; recorded here, as part of the safeguards (Product Ontology 5). Open: in what form it is obtained (open question 1) | yes | always, before a practitioner is recorded |
 
 ## Outputs
@@ -63,6 +66,9 @@ Promises the team, and Business Support's Privacy & data protection and Records 
 6. No AI agent obtains consent or decides what to collect without a person: the capability is AI-assisted (graph mode and mode reason; candidate). No scenario.
 7. The safeguards are recorded before the research method is chosen and before anyone is recruited (scenario "The safeguards come before the research method is chosen"; Product Ontology 5).
 8. No practitioner is recorded until the practitioner's consent has been recorded as part of the safeguards (scenario "Consent is recorded as part of the safeguards before anyone is recorded"; Product Ontology 5).
+9. The Technical Team's safeguards are offered for adoption: they bind the team only where Standards has approved them or where they carry Business Support's privacy policy; otherwise the team decides whether to adopt them, and the published privacy requirements apply either way (scenario "The Technical Team's safeguards bind only where Standards approves them or they carry the privacy policy"; Knowledge Engineering 1).
+10. Personal data from the research is kept in the team's own restricted store, under the retention schedule, at the sensitivity Business Support's data classification gives it (scenario "Research personal data is kept in the team's own restricted store"; Data Management & Security 18).
+11. A privacy referral of the research to Privacy & data protection runs alongside the research and does not stop it (scenario "A privacy referral runs alongside the research and does not stop it"; Data Management & Security 18).
 
 ## Error behaviour
 
@@ -80,13 +86,13 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; B
 | Disposal is asked for before the period set has passed | `pt.not-ready.research-records-retention-period-not-passed` (*new*) | The records are kept (guarantee 4) | Wait until the period has passed |
 | A practitioner is to be recorded and the form in which consent is obtained is not defined | `pt.undecided.practitioner-consent-recording` | Nothing is recorded on an assumed consent | Stop and raise the open question (open question 1); where consent is recorded is decided (guarantee 8) |
 | A practitioner is to be recorded and no consent has been recorded | pt.not-ready.practitioner-consent-not-recorded (*to be defined*, survey knock-on) | The practitioner is not recorded (guarantee 8) | Record the consent first |
-| The Technical Team's safeguards are to be applied as binding, and whether they bind is not recorded | `pt.undecided.technical-research-safeguards-binding` (*new*) | The published privacy requirements still apply (guarantee 1) | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
 
 - `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: guarantees 1 to 3 (points 4 and 5: accepted as they are, with an explanation and help).
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: precondition 3, guarantees 4 and 5.
-- Guide 4, Safeguards (*Proposed*, not ratified): shown only as open questions 1 and 4; no guarantee rests on it.
+- Guide 4, Safeguards (*Proposed*, not ratified): shown only as open question 1; no guarantee rests on it.
+- Knowledge Engineering 1 (Technical Team, steward survey): guarantee 9. Data Management & Security 18 (Business Support Team, steward survey): guarantees 10 and 11.
 
 ## Related capabilities
 
@@ -96,7 +102,7 @@ Edges within `bss:journey/privacy-requirements-lifecycle` only. Proposed; not in
 | --- | --- | --- | --- |
 | `pt:capability/research-privacy-safeguards` | requires | `bss:capability/privacy-requirements-publication` | Precondition 1: only published, approved requirements are applied (stage 4 publishes; graph description "Apply the privacy requirements") |
 | `bss:capability/retention-schedule-management` | precedes | `pt:capability/research-privacy-safeguards` | Stage 3 before stage 5. Not `requires`: no period is set, and no row carries the schedule to the team |
-| `pt:capability/research-privacy-safeguards` | parallel_with | `tech:capability/practitioner-research-safeguards` | Both at stage 5 with no order given; whether the Technical Team's safeguards bind is open (open question 4) |
+| `pt:capability/research-privacy-safeguards` | parallel_with | `tech:capability/practitioner-research-safeguards` | Both at stage 5 with no order given; the Technical Team's safeguards bind only as guarantee 9 states |
 | `pt:capability/research-privacy-safeguards` | parallel_with | `pt:capability/secure-coding` | Both at stage 5 with no order given |
 
 ## Links
@@ -112,6 +118,7 @@ Edges within `bss:journey/privacy-requirements-lifecycle` only. Proposed; not in
 1. Where consent is recorded is decided (here, before the method choice; Product Ontology 5; guarantees 7 and 8). In what form it is obtained, and under which law, is still open.
 2. Which US states' (and whether Canadian) privacy law applies to practitioner research; nothing in the RAG covers it (entry, open question 2).
 3. No retention period is set for research records, so guarantee 4 cannot yet be carried out by a period.
-4. Whether the Technical Team's safeguards bind the team (entry, open question 4).
+4. Settled (Knowledge Engineering 1): the Technical Team's safeguards are offered for adoption and bind only where Standards approves them or where they carry Business Support's privacy policy (guarantee 9). Which of them carry the privacy policy is not listed.
 5. No context-map row carries the retention schedule or a legal hold to Knowledge acquisition & practitioner research, or reports a disposal back (entry, open question 5).
 6. Whether "the safeguards applied to the research" should be recorded as evidence alongside the research's provenance for Evidence handoff is not recorded.
+7. Where the team's restricted store sits, and whether it is the research repository that usability session material may sit in, with restricted access and its own retention (Product Development 15), is not recorded; Data Management & Security 18 says only that it is the team's own and restricted.

@@ -26,6 +26,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
 ---
 
 # Product retirement execution: capability contract
@@ -50,6 +52,9 @@ Promises the Management Team that a retirement it has decided is carried out by 
 | --- | --- | --- | --- |
 | The retirement plan | The steps of the retirement, the contracts to be ended and the data to be returned, kept or deleted; held here (Product Evolution 13) | Retirement coordinator; Work coordinator, Project management, who schedules its steps only (`pt:journey/product-retirement`, stage 2; Product Evolution 13) | no |
 | Notice of the retirement | That the product is being retired, to each customer. Content and timing are Open (open question 3) | Customers, through the account relationship in Customer success & accounts (graph edge) | yes; the customer's contact; held in Customer success & accounts |
+| An off-boarding case per customer | That a customer is to be off-boarded because the product is retired; one case per customer, each environment closure then called for and approved per customer (Customer Experience 9) | Customer off-boarding, Customer success & accounts. No context-map row inside the team carries it (open question 1) | Open: the case names the customer, which may name a person |
+| The final invoices of the ended vendors | That a team vendor has been ended at the product's end, with its final invoice (Finance & Investor Relations 8) | Payables, Management Team. No context-map row carries it (open question 1) | no |
+| The paying company cards | The company cards that paid the ended vendors, each with the vendors it pays (Finance & Investor Relations 8) | Company card administration, Payables, Management Team. No context-map row carries it (open question 1) | Open: a card may be held by a named person |
 | The order to switch off | That the product is to be switched off, given once the harvest is done | Production infrastructure operation, DevOps, which carries the switch-off out (Product Evolution 13). No context-map row inside the team carries it (open question 1) | no |
 | That the product is switched off | A fact about the product, reported back by DevOps | Product succession & continuity | no |
 | That the retirement is complete | A fact about the product | Portfolio steward, Product portfolio management (`mgmt:catalog/contract/product-succession-and-retirement`, Inputs). No context-map row carries it (open question 1) | no |
@@ -73,6 +78,8 @@ Promises the Management Team that a retirement it has decided is carried out by 
 7. Only ending a contract waits for the signed notice, and only returning or deleting data waits for the approved data rules; the other steps go ahead without waiting for either (scenarios "A contract is not ended without its signed notice" and "Data waits for approved data rules and nothing else waits for them"; Product Evolution 12).
 8. The retirement plan is held here and the switch-off is ordered here; Production infrastructure operation carries the switch-off out and Work planning schedules steps only (scenario "The retirement plan is held here and Work planning only schedules it"; Product Evolution 13).
 9. No switch-off is ordered, and no record disposal is asked for, before the harvest is done (precondition 5; Product Evolution 10).
+10. Each customer is off-boarded through one case per customer opened in Customer success & accounts, and each customer's environment closure is called for and approved per customer (scenario "One off-boarding case is opened per customer"; Customer Experience 9).
+11. The team's vendors are ended here at the product's end; their final invoices go to Payables and the paying company cards to Company card administration, each card with the vendors it pays (scenario "Vendors are ended and their final invoices and cards handed to Payables"; Finance & Investor Relations 8).
 
 ## Error behaviour
 
@@ -118,6 +125,8 @@ Report only; proposed, not in a graph. Edges to capabilities of `bss:journey/con
 | `bss:capability/signature-routing` | precedes | `pt:capability/product-retirement-execution` | Stage 5 before stage 6. Mere order |
 | `mgmt:capability/above-limit-contract-signature` | precedes | `pt:capability/product-retirement-execution` | Stage 5 before stage 6; guarantee 5 leaves that signature to the Management Team. Mere order |
 | `pt:capability/team-vendor-management` | precedes | `pt:capability/product-retirement-execution` | Stage 2 before stage 6; the vendor arrangements to be ended at switch-off are inventoried there. Mere order |
+| `pt:capability/product-retirement-execution` | triggers | `pt:capability/customer-off-boarding` | One off-boarding case per customer is opened from the retirement (guarantee 10; Customer Experience 9); to be applied in the graph |
+| `pt:capability/product-retirement-execution` | precedes | `mgmt:capability/company-card-administration` | The paying cards are handed over once the vendors are ended (guarantee 11; Finance & Investor Relations 8); to be applied in the graphs |
 
 Not reported: an edge with `pt:capability/product-handover`. Both are at stage 6, but as alternatives (a retirement, or a sale, spin-off or transfer), not in parallel.
 

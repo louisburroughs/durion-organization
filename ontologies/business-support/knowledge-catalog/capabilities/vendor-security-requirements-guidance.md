@@ -13,6 +13,9 @@ sources:
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements
   - bss:catalog/capability/vendor-security-requirements
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
 ---
 
 # Vendor security requirements guidance
@@ -47,7 +50,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, with **AI-autonom
 ## Starts when
 
 - A team asks which security requirements a vendor must meet, or asks for help checking a vendor against them (`bss:journey/vendor-security-check`, trigger: "A team asks whether a vendor meets the security requirements, at selection, renewal or after a change at the vendor").
-- In `bss:journey/recruiting-partner-engagement`, stage 3: suitable recruiting partners have been found (stage 2) and their handling of candidate data is to be checked before the team's choice (stage 4). Whether the stage runs because the team asked or for every partner found is not recorded (Open questions, 2).
+- In `bss:journey/recruiting-partner-engagement`, stage 3: suitable recruiting partners have been found (stage 2) and their handling of candidate data is to be checked before the team's choice (stage 4). The check is a condition of engaging any recruiting partner who handles personal data, so it runs for every partner the team would engage (decisions-steward-survey.md, People Enablement 10).
 
 ## Ends when
 
@@ -65,13 +68,16 @@ Settled by a recorded source:
 - **A result is not a purchase decision.** It says what is met and what is missing; the team places its own orders and manages its own vendors within its limits ([policy](../policies/procurement-advice-is-advisory.md)). The security requirements themselves are a constraint the team accepts as it is, "with an explanation and help to meet them" (context map, design principle 2).
 - **Privacy requirements are not set or checked here.** They are published in Privacy & data protection ([policy](../policies/privacy-requirements-published-once-for-every-team.md)); at stage 3 of this journey the privacy side of a recruiting partner's handling of candidate data is Data protection impact checks (`bss:capability/data-protection-impact-checks`, Privacy & data protection).
 - **The vendor's evidence has not been provided.** Nothing is checked on a guess; the team provides it and asks again.
+- **The data classification sets which requirements apply.** The requirements explained or checked against are those the classification of the data the vendor will handle makes apply (decisions-steward-survey.md, Data Management & Security 12).
+- **The check comes before the team's choice.** Its approved result reaches the team before it chooses the vendor; security and privacy results reach contract drafting as recommended terms the team adopts, which is Security policy & risk's and Contract support's side (Data Management & Security 12).
+- **A recruiting partner who handles personal data.** The vendor security check (with the privacy impact check) is a condition of engaging the partner. A partner who fails is not engaged unless the owning team accepts the risk in writing, for a limited time and within appetite, where the policy allows it, or an exception is recorded in Security policy & risk; nobody accepts a risk above appetite. Otherwise another partner is sought. A changed requirement starts a re-check (People Enablement 10, as amended in review).
+- **The Management Team's own purchases.** Vendor security, privacy, supplier-risk and sanctions checks run during vendor assessment and are conditions of signature; a failed check returns the purchase to selection (Management decisions-steward-survey.md, Shared Operations 6; needs agreement from `bss-data-management-security` and `bss-legal`).
 
 Not settled; each is an open question:
 
 - The content of the requirements: none is in the repository (`bss:catalog/capability/vendor-security-requirements`, open question 10), so nothing can be explained or checked today.
 - Which evidence from a vendor is acceptable (`bss:journey/vendor-security-check`, stage 2, gap).
-- What follows when a vendor does not meet a requirement (`bss:journey/vendor-security-check`, stage 4, gap).
-- Whether the check must come before the team's choice or the contract (Open questions, 2).
+- What follows when a vendor does not meet a requirement, outside a recruiting partner handling personal data and the Management Team's own purchases (`bss:journey/vendor-security-check`, stage 4, gap).
 - A request from a team that is not a Product Team (Open questions, 5).
 
 ## Rules it depends on
@@ -113,12 +119,12 @@ Nothing in the Business Support or Management RAG covers security requirements f
 
 ## Open questions
 
-1. **Two capabilities check vendors.** This one is "helping a team check a vendor against them", where "a role approves each assessment"; Vendor security requirements (Security policy & risk) "helps assess vendors against them", with the Security risk architect approving each result. This journey's stage 3 uses only this one; `pt:journey/outside-service-contracting` stage 2 uses only the other. Which holds the check, and which role approves its result, is not recorded. This entry describes the check as the graph describes it here, with the accountable role approving. Needs agreement from `bss-data-management-security`.
-2. **Whether the check is required, and when.** In this journey the check (stage 3) comes before the team's choice (stage 4). Whether a team may choose or contract a partner that has not been checked, and whether the stage runs for every partner found or only on the team's request, is not recorded (`bss:catalog/capability/vendor-security-requirements`, open question 5, asks the same of a contract's signature).
+1. **Two capabilities check vendors.** This one is "helping a team check a vendor against them", where "a role approves each assessment"; Vendor security requirements (Security policy & risk) "helps assess vendors against them", with the Security risk architect approving each result. This journey's stage 3 uses only this one; `pt:journey/outside-service-contracting` stage 2 uses only the other. Which holds the check, and which role approves its result, is not recorded; People Enablement 10 leaves it to `bss-data-management-security` to name. This entry describes the check as the graph describes it here, with the accountable role approving.
+2. **Settled: the check comes before the team's choice** (Data Management & Security 12), and for a recruiting partner who handles personal data it is a condition of engaging the partner, with the risk-acceptance and exception route and a re-check on a changed requirement (People Enablement 10). For the Management Team's own purchases it is a condition of signature (Shared Operations 6). Whether a Product Team's other vendors may be contracted while a check is still outstanding, beyond "before the choice", is not recorded.
 3. **No context-map row carries a request, the vendor's evidence or a result between Vendor management advice and a Product Team**, the Technical Team or the Management Team. The row "sourcing and vendor advice" names Sourcing & purchasing advice and is one-way. Needs agreement from `pt-finance`.
 4. **What follows a result of "not met"**, and which evidence is acceptable: both are recorded gaps in `bss:journey/vendor-security-check`. No context-map row carries a result on to Security policy & risk for a risk assessment or a non-conformance. Needs agreement from `bss-data-management-security`.
 5. **Which teams may ask.** Business Support's own buying, the Technical Team (`tech:journey/technology-scouting-to-experiment`) and the Management Team's corporate buyer (`bss:journey/vendor-security-assessment`, stage 1) appear as users of guidance the domain map scopes to Product Teams.
 6. **How the security check and the privacy impact check at stage 3 relate.** They sit in two domains and are approved by two roles; whether the team receives one result or two, and whether either waits for the other, is not recorded. Needs agreement from `bss-data-management-security`.
 7. **Whether a vendor's evidence holds personal data** (for example details of the vendor's people), and whether a vendor can be one person. This entry assumes the evidence holds none; to be reviewed. In this journey the vendor handles candidates' personal data, but no candidate's data is an input here.
-8. **How Vendor management advice learns that a requirement changed**, and what happens to checks already made (`bss:journey/buying-rule-change-propagation`).
+8. **How Vendor management advice learns that a requirement changed** (`bss:journey/buying-rule-change-propagation`). For a recruiting partner who handles personal data, a changed requirement starts a re-check (People Enablement 10); for other vendors, what happens to checks already made is not recorded.
 9. **Whether a check is recorded, where and for how long** (Records management & retention); the service level; where the vendor security checklist is published; and the candidate role names.

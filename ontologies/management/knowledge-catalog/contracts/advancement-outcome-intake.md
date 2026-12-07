@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
 ---
 
 # Advancement outcome intake: capability contract
@@ -29,11 +30,12 @@ Promises Pay and reward decisions that every agreed move between teams (a Techni
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| An agreed move between teams | That an employee has advanced or moved, by name; only role-changing outcomes cross from the Technical Team by name (steward survey Human Resources 9) | Advancement & transfer pathways (Technical Team), reported by the Talent pathway steward; for other moves, the teams' Membership & hiring (no context-map row yet); held in Talent retention once received | yes | always |
+| An agreed move between teams | That an employee has advanced or moved, by name; only role-changing outcomes cross from the Technical Team by name (steward survey Human Resources 9): members are named only for advancement and transfer (Talent Development 5) | Advancement & transfer pathways (Technical Team), reported by the Talent pathway steward; for other moves, the teams' Membership & hiring (no context-map row yet); held in Talent retention once received | yes | always |
 | The published role the employee holds after the move | Published role | The same source as the move | no | always (steward survey Human Resources 10) |
 | The team the employee has moved to | Which team selected the member | The same source as the move | no | when the move changes team |
 | That the member agrees to the move | A fact about the member's consent | Open: the source is not named | yes | always (steward survey Human Resources 10) |
 | That a move is withdrawn before it takes effect | A fact about the move | The same source as the move | yes | when a move is withdrawn |
+| Other Technical Team outcomes, and a persistent mentor shortfall | Counts only, never names: outcomes that change no employment, and a mentor shortfall that persists, reported and not escalated (Talent Development 5) | Advancement & transfer pathways (Technical Team), in Advancement and transfer reporting | no | when reported. Open: where it is used (entry, open question 6) |
 
 ## Outputs
 
@@ -57,6 +59,7 @@ Promises Pay and reward decisions that every agreed move between teams (a Techni
 5. Every agreed move between teams is received here, whatever its kind: a Technical Team advancement or transfer, a member exchange, a rebuild of a team, or a move to the Management Team ("Every agreed move between teams is received at intake"; steward survey Human Resources 10).
 6. Intake records the published role the employee holds after the move; pay changes only if the role does ("Pay changes only if the role does"; steward survey Human Resources 10).
 7. A move withdrawn before it takes effect is not passed on, and what was passed on for it is withdrawn ("A move withdrawn before it takes effect is not passed on"; steward survey Human Resources 10).
+8. A Technical Team transfer is taken in from Advancement and transfer reporting only; the member transfer hand-over sends no notice to the Management Team, and intake waits for no such notice. Outcomes that change no employment, and a persistent mentor shortfall, are received as counts and name nobody (Talent Development 5).
 
 ## Error behaviour
 
@@ -78,7 +81,7 @@ Promises Pay and reward decisions that every agreed move between teams (a Techni
 | --- | --- | --- | --- |
 | Advancement outcome intake | triggers | Pay and reward decisions (`mgmt:capability/pay-and-reward-decisions`) | Receipt of an outcome starts the pay and reward decision that follows it (`mgmt:journey/pay-change-after-advancement`, trigger and stages 1 and 2; graph description) |
 
-Also shown by the sources, and reported in the run notes: Member transfer handover (`tech:capability/member-transfer-handover`) and Technical Team member selection (`pt:capability/technical-team-member-selection`) `precede` intake (Technical journey map, transfer to a Product Team, stages 3, 4 and 7; Management journey map, stages 1 and 2). Outside this journey, intake `requires` Advancement and transfer reporting (`tech:capability/advancement-and-transfer-reporting`, precondition 1).
+Also shown by the sources, and reported in the run notes: Member transfer handover (`tech:capability/member-transfer-handover`) and Technical Team member selection (`pt:capability/technical-team-member-selection`) `precede` intake (Technical journey map, transfer to a Product Team, stages 3, 4 and 7; Management journey map, stages 1 and 2); order only, since the hand-over sends nothing to intake (guarantee 8). Outside this journey, intake `requires` Advancement and transfer reporting (`tech:capability/advancement-and-transfer-reporting`, precondition 1).
 
 ## Links
 

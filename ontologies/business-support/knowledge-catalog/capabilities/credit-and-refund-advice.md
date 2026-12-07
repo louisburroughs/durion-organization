@@ -16,13 +16,14 @@ sources:
   - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
   - bss:catalog/capability/contract-obligation-advice
   - mgmt:catalog/capability/refund-and-credit-issuance
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
 ---
 
 # Credit and refund advice
 
 Advises a team on the financial effect of the service credits and refunds it is considering or has promised within the team pricing limit, leaving the decision to the team.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). Nothing here is agreed until the steward approves it. It was written for `pt:journey/budget-tracking-and-variance`, stage 2; what the capability does in that stage is not fully recorded (Open questions, 1).
+This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). Nothing here is agreed until the steward approves it. It was written for `pt:journey/budget-tracking-and-variance`, stage 2. It was decided on 7 December 2026 (Product Team, Finance 10) that this capability leaves that stage: an issued credit or refund reaches the team from the books as a cost that reduces net subscription profit, not from this advice (Open questions, 1).
 
 ## Where it sits
 
@@ -31,7 +32,7 @@ Subdomain **Pricing, budgeting & expense advisory**, in the **Financial Advisory
 The graph relates the capability to six other places:
 
 - **Customer success & accounts** (Product Team): "destination of the advice; decision on the service credit or refund". Both context maps carry the row "Advice on the financial effect of a service credit or refund" (out of Business Support, into the Product Team).
-- **Team budget & P&L** (Product Team): "the effect of the credit or refund, carried in the team's budget and product P&L". No context-map row carries anything from this capability there (Open questions, 1).
+- **Team budget & P&L** (Product Team): "the effect of the credit or refund, carried in the team's budget and product P&L". No context-map row carries anything from this capability there, and none is needed for budget tracking: an issued credit or refund reaches the team from the books (Finance 10; Open questions, 1).
 - **Revenue collection & billing operations** (Management Team): "issue of the credit or refund through central billing".
 - **Product economics & profit participation** (Business Support, same domain): "showing of the effect on product results and profit participation". Product results reach this subdomain over the row "product results".
 - **Service catalog & service levels** (Business Support): "publication of the team pricing limit that credits and refunds fall under".
@@ -43,7 +44,7 @@ All roles are candidates from the graph; none is agreed.
 
 - **Accountable:** Service credit financial advisor (`bss:role/service-credit-financial-advisor`).
 - **Contributing:** Profit participation calculator (`bss:role/profit-participation-calculator`), for the "effect of the credit or refund on the team's profit participation"; Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`), for the "fit of the credit or refund within the team pricing limit and budget".
-- **On the team's side:** Customer success partner (`pt:role/customer-success-partner`), who receives the advice and is named for the decision in the journeys. In `pt:journey/budget-tracking-and-variance`, stage 2, the Management Team's Billing operations specialist (`mgmt:role/billing-operations-specialist`) is named beside them.
+- **On the team's side:** Customer success partner (`pt:role/customer-success-partner`), who receives the advice and is named for the decision in the journeys. In `pt:journey/budget-tracking-and-variance`, stage 2, the Management Team's Billing operations specialist (`mgmt:role/billing-operations-specialist`) was named beside them; the capability leaves that stage (Finance 10).
 
 ## How it is done
 
@@ -53,7 +54,7 @@ Candidate, from the graph: mode **AI-autonomous** (secondary: deterministic), pr
 
 A Product Team considers or promises a service credit or refund to a customer (`bss:journey/credit-refund-financial-effect`, trigger) and asks what it does financially. Asking is the team's choice.
 
-In `pt:journey/budget-tracking-and-variance` the capability is used at stage 2, "Inclusion of service credit and refund costs", after the spend and revenue reports for the period have been collected (stage 1). What starts it there is not recorded (Open questions, 1).
+It is not started by the team's budget tracking. It was decided on 7 December 2026 (Product Team, Finance 10) that the capability leaves stage 2 of `pt:journey/budget-tracking-and-variance`, "Inclusion of service credit and refund costs": an issued credit or refund reaches the team from the books as a cost that reduces net subscription profit.
 
 ## Ends when
 
@@ -68,6 +69,7 @@ Settled by a recorded source:
 - **Nothing is issued or recorded here.** The credit or refund is issued in Revenue collection & billing operations through central billing, and the books sit with the Management Team (domain map, Decisions from review).
 - **No separate limit.** Credits and refunds fall under the team pricing limit; there is no limit of their own ([policy](../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md), point 3).
 - **No charge.** Teams are not charged for the advice (domain map, scope decision "Funding").
+- **A credit or refund already issued.** Its cost reaches the team's budget comparison from the books, as a cost that reduces net subscription profit; it does not come from this advice (Product Team decisions, Finance 10).
 
 Not settled; each is an open question:
 
@@ -76,7 +78,6 @@ Not settled; each is an open question:
 - There are no product results yet for the product.
 - How a credit or refund enters the team's profit participation: no rule says (entry Profit participation calculation, open question 9).
 - The review afterwards finds the advice wrong.
-- A credit or refund that has already been issued, as in the tracking journey (Open questions, 1).
 
 ## Rules it depends on
 
@@ -87,7 +88,7 @@ Not rule entries, but recorded in the domain map's Decisions from review: the de
 
 ## Used by
 
-- `pt:journey/budget-tracking-and-variance`, "Tracking spend against the budget and acting on variances", **stage 2**, "Inclusion of service credit and refund costs", with Service credit and refund decisions (`pt:capability/service-credit-and-refund-decisions`) and Refund and credit issuance (`mgmt:capability/refund-and-credit-issuance`).
+- `pt:journey/budget-tracking-and-variance`, "Tracking spend against the budget and acting on variances", **stage 2**, "Inclusion of service credit and refund costs", with Service credit and refund decisions (`pt:capability/service-credit-and-refund-decisions`) and Refund and credit issuance (`mgmt:capability/refund-and-credit-issuance`). The capability leaves this stage (Product Team decisions, Finance 10); the graph still lists it until the change is made there.
 - Business Support journeys: `bss:journey/credit-refund-financial-effect` (stage 3, "Assessment of the effect on revenue, P&L and participation"), `bss:journey/product-end-economics` (3), `bss:journey/contract-obligation-question` (4).
 - Product Team journey: `pt:journey/service-credit-or-refund` (3).
 - Management Team journey: `mgmt:journey/service-credit-or-refund-issuance` (1).
@@ -108,7 +109,7 @@ The RAG holds no source on how a service credit or a refund is accounted for or 
 
 ## Open questions
 
-1. **What this capability does at stage 2 of the tracking journey.** The stage includes the cost of service credits and refunds in the team's comparison of actuals with budget. The capability's description covers credits and refunds a team "is considering or has promised", not those already issued; its only context-map row ends in Customer success & accounts, not in Team budget & P&L, where the tracking sits; and the Product Team's own contract for Budget tracking and variance records that no row carries the cost of credits and refunds to it. Whether this capability supplies that cost, only explains it, or is not part of the stage is not recorded. Needs agreement from `pt-finance`, `pt-customer-experience` and `mgmt-finance-investor-relations`.
+1. *Decided 7 December 2026 (Product Team, Finance 10):* the capability is not part of stage 2 of the tracking journey. An issued credit or refund reaches the team from the books as a cost that reduces net subscription profit, and Credit and refund advice leaves the stage.
 2. **What the "financial effect" is measured in.** The journey names revenue, product P&L and profit participation; the graph also names the team's budget. None is defined, and the product P&L depends on the cost allocation method, which is not defined (Product P&L reporting entry).
 3. **How a credit or refund enters profit participation.** The graph has this capability's role contribute it to the calculation; no rule says how (Profit participation calculation entry, open question 9). Depends on the Management Team's profit rules; needs agreement from `mgmt-finance-investor-relations`.
 4. **The review afterwards.** What the Service credit financial advisor reviews, how often, and what happens when the review finds advice wrong after the team has decided, or after the credit or refund has been issued, is not recorded.

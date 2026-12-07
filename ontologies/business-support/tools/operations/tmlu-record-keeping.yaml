@@ -3,8 +3,9 @@
 # Written from bss:catalog/contract/tmlu-record-keeping, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: the mode is deterministic. The one approval block is on the legal hold,
-# which the graph's mode reason asks for. The rules that would drive the rest (retention
+# Kept visible: the mode is deterministic. No operation carries an approval: a legal hold
+# needs no approval in the team (steward survey, Coaching & Advice 12), though the graph's
+# mode reason still asks for one. The rules that would drive the rest (retention
 # period, access inside the team, the TMLU procedures) are not recorded, so most
 # operations are marked open. No operation carries the content of a TMLU out of the
 # team's own TMLU records, and no AI agent may call one that reads or changes content.
@@ -194,20 +195,14 @@ operations:
     guarantees: [3, 5, 6]
     errors:
       - "bss.not-found.own-tmlu-record-not-found"
-      - "bss.not-ready.own-tmlu-legal-hold-not-approved"
     permission: "bss:permission/tmlu-record-keeping/record-legal-hold"
     callers:
       roles:
         - "bss:role/bss-tmlu-record-keeper"
       ai_agent: with_person
       on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "bss:role/bss-tmlu-record-keeper"
-      moment: before_effect
-      what_is_approved: "That the legal hold is applied to, or lifted from, the TMLU records it covers."
     open: true
-    open_note: "What the approval covers and whether it can be withheld, how the hold reaches the team and how the team confirms it are open (contract open questions 1, 9 and 10)."
+    open_note: "A legal hold needs no approval in the team and cannot be withheld (steward survey, Coaching & Advice 12). How the hold reaches the team and how the team confirms it are open (contract open questions 1 and 9)."
 
   - id: "bss:operation/tmlu-record-keeping/dispose-tmlu-record"
     purpose: "Dispose of a TMLU record when the retention schedule allows it and no legal hold covers it."

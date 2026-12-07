@@ -46,7 +46,7 @@ operations:
         to: "bss:role/delegated-contract-signatory"
         personal_data: false
     preconditions: [1, 2, 4, 5]
-    guarantees: [3, 5, 7, 8]
+    guarantees: [3, 5, 7, 8, 9]
     errors:
       - "bss.undecided.delegated-limit-values"
       - "bss.not-ready.contract-not-ready-for-signature-routing"
@@ -56,6 +56,8 @@ operations:
       roles:
         - "bss:role/delegated-contract-signatory"
         - "bss:role/contract-counsel"
+        - "pt:role/account-executive"
+        - "pt:role/team-purchasing-coordinator"
       ai_agent: unattended
       on_behalf_of: required
     open: true
@@ -129,7 +131,7 @@ operations:
         to: "bss:subdomain/contract-support"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 4, 7]
+    guarantees: [1, 4, 7, 9]
     errors:
       - "bss.declined.within-limit-contract-not-sent-for-management-signature"
       - "bss.not-found.no-signature-routing-result"
@@ -164,11 +166,14 @@ operations:
       - fact: "The signature outcome"
         to: "open"
         personal_data: false
+      - fact: "The signature outcome"
+        to: "pt:capability/outside-service-contracting"
+        personal_data: false
       - fact: "The record of the routing"
         to: "bss:subdomain/contract-support"
         personal_data: false
     preconditions: [3]
-    guarantees: [6]
+    guarantees: [6, 10]
     errors:
       - "bss.not-found.no-signature-routing-result"
       - "bss.undecided.contract-support-handover-message"
@@ -180,7 +185,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No context-map row names anything coming back from Governance, and what a team may do with a return with reasons is open (cross-domain contract open question 2; entry open question 6)."
+    open_note: "For a Product Team's vendor contract the outcome goes to Outside service contracting (Finance 12). For other requesters no context-map row names anything coming back from Governance, and what a team may do with a return with reasons is open (cross-domain contract open question 2; entry open question 6)."
 
   - id: "bss:operation/signature-routing/read-routing-result"
     purpose: "Read the recorded routing result, and the signature outcome where there is one, for a contract."

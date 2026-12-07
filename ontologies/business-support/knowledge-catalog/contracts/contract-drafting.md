@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/contract-drafting
 graph_nodes: [bss:capability/contract-drafting]
-sources: [bss:catalog/capability/contract-drafting, bss:catalog/specification/contract-drafting, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)"]
+sources: [bss:catalog/capability/contract-drafting, bss:catalog/specification/contract-drafting, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)"]
 ---
 
 # Contract drafting: capability contract
@@ -22,6 +22,8 @@ Promises a team that asks for a contract for a deal, partnership or purchase a d
 | The regulatory terms | The terms the contract must carry | Regulatory & compliance advisory (context map, section 1, "regulatory terms") | no | when the contract must carry them |
 | The purchase requirements | What the team requires of the purchase, as it brings them with its contract request; not redefined at drafting | The team that asks, with its contract request (Legal 5); not directly from Sourcing & purchasing advice | no | for a vendor contract |
 | The agreed terms | The terms agreed in negotiation, for the final draft | The team that asked, from negotiation (`bss:capability/contract-negotiation-support`; Legal 5) | Open, as above | for a final draft |
+| The adopted security and privacy terms | The terms the team adopted from the results of the security and privacy checks, which reach drafting as recommended terms | The team that asks, from the checks' results (Security policy & risk; Privacy & data protection; Data Management & Security 12) | no | where the team adopted such terms |
+| The party's screening result | That Compliance's screening of the counterparty is on record | Compliance (Management Team; `mgmt:capability/sanctions-and-export-screening`; Risk & Compliance 12) | Open: yes where the counterparty is a person | always, as Compliance's programme sets (Legal 2) |
 | A standard template | An approved template or clause to start from | Contract support (`bss:capability/contract-template-maintenance`) | no | never required (Legal 4) |
 | The outside service's drafted contract | The contract as drafted, in the service's own terms | External party: the third-party expert service | Open, as above | always |
 
@@ -42,6 +44,7 @@ Promises a team that asks for a contract for a deal, partnership or purchase a d
 4. Where the contract must carry regulatory terms: Regulatory & compliance advisory has supplied them (scenario "A draft carries the regulatory terms and makes the IP clauses known").
 5. No standard template is a precondition: a draft may start from one or without one (Legal 4; scenario "A contract is drafted where no standard template fits").
 6. For a final draft: the team has brought the terms agreed in negotiation (Legal 5; scenario "The final draft follows negotiation").
+7. The party's screening result from Compliance is on record before drafting; where it is not, drafting waits (Risk & Compliance 12; scenario "Drafting waits for the party's screening result").
 
 ## Guarantees
 
@@ -54,6 +57,8 @@ Promises a team that asks for a contract for a deal, partnership or purchase a d
 7. Drafting and negotiation alternate: a first draft is handed over before negotiation, and a final draft on the agreed terms after it (Legal 5; scenario "The final draft follows negotiation").
 8. Purchase requirements are taken as the team brought them with its contract request and are not redefined at drafting (Legal 5; scenario "Purchase requirements reach drafting only with the team's request").
 9. For a vendor every product depends on, the draft goes to Procurement, which holds and files the one contract; until Procurement publishes its rule for what counts as shared, the draft goes to the requesting team, which files the contract (Legal other 19; scenario "The contract with a vendor every product depends on is drafted for Procurement").
+10. The draft carries the security and privacy terms the team adopted from the checks' recommended terms; drafting does not choose which recommended terms to adopt (Data Management & Security 12; scenario "A draft carries the security and privacy terms the team adopted").
+11. At stage 4 of `bss:journey/vendor-dependency-preparation`, exit and data-return terms are drafted here beside Renewal and exit advice (Vendor management advice), not with Data loss recovery support (Procurement Advisory 8; no scenario of its own).
 
 ## Error behaviour
 
@@ -68,6 +73,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | The outside service does not deliver the draft | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is handed over, and no draft is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 9) |
 | The request is for the transaction contracts of a sale or spin-off, or for financing documents | `bss.undecided.transaction-contract-support-scope` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
 | The draft is to pass to a subdomain no context-map row links to Contract support for it | `bss.undecided.contract-support-handover-message` (*new*) | Open | Stops and raises the open question (entry, open questions 2 and 3) |
+| The party's screening result is not on record | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (proposed *not-ready* class) | Nothing is drafted (precondition 7) | Asks Compliance for the screening, then asks again |
 | The instruction would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` (*new*) | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
@@ -87,6 +93,8 @@ Only edges to capabilities of `mgmt:journey/product-sale-or-spin-off`.
 | `bss:capability/contract-drafting` | precedes | `mgmt:capability/above-limit-contract-signature` | Stage 3 before stage 4, "Board approval and signature". Not reported as `requires` from this side: that capability's contract is being written in the same run |
 
 No edge is reported to `bss:capability/contract-ending-and-transfer-support`, which shares stage 3. Legal 5 settles the order with negotiation: drafting and negotiation alternate, so neither simply precedes the other; the graph change this needs is in the survey knock-on notes for `bss-legal`.
+
+Edges the graph does not yet hold, after pass 2 of the survey knock-on: this capability `requires` `mgmt:capability/sanctions-and-export-screening` (Risk & Compliance 12); and at stage 4 of `bss:journey/vendor-dependency-preparation` it sits beside `bss:capability/renewal-and-exit-advice` rather than `bss:capability/data-loss-recovery-support` (Procurement Advisory 8).
 
 ## Links
 

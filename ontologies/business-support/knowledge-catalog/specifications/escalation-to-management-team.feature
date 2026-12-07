@@ -9,11 +9,13 @@
 #          teams?", and the row of 5 December 2026 on the team's own hiring decisions),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026),
 #          ontologies/business-support/knowledge-graph/graph.yaml (description, mode and mode reason of the capability),
-#          ontologies/business-support/domain-models/journey-map.md (unresolved-issue-escalation)
+#          ontologies/business-support/domain-models/journey-map.md (unresolved-issue-escalation),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6: the team's own
+#          disagreement is facilitated by a Coaching & Advice member not party to it)
 # Not specified because undecided: when a failed consensus counts as a persistent deadlock; which steps must come
 # first for a matter that is not a hiring decision; what the Management Team's resolution is for the team when the
 # matter is not a hiring decision; what happens if the team still cannot reach consensus after a hiring decision is
-# returned; whether Business Support can facilitate its own disagreement; by which link an emergency referral leaves
+# returned; by which link an emergency referral leaves
 # this subdomain and what makes an issue one that cannot wait; whether an unresolved service complaint is escalated
 # here. See Open questions in capabilities/escalation-to-management-team.md.
 Feature: Escalation to Management Team

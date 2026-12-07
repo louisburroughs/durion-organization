@@ -15,6 +15,8 @@ sources:
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1 and 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
 ---
 
 # Practitioner research safeguards: consent, minimal data, restricted access, defined retention
@@ -33,6 +35,8 @@ Practitioner research (AI-assisted interviews and observation of domain practiti
 6. **They follow Business Support's policies.** The safeguards follow Business Support's privacy and records policies.[^3] Those policies bind every team as they are; the safeguards add no privacy requirement and set no retention period of their own.[^4]
 7. **Where it sits.** The safeguards are set in the Technical Team's Practitioner research methods ("Methods and safeguards for AI-assisted interviews and observation of domain practitioners"). The Technical Team owns the research methods and the interview-agent tooling; the Product Team runs the research.[^5] A pilot of a new method runs inside a willing Product Team's research, and that team holds the recordings, transcripts and consent; Practitioner research methods keeps only de-identified findings about the method.[^6]
 8. **How far they bind.** The safeguards are offered for adoption. They bind a Product Team only where Standards approves them or where they carry Business Support's privacy policy.[^7]
+9. **Who keeps the personal data.** The team doing the research records consent and keeps the personal data in its own restricted store under the retention schedule; its sensitivity follows Business Support's data classification. A privacy referral to Privacy & data protection (Business Support) runs alongside the research and does not stop it.[^8]
+10. **Pseudonymous evidence.** Practitioner evidence is attributed to a pseudonymous research record in the RAG; practitioners' names stay in the team's restricted research store. An inventory of existing material lists personal-data material by kind and passes it to the team's Research privacy safeguards.[^9]
 
 ## Classification
 
@@ -40,7 +44,7 @@ Practitioner research (AI-assisted interviews and observation of domain practiti
 
 ## Open questions
 
-1. How informed consent is obtained and recorded (gap in `pt:journey/practitioner-research-round`, stage 3).
+1. How informed consent is obtained and in what form it is recorded (gap in `pt:journey/practitioner-research-round`, stage 3). Settled 7 December 2026: the team doing the research records it (point 9); the form is still open.
 2. Which US states' privacy and recording-consent rules apply, which depends on where practitioners are; whether Canadian federal or provincial law applies when practitioners in Canada are interviewed (gap in `tech:journey/practitioner-research-method-release`, stage 2).
 3. No retention period is set for research recordings and transcripts (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1).
 4. Settled 7 December 2026: how far a safeguard binds (point 8).
@@ -52,3 +56,5 @@ Practitioner research (AI-assisted interviews and observation of domain practiti
 [^5]: Technical domain map, Knowledge Engineering, Practitioner research methods; guide 4, last paragraph.
 [^6]: Technical survey decisions, Knowledge Engineering 7 (`ontologies/technical/domain-models/decisions-steward-survey.md`), confirmed by The Board on 7 December 2026.
 [^7]: Technical survey decisions, Knowledge Engineering 1; rule 13 of the product-ontology guidelines is still *Proposed*, so no safeguard is yet approved in Standards.
+[^8]: Business Support survey decisions, Data Management & Security 18 (`ontologies/business-support/domain-models/decisions-steward-survey.md`), confirmed by The Board on 7 December 2026; where each team's restricted store sits still needs agreement between the teams named there.
+[^9]: Product Team survey decisions, Product Ontology 4 (`ontologies/product-team/domain-models/decisions-steward-survey.md`), confirmed by The Board on 7 December 2026.

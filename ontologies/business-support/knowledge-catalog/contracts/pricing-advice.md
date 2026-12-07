@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
 ---
 
 # Pricing advice: capability contract
@@ -62,6 +63,7 @@ Promises those who ask for it pricing options and their effect, set out as advic
 7. Nothing is given as advice until the accountable role has approved the proposed options. This follows the capability's candidate mode in the graph, not a rule; no scenario covers it (entry, open question 11).
 8. For a proposed or pre-profit product, the options are grounded in cost estimates and comparable products, checked against the team pricing limit as it would apply, and no profit participation figure is given. Scenario: "Pricing advice for a proposed product rests on cost estimates and comparable products" (Financial Advisory 10).
 9. For an existing product, the options are grounded in the reviewed cost driver analysis (precondition 4; Financial Advisory 1). No scenario in this journey.
+10. A preferred price outside the published team pricing limit is not settled by the advice and is never offered as an option: those who decide the price send it to Governance (Management Team) as a request, from Price setting (Product Team); the advice never makes the request on their behalf. Scenario: "A preferred price outside the limit goes to Governance as a request" (Product Team decisions, Go-to-Market 7).
 
 It does not guarantee that an option within the limit exists (Open question 1).
 
@@ -75,7 +77,6 @@ Codes are defined in [`errors.md`](errors.md), or are new and listed in this run
 | The team pricing limit has no value (precondition 3) | `bss.undecided.delegated-limit-values` (existing) | No option is presented as within the limit | Open: the limits have no values yet (Open question 1) |
 | An existing product has no reviewed cost driver analysis (precondition 4) | `bss.not-found.no-cost-driver-analysis-made` (existing) | No options are worked out as if grounded in an analysis | Waits for the analysis, which needs the view for a closed period |
 | Advice is asked for a product that is only proposed, and no source says where the advice arrives | `bss.undecided.pricing-advice-for-proposed-product` | The advice is given only over the recorded row; the Management Team's decision on the proposal is untouched (guarantee 4) | Open: waits on Open question 3. Whether the limit applies and what grounds the advice are settled (Financial Advisory 10) |
-| The preferred price falls outside the published limit | `bss.undecided.price-outside-pricing-limit` | No option outside the limit is given (guarantee 2); nothing is escalated on the askers' behalf | Open: waits on Open question 4 |
 | The accountable role does not accept the proposed options | `bss.declined.pricing-options-not-accepted` | Nothing is given as advice (guarantee 7) | The options are prepared again |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 8 |
 
@@ -114,7 +115,7 @@ For the steward (the answer would change a stage or a specification outcome):
 1. The team pricing limit has no value (entry, open question 1). Whether it applies to a proposed product is decided: as it would apply (Financial Advisory 10).
 2. *Decided 7 December 2026 (Financial Advisory 10):* without product results the advice rests on cost estimates and comparable products (guarantee 8). Where the estimates come from is still open (entry, open question 3).
 3. Where the advice arrives, and where the request comes from, when the asker is a Venture proposer: the only row ends in Team budget & P&L (entry, open question 5).
-4. What happens when the preferred price falls outside the limit (entry, open question 4).
+4. *Decided 7 December 2026 (Product Team, Go-to-Market 7):* a preferred price outside the limit goes from Price setting to Governance as a request (guarantee 10); it is not an error of this capability. What Governance's answer does is not decided.
 
 Parked:
 

@@ -45,3 +45,17 @@ Feature: Rule correctness review method
     When the method is next revised
     Then nothing of the case has reached the Technical Team
     And no revision is drafted from it
+
+  Scenario: A team may review a rule without the method
+    Given a Product Team has decided to review an approved rule
+    And the team does not take up the method for checking that a rule is right
+    When the team reviews the rule
+    Then the review goes ahead without the method
+    And the team records that it reviewed without the method
+
+  Scenario: The method is used at confirmation when a team corrects a catalog error
+    Given a Product Team has a catalog entry reported as wrong
+    When the team confirms whether the rule is wrong
+    Then the method for checking that a rule is right is the method used to confirm it
+    And the ontology rule correction method is used afterwards for the correction and tracing
+    And the Product Team stays accountable for its catalog

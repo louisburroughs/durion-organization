@@ -115,6 +115,11 @@ operations:
         from: "tech:subdomain/onboarding-capability-assessment"
         personal_data: false
         required: always
+      - fact: "The person's consent"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: always
+        note: "Recorded by the Technical Team, which does the assessment (Data Management & Security 18). The error code for missing consent is still to be added."
     outputs:
       - fact: "The assessment"
         to: "tech:subdomain/onboarding-capability-assessment"
@@ -122,8 +127,8 @@ operations:
       - fact: "The assessment"
         to: "tech:subdomain/mentoring-skill-growth"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "tech.not-ready.person-not-onboarded"
       - "tech.not-found.technical-skills-framework-not-approved-yet"
@@ -176,4 +181,4 @@ open_questions:
   - "No event is defined: every pass stays inside Talent Development (onboarding to assessment to development planning in one subdomain; the Mentor's observations from Mentoring & skill growth), whose subdomains may share a model."
   - "Nothing is reported to the Management Team or read by Team Management: no context-map row carries either (contract open question 5)."
   - "No role exists in a graph for the person assessed, so the person is no caller of any operation; whether the person reads or confirms the assessment is open."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "No review of the personal-data flags by Data Management & Security has been done. Decided (Data Management & Security 18): consent is recorded by the team, the personal data sits in the team's own restricted store under the retention schedule, and a privacy referral runs alongside without stopping the work; where the store sits is not agreed."

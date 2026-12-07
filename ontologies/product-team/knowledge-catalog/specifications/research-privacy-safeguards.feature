@@ -5,14 +5,19 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/business-support/domain-models/journey-map.md
 #          (Setting and maintaining privacy requirements, stage 5); ontologies/product-team/domain-models/journey-map.md
 #          (Running a round of practitioner research, stages 3 and 7);
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5);
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
 # rules: bss:catalog/policy/privacy-requirements-published-once-for-every-team,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Decided 7 December 2026 (Product Ontology 5): the safeguards, including recording consent, come before the research
-# method is chosen; a new product's start uses them at its stage 5.
+# method is chosen; a new product's start uses them at its stage 5. (Knowledge Engineering 1): the Technical Team's
+# safeguards are offered for adoption and bind only where Standards approves them or they carry Business Support's
+# privacy policy. (Data Management & Security 18): personal data is kept in the team's own restricted store under the
+# retention schedule, at the data classification's sensitivity; a privacy referral runs alongside the work.
 # Not covered, because undecided: in what form a practitioner's consent is obtained; which US state
-# (or Canadian) law applies; how long research records are kept; whether the Technical Team's safeguards
-# bind the team; a practitioner who withdraws. See Open questions in capabilities/research-privacy-safeguards.md.
+# (or Canadian) law applies; how long research records are kept; a practitioner who withdraws.
+# See Open questions in capabilities/research-privacy-safeguards.md.
 Feature: Research privacy safeguards
 
   Scenario: The published privacy requirements are applied to the team's practitioner research
@@ -57,3 +62,23 @@ Feature: Research privacy safeguards
     And a practitioner's consent to take part and to be recorded has not been recorded
     When the practitioner is to be interviewed, observed or recorded
     Then the practitioner is not recorded
+
+  Scenario: The Technical Team's safeguards bind only where Standards approves them or they carry the privacy policy
+    Given Practitioner research methods offers a safeguard for practitioner research
+    And Standards has not approved it
+    And it does not carry Business Support's privacy policy
+    When the team applies safeguards to its research
+    Then the team decides whether to adopt that safeguard
+    And the published privacy requirements still apply to the research
+
+  Scenario: Research personal data is kept in the team's own restricted store
+    Given the research gathers personal data from practitioners
+    When the team keeps that data
+    Then it is kept in the team's own restricted store
+    And it is kept under the retention schedule
+    And its sensitivity is the one Business Support's data classification gives it
+
+  Scenario: A privacy referral runs alongside the research and does not stop it
+    Given the team's research has been referred to Privacy & data protection
+    When the referral has not yet been answered
+    Then the research goes on under the safeguards applied to it

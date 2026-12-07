@@ -16,6 +16,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
 ---
 
 # Build-or-buy evaluation
@@ -48,7 +50,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 - A vendor every product will depend on is being chosen (`mgmt:journey/shared-vendor-contracting`, stage 1), or replaced (`mgmt:journey/supplier-exit`, stage 3; `tech:journey/mandatory-change-method-supply`, stage 2).
 - A recommended component has a vulnerability, a licence change or an end of support and the recommendation is reviewed (`tech:journey/recommended-component-watch`, stage 3).
 - A finding of Recommended component watch triggers it: the watch also covers vendor failure and unmet requirements, and its finding triggers this capability, which approves any changed recommendation (steward survey, Architecture & Standards 13). This is what starts the replacement of a shared component's vendor (`tech:journey/shared-vendor-reselection`).
-- Other journeys use it at a point where a team weighs a purchase: `tech:journey/agent-framework-recommendation` (stage 4), `bss:journey/open-source-licence-clearance` (stage 1), `bss:journey/purchase-advice` (stage 3), `pt:journey/product-purchase-to-payment` (stage 2), `pt:journey/team-vendor-exit` (stage 2). What a Product Team or Business Support asks of it there is not recorded (Open questions 4).
+- Other journeys use it at a point where a team weighs a purchase: `tech:journey/agent-framework-recommendation` (stage 4), `bss:journey/open-source-licence-clearance` (stage 1), `bss:journey/purchase-advice` (stage 3), `pt:journey/product-purchase-to-payment` (stage 2), `pt:journey/team-vendor-exit` (stage 2). A Product Team or Business Support reaches it there by service request (Business Support steward-survey decisions, Procurement Advisory 4).
 
 ## Ends when
 
@@ -60,7 +62,9 @@ Settled by a recorded decision or a catalog rule:
 
 - **Evaluating buys nothing.** Buying for the corporation sits in Procurement; a Product Team buys for itself within its limits ([Corporate buying sits in Procurement](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md), points 1 and 2, Management Team, draft). For a vendor every product depends on, the contract is held in Procurement ([policy](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)).
 - **An outcome binds no Product Team.** "Demonstrate, don't police": adoption is driven by demonstrated value and only standards approved by the Management Team's Standards subdomain bind (Technical domain map, purpose). A build-or-buy outcome is not a standard.
-- **Billing is the recorded exception to free choice:** it stays standardized, and its service is "most likely" a third party ([policy](../policies/one-standard-billing-service-for-every-product.md)). Whether building it is still weighed here is open (Open questions 3).
+- **Billing is the recorded exception to free choice:** it stays standardized ([policy](../policies/one-standard-billing-service-for-every-product.md)), and the billing service is a bought product, so building it is not weighed here (Business Support steward-survey decisions, Coaching & Advice 15).
+- **A component for shared use is bought in Procurement.** The Management Team's Procurement buys and holds the contract for anything used across teams; a Product Team buys and holds its own model provider account within its limits (Procurement Advisory 4).
+- **Teams reach it by service request.** A Product Team or Business Support asks for an evaluation by service request; the outcome obliges the team to nothing (Procurement Advisory 4).
 - **A comparison prepared with AI is not an outcome.** The accountable role decides (graph mode reason; candidate).
 - **A withdrawn outcome stops pending intake and starts a review.** When an outcome is withdrawn, pending Component intake of that component stops, and a review of components already in the maintained set starts; nothing is removed automatically (steward survey, Architecture & Standards 8).
 - **A changed recommendation is approved here.** Recommended component watch finds; this capability approves a changed recommendation, keeping one sourcing decision point (steward survey, Architecture & Standards 13).
@@ -68,7 +72,6 @@ Settled by a recorded decision or a catalog rule:
 Not settled; each is an open question:
 
 - Whether the outcome is a decision or a recommendation that needs agreement elsewhere when money is spent (Open questions 1).
-- Who buys a component that is to be sourced for shared use (Open questions 2).
 - What the options are weighed against (Open questions 6).
 
 ## Rules it depends on
@@ -98,9 +101,9 @@ None is needed. Options, vendors and components are facts about organizations an
 ## Open questions
 
 1. **Decision or recommendation.** The graph description says "Deciding"; the Sourcing analyst's role description says "build-or-buy recommendations"; `tech:journey/build-or-buy-decision`, stage 3, records the gap: "Whether the recommendation is a decision or needs agreement elsewhere when money is spent is not stated; the outside-buying limits are not yet defined." This entry follows the graph description. If the outcome is only a recommendation, the specification's first scenario changes.
-2. **Who buys a component sourced for shared use.** "Whether a component bought for shared use is bought by Management Procurement or by a team within its limits is not decided" (gap, `tech:journey/build-or-buy-decision`, stage 4).
-3. **Billing.** Whether "most likely a third party" leaves building the billing service to be weighed here.
-4. **What other teams ask of it.** Four Business Support and Product Team journeys use this capability for a team's own purchase. Whether that is the Technical Team's advice on request, and on which link it travels, is not recorded; no context-map row runs from Component sourcing to a Product Team or to Business Support.
+2. **Who buys a component sourced for shared use.** Settled: the Management Team's Procurement buys and holds the contract for anything used across teams (Procurement Advisory 4). The gap in `tech:journey/build-or-buy-decision`, stage 4, can be dropped (graph, not edited here).
+3. **Billing.** Settled: the billing service is a bought product; building it is not weighed (Coaching & Advice 15).
+4. **What other teams ask of it.** Settled in part: teams reach this capability by service request (Procurement Advisory 4). No context-map row yet runs from Component sourcing to a Product Team or to Business Support for that request.
 5. **Links the graph has and the context maps do not:** Component sourcing to Business Support's Sourcing & purchasing ("sourcing and purchasing advice").
 6. **What the options are weighed against.** The graph mode reason names cost, risk and strategy; no criteria, weights or thresholds are recorded, and none is invented here.
 7. **Order within stage 1 of this journey.** Build-or-buy evaluation, Vendor and licence assessment, Billing service sourcing and Shared vendor selection share one stage; `tech:journey/build-or-buy-decision` puts assessment (stage 2) before evaluation (stage 3). Whether a shared vendor can be selected before an outcome of "source" is recorded is not stated.
