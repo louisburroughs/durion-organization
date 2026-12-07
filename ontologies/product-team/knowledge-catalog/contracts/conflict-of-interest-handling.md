@@ -69,10 +69,12 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | A possible stake is to be recorded as a declared interest and the member has not declared it | `pt.not-ready.interest-not-declared-by-member` | Nothing is recorded as the member's interest (guarantee 3) | Put the possible stake to the member |
 | Declared interests are looked for and none is recorded for the matter | `pt.not-found.declared-interest-not-found` | Nothing changes | Treat the matter as having no known stake, or run the check |
 | The team is asked to set or change the conflict-of-interest rule | `pt.not-permitted.conflict-of-interest-rule-set-in-governance` | No rule of the team's own stands (guarantee 2) | Take it to Governance (Management Team) |
-| It must be said what the rule requires of a member with a stake, or whether a matter can be decided or a decision stands | `pt.undecided.personal-stake-in-decision` (exists) | Open; the stake is known to the team and nothing else follows from this capability | Stop and raise the open question (open question 1) |
+| A member who has declared a personal stake is to take part in deciding the matter | pt.not-permitted.member-with-stake-stands-aside (new; not yet in `errors.md`) | The member stands aside; the team decides without the member (guarantee 6) | Seek consensus among the other members |
+| A shared-stake decision is to go ahead and a decider has not declared the stake | `pt.not-ready.interest-not-declared-by-member` (exists) | The decision does not go ahead yet (guarantee 7) | Each decider declares the stake |
 | A member does not declare a stake another has identified, or a stake comes to light after the decision | `pt.undecided.undeclared-or-late-stake` | Open; nothing is recorded as the member's interest and the decision is unchanged | Stop and raise the open question (open question 6) |
-| Every member, or nearly every member, has a stake in the matter (a bonus allocation, for example) | `pt.undecided.stake-shared-by-the-deciders` | Open | Stop and raise the open question (open question 2) |
 | The check against known stakes is asked for and no source says what known stakes are or where they are held | `pt.undecided.known-stakes-not-defined` | Open; no check result is given | Stop and raise the open question (open question 4) |
+
+The earlier rows for `pt.undecided.personal-stake-in-decision` and `pt.undecided.stake-shared-by-the-deciders` were removed by the steward survey decision Management other 18 (7 December 2026).
 
 ## Rules enforced
 

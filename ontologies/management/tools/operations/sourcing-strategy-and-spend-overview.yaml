@@ -37,21 +37,23 @@ operations:
         personal_data: false
         required: always
       - fact: "The teams' own purchases and vendors"
-        from: "pt:subdomain/purchasing-outside-services"
-        personal_data: false
-        required: open
-        note: "Open: no context-map row carries it, and whether a team supplies it is not decided."
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: always
+        note: "From Payables' records, with no new duty on teams (Shared Operations 8). Open: no context-map row carries it. Personal data only where a payee is a person."
     outputs:
       - fact: "The spend overview"
         to: "mgmt:role/corporate-buyer"
         personal_data: true
+      - fact: "A team vendor's risk"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
     preconditions: [1]
-    guarantees: [1, 4, 5]
+    guarantees: [1, 4, 5, 6, 7]
     errors:
       - "mgmt.not-ready.supplier-payments-not-available-for-overview"
       - "mgmt.not-permitted.spend-overview-places-no-order"
       - "mgmt.undecided.spend-overview-sources-not-agreed"
-      - "mgmt.undecided.team-purchases-in-spend-overview"
       - "mgmt.undecided.spend-overview-period-and-readers"
       - "mgmt.undecided.person-as-payee-in-spend-overview"
     permission: "mgmt:permission/sourcing-strategy-and-spend-overview/read-spend-overview"
@@ -62,7 +64,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Proposed shape: the overview is compiled by rule when read (the candidate secondary mode), so no command records it. Its sources, period and readers are open (contract open questions 1, 2 and 6); the personal-data flag is set until it is decided whether a payee can be a person."
+    open_note: "Proposed shape: the overview is compiled by rule when read (the candidate secondary mode), so no command records it. Team purchases come from Payables' records (Shared Operations 8), but no context-map row carries them, or a team vendor's risk to Enterprise risk; the period and readers are open (contract open questions 1 and 6); the personal-data flag is set until it is decided whether a payee can be a person. A query that passes a risk on is a Proposed shape; a command for it may be needed once the row exists."
 
   - id: "mgmt:operation/sourcing-strategy-and-spend-overview/propose-category-approach"
     purpose: "Draft how the corporation approaches a buying category, from the spend overview, for the Corporate buyer to approve."

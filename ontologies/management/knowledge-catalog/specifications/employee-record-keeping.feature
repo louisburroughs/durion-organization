@@ -31,3 +31,15 @@ Feature: Employee record keeping
     Given a new employee's employment record is open and states where the person works
     When the Payroll and benefits administrator sets the person up on payroll, tax withholding and benefits
     Then where the person works is taken from the employment record
+
+  Scenario: The employee record is held in the HR/payroll system
+    Given a new employee's employment record is to be opened
+    When the Employment and separation officer records the employment facts
+    Then the facts are recorded in the HR/payroll system
+    And the system's data is owned by Payroll & benefits
+
+  Scenario: Only role-changing Technical Team outcomes are recorded by name
+    Given the Technical Team has assessed an employee it develops
+    When the assessment's outcome does not change the employee's role
+    Then nothing about the assessment is recorded in the employee record
+    And the Technical Team's assessments, plans and findings stay with that team

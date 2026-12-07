@@ -42,3 +42,16 @@ Feature: User experience design
     When the Product engineer gives feasibility input on it before it is built
     Then the input is kept with the draft for the Product designer to weigh
     And the choice of design remains the Product designer's
+
+  # Product Team decisions-steward-survey.md, Product Development 14.
+  Scenario: A design that changes a user workflow goes to usability testing before build
+    Given the Product designer has recorded a design that changes a user workflow
+    When it is to go to Product engineering to be built
+    Then it is usability-tested first
+    And a design that changes no user workflow is tested only if the team chooses
+
+  # Product Team decisions-steward-survey.md, Product Development 14.
+  Scenario: A design revised during build is followed by the build
+    Given a recorded design is being built
+    When the Product designer records a revised version of it
+    Then the build follows the revised version

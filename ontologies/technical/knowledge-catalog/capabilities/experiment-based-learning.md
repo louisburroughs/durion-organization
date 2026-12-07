@@ -76,7 +76,7 @@ Not settled; each is an open question:
 
 - No experiment fits the member's plan. A skill that mentoring and experiments do not cover is the case for External training and certification (`tech:capability/external-training-and-certification`, graph description); whether this capability passes the gap on, and how, is not recorded.
 - The experiment ends, or is set aside, before the member has shown the growth sought.
-- Whether the Technology researcher, and the member, must agree before the member joins an experiment.
+- Whether the member's own agreement is needed before the member joins an experiment.
 - The member needs access to the experiment's sandbox: whether access is granted in Sandbox provisioning or in Business Support's Access provisioning is open (`tech.undecided.sandbox-access-for-a-person`).
 - The member leaves, or the placement ends, during the learning (`tech:journey/departure-during-development`).
 
@@ -86,7 +86,7 @@ Not settled; each is an open question:
 - [One register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft): the member's work recommends nothing.
 - [Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md) and [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management Team, draft): learning sets no role, pay or employment.
 - [Retention schedule and legal holds reach everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): the records of learning experiments and evidence of growth are records Durion holds.
-- No rule on learning through experiments is stated in a domain map, a "Decisions from review" row or the operating model, so no policy or invariant was written. That a Mentor chooses the experiment rests on the candidate mode only.
+- No rule on learning through experiments is stated in a domain map, a "Decisions from review" row or the operating model, so no policy or invariant was written. That a Mentor chooses the experiment rests on the candidate mode only; that the researcher agrees to host is a recorded decision (Talent Development 8).
 
 ## Used by
 
@@ -110,12 +110,12 @@ Which member works on which experiment, the development plan the choice is made 
 
 ## Open questions
 
-1. Whether the Technology researcher, who owns the experiment, must agree before a member joins it, and whether the member's own agreement is needed. No source says; the journey names both roles at stage 1 without saying what each does.
-2. What the Technology researcher and the Sandbox steward contribute here. Neither has a `relates_to` edge to the capability.
+1. Partly settled (Talent Development 8): the Technology researcher agrees to host. Whether the member's own agreement is needed stays open.
+2. What the Sandbox steward contributes here, and whether the Technology researcher gets a `relates_to` edge to the capability for the agreement to host. Neither has one.
 3. What happens when no experiment fits the plan: whether the gap passes to External training and certification, to Research agenda setting, or to a revision of the plan.
 4. What happens when an experiment ends or is set aside before the growth sought is shown.
 5. What the Mentor's evidence of growth holds, and how often it is given. The glossary records that what evidence of growth holds is not recorded.
 6. Whether time on a learning experiment is a commitment in the member's or the Mentor's TMLU. Team Management has no recorded links inside the team.
 7. Whether the member is named in what an experiment records ("experiments gain from their learning"), and who may read it.
-8. Whether a member a Product Team hired directly can learn through Technical Team experiments (`tech.undecided.mentoring-for-directly-hired-members`).
+8. *Closed (Talent Development 10):* only with a Technical Team mentor matched on the Product Team's request, as a service.
 9. No outside evidence has been gathered. Whether any law bears on records of employees' development and learning (US federal law and the states involved, which are not listed; then Canada, federal and provincial) is not in the RAG.

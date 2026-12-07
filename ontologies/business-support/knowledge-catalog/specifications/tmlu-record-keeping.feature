@@ -6,12 +6,14 @@
 #          review, "Who keeps TMLU records?", "How far do legal holds and the retention schedule reach?"),
 #          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 4;
 #          team-records-retention-and-hold), ontologies/business-support/knowledge-graph/graph.yaml
-#          (mode reason and relations of the capability), bss:catalog/contract/tmlu-negotiation
+#          (mode reason and relations of the capability), bss:catalog/contract/tmlu-negotiation;
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, Team Management 8)
 # rules: bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
-# Not covered, because undecided: whether the team agrees a TMLU by consensus before it is recorded; the
-# retention period; who in the team may see a record; what closing a record does; custody of the original
+# Decided 7 December 2026 (steward survey, Team Management 5 and 8): a TMLU is agreed by consensus before it is
+#          recorded; matching receives commitment facts only; evidence of delivered work goes to the record keeper.
+# Not covered, because undecided: the retention period; who in the team may see a record; what closing a record does; custody of the original
 # in a termination case; producing records for a case. See capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
 

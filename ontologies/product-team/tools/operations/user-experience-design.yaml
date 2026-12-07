@@ -113,13 +113,20 @@ operations:
       design is then available to Product engineering.
     when_not_to_use: >-
       Never with no person present. Do not use it while the design needs behaviour the approved
-      catalog does not describe. It builds nothing.
+      catalog does not describe. It builds nothing. A design that changes a user workflow is
+      usability-tested before it is built; a design may be revised during build and the build
+      follows the latest recorded version (Product Development 14).
     inputs:
       - fact: "A drafted design"
         from: "pt:subdomain/product-design-ux"
         personal_data: false
         required: always
-        note: ""
+        note: "May be a revision of a design already being built (Product Development 14)."
+      - fact: "The usability findings"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: conditional
+        note: "When the design changes a user workflow (Product Development 14)."
     outputs:
       - fact: "The recorded design"
         to: "pt:subdomain/product-engineering"

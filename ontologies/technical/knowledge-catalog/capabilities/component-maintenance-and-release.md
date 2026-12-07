@@ -14,6 +14,7 @@ sources:
   - tech:catalog/policy/one-standard-billing-service-for-every-product
   - tech:catalog/contract/standard-billing-integration
   - tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
 ---
 
 # Component maintenance and release

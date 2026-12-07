@@ -60,7 +60,8 @@ Promises the team that every rule found is classified as one of four kinds, that
 3. Every drafted external constraint names the jurisdiction it applies in, and none is presented as applying everywhere (scenario "An external constraint names the jurisdiction it applies in").
 4. A rule that states how the software is built is not drafted as a policy or an invariant; it is set apart as a technical choice, linked to the business decision it implements (scenario "A technical choice is kept apart from business meaning").
 5. Each drafted state model names states, allowed transitions, guards and triggers, in terms of business meaning (scenario "A state model is drafted for an important lifecycle").
-6. Nothing drafted here is approved meaning or a rule of the product, and the capability approves none (scenario "A rule found is classified by its kind and drafted for approval"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`).
+6. Nothing drafted here is approved meaning or a rule of the product, and the capability approves none; the meaning is approved in Catalog stewardship & change control under the team's decision rights, the first model by team consensus (scenario "A rule found is classified by its kind and drafted for approval"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`; Product Ontology 1).
+7. The decision behind each drafted business rule goes to Model decision record as a Domain Decision Record; a technical choice set apart goes to Product engineering's ADR set, and the two link both ways (scenario "A rule's decision is recorded as a Domain Decision Record"; Product Ontology 3).
 
 ## Error behaviour
 
@@ -74,10 +75,8 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | A technical choice is to be drafted as a policy or an invariant | `pt.not-permitted.technical-choice-not-a-catalog-rule` (new) | Nothing is drafted as a catalog rule (guarantee 4) | Set it apart as a technical choice |
 | A draft is to be approved here, or used as a rule of the product | `pt.not-permitted.rule-draft-is-not-approved-meaning` (new) | Nothing is approved (guarantee 6) | Take the draft to Meaning approval |
 | A draft or a classified rule is asked for and none exists | `pt.not-found.rule-draft-not-found` (new) | Nothing is changed | Check which rule is meant |
-| It must be said who approves the drafts | `pt.undecided.approver-of-meaning-not-defined` | Open | Stop and raise the open question (open question 2) |
-| The decision behind a business rule is to be recorded and no rule says whether Model decision record holds it | `pt.undecided.rule-decision-record-scope` (new) | The rule is classified; its decision is not recorded on an assumption | Stop and raise the open question (open question 1) |
 | The product's documents, code or stories state the same rule differently | `pt.undecided.conflicting-rule-sources` (new) | No version of the rule is drafted on an assumption | Stop and raise the open question (open question 3) |
-| A technical choice set apart is to be passed on and no row or record for it exists | `pt.undecided.technical-choice-destination` (new) | It stays set apart, not drafted as a rule | Stop and raise the open question (open question 4) |
+| A technical choice set apart is to be passed on and no row carries it to Product engineering | `pt.undecided.technical-choice-destination` (new) | It stays set apart, not drafted as a rule; its destination is Product engineering's ADR set (Product Ontology 3) | Stop and raise the missing row (open question 4) |
 | A rule depends on the US state or the country involved and no rule says how it is drafted | `pt.undecided.location-dependent-rule-drafting` (new) | The location is left as an open question in the draft | Stop and raise the open question (open question 5) |
 
 ## Rules enforced
@@ -95,7 +94,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/exis
 | --- | --- | --- | --- |
 | `pt:capability/rule-classification-and-state-modeling` | precedes | `pt:capability/meaning-approval` | The drafts are made "for approval" (graph description); stage 13 comes before stage 16, "Approval of first meaning". Only order is shown: the team's agreement comes between (stage 15) |
 | `pt:capability/rule-classification-and-state-modeling` | triggers | `pt:capability/rag-source-curation` | A rule classified as an external constraint or invariant with no held source is listed as needing evidence; stage 14 is "Gathering of evidence for unsupported rules", and RAG source curation takes "Where evidence is short" from the Domain modeler (its contract) |
-| `pt:capability/rule-classification-and-state-modeling` | parallel_with | `pt:capability/model-decision-record` | Both at stage 13; whether the decisions behind rules go there is the stage's gap (open question 1) |
+| `pt:capability/rule-classification-and-state-modeling` | triggers | `pt:capability/model-decision-record` | Both at stage 13; each drafted rule's decision is recorded there as a Domain Decision Record (Product Ontology 3). Proposed in place of `parallel_with`; graph not yet changed |
 | `pt:capability/rule-classification-and-state-modeling` | parallel_with | `tech:capability/rule-proposal-for-stewards` | Both at stage 13; the graph names Domain agent methods as "Source of the method for agents' candidate rules for stewards" |
 
 ## Links
@@ -103,7 +102,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/exis
 - Capability entry: [`../capabilities/rule-classification-and-state-modeling.md`](../capabilities/rule-classification-and-state-modeling.md)
 - Specification: [`../specifications/rule-classification-and-state-modeling.feature`](../specifications/rule-classification-and-state-modeling.feature)
 - Rules: [`rules-classified-by-kind`](../policies/rules-classified-by-kind.md), [`evidence-becomes-knowledge-only-through-the-catalog`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md), [`catalog-updated-before-behavior-changes`](../policies/catalog-updated-before-behavior-changes.md)
-- Decisions: none recorded for this capability.
+- Decisions: steward survey, Product Ontology 1 and 3 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: none written. No context-map row carries technical choices from Catalog stewardship & change control to Product engineering, and the rows from Specification & contract methods and Domain agent methods do not name the decision-record practice or reach this subdomain (reported in the run's notes).
 
 ## Open questions

@@ -176,7 +176,7 @@ operations:
         to: "pt:subdomain/product-engineering"
         personal_data: false
     preconditions: [1, 3]
-    guarantees: [1, 4, 5, 6, 7]
+    guarantees: [1, 4, 5, 6, 7, 8]
     errors:
       - "tech.not-ready.billing-integration-release-not-approved"
       - "tech.not-found.no-shared-vendor-selected"
@@ -194,7 +194,7 @@ operations:
       moment: before_effect
       what_is_approved: "The release, before it is available to any Product Team."
     open: true
-    open_note: "Whether and by when a Product Team must take a release, and how teams are told, are open (contract open question 2)."
+    open_note: "Whether and by when a Product Team must take a release, and how teams are told, are open (contract open question 2). The release is made through Component maintenance and release with one approval (Architecture & Standards 10); whether this operation is folded into publish-component-release there is open (contract open question 8)."
 
   - id: "tech:operation/standard-billing-integration/read-integration-release"
     purpose: "Read which release of the standard billing integration is current, and what it contains."

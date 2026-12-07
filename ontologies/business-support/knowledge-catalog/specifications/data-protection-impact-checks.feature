@@ -6,11 +6,12 @@
 #          ontologies/business-support/domain-models/context-map.md (section 1, "data inventory"; section 2),
 #          ontologies/business-support/domain-models/journey-map.md (Checking a plan for privacy impact; Finding and
 #          engaging a recruiting partner for a team, stage 3),
-#          ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12, 18)
 # rules: bss:catalog/policy/privacy-requirements-published-once-for-every-team,
 #        bss:catalog/policy/procurement-advice-is-advisory
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: when a check is required rather than optional; what follows when no compliant
+# Not covered, because undecided: when a check of a planned feature or process is required; what follows when no compliant
 # path is found; which jurisdictions' requirements apply; how a request and a result cross to a team. See Open
 # questions in capabilities/data-protection-impact-checks.md.
 Feature: Data protection impact checks
@@ -42,3 +43,17 @@ Feature: Data protection impact checks
     When the handling has been checked against the published privacy requirements and the Privacy officer has approved the result
     Then the team has the approved result for the partner before it chooses
     And no recruiting partner has been chosen and no purchase approved or refused by the check
+
+  Scenario: A vendor's privacy check comes before the choice and reaches contract drafting as recommended terms
+    Given a team is considering a vendor that would handle personal data
+    When the vendor's handling has been checked and the Privacy officer has approved the result
+    Then the team has the approved result before it chooses the vendor
+    And the result reaches contract drafting as recommended terms
+    And the team decides which recommended terms it adopts
+
+  Scenario: A privacy referral runs alongside the work and does not stop it
+    Given a team's research or assessment gathers personal data
+    And the team has recorded consent and keeps the data in its own restricted store under the retention schedule
+    When the work is referred to Privacy & data protection
+    Then the work goes on while the referral is dealt with
+    And the sensitivity of the data is that the data classification gives it

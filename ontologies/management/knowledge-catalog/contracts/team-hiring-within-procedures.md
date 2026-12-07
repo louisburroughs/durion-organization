@@ -102,3 +102,4 @@ Edges to Member selection and Consensus decision-making belong to `mgmt:journey/
 3. Whether the offer for a Management Team hire is made in Talent acquisition, as the decision of 4 December 2026 reads, or by a member, as the graph's mode reason reads (entry, open question 1). Guarantee 3 follows the decision.
 4. Settled; no longer open: no budget confirmation is a condition of the hand-over (decision of 5 December 2026, Management domain map; precondition 3 removed).
 5. What the team does when a hire is declined at intake, the person withdraws, or the team changes its selection after hand-over.
+6. Settled (steward survey decision, Team Management 14): a C-level role no longer stops the hand-over (guarantee 5); the row for `mgmt.undecided.own-hire-c-level-role` was removed. No context-map row carries the board's founder-role selection to Membership & hiring.
