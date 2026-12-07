@@ -107,10 +107,10 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/exis
 
 ## Open questions
 
-1. Whether Model decision record holds the decision behind each business rule (gap on stage 13).
-2. Who approves the drafts: the Catalog steward alone or the team by consensus (gap on stage 4 of `pt:journey/meaning-approval`).
+1. *Decided* (Product Ontology 3): yes, as a Domain Decision Record (guarantee 7).
+2. *Decided* (Product Ontology 1): under the team's decision rights; the first model by team consensus.
 3. What follows when the documents, the code and the stories state a rule differently; guide 8 proposes putting a conflict to the steward only when its answer changes a journey, an owner or an outcome.
-4. Where technical choices are recorded, and by which row they reach Product engineering.
+4. *Partly decided* (Product Ontology 3): technical choices are recorded in Product engineering's ADR set. Still open: by which row they reach Product engineering.
 5. How a rule that depends on the US state or the country involved is drafted (guide 7, *Proposed*).
 6. Whether the row "specification & contract templates" carries the ADR and DDR practice, and how the method for agents' candidate rules reaches this subdomain.
 7. Guarantee 6's "approves none" rests on the graph description; the approval step itself is Meaning approval's.

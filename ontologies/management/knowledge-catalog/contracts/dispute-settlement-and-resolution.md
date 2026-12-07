@@ -130,7 +130,7 @@ Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`
 3. Who pays a settlement or judgment (entry, open question 3).
 4. No context-map rows to Accounting & financial reporting or to Governance (entry, open question 4).
 5. *Decided in principle (steward survey Risk & Compliance 14):* an insured claim's settlement follows the policy's consent terms, checked through Insurance programme management (precondition 4, guarantee 8); the terms are not recorded (entry, open question 5).
-9. The hand-overs to Governance (above-limit decision, material matters) and to Customer success & accounts (service credit) have no context-map row and no error code yet (steward-survey knock-on notes).
 6. Appeal of a judgment (entry, open question 6).
 7. Release of the legal hold (entry, open question 7). No operation asks for a release.
 8. Guarantee 5 has no scenario; guarantee 2 rests on a candidate mode.
+9. The hand-overs to Governance (above-limit decision, material matters) and to Customer success & accounts (service credit) have no context-map row and no error code yet (steward-survey knock-on notes).

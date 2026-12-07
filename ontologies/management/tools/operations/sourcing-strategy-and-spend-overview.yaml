@@ -223,6 +223,6 @@ operations:
 
 open_questions:
   - "No event is defined: no context-map row or cross-domain contract carries payments from Payables, a team's own purchases from a Product Team, or the overview to Business Support's Sourcing & purchasing."
-  - "Payments and team purchases are input facts, not commands: no team is approved or declined as a supplier of facts, and whether a Product Team supplies its purchases at all is not decided."
+  - "Payments and team purchases are input facts, not commands: no team is approved or declined as a supplier of facts, and no Product Team supplies its purchases: they come from Payables' records (Shared Operations 8)."
   - "Proposed shape: the spend overview is a query compiled by rule, so only the category approach carries commands and approvals."
   - "Business Support's advisers are not listed as callers: no context-map row gives them the overview."

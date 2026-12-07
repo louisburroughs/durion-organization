@@ -103,8 +103,8 @@ No edge to `pt:capability/tmlu-negotiation`: the graph names a TMLU review as a 
 
 ## Open questions
 
-1. The content of the conflict-of-interest rule is not recorded, so no guarantee says what happens to a member with a stake or to the decision. Needs agreement from `mgmt-strategy-governance`.
-2. Decisions in which every decider has a stake (bonus allocations).
+1. Settled in part: a member with a personal stake declares it and stands aside (guarantee 6; steward survey, Management other 18). The rest of the rule's content (for example the code of conduct, open question 7) is not recorded; Governance's policy entry is `mgmt-strategy-governance`'s to update.
+2. Settled: a decision every decider shares in goes ahead with every stake declared (guarantee 7; steward survey, Management other 18).
 3. The member whose own TMLU or removal is being decided: whether and how they take part.
 4. What "known stakes" are, where they are held and for how long.
 5. No context-map row brings bonus allocations to be decided from Profit participation allocation to Consensus decisions & escalation.

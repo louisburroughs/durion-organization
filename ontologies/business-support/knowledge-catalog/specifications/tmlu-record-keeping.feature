@@ -19,10 +19,26 @@ Feature: TMLU record keeping
 
   Scenario: A new member's negotiated first TMLU is recorded in the team's own TMLU records
     Given a new member of the Business Support Team and the rest of the team have negotiated the member's commitments
+    And the member and the team have agreed the TMLU by consensus
     And the negotiated commitments have been passed on to be recorded
     When the Business Support TMLU record keeper has them recorded
     Then the commitments are held as the member's current TMLU in the team's own TMLU records
     And TMLU facilitation holds no record of them
+
+  # Steward survey, Team Management 5 (7 December 2026).
+  Scenario: A TMLU the team has not agreed by consensus is not recorded
+    Given a member's commitments have been negotiated
+    And the member and the team have not agreed the TMLU by consensus
+    When the TMLU is to be recorded
+    Then nothing is recorded as the member's TMLU
+    And any current TMLU stands
+
+  # Steward survey, Team Management 8 (7 December 2026).
+  Scenario: Matching receives commitment facts only
+    Given a member has a current TMLU in the team's own TMLU records
+    When work-to-commitment matching asks for the member's commitments
+    Then it receives only facts about them, such as capacity and availability
+    And it receives nothing of the content of the TMLU
 
   Scenario: The content of a TMLU stays in the team's own TMLU records
     Given a member has a current TMLU in the team's own TMLU records

@@ -63,7 +63,7 @@ operations:
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
         required: always
-        note: "An input fact. Which data may be used for testing is not stated (contract open question 4); the personal-data flags are false on the footing that no customer data is used."
+        note: "An input fact. No customer or personal data is used for testing unless Business Support's policy allows (AI & Agent Engineering 12); what that policy allows is not stated (contract open question 4)."
       - fact: "A change or a fault"
         from: "open"
         personal_data: false
@@ -74,12 +74,13 @@ operations:
         to: "tech:role/off-boarding-automation-engineer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 5, 6]
+    guarantees: [1, 2, 5, 6, 7]
     errors:
       - "tech.not-ready.off-boarding-process-not-supplied"
       - "tech.undecided.off-boarding-steps-to-automate"
       - "tech.undecided.off-boarding-data-rules-to-tooling"
       - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.not-ready.retest-after-sandbox-breach"
       - "tech.declined.outside-off-boarding-tooling"
     permission: "tech:permission/customer-off-boarding-automation-tooling/propose-off-boarding-tools"
     callers:

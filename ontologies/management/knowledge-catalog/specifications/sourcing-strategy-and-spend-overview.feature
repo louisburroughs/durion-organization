@@ -7,13 +7,14 @@
 #          ontologies/management/domain-models/context-map.md (Procurement and Payables; design rules on
 #          Product Teams),
 #          ontologies/management/domain-models/journey-map.md (Managing a corporate vendor from selection to
-#          exit, stage 1; Reviewing company-wide vendor spend, stages 2 and 3)
+#          exit, stage 1; Reviewing company-wide vendor spend, stages 2 and 3),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The approval in these scenarios rests on the capability's candidate mode (AI-led and human-approved, with a
 # deterministic secondary mode; the graph: "The spend view is compiled by rule and AI can draft category
 # approaches; a role holder approves the strategy"). It is not a recorded decision.
-# Not covered, because undecided: how payments and the teams' own purchases reach Procurement (no context-map
-# row); whether a Product Team's purchases are in the overview; what the buying categories are; whether
+# Not covered, because undecided: by which context-map row Payables' records reach Procurement and a team
+# vendor's risk reaches Enterprise risk; what the buying categories are; whether
 # sourcing for a need must follow the category approach; the period and the readers of the overview; whether
 # a payee can be a person.
 # See Open questions in capabilities/sourcing-strategy-and-spend-overview.md.

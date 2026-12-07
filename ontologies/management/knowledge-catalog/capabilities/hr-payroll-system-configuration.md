@@ -11,6 +11,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:catalog/capability/role-and-pay-frameworks
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
 ---
 
 # HR/payroll system configuration
@@ -50,11 +52,12 @@ Settled by a recorded decision or an existing rule:
 - The roles and rates are not published (a draft, or a revision not yet approved): nothing is loaded. Only the Management Team's published rates exist to load ([Published roles and base pay](../policies/published-roles-and-base-pay.md), points 1 and 2).
 - A prepared change holds a rate that differs from the published one: it is not loaded. Rates are determined in Talent acquisition and base pay stays the published rate (same policy, points 1 and 6).
 - What is asked for is platform work (accounts, integrations, vendor contact): it is not done here; it sits in Workplace technology & support (decision above).
+- Employees already hold a role whose rate changes: their pay moves when the loaded rate takes effect, with no case approval; a role's one published rate is applied by rule (steward survey Human Resources 11).
+- A change is tested before it takes effect; a loaded rate pays nobody until the system change is tested (steward survey Human Resources 11). Where the testing sits is not named by the decision.
+- The employee record is held in the HR/payroll system; Payroll & benefits owns its data and Employment & separation records the employment facts (steward survey Human Resources 9).
 
 Not settled; each is an open question:
 
-- Employees already hold a role whose rate changes. Pay and reward decisions sit in Talent retention and "payroll pays what retention decides" (Management context map); whether a current employee's pay moves when the rate is loaded, or only on a pay and reward decision, is not recorded.
-- A change has to be tested before it can pay anyone. No capability covers that (gap in `mgmt:journey/hr-payroll-system-change`, stage 4).
 - The form of a rate is not recorded (one figure or a range; a yearly or an hourly figure), so what exactly is loaded for a role is open.
 - A load needs platform work first (for example an integration) and that work is not done.
 - The person will work in a high-wage area of the US: whether adjustment bands exist, and so whether more than one rate per role is loaded, is not decided (Management domain map, open question 4).

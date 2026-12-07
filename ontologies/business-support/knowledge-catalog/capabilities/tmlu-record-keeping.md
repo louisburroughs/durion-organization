@@ -16,6 +16,8 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
   - bss:catalog/contract/tmlu-negotiation
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
 ---
 
 # TMLU record keeping

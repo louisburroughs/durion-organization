@@ -29,6 +29,8 @@ Promises a Product Team that a service credit or refund it has decided within th
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The decided credit or refund | That a team has decided a service credit or refund for a customer, and what it is (context map: "Service credits and refunds the team has decided, to be issued through central billing"). An input fact, not a request that is approved. Open: what it carries (entry, open question 3) | Customer success & accounts (Product Team) | yes where the customer is an individual (held in Revenue collection & billing operations) | always |
+| The retirement decision | At a product's wind-down: that the product is retired, sold or spun off, under which unused prepayments are refunded by rule (Finance & Investor Relations 7) | Product portfolio management (Strategy & Governance) | no | in a wind-down |
+| A discretionary credit once the team is gone | A credit decided at a wind-down by Product portfolio management in place of a team that no longer exists (Finance & Investor Relations 7) | Product portfolio management (Strategy & Governance) | yes where the customer is an individual | in a wind-down, when the team is gone |
 | The team pricing limit | The delegated limit credits and refunds fall under (Management glossary, "Team pricing limit") | Governance; published by Business Support in the service catalog. Open: its value, and whether issuance checks it (entry, open question 1) | no | Open |
 | The billing provider's confirmation | That the credit or refund has been carried out in the standard billing service (context map, Billing service provider: two-way) | Billing service provider (external party, through an anti-corruption layer) | as the decided credit or refund | before a credit or refund is treated as issued |
 
@@ -45,6 +47,7 @@ Promises a Product Team that a service credit or refund it has decided within th
 1. A Product Team has decided the credit or refund in Customer success & accounts (`pt:capability/service-credit-and-refund-decisions`; "A credit or refund a Product Team has decided is issued through central billing", first Given).
 2. The team has passed the decision on to be issued (same scenario, second Given).
 3. For recording: the credit or refund has been issued ("An issued credit or refund is passed to the books", Given).
+4. At a wind-down, in place of 1 and 2: for a refund of an unused prepayment, the retirement decision has been received; for a discretionary credit, Customer success & accounts has decided it, or Product portfolio management once the team is gone (Finance & Investor Relations 7).
 
 ## Guarantees
 
@@ -53,7 +56,8 @@ Promises a Product Team that a service credit or refund it has decided within th
 3. Nothing is issued that no Product Team has decided ("Nothing is issued that a Product Team has not decided").
 4. The team's decision is issued as decided and is not approved, changed or refused here ("Issuing does not reopen the team's decision").
 5. No separate limit is applied to credits and refunds: they fall under the team pricing limit (Decisions from review; no scenario, because the limit has no value).
-6. Nothing is issued on an assumed decision at a product's wind-down: who decides the final credits or refunds is not recorded (entry, open question 2; no scenario).
+6. At a product's wind-down, unused prepayments are refunded by rule under the retirement decision, with no case decision; a discretionary credit is issued only as Customer success & accounts, or Product portfolio management once the team is gone, has decided it ("Unused prepayments are refunded by rule at a wind-down"; Finance & Investor Relations 7).
+7. Billing for a wound-down product ends only after these refunds are issued; the refunds issued are passed to billing service configuration (Finance & Investor Relations 7).
 
 ## Error behaviour
 

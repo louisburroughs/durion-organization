@@ -58,7 +58,6 @@ operations:
       - "mgmt.not-found.role-not-published"
       - "mgmt.undecided.hiring-procedures-not-defined"
       - "mgmt.undecided.hire-outside-procedures-budget-or-rate"
-      - "mgmt.undecided.own-hire-c-level-role"
     permission: "mgmt:permission/team-hiring-within-procedures/check-hire-readiness"
     callers:
       roles:
@@ -66,7 +65,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (entry, open question 4). How a C-level role joins the team's hiring is not modelled (open question 3)."
+    open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (entry, open question 4). For the CEO or CTO founder role the selection is the board's, not the team's (steward survey decision, Team Management 14); no context-map row carries it."
 
   # The operation record-budget-fit was removed by the decision of 5 December 2026: there is no
   # budget confirmation, and no role confirms or approves the budget for a hire.
@@ -100,11 +99,10 @@ operations:
         to: "mgmt:subdomain/talent-acquisition"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "mgmt.not-ready.own-member-not-selected"
       - "mgmt.not-found.role-not-published"
-      - "mgmt.undecided.own-hire-c-level-role"
       - "mgmt.undecided.own-hire-conflict-of-interest"
       - "mgmt.declined.published-condition-not-met"
       - "mgmt.withdrawn.selected-person-withdrew"

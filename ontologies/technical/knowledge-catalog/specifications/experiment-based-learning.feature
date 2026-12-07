@@ -7,11 +7,12 @@
 #          (Growing a member's skills through mentoring and experiments, trigger and stages 1, 2 and 4),
 #          tech:catalog/contract/development-planning (guarantee 3), tech:catalog/contract/mentor-matching (guarantee 3),
 #          tech:catalog/contract/practical-experimentation (preconditions 2 and 3, guarantees 1, 2 and 4),
-#          graph mode and mode reason of tech:capability/experiment-based-learning (candidate)
+#          graph mode and mode reason of tech:capability/experiment-based-learning (candidate),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
-# Not covered, because undecided: whether the Technology researcher or the member must agree before the member
-# joins an experiment; what happens when no experiment fits the plan or an experiment ends early; what the
+# Not covered, because undecided: whether the member's own agreement is needed before the member joins an
+# experiment; what happens when no experiment fits the plan or an experiment ends early; what the
 # Mentor's evidence of growth holds; access to the experiment's sandbox; a member a Product Team hired directly.
 # See Open questions in capabilities/experiment-based-learning.md.
 Feature: Experiment-based learning
@@ -19,6 +20,7 @@ Feature: Experiment-based learning
   Scenario: A member learns on an experiment chosen to fit the development plan, alongside the Mentor
     Given a member has an agreed development plan and a matched Mentor
     And Technology research & experiments has an experiment that fits the plan
+    And the Technology researcher who owns the experiment has agreed to host the member
     When the Mentor chooses the experiment for the member
     Then the member works on the experiment alongside the Mentor
     And the Mentor's evidence of the member's growth from the work is available to the check of progress against the plan
@@ -33,6 +35,12 @@ Feature: Experiment-based learning
     Given a member has no agreed development plan, or no matched Mentor
     When an experiment is to be chosen for the member's learning
     Then no experiment is chosen for the member
+
+  Scenario: A member joins an experiment only when its researcher agrees to host
+    Given a Mentor has chosen an experiment for a member's learning
+    And the Technology researcher who owns the experiment has not agreed to host the member
+    When it is asked which experiments the member is learning on
+    Then the member is not shown as learning on the experiment
 
   Scenario: The member's work on an experiment stays out of production
     Given a member is learning on an experiment
