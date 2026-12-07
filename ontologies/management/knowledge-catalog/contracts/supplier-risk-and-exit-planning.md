@@ -20,6 +20,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
 ---
 
 # Supplier risk and exit planning: capability contract
@@ -46,6 +48,7 @@ Promises the Management Team and every team that depends on a vendor that a supp
 | The accepted supplier risk assessment | The assessed risk of losing the vendor | Procurement (held); Enterprise risk, for the enterprise register and the continuity plan (graph edge). Open: no context-map row carries it | no |
 | The accepted exit plan | How Durion would leave or replace the vendor | Procurement (held); Shared services management, for the mandatory cross-team change an exit requires (graph edge; same domain) | no |
 | The need for replacement vendors to be evaluated | That a replacement is to be evaluated for a vendor every product depends on | Component sourcing (build or buy), Technical Team (graph edge). Open: no context-map row carries it | no |
+| Supplier-risk findings for the watch | Findings on a shared component's vendor (failure, unmet requirements, risk) | The Technical Team's recommended component watch (`tech:capability/recommended-component-watch`, Component sourcing), whose finding triggers Build-or-buy evaluation (Architecture & Standards 13). Open: no context-map row carries it | no |
 | The declined assessment or plan | That the Corporate buyer declined what was prepared | Procurement | no |
 
 ## Preconditions
@@ -66,6 +69,8 @@ Promises the Management Team and every team that depends on a vendor that a supp
 6. A Product Team's own vendor is never assessed here ("A Product Team's own vendor is not assessed in Procurement").
 7. The supplier risk check runs while vendors are assessed and is a condition of signature: no contract with a newly selected vendor is signed without an accepted assessment, and a failed check returns the matter to selection ("No contract is signed before the supplier risk check is accepted"; Shared Operations 6).
 8. No risk above the risk appetite is accepted ("A risk above the appetite is not accepted"; Shared Operations 5).
+9. Findings on a shared component's vendor are fed into the Technical Team's recommended component watch; a changed recommendation is approved there, in Build-or-buy evaluation, not here (Architecture & Standards 13; "Supplier-risk findings feed the Technical Team's watch").
+10. An exit plan for replacing a vendor every product depends on has the new contract signed before any switch-over and the old contract end only when every product has switched or has an agreed fallback (Architecture & Standards 15; "An exit plan keeps the old contract until every product has switched").
 
 ## Error behaviour
 

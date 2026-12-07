@@ -85,7 +85,7 @@ operations:
       moment: after_effect
       what_is_approved: "That an AI estimate of coverage is sound against the coverage definition; never a change to the ontology or a decision about a team's release."
     open: true
-    open_note: "Contract open questions 1, 2, 3 and 5: the meaning of coverage, preservation after a transfer, the limits of the comparison and the migration journey's routes."
+    open_note: "Contract open questions 1, 2, 3 and 5: the coverage definition, preservation after a trial transfer, the limits of the comparison and the migration journey's routes."
 
   - id: "tech:operation/ontology-coverage-measurement/read-coverage-measurement"
     purpose: "Read a recorded coverage measurement, with the definition it was made against and whether AI estimated it."

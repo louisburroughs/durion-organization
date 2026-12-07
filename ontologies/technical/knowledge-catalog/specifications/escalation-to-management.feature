@@ -8,10 +8,10 @@
 #          (Decisions from review, 5 December 2026), ontologies/technical/knowledge-graph/graph.yaml
 #          (description, mode and mode reason of the capability), ontologies/technical/domain-models/journey-map.md
 #          (unresolved-issue-escalation; mentor-capacity stage 5),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
-# Not specified because undecided: whether a persistent mentor shortfall is escalated here without a failed
-# consensus; when a failed consensus counts as a persistent deadlock; what happens if the team still cannot
-# reach consensus after a matter is returned.
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3; Talent Development 6;
+#          Experimentation & Innovation 12)
+# Not specified because undecided: when a failed consensus counts as a persistent deadlock; what happens if the
+# team still cannot reach consensus after a matter is returned.
 # See Open questions in capabilities/escalation-to-management.md.
 Feature: Escalation to Management
   Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution.

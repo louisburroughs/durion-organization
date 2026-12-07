@@ -41,7 +41,7 @@ Promises a Product Team's members that planned work is matched to a member's com
 | A proposed match | That a piece of planned work fits a member's commitment, not yet accepted | The member concerned and the Work coordinator | yes |
 | The matches | Which planned work is matched to which member's commitment | Project management (Work coordinator), for planning and tracking the team's work | yes; the team's own record |
 | The unmatched work | Which planned work no member's commitment covers | Project management (Work coordinator). Where it goes next is Open (open question 3) | no (*Proposed:* it names the work, not a member) |
-| What the operating budget takes from the matching | Open: not recorded (open question 1) | Open; no context-map row links Project management with Team budget & P&L | Open |
+| What the forecast takes from the matching | The people the planned work needs; what exactly passes is Open (open question 1) | Revenue and cost forecasting, Team budget & P&L (`pt:capability/revenue-and-cost-forecasting`), never Operating budget planning directly (steward survey, Finance 6). No context-map row links Project management with Team budget & P&L | Open |
 
 ## Preconditions
 
@@ -57,7 +57,8 @@ Promises a Product Team's members that planned work is matched to a member's com
 4. Planned work that no member's recorded commitment covers is shown to the Work coordinator as unmatched, and no commitment is matched to it ("Planned work that no commitment covers is shown as unmatched").
 5. It never changes a member's TMLU or the allocation of responsibilities ("Matching changes no TMLU and no allocation").
 6. It keeps no TMLU record and copies no content of a TMLU: the commitments are read from the team's own TMLU records ([`team-keeps-its-own-tmlu-records`](../policies/team-keeps-its-own-tmlu-records.md), points 1 and 4; no scenario, see open question 9).
-7. It states no cost and sets no budget: what the operating budget takes from it is not recorded (open question 1; no scenario).
+7. It states no cost and sets no budget: what it yields for the budget feeds Revenue and cost forecasting, never Operating budget planning directly, and nothing it matches commits spend until the agreed budget holds it (steward survey, Finance 6 and 7; no scenario). What exactly passes is open (open question 1).
+8. The matches are not agreed by consensus: they stand on the member's acceptance and the Work coordinator's approval, as plans that shape spending stand on the accountable role's approval; only the budget and any change to it are agreed by consensus (steward survey, Finance 7; no scenario).
 
 ## Error behaviour
 
@@ -74,7 +75,7 @@ Codes with the prefix `pt` belong in the Product Team's [`errors.md`](errors.md)
 | The matching is used to change a member's TMLU or the allocation of responsibilities | `pt.declined.tmlu-not-changed-by-matching` | The TMLU and the allocation are unchanged (guarantee 5) | TMLU negotiation or TMLU review for commitments; Responsibility allocation for responsibilities |
 | Planned work is unmatched and something is to follow from that; no rule says what | `pt.undecided.unmatched-work-not-defined` | The work stays shown as unmatched | Stop and raise the open question (open question 3) |
 | A member's capacity is needed to match or to refuse a match; no source says what capacity is | `pt.undecided.member-capacity-not-defined` | Nothing is matched on capacity; matches on recorded commitments stand | Stop and raise the open question (open question 2) |
-| The matching is asked for people costs, or for anything else, for the operating budget | `pt.undecided.budget-input-from-matching` | No cost is stated and nothing passes to Team budget & P&L (guarantee 7) | Stop and raise the open question (open question 1) |
+| The matching is asked for people costs, or for what passes to the forecast | `pt.undecided.budget-input-from-matching` | No cost is stated; nothing passes to Operating budget planning directly, and nothing passes to Revenue and cost forecasting until what passes is recorded (guarantee 7) | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
@@ -92,7 +93,7 @@ Edges to capabilities of `pt:journey/operating-budget-setting` only.
 | --- | --- | --- | --- |
 | `pt:capability/roadmap-prioritization` | precedes | `pt:capability/commitment-and-capacity-matching` | Stage 1 before stage 2; the context map carries "roadmap items" from Product roadmap & improvement to Project management. Order only: the planned work is made in Work planning, which this journey does not use |
 | `pt:capability/commitment-and-capacity-matching` | parallel_with | `bss:capability/team-usage-reporting` | Both are in stage 2; no source orders them or relates them |
-| `pt:capability/commitment-and-capacity-matching` | precedes | `pt:capability/operating-budget-planning` | Stage 2 before stage 4. Order only: no source shows the draft budget uses an output of the matching (open question 1) |
+| `pt:capability/commitment-and-capacity-matching` | precedes | `pt:capability/operating-budget-planning` | Stage 2 before stage 4. Order only: the draft budget takes the forecast, not the matching (steward survey, Finance 6) |
 
 Not reported: an edge to `pt:capability/revenue-and-cost-forecasting`, `pt:capability/revenue-expectation-forecasting` or `pt:capability/capacity-and-cost-planning` (stage 1; the last is production capacity, in DevOps): no source relates them to the matching. No edge to the Business Support advice of stage 3.
 

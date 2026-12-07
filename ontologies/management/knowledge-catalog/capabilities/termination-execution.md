@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/capability/termination-decision
   - mgmt:catalog/policy/employment-and-payroll-records-kept
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
 ---
 
 # Termination execution
@@ -53,11 +54,11 @@ Settled by recorded decisions:
 
 - No termination is carried out without a decision of the Management Team; a team's removal of a member, or a collective measure, is not one ([Only the Management Team ends employment](../invariants/only-management-ends-employment.md)).
 - This capability only carries out a recorded termination. It hands over no final pay and gives no leaver signal; offboarding does both for every leaver, and settlement after a resignation, a retirement or a death never comes here (steward survey Human Resources 2).
+- The person's team is told the fact of the departure by Employment & separation when the member is told, never before (Product Team Management 15).
 
 Not settled; each is an open question:
 
 - Whether the person's access is revoked before the person is told: "Revocation for a termination may need to happen before the person is told; the order is not described" (gap in the Business Support journey map, leaver signal and revocation).
-- How the person's team learns of a departure it did not start, and what it may be told: "what the team is told must respect confidentiality of employment matters" (gap in the Business Support journey map).
 - When the employment ends (the date), and what is owed by then, for the place where the person works.
 - What happens when the person cannot be reached to be told.
 
@@ -91,6 +92,6 @@ This entry was written for the first journey; the others are listed from the gra
 2. **Closed** (steward survey Human Resources 2): offboarding gives the leaver signal and hands over final pay. The graph's contributing Workplace technology administrator and the edge to Payroll & benefits still show the old overlap.
 3. Outside evidence is missing: what is owed to a person whose employment is ended, when final pay is due, which notices the person must receive and what happens to benefits, in the US (federal and each state where a person works; the states are not listed) and in Canada (federal and provincial). Listed as evidence needed in the run notes.
 4. The order of revoking access and telling the person (Business Support journey gap). Needs agreement from `bss-data-management-security` (Identity & access management) and `mgmt-shared-operations`.
-5. What the person's team is told, by whom and when. Needs agreement from the four teams' team-management agents.
+5. **Closed** (Product Team Management 15): Employment & separation tells the team the fact of the departure, and in a termination when the member is told, never before. No context-map row carries the notice yet.
 6. How profit share is treated for someone leaving part-way through a year (gap in `mgmt:journey/voluntary-separation`, stage 4). Needs agreement from `mgmt-finance-investor-relations` and `pt-finance`.
 7. No state model is written.

@@ -150,15 +150,14 @@ operations:
     errors:
       - "mgmt.not-ready.classification-not-identified"
       - "mgmt.declined.product-classified-by-its-team"
-      - "mgmt.undecided.classification-review-by-compliance"
     permission: "mgmt:permission/trade-compliance-programme/record-product-classification"
     callers:
       roles:
         - "mgmt:role/trade-compliance-officer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether Compliance reviews a classification or records it as given is not decided (contract open question 2)."
+    open: false
+    open_note: "Recorded as given, naming the product and the programme version (steward survey, Business Support, Legal 15)."
 
   - id: "mgmt:operation/trade-compliance-programme/read-programme"
     purpose: "Read the published programme and its classification guidance."
@@ -241,5 +240,5 @@ events:
 open_questions:
   - "Outside counsel is an external party on the Management context map (External legal counsel and Compliance, Regulatory advice), but no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "No event carries advice from Business Support to Compliance: no context-map row carries it."
-  - "No operation reviews a classification: whether Compliance reviews one is not decided."
+  - "No operation reviews a classification: Compliance records it as given (steward survey, Business Support, Legal 15)."
   - "A programme change may oblige teams to reclassify; what it obliges is not recorded, so the publish event only announces the version."

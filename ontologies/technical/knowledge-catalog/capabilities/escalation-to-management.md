@@ -26,7 +26,7 @@ sources:
 
 # Escalation to Management
 
-Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. In *Keeping enough experienced mentors* it is used at the last stage, "Report of a persistent shortfall to the Management Team".
+Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. *Keeping enough experienced mentors* lists it at its last stage, "Report of a persistent shortfall to the Management Team"; since Talent Development 6 the shortfall is reported by Advancement and transfer reporting and not escalated here.
 
 ## Where it sits
 
@@ -59,7 +59,8 @@ So an AI agent may assemble the steps already taken and draft the referral in a 
 
 The team cannot reach consensus on an issue after the steps available to it (`tech:journey/unresolved-issue-escalation`, trigger). In the journeys that use it:
 
-- `tech:journey/mentor-capacity`, stage 5: a mentor shortfall persists after the team's decision on how to close it (stage 3) and the hiring of experienced mentors (stage 4). Whether a persistent shortfall is "an issue the team cannot resolve by consensus" is not stated (Open questions 2).
+- `tech:journey/mentor-capacity`, stage 5: not a start. A persistent mentor shortfall is carried to the Management Team by Advancement and transfer reporting; escalation follows only a failed consensus (Talent Development 6).
+- A failed consensus on a new research agenda, after Business Support's consensus facilitation has advised; the previous agenda stands meanwhile (Experimentation & Innovation 12).
 - `tech:journey/tmlu-commitment-shortfall`, stage 5: a shortfall or dispute over TMLU commitments is still unresolved.
 - A hiring decision (to open a vacancy, or to select a candidate) on which consensus is still not reached after Business Support's consensus facilitation (Technical domain map, Decisions from review, 5 December 2026).
 
@@ -85,7 +86,6 @@ Not settled; each is an open question:
 
 - When a failed consensus counts as a persistent deadlock, and the escalation procedure ("To define: escalation procedure, criteria for persistent deadlock", operating model, evidence only).
 - What happens if the team still cannot reach consensus after an escalation returns a matter to it.
-- Whether a persistent mentor shortfall is escalated here without a failed consensus.
 
 ## Rules it depends on
 
@@ -117,7 +117,7 @@ What an escalated issue holds depends on the matter. A hiring decision concerns 
 ## Open questions
 
 1. **No context-map row carries the escalation of a matter that is not a hiring decision.** The domain map says "Unresolved issues go to the Management Team"; the only row is for hiring decisions. The route for every matter is decided (Team Management 3); the rows wait for the context maps. No row carries the Management Team's resolution or direction back to the team for any matter; the hiring row's direction is "Out to the team" only.
-2. **Is a persistent mentor shortfall escalated here?** `tech:journey/mentor-capacity`, stage 5, uses this capability to report a persistent shortfall, with Advancement and transfer reporting. The graph description covers "issues the team cannot resolve by consensus". Nothing says a shortfall that persists after the team decided and hired is such an issue, or what the Management Team is asked to resolve.
+2. *Closed (Talent Development 6):* a persistent mentor shortfall is not escalated here; Advancement and transfer reporting carries it, and escalation follows only a failed consensus. `tech:journey/mentor-capacity`, stage 5, still lists this capability, which the decision changes (survey knock-on notes).
 3. **The escalation procedure and the criteria for persistent deadlock** are still to define (operating model; `mgmt:catalog/contract/common-consensus-decision-making`, open question 2).
 4. *Closed (Team Management 3, 7 December 2026):* Business Support's consensus facilitation comes first for every matter.
 5. *Closed (Team Management 3):* the outcome returns every matter to the team, which must then agree itself. The outcome of `tech:journey/unresolved-issue-escalation` ("The Management Team has resolved the issue") now states the old position (see the survey knock-on notes).

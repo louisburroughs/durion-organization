@@ -18119,11 +18119,6 @@ edges:
   - from: mgmt:capability/supplier-payment
     to: mgmt:role/payables-specialist
     type: owned_by
-  - from: mgmt:role/treasurer
-    to: mgmt:capability/supplier-payment
-    type: relates_to
-    props:
-      role: "Scheduling and release of the payment runs"
   - from: mgmt:role/corporate-buyer
     to: mgmt:capability/supplier-payment
     type: relates_to
@@ -18132,11 +18127,6 @@ edges:
   - from: mgmt:capability/team-purchase-payment
     to: mgmt:role/payables-specialist
     type: owned_by
-  - from: mgmt:role/treasurer
-    to: mgmt:capability/team-purchase-payment
-    type: relates_to
-    props:
-      role: "Scheduling and release of the payment runs"
   - from: mgmt:capability/employee-expense-reimbursement
     to: mgmt:role/payables-specialist
     type: owned_by
@@ -31151,12 +31141,6 @@ edges:
     props:
       basis: "mgmt:catalog/contract/capital-allocation precondition 3; mgmt:catalog/contract/cash-flow-and-treasury-management guarantee 1; journey map stage 2"
       note: "Capital allocation's precondition 3 (a forecast of available cash and funding sources exists) holds only because cash flow and treasury management produced the approved forecast."
-  - from: mgmt:capability/cash-flow-and-treasury-management
-    to: mgmt:capability/credit-facility-management
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (portfolio-capital-allocation, stage 2)"
-      note: "Both are used in stage 2; no source says how the one's result enters the other's."
   - from: mgmt:capability/investment-case-management
     to: mgmt:capability/cash-flow-and-treasury-management
     type: precedes
@@ -32521,12 +32505,6 @@ edges:
     props:
       basis: "graph edge; Management context map, Payables to Accounting & financial reporting"
       note: "Settled and reconciled card spend is passed on for recording by team."
-  - from: mgmt:capability/team-purchase-payment
-    to: mgmt:capability/team-spend-reporting
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md"
-      note: "Order only: stage 3 before stage 4; whether supplier spend is in the spend report is open."
   - from: mgmt:capability/team-spend-reporting
     to: mgmt:capability/employee-expense-reimbursement
     type: requires
@@ -36463,8 +36441,44 @@ edges:
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)"
       note: "Every outward raise document passes the compliance gate."
-  - from: mgmt:capability/capital-allocation
-    to: mgmt:capability/finance-system-configuration
+  - from: mgmt:capability/finance-system-configuration
+    to: mgmt:capability/capital-allocation
     type: requires
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)"
+      note: "A finance-system configuration change is made only after the allocation is approved and an envelope needs new accounts or forms."
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:capability/credit-facility-management
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)"
+      note: "Cash flow and treasury management tracks facility headroom."
+  - from: mgmt:capability/treasury-controls-administration
+    to: mgmt:capability/payment-run-planning
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)"
+      note: "Treasury controls administration releases a run that payment-run planning has scheduled."
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:capability/treasury-controls-administration
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)"
+      note: "A payment is made only in a run released under the bank mandate."
+  - from: mgmt:capability/team-purchase-payment
+    to: mgmt:capability/treasury-controls-administration
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)"
+      note: "A payment is made only in a run released under the bank mandate."
+  - from: mgmt:capability/team-purchase-payment
+    to: pt:capability/product-retirement-execution
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)"
+      note: "At a product's end, product retirement execution hands the final invoices to Payables."
+  - from: mgmt:capability/team-purchase-payment
+    to: mgmt:capability/team-spend-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)"

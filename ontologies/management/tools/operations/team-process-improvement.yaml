@@ -144,7 +144,8 @@ operations:
       has changed in how it works.
     when_not_to_use: >-
       It changes nothing and runs no walk; the walk is organized in Business Support's Team & individual
-      coaching.
+      coaching. It is not read for a walk: only what the team offers through Cross-team improvement sharing
+      reaches a walk (steward survey decision, Coaching & Advice 10).
     inputs:
       - fact: "The team's process changes"
         from: "mgmt:subdomain/project-management"
@@ -164,11 +165,10 @@ operations:
       roles:
         - "mgmt:role/management-work-coordinator"
         - "mgmt:role/management-consensus-facilitator"
-        - "bss:role/improvement-walk-host"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Whether every adopted change is offered for a walk, or the team chooses what to show, is open (contract open question 4)."
+    open: false
+    open_note: ""
 
 events: []
 

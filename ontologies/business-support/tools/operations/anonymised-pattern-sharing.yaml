@@ -126,8 +126,8 @@ operations:
       - fact: "Anonymised pattern"
         to: "bss:subdomain/mediation-conflict-resolution"
         personal_data: false
-    preconditions: [3, 4]
-    guarantees: [1, 4, 5, 6]
+    preconditions: [3, 4, 5]
+    guarantees: [1, 4, 5, 6, 7]
     errors:
       - "bss.not-permitted.engagement-notes-stay-in-subdomain"
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"

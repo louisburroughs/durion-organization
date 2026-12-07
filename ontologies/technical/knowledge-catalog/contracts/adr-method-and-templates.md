@@ -57,8 +57,10 @@ Promises teams a method, with templates and guidance, for recording architecture
 3. An AI agent only helps draft: no revision is adopted, set aside or offered without a person holding the Reference architect role (graph mode AI-assisted and mode reason; entry, How it is done).
 4. The Technical Team records, approves or rejects none of a team's architecture decisions, and nothing the method adds binds a team unless a standard approved in Standards says so (scenario "The method records and approves no team's architecture decisions"; Technical domain map, scope decision "Architecture & platform services" and Decisions from review "Who approves technical standards?"; context map design principle 2).
 5. The method holds no personal data (entry, Personal data).
+6. ADR practice is this capability's, in Architecture decision practice (ADRs); DDR practice sits in Specification & contract methods, and the two are kept aligned over an agreed link ("ADR practice sits here and DDR practice in Specification & contract methods"; Technical steward-survey decisions, Knowledge Engineering 10).
+7. For a Product Team's architecture decision, the method links the ADR to the team's consensus record as its business decision, where the choice needed the team's consensus (one that changes cost, vendors or the whole product, hosting and providers included); a choice made inside the product by its engineers needs no consensus record ("A team's architecture decision links to its consensus record"; Product Team steward-survey decisions, Product Development 16).
 
-Not promised, because nothing recorded supports it: that the method is the only ADR practice (entry, open question 1); that teams receive it by an agreed route (open question 2) or are told when it changes (open question 3).
+Not promised, because nothing recorded supports it: that teams receive it by an agreed route (open question 2) or are told when it changes (open question 3).
 
 ## Error behaviour
 
@@ -71,7 +73,6 @@ Codes not yet in `errors.md` are new and reported in the run notes.
 | A draft is to be adopted or set aside and none exists | `tech.not-found.adr-method-draft-not-found` | Nothing changes | Has the method drafted first |
 | The method is asked for and none has been adopted | `tech.not-found.adr-method-not-found` | No draft is given in its place | Works from the product-ontology guidelines (guide 3) |
 | The method is asked to record, approve or reject a team's architecture decision, or to bind a team on its own authority | `tech.declined.outside-adr-method-and-templates` | Nothing of it is done (guarantee 4) | The team records and decides its own; Technical standards and Standards for anything binding |
-| A revision touching the DDR practice is to be drafted or adopted while where ADR practice sits is not settled | `tech.undecided.adr-practice-overlap-not-settled` | The method adopted before stands; nothing is offered that would duplicate or contradict the decision record practice | Stops and raises the open question (entry, open question 1) |
 | The method is to be passed to a Product Team and no route is agreed | `tech.undecided.adr-method-route-to-teams-not-agreed` | Nothing crosses on an assumed row; the method can still be read where it is held | Stops and raises the open question (entry, open question 2) |
 | Teams are to be told that the method changed | `tech.undecided.adr-method-change-notice-not-defined` | No notice is sent on an assumption | Stops and raises the open question (entry, open question 3) |
 
@@ -87,7 +88,7 @@ Edges to other capabilities of `tech:journey/specification-method-release` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `tech:capability/adr-method-and-templates` | parallel_with | `tech:capability/adr-and-ddr-practice` | Both at stage 3, "Alignment of DDR practice with ADR practice", with no order given. Not `requires` either way: where ADR practice sits is not settled (entry, open question 1) |
+| `tech:capability/adr-method-and-templates` | parallel_with | `tech:capability/adr-and-ddr-practice` | Both at stage 3, "Alignment of DDR practice with ADR practice", with no order given. ADR practice sits here and DDR practice there, with an agreed link (Knowledge Engineering 10); the graph change reported by Knowledge Engineering adds a `relates_to` between them |
 
 ## Links
 
@@ -99,8 +100,8 @@ Edges to other capabilities of `tech:journey/specification-method-release` only.
 
 ## Open questions
 
-1. Where ADR practice sits (entry, open question 1): precondition 5 and the third input are open.
+1. Settled: ADR practice sits here, DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10; guarantee 6). What the link carries is not defined. The code `tech.undecided.adr-practice-overlap-not-settled` is no longer used here.
 2. How the method reaches Product Teams (entry, open question 2): precondition 4 and the first output are open.
 3. How teams learn that the method changed (entry, open question 3).
-4. Which Product Team capability records ADRs (entry, open question 4).
+4. Which Product Team capability records ADRs (entry, open question 4). What a team's ADR links to is settled (Product Development 16; guarantee 7).
 5. Guarantees 1 to 4 rest on the graph's candidate mode, draft maps, a draft policy applied by analogy and guidelines not shown to be approved; none is ratified.

@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
 ---
 
 # Local innovation trials: capability contract
@@ -33,7 +34,8 @@ Promises the rest of Local innovation that a trial of an innovation ends in a pe
 | --- | --- | --- | --- | --- |
 | The innovation | An innovation held in Local innovation | Local innovation (same subdomain; `pt:capability/innovation-capture`) | no, as *Proposed* | always |
 | The choice to try it | That the innovation is to be tried, what is tried and at what scale | Innovation liaison (candidate role; graph mode reason). Open: whether the team decides instead (open question 4) | no | always, before a trial is recorded |
-| A sandbox for the trial | A non-production environment to try the innovation in | SRE (Product Development; graph contributing role "Provision of the non-production sandbox for a trial"). No context-map row into Local innovation | no | Open: whether a trial runs in a sandbox or on the live product (open question 1) |
+| A sandbox for the trial | The Product Team's own non-production sandbox, where a trial runs (Experimentation & Innovation 14) | SRE (Product Development; graph contributing role "Provision of the non-production sandbox for a trial"). No context-map row into Local innovation | no | always, when a trial is run |
+| Business Support's privacy rules | What customer data, if any, a trial may use | Privacy & data protection, Business Support Team (published constraint) | no | when a trial would use customer data |
 | Funding for the trial | What the team has committed to pay for the trial | The R&D share, from Profit participation allocation, once a profit share exists, committed when the team agrees the split by consensus with no separate consensus for the trial; until then the team's operating budget, from Team budget & P&L (Product Evolution 6). No context-map row runs from either into Local innovation (open question 3) | no | always, before a trial is recorded |
 | The judgement of value | Whether the trial showed the innovation has value, as the Innovation liaison judges it | Innovation liaison (candidate role) | no | always, before a trial result is recorded |
 
@@ -41,7 +43,7 @@ Promises the rest of Local innovation that a trial of an innovation ends in a pe
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The trial result | *Proposed term.* The Innovation liaison's judgement of whether a trial showed the innovation has value, recorded with the innovation | Local innovation (same subdomain): Innovation sharing, New product idea referral | no, as *Proposed* (open question 6) |
+| The trial result | *Proposed term.* The Innovation liaison's judgement of whether a trial showed the innovation has value, recorded with the innovation; the shared write-up carries it when there is one (Experimentation & Innovation 14) | Local innovation (same subdomain): Innovation sharing, New product idea referral | no, as *Proposed* (open question 6) |
 | A trial under way | That a trial of the innovation has been chosen and is being run | Local innovation (same subdomain) | no |
 
 No input or output is personal data as the sources describe them. That a trial result names no person and no customer is *Proposed* and has not been reviewed by Data Management & Security.
@@ -52,6 +54,7 @@ No input or output is personal data as the sources describe them. That a trial r
 2. Before a trial is recorded: the Innovation liaison has chosen to try the innovation on a small scale (scenario "A trial ends with the Innovation liaison's judgement of the innovation's value", second Given; graph mode reason, "Choosing what to try ... needs a person").
 3. Before a trial result is recorded: the Innovation liaison has judged whether the trial showed value (same scenario, When; scenario "An assessment drafted by AI is not a trial result"; graph mode reason, "judging its value needs a person").
 4. Before a trial is recorded: the trial is funded, from the R&D share in an agreed split once a profit share exists, otherwise from the team's operating budget (scenarios "A trial is funded from the R&D share once a profit share exists" and "Until a profit share exists, a trial is funded from the operating budget"; Product Evolution 6).
+5. Before a trial is recorded: it is to run in the Product Team's own sandbox, and any customer data it uses is allowed by Business Support's privacy rules (scenario "A trial runs in the team's own sandbox"; Experimentation & Innovation 14).
 
 ## Guarantees
 

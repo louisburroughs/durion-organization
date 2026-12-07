@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
 ---
 
 # Team process improvement: capability contract
@@ -109,6 +110,6 @@ Not reported: a `triggers` edge to `mgmt:capability/team-work-planning` (guarant
 1. What the Management Team's processes are measured by, and how often.
 2. Whether a measure may show an individual member's work, and what an AI agent may read to measure.
 3. Whether an outcome the CEO or the CTO decides on a deadlocked process change is carried out as it stands or returns to the team.
-4. Whether every adopted change is offered for a walk, or the team chooses what to show.
+4. *Settled (steward survey decision, Coaching & Advice 10):* only changes the team offers through Cross-team improvement sharing reach a walk, once the team says the change is in use; the walk host does not read this capability's list.
 5. Precondition 3 and guarantee 5 rest on no catalog rule entry.
 6. Whether "no change needed" is a recorded outcome.

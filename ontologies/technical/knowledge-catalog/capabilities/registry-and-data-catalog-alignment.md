@@ -65,6 +65,7 @@ Settled by a domain map, a context map or a catalog rule:
 - **No product ontology moves.** Neither the catalog nor the registry takes over a product ontology ([Business Support policy](../../../business-support/knowledge-catalog/policies/data-catalog-leaves-product-ontologies-with-their-teams.md)).
 - **Approval before effect.** No proposed alignment changes anything until the Semantic registry curator approves it (graph mode, candidate).
 - **Neither side changes the other automatically.** When the registry and the data catalog disagree, neither the Shared semantic model registry nor the data catalog changes the other automatically: a comparison lists the difference, and the model's governing team is told. A data asset's retirement in the data catalog triggers that comparison (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 5).
+- **One owning record per fact.** The data catalog in Data governance & stewardship owns business data assets; the Shared semantic model registry owns models and lists data assets only by reference to the data catalog. When the two disagree, the owner's side changes, and the Data steward role approves changes on the catalog side (decided 7 December 2026, Business Support survey decisions, Data Management & Security 17). Alignment therefore corrects a data asset reference in the registry to follow the catalog, and lists any difference about a business data asset for the catalog side rather than recording the asset in the registry.
 
 Not settled; each is an open question:
 

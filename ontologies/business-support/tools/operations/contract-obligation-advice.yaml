@@ -125,12 +125,17 @@ operations:
         from: "bss:subdomain/contract-support"
         personal_data: true
         required: always
+      - fact: "The incident summary"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        required: conditional
+        note: "At stage 3 of vendor failure advice, where the failure involved a security incident: the outcome and the notification decision, never the incident record (Procurement Advisory 10)."
     outputs:
       - fact: "The proposed written advice, awaiting the Contract counsel's approval"
         to: "bss:role/contract-counsel"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 9]
     errors:
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
       - "bss.declined.obligation-advice-decides-nothing"

@@ -14,6 +14,8 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - pt:catalog/capability/reliability-monitoring
   - pt:catalog/contract/reliability-monitoring
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
 ---
 
 # Observability pattern adoption
@@ -58,6 +60,8 @@ Settled by a recorded decision or a catalog rule:
 - **Provided, not run.** The Technical Team runs nothing in production; Product Teams build, deploy and run their own products (Technical domain map, purpose and scope decisions "DevOps, CI/CD & reliability" and "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). "The Technical Team runs nothing for the team" (Product Team context map, section 4). So it installs, operates and monitors nothing in a product, sets no product's reliability targets and handles no incident.
 - **Offered, not required.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; Decisions from review, "Who approves technical standards?"). An offered practice binds no team.
 - **A drafted practice is not an offered one.** Each result is checked by a role before it is offered (graph mode reason; candidate).
+- **Consulted on patterns before publication.** A reference architecture is published only with an approved observability pattern and a confirmed demonstration; the Observability tooling engineer role is consulted on the pattern, and the Reference architect role approves it (decision, Architecture & Standards 11). The consultation is this domain's part; the approval is Reference architectures & patterns'.
+- **Told when a pattern is revised or withdrawn.** When a reference architecture is retired, Reference architecture publication withdraws it, tells adopters from the register, and revises or withdraws its observability pattern; Reliability & observability practices is told (decision, Architecture & Standards 12). What this capability then does with a practice built on that pattern is not recorded (open question 6).
 
 Not settled; each is an open question:
 
@@ -105,6 +109,6 @@ None is held here. The capability works from reference architectures and their p
 3. **What is checked before approval.** "Faithful and practical" (graph mode reason) is not defined, and whether the Reliability practice engineer's view on fit is needed before approval is not recorded.
 4. **A team's need with no pattern.** `tech:journey/monitoring-tooling-lifecycle` is also triggered when "teams report a monitoring need"; no context-map row brings such a need to this subdomain, and what follows where no pattern has been described is not recorded.
 5. **Personal data in telemetry.** Which facts a practice may tell a team to capture, and which security and privacy policy applies. Needs agreement from `bss-data-management-security`. No source is in the RAG.
-6. **Retirement.** No capability covers retiring monitoring tooling and moving adopters off it (`tech:journey/monitoring-tooling-lifecycle`, stage 4, gap); how a superseded practice is withdrawn is not written.
+6. **Retirement.** No capability covers retiring monitoring tooling and moving adopters off it (`tech:journey/monitoring-tooling-lifecycle`, stage 4, gap); how a superseded practice is withdrawn is not written. *Partly settled* (Architecture & Standards 12): this subdomain is told when a pattern is revised or withdrawn; what it does with the practice then is still open.
 7. **Binding observability requirements.** Whether any observability requirement is ever proposed as a standard (as backup and recovery requirements are: Technical domain map, Decisions from review) is not recorded. Until one is approved, nothing here binds a team.
 8. **Role question, parked:** who holds the Observability tooling engineer role is a role question for the Management domain map's open questions.

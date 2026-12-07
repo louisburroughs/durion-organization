@@ -28,7 +28,7 @@ Promises Payables, and the rest of Finance & Investor Relations, that a payment 
 | --- | --- | --- | --- | --- |
 | The cash plan | The approved cash forecast (Management glossary, "Cash plan") | Capital planning (cash flow and treasury management; same subdomain) | no | always |
 | The payments due for the run | Every payment due, tax payments included (Finance & Investor Relations 4). Open: as totals or payment by payment (entry, open question 7) | Payables (same domain); held there. No payment due comes from another subdomain | Only what a payment needs (Finance & Investor Relations other 17); yes if a payment due names an employee or a supplier who is an individual | always, for a run Payables executes |
-| The payroll due for the pay period | *Proposed kind of fact.* What a calculated payroll needs funded and paid. Open: no context-map row carries it, and whether it is a total (entry, open questions 2 and 7) | Payroll & benefits (Human Resources); what a named person is paid stays there | Open; no if a total | Open: when the run is for a payroll |
+| The payroll due for the pay period | What a calculated payroll needs funded, for approval here (Human Resources 14). Open: whether it is a total (entry, open question 7); no context-map row carries it yet | Payroll & benefits (Human Resources), which runs the payroll; what a named person is paid stays there | Open; no if a total | when the run is for a payroll |
 | The approval or the decline of a prepared run | A role holder's decision on the run | Treasurer (candidate role). Open: who may approve and release (entry, open questions 1 and 6) | no | always, before a run stands |
 
 ## Outputs
@@ -38,7 +38,7 @@ Promises Payables, and the rest of Finance & Investor Relations, that a payment 
 | The prepared payment run, awaiting approval | A run scheduled against the cash plan | Treasurer | as the payments due |
 | The approved payment run | A payment run to execute (context map: "Payment runs") | Payables (same domain) | as the payments due |
 | The approved payment run, for release | The run to be released under the bank mandate (Finance & Investor Relations 4) | Treasury controls administration (same subdomain) | as the payments due |
-| That the payroll due is funded within the cash plan | *Proposed kind of fact.* Open: no context-map row carries it (entry, open question 2) | Open: Payroll & benefits, which has its own link to banks for payroll payments | no |
+| That the payroll funding is approved within the cash plan | The approved payroll funding, passed for release under the bank mandate and then paid by Payables (Human Resources 14). No context-map row carries it to Payroll & benefits yet | Treasury controls administration (same subdomain), for release; Payables (same domain), which pays; Payroll & benefits (Human Resources), told that the payroll is funded | no |
 
 ## Preconditions
 
@@ -54,6 +54,7 @@ Promises Payables, and the rest of Finance & Investor Relations, that a payment 
 4. A run whose payments due do not fit within the cash plan is not passed on to be executed; neither the payments due nor the cash plan is changed ("A payment run that does not fit within the cash plan is not passed on").
 5. Nothing in this contract executes a payment, moves cash or releases a run; the release is made in Treasury controls administration by a role holder who neither scheduled the run nor pays from it ("Scheduling a run does not release it"; Finance & Investor Relations 4).
 6. Every payment due in a run, tax payments included, came through Payables ("Every payment due, tax included, comes through Payables").
+7. A payroll's funding is approved here and passed to Treasury controls administration for release, and Payables pays it; payroll taxes are remitted on time even when a payment fails ("A payroll's funding is approved here and released under the bank mandate"; Human Resources 14).
 
 ## Error behaviour
 
@@ -68,7 +69,6 @@ Promises Payables, and the rest of Finance & Investor Relations, that a payment 
 | Which payments wait when the payments due do not fit must be chosen | `mgmt.undecided.payments-held-outside-cash-plan` | Nothing is assumed; no payment is put ahead of another | Stops and raises the open question (entry, open question 4) |
 | The release of a run under the bank mandate is asked for here | None: the approved run is passed to Treasury controls administration (Finance & Investor Relations 4) | No cash is moved here (guarantee 5) | Asks Treasury controls administration to release it |
 | A payment due is offered from a subdomain other than Payables | Code to be added (see the knock-on notes for this domain) | It is not taken into the run (guarantee 6) | Routes it through Payables |
-| The run is for a payroll, and the payroll due is to be taken from, or the approved run passed to, Payroll & benefits | `mgmt.undecided.payroll-payment-route-not-defined` | Nothing crosses to or from Payroll & benefits under this contract | Stops and raises the open question (entry, open question 2) |
 | When a run is to be made, or what one run may carry, is needed and not defined | `mgmt.undecided.payment-run-schedule-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
 | A shortfall shows and something beyond the report to Enterprise risk is to follow | `mgmt.undecided.forecast-shortfall-escalation` | Nothing else follows | Stops and raises the open question (cash flow and treasury management entry, open question 4) |
 

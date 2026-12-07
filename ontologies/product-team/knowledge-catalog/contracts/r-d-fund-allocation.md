@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # R&D fund allocation: capability contract
@@ -112,14 +114,12 @@ Outside this journey, and not reported as an edge from this run: precondition 1 
 
 ## Open questions
 
-Questions 1 and 3 are for the steward; the rest are parked.
-
-1. **For the steward. Is committing the R&D fund a consensus decision of its own, or settled when the team agrees the split?** The graph's mode reason says "consensus trade-off"; no domain-map sentence says so, and the journey "Committing profit-share funds to marketing and R&D" has no consensus stage. If the split settles it, precondition 2, guarantee 3 and scenarios 1 and 3 change.
+1. *Settled* (Product Evolution 6): agreeing the profit-share split by consensus commits the R&D fund; the commitment has no consensus of its own.
 2. **Carry-over of unspent R&D funds** (glossary; journey gap on stage 3 of `pt:journey/profit-funded-marketing-and-r-d`).
-3. **For the steward. Whether an innovation trial is funded from the R&D share or the operating budget** (journey gap on stage 2 of `pt:journey/local-innovation-sharing`). The answer decides whether this capability belongs in that stage.
+3. *Settled* (Product Evolution 6): a trial is funded from the R&D share once a profit share exists, and from the operating budget until then; this capability belongs in stage 2 of `pt:journey/local-innovation-sharing` only once a profit share exists.
 4. **A commitment larger than the R&D portion**, or combined with operating budget for the same work.
 5. **What "named R&D work" is and who names it.** No row carries anything from Product roadmap & improvement into Profit participation allocation. Needs agreement from `pt-product-evolution`.
-6. **Changing or withdrawing a commitment** once made, for example when the roadmap drops the work.
+6. *Settled* (Management 7): a commitment, once made, is reopened only by the team's consensus (guarantee 8).
 7. **What the Team finance steward's "budget fit" contribution is**, and whether it is a check with a result.
 8. **A nil share or a loss** (Product Team domain map, open question 4).
 9. **No context-map row** between Profit participation allocation and Consensus decisions & escalation for the proposed and the agreed commitment (the same gap as Profit share allocation's open question 4). Needs agreement from `pt-management`.

@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/privacy-requirements-publication
 graph_nodes: [bss:capability/privacy-requirements-publication]
-sources: [bss:catalog/capability/privacy-requirements-publication, bss:catalog/specification/privacy-requirements-publication, bss:catalog/policy/privacy-requirements-published-once-for-every-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md]
+sources: [bss:catalog/capability/privacy-requirements-publication, bss:catalog/specification/privacy-requirements-publication, bss:catalog/policy/privacy-requirements-published-once-for-every-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2)"]
 ---
 
 # Privacy requirements publication: capability contract
@@ -49,6 +49,8 @@ The requirements are rules, not records about people: no input or output of this
 4. A team that asks is told why a requirement applies and is offered help to meet it; the requirement stands as published (scenario "A requirement comes with an explanation and help to meet it").
 5. Publication and explanation never approve or refuse a team's plan or materials (same scenario; entry, Exceptions).
 6. It changes only what is published: people-practice materials, screening guides, methods, the retention schedule and contracts are changed where they sit (scenario "People-practice materials are revised against the published privacy requirements").
+7. The people-practice trainer checks a release of the materials against the published requirements at approval, and may ask the Privacy officer when unsure; revision goes ahead while no requirement is published, and the Privacy officer gives no result on the materials ("People-practice materials are revised against the published privacy requirements"; "Revision does not wait for a requirement to be published"; Business Support steward survey, People Enablement 4).
+8. When a marketing or analytics method, template or data-use guidance is new or changed, Privacy & data protection confirms the privacy constraints built into it; reuse of constraints already confirmed needs no second confirmation; the method steward approves the method ("Privacy constraints in a new or changed method are confirmed once"; Business Support steward survey, Marketing & Analytics Enablement 2).
 
 ## Error behaviour
 
@@ -65,7 +67,7 @@ All codes below but one are new and proposed in this run; `bss.undecided.candida
 | A requirement cannot be completed because the US states or Canadian provinces in scope are not recorded | `bss.undecided.privacy-jurisdictions-in-scope` | The requirement names the open point; no state or province is chosen (guarantee 3) | Stops and raises the open question (entry, open question 5) |
 | The requirements or an explanation are to pass to a subdomain or team that no context-map row carries them to | `bss.undecided.privacy-requirements-handover-message` | Open | Stops and raises the open question (open question 2) |
 | A team asks for an exception to a published requirement, or disagrees with it | `bss.undecided.privacy-requirement-exception` | The requirement stands as published (guarantee 4). Open: whether any exception route exists | Stops and raises the open question (entry, open question 8) |
-| The Privacy officer is asked to check revised people-practice materials and give a result | `bss.undecided.privacy-check-of-materials` | Open: no capability covers such a check and no rule says what a result does | Stops and raises the open question (open question 1) |
+| The Privacy officer is asked to check revised people-practice materials and give a result | `bss.declined.privacy-publication-is-not-a-check` | No result is given; the trainer checks the release against the published requirements at approval, with the Privacy officer's help on request (guarantee 7; People Enablement 4) | The trainer checks the release and asks the Privacy officer about any point that is unclear |
 
 ## Rules enforced
 
