@@ -14,6 +14,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and mode; none agreed)
   - bss:catalog/capability/trade-compliance-advice
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
 ---
 
 # Sanctions and export screening
@@ -82,7 +83,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. Which restrictions and lists are screened against, and which parties and transactions the programme covers. That is the programme's to state (`mgmt:capability/trade-compliance-programme`, no entry yet); no source records it.
-2. What "blocked" means for the one who referred the party, and whether a team may go on to negotiate while a match awaits a decision. *Decided in part 7 December 2026 (steward survey Risk & Compliance 12):* where a Compliance result rests on a legal obligation, the step that relies on it waits: contract drafting requires the party's screening result, and a team's vendor is screened at selection on request to Compliance. Negotiation before drafting is not addressed.
+2. What "blocked" means for the one who referred the party, and whether a team may go on to negotiate while a match awaits a decision. *Decided in part 7 December 2026 (steward survey Risk & Compliance 12):* where a Compliance result rests on a legal obligation, the step that relies on it waits: contract drafting requires the party's screening result, and a team's vendor is screened at selection on request to Compliance. *Decided for a prospective customer (steward survey, Product Team, Go-to-Market 2):* negotiation may go on while a match is pending; the result is a condition of signing and of activation; a blocked result binds and closes the opportunity; Sales & customer contracts receives the result; and a self-service sign-up waits for a clear result before billing. Still open: what "blocked" obliges for a vendor, and what the prospect is told.
 3. What must follow a true match (a report, a licence application), under US federal law first and then Canadian law. Not modelled; no source in the RAG.
 4. Rescreening when a list changes, and what happens to a live subscription on a match.
 5. Whether self-service sign-ups are screened automatically, and where.

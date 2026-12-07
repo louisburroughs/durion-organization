@@ -17,6 +17,9 @@ sources:
   - mgmt:catalog/capability/management-member-complaint-intake
   - mgmt:catalog/contract/employee-hr-enquiries
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 14)
 ---
 
 # Complaint intake
@@ -128,3 +131,4 @@ A complaint is personal data about at least two people: the person who raised it
 8. **When protection starts: closed** (steward survey Human Resources 5): at intake, once. What the complainant is told at intake about protection is not recorded.
 9. **Law** (US federal and the states involved, which are not listed; then Canada): any duty on receiving or keeping a conduct or wage complaint, and any protection for the person who raises it, is not in the RAG.
 10. No state model is written: the states of a complaint are not defined.
+11. **Closed** (Team Management 8 and 9): a complaint or concern about the whole Management Team is received here, and one about someone working in Governance comes here from the Management Team and is handled as a report about Governance; a C-level subject goes to the board. **Closed** (Product Team Management 14): a complaint raised in Business Support's conflict coaching is brought by the person, except where law puts the employer on notice. Which law does so (US federal and state; Canada) is not in the RAG.

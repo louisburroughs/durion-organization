@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/reliability-monitoring
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer; pt:catalog/policy/team-keeps-its-customer-contract-register; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6, 11)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer; pt:catalog/policy/team-keeps-its-customer-contract-register; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6, 11); ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
 # Roles are candidates from the Product Team graph. No times, thresholds or targets are stated because none is recorded.
 # That monitoring runs with no approval beforehand and is reviewed afterwards rests on the graph's candidate mode (AI-autonomous) and its reason.
 # Not specified because undecided: what the team's own targets are and who sets them; whether measured reliability is reported outside SRE;
@@ -67,3 +67,10 @@ Feature: Reliability monitoring
     Given reliability has been measured against a promised service level
     Then the promised service level is still the one in the contract register
     And no service credit or refund is decided in Reliability monitoring
+
+  # Business Support decisions-steward-survey.md, Data Management & Security 1: each holder sends agreed security events.
+  Scenario: Agreed security events are forwarded to Security monitoring
+    Given the team has agreed with Security operations & incident response which security events its product sends
+    When the product's observability records such an event
+    Then the event is forwarded to Security monitoring in Business Support
+    And watching it for security is not done in Reliability monitoring

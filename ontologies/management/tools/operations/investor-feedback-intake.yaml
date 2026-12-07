@@ -34,10 +34,10 @@ operations:
         to: "mgmt:subdomain/strategy"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 4]
+    guarantees: [1, 4, 5]
     errors:
       - "mgmt.not-found.investor-feedback-not-handed-over"
-      - "mgmt.undecided.investor-feedback-outside-investor-relations"
+      - "mgmt.not-permitted.investor-feedback-outside-investor-relations"
       - "mgmt.undecided.investor-named-in-feedback"
     permission: "mgmt:permission/investor-feedback-intake/record-investor-feedback"
     callers:
@@ -47,7 +47,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether feedback crosses with the investor's identity, and feedback given outside Existing investor relations, are open (entry, open questions 3 and 4)."
+    open_note: "Whether feedback crosses with the investor's identity is open (entry, open question 4); feedback comes only through Existing investor relations (Strategy & Governance 2)."
 
   - id: "mgmt:operation/investor-feedback-intake/record-feedback-weighing"
     purpose: "Record an accountable person's judgement of what the investor feedback means for the strategy."
@@ -71,19 +71,18 @@ operations:
         to: "mgmt:subdomain/strategy"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 6]
     errors:
       - "mgmt.not-found.investor-feedback-not-handed-over"
       - "mgmt.not-permitted.investor-feedback-passed-on-as-strategy"
-      - "mgmt.undecided.investor-expectation-binding-force"
     permission: "mgmt:permission/investor-feedback-intake/record-feedback-weighing"
     callers:
       roles:
         - "mgmt:role/chief-executive-officer"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Whether an investor's expectation can bind the strategy is open (entry, open question 2)."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/investor-feedback-intake/check-reply-against-disclosure-policy"
     purpose: "Check whether something proposed to be said to investors in reply stays within the disclosure policy and goes through Existing investor relations."

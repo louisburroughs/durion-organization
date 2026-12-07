@@ -14,6 +14,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - bss:catalog/policy/procurement-advice-is-advisory
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
 ---
 
 # Budget and limit guidance
@@ -46,7 +47,7 @@ Candidate, from the graph: mode **AI-autonomous**, with **deterministic** as sec
 
 ## Starts when
 
-A team asks how planned buying fits within its budget and the outside-buying limits. In `pt:journey/operating-budget-setting` (stage 3, "Budget advice from Business Support") that is while the team gathers what its next operating budget must cover, before the budget is drafted at stage 4. In `bss:journey/purchase-advice` the guidance is its own stage, after the comparison of vendor quotes, not part of the comparison (decisions-steward-survey.md, Procurement Advisory 2).
+A team asks how planned buying fits within its budget and the outside-buying limits. In `pt:journey/operating-budget-setting` (stage 3, "Budget advice from Business Support") the guidance is given on the team's draft budget, drafted in Team budget & P&L, and before the team agrees the budget by consensus (Product Team decisions-steward-survey.md, Finance 5). The journey's stages still put the drafting at stage 4, after this guidance; reordering them is a Product Team graph change. In `bss:journey/purchase-advice` the guidance is its own stage, after the comparison of vendor quotes, not part of the comparison (decisions-steward-survey.md, Procurement Advisory 2).
 
 ## Ends when
 

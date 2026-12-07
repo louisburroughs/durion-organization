@@ -19,6 +19,7 @@ sources:
   - tech:catalog/capability/team-work-planning
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 ---
 
 # Budget tracking
@@ -67,6 +68,7 @@ Settled by a source:
 - **An adjustment of plans takes effect only by agreement.** The mode reason says adjusting plans "needs members' approval"; the journey's stage 3 is "Agreement of adjustments".
 - **No budget, no comparison.** Nothing is shown as a budget the team has not set (Team spend reporting contract, guarantees 2 and 5).
 - **Another team's spend is not tracked here** (graph description: "the team's spending").
+- **Paid training is checked against the agreed budget.** Mentoring & skill growth sends the cost of a member's paid training; within an agreed line no new decision is needed, and a change to the budget goes to the team's consensus (Technical decisions from the steward survey, Talent Development 8).
 
 Not settled; each is an open question:
 

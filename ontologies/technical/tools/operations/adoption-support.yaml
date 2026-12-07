@@ -59,7 +59,7 @@ operations:
         to: "pt:subdomain/product-engineering"
         personal_data: false
     preconditions: [1, 2, 5]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6]
     errors:
       - "tech.not-found.recommendation-not-in-register"
       - "tech.undecided.adoption-support-for-a-team-without-a-row"
@@ -104,7 +104,7 @@ operations:
         to: "pt:subdomain/product-engineering"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 6, 7]
     errors:
       - "tech.not-found.recommendation-not-in-register"
       - "tech.not-ready.team-has-not-chosen-to-adopt"

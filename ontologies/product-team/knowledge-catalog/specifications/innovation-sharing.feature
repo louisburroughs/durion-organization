@@ -10,13 +10,29 @@
 #          "Retiring a product", stage 8);
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason);
 #          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team;
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1, 5, 10 and 11)
-# Not specified because undecided: whether a local trial or the recording of intellectual property must come
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1, 5, 10 and 11);
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2 and 14)
+# Not specified because undecided: whether the recording of intellectual property must come
 #          first; what a write-up must contain and whether it may hold customer information or name a person;
 #          whether the Technical Team may decline an innovation at intake. See Open questions in
 #          capabilities/innovation-sharing.md.
 Feature: Innovation sharing
   Handing locally discovered innovations to the Technical Team to generalize and reuse.
+
+  # Decisions from the steward survey (Technical Team), Experimentation & Innovation 14.
+  Scenario: A trial is optional and its result travels with the write-up
+    Given an innovation is held in Local innovation
+    And a local trial of it has been run and its result recorded
+    When the Innovation liaison approves the write-up
+    Then the write-up handed to the Technical Team carries the trial result
+    And an innovation with no trial is handed over in the same way, without a trial result
+
+  # Decisions from the steward survey (Technical Team), Experimentation & Innovation 2.
+  Scenario: The origin team receives the adoption report
+    Given an innovation has been handed to the Technical Team
+    When Innovation adoption reporting sends the origin team its adoption report
+    Then the adoption report is attached to the innovation's record in Local innovation
+    And nothing in the hand-over waited for it
 
   Scenario: An innovation the Innovation liaison approves is handed to the Technical Team
     Given an innovation discovered in the team is held in Local innovation

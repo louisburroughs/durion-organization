@@ -15,6 +15,19 @@
 # See Open questions in capabilities/complaint-intake.md.
 Feature: Complaint intake
 
+  Scenario: A complaint about the whole Management Team is received here
+    Given a complaint or concern is about the whole Management Team, and not about a C-level executive alone
+    When it is brought to complaint intake
+    Then a person receives it and it is recorded in Employment & separation
+    And it is not sent to Governance's intake
+
+  Scenario: A complaint raised in coaching is brought by the person
+    Given a complaint surfaces in Business Support's conflict coaching
+    And the law does not put the employer on notice of it
+    When the complaint reaches complaint intake
+    Then it has been brought by the person who raised it
+    And intake asks coaching for nothing about it
+
   Scenario Outline: Intake accepts complaints from employees and from people outside the workforce
     Given <person> raises a conduct or wage complaint about someone who is not a Management Team member
     When the complaint is brought to complaint intake

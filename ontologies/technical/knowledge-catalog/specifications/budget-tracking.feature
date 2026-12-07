@@ -9,7 +9,7 @@
 #          change to it, is agreed by the team's consensus),
 #          ontologies/management/domain-models/journey-map.md (team-spend-and-results-reporting stage 4),
 #          ontologies/technical/domain-models/journey-map.md (budget-tracking-and-adjustment stages 1 to 3),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2 and 3)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2 and 3; Talent Development 8)
 # rules: mgmt:catalog/policy/spend-reported-back-to-each-team, pt:catalog/invariant/consensus-not-voting
 # Not covered, because undecided: what counts as a variance; what happens when no spend report reaches the team; whether
 # spend of a period that is not closed is tracked. See Open questions in capabilities/budget-tracking.md.

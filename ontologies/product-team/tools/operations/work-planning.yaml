@@ -100,12 +100,17 @@ operations:
         personal_data: false
         required: conditional
         note: "When another journey hands work to the team (steward survey, Management 17). A declared mandatory change enters through Mandatory change planning instead."
+      - fact: "A design-system change approved by the Product designer with the Product engineer, after accessibility review, usability testing and alignment"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: conditional
+        note: "When a design-system change is to be rolled out (steward survey, Product Development 13). No context-map row carries it yet."
     outputs:
       - fact: "The work proposed to be planned, not yet approved"
         to: "pt:role/work-coordinator"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4, 5, 6, 7]
+    guarantees: [2, 4, 5, 6, 7, 9, 10]
     errors:
       - "pt.not-ready.nothing-to-plan-from"
       - "pt.not-ready.product-retirement-not-decided"

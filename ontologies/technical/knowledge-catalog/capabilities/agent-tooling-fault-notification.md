@@ -18,6 +18,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
 ---
 
 # Agent tooling fault notification
@@ -48,7 +50,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 ## Starts when
 
-In `tech:journey/agent-incident-learning` ("Learning from a product agent incident"), at stage 4, "Correction of tooling and notice to adopters", after the Technical Team has analysed what a Product Team's post-incident review shows against its tooling, methods and integrations (stage 3). The journey's trigger is that "a Product Team's post-incident review finds that its AI agent, its tools or its model contributed to an incident". How those findings reach the Technical Team is a gap of stage 2 ("No capability carries post-incident findings about agents from a Product Team to the Technical Team"), and the Product Team's side leaves it open too (`pt:catalog/contract/post-incident-review`, open question 2) (Open questions 1).
+In `tech:journey/agent-incident-learning` ("Learning from a product agent incident"), at stage 4, "Correction of tooling and notice to adopters", after the Technical Team has analysed what a Product Team's post-incident review shows against its tooling, methods and integrations (stage 3). The journey's trigger is that "a Product Team's post-incident review finds that its AI agent, its tools or its model contributed to an incident". The lesson goes directly into Incident practice guidance at stage 2 (decisions-steward-survey, Delivery Practices & Tooling 3); how findings about agent tooling then reach this subdomain is open (Open questions 1).
 
 Elsewhere the trigger is wider: "A Product Team, a test or a provider notice shows that recommended agent tooling is faulty" (`tech:journey/agent-tooling-fault-correction`).
 
@@ -101,7 +103,7 @@ None is needed. A warning names the tooling, the fault and the corrected version
 
 ## Open questions
 
-1. **How the incident findings arrive.** Stage 2 of the journey has a gap; no context-map row carries post-incident findings about agents from a Product Team's SRE to the Technical Team. Needs agreement from `pt-product-development` and `tech-experimentation-innovation` (innovation intake is "the nearest route").
+1. **How the incident findings arrive.** Partly decided: a lesson from an incident goes directly into Incident practice guidance (Reliability & observability practices), and Product Team innovation intake leaves the route, so stage 2 of the journey uses Incident practice guidance (decisions-steward-survey, Delivery Practices & Tooling 3 and 7; this domain agrees to the stage change). Still open: no context-map row carries the findings about agent tooling on from there to Automation & agent tooling. Needs agreement from `tech-delivery-practices-tooling`.
 2. **This journey or the fault-correction journey.** Decided: incident learning hands confirmed faults to `tech:journey/agent-tooling-fault-correction` (decisions-steward-survey, AI & Agent Engineering 2). The graph's stage 4 of `tech:journey/agent-incident-learning` still names "Correction of tooling and notice to adopters".
 3. **Route to the Product Team.** No context-map row in either team carries a fault warning or a corrected version of agent tooling to Product engineering. Needs agreement from `pt-product-development`.
 4. **Rows inside the Technical Team.** No row carries the adopting teams from Reusable frameworks & components, or the corrected version to Packaging & dissemination for adoption help. Needs agreement from `tech-architecture-standards` and `tech-experimentation-innovation`.

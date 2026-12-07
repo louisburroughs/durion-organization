@@ -111,7 +111,7 @@ No edge to Build-or-buy evaluation (same stage) is reported: whether building th
 ## Open questions
 
 1. The split with Shared vendor selection (entry, open question 1): precondition 4, guarantee 6 and the `requires` edge rest on a proposed split.
-2. Settled: the billing service is a bought product (Coaching & Advice 15; guarantee 8). The code `tech.undecided.billing-third-party-not-decided` is no longer used here.
+2. Settled: the billing service is a bought product (Coaching & Advice 15; guarantee 8). The undecided error row for it was removed.
 3. What the billing requirements hold; what "the standard billing service back" hands over and when (entry, open question 3): guarantee 7 has no scenario.
 4. Whose agreement the result needs (entry, open question 4).
 5. Which states' and provinces' sales-tax handling the provider must support (entry, open question 5).

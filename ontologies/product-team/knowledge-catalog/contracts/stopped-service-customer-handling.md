@@ -59,12 +59,14 @@ Promises a customer whose service central billing has stopped for non-payment th
 3. A customer who disputes the stop or the charge has the case taken by the Support specialist, never answered by AI alone, and a dispute of the stop is sent on to Revenue collection & billing operations, which decides it; nothing about the dispute is decided here ("A disputed stop is taken by a person and sent to Revenue collection"; graph mode reason; steward survey, Finance & Investor Relations 6).
 4. Customer success & accounts is told that an account's service has stopped, and nothing is decided for the account by that notice alone ("Customer success learns that an account's service has stopped"; graph edge; `pt:journey/stopped-service-enquiry`, stage 3).
 5. A customer who asks after payment is told, from the status, that service has resumed; the team resumed nothing ("A customer is told that service has resumed"; `pt:journey/stopped-service-enquiry`, stage 4).
+6. A customer who has paid and whose service is not yet resumed is told "paid, resumption pending", answered from the status without a person approving it first; the team resumes nothing, and a resumption still pending after a set time is an incident for Revenue collection & billing operations, not here ("A paid customer whose service is not yet resumed is told that resumption is pending"; Finance & Investor Relations 6).
+7. A customer who asks whether its subscription will end because of the stop is told that a subscription stopped past a set period is ended by Revenue collection & billing operations and then off-boarded; no end date is stated while the period is not set ("A customer is told what happens to a long-stopped subscription"; Finance & Investor Relations 6).
 
-It promises nothing about the steps a customer takes to pay, where a dispute goes after a person takes it, whether customer success acts on a stopped account, or when an unpaid stopped subscription passes to off-boarding (open questions 2, 4 and 5).
+It promises nothing about the steps a customer takes to pay, or whether customer success acts on a stopped account (open questions 2 and 5).
 
 ## Error behaviour
 
-`pt.not-permitted.service-stop-sits-in-central-billing`, `pt.declined.customer-credit-not-agreed`, `pt.not-found.subscription-payment-terms-not-found`, `pt.not-found.support-request-not-found` and `pt.undecided.off-boarding-after-non-payment` exist. `pt.provider-unavailable.stopped-service-status-unreadable`, `pt.undecided.restoration-steps-not-published`, `pt.undecided.stopped-service-dispute-route`, `pt.undecided.credit-or-refund-for-stopped-account` and `pt.undecided.plan-state-handover-not-agreed` are new and proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`pt.not-permitted.service-stop-sits-in-central-billing`, `pt.declined.customer-credit-not-agreed`, `pt.not-found.subscription-payment-terms-not-found`, `pt.not-found.support-request-not-found` and `pt.undecided.off-boarding-after-non-payment` exist. `pt.provider-unavailable.stopped-service-status-unreadable`, `pt.undecided.restoration-steps-not-published`, `pt.undecided.credit-or-refund-for-stopped-account` and `pt.undecided.plan-state-handover-not-agreed` are new and proposed in the notes. `pt.undecided.stopped-service-dispute-route` is no longer used: disputes of a stop go to Revenue collection & billing operations (steward survey, Finance & Investor Relations 6). No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -74,9 +76,9 @@ It promises nothing about the steps a customer takes to pay, where a dispute goe
 | The status cannot be read when an answer is due | `pt.provider-unavailable.stopped-service-status-unreadable` | No answer is given on a guess about the status (*Proposed* shape) | The Support specialist takes the case; try again |
 | An enquiry or recorded answer is looked for and none is held | `pt.not-found.support-request-not-found` | Nothing is returned | Checks which enquiry is meant |
 | The customer asks how exactly to pay to restore service, and no steps are published to the team | `pt.undecided.restoration-steps-not-published` | Payment is named as what restores service; no steps are invented | Stops and raises the open question (open question 2) |
-| A disputed case, once taken by the Support specialist, is to go further | `pt.undecided.stopped-service-dispute-route` | The case stays with the Support specialist; nothing is passed on an assumed route | Stops and raises the open question (open question 4) |
+| The team is asked to decide a dispute of the stop itself | `pt.not-permitted.service-stop-sits-in-central-billing` | Nothing is decided here (guarantee 3) | Sends the dispute to Revenue collection & billing operations |
 | The customer asks for a service credit or refund on a stopped account | `pt.undecided.credit-or-refund-for-stopped-account` | Nothing is promised to the customer | Stops and raises the open question (open question 6) |
-| The customer asks whether, or when, the subscription will end because of the stop | `pt.undecided.off-boarding-after-non-payment` | No end date or off-boarding is stated | Stops and raises the open question (open question 5) |
+| The customer asks when exactly the subscription will end because of the stop, and the set period is not recorded | `pt.undecided.off-boarding-after-non-payment` | No end date is stated (guarantee 7) | Stops and raises the open question (open question 5) |
 | The plan or subscription state is needed from Pricing & subscriptions and no context-map row carries it | `pt.undecided.plan-state-handover-not-agreed` | The answer rests on the stopped-service status only | Stops and raises the open question (open question 3) |
 
 ## Rules enforced
@@ -93,7 +95,7 @@ Edges within `mgmt:journey/non-payment-stop-and-resume` only.
 | --- | --- | --- | --- |
 | Stopped-service customer handling | requires | Non-payment service stop (`mgmt:capability/non-payment-service-stop`) | Precondition 1 holds only because central billing stopped or resumed the service and shows the status to the team (graph description; context-map row) |
 | Stopped-service customer handling | parallel_with | Account health monitoring (`pt:capability/account-health-monitoring`) | Both stage 4; each reads the stopped-service status and neither uses the other's output |
-| Stopped-service customer handling | precedes | Customer off-boarding (`pt:capability/customer-off-boarding`) | Stage 4 before stage 5. Mere order: when a stopped subscription passes to off-boarding is undecided (`pt.undecided.off-boarding-after-non-payment`) |
+| Stopped-service customer handling | precedes | Customer off-boarding (`pt:capability/customer-off-boarding`) | Stage 4 before stage 5. Mere order: off-boarding starts when Revenue collection & billing operations ends a subscription stopped past the set period (Finance & Investor Relations 6), not on anything this capability produces |
 
 ## Links
 

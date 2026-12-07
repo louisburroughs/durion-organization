@@ -106,8 +106,11 @@ operations:
       - fact: "Notice of a vendor's failure"
         to: "pt:subdomain/product-succession-continuity"
         personal_data: false
+      - fact: "Agreed security events"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
     preconditions: [1]
-    guarantees: [4, 5, 6]
+    guarantees: [4, 5, 6, 8]
     errors:
       - "pt.not-ready.operational-signals-not-available"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
@@ -124,7 +127,7 @@ operations:
       moment: after_effect
       what_is_approved: "The recorded detection, looked at afterwards."
     open: true
-    open_note: "Contract open question 7: where detection ends and incident handling starts. The vendor failure notice was settled 7 December 2026 (Product Development 11); its context-map rows are still to be added."
+    open_note: "Contract open question 7: where detection ends and incident handling starts. The vendor failure notice was settled 7 December 2026 (Product Development 11); its context-map rows are still to be added. Agreed security events go to Security monitoring (Data Management & Security 1); which events are agreed is Business Support's to decide, so the personal-data flag is provisional."
 
   - id: "pt:operation/reliability-monitoring/record-reliability-review"
     purpose: "Record that the accountable role has reviewed the recorded reliability measurements against the targets."

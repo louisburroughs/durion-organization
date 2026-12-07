@@ -70,7 +70,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet. No s
 | This capability is asked to place a hold or preserve records itself | `bss.declined.case-records-preserved-by-legal-hold` (*new*) | No hold is placed here (guarantee 4) | A recognised requester asks Records management & retention for a legal hold |
 | Case support is looked for and none is recorded for the case | `bss.not-found.no-case-support-recorded` (*new*) | Nothing is changed | Checks which case is meant |
 | Earlier advice is asked for as a complete record | `bss.undecided.record-of-earlier-legal-advice` (*new*) | Nothing is stated as all the advice given | Stops and raises the open question (open question 2) |
-| Disputes & claims has instructed outside counsel and it must be said whose analysis the case rests on, or whether the service's analysis goes to counsel | `bss.undecided.case-analysis-service-or-dispute-counsel` (*new*) | Neither analysis is set aside on an assumption | Stops and raises the open question (open question 3) |
+| Case analysis is asked of the Legal domain after Disputes & claims has instructed outside counsel | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (proposed *declined* class; replaces `bss.undecided.case-analysis-service-or-dispute-counsel`) | No case analysis is supplied; the contract history and earlier advice still are (guarantee 9) | Takes the analysis from the outside counsel Disputes & claims instructed |
 | The opening of a dispute, what the case needs, the signed contract, or anything for outside counsel is to cross where no context-map row carries it | `bss.undecided.case-support-handover-message` (*new*) | Nothing is reported as handed over on an unrecorded link | Stops and raises the open question (open question 1) |
 | The case question or the history would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 5) |
 | It must be said whether what is supplied is protected from disclosure, or how it must be handled to stay so | `bss.undecided.case-support-protection-from-disclosure` (*new*) | Nothing is stated as protected | Stops and raises the open question (open question 4); Disputes & claims and its counsel direct the case |
@@ -89,10 +89,10 @@ Edges to capabilities of `mgmt:journey/lawsuit-defence` only. Report only; propo
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/dispute-case-support` | requires | `mgmt:capability/lawsuit-and-claim-intake` | Precondition 1 (Disputes & claims runs a dispute or claim) holds in this journey only because intake took the claim in. They share stage 2; what support is given during intake itself is open (entry, open question 6) |
+| `bss:capability/dispute-case-support` | parallel_with | `mgmt:capability/lawsuit-and-claim-intake` | They share stage 2, and Legal's first reading runs beside intake (Risk & Compliance 15; guarantee 10). Earlier reported as `requires`; the change is listed for the graph in the survey knock-on notes for `bss-legal` |
 | `bss:capability/dispute-case-support` | parallel_with | `mgmt:capability/defence-direction` | Both are used at stage 6, "Direction of the defence"; the support feeds the direction. Whether it is `requires` depends on that capability's contract, written in the same run |
 | `bss:capability/dispute-case-support` | parallel_with | `bss:capability/records-production` | Both are used at stage 6; no source orders them |
-| `mgmt:capability/outside-counsel-instruction` | precedes | `bss:capability/dispute-case-support` | Stage 5 before the stage 6 use. Mere order; how the support relates to instructed counsel is open (open question 3) |
+| `mgmt:capability/outside-counsel-instruction` | precedes | `bss:capability/dispute-case-support` | Stage 5 before the stage 6 use. Once counsel is instructed, the support is history and earlier advice only (guarantee 9) |
 | `bss:capability/dispute-case-support` | precedes | `mgmt:capability/dispute-settlement-and-resolution` | Stage 6 before stage 7 |
 
 No edge is reported to `bss:capability/legal-hold-handling`: guarantee 4 keeps preservation out of this capability, and in this journey Disputes & claims asks for the hold at stage 3.
@@ -109,7 +109,7 @@ No edge is reported to `bss:capability/legal-hold-handling`: guarantee 4 keeps p
 
 1. Hand-overs with no context-map row: the opening of a dispute and what the case needs, in from Disputes & claims (the row is one-way); the signed contract in from Sales & customer contracts; anything directly to Disputes & claims' outside counsel (entry, open question 3). Reported, not invented.
 2. Where earlier advice is kept; no capability keeps a record of advice Legal has given (entry, open question 2).
-3. Whose legal analysis a case rests on when Disputes & claims has instructed outside counsel (entry, open question 1). Needs agreement from `mgmt-risk-compliance`.
+3. *Closed by Risk & Compliance 15:* once counsel is instructed, the case rests on counsel's analysis, and the Legal domain supplies history and earlier advice (guarantee 9).
 4. Whether what is supplied is protected from disclosure (entry, open question 4): no source in the RAG.
 5. What happens when the service cannot deliver, and whether any time limit applies.
 6. A case that identifies a person, and a claim by an employee or former employee (entry, open question 5).

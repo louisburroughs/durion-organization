@@ -46,7 +46,7 @@ The themes and goals are set and have passed on as the context maps state: strat
 
 From the domain map and the context map: investors (investor feedback, from Existing investor relations), strategic partners (alliances, joint plans), large clients and key accounts (strategic account input) and industry analysts and associations (market intelligence). Each outside party connects through an anti-corruption layer (context map, External parties).
 
-Decided (steward survey decisions, Strategy & Governance 2): each input reaches Strategy only through the domain that owns the relationship: investors through Existing investor relations, as themes; key accounts through their Product Team. An investor binds the strategy only through an agreement, a board seat or a vote. The vision and mission fold into theme setting, and the corporate measures are set before anything is submitted to the board.
+Decided (steward survey decisions, Strategy & Governance 2): each input reaches Strategy only through the domain that owns the relationship: investors through Existing investor relations; key accounts through their Product Team. An investor binds the strategy only through an agreement, a board seat or a vote. The vision and mission fold into theme setting, and the corporate measures are set before anything is submitted to the board.
 
 ## Exceptions
 

@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
 ---
 
 # Revenue expectation forecasting: capability contract
@@ -53,7 +54,7 @@ Business Support's journey "Advising a team on pricing" also uses the capability
 
 ## Guarantees
 
-1. Approved revenue expectations state what the product is expected to earn, are calculated from the team's prices, plans and subscription numbers, and state the assumptions they rest on; they are available to Team budget & P&L for the budget and the forecast (scenario "Revenue expectations are calculated from prices, plans and subscription numbers and approved"; context-map row "revenue expectations").
+1. Approved revenue expectations state what the product is expected to earn, are calculated from the team's prices, plans and subscription numbers, and state the assumptions they rest on; they are available to Team budget & P&L for the forecast, and reach the draft budget only through Revenue and cost forecasting, never directly (scenario "Revenue expectations are calculated from prices, plans and subscription numbers and approved"; context-map row "revenue expectations"; steward survey, Finance 6).
 2. A draft is never given as the revenue expectations before the Pricing steward has approved it, and a declined draft does not stand; earlier approved revenue expectations are unchanged by a declined draft (scenarios "Drafted revenue expectations do not enter the budget until the Pricing steward has approved them" and "A draft the Pricing steward declines does not stand").
 3. Revenue expectations decide nothing: they change no price or plan; they do not change the team's operating budget, which only the team's consensus agrees; and they are not a record of revenue in the books the Management Team keeps (scenario "Approved revenue expectations change neither the prices nor the budget"; `pt:catalog/invariant/consensus-not-voting`; Product Team domain map, Pricing & subscriptions and Team budget & P&L).
 4. Pricing advice never approves or refuses the revenue expectations; a draft becomes the revenue expectations only by the Pricing steward's approval (scenario "Pricing advice leaves the revenue expectations with the team"; `bss:catalog/policy/financial-advice-is-advisory`).

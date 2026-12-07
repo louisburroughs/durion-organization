@@ -9,10 +9,11 @@
 #          retention schedule reach?");
 #          ontologies/product-team/domain-models/journey-map.md (pt:journey/meaning-approval, stage 5;
 #          pt:journey/catalog-error-correction, stage 3; pt:journey/contract-and-tool-release-cycle, stage 6;
-#          pt:journey/ontology-records-request, stages 2 and 3)
-# Not specified because undecided: what makes the history complete for a handover, what passes to a receiving team and
-#          who holds the history afterwards (pt:journey/product-transfer, stage 2); which moment counts as "in force"
-#          (approval, publication or release); how long the history is kept and whether it is ever disposed of; whether
+#          pt:journey/ontology-records-request, stages 2 and 3);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15 and 16)
+# Decided 7 December 2026: a version is recorded at approval and is in force from release (Product Evolution 16); the
+#          whole history passes on a transfer, with its holds (Product Evolution 15).
+# Not specified because undecided: who holds the history after a transfer (pt:journey/product-transfer, stage 2); how long the history is kept and whether it is ever disposed of; whether
 #          the approver recorded is a role, the team or a person; whether the evidence behind a version is part of the
 #          history.
 Feature: Catalog version history
@@ -48,3 +49,18 @@ Feature: Catalog version history
     When disposal of that history is asked for
     Then the history is kept
     And the team has set no legal hold of its own
+
+  # Basis: steward survey, Product Evolution 16
+  Scenario: A version is in force from release
+    Given a changed meaning of a rule has been approved
+    When its version is recorded at approval
+    Then the version is not yet in force
+    And it is in force from the release that carries the change
+
+  # Basis: steward survey, Product Evolution 15
+  Scenario: The whole history passes on a transfer, with its holds
+    Given the product is being transferred to a receiving team
+    And a legal hold covers part of the catalog history
+    When the catalog history is handed over
+    Then every recorded version passes to the receiving team
+    And the legal hold passes with the history it covers

@@ -7,12 +7,15 @@
 #          "service usage"),
 #          ontologies/business-support/domain-models/journey-map.md (Equipping a team to hire and
 #          interview, stage 1),
-#          ontologies/business-support/knowledge-graph/graph.yaml (description and reason for the mode)
+#          ontologies/business-support/knowledge-graph/graph.yaml (description and reason for the mode),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1;
+#          Team Management other 17)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging
 # Not covered, because undecided: what is recorded of what a team used beyond its request, and
-# whether usage is recorded at the request or at delivery; the fixed rules a usage record is made
-# under; confidential services; unlisted requests; a request withdrawn or changed; who may read the
-# record; retention. See Open questions in capabilities/service-usage-recording.md.
+# whether usage is recorded at the request or at delivery (settled for screening only: after delivery);
+# the fixed rules a usage record is made under; confidential services; unlisted requests; a request
+# withdrawn or changed; who may read the record; retention. See Open questions in
+# capabilities/service-usage-recording.md.
 Feature: Service usage recording
 
   Scenario: A team's recorded training request is recorded as service usage
@@ -42,3 +45,16 @@ Feature: Service usage recording
     Given a team's service usage has been recorded
     When the Service demand analyst draws on the record of service usage
     Then the team's recorded request is there to report back to the team, to plan Business Support's capacity and to ask the team how its request was handled
+
+  Scenario: A delivered screening is recorded as service usage with no candidate data
+    Given a team's screening request went straight to Candidate screening support
+    And Candidate screening support has reported that the screening was delivered to the team
+    When service usage is recorded
+    Then the record of service usage shows that a screening was delivered to the team
+    And it holds no candidate data
+
+  Scenario: Recorded service usage names no individual
+    Given a member of a team asked for a Business Support service
+    When the request is recorded as service usage
+    Then the record counts the use for the team and the service only
+    And it names no individual

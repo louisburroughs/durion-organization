@@ -28,7 +28,7 @@ Promises those who follow the corporate strategy (Product portfolio management, 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Decision rights and approvals | The authority within which strategy is set: Management Team consensus; the themes are not in the board's reserved set (Strategy & Governance 1) | Governance | no | always |
-| Investor feedback | What investors expect of the strategy, as themes; it binds only through an agreement, a board seat or a vote (Strategy & Governance 2) | Existing investor relations only | no | when there is any |
+| Investor feedback | What investors expect of the strategy; it binds only through an agreement, a board seat or a vote (Strategy & Governance 2) | Existing investor relations only | no | when there is any |
 | Strategic account input | What large clients and key accounts say that bears on strategy | The key account's Product Team only (Strategy & Governance 2); which Product Team subdomain sends it is for `pt-customer-experience` | no | when there is any |
 | Alliances and joint plans | What strategic partners plan with Durion | External party: strategic partners, through an anti-corruption layer | no | when there is any |
 | Market intelligence | What industry analysts and associations report | External party: industry analysts and associations, through an anti-corruption layer | no | when there is any |

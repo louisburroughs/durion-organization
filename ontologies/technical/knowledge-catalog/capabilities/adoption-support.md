@@ -85,7 +85,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `tech:journey/agent-framework-recommendation`, "Recommending an agent framework or automation tool", stage 6, Demonstration and adoption help. The specification and contract are written for this journey.
-- Its home journey is `tech:journey/innovation-adoption-by-a-team` (stages 1 and 3). Also, in the graphs: `tech:journey/innovation-packaging-and-release` (6), `tech:journey/shared-component-lifecycle` (3), `tech:journey/mandatory-change-method-supply` (7), `tech:journey/mandatory-change-tooling-supply` (6), `tech:journey/ontology-method-development`, `tech:journey/domain-agent-method-release`, `tech:journey/agent-interview-method-adaptation`, `tech:journey/domain-agent-tooling-release`, `tech:journey/agent-tooling-fault-correction`, `tech:journey/agent-tooling-retirement`, `tech:journey/pipeline-tooling-adoption`, `tech:journey/incident-practice-learning` and `mgmt:journey/standard-non-conformance`.
+- Its home journey is `tech:journey/innovation-adoption-by-a-team` (stages 1 and 3). Also, in the graphs: `tech:journey/innovation-packaging-and-release` (6), `tech:journey/shared-component-lifecycle` (3), `tech:journey/mandatory-change-method-supply` (7), `tech:journey/mandatory-change-tooling-supply` (6), `tech:journey/ontology-method-development`, `tech:journey/domain-agent-method-release`, `tech:journey/agent-interview-method-adaptation`, `tech:journey/domain-agent-tooling-release` (stage 6 to use Component adoption support instead, AI & Agent Engineering 11), `tech:journey/agent-tooling-fault-correction`, `tech:journey/agent-tooling-retirement`, `tech:journey/pipeline-tooling-adoption`, `tech:journey/incident-practice-learning` and `mgmt:journey/standard-non-conformance`.
 
 ## Specification
 

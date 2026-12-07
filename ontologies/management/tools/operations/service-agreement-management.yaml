@@ -52,7 +52,7 @@ operations:
         to: "mgmt:role/shared-services-agreement-owner"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [3, 4, 5, 6, 8]
+    guarantees: [3, 4, 5, 6, 8, 10]
     errors:
       - "mgmt.not-found.service-agreement-not-found"
       - "mgmt.not-ready.service-change-not-decided"
@@ -65,7 +65,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A withdrawal that moves a responsibility, and a check against service standards, are open (contract open questions 1 and 3)."
+    open_note: "A withdrawal that moves a responsibility goes to the steward first (Service Management 6). Whether a changed agreement is checked against service standards is open (contract open question 3); for a new service the check comes first (Service Management 5), but first agreements have no operation yet."
 
   - id: "mgmt:operation/service-agreement-management/record-agreed-change"
     purpose: "Record a changed or withdrawn service agreement once both sides have agreed it, making it the agreement in force."

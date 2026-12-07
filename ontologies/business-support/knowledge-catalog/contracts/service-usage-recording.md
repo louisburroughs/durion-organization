@@ -52,6 +52,8 @@ Promises Business Support's reporting, planning and satisfaction measurement tha
 4. Recorded service usage is never provided as a basis for charging a team, and no team is charged for its use of Business Support services ("Recorded service usage is never a basis for charging a team").
 5. Recorded service usage is there for the Service demand analyst to draw on, to report usage back to the team, to plan Business Support's capacity and to ask the team how its request was handled ("Recorded service usage is there for reporting, planning and satisfaction measurement"; precondition 1 of the contracts for Team usage reporting, Demand and capacity planning and Service satisfaction measurement).
 6. Recorded service usage says nothing about the team's vacancy, candidates or hiring decision (entry, Exceptions; journey outcome, "the team runs its own hiring"). No scenario: the specification states what the record rests on (guarantee 2).
+7. A screening is recorded as service usage after it is delivered, from Candidate screening support's report, as that a screening was delivered to the team; the record holds no candidate data ("A delivered screening is recorded as service usage with no candidate data"; People Enablement 1).
+8. Recorded service usage is counted per team and per service only and names no individual ("Recorded service usage names no individual"; Team Management other 17, subject to confirmation by Data Management & Security).
 
 ## Error behaviour
 
@@ -80,6 +82,8 @@ Edges inside `bss:journey/hiring-practice-training` only.
 | Service usage recording | requires | Service request intake (`bss:capability/service-request-intake`) | Precondition 1 holds only because intake recorded the request (intake contract, guarantees 1 and 5; context map, "Requests are recorded as usage"). Both are in stage 1 |
 | Service satisfaction measurement (`bss:capability/service-satisfaction-measurement`) | requires | Service usage recording | That contract's precondition 1 names this capability: the team's request "has been recorded as service usage". Stage 6 after stage 1 |
 
+Outside this journey: Preliminary candidate screening (`bss:capability/preliminary-candidate-screening`) `triggers` Service usage recording, for a screening recorded after delivery (People Enablement 1; not yet in the graph, listed in the People Enablement pass 1 notes).
+
 No edge to Hiring and interviewing training and materials (`bss:capability/hiring-and-interviewing-training`) is reported: its contract takes the team's asking as its precondition and does not name recorded usage, and no source says the training waits for the record. Whether usage is also recorded after the training is delivered is open question 1.
 
 ## Links
@@ -97,5 +101,5 @@ No edge to Hiring and interviewing training and materials (`bss:capability/hirin
 3. Which teams' requests are recorded (entry, open question 3), and whether hiring and interviewing training is a listed service (entry, open question 4).
 4. Who may read recorded service usage outside the Service Management domain; `mgmt:journey/service-performance-review` uses this capability and no context-map row carries service usage to the Management Team (entry, open question 6).
 5. Confidential services, unlisted requests, and a request withdrawn or changed (entry, open question 5).
-6. Whether a usage record holds personal data, and how long it is kept (entry, open questions 7 and 8). If it does, the Inputs and Outputs tables change and Data Management & Security must review them.
+6. How long a usage record is kept (entry, open question 7). That it holds no personal data is decided (Team Management other 17) and awaits confirmation by Data Management & Security.
 7. The codes `bss.not-found.no-service-request-recorded`, `bss.not-ready.service-usage-not-recorded` and `bss.undecided.service-request-withdrawn-or-changed` are reused; their recorded meanings name intake and the demand view, not usage recording.

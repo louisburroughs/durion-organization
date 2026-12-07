@@ -23,6 +23,8 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 17)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)
 ---
 
 # Work planning: capability contract
@@ -36,6 +38,7 @@ Promises a Product Team's members that work becomes the team's planned work only
 | The roadmap items to plan | Which agreed roadmap items are handed on for planning | Product roadmap & improvement (context map, "roadmap items"; Roadmap steward, graph: "Handoff of agreed roadmap items into planned work"; the candidate capability Roadmap item handoff, no contract yet) | no | when the roadmap starts the planning |
 | The retirement plan | The steps of a decided retirement, the contracts to be ended and the data to be returned, kept or deleted | Product succession & continuity (Retirement coordinator; `pt:catalog/contract/product-retirement-execution`, output "The retirement plan"). No context-map row carries it (open question 2) | no | when a retirement starts the planning |
 | The planned work the team already has | The work already planned | Project management | no | when replanning |
+| A checked design-system change | A design-system change approved by the Product designer with the Product engineer, after accessibility review, usability testing and alignment with the agreed customer experience (or alignment recorded as not applicable) | Product design & UX (steward survey, Product Development 13). No context-map row carries it into Project management yet | no | when a design-system change is to be rolled out |
 | Work landing from another journey | Effort another journey places on the team (for example a support service review's follow-up work), which enters through planning before it is matched to commitments | The journey's own capability (steward survey, Management 17); a declared mandatory change enters through Mandatory change planning instead | no | when another journey hands work to the team |
 | The approval | That the drafted plan is approved | Work coordinator, for the members (*Proposed*; open question 3) | no | always, before a plan takes effect |
 
@@ -65,6 +68,8 @@ Who does what, and the members' commitments, are not inputs here: they are input
 6. The plan holds nothing of the content of a TMLU (`pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 4). No scenario (open question 8).
 7. Work that lands on the team from another journey becomes planned work here before Commitment and capacity matching sets it against members' commitments; a declared mandatory change enters through Mandatory change planning instead (scenario "Work from another journey is planned before it is matched"; steward survey, Management 17).
 8. A work plan, and a member's own planned work, need no consensus decision as a precondition: the team's consensus is a precondition only where an outcome binds the team (scenario "A work plan needs no consensus decision to take effect"; steward survey, Management 6). The plan does not settle a trade-off or change the roadmap (guarantee 5), which stay with the team's consensus.
+9. A checked design-system change becomes planned work only through a work plan here; planning does not approve or re-check the change (steward survey, Product Development 13). No scenario.
+10. For a retirement, planning schedules the steps only: Product retirement execution holds the retirement plan and orders the switch-off, and Production infrastructure operation in DevOps carries it out (steward survey, Product Evolution 13). No scenario.
 
 It promises nothing about dates: no source gives a planning period, and the terms of a notice to customers are open in Product retirement execution.
 

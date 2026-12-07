@@ -102,13 +102,13 @@ The edge `pt:capability/approved-knowledge-publishing` requires `pt:capability/c
 - Capability entry: [`../capabilities/catalog-version-history.md`](../capabilities/catalog-version-history.md)
 - Specification: [`../specifications/catalog-version-history.feature`](../specifications/catalog-version-history.feature)
 - Rules: [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), [`who-may-request-a-legal-hold`](../../../business-support/knowledge-catalog/policies/who-may-request-a-legal-hold.md)
-- Decisions: Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"
+- Decisions: Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"; steward survey, Product Evolution 15 and 16 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: none written. No context-map row links Catalog stewardship & change control with Records management & retention or with Product succession & continuity, so none could be written (reported in the run's notes).
 
 ## Open questions
 
-1. What makes the history complete for a handover, whether the whole history passes to a receiving team or successors, who holds it and carries out retention and legal holds afterwards, and whether history under a legal hold may pass (`pt:journey/product-transfer`, stage 2).
-2. Which moment a version is "in force" from: approval, publication, or the release of the behaviour.
+1. *Partly decided* (Product Evolution 15): the whole history passes on a transfer, with its holds (guarantee 8). Still open: who holds it and carries out retention and legal holds afterwards.
+2. *Decided* (Product Evolution 16): a version is recorded at approval and is in force from release (guarantee 7).
 3. No retention period is recorded for catalog history, no context-map row brings the retention schedule or a legal hold to this subdomain, and whether the history of approved meaning is ever disposed of is not recorded.
 4. Whether the approver recorded is a role, the team or a person (gap on stage 4 of `pt:journey/meaning-approval`), and so whether the history holds personal data.
 5. Whether the tie to contract and tool versions is recorded here or in Contracts & MCP tool catalog, and for which generated things.

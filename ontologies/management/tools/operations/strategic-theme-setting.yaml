@@ -72,7 +72,7 @@ operations:
         from: "mgmt:subdomain/existing-investor-relations"
         personal_data: false
         required: conditional
-        note: "When there is any; only through Existing investor relations, as themes (Strategy & Governance 2)."
+        note: "When there is any; only through Existing investor relations (Strategy & Governance 2)."
       - fact: "Strategic account input"
         from: "open"
         personal_data: false

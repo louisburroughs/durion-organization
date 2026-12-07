@@ -94,5 +94,5 @@ Edges to capabilities of `mgmt:journey/corporate-strategy-cycle` only.
 
 1. No context-map row runs from Strategy to Existing investor relations, so what is proposed in reply, and the fact that feedback has reached Strategy (the outcome of `mgmt:journey/investor-reporting-cycle`), have no row. Reported as hand-overs with no row.
 2. What "bypass the disclosure policy" covers (entry, open question 1). Guarantee 3 is the reading the maps support.
-3. Whether an investor's expectation can bind (entry, open question 2). It changes guarantee 2 and the second scenario.
+3. *Settled* (Strategy & Governance 2): an investor's expectation binds only through an agreement, a board seat or a vote (guarantee 6), and feedback comes only through Existing investor relations (guarantee 5). How a board member's view as a director is kept apart from investor feedback is not recorded.
 4. Needs agreement from `mgmt-finance-investor-relations` on where handling ends and intake begins, and on whether the feedback crosses with or without the investor's identity.

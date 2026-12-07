@@ -14,6 +14,7 @@ sources:
   - tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
 ---
 
 # Shared model fault notification
@@ -60,12 +61,11 @@ Settled by a domain map, a context map or a catalog rule:
 - **The warning is not a gate.** Product Teams are customers; interfaces to them are never routine approval gates (context-map design rules). The warning asks no approval and gives none.
 - **Each adopting team stays accountable for its ontology.** The warning changes nothing in an adopting team's ontology; what the team does in response is its own ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 and 2; `pt:journey/shared-asset-change-response`, stages 2 to 6).
 - **The registry does not change the model.** The warning changes neither the model nor, in this capability, its registry entry.
+- **Every new version, fault or withdrawal is notified; the team decides.** Every new version, fault or withdrawal of an adopted shared model is notified to the teams that adopted it; a faulty or withdrawn model stays findable in the registry with a warning; the adopting team decides when to act and records the risk (decided 7 December 2026, Product Team survey decisions, Product Ontology 16). This entry reads the notice of a new version as carried here with faults and withdrawals, since this is the only notice capability at stage 1 of `pt:journey/shared-asset-change-response`; the graph description still names only faults and withdrawals.
 
 Not settled; each is an open question:
 
-- Whether an adopting team must act, by when, and whether it may keep using a faulty or withdrawn model meanwhile (Open questions 1).
-- What the registry status of a faulty, superseded or withdrawn model is (Open questions 2).
-- A new version or other change that is neither a fault nor a withdrawal (Open questions 3).
+- What the registry statuses are called, and whether "superseded" is one (Open questions 2).
 - A recorded adopting team that can no longer be reached, for example because its product was handed over or retired (Open questions 4).
 
 ## Rules it depends on
@@ -97,9 +97,9 @@ None intended. The warning names the model, its governing team and the adopting 
 
 ## Open questions
 
-1. **What an adopting team must do.** Whether a warned team must act, by when, and whether it may keep using a faulty or withdrawn model meanwhile, is not recorded (the Product Team's Shared asset dependency tracking contract asks the same, its open question 4). The warning states no duty to act.
-2. **Registry statuses.** "Registry statuses for faulty, superseded or withdrawn models are not defined" (gap, `tech:journey/shared-model-fault-or-withdrawal`, stage 5). In particular, whether a model the governing team calls *superseded* is warned about here is open.
-3. **Notices other than faults and withdrawals.** The trigger of `pt:journey/shared-asset-change-response` is "a change, withdrawal or fault". This capability, by its graph description, carries only faults and withdrawals. A notice of an ordinary new version or other change sits in no capability of stage 1 (also the Product Team's Shared asset dependency tracking contract, open question 3).
+1. **What an adopting team must do.** Decided 7 December 2026 (Product Ontology 16): the team decides when to act and records the risk (Exceptions). The warning states no duty to act or deadline.
+2. **Registry statuses.** "Registry statuses for faulty, superseded or withdrawn models are not defined" (gap, `tech:journey/shared-model-fault-or-withdrawal`, stage 5). Decided (Product Ontology 16): faulty and withdrawn models stay findable with a warning. Still open: what the statuses are called, and whether a model the governing team calls *superseded* is warned about here.
+3. **Notices other than faults and withdrawals.** Decided 7 December 2026 (Product Ontology 16): every new version is notified too. This entry carries that notice (Exceptions); the graph description, which names only faults and withdrawals, is for the steward to widen (a label change, id unchanged). Changes that are neither a new version, a fault nor a withdrawal are not covered.
 4. **Adopting teams that cannot be reached.** Who receives a warning for an adopting team whose product was handed over, retired or sold, or whose team was rebuilt, is not recorded.
 5. **The cross-domain contract.** Its Exposed and Required tables do not list the raising of a fault (from the governing team) or the warning (to each adopting team). Whether the row "shared model registry; originating team governs" carries them is taken here from the graph's relations; the contract should say so.
 6. **The adoption record.** The warning reaches only the teams Model adoption record shows. How a team's adoption reaches that record is open (cross-domain contract, open question 2); a team that uses a model without a recorded adoption is not warned.
