@@ -125,7 +125,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   RA -> MT [label="obligations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   PT -> MT [label="role & pay frameworks", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TF -> MT [label="TMLU procedures", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
-  SR -> MT [label="security risk", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  SR -> MT [label="security risk ⇄ risk insight", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   PV -> MT [label="privacy obligations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   RA -> MT [label="legal advice and case support on disputes", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   CS -> MT [label="contract drafting for shared vendors", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];

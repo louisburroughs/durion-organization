@@ -104,7 +104,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   PK -> MT [label="service agreements: research, tools, methods", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   TS -> MT [label="proposed ⇄ approved standards (Standards)", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   TR -> MT [label="technical priorities", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
-  AD -> MT [label="technical risk", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  AD -> MT [label="technical risk ⇄ risk insight", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   OA -> MT [label="new hires placed", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   AP -> MT [label="advancement & transfer outcomes", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   AU -> PTM [label="tools that automate customer off-boarding", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];

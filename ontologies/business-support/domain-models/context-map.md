@@ -188,7 +188,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Regulatory & compliance advisory | obligations | Two-way |
 | People-practice training & materials | role & pay frameworks | Into Business Support |
 | TMLU facilitation | TMLU procedures | Into Business Support |
-| Security policy & risk | security risk | Out to the team |
+| Security policy & risk | security risk; risk insight back | Two-way |
 | Privacy & data protection | privacy obligations | Two-way |
 | Regulatory & compliance advisory | Legal advice and case support on disputes and litigation | Out to the team |
 | Contract support | Contract drafting for vendors every product depends on | Out to the team |

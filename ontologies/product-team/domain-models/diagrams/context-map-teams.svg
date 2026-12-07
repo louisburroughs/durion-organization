@@ -167,9 +167,10 @@
 <!-- DO&#45;&gt;MT -->
 <g id="edge5" class="edge">
 <title>DO&#45;&gt;MT</title>
-<path fill="none" stroke="#a06a1a" stroke-width="2.2" d="M371.19,-2666.66C440.32,-2678.57 555.77,-2685.8 619,-2619.86 861.36,-2367.11 471.97,-1286.75 728,-1047.86 769.27,-1009.35 1187.51,-1018.96 1236,-1047.86 1423.12,-1159.37 1503.98,-1427.66 1532.47,-1553.1"/>
+<path fill="none" stroke="#a06a1a" stroke-width="2.2" d="M380.35,-2668.16C450.15,-2679.05 558.49,-2682.97 619,-2619.86 861.36,-2367.11 471.97,-1286.75 728,-1047.86 769.27,-1009.35 1187.51,-1018.96 1236,-1047.86 1423.12,-1159.37 1503.98,-1427.66 1532.47,-1553.1"/>
+<polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.2" points="380.58,-2665.01 371.19,-2666.66 379.56,-2671.23 380.58,-2665.01"/>
 <polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.2" points="1529.48,-1554.15 1534.51,-1562.24 1535.63,-1552.77 1529.48,-1554.15"/>
-<text text-anchor="middle" x="982" y="-1052.86" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">delivery risk</text>
+<text text-anchor="middle" x="982" y="-1052.86" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">delivery risk ⇄ risk insight</text>
 </g>
 <!-- DO&#45;&gt;BST -->
 <g id="edge38" class="edge">
@@ -202,9 +203,10 @@
 <!-- RI&#45;&gt;MT -->
 <g id="edge24" class="edge">
 <title>RI&#45;&gt;MT</title>
-<path fill="none" stroke="#a06a1a" stroke-width="2.2" d="M351.65,-2589.35C416.99,-2594.92 551.91,-2595.63 619,-2517.86 847.57,-2252.87 472.13,-1185.59 728,-946.86 769.27,-908.35 1188.48,-916.41 1236,-946.86 1450.42,-1084.26 1518.31,-1411.79 1538.06,-1553.09"/>
+<path fill="none" stroke="#a06a1a" stroke-width="2.2" d="M360.86,-2590.06C428.97,-2594.83 554.93,-2592.14 619,-2517.86 847.57,-2252.87 472.13,-1185.59 728,-946.86 769.27,-908.35 1188.48,-916.41 1236,-946.86 1450.42,-1084.26 1518.31,-1411.79 1538.06,-1553.09"/>
+<polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.2" points="360.86,-2586.9 351.65,-2589.35 360.37,-2593.18 360.86,-2586.9"/>
 <polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.2" points="1534.96,-1553.63 1539.29,-1562.12 1541.2,-1552.78 1534.96,-1553.63"/>
-<text text-anchor="middle" x="982" y="-951.86" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">risk from the team&#39;s own AI agents</text>
+<text text-anchor="middle" x="982" y="-951.86" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">risk from the team&#39;s own AI agents ⇄ risk insight</text>
 </g>
 <!-- RI&#45;&gt;BST -->
 <g id="edge42" class="edge">
