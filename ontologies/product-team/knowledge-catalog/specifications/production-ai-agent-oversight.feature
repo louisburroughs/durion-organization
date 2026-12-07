@@ -2,11 +2,12 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/production-ai-agent-oversight
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, other 17, other 18)
 # Roles are candidates from the Product Team and Management graphs. No periods, times or thresholds are stated because none is recorded.
 # The Site reliability engineer's approval rests on the graph's candidate mode and its reason ("a person must stay accountable").
-# Not specified because undecided: which wrong actions halt the agent automatically; who agrees its return to service
-#          after a halt; what the AI standards require; what an agent risk report contains; how the schedule and holds
+# Not specified because undecided: which wrong actions halt the agent automatically; which role, beyond the
+#          Site reliability engineer's approval, agrees its return to service after a halt; what the AI standards require;
+#          how agent activity reaches Security monitoring (Business Support's to decide); what an agent risk report contains; how the schedule and holds
 #          reach SRE; what evidence of disposal is returned.
 Feature: Production AI agent oversight
   Watching the product's AI agent in production, keeping a trail of its actions,
@@ -25,6 +26,21 @@ Feature: Production AI agent oversight
     And a restriction of the agent has been drafted
     When the Site reliability engineer approves the restriction
     Then the agent is restricted as approved
+
+  # Product Team decisions-steward-survey.md, Product Development 5 and other 17.
+  Scenario: A halted agent returns to full service only once its rule is corrected and the tools are released
+    Given the product's AI agent has been halted for acting wrongly
+    And the rule it acted on has not yet been corrected, or the corrected tools have not yet been released
+    When its return to full service is considered
+    Then it does not return to full service
+    And the Site reliability engineer may approve its running restricted meanwhile
+
+  # Product Team decisions-steward-survey.md, Product Development 5.
+  Scenario: A corrected agent returns to full service
+    Given the rule a halted agent acted on has been corrected
+    And the corrected tools have been released through Release deployment
+    When the Site reliability engineer approves its restoration
+    Then the agent returns to full service
 
   # Journey bss:journey/retention-and-disposal-cycle, stage 5. Rule: bss policies/retention-schedule-and-legal-holds-reach-everything ("AI agent logs").
   Scenario: Trail entries are disposed of only once their published period has passed and no hold covers them

@@ -16,11 +16,13 @@ sources:
   - bss:catalog/policy/security-policies-published-once-for-every-team
   - tech:catalog/capability/standards-proposal-drafting
   - tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 5)
 ---
 
 # AI agent standards proposal
 
-Drafts and proposes for approval the requirements for how product AI agents behave, how much autonomy they have and how they are checked (graph description). A proposal decides nothing: the Management Team's Standards subdomain approves or returns it, and only approved requirements bind a team.
+Proposes for approval the requirements for how product AI agents behave, how much autonomy they have and how they are checked (graph description, which also says "drafts"; see below). It was decided that the requirements are drafted in Agent requirements drafting (Automation & agent tooling), and that this capability takes the finished draft through Technical standards to Standards; it drafts nothing itself (steward survey, Architecture & Standards 4, amended, and AI & Agent Engineering 5). A proposal decides nothing: the Management Team's Standards subdomain decides it in its one approval capability, and only approved requirements bind a team.
 
 ## Where it sits
 
@@ -29,7 +31,7 @@ Subdomain **Technical standards**, in the Technical Team's **Architecture & Stan
 The graph relates the capability to:
 
 - **Standards** (Management Team, Shared Operations), "approval of the proposed AI agent requirements". Carried by the row "AI agent and backup-and-recovery requirements proposed for approval", which both context maps show in the same direction (Technical to Management); its [cross-domain contract](../contracts/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements.md) is written with this entry.
-- **Automation & agent tooling** and **Domain agent methods** (Technical Team, AI & Agent Engineering), "source of agent framework and tooling knowledge" and "source of the agent methods the requirements build on". No context-map row carries either into Technical standards (Open questions 2).
+- **Automation & agent tooling** and **Domain agent methods** (Technical Team, AI & Agent Engineering), "source of agent framework and tooling knowledge" and "source of the agent methods the requirements build on". It was decided that the finished draft comes from Agent requirements drafting in Automation & agent tooling (steward survey, Architecture & Standards 4); no context-map row yet carries it into Technical standards (Open questions 2).
 - **Product engineering** (Product Team), "ownership and oversight of its own product agent within the approved standards". Oversight sits with the Product Team ([policy](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md)), not here.
 
 ## Roles
@@ -42,16 +44,17 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "How much autonomy product agents get and how they are checked is an accountability judgement people must make; AI helps draft." A person writes the requirements with AI help; nothing reaches Standards until the Standards proposer has approved it as the Technical Team's proposal.
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "How much autonomy product agents get and how they are checked is an accountability judgement people must make; AI helps draft." The drafting now sits in Agent requirements drafting (decided); here a person, with AI help, readies the finished draft as the Technical Team's proposal, and nothing reaches Standards until the Standards proposer has approved it.
 
 ## Starts when
 
+- Agent requirements drafting has handed over a finished draft of AI agent requirements (steward survey, Architecture & Standards 4 and AI & Agent Engineering 5).
 - In `mgmt:journey/technical-standard-approval`, stage 1 "Drafting of the proposal": the Technical Team prepares a proposed standard that includes AI agent requirements (journey trigger).
 - No approved AI agent requirements exist yet, or experience, an agent incident, a model change or a policy change shows they need revising (trigger of `tech:journey/agent-requirements-proposal`).
 
 ## Ends when
 
-Proposed AI agent requirements, approved by the Standards proposer, have been submitted to Standards; or the Standards proposer has declined the draft and nothing is submitted. The decision is made in Standards (`mgmt:capability/ai-agent-standards-approval`); the journey's outcome is that the standard is approved, versioned and published, "or it is returned to the Technical Team with reasons" (Management journey map).
+Proposed AI agent requirements, approved by the Standards proposer, have been submitted to Standards; or the Standards proposer has declined the draft and nothing is submitted. The decision is made in Standards' one approval capability (steward survey, Architecture & Standards 4; the graph still names `mgmt:capability/ai-agent-standards-approval`, see Open questions 5); the journey's outcome is that the standard is approved, versioned and published, "or it is returned to the Technical Team with reasons" (Management journey map).
 
 ## Exceptions
 

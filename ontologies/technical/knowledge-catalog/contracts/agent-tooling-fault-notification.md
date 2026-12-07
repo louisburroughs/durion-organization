@@ -126,11 +126,11 @@ Not reported: an edge with Product Team innovation intake (stage 2), because the
 ## Open questions
 
 1. How a Product Team's post-incident findings reach this subdomain (entry, open question 1); the first input's source is open.
-2. Whether stage 4 hands the fault to `tech:journey/agent-tooling-fault-correction` or warns adopters itself (entry, open question 2).
+2. Decided: stage 4 hands a confirmed fault to `tech:journey/agent-tooling-fault-correction` (decisions-steward-survey, AI & Agent Engineering 2); the graph's stage name is not yet changed (entry, open question 2).
 3. The route of the notice to Product engineering (entry, open question 3); the second output is open.
 4. The rows to Reusable frameworks & components and Packaging & dissemination (entry, open question 4).
-5. A warning before a corrected version exists, or a withdrawal instead (entry, open question 5).
-6. Whether agent tooling is in the register, and adopters it does not show (entry, open question 6).
+5. Decided: a warning goes before a corrected version exists (decisions-steward-survey, AI & Agent Engineering 2); when a withdrawal comes instead is open (entry, open question 5).
+6. Decided: agent tooling is in the register (decisions-steward-survey, AI & Agent Engineering 1); adopters it does not show are open (entry, open question 6).
 7. Who approves besides the Agent tooling engineer (entry, open question 7).
 8. Referral of a security effect to Business Support (entry, open question 8).
 9. Which incident data may be used in a sandbox; the third input is open.

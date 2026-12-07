@@ -62,15 +62,15 @@ Promises every team that a delegated limit in force is one the Management Team d
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md); all were new with this contract except `mgmt.not-ready.delegated-limit-risk-appetite-not-approved`, new with the decisions of 7 December 2026. `mgmt.undecided.delegated-limit-decision-authority` and `mgmt.undecided.delegated-limit-kind-not-named` are no longer used (Strategy & Governance 1 and 5).
+Codes are defined in the Management Team's [`errors.md`](errors.md); all were new with this contract except `mgmt.not-ready.delegated-limit-risk-appetite-not-approved` and `mgmt.declined.delegated-limit-not-one-of-three`, new with the decisions of 7 December 2026. `mgmt.undecided.delegated-limit-decision-authority` and `mgmt.undecided.delegated-limit-kind-not-named` are no longer used (Strategy & Governance 1 and 5).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A drafted limit is to be put in force or passed on and the Management Team has not decided it | `mgmt.not-ready.delegated-limit-not-decided` | The limits in force stand; nothing is passed on (guarantee 3) | Takes the draft to the decision |
 | A limit is asked for and none is in force | `mgmt.not-found.delegated-limit-not-set` | No draft and no assumed value is given in its place | Stops; no limit is assumed. The values are not yet defined (entry, open question 1) |
 | A separate limit for service credits and refunds is asked for | `mgmt.declined.no-separate-limit-for-credits-and-refunds` | None is set (guarantee 4) | Uses the team pricing limit |
-| No rule says who decides a limit, or whether the board must approve it | `mgmt.undecided.delegated-limit-decision-authority` | No limit comes into force on an assumed authority | Stops and raises the open question (entry, open question 2) |
-| A limit of a kind the domain map does not name is asked for (for example a "spending" limit) | `mgmt.undecided.delegated-limit-kind-not-named` | Nothing is set | Stops and raises the open question (entry, open question 3) |
+| A limit is to be drafted and the board has not approved the risk appetite | `mgmt.not-ready.delegated-limit-risk-appetite-not-approved` | Nothing is drafted; the limits in force stand (guarantee 8) | Waits for the board's approval of the risk appetite |
+| A limit other than the three is asked for (for example a "spending" limit) | `mgmt.declined.delegated-limit-not-one-of-three` | Nothing is set (guarantee 7) | Uses the three limits |
 | A limit is changed and a commitment made under the earlier limit is still running | `mgmt.undecided.delegated-limit-change-effect` | Open | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
@@ -86,7 +86,7 @@ Edges inside `mgmt:journey/delegated-limit-setting`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | precedes | Delegated limit setting | Stage 2 comes before stage 3; no source makes the input a precondition |
+| Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | precedes | Delegated limit setting | Stage 2 comes before stage 3. The board-approved risk appetite is a precondition (precondition 3; Strategy & Governance 5); which Enterprise risk capability supplies it is reported in the survey knock-on notes |
 | Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Delegated limit setting | The same |
 | Delegated limit setting | parallel_with | Reserved authority definition (`mgmt:capability/reserved-authority-definition`) | Both are in stage 3, "Drafting of the limits"; no source gives an order |
 | Delegated limit setting | precedes | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | The limit is drafted (stage 3) before the decision (stage 4) |

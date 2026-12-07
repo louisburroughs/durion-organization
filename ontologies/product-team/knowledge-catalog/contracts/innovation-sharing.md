@@ -55,11 +55,13 @@ No input or output is personal data as the sources describe them. That a write-u
 
 ## Guarantees
 
-1. A write-up the Innovation liaison approves puts the innovation with the Technical Team in Technology research & experiments, in the team's own terms, where it can be taken in to generalize and reuse ("An innovation the Innovation liaison approves is handed to the Technical Team"; "The innovations of a product being retired are handed over in the same way"; both context maps; Technical context map, design rule 3).
-2. Nothing is handed to the Technical Team until the Innovation liaison has approved the write-up ("A write-up that is not approved hands nothing over").
+1. A write-up the Innovation liaison approves puts the innovation with the Technical Team in Technology research & experiments, in the team's own terms, where it can be taken in to generalize and reuse ("An innovation the Innovation liaison approves is handed to the Technical Team"; "The harvest of a product being retired comes first and covers reusable knowledge"; both context maps; Technical context map, design rule 3).
+2. Nothing is handed to the Technical Team until the Innovation liaison has approved the write-up ("A write-up that is not approved hands nothing over"). The approval is the Innovation liaison's alone; no consensus of the team is needed ("The Innovation liaison passes an innovation on without waiting for the team's consensus"; Product Evolution 1).
 3. Sharing assigns no intellectual property ("Sharing an innovation assigns no intellectual property"; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`).
+4. Local innovation's part ends at the hand-over to `tech:journey/innovation-generalization-and-validation`; Local innovation keeps the record so that the outcome and credit reported back can be attached to it ("The hand-over ends Local innovation's part and the outcome comes back"; Product Evolution 5).
+5. At a retirement, the harvest covers innovations and reusable knowledge (the ontology, lessons) and is handed over before records are disposed of and the product is switched off ("The harvest of a product being retired comes first and covers reusable knowledge"; Product Evolution 10). Where the team has lost most of its people, the remaining members speak for it; if none remain, the role in Product portfolio management that holds the rebuild does ("A team that has lost most of its people still has someone to speak for it in a harvest"; Product Evolution 11).
 
-It promises nothing about whether the Technical Team takes the innovation in, experiments with it, generalizes it or reports back (capability entry, open question 6), nor about whether another team adopts the result.
+It promises nothing about whether the Technical Team takes the innovation in or what it decides; the report back of outcome and credit is the Technical Team's to give (Product Evolution 5), nor about whether another team adopts the result.
 
 ## Error behaviour
 
@@ -74,8 +76,9 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | Sharing is asked to assign intellectual property, or is treated as an assignment | `pt.not-permitted.sharing-assigns-no-intellectual-property` | No intellectual property is assigned (guarantee 3) | Take the assignment to Intellectual property support (Business Support Team), which prepares it for the Management Team's approval |
 | It must be said whether the innovation has to be trialled, or recorded as Durion IP, before it is shared, and no rule says | `pt.undecided.innovation-sharing-prior-steps` | Open: nothing is handed over on an assumed rule | Stop and raise the open question (open questions 1 and 2) |
 | The write-up would hold customer information or name a person, or it cannot be said what it must contain | `pt.undecided.innovation-write-up-content-undefined` | Open: nothing is handed over that holds such a fact | Stop and raise the open question (open question 3) |
-| At a retirement, reusable knowledge that is not an innovation held in Local innovation is to be harvested, or what the harvest needs no longer exists | `pt.undecided.retirement-harvest-scope-undefined` | Open: only innovations held in Local innovation are handed over | Stop and raise the open question (open question 6) |
 | The Technical Team cannot or does not take the innovation in | Open: the code belongs to the Technical Team's side | Open (open question 5) | Open |
+
+The row for `pt.undecided.retirement-harvest-scope-undefined` was removed: what the harvest covers and when it comes are settled (Product Evolution 10; guarantee 5).
 
 ## Rules enforced
 

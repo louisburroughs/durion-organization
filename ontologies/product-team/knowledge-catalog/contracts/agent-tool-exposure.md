@@ -85,8 +85,9 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | Standards refused the exception | `pt.declined.standards-exception-refused` | Nothing is exposed (guarantee 4) | Keeps within the standard |
 | People declined the request | `pt.declined.exposure-request-not-accepted` (*new*) | Nothing is exposed; the reasons are recorded (guarantee 2) | Changes the request and puts it again, or accepts the decision |
 | Leaving a tool off the agent's list is offered as the control on what the agent may do | `pt.not-permitted.tool-list-filtering-is-not-access-control` (*new*) | The tool's permissions still apply when it runs (guarantee 5) | Defines the permissions and has them enforced in Product engineering |
-| The exposure must be checked against an approved AI standard and none is written | `pt.undecided.approved-standards-not-written` | Nothing is exposed on an assumed standard | Stops and raises the open question with Standards (open question 1) |
-| It must be known whether the Contract and tool curator or the team by consensus decides an exposure | `pt.undecided.exposure-decision-holder` (*new*) | Nothing is exposed on an assumed authority | Stops and raises the open question (open question 2) |
+| No AI agent standard is approved and the exposure does not meet Business Support's security and privacy policies | pt.declined.provisional-exposure-outside-security-policies (*to be defined*, survey knock-on) | Nothing is exposed (precondition 2) | Changes the exposure, or asks Data Management & Security |
+| A provisional exposure, rechecked against a newly approved standard, falls outside it | `pt.declined.exposure-outside-ai-standards` | It does not stay exposed unless Standards grants an exception (guarantee 7) | Changes the exposure, or asks Standards for an exception |
+| The team has not reached consensus on the exposure | `pt.declined.consensus-not-reached` | Nothing is exposed (guarantee 8) | Keeps seeking consensus, or asks for facilitation |
 | It must be known which of a tool's actions need a person's confirmation | `pt.undecided.tool-confirmation-not-decided` (*new*) | Nothing is exposed on an assumed rule | Stops and raises the open question (open question 3) |
 
 ## Rules enforced
@@ -102,16 +103,16 @@ Only capabilities of `pt:journey/existing-product-ontology-build` are listed.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Agent tool exposure | requires | Contract definition (`pt:capability/contract-definition`) | Precondition 1 holds only because Contract definition produced an approved contract |
-| Agent tool exposure | precedes | MCP catalog generation (`pt:capability/mcp-catalog-generation`) | Order: exposure at stages 1 and 2, generation at stage 5 of `pt:journey/agent-tool-exposure-request`; both at stage 20 of this journey. Not `requires`: no source says generation needs an exposure decision |
-
-Not reported: the order with Permissions catalog maintenance differs between the two journeys (entry, open question 7).
+| Agent tool exposure | precedes | MCP catalog generation (`pt:capability/mcp-catalog-generation`) | Order: exposure at stages 1 and 2, generation at stage 5 of `pt:journey/agent-tool-exposure-request`; both at stage 20 of this journey. Not `requires`: the catalog holds every documented operation and exposure selects a subset for the agent (Product Ontology 7) |
+| Agent tool exposure | requires | Permissions catalog maintenance (`pt:capability/permissions-catalog-maintenance`) | Precondition 3: permissions come first (Product Ontology 7). Proposed; graph not yet changed |
+| Agent tool exposure | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | Precondition 4 (Product Ontology 1). Proposed; graph not yet changed |
 
 ## Links
 
 - Capability entry: [`../capabilities/agent-tool-exposure.md`](../capabilities/agent-tool-exposure.md)
 - Specification: [`../specifications/agent-tool-exposure.feature`](../specifications/agent-tool-exposure.feature)
 - Rules: [`../policies/team-owns-and-oversees-its-own-ai-agent.md`](../policies/team-owns-and-oversees-its-own-ai-agent.md)
-- Decisions: Product Team domain map, Decisions from review: "Who owns the product's AI agent in production?" and "Who proposes retiring an approved standard, and who decides an exception to one?"
+- Decisions: Product Team domain map, Decisions from review: "Who owns the product's AI agent in production?" and "Who proposes retiring an approved standard, and who decides an exception to one?"; steward survey, Product Ontology 1, 7 and 9 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md) (same subdomain, exposing side; it does not yet list the exposure decision).
 
 ## Open questions

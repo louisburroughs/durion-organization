@@ -9,7 +9,9 @@
 #          notification triggers; incident handling with Product Teams; emergency referrals),
 #          ontologies/business-support/domain-models/journey-map.md (Advising a team when a vendor fails
 #          to deliver, stage 2), graph node bss:capability/security-incident-response (description, mode
-#          reason, relates_to edges and contributing roles, candidate)
+#          reason, relates_to edges and contributing roles, candidate);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management &
+#          Security 3, 5)
 # rules: bss:catalog/policy/security-incidents-coordinated-below-declared-emergency,
 #        bss:catalog/policy/access-follows-access-policy,
 #        bss:catalog/policy/procurement-advice-is-advisory

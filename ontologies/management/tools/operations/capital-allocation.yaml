@@ -61,7 +61,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries a funding envelope to Talent acquisition or to any team, so roles of Human Resources and of the teams are not callers (contract open question 2). What an envelope contains is open (open question 3)."
+    open_note: "Teams and Financial Advisory read envelopes through Product portfolio management (Finance & Investor Relations 1), so they are not callers here. No context-map row carries a funding envelope to Talent acquisition (contract open question 2). What an envelope contains is open (open question 3)."
 
   - id: "mgmt:operation/capital-allocation/propose-allocation"
     purpose: "Prepare allocation scenarios and figures from the strategic priorities, the investment cases, the actuals and the forecast of available cash."

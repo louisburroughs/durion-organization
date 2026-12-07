@@ -69,9 +69,12 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | No team books and actuals have been received for the team (precondition 1) | `bss.not-ready.team-books-and-actuals-not-received` | No view is built; nothing is shown as product results | Waits for the books and actuals from Accounting & financial reporting. For a product with none yet, the consumer meets `bss.undecided.no-product-results-baseline` (existing) |
-| The view is asked for a period that is not closed | `bss.undecided.p-l-view-from-open-period` | No view is given as if the figures were final | Open: waits on Open question 1 |
-| The cost allocation method is not defined (precondition 3) | `bss.undecided.cost-allocation-method-not-defined` | No view is presented as comparable like with like | Open: waits on Open question 2 |
-| The report definitions or the reporting standards are not defined (precondition 2) | `bss.undecided.p-l-report-definitions-not-defined` | No view is built by a rule nobody has recorded | Open: waits on Open questions 3 and 4 |
+| The view is asked for a period that is not closed (precondition 4) | New code needed, proposed bss.not-ready.period-not-closed (listed in the survey knock-on notes; replaces `bss.undecided.p-l-view-from-open-period`, Financial Advisory 1) | No view is built for that period | Waits for the period to be closed in the Management Team's books |
+
+The cost allocation method, the report definitions or the reporting standards not being agreed is no longer an error: the view is built on the stated interim method and labelled provisional (guarantee 8; Financial Advisory 2). `bss.undecided.cost-allocation-method-not-defined` and `bss.undecided.p-l-report-definitions-not-defined` are no longer raised here.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
 | The view is asked for a team that has no product | `bss.undecided.p-l-view-for-team-without-product` | Open | Open: entry open question 6; see also `bss.undecided.advice-for-other-teams` (existing) |
 | A view is asked for and none has been built | `bss.not-found.no-p-l-view-built` | Nothing is returned as product results | Asks for the view to be built, or waits for the books |
 | The view is asked for by a reader no source names | `bss.undecided.p-l-view-readers` | The view is not handed over | Open: entry open question 7 |

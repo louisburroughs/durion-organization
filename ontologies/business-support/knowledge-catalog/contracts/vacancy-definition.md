@@ -36,13 +36,13 @@ Promises the Business Support Team that a vacancy is opened for it only on its o
 | The published role and its base pay | A role in the published role and pay frameworks | Talent acquisition, Management Team (Role and pay frameworks) | no | always |
 | The hiring procedures | The corporate procedures a team hires within; content Open | Talent acquisition, Management Team (Hiring procedures) | no | always; Open while none is published |
 | The result of the budget check | Whether the planned vacancy fits the team's operating budget (fits / does not fit). The result of the team's own check; not an approval and not a budget confirmation | Team budget & profit-share allocation (Operating budget management) | no | always (precondition 5) |
-| The approval of the role description | That the drafted role description is approved. Open: whether one role's or the team's | Business Support membership coordinator (candidate) | no | always, before the vacancy is asked to be opened |
+| The team's agreement of the role description | That the team has agreed the drafted role description by consensus (steward survey, Team Management 4) | Consensus decisions & escalation (Consensus decision-making); the Business Support membership coordinator (candidate) confirms that the record matches what the team agreed | no | always, before the vacancy is asked to be opened |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved role description | The role the team needs to fill, described for a published role. Open: what it holds beyond the published role | Membership & hiring | no |
+| The agreed role description | The role the team needs to fill, described for a published role. Open: what it holds beyond the published role | Membership & hiring | no |
 | The vacancy | A vacancy opened within corporate hiring procedures, for a published role | Membership & hiring (Hiring under corporate procedures; Member selection). Open: whether and how Talent acquisition is asked or told (Open questions, 1) | no |
 | The role's requirements, for screening | What candidates for the role are filtered against | Candidate screening support, People Enablement, when the team asks for screening. Open: no context-map row carries the Business Support Team's own request | no |
 
@@ -56,9 +56,9 @@ Promises the Business Support Team that a vacancy is opened for it only on its o
 
 ## Guarantees
 
-1. With the team's consensus, a result of "fits" from its own budget check, an approved role description and a published role, the vacancy is opened within corporate hiring procedures for that published role and carries its published base pay ("The team's vacancy is opened for a published role within the hiring procedures").
+1. With the team's consensus, a result of "fits" from its own budget check, a role description the team has agreed and a published role, the vacancy is opened within corporate hiring procedures for that published role and carries its published base pay ("The team's vacancy is opened for a published role within the hiring procedures").
 2. Without the team's consensus to open a vacancy, no role description is put forward and no vacancy is opened ("No vacancy is defined without the team's consensus"). The outcome of consensus facilitation and escalation is not the team's consensus, so no vacancy is opened on it alone ("No vacancy is opened on the outcome of an escalation alone"; decision of 5 December 2026, Management domain map, Decisions from review).
-3. A drafted role description that is not approved is never the basis on which a vacancy is asked to be opened ("A role description is not put forward until it is approved").
+3. A drafted role description the team has not agreed by consensus is never the basis on which a vacancy is asked to be opened; the membership coordinator's confirmation alone does not make it stand ("A role description is not put forward until the team has agreed it"; steward survey, Team Management 4).
 4. No vacancy is opened for a role that is not in the published role and pay frameworks, and this capability sets no role and no base pay of its own ("No vacancy is opened for a role that is not published").
 5. No vacancy is opened while the result of the team's own budget check is "does not fit": the vacancy cannot be opened until the hire fits the existing budget ("No vacancy is opened for a hire that does not fit the team's budget"; decision of 5 December 2026). It promises nothing about what the team does next.
 
@@ -72,8 +72,8 @@ Promises the Business Support Team that a vacancy is opened for it only on its o
 | No staffing need has been identified to describe the role from | `bss.not-ready.staffing-need-not-identified` | No role description is drafted | Identify the need (Staffing needs identification), then ask again |
 | The role is not in the published role and pay frameworks | `mgmt.not-found.role-not-published` | No vacancy is opened for that role (guarantee 4) | See the Management Team's role and pay frameworks contract. Open: whether a team may request a new role (`mgmt:journey/new-role-request`) |
 | No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stops and raises the open question |
-| The vacancy is asked to be opened and the role description is not approved | `bss.not-ready.role-description-not-approved` | The vacancy is not asked to be opened (guarantee 3) | Take the draft to approval |
-| The role description is declined at approval | `bss.declined.role-description-not-accepted` | The draft does not stand | Change the draft and propose it again |
+| The vacancy is asked to be opened and the team has not agreed the role description | `bss.not-ready.role-description-not-approved` | The vacancy is not asked to be opened (guarantee 3) | Take the draft to the team's consensus decision |
+| The team does not agree the role description | `bss.declined.role-description-not-accepted` | The draft does not stand | Change the draft and propose it again |
 | The vacancy does not fit corporate personnel and budget procedures | `bss.undecided.own-hire-outside-corporate-procedures` | Open: the procedures are not defined | Stops and raises the open question |
 | It is not decided whether opening the vacancy needs a Management Team step, or of whom the opening is asked | `bss.undecided.own-vacancy-opening-step` | Open: no context-map row and no cross-domain contract carries a Business Support vacancy | Stops and raises the open question (Open questions, 1 and 2) |
 | A vacancy is looked for and none has been opened for the team | `bss.not-ready.own-vacancy-not-opened` | Nothing is returned as an opened vacancy | Define the vacancy and ask for it to be opened |

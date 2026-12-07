@@ -93,6 +93,8 @@ Edges to other capabilities of the journey *Setting the people strategy and work
 | Capital allocation | requires | Strategic theme setting (`mgmt:capability/strategic-theme-setting`) | Precondition 1 holds only because Strategy has set the priorities capital follows (context map, Strategy to Capital planning) |
 | Capital allocation | requires | Investment case management (`mgmt:capability/investment-case-management`) | Precondition 2 holds only because the investment case has been sent (context map, Product portfolio management to Capital planning) |
 | Capital allocation | precedes | People strategy (`mgmt:capability/people-strategy`) | Order only: funding envelopes are taken in at stage 1 and the people strategy drafted at stage 3 (journey map). No context-map row makes it a requirement |
+| Capital allocation | requires | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | Precondition 4: the Management Team agrees the allocation by consensus (Finance & Investor Relations 2). Proposed; not yet in the graph |
+| Capital allocation | requires | Board reporting (`mgmt:capability/board-reporting`) | Precondition 4: the board approves through Board reporting (Finance & Investor Relations 2). Proposed; not yet in the graph |
 
 ## Links
 

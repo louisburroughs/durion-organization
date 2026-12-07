@@ -2,7 +2,13 @@
 # status: draft
 # steward: TBD
 # capability: bss:capability/marketing-method-library
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
 # Roles named here are candidate roles from the graph; none is agreed.
+# No scenario states how long a retired method stays readable: the notice period is not recorded.
 Feature: Marketing method library
   The shared marketing methods are published and kept current, and
   Product Teams and the Management Team use them to run their own

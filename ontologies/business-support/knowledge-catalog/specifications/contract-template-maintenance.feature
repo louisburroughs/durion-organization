@@ -7,11 +7,13 @@
 #          ontologies/business-support/domain-models/context-map.md (sections 1 and 3),
 #          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 2;
 #          Upkeep of contract templates and clauses),
-#          ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: no template fits the kind of contract; the outside service cannot deliver; the
+# Not covered, because undecided: whether a new template follows when none fits; the outside service cannot deliver; the
 # Contract counsel does not accept a change; a team uses a template with no contract drafting; where templates
 # are published; what a change means for signed contracts. See Open questions in
 # capabilities/contract-template-maintenance.md.
@@ -41,3 +43,21 @@ Feature: Contract template maintenance
     When the Contract counsel has approved a change to the standard template for that kind of contract
     Then the standard template carries those regulatory terms
     And the standard clauses that decide who owns intellectual property are made known to Intellectual property support
+
+  Scenario: Drafting goes ahead where no template fits
+    Given no approved standard template exists for the kind of contract a team asks for
+    When the team asks for the contract
+    Then nothing is put forward as a template
+    And the contract is drafted without one
+
+  Scenario: A template carrying regulatory terms is held until the law change is assessed
+    Given a law change touches the regulatory terms a standard template carries
+    And Regulatory & compliance advisory has not yet assessed the change
+    When a change to that template is put forward
+    Then the template keeps its wording as last approved
+    And the change waits for the assessment
+
+  Scenario: A template without regulatory terms does not wait on a law change
+    Given a standard template carries no regulatory terms
+    When the Contract counsel approves a change to it
+    Then the change takes effect without waiting on any assessment of the law

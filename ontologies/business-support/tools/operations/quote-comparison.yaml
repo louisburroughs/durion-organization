@@ -55,15 +55,23 @@ operations:
       - fact: "The purchase requirements"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
-        required: open
-        note: "Whether they are the basis of the comparison is not recorded (contract open question 1)."
+        required: always
+        note: "The basis of the comparison (contract precondition 3; steward survey, Procurement Advisory 1)."
+      - fact: "The short fixed set of elements every quote is compared on"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: always
+        note: "Which elements is not yet listed (contract open question 1)."
       - fact: "The quote-comparison template"
         from: "bss:subdomain/sourcing-purchasing"
         personal_data: false
-        required: open
-        note: "None is written yet (contract open question 1)."
+        required: conditional
+        note: "Used when published; not a precondition (Procurement Advisory 1). None is written yet."
     outputs:
-      - fact: "Quote comparison: the quotes the team provided, set side by side on a like-for-like basis"
+      - fact: "Quote comparison: the quotes the team provided, set side by side against its purchase requirements and the fixed elements, with any quote that does not fit shown as it is, its gaps flagged and advice to query the vendor"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+      - fact: "Correction notice: that a comparison already handed over was found wrong, with the corrected comparison, even after the team has ordered"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
       - fact: "Compared quotes, for guidance on the team's choice of vendor (open: what passes and when is not recorded)"
@@ -72,15 +80,12 @@ operations:
       - fact: "Record of the comparison (open: whether, where and for how long it is recorded is not decided)"
         to: "open"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "bss.not-ready.quotes-not-provided"
       - "bss.declined.vendor-choice-stays-with-team"
       - "bss.declined.vendor-request-stays-with-team"
-      - "bss.not-found.no-quote-comparison-template-published"
-      - "bss.undecided.quote-not-comparable"
-      - "bss.undecided.quote-comparison-against-budget-and-limits"
       - "bss.undecided.quote-content-handling"
       - "bss.undecided.vendors-under-consideration-handover"
       - "bss.undecided.advice-for-other-teams"
@@ -96,7 +101,7 @@ operations:
       moment: after_effect
       what_is_approved: "That a sampled comparison handed to a team was sound; never the team's choice of vendor."
     open: true
-    open_note: "Contract open questions 1, 2, 4 and 6: no template or list of compared elements is written, what is done with a quote that cannot be compared, whether budget and limits are shown, and what a quote may hold and who may see it."
+    open_note: "Contract open questions 1 and 6: which elements make up the fixed set is not listed, and what a quote may hold and who may see it. The basis, a quote that does not fit, budget and limits, and correction after a wrong comparison are settled (Procurement Advisory 1 to 3). The code for missing purchase requirements (precondition 3) is not yet in errors.md."
 
   - id: "bss:operation/quote-comparison/list-quote-comparisons"
     purpose: "List the quote comparisons handed to teams, for the sampling afterwards."
@@ -122,7 +127,6 @@ operations:
     guarantees: [2, 3]
     errors:
       - "bss.not-found.no-quote-comparison-given"
-      - "bss.undecided.quote-comparison-found-wrong-at-review"
       - "bss.undecided.quote-content-handling"
     permission: "bss:permission/quote-comparison/list-quote-comparisons"
     callers:
@@ -132,7 +136,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What the sampling covers, and what follows when it finds a comparison wrong, is not recorded (contract open question 8); the record it reads is open (6)."
+    open_note: "What the sampling covers and how often is not recorded (contract open question 8); a comparison it finds wrong is corrected through the issue operation (guarantee 9); the record it reads is open (6)."
 
 events:
   - id: "bss:event/quote-comparison/quote-comparison"

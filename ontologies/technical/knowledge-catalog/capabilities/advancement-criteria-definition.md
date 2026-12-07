@@ -41,6 +41,7 @@ Candidates from the graph; none is agreed.
 - **Accountable:** Talent pathway steward (`tech:role/talent-pathway-steward`; "keeping the advancement and transfer criteria clear and published").
 - **Contributing:** Capability assessor (`tech:role/capability-assessor`; alignment of the criteria with the technical skills framework).
 - In the journey: the Membership coordinators of the Product Teams (`pt:role/membership-coordinator`) and of Business Support (`bss:role/bss-membership-coordinator`) at stage 2, consultation; the People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`) and the Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`) at stage 3; the Consensus facilitator (`tech:role/consensus-facilitator`) at stage 4. None of them is related to this capability in the graph.
+- Decided 7 December 2026 (Technical steward survey, Talent Development 1): the views of Product Teams and Business Support are invited inside this capability (no capability of its own carries the consultation), and the Technical Team agrees the criteria by consensus.
 
 ## How it is done
 
@@ -54,7 +55,7 @@ Criteria are needed for the first time, or the skills framework, role frameworks
 
 The criteria and paths, as the team has agreed them, are published, so that members, Product Teams and Business Support can see them (journey outcome and stage 5, candidate). Once published they are the criteria a [Readiness review](readiness-review.md) is judged against (its precondition 1).
 
-Where they are published, and whether the Management Team must approve them before publication, are not decided (gaps on stages 4 and 5): see Open questions 1 and 2.
+The Management Team does not approve the criteria; it is informed by report (Technical steward survey, Talent Development 1). Where the criteria are published is not decided (gap on stage 5): see Open questions 2.
 
 ## Exceptions
 
@@ -63,12 +64,12 @@ Settled by a recorded decision or a catalog rule:
 - **Criteria decide no transfer.** A member moves to another team only when that team selects the member; being ready under the criteria is not a transfer ([policy](../policies/transfer-needs-selection-by-the-receiving-team.md), points 1 and 2). The criteria cannot bind a Product Team or Business Support to select anybody.
 - **Criteria set no role and no base pay.** The Management Team determines the roles and their base pay ([Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md), point 1).
 - **No team agreement, no publication.** In the candidate journey the criteria are published (stage 5) only after the team's agreement (stage 4, with [Consensus decision-making](consensus-decision-making.md)). Where the team has not reached consensus, the draft is not published and the criteria stand as last published; the failed consensus follows the team's general route ([consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md), point 3). The order of 5 December 2026 is for hiring decisions only.
+- **The team decides; the Management Team is informed.** The Technical Team agrees the criteria by consensus after inviting the views of Product Teams and Business Support; the Management Team does not approve them and is informed by report (Technical steward survey, Talent Development 1). Views given are an input; they decide nothing and bind no team.
+- **Publication reads the published role and pay framework.** Criteria are published only once the Management Team's role and pay framework has been published and read; the read is a check, not an approval. The criteria and the role and pay framework are drafted in parallel and neither waits for the other (Technical steward survey, Talent Development 2).
 
 Not settled; each is an open question:
 
-- The Management Team is to approve the criteria, or only to be told (stage 4 gap).
-- The draft does not fit the role and pay frameworks at the check in stage 3, which no source describes (Open questions 3).
-- A Product Team or Business Support, consulted at stage 2, wants something the criteria cannot express (no capability carries the consultation: Open questions 4).
+- The draft does not fit the published role and pay framework when it is read: what follows a mismatch is not recorded (Open questions 3).
 - Criteria are revised while a readiness finding rests on the earlier ones (Open questions 6).
 
 ## Rules it depends on

@@ -194,7 +194,7 @@ operations:
     open_note: "Whether the capability does more than offer its practices during one team's live incident is open (contract open question 1)."
 
 open_questions:
-  - "No event is emitted: no cross-domain contract is recorded as carrying incident practices to SRE (contract open question 3)."
-  - "No operation takes in a lesson from a team's post-incident review: no context-map row carries it (contract open question 4)."
+  - "No event is emitted yet: the cross-domain contract for the row 'reliability and observability practices & tooling' defines no event (decision, Delivery Practices & Tooling 1)."
+  - "A lesson from a team's post-incident review is taken in by propose-incident-practice (decision, Delivery Practices & Tooling 3); the context-map row and the Product Team's side of the message are still to be added."
   - "No operation withdraws a superseded practice (contract open question 8)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."

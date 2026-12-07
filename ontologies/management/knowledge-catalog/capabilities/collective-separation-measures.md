@@ -11,6 +11,9 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/invariant/only-management-ends-employment
   - mgmt:catalog/capability/employee-record-keeping
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
 ---
 
 # Collective separation measures
@@ -24,6 +27,8 @@ No law is stated here. Which notices and consultation apply is a legal question 
 Employment & separation subdomain, Human Resources domain, Management Team (Management domain map, Employment & separation row: "collective measures when many people leave at once, and outplacement"; Decisions from review, "Who owns people strategy, workforce planning, collective redundancy and outplacement?"). A subdomain says where the responsibility lives; it does not act.
 
 From the graph's `relates_to` edges: the workforce plan behind a measure comes from Talent acquisition; the notice and reporting obligations for each place people work come from Compliance; the signal of a product retirement, sale or team change comes from Product portfolio management, and the signal of a company-level restructuring from Strategy; final pay and benefits for the people affected are settled in Payroll & benefits. Where each person works is recorded in Employment & separation ([Employee record keeping](employee-record-keeping.md)).
+
+Since steward survey Human Resources 3, the signal of a measure (from Product portfolio management or Strategy) goes to [Workforce planning](workforce-planning.md) in Talent acquisition, which sizes the measure in aggregate; this capability receives the sized measure and names the people. Since Human Resources 2, final pay for the people affected reaches Payroll & benefits from [Offboarding](offboarding.md), not from this capability. The graph's edges still show the old routes.
 
 ## Roles
 
@@ -39,11 +44,11 @@ Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: rar
 
 ## Starts when
 
-In `mgmt:journey/people-strategy-and-workforce-planning`: the Management Team has agreed the workforce plan and the plan calls for a collective measure (stage 6; the journey's outcome says "where needed, collective measures"). In `mgmt:journey/collective-separation`: a product retirement, sale, team change or company restructuring means many people will leave at once.
+In `mgmt:journey/people-strategy-and-workforce-planning`: the Management Team has agreed the workforce plan and the plan calls for a collective measure (stage 6; the journey's outcome says "where needed, collective measures"). In `mgmt:journey/collective-separation`: a product retirement, sale, team change or company restructuring means many people will leave at once; the signal goes to workforce planning, which sizes the measure in aggregate and passes it here (steward survey Human Resources 3).
 
 ## Ends when
 
-The measure is planned, the notices and consultation that apply are done, and the people affected have been passed on for what follows in other capabilities: the termination decision and its execution, the settlement of final pay and benefits, outplacement and offboarding (`mgmt:journey/collective-separation`, stages 5 to 8; outcome: "Required notices and consultation are done, the people affected are separated lawfully with outplacement support").
+The measure is planned, the notices and consultation that apply are done, and the people affected have been passed on for what follows in other capabilities: the termination decision and its execution, outplacement and offboarding (which hands over final pay; steward survey Human Resources 2) (`mgmt:journey/collective-separation`, stages 5 to 8; outcome: "Required notices and consultation are done, the people affected are separated lawfully with outplacement support").
 
 ## Exceptions
 

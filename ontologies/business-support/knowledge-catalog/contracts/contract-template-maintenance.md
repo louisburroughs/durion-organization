@@ -97,9 +97,10 @@ No edge is reported to the capabilities of stage 3 (`bss:capability/legal-constr
 
 ## Open questions
 
-1. Whether keeping standard templates is an agreed responsibility of Contract support (entry, open question 1); the capability is a graph proposal.
+1. *Closed by Legal 4:* keeping standard templates is part of drafting in Contract support.
 2. No context-map row carries a template, or a request for one, between Contract support and a Product Team; the Product Team's self-service subscription journey uses a template with no drafting (entry, open question 3).
-3. What happens when no template fits (entry, open question 2).
+3. *Partly closed by Legal 4:* drafting goes ahead when no template fits; whether a new template follows is open (entry, open question 2).
+8. The `requires` edge from this capability to `bss:capability/legal-obligation-tracking` that Legal 4 implies holds only for templates carrying regulatory terms; the graph has no way to scope an edge to some templates (survey knock-on notes, `bss-legal`).
 4. Where templates are published and who may read or use them without Contract support (entry, open questions 4 and 5).
 5. What the Contract counsel's approval covers (entry, open question 6); guarantee 3 says only that it comes first.
 6. Whether the third-party expert service is the context map's "External law firms" party, and how this capability relates to Outside counsel engagement, which precedes it in `bss:journey/contract-template-upkeep`.

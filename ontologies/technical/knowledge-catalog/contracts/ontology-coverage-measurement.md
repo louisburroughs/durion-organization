@@ -59,8 +59,9 @@ Promises the Technical Team, and the Product Teams that take up the tooling, tha
 3. An AI estimate is recorded as such without waiting for a person, and the Ontology quality toolsmith reviews it afterwards ("An AI estimate of coverage is reviewed after it is recorded"). Rests on the graph's candidate mode.
 4. The Technical Team's own measurements run only in a tools-development sandbox; nothing is run in production ("The Technical Team measures coverage only in its tools-development sandboxes").
 5. Coverage tooling is offered only once validated, for each Product Team to run on its own ontology by its own choice; the offer is not an approval gate ("Coverage tooling is offered for Product Teams to run themselves"; Technical context map, domain coupling, "Open host service").
+6. A Product Team's results reach the Technical Team only when the team chooses to share them, on "ontology validation tooling" ("Results reach the Technical Team only when the team shares them"; Knowledge Engineering 9).
 
-Not promised, because nothing recorded supports it: that a measurement shows an ontology preserved after a transfer (entry, open question 2); which meaning of coverage is measured (entry, open question 1); that a Product Team's results reach the Technical Team (entry, open question 4); what follows an estimate found wrong (entry, open question 6).
+Not promised, because nothing recorded supports it: that a measurement shows an ontology preserved after a transfer (entry, open question 2); which meaning of coverage is measured (entry, open question 1); what follows an estimate found wrong (entry, open question 6).
 
 ## Error behaviour
 
@@ -77,7 +78,7 @@ Codes marked (existing) are in the Technical `errors.md`; the others are new and
 | A measurement of a trial transfer is to be shown as preserving the ontology | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | The measurement stands as a measurement; nothing is shown as preserving the ontology | Stops and raises the open question (entry, open question 2) |
 | A trial's ontology is to arrive from Technology transfer experiments, or a measurement to go to Technology portability & migration methods, by a link no context-map row carries | `tech.undecided.coverage-measurement-route-not-agreed` | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 5). The receiving side raises `tech.undecided.migration-method-input-not-agreed` (existing) |
 | Tooling is to be offered and the version has not been validated on more than one ontology | `tech.not-ready.coverage-tooling-not-validated` | Nothing is offered (guarantee 5) | Asks Cross-context validation to validate it |
-| A Product Team's results are to be passed to the Technical Team | `tech.undecided.coverage-results-sharing-not-defined` | Nothing is passed | Stops and raises the open question (entry, open question 4) |
+| A Product Team's results are to be passed to the Technical Team and the team has not chosen to share them | `tech.declined.outside-ontology-coverage-measurement` | Nothing is passed (guarantee 6) | The results stay with the team; the team shares them on "ontology validation tooling" if it chooses |
 | The Ontology quality toolsmith finds an AI estimate wrong at the review | `tech.undecided.coverage-measurement-found-wrong-at-review` | The finding is recorded with the measurement; nothing else changes | Stops and raises the open question (entry, open question 6) |
 | The measurement is asked to change an ontology's entries, approve or hold a team's ontology or release, require anything of a team, or run in production | `tech.declined.outside-ontology-coverage-measurement` | Nothing of it is done (guarantees 2 and 4) | The Product Team's Catalog stewardship & change control changes its own ontology and decides its own release |
 | A measurement is asked for and none is recorded for the ontology meant | `tech.not-found.coverage-measurement-not-found` | Nothing changes | Checks which ontology or measurement is meant |
@@ -111,7 +112,7 @@ Edges to other capabilities of `tech:journey/migration-method-development` only.
 1. What coverage means and what the coverage definition holds (entry, open question 1): precondition 2 cannot be traced to a capability with a contract.
 2. What "without losing its ontology" is measured against (entry, open question 2): nothing is promised about preservation.
 3. The sources and limits of the AI comparison (entry, open question 3): the third input is open.
-4. Whether a Product Team's results are shared back (entry, open question 4).
+4. Settled 7 December 2026: results are shared back only by the team's choice (Knowledge Engineering 9; guarantee 6).
 5. The migration journey's hand-overs with no context-map row (entry, open question 5).
 6. What follows an estimate found wrong at the review (entry, open question 6).
 7. Guarantee 3 rests on the graph's candidate mode; guarantees 2, 4 and 5 on recorded decisions and draft policies; precondition 4 on a candidate journey.

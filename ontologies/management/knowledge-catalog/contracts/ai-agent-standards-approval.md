@@ -96,10 +96,10 @@ Promises the Technical Team, Technical standards approval and every Product Team
 
 ## Open questions
 
-1. Whether AI agent requirements are decided here or reviewed here and decided in Technical standards approval (entry, open question 1).
-2. How a proposal is reviewed and who is consulted (entry, open question 2).
-3. Whether the security and obligations check is a step of approval (entry, open question 3).
-4. Who decides, and whether the CTO must agree (entry, open question 4).
+1. Decided (Shared Operations 1): reviewed here, decided in Technical standards approval; the Technical Team's journeys and this capability's label still say "approval" (entry, open question 1).
+2. Decided (Shared Operations 2): no consultation of Standards' own.
+3. Decided (Shared Operations 2): the check is required, and made in this review.
+4. Decided (Shared Operations 1): Management Team consensus with the CTO's agreement.
 5. No context-map row carries the decision back to the Technical Team (entry, open question 5).
 6. Whether a returned proposal may be put forward again (entry, open question 6).
 7. Whether checking something against the approved requirements sits here (entry, open question 8).
