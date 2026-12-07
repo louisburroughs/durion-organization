@@ -115,3 +115,12 @@ An intention is not a decision. A decision is made only when it is recorded in a
 - **Intent (paraphrase of option C):** the CEO and the CTO decide a termination together, by consensus; if they cannot agree they seek advice, and neither breaks the tie. Employment & separation prepares and carries out the case. A C-level executive's termination goes to the board.
 - **Refines:** I-11 (people matters get no tie-breaker) and principle 10.
 - **Settles:** steward survey Human Resources 1 and its objection; adds the termination decision to the decisions held by the CEO and the CTO (Management open question 6).
+
+### I-13. An emergency that cannot wait is decided by domain
+
+- **Recorded:** 7 December 2026, from The Board's answer to steward survey Risk & Compliance 1, after escalation to the founder agents.
+- **Question:** In an emergency that cannot wait for the Management Team's consensus, who takes the binding decisions? (A: the CEO or the CTO by domain, for its duration, reviewed afterwards, the other acting if one is unavailable; B: the CEO for every emergency; C: only what an agreed continuity plan provides binds; D: the CEO and the CTO together.)
+- **The Board's words:** "A"
+- **Intent (paraphrase of option A):** the CEO or the CTO, by the emergency's domain, takes the binding decisions for the emergency's duration only; if one is unavailable the other acts; the decisions are reviewed afterwards.
+- **Refines:** principle 6 (bias towards action), I-4 and I-11 (a founder's tie-breaker in their own area).
+- **Settles:** steward survey Risk & Compliance 1 and its objection; the Management domain map row on emergencies ("cannot wait for consensus"). Not settled: who decides when an emergency touches both domains (The Board did not name one).
