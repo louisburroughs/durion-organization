@@ -59,6 +59,9 @@ No fact about a person is an input or an output.
 3. The agreement in force is never changed on a change Business Support has not decided ("An agreement is not changed on a change Business Support has not decided").
 4. A draft, or a change only one side has agreed, is never the agreement in force; the last agreed agreement stands ("A draft is not an agreement"; mode: AI drafts, people agree).
 5. The capability does not set or publish service levels or the catalog, and does not handle open requests: those sit in Business Support (entry, Where it sits; journey stages 4 and 5).
+6. A Technical Team service is under a service agreement in the same way: the Technical Team drafts its service levels and is a party, and guarantees 1 to 4 hold for it with the Technical Team in Business Support's place (Shared Operations 10; "A Technical Team service is under a service agreement like Business Support's"). Needs agreement from `tech-experimentation-innovation` and `bss-service-management`.
+7. A withdrawn agreement withdraws the offering: a service whose agreement is withdrawn is no longer offered (Shared Operations 10; "A withdrawn agreement withdraws the offering").
+8. A lasting shortfall found in a service performance review feeds a change to the agreement; the change still needs the providing team's decision (precondition 2) and both sides' agreement (precondition 4) (Shared Operations 11; "A lasting shortfall feeds a change to the agreement").
 
 ## Error behaviour
 
@@ -101,3 +104,4 @@ Only capabilities of `bss:journey/service-change-or-retirement`, and only what t
 2. What follows when the agreement owner does not agree to a decided change (entry, open question 2). For the steward: it changes this specification's outcome.
 3. Whether a changed agreement is checked against service standards (entry, open question 3). For the steward: it would add a stage (Service standards alignment) to the journey.
 4. Open requests (entry, open question 4), what an agreement contains (open question 6), first agreements and renewals (open question 7).
+5. The Technical Team's services (Shared Operations 10): which Technical Team subdomain is the party, and the cross-domain contract for the Technical Team's "Service agreements" row, are not written. The capability is still limited here to `bss:journey/service-change-or-retirement`; no Technical Team journey uses it yet.

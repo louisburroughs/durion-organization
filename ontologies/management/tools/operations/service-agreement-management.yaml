@@ -37,12 +37,22 @@ operations:
         personal_data: false
         required: open
         note: "Whether the agreement needs it is open (entry, open question 6)."
+      - fact: "A lasting shortfall"
+        from: "mgmt:capability/service-performance-review"
+        personal_data: false
+        required: conditional
+        note: "When a service performance review found a lasting shortfall; it feeds a change, which the providing team still decides (Shared Operations 11)."
+      - fact: "The Technical Team's service levels and agreement"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "For a Technical Team service, which is under an agreement as Business Support's are (Shared Operations 10). Which Technical Team subdomain is the party is open (contract open question 5)."
     outputs:
       - fact: "The drafted changed or withdrawn service agreement"
         to: "mgmt:role/shared-services-agreement-owner"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 6, 8]
     errors:
       - "mgmt.not-found.service-agreement-not-found"
       - "mgmt.not-ready.service-change-not-decided"
@@ -82,7 +92,7 @@ operations:
         to: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6, 7]
     errors:
       - "mgmt.not-found.service-agreement-not-found"
       - "mgmt.not-ready.service-agreement-not-agreed-by-both-sides"
@@ -114,7 +124,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: []
-    guarantees: [4]
+    guarantees: [4, 7]
     errors:
       - "mgmt.not-found.service-agreement-not-found"
     permission: "mgmt:permission/service-agreement-management/read-agreement-in-force"
@@ -141,4 +151,4 @@ events:
 open_questions:
   - "Written for bss:journey/service-change-or-retirement only; first agreements and renewals (mgmt:journey/service-agreement-lifecycle) have no operation yet."
   - "The decided service change is an input fact from Business Support, not a command Business Support calls here."
-  - "The Technical Team row (Service agreements for research, tools and methods) has no cross-domain contract, so no event to the Technical Team is defined."
+  - "The Technical Team's services are under agreements as Business Support's are (Shared Operations 10), but the Technical Team row (Service agreements for research, tools and methods) has no cross-domain contract, so no event to the Technical Team is defined and record-agreed-change names only Business Support's Service catalog owner as the other side."

@@ -14,6 +14,9 @@
 #          is the consensus to open the vacancy, after the team's own budget check, and only on a result of "fits".
 # Decided 5 December 2026: a hiring decision the team cannot reach by consensus goes to Business Support's consensus
 #          facilitation first, then to the Management Team; the outcome only returns the matter to the team.
+# Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management other 18):
+#          a member with a personal stake declares it and stands aside; a decision every decider shares in goes ahead
+#          with every stake declared. Specified in conflict-of-interest-handling.feature.
 Feature: Consensus decision-making
   Reaching the team's collective decisions by consensus, never by voting.
 

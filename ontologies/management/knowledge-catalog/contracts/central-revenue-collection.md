@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
 ---
 
 # Central revenue collection: capability contract
@@ -53,7 +54,7 @@ Promises Accounting & financial reporting and Capital planning that product reve
 2. All product revenue is collected centrally; a Product Team does not collect its own product's revenue ("All product revenue is collected centrally").
 3. The cash collected is supplied to Capital planning as cash receipts ("Collected cash is supplied to the cash plan").
 4. Attribution never changes a team's prices, plans or budget ("Attributing revenue does not reopen the team's prices").
-5. No receipt is attributed to a team by assumption: a receipt that cannot be attributed is held, and is in no team's revenue, until the open question is answered (entry, open question 1; no scenario).
+5. No receipt is attributed to a team by assumption: a receipt that cannot be attributed, or a late receipt for a product that has ended, waits in a suspense account and is in no team's revenue until it is attributed ("A receipt that cannot be attributed waits in a suspense account"; Finance & Investor Relations 7).
 6. Nothing here records revenue in the books or builds the cash forecast: those are the receiving capabilities' (entry, Where it sits; no scenario).
 
 ## Error behaviour
@@ -63,7 +64,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A collected payment arrives with no billing data to attribute it by | `mgmt.not-ready.billing-data-not-supplied` (*new*) | Nothing is attributed (guarantee 5) | Obtains the billing data from the product's embedded billing, then starts again |
-| A receipt carries no product or subscription identifier, or one that matches no team | `mgmt.undecided.receipt-not-attributable-to-a-team` (*new*) | The receipt is in no team's revenue (guarantee 5). Whether it is still supplied as cash receipts is open | Stops and raises the open question (entry, open question 1) |
+| A receipt carries no product or subscription identifier, or one that matches no team, or is a late receipt for a product that has ended | Code to be added (see the knock-on notes for this domain) | The receipt waits in the suspense account and is in no team's revenue (guarantee 5). Whether it is still supplied as cash receipts is open | Attributes it once its team is found; until then it stays in suspense |
 | It must be settled whether a refund, a service credit, a chargeback or sales tax collected is taken out of what is attributed | `mgmt.undecided.revenue-by-team-content-not-defined` (*new*) | Nothing is netted by assumption | Stops and raises the open question (entry, open question 2) |
 | Revenue by team is to reach the finance system and no rule says how | `mgmt.undecided.billing-to-finance-system-interface-not-defined` (*new*) | Nothing is posted by this capability (guarantee 6) | Stops and raises the open question (entry, open question 3) |
 | Cash receipts are asked for and no rule says whether collected or settled cash is meant, or how often they are supplied | `mgmt.undecided.cash-receipts-content-not-defined` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open questions 4 and 5) |
@@ -99,7 +100,7 @@ No edge is reported to the payables capabilities of stage 2, to payment run plan
 
 ## Open questions
 
-1. A receipt that cannot be attributed (entry, open question 1). Guarantee 5 holds until it is decided.
+1. Settled: a receipt that cannot be attributed waits in a suspense account (Finance & Investor Relations 7; guarantee 5). Not settled: how long it waits, what happens if it is never attributed, and whether it counts in the cash receipts.
 2. What revenue by team and cash receipts contain, and when and how often they are supplied (entry, open questions 2, 4 and 5).
 3. The interface between the billing service and the finance system (entry, open question 3): guarantee 1 says the revenue is passed on, not how.
 4. The output "The collected revenue of a product" is *Proposed* shape; whether a Product Team may read it has no row behind it (entry, open question 6).

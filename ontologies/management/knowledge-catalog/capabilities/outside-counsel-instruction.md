@@ -13,6 +13,8 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/lawsuit-and-claim-intake
   - bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Outside counsel instruction
@@ -82,12 +84,12 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether the engagement of counsel is always a corporate purchase placed in Procurement, and the order of the instruction and the order at stage 5; no context-map row carries a need from Disputes & claims to Procurement. Needs agreement from `mgmt-shared-operations`.
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 14):* Disputes & claims instructs outside counsel for disputes and for government inquiries, through Corporate purchasing in Procurement. Still open: the order of the instruction and the order at stage 5, and the context-map row carrying the need from Disputes & claims to Procurement (needs agreement from `mgmt-shared-operations`).
 2. Who signs the engagement with the firm, and against which delegated limit; the limits have no values. Needs agreement from `mgmt-strategy-governance`.
-3. Whether the insurer chooses or approves counsel, or pays it directly. For the steward: it could change who acts at stage 5 of `mgmt:journey/lawsuit-defence` and the outcome of the instruction scenario.
+3. *Decided in principle (steward survey Risk & Compliance 14):* where a claim is insured, counsel follows the policy's consent terms, checked through Insurance programme management. Still open: the terms (no policy recorded), and whether the insurer pays counsel directly.
 4. What choosing a firm tests (expertise, the places where it may act, a conflict of interest); nothing is recorded.
 5. Who approves counsel's bill for payment, and how the reviewed bill reaches Payables (no context-map row from Disputes & claims to Payables; counsel's invoice arrives on the Suppliers row). Needs agreement from `mgmt-finance-investor-relations`.
-6. Whether Business Support's third-party expert service's analysis may go to counsel in the briefing, or only the legal background and earlier advice (raised by `bss-legal`; the graph names background and earlier advice).
+6. Whether Business Support's third-party expert service's analysis may go to counsel in the briefing, or only the legal background and earlier advice (raised by `bss-legal`; the graph names background and earlier advice). Steward survey Risk & Compliance 15: once counsel is instructed the case rests on counsel's analysis, with Legal supplying history and earlier advice; whether an earlier analysis counts as history is not stated.
 7. What follows when counsel cannot act, does not deliver or is replaced.
 8. Who besides the coordinator may read an engagement and its instructions, which are confidential.
 9. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

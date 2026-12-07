@@ -5,7 +5,8 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          ontologies/product-team/domain-models/context-map.md (Business analytics to Marketing, insights),
 #          ontologies/product-team/domain-models/domain-map.md (What the team decides),
-#          ontologies/product-team/domain-models/journey-map.md (marketing campaign, stage 6)
+#          ontologies/product-team/domain-models/journey-map.md (marketing campaign, stage 6),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
 # Not covered, because undecided: what the agreed measures are; whether an insight may name a person;
 # insights to roles outside Go-to-Market. See Open questions in capabilities/marketing-effectiveness-analysis.md.
 Feature: Marketing effectiveness analysis
@@ -38,3 +39,13 @@ Feature: Marketing effectiveness analysis
     When the team's marketing approach is to be decided
     Then the insights are evidence for the decision
     And the decision remains with the team
+
+  Scenario: Insights record the method and version used
+    Given campaign data has been prepared for analysis
+    When marketing effectiveness insights are recorded
+    Then each insight states the analytics method and the version used
+
+  Scenario: Before measures are agreed, results are recorded as baselines
+    Given no measures are agreed for the team's marketing goals
+    When campaign results are recorded
+    Then they are recorded as baselines, starting values without judgement

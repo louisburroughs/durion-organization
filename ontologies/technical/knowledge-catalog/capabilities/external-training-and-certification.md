@@ -20,11 +20,15 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:catalog/invariant/only-management-ends-employment
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 ---
 
 # External training and certification
 
 Arranges courses and certifications from training providers where mentoring and experiments do not cover a skill.
+
+Decided 7 December 2026 (Technical steward survey, Talent Development 8 as amended in review): paid training is checked against the team's agreed budget in Team budget & profit-share allocation; within an agreed line no new decision is needed, and a change to the budget goes to the team's consensus. Course and certification records stay in the Technical Team's own record (Talent Development 5).
 
 The capability is a proposal in the graph (`basis: proposal`). The Technical context map names the outside party ("Training providers", with "courses, certifications" flowing two ways to Mentoring & skill growth); no domain map names a training capability.
 
@@ -58,13 +62,18 @@ A member or a Mentor finds a skill in the member's development plan that mentori
 
 ## Ends when
 
-The member has completed the training or certification and applies it in experiments (journey outcome; stage 6 uses [Experiment-based learning](experiment-based-learning.md); the journey hands to the mentoring cycle in this domain). This capability's own part ends at stage 5, "Completion and recording of the certification", when the completion is noted for the Mentor. Where it is recorded is not decided (journey gap, stage 5).
+The member has completed the training or certification and applies it in experiments (journey outcome; stage 6 uses [Experiment-based learning](experiment-based-learning.md); the journey hands to the mentoring cycle in this domain). This capability's own part ends at stage 5, "Completion and recording of the certification", when the completion is noted for the Mentor and recorded in the Technical Team's own record in Mentoring & skill growth (Talent Development 5).
 
 ## Exceptions
 
-Settled by the graph's candidate mode (no recorded decision settles them):
+Settled by the graph's candidate mode:
 
 - A proposed arrangement is not approved: it takes no effect, and neither budget nor the member's time is committed.
+
+Settled by a recorded decision (Technical steward survey, 7 December 2026):
+
+- A paid arrangement whose cost falls outside every line of the team's agreed budget does not stand until the team agrees a budget change by consensus; within an agreed line no new decision is needed (Talent Development 8 as amended). Needs agreement from `tech-team-management`, which owns Budget tracking.
+- A completion or certification is recorded in the Technical Team's own record and not reported to the Management Team (Talent Development 5).
 
 Settled by the catalog:
 
@@ -74,8 +83,6 @@ Settled by the catalog:
 Not settled; each is an open question:
 
 - Whether a training purchase needs the Management Team's Procurement, and under what limit (journey gap, stage 3).
-- Who may commit the team's budget to a course (Open questions, 1).
-- Where a completion or certification is recorded (journey gap, stage 5).
 - The member does not complete the course or does not obtain the certification.
 - The training provider cannot deliver.
 - The member leaves or transfers while an arrangement is open.
@@ -86,7 +93,7 @@ Not settled; each is an open question:
 - [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management Team, draft): point 1; a certification sets no role and no base pay.
 - [Buying for the corporation sits in Procurement](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (Management Team, draft): names Product Teams only as buying for themselves; its open question "What the Business Support and Technical Teams buy for themselves, and where, is not stated" is this capability's question too.
 - External parties connect through an anti-corruption layer (context-map design rule; no catalog entry).
-- No rule on training, certifications or training spend is stated in a domain map, a "Decisions from review" row or the operating model, so no policy or invariant was written. That each arrangement is approved rests on the candidate mode only.
+- The budget check and where records are kept are recorded decisions (Technical steward survey, Talent Development 5 and 8), resting on the Management decisions of 5 December 2026 that a team's budget is self-managed (a check, not an approval). No policy or invariant was written. That the Mentor approves each arrangement rests on the candidate mode only.
 
 ## Used by
 

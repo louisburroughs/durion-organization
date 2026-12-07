@@ -64,6 +64,10 @@ The result is the only output of the check. There is no budget confirmation: no 
 4. The operating budget changes only by the team's consensus; a proposed change alters nothing ("A change to the operating budget is the team's decision").
 5. It promises nothing about fit with the corporate personnel and budget procedures: they are not defined (entry, Exceptions; no scenario).
 6. The result binds. On a result of "does not fit" the vacancy cannot be opened until the hire fits the existing budget, and the team's consensus to open it can only be taken on a result of "fits". The check stays the team's own and nobody approves or confirms it. Opening the vacancy anyway by consensus, and changing the budget by consensus first so that the hire fits, do not open it ("A planned vacancy that does not fit the budget stops the vacancy"; "A vacancy that does not fit is not opened by the team agreeing to open it anyway"; "A vacancy that does not fit is not opened by changing the budget first"; decision of 5 December 2026, Management domain map, Decisions from review). It promises nothing about what the team does next (Open questions, 3).
+7. When no present member can cover a responsibility or the team is short of capacity, the team's own budget check comes before its consensus decision between a staffing need and outside help, in both cases; the check gives a result and approves nothing ("A budget check comes before a staffing need or outside help"; steward survey, Team Management 9).
+8. When spending diverges from the budget, the operating budget itself changes only by the team's consensus here; adjusting the work plan is Project management's, under the team's usual planning agreement, and changes no budget ("Spending that diverges changes the budget only by consensus"; steward survey, Team Management 10).
+9. The agreed operating budget is passed to the Management Team's books as a fact the team owns, and the books do not approve it; profit share stays outside the operating budget, in its own allocation (steward survey, Team Management 11; no scenario).
+10. The team's own orders, expense claims and card spend are confirmed by the team against this budget, as a Product Team's are; Payables, Management Team, pays (steward survey, Team Management 12; no scenario; no Business Support capability for the confirmation exists yet, Open questions, 11).
 
 ## Error behaviour
 
@@ -74,7 +78,8 @@ The result is the only output of the check. There is no budget confirmation: no 
 | The team has no operating budget to set the cost against | `bss.not-ready.own-operating-budget-missing` | No result is given | Set the budget first (`bss:journey/operating-budget-cycle`) |
 | The result of the check is "does not fit" and the vacancy is to be agreed, defined or opened | `bss.declined.own-hire-does-not-fit-budget` (replaces the earlier `undecided` code for a vacancy that does not fit: the case is decided) | The result "does not fit" stands; the vacancy is not opened and no consensus to open it stands (guarantee 6) | Do not open the vacancy. It can be opened only when the team's own check gives "fits" against the existing budget; what the team does to get there is not recorded (Open questions, 3) |
 | The caller asks whether the hire fits the corporate personnel and budget procedures | `bss.undecided.corporate-budget-procedures-not-defined` | Only the result against the team's own budget is given (guarantee 5) | Raises the open question |
-| The team does not reach consensus on a change to the budget | `bss.declined.own-consensus-not-reached` | The budget stays as it was (guarantee 4) | See the Consensus decision-making contract |
+| The team does not reach consensus on a change to the budget | `bss.declined.own-consensus-not-reached` | The budget stays as it was (guarantees 4 and 8) | See the Consensus decision-making contract |
+| A staffing need or outside help is to be decided on and the team's own budget check has not been made | Open: no code is defined yet (listed for the error vocabulary) | No decision between the two is taken (guarantee 7) | Make the budget check first |
 
 ## Rules enforced
 
@@ -111,9 +116,11 @@ Removed by the decisions of 5 December 2026: the row in which this capability `r
 2. Settled; no longer open: no budget confirmation is recorded anywhere, for the vacancy or for the hire (same decision). The number is kept so that references to the questions below still hold.
 3. Settled; no longer open: a planned vacancy that does not fit the budget stops the vacancy (guarantee 6; decision of 5 December 2026). Still open: what the team does after a result of "does not fit" (whether the need is dropped, kept or restated, and whether and when the check may be made again); what "the existing budget" covers; and how the binding result is held to (where it is recorded, for how long a result of "fits" stands, where it is noticed that a vacancy was opened without one). Nobody approves or confirms the check (Operating budget planning (common) contract, open questions 9 to 11).
 4. How a planned vacancy is costed, and where the figures come from. The cost is supplied at stage 2, before the vacancy is defined at stage 3; which published role it rests on at that point is not recorded.
-5. Whether the budget must be the agreed one for the current period; how the team's funding becomes its operating budget; the budget period.
+5. Whether the budget must be the agreed one for the current period; how the team's funding becomes its operating budget; the budget period. Partly settled: the budget is agreed by consensus and goes to the books as a fact the team owns (guarantee 9); no context-map row carries it to Bookkeeping.
 6. Whether a budget change in this journey needs its own consensus decision. Since guarantee 6 the hire must fit the existing budget; whether anything of this question remains is for the steward.
 7. Corporate personnel and budget procedures are not defined (guarantee 5).
 8. Guarantee 5 has no scenario in the specification.
 9. Guarantee 6 rests on a recorded decision only; whether it is to be written as a policy or an invariant in a catalog is not decided.
 10. Whether the Business Support Team takes budget advice from its own Financial Advisory domain for its own budget, as a Product Team may, is not recorded (entry, Rules).
+11. Where the team's confirmation of its own orders, claims and card spend sits as a capability (steward survey, Team Management 12): no Business Support capability names it; the graph needs one, or this capability takes it.
+12. Guarantees 9 and 10 have no scenario; guarantee 7 has no error code.

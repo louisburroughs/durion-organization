@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [pt:capability/marketing-effectiveness-analysis]
 sources:
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; What the team decides)
   - ontologies/product-team/domain-models/context-map.md
@@ -46,6 +47,10 @@ A campaign has run and its effectiveness is to be measured (`pt:journey/marketin
 Insights on which positioning, materials and campaigns work, measured against the agreed measures, are recorded and Marketing can read them; the Product marketer reviews them when Marketing acts on them (`pt:journey/marketing-campaign`, outcome: "its results are measured and fed back into marketing").
 
 ## Exceptions
+
+Settled by decision:
+
+- **Method, version and baselines.** Every insight records the analytics method and the version used; before measures are agreed, results are recorded as baselines, starting values without judgement; a retired method is a notice and work in progress may finish marked as such (steward survey, Go-to-Market 8).
 
 Resting on the sources:
 

@@ -7,10 +7,10 @@
 #          ontologies/management/domain-models/context-map.md (section 3, External legal counsel and Disputes &
 #          claims; Business Support Team and Disputes & claims),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 5 and 9),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate; mode reason)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate; mode reason),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14, 15)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# Not covered, because undecided: whether counsel is bought through Procurement and who signs the engagement; the
-# insurer's say in counsel; what choosing a firm tests; who approves counsel's bill for payment; counsel that does
+# Not covered, because undecided: who signs the engagement; the policy's consent terms; what choosing a firm tests; who approves counsel's bill for payment; counsel that does
 # not deliver. See Open questions in capabilities/outside-counsel-instruction.md.
 Feature: Outside counsel instruction
 
@@ -46,3 +46,16 @@ Feature: Outside counsel instruction
     When the bill is reviewed against the instruction, with AI help
     Then the Disputes and claims coordinator's review is recorded with the engagement
     And nothing is paid from Disputes & claims
+
+  Scenario: Counsel for a government inquiry is instructed from Disputes & claims through Procurement
+    Given Compliance is leading a government inquiry and needs outside counsel
+    When counsel is to be engaged
+    Then the counsel is instructed from Disputes & claims
+    And the engagement is bought through Corporate purchasing in Procurement
+    And Compliance instructs no counsel of its own
+
+  Scenario: Counsel for an insured claim follows the policy's consent terms
+    Given a claim is insured
+    When outside counsel is to be instructed
+    Then the policy's consent terms are first checked through Insurance programme management
+    And the choice and instruction of counsel follow them

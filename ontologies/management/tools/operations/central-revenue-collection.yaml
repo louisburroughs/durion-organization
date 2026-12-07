@@ -29,8 +29,9 @@ operations:
       product and the billing data names the product and the subscription.
     when_not_to_use: >-
       It does not charge a customer, stop a service or issue a refund. It never attributes a
-      receipt by assumption: with no matching identifier it stops. It changes nothing in a
-      team's prices, plans or budget.
+      receipt by assumption: with no matching identifier, or for a product that has ended,
+      the receipt waits in the suspense account (Finance & Investor Relations 7). It changes
+      nothing in a team's prices, plans or budget.
     inputs:
       - fact: "The collected payment"
         from: "external party: billing service provider"
@@ -49,7 +50,6 @@ operations:
     guarantees: [2, 4, 5]
     errors:
       - "mgmt.not-ready.billing-data-not-supplied"
-      - "mgmt.undecided.receipt-not-attributable-to-a-team"
       - "mgmt.undecided.revenue-by-team-content-not-defined"
       - "mgmt.provider-unavailable.collected-payments-not-reported"
     permission: "mgmt:permission/central-revenue-collection/record-collected-revenue"

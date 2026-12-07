@@ -5,7 +5,8 @@
 # sources: ontologies/management/domain-models/domain-map.md (Shared services management row),
 #          ontologies/management/domain-models/context-map.md (Business Support Team and Shared services management, "Service agreements", Two-way),
 #          ontologies/business-support/domain-models/journey-map.md (Changing or retiring a Business Support service, stages 2 to 5 and outcome),
-#          ontologies/management/knowledge-graph/graph.yaml (description, mode reason)
+#          ontologies/management/knowledge-graph/graph.yaml (description, mode reason),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10 and 11)
 # Limited to bss:journey/service-change-or-retirement. Not covered, because undecided: a withdrawal that moves a
 # responsibility a decision from review assigned; the agreement owner not agreeing to a decided change; a check
 # against service standards; open requests; first agreements and renewals.
@@ -38,3 +39,21 @@ Feature: Service agreement management
     And only one side has agreed it
     When the agreement in force is read
     Then the agreement in force is the one before the draft
+
+  Scenario: A Technical Team service is under a service agreement like Business Support's
+    Given the Technical Team offers a service to other teams
+    And the Technical Team has drafted its service levels
+    When the Shared services agreement owner and the Technical Team agree the service agreement
+    Then the service agreement is in force with the Technical Team as a party
+    And the service catalog lists the service
+
+  Scenario: A withdrawn agreement withdraws the offering
+    Given a service agreement has been withdrawn by agreement of both sides
+    When the service is asked for
+    Then the service is no longer offered
+
+  Scenario: A lasting shortfall feeds a change to the agreement
+    Given a service performance review found a shortfall that lasts
+    When the shortfall is passed to Shared services management
+    Then a change to the service agreement is put forward
+    And the agreement in force stays as it was until the providing team has decided the change and both sides have agreed it

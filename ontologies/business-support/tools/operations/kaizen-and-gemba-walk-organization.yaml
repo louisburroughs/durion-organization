@@ -1,9 +1,11 @@
 # Tool design for one capability. Draft; nothing here is implemented or deployed.
 # Written from bss:catalog/contract/kaizen-and-gemba-walk-organization, for
 # bss:journey/team-process-improvement, stage 4.
-# Kept visible: a walk is a service and never a gate. No operation approves, rejects or ranks a
-# team's process change, and none records what a team adopts. Mode AI-assisted: no command runs
-# with no person present.
+# Kept visible: a walk is a service and never a gate, and it is optional for every team. No
+# operation approves, rejects or ranks a team's process change, and none records what a team
+# adopts. Mode AI-assisted: no command runs with no person present, though the steward survey
+# (Coaching & Advice 9) lets AI send invitations and settle logistics for a walk a person set up;
+# the mode is to be reviewed.
 
 id: "bss:tools/operations/kaizen-and-gemba-walk-organization"
 status: draft
@@ -20,27 +22,59 @@ realization: buy
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
 
 operations:
+  - id: "bss:operation/kaizen-and-gemba-walk-organization/request-walk"
+    purpose: "Ask for a kaizen and gemba walk to be held."
+    kind: command
+    when_to_use: >-
+      Use it when a team wants a walk held, to show its improvements or to see other teams'
+      (steward survey, Coaching & Advice 9).
+    when_not_to_use: >-
+      A team that does not want a walk need not ask: a walk is optional and no process change
+      waits for one.
+    inputs:
+      - fact: "Request for a walk"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "An input fact, not something approved. Also from bss:subdomain/project-management, for which no context-map row exists (contract open question 1)."
+    outputs:
+      - fact: "Request for a walk"
+        to: "bss:role/improvement-walk-host"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 6]
+    errors: []
+    permission: "bss:permission/kaizen-and-gemba-walk-organization/request-walk"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
   - id: "bss:operation/kaizen-and-gemba-walk-organization/propose-walk-plan"
     purpose: "Draft the plan for a kaizen and gemba walk (when, how, which offered improvements are shown) for the host to use or change."
     kind: command
     when_to_use: >-
-      Use it when a walk is due or a team has offered a process improvement to show, and the
+      Use it when a team has offered a process improvement to show or asked for a walk, and the
       Improvement walk host wants help with scheduling and logistics.
     when_not_to_use: >-
       It does not host the walk and decides nothing about what any team adopts. Do not put in
-      anything said in a coaching engagement. Do not use it to choose a cadence or a form for a
-      remote workforce: both are open.
+      anything said in a coaching engagement. Do not use it to choose a form for a remote
+      workforce: that is open.
     inputs:
-      - fact: "That a walk is due"
-        from: "open"
+      - fact: "Request for a walk"
+        from: "mgmt:subdomain/project-management"
         personal_data: false
         required: conditional
-        note: "When the walk is not prompted by an offer. How often walks happen is open (contract open question 2)."
+        note: "When the walk is not prompted by an offer (steward survey, Coaching & Advice 9)."
       - fact: "An improvement offered to show"
         from: "mgmt:subdomain/project-management"
         personal_data: false
         required: conditional
-        note: "An input fact, not a request to approve. Also from bss:subdomain/project-management, for which no context-map row exists (contract open question 1). Whether it may show a member's work is open (contract open question 6)."
+        note: "An input fact, not a request to approve; offered through the team's cross-team improvement sharing, with its statement that the change is in use (steward survey, Coaching & Advice 10). Also from bss:subdomain/project-management, for which no context-map row exists (contract open question 1). Customer, personal and confidential material is withheld or redacted (steward survey, Coaching & Advice 11)."
       - fact: "A team's taking part"
         from: "mgmt:subdomain/project-management"
         personal_data: false

@@ -9,6 +9,7 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
 ---
 
 # Consensus decision-making
@@ -57,7 +58,7 @@ Recording the decision is a separate candidate capability (`pt:capability/team-d
 - **Matter within one member's delegated authority.** Not a collective decision: individuals act independently within agreed delegated authority (operating model, "Consensus, not voting").
 - **Matter reserved outside the team.** The team cannot decide it by consensus; see the reserved column of "What the team decides, and what is reserved" in the domain map.
 - **Opening a vacancy for a planned hire that does not fit the budget.** The team's consensus to open a vacancy can only be taken on a result of "fits" from its own budget check; a result of "does not fit" stops the vacancy, and the members' agreement to open it anyway does not make it a decision of the team (decision of 5 December 2026, Management domain map, Decisions from review). The check is the team's own and nobody approves or confirms it. What the team does next is not recorded ([Operating budget planning (common)](../../../management/knowledge-catalog/capabilities/common-operating-budget-planning.md), open questions 9 to 11).
-- **A member has a personal stake.** The graph holds a separate candidate capability for conflict of interest handling; the rule it applies comes from the Management Team (context map: "Code of conduct and conflict-of-interest rule", into the Product Team). How it changes a consensus decision is not recorded; see Open questions.
+- **A member has a personal stake.** The graph holds a separate candidate capability for conflict of interest handling; the rule it applies comes from the Management Team (context map: "Code of conduct and conflict-of-interest rule", into the Product Team). A member with a personal stake declares it and stands aside; a decision every decider shares in, such as a bonus allocation, goes ahead with every stake declared (steward survey, Management other 18, 7 December 2026).
 
 ## Rules it depends on
 
@@ -86,7 +87,7 @@ Recording the decision is a separate candidate capability (`pt:capability/team-d
 2. **Who must take part** for a decision to stand, and how is a member's absence (including a long absence) treated?
 3. **Escalation procedure and the criteria for persistent deadlock** are still to define (domain map, open question 2). No scenario states when a failed consensus becomes a deadlock. The decision of 5 December 2026 on where a failed hiring consensus goes sets the route only and leaves both open.
 4. **Time limits.** None is recorded for reaching a decision or for a hiring decision in particular.
-5. **Does a candidate for membership, or a member with a personal stake, take part in the decision?** Depends on the Management Team's conflict-of-interest rule, which is not yet in a catalog.
+5. **Does a candidate for membership take part in the decision?** Settled for a member with a personal stake, who stands aside (steward survey, Management other 18). Still open for a candidate, and for the member whose own TMLU or removal is decided.
 6. **Is every hiring-related decision collective?** Settled; no longer open, in part: the need is not a consensus decision of its own; the consensus decisions in hiring are the one to open the vacancy (stage 3) and the selection (stage 6) (decision of 5 December 2026, Management domain map, Decisions from review). Still open: no source says whether a team may delegate either to one member under "agreed delegated authority".
 7. **Role question, parked:** who holds the Consensus facilitator role, and whether it rotates, is a role question for the Management domain map's open questions.
 8. Settled; no longer open: the team may not agree to open a vacancy when the result of its budget check is "does not fit"; the consensus to open can only be taken on a result of "fits" (decision of 5 December 2026; Exceptions). What the team does after such a result is open in [Operating budget planning (common)](../../../management/knowledge-catalog/capabilities/common-operating-budget-planning.md), open questions 9 to 11.

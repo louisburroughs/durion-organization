@@ -17,18 +17,23 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
 ---
 
 # Advancement outcome intake: capability contract
 
-Promises Pay and reward decisions that an advancement or transfer outcome the Technical Team has reported reaches it as it was reported, and promises the Technical Team and the receiving team that intake decides nothing about the advancement, the transfer or the pay. It states no law: none that bears on this hand-over is in the RAG.
+Promises Pay and reward decisions that every agreed move between teams (a Technical Team advancement or transfer, a member exchange, a rebuild, a move to the Management Team) reaches it as it was agreed, with the role the employee holds after it; and promises the teams and the member that intake decides nothing about the move or the pay, takes no move the member has not agreed to, and takes back a move withdrawn before it takes effect. It states no law: none that bears on this hand-over is in the RAG.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| An advancement or transfer outcome | That an employee has advanced or transferred. Open: whether it says which published role the employee holds after it (entry, open question 2), and whether it is about one employee or an aggregate (entry, open question 3) | Advancement & transfer pathways (Technical Team), reported by the Talent pathway steward; held in Talent retention once received | yes, when it is about an employee | always |
-| For a transfer: the team the employee has moved to | Which team selected the member | Advancement & transfer pathways (Technical Team) | no | when the outcome is a transfer. Open: whether it is part of the outcome |
+| An agreed move between teams | That an employee has advanced or moved, by name; only role-changing outcomes cross from the Technical Team by name (steward survey Human Resources 9) | Advancement & transfer pathways (Technical Team), reported by the Talent pathway steward; for other moves, the teams' Membership & hiring (no context-map row yet); held in Talent retention once received | yes | always |
+| The published role the employee holds after the move | Published role | The same source as the move | no | always (steward survey Human Resources 10) |
+| The team the employee has moved to | Which team selected the member | The same source as the move | no | when the move changes team |
+| That the member agrees to the move | A fact about the member's consent | Open: the source is not named | yes | always (steward survey Human Resources 10) |
+| That a move is withdrawn before it takes effect | A fact about the move | The same source as the move | yes | when a move is withdrawn |
 
 ## Outputs
 
@@ -41,6 +46,7 @@ Promises Pay and reward decisions that an advancement or transfer outcome the Te
 
 1. The Technical Team has reported an advancement or transfer outcome (`tech:capability/advancement-and-transfer-reporting`; context-map row "Technical Team, Talent retention, Advancement and transfer outcomes"; "An advancement outcome is taken into pay and reward decisions").
 2. For a transfer outcome: a receiving team has selected the member (`tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`; "A transfer outcome is taken into pay and reward decisions"). Intake does not test this; it is true of any transfer outcome that is reported.
+3. The member has agreed to the move ("A move the member has not agreed to is not taken in"; steward survey Human Resources 10).
 
 ## Guarantees
 
@@ -48,6 +54,9 @@ Promises Pay and reward decisions that an advancement or transfer outcome the Te
 2. The outcome is passed on as it was reported; the advancement or transfer is not decided again ("Intake passes the outcome on and decides nothing").
 3. No pay and reward decision is made at intake; whatever pay follows is decided in Pay and reward decisions, within the published pay rates ("Intake passes the outcome on and decides nothing").
 4. An outcome about an employee, once received, passes only between Human Resources subdomains ("An outcome about an employee stays inside Human Resources once received").
+5. Every agreed move between teams is received here, whatever its kind: a Technical Team advancement or transfer, a member exchange, a rebuild of a team, or a move to the Management Team ("Every agreed move between teams is received at intake"; steward survey Human Resources 10).
+6. Intake records the published role the employee holds after the move; pay changes only if the role does ("Pay changes only if the role does"; steward survey Human Resources 10).
+7. A move withdrawn before it takes effect is not passed on, and what was passed on for it is withdrawn ("A move withdrawn before it takes effect is not passed on"; steward survey Human Resources 10).
 
 ## Error behaviour
 

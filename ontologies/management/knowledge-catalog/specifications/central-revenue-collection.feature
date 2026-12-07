@@ -8,11 +8,19 @@
 #          ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode)
 # rules: mgmt:catalog/policy/books-kept-per-team-and-consolidated
-# Not covered, because undecided: a receipt that cannot be attributed to a team; how refunds, service
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+# Not covered, because undecided: how long a receipt waits in suspense; how refunds, service
 # credits, chargebacks and sales tax enter what is attributed; how revenue passes from the billing
 # service to the finance system; what cash receipts contain and when they are supplied.
 # See Open questions in capabilities/central-revenue-collection.md.
 Feature: Central revenue collection
+
+  Scenario: A receipt that cannot be attributed waits in a suspense account
+    Given a receipt carries no product or subscription identifier that matches a team
+    Or it is a late receipt for a product that has ended
+    When it is collected
+    Then it waits in a suspense account
+    And it is in no team's revenue until it is attributed
 
   Scenario: Revenue collected for a product is attributed to the team that earned it
     Given a customer's payment of a subscription fee for a product has been collected through the standard billing service

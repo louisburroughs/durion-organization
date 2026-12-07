@@ -41,7 +41,7 @@ operations:
         from: "tech:role/ontology-methodologist"
         personal_data: false
         required: always
-        note: "No criteria are written (contract open question 1)."
+        note: "The Ontology methodologist writes them first (AI & Agent Engineering 10); none are written yet (contract open question 1)."
       - fact: "The need for a new or revised method"
         from: "open"
         personal_data: false
@@ -51,11 +51,11 @@ operations:
       - fact: "A drafted ambiguity-detection method version, awaiting approval"
         to: "tech:role/agent-methods-engineer"
         personal_data: false
-    preconditions: [1]
-    guarantees: [1, 2, 3, 4]
+    preconditions: [1, 4]
+    guarantees: [1, 2, 3, 4, 7]
     errors:
       - "tech.not-ready.knowledge-engineering-method-not-available"
-      - "tech.undecided.ambiguity-criteria-not-defined"
+      - "tech.not-ready.ambiguity-criteria-not-written"
       - "tech.declined.outside-ambiguity-detection"
     permission: "tech:permission/ambiguity-detection/propose-ambiguity-detection-method"
     callers:
@@ -70,7 +70,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted version raises ambiguities and conflicts as open questions, picks no winner and leaves meaning to human stewards."
     open: true
-    open_note: "Contract open questions 1 and 3: no criteria for ambiguity are written, and no context-map row carries a Product Team's need into Domain agent methods."
+    open_note: "Contract open questions 1 and 3: the Ontology methodologist's criteria are not yet written, and no context-map row carries a Product Team's need into Domain agent methods. Settled: the criteria come first (AI & Agent Engineering 10)."
 
   - id: "tech:operation/ambiguity-detection/approve-ambiguity-detection-method"
     purpose: "Approve a drafted version of the ambiguity-detection method so that it is available to Product Teams."
@@ -81,9 +81,14 @@ operations:
       and leaves every decision of meaning to human stewards.
     when_not_to_use: >-
       Never called by an AI agent. It resolves no ambiguity in any team's ontology and requires no team
-      to apply the method. Do not describe the version as tested while no test is defined.
+      to apply the method. Never approve a version that has not passed both a trial and a
+      missed-ambiguity test in Domain agent methods (AI & Agent Engineering 10).
     inputs:
       - fact: "A drafted ambiguity-detection method version, awaiting approval"
+        from: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+        required: always
+      - fact: "The trial and missed-ambiguity test results"
         from: "tech:subdomain/domain-agent-methods"
         personal_data: false
         required: always
@@ -96,9 +101,10 @@ operations:
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false
     preconditions: [2]
-    guarantees: [5, 6]
+    guarantees: [5, 6, 7]
     errors:
       - "tech.not-found.ambiguity-detection-method-not-found"
+      - "tech.not-ready.method-version-not-trialled-and-tested"
       - "tech.undecided.ambiguity-detection-check-not-defined"
     permission: "tech:permission/ambiguity-detection/approve-ambiguity-detection-method"
     callers:
@@ -112,7 +118,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted version may be made available to Product Teams."
     open: true
-    open_note: "Contract open questions 2, 4 and 6: no test for missed ambiguities is defined, whether the Agent methods engineer approves alone is not recorded, and the route of publication through Packaging & dissemination has no row."
+    open_note: "Contract open questions 2, 4 and 6: how the missed-ambiguity test is run is not defined, whether the Agent methods engineer approves alone is not recorded, and the route of publication through Packaging & dissemination has no row. Settled: approval waits on a trial and a missed-ambiguity test (AI & Agent Engineering 10)."
 
   - id: "tech:operation/ambiguity-detection/decline-ambiguity-detection-method"
     purpose: "Decline a drafted version that lets an agent resolve an ambiguity, pick a winner or fill a gap, so that it does not stand."
@@ -200,7 +206,7 @@ events:
     operation: "tech:operation/ambiguity-detection/approve-ambiguity-detection-method"
 
 open_questions:
-  - "No operation tests a version for missed ambiguities (contract open question 2)."
+  - "No operation runs the trial or the missed-ambiguity test: the approval reads their results (AI & Agent Engineering 10); how the test is run is open (contract open question 2)."
   - "No operation re-checks open questions raised under an earlier version when the method is revised (contract open question 5)."
   - "Publication may run through Packaging & dissemination (tech:journey/domain-agent-method-release, stage 6) rather than this row; no row carries it there."
   - "No review of the personal-data flags by Data Management & Security has been done."

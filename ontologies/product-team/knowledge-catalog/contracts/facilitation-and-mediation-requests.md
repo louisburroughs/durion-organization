@@ -21,7 +21,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
-  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11, Management 14)
 ---
 
 # Facilitation, coaching and advice requests: capability contract
@@ -59,7 +59,7 @@ The team's agreement to ask is not a condition: any member may ask alone (stewar
 
 1. Business Support is asked for the service the team wants, in the team's own words (first two scenarios; `bss:catalog/contract/service-request-intake`, guarantee 3, for a request that passes through intake).
 2. The asking settles nothing: a matter without consensus stays undecided until the team itself reaches consensus, and a disagreement stays the members' to settle (first two scenarios; `pt:catalog/invariant/consensus-not-voting`).
-3. Business Support is never asked through this capability to decide the matter or to act as a neutral go-between within the team (scenario "Business Support is not asked to settle the matter or to act as a go-between").
+3. Business Support is never asked through this capability to decide the matter or to act as a neutral go-between, within the team or between teams (scenario "Business Support is not asked to settle the matter or to act as a go-between"; steward survey, Management 14).
 4. For a hiring decision the team cannot reach by consensus, consensus facilitation is asked for before the matter is escalated to the Management Team (scenario "A hiring decision without consensus is taken to consensus facilitation before it is escalated"; `pt:catalog/contract/consensus-decision-making`, guarantee 8). It promises nothing about how facilitation or escalation works.
 5. Asking is never a condition of the team's deciding: a team that does not ask goes on deciding, and no approval from Business Support is needed (scenario "The team decides without asking for help"). Guarantee 4 sets an order before escalation of a hiring decision; it is not a condition of the team's deciding.
 6. No AI agent decides to ask, or asks, for the team (graph mode human-only, a candidate). No scenario.

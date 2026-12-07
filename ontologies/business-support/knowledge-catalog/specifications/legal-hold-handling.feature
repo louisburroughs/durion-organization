@@ -56,3 +56,21 @@ Feature: Legal hold handling
     Then the hold is lifted
     And the holders are told that disposal is no longer suspended
     And the records return to the retention schedule
+
+  Scenario: Only the requester that placed a hold may ask to lift it
+    Given Compliance placed a legal hold
+    When Disputes & claims asks for the hold to be lifted
+    Then the request to lift is refused
+    And the hold stays in place
+
+  Scenario: An urgent hold is placed without waiting for the outside service's view
+    Given Legal has requested an urgent legal hold without the outside legal service's view
+    When the Records manager approves what the hold covers
+    Then the hold is placed and every holder is told to suspend disposal
+    And the request is confirmed by Legal afterwards
+
+  Scenario: Every holder is told, and each disposal checks for holds when it takes effect
+    Given a legal hold covers records held by several holders
+    When the hold is placed
+    Then every holder of records it covers is told to suspend disposal
+    And when any holder's disposal is about to take effect, it checks again whether a hold covers the records

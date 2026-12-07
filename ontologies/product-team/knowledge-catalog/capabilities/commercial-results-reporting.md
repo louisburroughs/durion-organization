@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [pt:capability/commercial-results-reporting]
 sources:
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market, Business analytics)
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -59,6 +60,10 @@ From the triggers and stages of the journeys that use it (candidates):
 The team has a current report of commercial results against its goals (outcome of `pt:journey/commercial-results-reporting`), recorded in Business analytics, which the team's roles can read. Where no goals are agreed yet, the report gives the results as baselines and says that no goals are agreed.
 
 ## Exceptions
+
+Settled by decision:
+
+- **Method and version.** Every report records the method and the version used; where no goals are agreed, results are baselines, starting values without judgement; a retired method is a notice and work in progress may finish marked as such (steward survey, Go-to-Market 8).
 
 Resting on the sources:
 

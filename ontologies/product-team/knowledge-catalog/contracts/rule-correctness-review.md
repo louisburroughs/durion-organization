@@ -100,7 +100,8 @@ Edges to capabilities of `pt:journey/catalog-error-correction` only. Proposed; n
 | --- | --- | --- | --- |
 | `pt:capability/support-issue-pattern-capture` | precedes | `pt:capability/rule-correctness-review` | Stage 1 before stage 2; order only. No context-map row carries the suspected error (open question 4) |
 | `pt:capability/incident-intake-and-reporting` | precedes | `pt:capability/rule-correctness-review` | Stage 1 before stage 2; order only, as above |
-| `pt:capability/rule-correctness-review` | parallel_with | `tech:capability/ontology-rule-correction-method` | Both at stage 2, "Confirmation against evidence"; which method applies is open (open question 1) |
+| `pt:capability/rule-correctness-review` | parallel_with | `tech:capability/ontology-rule-correction-method` | Both at stage 2, "Confirmation against evidence"; the correction method is optional coaching (Product Ontology 12) |
+| `pt:capability/rule-correctness-review` | relates_to | `tech:capability/rule-correctness-review-method` | The method that governs the review (Product Ontology 12). Proposed; graph not yet changed |
 | `pt:capability/rule-correctness-review` | precedes | `pt:capability/catalog-version-history` | Stage 2 before stage 3: when the error was in force is established once it is confirmed |
 | `pt:capability/rule-correctness-review` | triggers | `pt:capability/catalog-error-correction` | A rule found wrong is passed to error correction (`pt:journey/rule-correctness-review`, outcome; guarantee 5). Not `requires`: in `pt:journey/ai-agent-misbehaviour` the finding comes from finding the cause, not from this review |
 
@@ -109,15 +110,15 @@ Edges to capabilities of `pt:journey/catalog-error-correction` only. Proposed; n
 - Capability entry: [`../capabilities/rule-correctness-review.md`](../capabilities/rule-correctness-review.md)
 - Specification: [`../specifications/rule-correctness-review.feature`](../specifications/rule-correctness-review.feature)
 - Rules: [`evidence-becomes-knowledge-only-through-the-catalog`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md), [`domain-agents-propose-stewards-decide`](../policies/domain-agents-propose-stewards-decide.md)
-- Decisions: Product Team domain map, Decisions from review, "Where does the method for checking that an ontology rule is right, not only consistent, come from?"
+- Decisions: Product Team domain map, Decisions from review, "Where does the method for checking that an ontology rule is right, not only consistent, come from?"; steward survey, Product Ontology 12 and 13 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: [`ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling`](../../../technical/knowledge-catalog/contracts/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling.md) (consistency checks). The row "The method for checking that a rule is right" has no cross-domain contract yet; the Technical Team owns what it exposes. No event is emitted here.
 
 ## Open questions
 
-1. Which Technical Team method applies at stage 2 of `pt:journey/catalog-error-correction`: the rule correctness review method (Ontology quality & validation tooling, as the domain-map decision says) or the ontology rule correction method (Ontology engineering methods, as the journey has it), or both.
-2. What selects a rule for a due review (gap on stage 1 of `pt:journey/rule-correctness-review`).
+1. *Decided* (Product Ontology 12): the rule correctness review method governs; the rule correction method is optional coaching.
+2. *Decided* (Product Ontology 12): the method's criteria select rules for a due review.
 3. Where a review outcome is recorded, especially a confirmation, which changes no meaning; Catalog version history records only approved meaning.
 4. No context-map row carries a suspected error from Customer support, or a defect from Product engineering, into Catalog stewardship & change control, or the outcome back to Product engineering.
 5. Whether the evidence (a customer's question, an incident's details, a practitioner's account) may hold personal data, and where it is kept. No privacy requirement is published for it and no law is stated (US federal and state law, states not listed; Canada federal and provincial; no source in the RAG).
-6. How a rule passed to remodeling enters *Remodeling the domain for a change of scope*, which starts from a scope change in Product roadmap & improvement.
+6. *Decided* (Product Ontology 13): as a scope change through Product roadmap & improvement (guarantee 8); no context-map row carries it there yet.
 7. Whether the Catalog steward judges alone, or the Domain modeler or the team shares the judgement.

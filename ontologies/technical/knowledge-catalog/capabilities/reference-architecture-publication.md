@@ -16,6 +16,8 @@ sources:
   - tech:catalog/capability/architecture-demonstration
   - tech:catalog/capability/pattern-catalog-curation
   - pt:catalog/contract/architecture-and-framework-selection
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
 ---
 
 # Reference architecture publication
@@ -45,6 +47,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 ## Starts when
 
 - A pattern proven in use has been captured, demonstrated and given its observability pattern, and the reference architecture is to be published (`tech:journey/reference-architecture-lifecycle`, trigger "A pattern is proven in a product, an experiment or a technology transfer", stages 1 to 4).
+- A published reference architecture is retired: this capability withdraws it (`tech:journey/reference-architecture-lifecycle`, stage 6; steward survey, Architecture & Standards 12).
 - Also, in the graphs, not taken through phase 5 here: `tech:journey/technical-risk-reporting` (stage 4) and `pt:journey/architecture-decision` (stage 2), where a team framing an architecture choice looks at the published reference architectures.
 
 ## Ends when
@@ -56,7 +59,8 @@ The Reference architect has vouched that the drafted reference architecture is p
 Settled by a recorded decision, a domain or context map, a contract or a catalog rule:
 
 - **A person vouches.** A reference architecture drafted with AI is published only once the Reference architect vouches that it is proven (graph mode reason; candidate).
-- **Published with how to observe it.** The subdomain's responsibility includes "how to observe them" (Technical domain map); "Architectures include how to observe them" (Technical context map, row "observability patterns"); the journey's outcome is "A published, demonstrated reference architecture with its observability pattern" (candidate). So an architecture is not published without its approved observability pattern, nor without its confirmed demonstration. Both rest on a candidate journey (Open questions 2).
+- **Published with how to observe it.** The subdomain's responsibility includes "how to observe them" (Technical domain map); "Architectures include how to observe them" (Technical context map, row "observability patterns"); the journey's outcome is "A published, demonstrated reference architecture with its observability pattern" (candidate). So an architecture is not published without its approved observability pattern, nor without its confirmed demonstration. Decided (steward survey, Architecture & Standards 11): a reference architecture is published only with an approved observability pattern and a confirmed demonstration; the Observability tooling engineer role is consulted on the pattern and the Reference architect role approves it (in Observability pattern design; needs agreement from `tech-delivery-practices-tooling`, recorded in the decision).
+- **Retirement.** A retired reference architecture is withdrawn here; the teams the register shows as having adopted it are told; its observability pattern is revised or withdrawn; and Reliability & observability practices is told (steward survey, Architecture & Standards 12). A withdrawn architecture binds no team any more than a published one did.
 - **Advice, not a requirement.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; Decisions from review, "Who approves technical standards?"). On the Product Team side a reference architecture "is treated as advice; only an approved standard binds, and departing from advice needs no exception" (`pt:catalog/contract/architecture-and-framework-selection`, precondition 2). Becoming a standard goes only through Technical standards and Standards.
 - **Practices, not execution.** "Architecture & platform services: Practices and tooling only. Product Teams carry out the work for their own products" (Technical domain map, scope decisions); the Technical Team runs nothing in production ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1).
 - **Publishing is not recording.** Recommendations and adoptions are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md), point 1). Whether a reference architecture is a recommendation the register holds is undecided (`tech.undecided.what-counts-as-a-recommendation`).
@@ -64,7 +68,7 @@ Settled by a recorded decision, a domain or context map, a contract or a catalog
 Not settled; each is an open question:
 
 - What counts as proven, and whether a demonstration in a tools-development sandbox is enough (Open questions 1).
-- Retirement of a superseded architecture (Open questions 3).
+- When an architecture counts as retired, and whether its observability pattern is revised or withdrawn in a given case (Open questions 3).
 - What a published reference architecture contains (Open questions 4).
 
 ## Rules it depends on
@@ -79,7 +83,7 @@ Not settled; each is an open question:
 
 | Journey | Stage |
 | --- | --- |
-| `tech:journey/reference-architecture-lifecycle`, Reference architecture from proven pattern to retirement | 4, Publication of the reference architecture |
+| `tech:journey/reference-architecture-lifecycle`, Reference architecture from proven pattern to retirement | 4, Publication of the reference architecture; 6, Retirement of a superseded architecture (steward survey, Architecture & Standards 12; not yet in the graph) |
 | `tech:journey/technical-risk-reporting` | 4 (not taken through phase 5 here) |
 | `pt:journey/architecture-decision` | 2 (not taken through phase 5 here) |
 
@@ -98,8 +102,8 @@ None. A reference architecture describes how software is built and observed; it 
 ## Open questions
 
 1. **Proven.** The mode reason has the Reference architect vouch "that it is proven"; the journey's trigger counts a pattern proven "in a product, an experiment or a technology transfer". What counts as proven, and whether an architecture demonstrated only in a tools-development sandbox is enough, is not recorded (the same question as `tech.undecided.proven-in-use-not-defined` for the pattern catalog).
-2. **For the steward: what must exist before publication.** This entry reads the journey outcome, the context-map row's "why" and the domain map as requiring an approved observability pattern and a confirmed demonstration before publication. The journey is a candidate and no decision states it. If either is not required, the specification's third scenario changes.
-3. **For the steward: retirement.** Stage 6 of the journey, "Retirement of a superseded architecture", has the gap "No capability covers withdrawing a reference architecture and telling the teams that adopted it." Whether withdrawal belongs to this capability or to a new one would change that stage. Telling adopting teams depends on the register knowing who adopted a reference architecture (next question).
+2. **What must exist before publication.** Decided (steward survey, Architecture & Standards 11): an approved observability pattern and a confirmed demonstration.
+3. **Retirement.** Decided (steward survey, Architecture & Standards 12): this capability withdraws a retired architecture, tells adopters from the register, revises or withdraws its observability pattern, and Reliability & observability practices is told. Not recorded: what makes an architecture retired (superseded only, or also unproven), who decides between revising and withdrawing the pattern, and which row carries the notice to Reliability & observability practices (the existing row runs the other way's subject, "observability patterns").
 4. **Content.** What a published reference architecture contains (its layers, the shared components and design system elements named in it) is not defined; the contributing roles only indicate parts of it.
 5. **The register.** Whether a published reference architecture is a recommendation the one register holds, and so whether adoptions of it are recorded, is undecided (`tech.undecided.what-counts-as-a-recommendation`; Recommendation and adoption register, open question 1).
 6. **The pattern catalog.** Whether a reference architecture must draw on patterns in the pattern catalog (Pattern catalog curation) is not recorded; the journey only orders stage 1 before stage 4.

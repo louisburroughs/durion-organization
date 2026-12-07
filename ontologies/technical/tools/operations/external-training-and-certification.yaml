@@ -73,7 +73,7 @@ operations:
       moment: before_effect
       what_is_approved: "The proposed course or certification and training provider, before the arrangement commits budget or the member's time."
     open: true
-    open_note: "Contract open questions 1 and 2: who commits the team's budget, and the purchase route and limit."
+    open_note: "A paid arrangement is checked against the team's agreed budget at approval (Talent Development 8); the purchase route and limit are open (contract open question 2)."
 
   - id: "tech:operation/external-training-and-certification/approve-training-arrangement"
     purpose: "Approve a proposed training arrangement so that it stands as the member's arrangement."
@@ -175,7 +175,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the completion as noted matches the evidence, before it is given for application in experiments."
     open: true
-    open_note: "Contract open questions 4 and 5: where a completion or certification is recorded, and what follows a course not completed or a provider that cannot deliver."
+    open_note: "The completion is kept in the Technical Team's own record (Talent Development 5). What follows a course not completed or a provider that cannot deliver is open (contract open question 5)."
 
   - id: "tech:operation/external-training-and-certification/read-training-arrangement"
     purpose: "Read a member's training arrangement and whether it is completed."
@@ -213,8 +213,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is defined: no cross-domain contract carries the arrangement to Team budget & profit-share allocation, Payables or Business Support, and the training-provider row is an external party's."
-  - "Whether the Mentor's approval commits the team's budget, and the purchase route and limit, are undecided (contract open questions 1 and 2)."
-  - "Where a completion or certification is recorded is undecided (contract open question 4)."
+  - "No event is defined: no context-map row or cross-domain contract yet carries the arrangement to Team budget & profit-share allocation, Payables or Business Support, and the training-provider row is an external party's."
+  - "Decided that paid training is checked against the team's agreed budget, a budget change going to the team's consensus (Talent Development 8); the purchase route and limit are undecided (contract open question 2)."
+  - "Decided that completions and certifications stay in the Technical Team's own record (Talent Development 5)."
   - "What passes to a training provider about the member is not recorded; no review of the personal-data flags by Data Management & Security has been done."
   - "No role exists in a graph for the member being trained, so the member's part is an input fact with no caller."

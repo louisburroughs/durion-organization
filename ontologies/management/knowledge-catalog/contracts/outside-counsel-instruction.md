@@ -87,7 +87,7 @@ Codes are *new* unless marked; new ones are proposed in this run's notes, or in 
 ## Rules enforced
 
 - `mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims`: guarantee 3 (points 1 and 2), guarantee 6 (point 6).
-- `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: not enforced; whether it reaches outside counsel is its own open question (`mgmt.undecided.counsel-bought-through-procurement`). Point 3 (paid through Payables) bears on guarantee 5.
+- `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: guarantee 7 (outside counsel is bought through Corporate purchasing; steward survey Risk & Compliance 14). Point 3 (paid through Payables) bears on guarantee 5.
 - Guarantee 2 rests on the graph's mode and mode reason (candidate), not on a catalog rule.
 - No external constraint is enforced: no law on engaging lawyers, conflicts of interest or protection of communications is in the RAG.
 
@@ -99,7 +99,7 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 | --- | --- | --- | --- |
 | Outside counsel instruction | requires | Lawsuit and claim intake (`mgmt:capability/lawsuit-and-claim-intake`) | Precondition 1 holds only because intake recorded the claim |
 | Insurance programme management (`mgmt:capability/insurance-programme-management`) | precedes | Outside counsel instruction | Order only: stage 4 before stage 5. Reported in that contract |
-| Outside counsel instruction | parallel_with | Corporate purchasing (`mgmt:capability/corporate-purchasing`) | Both are used at stage 5, and the graph names the engagement as handled as a corporate purchase; whether it is, and in which order, is open (entry, open question 1) |
+| Outside counsel instruction | parallel_with | Corporate purchasing (`mgmt:capability/corporate-purchasing`) | Both are used at stage 5; the engagement is bought through Corporate purchasing (steward survey Risk & Compliance 14). Whether the edge becomes `triggers` is proposed in the steward-survey knock-on notes |
 | Defence direction (`mgmt:capability/defence-direction`) | requires | Outside counsel instruction | Defence direction's precondition 2 holds only because counsel was instructed (guarantee 1). Reported in that contract |
 | Outside counsel instruction | precedes | Dispute case support (`bss:capability/dispute-case-support`) | Order only: stage 5 before its stage 6 use. Reported by `bss-legal` |
 | Outside counsel instruction | precedes | Supplier invoice processing (`mgmt:capability/supplier-invoice-processing`) | Order only: stage 5 before stage 9, "Payment of counsel"; how the reviewed bill reaches Payables is open |
@@ -114,11 +114,12 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 
 ## Open questions
 
-1. Whether counsel is bought through Procurement, and how the need reaches it (entry, open question 1).
+1. *Decided (steward survey Risk & Compliance 14):* counsel is bought through Corporate purchasing. Still open: the message that carries the need from Disputes & claims to Procurement (no context-map row; entry, open question 1).
 2. Who signs the engagement, and against which limit (entry, open question 2).
-3. The insurer's say in counsel (entry, open question 3).
+3. *Decided in principle (steward survey Risk & Compliance 14):* an insured claim's counsel follows the policy's consent terms, checked through Insurance programme management; the terms are not recorded (entry, open question 3).
 4. What choosing a firm tests (entry, open question 4). No error stops a choice for want of criteria.
 5. Who approves counsel's bill for payment, and the route to Payables (entry, open question 5).
-6. Whether the third-party service's analysis may go to counsel (entry, open question 6).
+6. Whether the third-party service's analysis may go to counsel (entry, open question 6). Once counsel is instructed the case rests on counsel's analysis and Legal supplies history and earlier advice (steward survey Risk & Compliance 15; guarantee 9); whether an earlier third-party analysis is part of that history is not stated.
+9. No operation takes Compliance's request for counsel in an inquiry; one is listed in the steward-survey knock-on notes.
 7. Counsel that cannot act or is replaced (entry, open question 7).
 8. Guarantee 6 has no scenario; guarantee 2 rests on a candidate mode.

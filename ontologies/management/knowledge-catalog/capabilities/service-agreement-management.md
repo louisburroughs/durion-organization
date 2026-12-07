@@ -13,6 +13,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and mode; none agreed)
   - bss:catalog/capability/service-level-definition
   - bss:catalog/contract/service-level-definition
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)
 ---
 
 # Service agreement management
@@ -58,6 +60,12 @@ Settled by the sources:
 - A change is put forward that Business Support has not decided: the agreement is not changed on it (journey order, stage 2 before stage 3).
 - Only one side has agreed: the agreement in force stays as it was (graph description, "Agreeing"; mode reason; the context-map link is two-way).
 
+Settled by a recorded decision:
+
+- The service is the Technical Team's. It is under a service agreement in the same way as Business Support's: the Technical Team drafts the service levels and is a party, the service catalog lists its services, and simple measures are reviewed (decisions-steward-survey.md, Shared Operations 10; needs agreement from `tech-experimentation-innovation` and `bss-service-management`).
+- The agreement is withdrawn: the offering is withdrawn with it (Shared Operations 10).
+- A service performance review finds a lasting shortfall: it feeds a change to the agreement, which still needs the providing team's decision and both sides' agreement (Shared Operations 11).
+
 Not settled; each is an open question:
 
 - The withdrawal or change would move a responsibility a decision from review assigned to Business Support (journey gap, stage 2: "that needs the user's decision, not Business Support's alone").
@@ -95,4 +103,4 @@ No catalog rule yet. Recorded in the maps, not yet as catalog entries:
 5. **Product Teams' voice.** How Product Teams, as customers, are heard on the terms and service levels (gap in `mgmt:journey/service-agreement-lifecycle`, stage 4).
 6. **What an agreement contains** and whether it states service levels itself or refers to the published ones. Business Support keeps service levels "in step with the service agreements"; the lifecycle journey "agrees" service levels at stage 4. Not settled.
 7. **First agreements and renewals.** No service agreement is recorded for any service; when one falls due for renewal, and what a first agreement needs, are not specified.
-8. **The Technical Team.** The Technical Team row ("Service agreements for research, tools and methods") has no cross-domain contract; this entry covers Business Support's services only.
+8. **The Technical Team.** Decided that its services are under agreements as Business Support's are (Shared Operations 10). Still open: the Technical Team row ("Service agreements for research, tools and methods") has no cross-domain contract, and which Technical Team subdomain is the party is not recorded.
