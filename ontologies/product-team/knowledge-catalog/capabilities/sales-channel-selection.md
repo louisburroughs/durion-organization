@@ -7,6 +7,7 @@ graph_nodes: [pt:capability/sales-channel-selection]
 sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; What the team decides; Decisions from review, sales partners)
   - ontologies/product-team/domain-models/context-map.md
@@ -55,6 +56,7 @@ The team has reached consensus on a channel proposal and it stands as the team's
 Settled by recorded text:
 
 - **No consensus.** The proposal stays a proposal and there are no newly agreed channels; no vote or tie-breaker settles them ([Consensus, never voting](../invariants/consensus-not-voting.md)).
+- **Consensus is a precondition.** Sales channels bind the team, so the team's consensus is a precondition of the channels standing (a `requires` edge to Consensus decision-making), not only the stage that follows (steward survey, Management 6).
 - **Sales partners.** Resellers, referral partners and marketplaces are out of scope for now (domain map, Decisions from review, "Who owns sales partners ...?"); channel selection is limited to direct and self-service channels until that changes (journey gap, stage 2).
 - **Findings taken as the choice.** Channel findings are evidence and choose no channel ([Channel performance analysis contract](../contracts/channel-performance-analysis.md), guarantee 4).
 - **A new product.** With no channel history, the proposal rests on the market evidence and baselines recorded at stage 1 (steward survey, Go-to-Market 8).

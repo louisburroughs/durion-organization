@@ -995,7 +995,7 @@ nodes:
   - id: bss:capability/market-and-competitor-research-methods
     type: Capability
     label: "Market and competitor research methods"
-    description: "Provides methods teams use to size a market and to analyse competitors and substitute products for their own product."
+    description: "Provides methods teams use to size a market and to analyse competitors and substitute products for their own product, and that the Management Team uses for its corporate market intelligence."
     props:
       status: candidate
       basis: proposal
@@ -3773,14 +3773,13 @@ nodes:
           roles: ["bss:role/marketing-methods-steward", "bss:role/regulatory-advisor", "bss:role/privacy-officer"]
         - name: "Alignment with corporate brand usage rules"
           roles: ["mgmt:role/brand-communications-steward", "bss:role/marketing-methods-steward"]
-          gap: "Product brands stay with Product Teams; how far templates carry the corporate brand rules is not decided (needs agreement from mgmt-strategy-governance)."
         - name: "Publication of the method in the shared library"
           roles: ["bss:role/marketing-methods-steward", "bss:role/service-catalog-owner"]
         - name: "Use of the method by teams for their own marketing"
           roles: ["pt:role/product-marketer", "mgmt:role/brand-communications-steward"]
         - name: "Revision or retirement of the method"
           roles: ["bss:role/marketing-methods-steward"]
-          gap: "No capability covers versioning, deprecation notice or retirement of a method; how teams still using a retired template are told is open."
+          gap: "A retired method stays readable, marked retired, for a notice period; how long the notice period is and how teams still using a retired template are told are open."
   - id: bss:journey/analytics-method-lifecycle
     type: Journey
     label: "Analytics method from identified need to retirement"
@@ -3806,7 +3805,7 @@ nodes:
           roles: ["pt:role/business-analyst", "pt:role/customer-insight-steward"]
         - name: "Revision or retirement of the method"
           roles: ["bss:role/analytics-methods-steward"]
-          gap: "No capability covers versioning or retirement of a method."
+          gap: "A retired method stays readable, marked retired, for a notice period; how long the notice period is, is open."
   - id: bss:journey/reporting-standard-lifecycle
     type: Journey
     label: "Reporting standard and metric definition from proposal to adoption"
@@ -3825,10 +3824,9 @@ nodes:
           roles: ["bss:role/analytics-methods-steward"]
         - name: "Consultation with Product economics and the teams"
           roles: ["bss:role/analytics-methods-steward", "bss:role/product-economics-analyst", "pt:role/business-analyst", "pt:role/team-finance-steward"]
-          gap: "How teams reach agreement on a standard (consensus among teams, or approval as a Management-approved standard) is not decided. Whether reporting standards count as standards the Management Team's Standards subdomain must approve is open."
         - name: "Approval of the standard where required"
           roles: ["mgmt:role/standards-steward"]
-          gap: "Only needed if reporting standards are ruled to be Management-approved standards; open question."
+          gap: "Only for a standard needed for company-wide reporting, which goes to Standards for approval and then binds; other standards are shared definitions teams adopt by choice."
         - name: "Publication of the standard"
           roles: ["bss:role/analytics-methods-steward"]
         - name: "Reporting by teams to the standard"
@@ -4043,7 +4041,7 @@ nodes:
           roles: ["bss:role/service-demand-analyst"]
         - name: "Review of methods, templates, standards and training"
           roles: ["bss:role/marketing-methods-steward", "bss:role/analytics-methods-steward", "bss:role/marketing-analytics-trainer"]
-          gap: "Who in Business Support decides to retire a method is a role question not yet agreed."
+          gap: "The review may mark a method keep, revise or retire; which role marks it is a role question not yet agreed."
         - name: "Planning of capacity for the coming period"
           roles: ["bss:role/service-demand-analyst", "bss:role/bss-work-coordinator"]
         - name: "Update of the offer in the service catalog"
@@ -25788,12 +25786,6 @@ edges:
     props:
       basis: "bss:catalog/contract/privacy-requirements-publication, guarantee 1; bss:catalog/policy/privacy-requirements-published-once-for-every-team"
       note: "Precondition 2 (a published requirement covers the matter) holds only because the privacy requirements are published."
-  - from: bss:capability/analytics-method-library
-    to: bss:capability/analytics-data-use-guidance
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md, bss:journey/analytics-method-lifecycle"
-      note: "A method is drafted at stage 2 before it is checked at stage 3; not requires, the check binds nothing yet."
   - from: bss:capability/goal-and-measure-setting-methods
     to: bss:capability/analytics-data-use-guidance
     type: precedes
@@ -26725,12 +26717,6 @@ edges:
       basis: "bss:journey/marketing-method-lifecycle"
       note: "Both at stage 2; no source orders them."
   - from: bss:capability/marketing-template-provision
-    to: bss:capability/marketing-compliance-guidance
-    type: precedes
-    props:
-      basis: "bss:catalog/contract/marketing-template-provision; bss:catalog/contract/marketing-compliance-guidance"
-      note: "Stage 2 (drafting) before stage 3 (building in constraints). Not requires: compliance guidance also works on methods, so a template is not its condition."
-  - from: bss:capability/marketing-template-provision
     to: pt:capability/marketing-materials-production
     type: precedes
     props:
@@ -26760,12 +26746,6 @@ edges:
     props:
       basis: "bss:journey/marketing-method-lifecycle"
       note: "Stage 3 before stage 4; order only."
-  - from: bss:capability/marketing-compliance-guidance
-    to: bss:capability/marketing-method-library
-    type: precedes
-    props:
-      basis: "bss:catalog/contract/marketing-compliance-guidance"
-      note: "Stage 3 before publication in the library at stage 5. Not requires: whether this stage is a condition of publication is open. (The library also drafts at stage 2; no library-to-compliance edge is reported to avoid a cycle.)"
   - from: bss:capability/marketing-compliance-guidance
     to: pt:capability/marketing-materials-production
     type: precedes
@@ -27349,3 +27329,112 @@ edges:
     type: relates_to
     props:
       role: "cover for the role that instructs outside counsel and approves its work comes from the team's own capacity planning; outside counsel never stands in for it"
+  - from: bss:capability/marketing-method-library
+    to: bss:capability/marketing-compliance-guidance
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "A new or changed method or template is published only after its compliance or data-use check passes."
+  - from: bss:capability/marketing-template-provision
+    to: bss:capability/marketing-compliance-guidance
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1, 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "A new or changed method or template is published only after its compliance or data-use check passes."
+  - from: bss:capability/analytics-method-library
+    to: bss:capability/analytics-data-use-guidance
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "A new or changed method or template is published only after its compliance or data-use check passes."
+  - from: bss:journey/marketing-method-lifecycle
+    to: bss:capability/marketing-template-provision
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/method-library-review
+    to: bss:capability/marketing-template-provision
+    type: uses
+    props:
+      stage: 2
+  - from: bss:journey/method-library-review
+    to: bss:capability/marketing-training-delivery
+    type: uses
+    props:
+      stage: 2
+  - from: bss:journey/method-library-review
+    to: bss:capability/analytics-training-delivery
+    type: uses
+    props:
+      stage: 2
+  - from: bss:capability/marketing-method-library
+    to: bss:capability/analytics-training-delivery
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "Both at stage 2 of bss:journey/method-library-review; neither needs the other's output."
+  - from: bss:capability/analytics-method-library
+    to: bss:capability/reporting-standards-definition
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "Both at stage 2 of bss:journey/method-library-review; neither needs the other's output."
+  - from: bss:capability/analytics-method-library
+    to: bss:capability/marketing-template-provision
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "Both at stage 2 of bss:journey/method-library-review; neither needs the other's output."
+  - from: bss:capability/analytics-method-library
+    to: bss:capability/marketing-training-delivery
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "Both at stage 2 of bss:journey/method-library-review; neither needs the other's output."
+  - from: bss:capability/reporting-standards-definition
+    to: bss:capability/marketing-template-provision
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "Both at stage 2 of bss:journey/method-library-review; neither needs the other's output."
+  - from: bss:capability/reporting-standards-definition
+    to: bss:capability/marketing-training-delivery
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "Both at stage 2 of bss:journey/method-library-review; neither needs the other's output."
+  - from: bss:capability/reporting-standards-definition
+    to: bss:capability/analytics-training-delivery
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "Both at stage 2 of bss:journey/method-library-review; neither needs the other's output."
+  - from: bss:capability/marketing-template-provision
+    to: bss:capability/marketing-training-delivery
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "Both at stage 2 of bss:journey/method-library-review; neither needs the other's output."
+  - from: bss:capability/marketing-template-provision
+    to: bss:capability/analytics-training-delivery
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "Both at stage 2 of bss:journey/method-library-review; neither needs the other's output."
+  - from: bss:capability/service-level-definition
+    to: bss:capability/marketing-method-library
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "Service level definition for the method offer requires an approved method library review; a declined or pending review keeps the last published level."
+  - from: bss:capability/service-level-definition
+    to: bss:capability/analytics-method-library
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13); ontologies/management/domain-models/reviews/survey-knock-on/bss-marketing-analytics-enablement.md"
+      note: "Service level definition for the method offer requires an approved method library review; a declined or pending review keeps the last published level."
+  - from: bss:capability/market-and-competitor-research-methods
+    to: mgmt:subdomain/strategy
+    type: relates_to
+    props:
+      role: "use of the methods for the Management Team's corporate market intelligence"

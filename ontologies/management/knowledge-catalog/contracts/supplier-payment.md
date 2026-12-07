@@ -39,6 +39,7 @@ Promises the rest of Finance & Investor Relations, and Procurement, that a suppl
 | The approved payment run | A payment run to execute (payment run planning contract, guarantee 1) | Capital planning (same domain) | as the payments due | always, before a supplier is paid |
 | The released payment run | That Treasury controls administration has released the run under the bank mandate (Finance & Investor Relations 4) | Capital planning (treasury controls administration; same domain) | as the payments due | always, before a supplier is paid |
 | That the purchase has cleared its checks | That the security, privacy and sanctions checks the purchase waited on are cleared (Finance & Investor Relations 18) | Procurement (Shared Operations), with the purchase for payment | no | always, before a supplier is paid |
+| The requester's confirmation of receipt | That the subdomain that asked for the purchase has received what was bought (Shared Operations 9) | The requesting subdomain (for example Workplace technology & support). No context-map row yet | no | always, before a supplier is paid |
 | The bank's confirmation | That the bank has carried out the payment (context map, Banks & lenders and Payables: "Payments") | Banks & lenders (external party, through an anti-corruption layer) | as above | before a supplier is treated as paid |
 
 ## Outputs
@@ -49,6 +50,7 @@ Promises the rest of Finance & Investor Relations, and Procurement, that a suppl
 | The payment | The payment made to the supplier (context map: "Invoices, payments") | Suppliers (external party); Banks & lenders (external party), which carry it out | as above |
 | The payment, for recording | That the supplier was paid, and for which purchase (context map, Payables to Accounting & financial reporting: "Payments") | Accounting & financial reporting (same domain) | as above |
 | What became of the invoice | Whether it is waiting for a run, paid or stopped on an open question. *Proposed:* shape only (entry, open question 7) | Payables. Open: nothing carries it back to Procurement | no |
+| Payment records, for the spend overview | The payments Payables records, for Procurement's spend overview (Shared Operations 8) | Procurement (Shared Operations; sourcing strategy and spend overview). No context-map row yet | yes where the supplier is an individual |
 
 ## Preconditions
 
@@ -57,6 +59,7 @@ Promises the rest of Finance & Investor Relations, and Procurement, that a suppl
 3. For paying: a payment run that includes the invoice has been approved (`mgmt:capability/payment-run-planning`, guarantees 1 and 2; "A supplier is paid for the corporation's purchase in an approved payment run", second Given).
 4. For paying: Treasury controls administration has released the run, and the person paying neither scheduled nor released it ("A supplier is paid only from a released run, by a separate role"; Finance & Investor Relations 4).
 5. For paying: the purchase has cleared the security, privacy and sanctions checks ("A purchase that has not cleared its checks is not paid"; Finance & Investor Relations 18).
+6. For paying: the requester has confirmed receipt of what was bought ("A purchase whose receipt is not confirmed is not paid"; Shared Operations 9). Invoice matching stays in Payables.
 
 ## Guarantees
 

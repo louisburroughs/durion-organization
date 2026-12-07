@@ -29,8 +29,9 @@ operations:
       Use it when a proven pattern or recorded decisions are a candidate for a standard, or when an
       approved standard is to be revised or retired. The draft is a proposal to the Standards proposer only.
     when_not_to_use: >-
-      Do not use it to draft from a packaged innovation or a team's request while no route is decided,
-      or for a revision or retirement of a standard that is not published. It sends nothing to Standards.
+      Do not use it to draft from a packaged innovation directly: it comes only as a proven pattern from
+      the pattern catalog (Experimentation & Innovation 7). Not for a revision or retirement of a
+      standard that is not published. It sends nothing to Standards.
     inputs:
       - fact: "A proven pattern as a candidate for a standard"
         from: "tech:subdomain/reference-architectures-patterns"
@@ -42,16 +43,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When the draft starts from them (row 'decisions')."
-      - fact: "A packaged innovation offered as a candidate standard"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Contract open question 1: no route from Packaging & dissemination is decided."
       - fact: "A team's request for a standard, a revision or a retirement"
-        from: "open"
+        from: "tech:subdomain/technical-standards"
         personal_data: false
-        required: open
-        note: "An input fact, not a request to approve. Contract open question 2: no row carries it."
+        required: conditional
+        note: "An input fact, not a request to approve. Through the one intake in Technical standards (Experimentation & Innovation 7); which capability holds the intake is not named (contract open question 2)."
       - fact: "The approved standard concerned"
         from: "mgmt:subdomain/standards"
         personal_data: false
@@ -67,11 +63,9 @@ operations:
         to: "tech:role/standards-proposer"
         personal_data: false
     preconditions: [3, 4]
-    guarantees: [2, 5]
+    guarantees: [2, 5, 9]
     errors:
       - "mgmt.not-found.standard-not-published"
-      - "tech.undecided.innovation-to-standard-route-not-decided"
-      - "tech.undecided.standards-request-intake-not-defined"
       - "mgmt.undecided.working-standard-drafting-route"
     permission: "tech:permission/standards-proposal-drafting/propose-standard-draft"
     callers:

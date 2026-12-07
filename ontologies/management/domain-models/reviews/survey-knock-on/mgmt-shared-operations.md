@@ -163,10 +163,10 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 | SO9 | mgmt-team-management, mgmt-strategy-governance | Team budget & profit-share allocation; Board reporting | Recorded capital decisions reach Procurement (applied: mgmt-team-management, in corporate capital spending planning; the capability id for the SO9 graph row is `mgmt:capability/corporate-capital-spending-planning`) |
 | SO10 | tech-experimentation-innovation, bss-service-management | Technical Team service offering; Service catalog | Technical Team drafts service levels and is a party; catalog lists its services; needs agreement |
 | SO11 | bss-service-management, Technical Team | Team process improvement contracts | Adopt or decline improvements by consensus |
-| SO12 | mgmt-human-resources, mgmt-finance-investor-relations | HR/payroll and finance system configuration | Owning function accepts requirements, confirms access, keeps or disposes of its records |
+| SO12 | mgmt-human-resources, mgmt-finance-investor-relations | HR/payroll and finance system configuration | Owning function accepts requirements, confirms access, keeps or disposes of its records (mgmt-human-resources: applied, HR/payroll system) |
 | SO13 | bss-data-management-security | `bss:capability/access-provisioning` | Approval only for payroll, finance or billing access |
 | SO14 | bss-data-management-security | `bss:capability/legal-hold-handling`; access provisioning | Clearance to Workplace technology & support; revocation at once |
-| SO14 | mgmt-human-resources | Offboarding | Leaver signal |
+| SO14 | mgmt-human-resources | Offboarding | Leaver signal (applied) |
 | SO15 | mgmt-finance-investor-relations, bss-coaching-advice | Their unattended AI operations | A person confirms irreversible or outward effects; needs agreement |
 | SO18 | pt agents (Product Team) | Product Team confirmations | Routine confirmations of a fact stand on the role holder alone |
 | SO19 | pt-customer-experience | Customer onboarding & education | Help content written once and published to both channels (no Shared Operations file) |

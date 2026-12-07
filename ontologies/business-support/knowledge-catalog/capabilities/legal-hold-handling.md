@@ -65,6 +65,8 @@ Settled by a recorded decision, a context map or a catalog rule:
 - **Only the requester that placed a hold may ask to lift it** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 13): Legal through Legal hold requests (`bss:capability/legal-hold-requests`), Disputes & claims and Compliance through their own Management capabilities. A request to lift from anyone else is refused. Needs agreement from `mgmt-risk-compliance` and `bss-legal`.
 - **An urgent hold may be requested without the outside legal service's view and confirmed after** (Data Management & Security 13). Such a request is received and handled like any other; the Records manager still approves what it covers.
 - **Every holder is told** (Data Management & Security 14): legal hold handling notifies every holder of records a hold covers, and each disposal checks for holds again when it takes effect. Wiping workplace equipment is disposal of copies, started by the retirement schedule once the records are preserved; product records are disposed of by a named Product Team capability. Needs agreement from `pt-product-development` and `mgmt-shared-operations`.
+- **On a departure the hold check clears first** (Management steward survey, Shared Operations 14): no account is closed, licence released or device wiped until the check clears; the answer goes to Workplace technology & support.
+- **Before a product's switch-off, held data is preserved first** (Product Team steward survey, Product Development 12): the Product Team is told of any hold on data in the product.
 
 Not settled; each is an open question:
 

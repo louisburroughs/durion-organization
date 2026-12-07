@@ -46,3 +46,11 @@ Feature: Post-incident review
     When the team holds its post-incident review
     Then the review covers the product side of the incident
     And it does not review or change the binding decisions made in Enterprise risk
+
+  # Technical decisions-steward-survey.md, Delivery Practices & Tooling 3: a lesson from an incident goes directly into
+  # Incident practice guidance as an input; Product Team innovation intake leaves the journey.
+  Scenario: Lessons for reliability practice go directly to Incident practice guidance
+    Given the people taking part have agreed a lesson for reliability practice
+    When the review's results are handed over
+    Then the lesson goes to Incident practice guidance in the Technical Team as an input
+    And it does not pass through Product Team innovation intake

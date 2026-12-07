@@ -86,7 +86,7 @@ Decisions are the rows "Strategy & Governance <n>" in `ontologies/management/dom
 | SG8 | `mgmt-shared-operations` | corporate-purchasing (Management catalog) | It orders the auditor that Governance selects. |
 | SG13 | `pt-product-evolution` | authorized-venture-handover (Product Team catalog) | The hand-over waits for the assignment of IP from outside Durion. (applied) |
 | SG6, SG7 | `mgmt-team-management` | decision-conflict-handling, own-deadlock-handling (Management catalog) | Its own-deadlock route is used when the Management Team cannot agree on an escalated deadlock, and a CEO or CTO who is party steps aside. (applied) |
-| SG8 | `mgmt-human-resources` | Employment & separation separation capabilities | A leaver signal to Governance, so that signing authority is removed at once. |
+| SG8 | `mgmt-human-resources` | Employment & separation separation capabilities | A leaver signal to Governance, so that signing authority is removed at once. (applied) |
 
 ## Open points
 

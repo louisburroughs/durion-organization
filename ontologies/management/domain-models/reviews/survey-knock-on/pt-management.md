@@ -130,6 +130,9 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 | Management 15 | Product Team | pt.undecided.team-leaver-signal-not-defined | Withdraw (same) |
 | Management other 18 | Product Team | pt.undecided.stake-shared-by-the-deciders | Withdraw |
 | Management other 18 | Product Team | pt.undecided.personal-stake-in-decision | Keep; narrow the meaning to a candidate's stake and the member whose own matter it is |
+| Human Resources 10 (pass 2) | Product Team | pt.not-ready.member-agreement-to-move-not-given | Add: an agreed exchange is to be recorded and a member who would move has not agreed, or withdrew before the move took effect; nobody moves. Then backtick it in `contracts/member-exchange.md` and list it on record-exchange-outcome |
+| Finance 4 (pass 2) | Product Team | pt.not-permitted.member-allocation-not-in-decision-record | Add: an entry would state a named member's bonus allocation; the allocation stays in Profit participation allocation's own record. Then backtick it in `contracts/team-decision-record.md` and list it on propose-decision-entry |
+| Finance 4 (pass 2) | Product Team | pt.undecided.named-member-allocation-in-decision-entry | Withdraw (`competency-questions.md` still cites it) |
 
 ## Context-map links implied
 

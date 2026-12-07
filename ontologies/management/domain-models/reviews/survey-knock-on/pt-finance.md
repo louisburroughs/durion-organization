@@ -121,7 +121,7 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 | Finance 7, 10, 11 | `pt-customer-experience` | service-credit-and-refund-decisions | Issued credit is a cost from the books; limit check; commits no spend outside the budget |
 | Finance 9 | `pt-product-evolution` | product-results-reporting | Leaves the budget-revision funding stage (applied) |
 | Finance 6 | `pt-product-evolution` | roadmap-prioritization | Agreed roadmap feeds the forecast (applied) |
-| Finance 3, 4 | `mgmt-human-resources` | bonus-payout (capability, specification, contract, tool design) | Checks facts only; returns a failing item with reasons; accepts "nothing allocated" and corrections; a code for the failing item |
+| Finance 3, 4 | `mgmt-human-resources` | bonus-payout (capability, specification, contract, tool design) | Checks facts only; returns a failing item with reasons; accepts "nothing allocated" and corrections; a code for the failing item (applied; the code is listed for stage B) |
 | Finance 3 | `mgmt-strategy-governance` | Governance capability for corporate bonus rules (none exists) | Sets the bonus rules |
 | Finance 2 | `mgmt-strategy-governance` | Conflict-of-interest rule | Particular stake only |
 | Finance 11 | `mgmt-strategy-governance` | Limit check and above-limit decision | One check against the service catalog; decides above-limit purchases and budget items |

@@ -124,7 +124,7 @@ Domain agent `mgmt-team-management`. Decisions: `ontologies/management/domain-mo
 | TM 1, 15 | `bss-team-management` | ontologies/business-support/knowledge-catalog (team decision log; staffing-needs-identification specification) | Fold the decision log; remove the approval of the drafted need |
 | TM 7, 10 | `tech-team-management`, `tech-talent-development` | ontologies/technical/knowledge-catalog (mentor-capacity-monitoring, responsibility-cover-planning, conduct and conflict-of-interest application) | Carry TM 7; one conflict-of-interest shape (TM 10) |
 | TM 9, 12, 13, 14 | `mgmt-strategy-governance` | Executive decision list, consensus-unless policy, conflict-of-interest rule, board's founder-role hiring | Board approves list changes; one executive per entry except the joint below-C-level complaint outcome; intake of disputed stakes; founder-role hiring |
-| TM 8, 9, 11 | `mgmt-human-resources` | Employment & separation complaint intake; cover notice | Take Governance-person and whole-team complaints; send the cover notice without complaint content |
+| TM 8, 9, 11 | `mgmt-human-resources` | Employment & separation complaint intake; cover notice | Take Governance-person and whole-team complaints; send the cover notice without complaint content (applied) |
 | TM 5 | `mgmt-shared-operations` | Workplace technology & support | Receive access a departing member holds that nobody else holds |
 | TM 17 | `pt-finance`, `mgmt-finance-investor-relations` | Team spend reporting; capital allocation; Product Team journeys | Product Team stages to use Team spend reporting and capital allocation |
 | TM 16 | Owner of the hiring consolidation | Slot tool designs | One tool design per slot; duplicates merged |

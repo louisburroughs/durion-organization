@@ -7,13 +7,22 @@
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/outbound-disclosure-check;
 #          mgmt:journey/capital-raise, stage 3),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
 # rules: mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company, mgmt:catalog/policy/obligations-published-once-for-every-domain
 # Not covered, because undecided: how the two halves of the gate combine into one decision; which material
-# must pass the gate; material for which no obligation is published; what tells returned for change from
-# stopped; material changed after it was cleared; material that left without passing the gate.
+# other than outward raise documents must pass the gate; material for which no obligation is published; what
+# tells returned for change from stopped; material changed after it was cleared; material that left without
+# passing the gate.
 # See Open questions in capabilities/outbound-disclosure-compliance-check.md.
 Feature: Outbound disclosure compliance check
+
+  Scenario: Every outward raise document passes the check before it is submitted
+    Given outside counsel has prepared an offering filing or a periodic disclosure
+    And New or Existing investor relations is to submit it
+    When the document has not been cleared by this check
+    Then it is not submitted
+    And it is submitted only once Compliance's half of the gate has cleared it
 
   Scenario: Material that meets the published obligations passes Compliance's half of the gate
     Given material for an outside audience has been brought to the disclosure gate

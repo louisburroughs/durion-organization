@@ -168,10 +168,10 @@ operations:
     purpose: "Read the reported satisfaction result for a service."
     kind: query
     when_to_use: >-
-      Use it to see what the teams that used a service said about it, for example when
-      collecting feedback for the review of the people-practice materials.
+      Use it to see what the teams that used a service said about it.
     when_not_to_use: >-
-      Do not use it as a basis for charging a team.
+      Do not use it as a basis for charging a team, or for feedback on the people-practice
+      materials, which People-practice training & materials collects.
       It returns no single team's answer and nothing of the content of a coaching.
     inputs:
       - fact: "The satisfaction result"
@@ -182,9 +182,6 @@ operations:
     outputs:
       - fact: "The satisfaction result"
         to: "bss:subdomain/service-catalog-service-levels"
-        personal_data: false
-      - fact: "The satisfaction result"
-        to: "bss:subdomain/people-practice-training-materials"
         personal_data: false
     preconditions: [3]
     guarantees: [2, 4, 6, 7]
@@ -197,11 +194,10 @@ operations:
       roles:
         - "bss:role/service-demand-analyst"
         - "bss:role/service-catalog-owner"
-        - "bss:role/people-practice-trainer"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: no context-map row carries the result to People-practice training & materials, so the People-practice trainer's reading rests on the journey map only. The Management Team's Shared services management is not listed as a caller."
+    open_note: "Contract open question 1: no context-map row carries the result to the Management Team's Shared services management, so it is not listed as a caller."
 
 events: []
 

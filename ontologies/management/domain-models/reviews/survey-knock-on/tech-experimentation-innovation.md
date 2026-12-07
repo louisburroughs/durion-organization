@@ -91,8 +91,8 @@ Decisions carried through: Experimentation & Innovation 1 to 15 in `ontologies/t
 | --- | --- | --- | --- |
 | E&I 3 | `tech-delivery-practices-tooling` | Delivery tooling fault capability and `tech:journey/delivery-tooling-fault-response` files | Faults in delivery tooling are warned about by the subdomain that supplied it, not through Adopter fault notification |
 | E&I 5 | `tech-delivery-practices-tooling` | Dependency watch tooling files | A security-relevant finding goes once to Vulnerability tracking; no second route |
-| E&I 3 | `tech-knowledge-engineering` | Ontology quality tool fault files (`tech:journey/ontology-quality-tool-fault`) | As E&I 3: the supplying subdomain warns adopters |
-| E&I 9 | `tech-knowledge-engineering` | `ontology-coverage-measurement` | The ontology measure is a product's catalog and graph before the transfer; coverage states domain coverage and guide 6 completeness |
+| E&I 3 | `tech-knowledge-engineering` | Ontology quality tool fault files (`tech:journey/ontology-quality-tool-fault`) | As E&I 3: the supplying subdomain warns adopters (applied) |
+| E&I 9 | `tech-knowledge-engineering` | `ontology-coverage-measurement` | The ontology measure is a product's catalog and graph before the transfer; coverage states domain coverage and guide 6 completeness (applied) |
 | E&I 3, 7 | `tech-architecture-standards` | `component-advisory-and-withdrawal`, `pattern-catalog-curation`, `standards-proposal-drafting`, the architecture demonstration capability | One owner per item for warnings; a packaged innovation enters standards only through the pattern catalog once proven in use; reference architectures are demonstrated there, not in Adoption support |
 | E&I 10 | `tech-architecture-standards` | `pattern-catalog-curation` and the cross-domain contract for the row "portability patterns" | A portability pattern enters only once generalized beyond one team and used in a product, marked "ontology check missing" until the measure is in use (needs agreement) |
 | E&I 5 | `bss-data-management-security` | `vulnerability-tracking` | Receives security-relevant findings from Packaging & dissemination, once |

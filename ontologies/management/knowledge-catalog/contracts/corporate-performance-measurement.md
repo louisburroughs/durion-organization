@@ -70,7 +70,6 @@ All codes below are new with this contract, except `mgmt.not-found.themes-and-go
 | A draft definition or change is to be monitored and no person has decided it | `mgmt.not-ready.corporate-measure-not-decided` | The measures already defined stay as they are (guarantee 4) | Take the draft to the decision |
 | A measure is to be monitored and it has no baseline | `mgmt.not-ready.corporate-measure-not-baselined` | No progress is shown for it | Set the baseline |
 | A value is to be computed and a source the definition names is missing or late | `mgmt.not-ready.corporate-measure-source-missing` | No value is shown for the measure for that period (guarantee 5) | Obtain the source, then compute again |
-| Who decides the measures and their definitions has to be known | `mgmt.undecided.corporate-measure-decision-authority` | No draft becomes a measure on an assumed authority | Stop and raise the open question (entry, open question 1) |
 | Which measures, targets or monitoring frequency apply has to be known | `mgmt.undecided.corporate-measures-not-chosen` | Open | Stop and raise the open question (entry, open question 2) |
 | A corporate measure and a common metric definition differ | `mgmt.undecided.corporate-measure-and-common-metric-definition` | Open | Stop and raise the open question (entry, open question 3) |
 | A value would rest on a period that is not closed | `mgmt.undecided.open-period-figures-in-corporate-measures` | Open | Stop and raise the open question (entry, open question 5) |
@@ -106,6 +105,6 @@ Not reported: an edge to Business Support's Goal and measure-setting methods (sa
 
 1. No context-map row carries financial actuals from Accounting & financial reporting (Finance & Investor Relations domain) to Strategy. The input rests on the graph edge only; no cross-domain contract could be written. Reported as a hand-over with no row.
 2. Journeys use the measures for investor reporting (portfolio progress) and in two Business Support journeys; no row carries the measures to Existing investor relations or to Business Support.
-3. Who decides a measure (entry, open question 1). It changes precondition 2 and the last scenario.
+3. *Settled* (Strategy & Governance 1): the Management Team's consensus decides a measure.
 4. Guarantee 5 has no scenario.
 5. The glossary term "Corporate performance measures" exists (Management glossary); "baseline" is in no glossary.

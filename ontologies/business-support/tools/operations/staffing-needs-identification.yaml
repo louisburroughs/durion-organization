@@ -82,18 +82,17 @@ operations:
       - fact: "People strategy and workforce planning for the company"
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: false
-        required: open
-        note: "Contract open question 4: how it bears on the team's need is not recorded."
+        required: conditional
+        note: "It informs the need and binds it to nothing (Management steward survey, Human Resources 15). No context-map row (contract open question 1)."
     outputs:
       - fact: "The skills and roles the team lacks, as drafted"
         to: "bss:role/bss-membership-coordinator"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 6]
     errors:
       - "bss.not-ready.staffing-need-inputs-missing"
       - "bss.undecided.staffing-need-measure"
-      - "bss.undecided.staffing-need-and-workforce-planning"
     permission: "bss:permission/staffing-needs-identification/propose-staffing-need"
     callers:
       roles:
@@ -107,7 +106,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted staffing need is the one to pass on to the budget check; whether to open a vacancy for it stays the team's consensus decision, after that check."
     open: true
-    open_note: "Contract open question 2: what makes a shortfall a staffing need is not defined. Open question 4: how workforce planning bears on the need."
+    open_note: "Contract open question 2: what makes a shortfall a staffing need is not defined. Workforce planning informs and binds nothing (Management steward survey, Human Resources 15). The approval block is the person's check of the AI draft the graph's mode requires, not an approval of the need (Management steward survey, Team Management 15)."
 
   - id: "bss:operation/staffing-needs-identification/approve-staffing-need"
     purpose: "A person confirms the wording of the drafted staffing need, so that it is stated and goes to the check of the planned hire against the team budget."
@@ -129,7 +128,7 @@ operations:
         to: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "bss.not-ready.staffing-need-not-approved"
     permission: "bss:permission/staffing-needs-identification/approve-staffing-need"

@@ -20,6 +20,8 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - tech:catalog/contract/technology-transfer-experiments
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)
 ---
 
 # Cross-team migration method: capability contract
@@ -30,7 +32,7 @@ Promises the Management Team's Shared services management, and through it the te
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The declared mandatory change and its fixed date | That a change is mandatory, what it is and by when | Shared services management, Management Team (`mgmt:capability/mandatory-cross-team-change-coordination`, output "The declared mandatory change and its fixed date"). Open: no context-map row carries it to the Technical Team (entry, open question 3) | no | always, for the method to be supplied |
+| The declared mandatory change and its fixed date | That a change is mandatory, what it is and by when, declared by Management Team consensus on a recorded decision (an approved standard that forces the change, or a decision to exit a vendor); the declaration triggers the method (steward survey decision, Shared Operations 4) | Shared services management, Management Team (`mgmt:capability/mandatory-cross-team-change-coordination`, output "The declared mandatory change and its fixed date"). Open: no context-map row carries it to the Technical Team (entry, open question 3) | no | always, for the method to be supplied |
 | The replacement vendor or component | Which vendor or component the teams are to move to | Component sourcing (build or buy) (`tech:capability/shared-vendor-selection`, stage 2; graph relation). Open: no context-map row, and whether the method waits for it (entry, open question 5) | no | when the change replaces a vendor or component |
 | Early notice of a provider change | That a provider change may lead to a fixed-date change | Model provider watcher (`tech:role/model-provider-watcher`), contributing role in the graph | no | when given |
 | The tooling for the change | The pipeline tooling with which teams make and show the change | CI/CD practices & pipeline tooling (`tech:capability/mandatory-change-tooling`). Open: no row links the two subdomains (entry, open question 7) | no | Open |
@@ -42,6 +44,7 @@ Promises the Management Team's Shared services management, and through it the te
 | --- | --- | --- | --- |
 | The method for the change | How each team makes the declared change in its own product, as decided by the Portability method steward | Shared services management, Management Team (cross-domain contract) | no |
 | The method to the teams | The same method, for the teams that must make the change | Open: whether Shared services management passes it on or the Technical Team publishes it (entry, open question 4) | no |
+| Notice of a late method | That the method cannot be ready by the fixed date | Shared services management, Management Team (steward survey decision, Architecture & Standards 14) | no |
 
 ## Preconditions
 

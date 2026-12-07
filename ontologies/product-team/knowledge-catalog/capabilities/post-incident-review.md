@@ -10,6 +10,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
   - pt:catalog/capability/incident-response
   - pt:catalog/contract/incident-response
   - bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling
@@ -66,7 +67,7 @@ Settled by a recorded decision or a catalog rule:
 Not settled; each is an open question:
 
 - How the lessons of a reviewed declared emergency reach the corporate continuity plan and the risk register: no context-map row carries them from SRE to Enterprise risk.
-- How lessons reach the Technical Team, whose journeys start from a Product Team's post-incident review (`tech:journey/agent-incident-learning`, `tech:journey/incident-practice-learning`): no context-map row carries them.
+- How lessons reach the Technical Team, whose journeys start from a Product Team's post-incident review (`tech:journey/agent-incident-learning`, `tech:journey/incident-practice-learning`): settled for reliability lessons (Delivery Practices & Tooling 3), which go directly to Incident practice guidance as an input; the context-map row is still to be confirmed.
 - Whether committing to fixes is a collective decision of the team (by consensus) or an agreement among the people taking part.
 - Whether every incident is reviewed, or only some.
 
