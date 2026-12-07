@@ -78,7 +78,7 @@ Promises Payroll & benefits, and through it every employee, that a plan is on of
 - `mgmt:catalog/policy/benefits-notices-to-a-new-employee` (external constraint; US federal and Canada federal only): the plans chosen here determine which of its points 3 to 6 apply. No precondition or guarantee states them; they show in benefits administration.
 - The programmes are designed in Organizational well-being and administered in Payroll & benefits (Management domain map; no catalog rule): guarantees 3 and 4.
 - External parties connect through an anti-corruption layer (Management context map; no catalog rule): guarantee 5 and the adviser rows in Inputs and Outputs.
-- "Personal data stays inside this domain" (Management domain map; no catalog entry): the error `mgmt.undecided.workforce-facts-for-benefits-design`.
+- "Personal data stays inside this domain" (Management domain map; no catalog entry) and aggregates only for benefits advisers (steward survey Human Resources 17): guarantee 8.
 
 ## Related capabilities
 

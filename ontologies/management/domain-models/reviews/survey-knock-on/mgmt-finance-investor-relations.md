@@ -1,0 +1,178 @@
+---
+id: mgmt:domain-model/review/survey-knock-on/mgmt-finance-investor-relations
+status: draft
+owner: Management Team (Governance)
+---
+
+# Steward survey knock-on, pass 1: Finance & Investor Relations
+
+The decisions are those in `ontologies/management/domain-models/decisions-steward-survey.md`, rows "Finance & Investor Relations 1" to "Finance & Investor Relations 15" and "other 16" to "other 20".
+
+- Row 20 is a "Same as" row (Coaching & Advice 9) and was skipped.
+- Rows 16, 17 and 19 were applied only where a file in this domain was touched: 17 to the spend report; 19 to the risk-appetite input of cash flow and to the notice line in statutory filing. Otherwise they only confirm what the files already say.
+- Row 18 was applied to supplier payment and team purchase payment.
+
+Every changed entry, specification, contract and tool design:
+
+- keeps `status: draft`;
+- cites each decision it carries in its sources.
+
+Where a file changed:
+
+- Files are under `ontologies/management/knowledge-catalog/` (capabilities, specifications, contracts, policies) and `ontologies/management/tools/operations/`, each named by the capability's slug.
+- No tool design changed mode or provider.
+
+Where a new error code is needed, a contract says "Code to be added (see the knock-on notes for this domain)" in plain text, so that the catalog check does not look for a code `errors.md` does not hold yet.
+
+`validate_catalog.py` and `validate_tools.py` were **not run** in this pass, because no shell was available to the agent. Instead, these were checked by hand:
+
+- precondition and guarantee numbers against the contracts;
+- error codes against `errors.md`;
+- subdomain and role ids against the graphs.
+
+## Changed
+
+| Decision | File | What changed |
+| --- | --- | --- |
+| 1, other 17 | policies/spend-reported-back-to-each-team.md | Points 5 to 7 added: one report holds supplier, expense and card spend, goes to the team and to Financial Advisory, and carries only aggregates or the minimum personal data. The supplier-spend open question is removed. |
+| 1, other 17 | team-spend-reporting (entry, spec, contract, operations) | One report of supplier, expense and card spend now goes to the team and to Financial Advisory, with minimum personal data. 3 scenarios added, guarantees 7 and 8, and an output to `bss:subdomain/pricing-budgeting-expense-advisory`. The BSS Pricing and budget advisor is now a caller. |
+| 1, 2 | capital-allocation (entry, spec, contract, operations) | The allocation is agreed by Management Team consensus and then approved by the board through Board reporting (precondition 4). Envelopes reach teams only through Product portfolio management (guarantee 7). Board error codes added, and `requires` rows to consensus decision-making and board reporting. record-allocation-decision gets a board-member approval and is closed; hand-over-funding-envelopes is closed. |
+| 2 | credit-facility-management (entry, spec, contract, operations) | Borrowing is agreed by consensus and then approved by the board; outside counsel supports the documents. Board scenarios added. The cash flow edge becomes `requires`. record-facility gets a board-member approval. |
+| 2, 14, 15 | term-sheet-negotiation (entry, spec, contract, operations) | Terms are agreed by consensus and approved by the board, signed by a signatory on Governance's list and supported by outside counsel; the compliance gate clears outward documents; the investor is committed on signing (guarantees 6 to 9). The undecided legal-support and approval-authority rows are removed. propose-term-comparison is closed. |
+| 3 | finance-system-configuration (entry, spec, contract, operations) | A change is made only after the allocation is approved and an envelope needs new accounts or forms. Every change is tested and reversible, and whoever configures does not post (guarantees 6 to 8). The edge to capital allocation becomes `requires`. |
+| 1, 2 | capabilities/funding-envelope-accounting.md | Open questions 3 and 9 now point to the funding envelope's route through Product portfolio management and its board approval. |
+| 4 | payment-run-planning (entry, spec, contract, operations) | Every payment due, tax included, comes through Payables. Scheduling does not release a run, and the approved run passes to Treasury controls administration (guarantees 5 and 6). |
+| 4, 15 | treasury-controls-administration (entry, spec, contract, operations) | A run is released under the bank mandate by a role separate from scheduling and paying (precondition 5, guarantee 7). A capital shortfall stays with New investor relations. |
+| 4, other 19 | cash-flow-and-treasury-management (entry, spec, contract, operations) | The forecast tracks receipts, facility headroom and shortfalls; a shortfall above the risk appetite is reported at once (guarantees 7 and 8). The risk appetite is cited as already decided. |
+| 4, other 18 | supplier-payment (entry, spec, contract, operations) | Payment only in a released run, by a separate role, and only once the purchase's security, privacy and sanctions checks have cleared. The treasurer is removed as a caller of issue-supplier-payment. |
+| 1, 4, 8, other 18 | team-purchase-payment (entry, spec, contract, operations) | As for supplier payment. Final invoices at a product's end come from product retirement execution, and supplier spend goes into the spend report (guarantees 6 to 8). The treasurer is removed as a caller. |
+| 5, 6 | non-payment-service-stop (entry, spec, contract, operations) | Revenue collection sets the stop or resumption and the product's billing integration (DevOps) applies it and reports back. Added: the "paid, resumption pending" status; an incident after a set time; disputes return here; a subscription stopped past a set period ends and passes to off-boarding. 5 scenarios and guarantees 7 to 9 added; the split-with-payment-terms error removed. In the operations, the confirmation now comes from `pt:subdomain/devops` and the stop goes to it. |
+| 5 | billing-operations (entry, contract) | Billing runs in-house on a bought service, and Pricing & subscriptions activates subscriptions; open question 1 is partly settled. |
+| 5, 7, 13 | billing-service-configuration (entry, spec, contract, operations) | A new plan's sales tax treatment is set here before go-live; a sales tax correction waits for Tax & statutory filings' decision; billing of a wound-down product ends after refunds. 3 scenarios, preconditions 4 to 6, guarantees 8 and 9, and 2 inputs added. |
+| 13 | sales-tax-oversight (entry, spec, contract, operations) | Oversight leaves plan set-up and works in the filing cycle. Tax & statutory filings decides each difference before the books or the configuration are corrected. 2 scenarios and guarantees 8 and 9 added. The difference-follow-up row is replaced; differences now also go to Tax & statutory filings. |
+| 7 | refund-and-credit-issuance (entry, spec, contract, operations) | At a wind-down, unused prepayments are refunded by rule under the retirement decision. Discretionary credits are issued as Customer success & accounts decides, or Product portfolio management once the team is gone. Billing ends after the refunds. 3 scenarios, precondition 4, guarantees 6 and 7 rewritten or added; the wind-down undecided error removed. |
+| 7 | central-revenue-collection (entry, spec, contract, operations) | An unattributed or late receipt waits in a suspense account (guarantee 5, 1 scenario). The receipt-not-attributable error is removed from the operations. |
+| 7, 9 | period-close (entry, spec, contract, operations) | Participation is settled to the end date and late money waits in suspense. A period locks only with every fraud alert cleared or carried forward with a reason (precondition 4, guarantee 8). 2 scenarios and 2 inputs added; the mid-period participation error is removed. |
+| 7, 10 | capabilities/profit-participation-rule-setting.md | Open question 4 notes that participation is settled to the end date and that the cost allocation method is an accounting policy here. |
+| 10 | contracts/provision-and-liability-accounting.md, contracts/fixed-asset-accounting.md | Each now has a proposed `requires` edge to accounting policy maintenance, and each confirms that an entry requires a policy in force. |
+| 10 | accounting-policy-maintenance (entry, spec, contract, operations) | The cost allocation method is set here, with Business Support advising and applying it. A material policy needs Management Team consensus and goes to the outside auditor, and entries require a policy in force. 3 scenarios, precondition 4, guarantees 6 and 7, and inputs and outputs to BSS, Consensus decisions & escalation and the outside auditor added. Two undecided errors removed. |
+| 8, 9 | company-card-administration (entry, spec, contract, operations) | Each card records the vendors it pays, and cards are handed over by product retirement execution at a product's end. A fraud hold waits for release by another role. 3 scenarios, precondition 6 and guarantees 6 and 7 added. |
+| 9 | financial-fraud-controls (entry, spec, contract, operations) | A control holds but never rejects, and a role other than the requester releases. A period locks only with alerts cleared or carried forward. Findings reach Compliance without names, except a named hand-over when someone in Accounting & financial reporting is implicated. 4 scenarios and guarantees 8 to 10 added; three undecided errors removed. |
+| 9 | financial-fraud-investigation (entry, spec, contract, operations) | A suspicion implicating someone in Accounting & financial reporting is handed to Compliance by name for an outside investigator. Findings reach Compliance without names. 2 scenarios and guarantee 8 added; the about-investigator error removed. |
+| 4, 9 | employee-expense-reimbursement (entry, spec, contract, operations) | A held claim waits for release by another role, and a reimbursement is paid only in a released run (precondition 5, guarantees 6 and 7, 1 scenario). |
+| 11 | tax-return-preparation (entry, contract, operations) | One outside tax firm prepares returns from the records Durion supplies, and a Finance role approves; how it is engaged stays open. |
+| 11 | tax-planning (entry, contract, operations) | The adviser is the same outside tax firm. |
+| 12, other 19 | statutory-financial-filing (entry, spec, contract, operations) | Covers every statutory filing, tax registration included, to the authority it is due to; payroll returns stay in Payroll & benefits. A filing that needs final figures waits for board-approved statements (precondition 7, guarantees 8 and 9, 3 scenarios). The audit-and-board undecided error is replaced by `mgmt.not-ready.board-decision-not-given`. |
+| 12 | financial-statement-preparation (entry, spec, contract, operations) | Board-approved statements go to Tax & statutory filings (guarantee 6, 1 scenario, output added). |
+| 14, 15 | offering-filings (entry, spec, contract, operations) | New investor relations submits after outside counsel prepares and the compliance gate clears. Compliance takes over regulator inquiries. Committed on signing; handover after the capital is received; a shortfall stays with New investor relations. Preconditions 5 and 6 and guarantees 7 and 8 added, 3 scenarios added and 1 changed. Three undecided errors removed; issue-offering-filing is closed. |
+| 14 | periodic-regulatory-disclosure (entry, spec, contract, operations) | Existing investor relations submits after counsel prepares and the gate clears; Compliance takes over inquiries (guarantee 8, 2 scenarios). Two undecided errors removed. |
+
+## Graph changes needed
+
+| Decision | Team graph | Change |
+| --- | --- | --- |
+| 1, 2 | Management | capital-allocation `requires` consensus-decision-making and board-reporting; portfolio-capital-allocation journey stage 5 gains the consensus and board steps. |
+| 2 | Management | credit-facility-management `requires` consensus-decision-making and board-reporting; credit-facility-lifecycle stage 2 gains them. |
+| 2, 14 | Management | term-sheet-negotiation `requires` board-reporting and outbound-disclosure-compliance-check; capital-raise stage 5 uses outside counsel in place of `bss:role/contract-counsel`. |
+| 3 | Management | finance-system-configuration `requires` capital-allocation (replaces `precedes`). |
+| 4 | Management | cash-flow-and-treasury-management `requires` credit-facility-management (replaces `parallel_with`); treasury-controls-administration `requires` payment-run-planning; supplier-payment and team-purchase-payment `requires` treasury-controls-administration; supplier-invoice-to-payment stage 4 separates the release role from scheduling and paying; remove `mgmt:role/treasurer` as payer on the payment capabilities. |
+| 1, 8 | Management | team-purchase-payment `requires` `pt:capability/product-retirement-execution` (final invoices); team-spend-reporting `requires` team-purchase-payment (replaces `precedes`); company-card-administration `requires` `pt:capability/product-retirement-execution`. |
+| 1 | Management | new-venture-to-running-team stage 4 adds `mgmt:role/financial-controller`. |
+| 5, 6 | Management | non-payment-service-stop `triggers` `pt:capability/customer-off-boarding` and `requires` `pt:capability/billing-integration-operation`; provider stays in-house. |
+| 7 | Management | billing-service-configuration `requires` refund-and-credit-issuance (replaces `parallel_with`); refund-and-credit-issuance `requires` product-succession-and-retirement (for refunds by rule). |
+| 9 | Management | period-close `requires` financial-fraud-controls (replaces `parallel_with`); company-card-administration and employee-expense-reimbursement `requires` financial-fraud-controls for a release. |
+| 10 | Management | provision-and-liability-accounting and fixed-asset-accounting `requires` accounting-policy-maintenance (replace `parallel_with`); accounting-policy-maintenance `requires` consensus-decision-making for a material policy. |
+| 12 | Management | statutory-financial-filing `requires` financial-statement-preparation. |
+| 13 | Management | product-billing-setup stage 5: sales-tax-oversight leaves the stage, and billing-service-configuration sets the plan's sales tax treatment; remove its `parallel_with` billing-provider-management and the `precedes` from finance-system-configuration. |
+| 14 | Management | capital-raise stage 6 drops regulatory-filings-and-inspections unless another notice falls due; offering-filings `requires` outbound-disclosure-compliance-check (replaces `parallel_with` with regulatory filings). |
+| 15 | Management | capital-raise: stage 8 (handover) after stage 7 (receipt); offering-filings `requires` treasury-controls-administration for the handover. |
+
+## Error codes needed
+
+| Decision | Team | Code | Meaning |
+| --- | --- | --- | --- |
+| 1, 2 | Management | mgmt.not-ready.management-consensus-not-reached | An allocation, borrowing, raise terms or material accounting policy is to proceed and the Management Team has not agreed it by consensus. |
+| 3 | Management | mgmt.not-ready.finance-system-change-not-tested | A finance system change is to take effect and has not been tested. |
+| 3 | Management | mgmt.not-permitted.configurer-posting-entries | Whoever configured the finance system is to post entries. |
+| 4 | Management | mgmt.not-permitted.payment-due-outside-payables | A payment due arrives from somewhere other than Payables. |
+| 4 | Management | mgmt.not-permitted.release-by-scheduler-or-payer | A run is to be released by the role that scheduled it or pays it. |
+| 4 | Management | mgmt.not-ready.payment-run-not-released | A payment is to be made from a run that Treasury controls administration has not released. |
+| other 18 | Management | mgmt.not-ready.purchase-checks-not-cleared | A purchase is to be paid before its security, privacy and sanctions checks have cleared. |
+| 6 | Management | mgmt.undecided.stopped-subscription-period-not-set | The set period after which a stopped subscription ends is needed (narrows `mgmt.undecided.stopped-subscription-end-not-defined`). |
+| 7 | Management | mgmt.not-ready.retirement-decision-not-received | A wind-down refund by rule is to be issued and the retirement decision has not been received. |
+| 7 | Management | mgmt.undecided.receipt-held-in-suspense | A receipt cannot be attributed, or is late for an ended product; it waits in the suspense account (replaces `mgmt.undecided.receipt-not-attributable-to-a-team`). |
+| 9 | Management | mgmt.not-permitted.release-by-requester | A held payment, claim or card spend is to be released by its requester, or rejected by a control. |
+| 9 | Management | mgmt.not-ready.fraud-hold-not-released | A held payment, claim or card spend is to be paid or settled before its release. |
+| 9 | Management | mgmt.not-ready.fraud-alerts-not-cleared | A period is to lock while an alert is neither cleared nor carried forward with a reason. |
+| 9 | Management | mgmt.not-permitted.investigation-implicating-accounting | A suspicion implicating someone in Accounting & financial reporting is to be investigated there. |
+| 10 | Management | mgmt.not-ready.material-policy-not-agreed | A material accounting policy is to be set without Management Team consensus (today `mgmt.not-ready.accounting-policy-not-set` stands in). |
+| 12 | Management | mgmt.not-permitted.payroll-return-outside-payroll | A payroll return is brought to statutory financial filing. |
+| 13 | Management | mgmt.not-ready.sales-tax-difference-not-decided | A sales tax correction is asked for before Tax & statutory filings has decided the difference. |
+| 13 | Management | mgmt.not-ready.plan-sales-tax-treatment-not-set | A new plan is to go live without its sales tax treatment. |
+| 14 | Management | mgmt.not-permitted.regulator-inquiry-answered-outside-compliance | A regulator inquiry about an offering filing or a periodic disclosure is to be answered from Finance & Investor Relations. |
+| 3, 4, 7, 9, 13, 14 | Management | (operations, not codes) | New operations and permissions, through `scripts/generate_tools.py`: finance-system change test and reverse; treasury release; record-subscription-end; release-held-transaction; record-difference-decision (sales tax); pass-regulator-inquiry-to-compliance. |
+| 2 to 15 | Management | (retire) | No longer raised in this domain's files, to be retired once other files are updated: `mgmt.undecided.borrowing-approval-not-defined`, `mgmt.undecided.legal-support-for-financing-documents`, `mgmt.undecided.term-sheet-approval-authority`, `mgmt.undecided.finance-system-change-testing`, `mgmt.undecided.configuration-and-posting-segregation`, `mgmt.undecided.service-stop-split-with-payment-terms`, `mgmt.undecided.receipt-not-attributable-to-a-team`, `mgmt.undecided.sales-tax-difference-follow-up`, `mgmt.undecided.final-credits-and-refunds-at-wind-down`, `mgmt.undecided.profit-participation-for-a-product-ending-mid-period`, `mgmt.undecided.accounting-policy-agreement-beyond-controller`, `mgmt.undecided.cost-allocation-method-owner`, `mgmt.undecided.transaction-held-by-fraud-control`, `mgmt.undecided.fraud-controls-at-period-lock`, `mgmt.undecided.fraud-alert-about-controls-operator`, `mgmt.undecided.fraud-investigation-about-investigator`, `mgmt.undecided.offering-filing-submission-route`, `mgmt.undecided.regulator-response-to-offering-filing`, `mgmt.undecided.investor-commitment-not-defined`, `mgmt.undecided.periodic-disclosure-submission-route`, `mgmt.undecided.regulator-response-to-periodic-disclosure`. Some are still cited in `competency-questions.md` and in other domains' files (see below). |
+
+## Context-map links implied
+
+| Decision | From | To | Message or service | Pattern |
+| --- | --- | --- | --- | --- |
+| 1 | Payables (Mgmt) | Pricing, budgeting & expense advisory (BSS) | The team's spend report (supplier, expense and card spend) | Published language |
+| 1 | Payables (Mgmt) | Product Teams, Technical Team, BSS (team budget) | Existing rows "Expense and company-card spend" widen to include supplier spend | Published language |
+| 2 | Capital planning; New investor relations (Mgmt) | Governance (Mgmt) | Allocation, borrowing and raise terms for board approval, after consensus | Customer/supplier |
+| 2, 14 | New investor relations (Mgmt) | External legal counsel | Financing documents and offering filings prepared by counsel | ACL |
+| 5 | Revenue collection & billing operations (Mgmt) | DevOps (PT) | The stop or resumption to apply, with the integration's report back | Customer/supplier (two-way) |
+| 6 | Revenue collection & billing operations (Mgmt) | Customer success & accounts (PT) | End of a subscription stopped past the set period, for off-boarding | Published language |
+| 6 | Customer support (PT) | Revenue collection & billing operations (Mgmt) | A customer's dispute of a stop | Customer/supplier |
+| 7 | Product portfolio management (Mgmt) | Revenue collection & billing operations; Accounting & financial reporting (Mgmt) | Retirement decision with end date; discretionary credits once the team is gone | Published language |
+| 8 | Product succession & continuity (PT) | Payables (Mgmt) | Final invoices of ended vendors, and the cards that pay them | Customer/supplier |
+| 9 | Accounting & financial reporting (Mgmt) | Compliance (Mgmt) | Fraud findings without names; named hand-over when Accounting is implicated | Published language |
+| 10 | Product economics & profit participation (BSS) | Accounting & financial reporting (Mgmt) | Advice on the cost allocation method in, the method as set out | Customer/supplier (two-way) |
+| 10 | Accounting & financial reporting (Mgmt) | External auditors | Material accounting policies | ACL |
+| 11 | Tax & statutory filings (Mgmt) | Outside tax firm | Records supplied; returns and planning advice back | ACL |
+| 12 | Financial statement preparation, Accounting & financial reporting (Mgmt) | Tax & statutory filings (Mgmt) | Board-approved statements (inside the domain; no row needed, listed for completeness) | Shared model |
+| 14 | New investor relations; Existing investor relations (Mgmt) | Compliance (Mgmt) | Material for the compliance gate and the result back; regulator inquiries handed over | Customer/supplier |
+| other 18 | Procurement (Mgmt) | Payables (Mgmt) | Check clearance on each purchase | Published language |
+
+## Domain map
+
+| Decision | Team | Open question closed, or text that now states an old position |
+| --- | --- | --- |
+| 5 | Management | Revenue collection & billing operations row: "Stopping and resuming service ... is mostly automated and done here" now reads alongside the product's billing integration applying it and reporting back. |
+| 11 | Management | Tax & statutory filings row: the use of one outside tax firm is now decided. |
+| 12 | Management | Tax & statutory filings row: statutory filings include tax registration; payroll returns stay in Payroll & benefits. |
+| 10 | Management | Accounting & financial reporting row: the cost allocation method is an accounting policy here, beside the profit participation rules. |
+
+## Other domains' files
+
+| Decision | Agent | File | What it needs |
+| --- | --- | --- | --- |
+| 5 | pt-go-to-market | product-team payment-terms-and-service-suspension (entry, contract, operations) | Drop "service suspension"; retire `pt.undecided.payment-terms-split-with-central-billing`. Pricing & subscriptions activates subscriptions. |
+| 5 | pt-product-development | product-team billing-integration-operation | Applies the stop or resumption automatically and reports back. |
+| 6 | pt-customer-experience | product-team stopped-service-customer-handling, customer-off-boarding | Answer "paid, resumption pending" from the status; send disputes of a stop to Revenue collection; off-board a subscription ended after the set period. |
+| 7 | pt-customer-experience | product-team service-credit-and-refund-decisions | Discretionary credits at a wind-down stay here until the team is gone. |
+| 8 | pt-product-evolution, pt-finance | product-team product-retirement-execution, team-vendor-exit-planning | Retirement execution ends vendors and hands final invoices and cards to Payables. |
+| 1, 10 | bss-financial-advisory | business-support budget-planning-advice, cost allocation and profit participation calculation | Take the spend report; apply the cost allocation method set in Accounting. |
+| 2, 3 | mgmt-strategy-governance | board-reporting (contract, operations) | Accept allocation, borrowing and raise terms for board approval; `mgmt.undecided.capital-allocation-approval-not-defined` is no longer needed. |
+| 7 | mgmt-strategy-governance | product-succession-and-retirement | Pass the retirement decision with its end date to Revenue collection and Accounting. |
+| 4, 9, 14 | mgmt-risk-compliance | risk-appetite-reporting, outbound-disclosure-compliance-check, government-inquiry-response, fraud strategy | Take the immediate shortfall report (retire `mgmt.undecided.forecast-shortfall-escalation` where settled); gate every outward raise document; take over regulator inquiries on filings; receive anonymised findings and the named hand-over for an outside investigator. |
+| other 18 | mgmt-shared-operations | corporate-purchasing | Carry check clearance to Payables. |
+| 1, 4, 8 | (generated) | management tools permissions.yaml, access-capabilities.yaml | Regenerate after the caller changes (BSS advisor added to team-spend-reporting; treasurer removed from issue-supplier-payment). |
+| all | (steward) | management competency-questions.md | Answers that cite the retired undecided codes listed above need retesting. |
+
+## Open points
+
+| Decision | Why it could not be carried through |
+| --- | --- |
+| 4 | Whether the bank mandate needs dual authorization is not stated; the release role is separated, its count is not. |
+| 4 | Which Payables capability supplies "payments due" for tax and penalties (source #565) is not named. |
+| 6 | The set period before a stopped subscription ends, and the set time before a pending resumption becomes an incident, are policy content; parked. |
+| 7 | How a refund "by rule" is computed for part of a period, and how long a receipt waits in suspense, are not stated. |
+| 2 | What follows a board refusal of an allocation, borrowing or terms is not stated. |
+| 2, 14 | How outside counsel is engaged for financing documents and offering filings: Risk & Compliance 14 routes counsel through Disputes & claims for disputes and inquiries only. |
+| 10 | What makes an accounting policy "material" is not stated. |
+| 11 | How the outside tax firm is engaged (Procurement holds outside contracts per Shared Operations 7; the tax hand-over is Shared Operations 16). |
+| 12 | Which statutory filings need final figures, and how the board's approval of the statements reaches Financial statement preparation, are not recorded. |
+| 15 | Whether the stage 7 capital receipt also uses cash flow and treasury management, and what follows a shortfall that is never made good. |
+| other 18 | How check clearance reaches Payables for a team's own purchase (not through Procurement) is not recorded. |
+| other 16 | One authoritative record: no file in this domain kept a second copy that needed removing. |
