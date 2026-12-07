@@ -32,4 +32,16 @@ The Board confirmed the answers to the 544 steward-survey questions on 7 Decembe
 
 ## Pass 2 (after all of pass 1)
 
-The main session applies the graph changes, error codes, domain-map changes and other domains' items; the context-map cartographer adds the implied links to both teams' tables and diagrams; the generators and the seven checks run; open points are gathered in this folder's README.
+Pass 2 applies what the pass 1 notes list, in two stages so that no two agents edit the same file. Every row applied is marked in the notes file it came from by adding ` (applied)` at the end of its last cell; a row that cannot be applied gets ` (not applied: <reason>)` instead. Nobody invents: a row that names no exact change, or that conflicts with another row or with a recorded decision, is not applied and is listed in the README's open points.
+
+**Stage A (in parallel):**
+
+- **Other domains' files:** each domain agent applies the rows addressed to it in every other agent's "Other domains' files" section, in its own domain's files only, following pass 1 steps 3 and 4. It writes what it did in a new section **Pass 2: rows from other domains** at the end of its own notes file (`| From | Decision | File | What changed, or why not |`).
+- **Graphs and domain maps:** one `knowledge-steward` per team applies every "Graph changes needed" row whose team graph is its team, and every "Domain map" row for its team (closing open questions by moving them to a line that cites the decision, and correcting text that states an old position). It runs `python3 scripts/validate_graphs.py` until clean. It does not run the generators.
+- **Context maps:** one `context-map-cartographer` per team adds every "Context-map links implied" row that touches its team to its team's `context-map.md` table and `.dot` source, renders the SVG, checks the PNG and corrects the counts. A link between two teams is added by both teams' cartographers, each on its own side.
+
+**Stage B (after stage A):**
+
+- **Error codes:** one `knowledge-steward` per team applies every "Error codes needed" row for its team's `contracts/errors.md`: adds the new codes (in the file's format), rewords and narrows as listed, and retires a code only when `grep` finds no file outside `errors.md` and the notes that uses it. It then replaces the plain-text placeholders for those codes in its team's contracts with the backticked code.
+
+**Then the main session** runs the generators (`generate_agents.py`, `generate_capability_maps.py`, `generate_catalog_index.py`, `generate_tools.py`) and the seven checks, fixes what remains, and gathers the open points in this folder's README.
