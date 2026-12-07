@@ -4,7 +4,7 @@ Guidance for AI agents working in this repository.
 
 ## What this repository is
 
-The organization ontology of **Durion Software Solutions** (short name **Durion**): how the company is organized, written so that people and AI agents can both use it. It is owned by the **Management Team (Governance)**. It is not a product's ontology: product ontologies live with their Product Teams. It does hold the **rules and guidelines every product ontology follows**, in [`guidelines/product-ontology/`](guidelines/product-ontology/README.md).
+The organization ontology of **Durion Software Solutions** (short name **Durion**): how the company is organized, written so that people and AI agents can both use it. It is produced by the **Durion Product Team**, a Product Team whose product is this ontology, and the **Management Team** receives it as its customer; Governance agrees what becomes authoritative and Standards approves the rules it follows (decided 7 December 2026). It is not the ontology of one of Durion's products for customers: those live with their own Product Teams. It does hold the **rules and guidelines every product ontology follows**, in [`guidelines/product-ontology/`](guidelines/product-ontology/README.md).
 
 Durion's operating model, in one paragraph: Durion is an industry-agnostic software company building AI-native products, each on a product ontology (RAG, knowledge graph, knowledge catalog and MCP tools). **Product Teams approximate autonomous enterprises**: they own a product end to end, have no managers, decide by consensus and share in their product's profits. Three teams make that autonomy work:
 
@@ -53,8 +53,9 @@ scripts/generate_tools.py   assembles each team's permissions.yaml, access-capab
   README.md                 index of agents, skills and the research allow-list (generated)
   research-sources.yaml     every external site agents may research, per agent
   topics.yaml               topics shared across teams, and which agents cover each
-  agents/                   29 domain agents (generated) + 5 support agents (hand-written)
-  agent-memory/durion-founder/MEMORY.md  the founder agent's working notes (committed)
+  teams.yaml                the five agent teams, their members, facilitation and escalation
+  agents/                   29 domain agents (generated) + 4 support agents and 2 founder agents (hand-written)
+  agent-memory/durion-ceo/, durion-cto/  the founder agents' working notes (committed)
   skills/                   workflow skills
 ```
 
@@ -94,12 +95,14 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 
 ## Agents, skills and the invention rule
 
-There is one **domain agent** per domain (for example `mgmt-finance-investor-relations` or `pt-product-development`), generated from the domain maps. There are also five **support agents** (`research-librarian`, `context-map-cartographer`, `ontology-consistency-reviewer`, `knowledge-steward`, `durion-founder`) and a set of workflow **skills**. The full list is in [`.claude/README.md`](.claude/README.md).
+There is one **domain agent** per domain (for example `mgmt-finance-investor-relations` or `pt-product-development`), generated from the domain maps. There are also four **support agents** (`research-librarian`, `context-map-cartographer`, `ontology-consistency-reviewer`, `knowledge-steward`), two **founder agents** (`durion-ceo`, `durion-cto`) and a set of workflow **skills**. The full list is in [`.claude/README.md`](.claude/README.md).
+
+**The agents are arranged in teams, as Durion is** (decided 7 December 2026; [`.claude/teams.yaml`](.claude/teams.yaml)): the **Founder agents** (the CEO and CTO agents, representing the founders), the **Management agents**, the **Business Support agents**, the **Technical agents** and the **Durion Product Team** (the Product Team's domain agents and the four support agents, whose product is this ontology). Each team reaches an answer the way Durion's teams must: by consensus, never by vote, with no tie-breaker inside the team. When its members cannot agree, Business Support facilitates, then the matter is escalated (Governance for the Business Support, Technical and Durion Product Teams; the Founder agents for the Management agents), and the escalation gives direction without deciding. If the team still cannot agree, the matter goes to **The Board**, the user, who is also the tie-breaker between the two founder agents. Use the `team-consensus` skill for any question that needs more than one agent of a team.
 
 - **Only domain agents may use imagination and invention**, only to answer the question put to them, and only inside their own domain. They label invented material as **Proposals**, kept apart from facts and cited evidence.
 - **Everyone else works only from the repository and cited sources:** the main session, the support agents and every skill. When something is missing, report it as an open question. For a design question, use the `route-to-domain-agent` skill to send it to the agent that owns it.
 - Nobody invents facts, figures, laws, citations or decisions. A proposal becomes a decision only when it is recorded in a "Decisions from review" table.
-- **The `durion-founder` agent** answers the steward's questions from the recorded decisions, the founder's intentions ([`principles/founder-intentions.md`](principles/founder-intentions.md)) and the [core principles](principles/principles.md). Where these don't settle a question, it asks the founder, and it adds only the founder's own answers to the intentions file. Its answers are proposals until the founder confirms them. Use the `answer-survey` skill to work through the steward survey with it.
+- **The founder agents** (`durion-ceo`, `durion-cto`) answer the steward's questions from the recorded decisions, the founder's intentions ([`principles/founder-intentions.md`](principles/founder-intentions.md)) and the [core principles](principles/principles.md), and agree their answers between them. Where these don't settle a question, they ask The Board, and they add only The Board's own answers to the intentions file. Their answers are proposals until The Board confirms them. Use the `answer-survey` skill to work through the steward survey with them.
 - **Agents on the same topic cross-reference each other.** `.claude/topics.yaml` groups agents from different teams that cover the same topic (money and books, pricing limits, billing, people, security and others). Each agent checks the others before it answers and reports contradictions as **Cross-team conflicts** instead of resolving them. For a topic question, consult every agent in the topic.
 - External research uses only the hosts in `.claude/research-sources.yaml`.
 - After changing a domain map, run `python3 scripts/generate_agents.py`. Never hand-edit a generated agent.

@@ -1,4 +1,4 @@
-# durion-founder: working notes
+# durion-ceo: working notes
 
 Notes only. An intention counts only if it is in `principles/founder-intentions.md`. Keep this file under 200 lines.
 

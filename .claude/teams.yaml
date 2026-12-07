@@ -1,0 +1,79 @@
+# Agent teams (decided 7 December 2026, Management domain map, Decisions from review).
+#
+# The agents are arranged as Durion's teams are, and they reach answers the way the
+# teams must: by consensus, never by vote, with no tie-breaker inside a team. When a
+# team's agents cannot agree, the matter goes up the team's escalation route. An
+# escalation gives a new perspective; it never decides for the team, which must then
+# agree itself (principle 10; Management decision of 5 December 2026). If the team
+# still cannot agree, the matter goes to The Board.
+#
+# The Board is the user: the person who confirms decisions. The founders are
+# represented by the founder agents. An agent team's consensus is still a proposal;
+# only The Board's answer, recorded in a "Decisions from review" table, is a decision.
+#
+# scripts/generate_agents.py writes a "Your agent team" section into every domain
+# agent from this file, and checks that every agent belongs to exactly one team.
+# The hand-written agents carry the same section by hand. The process is in the
+# team-consensus skill.
+
+board: The Board
+
+teams:
+  founder:
+    title: Founder agents
+    represents: the founders, in the founder roles Durion starts with (CEO and CTO)
+    members: [durion-ceo, durion-cto]
+    facilitation: null
+    escalation: null
+    unresolved: The Board is the tie-breaker between the two founder agents (founder-level decisions may have a tie-breaker; Management decision of 6 December 2026).
+
+  management:
+    title: Management agents
+    represents: the Management Team
+    prefix: mgmt
+    members: []
+    facilitation: bss-coaching-advice
+    facilitation_kind: coaching (Business Support's Coaching & Advice)
+    escalation: founder
+    escalation_kind: the founder agents, whose answer is direction back to the team
+    unresolved: The Board
+
+  business-support:
+    title: Business Support agents
+    represents: the Business Support Team
+    prefix: bss
+    members: []
+    facilitation: bss-coaching-advice
+    facilitation_kind: consensus facilitation (Business Support's Coaching & Advice; Business Support facilitating its own disagreement is a parked question)
+    escalation: mgmt-strategy-governance
+    escalation_kind: Governance, whose answer returns the matter to the team
+    unresolved: The Board
+
+  technical:
+    title: Technical agents
+    represents: the Technical Team
+    prefix: tech
+    members: []
+    facilitation: bss-coaching-advice
+    facilitation_kind: consensus facilitation (Business Support's Coaching & Advice)
+    escalation: mgmt-strategy-governance
+    escalation_kind: Governance, whose answer returns the matter to the team
+    unresolved: The Board
+
+  durion-product:
+    title: Durion Product Team
+    represents: a Product Team whose product is Durion's own organization ontology; the Management Team receives the ontology as its customer
+    prefix: pt
+    members: [research-librarian, context-map-cartographer, knowledge-steward, ontology-consistency-reviewer]
+    member_subdomains:
+      research-librarian: Knowledge acquisition & practitioner research
+      context-map-cartographer: Domain modeling & context mapping
+      knowledge-steward: Catalog stewardship & change control
+      ontology-consistency-reviewer: Catalog stewardship & change control (quality checks before a change is accepted)
+    facilitation: bss-coaching-advice
+    facilitation_kind: consensus facilitation (Business Support's Coaching & Advice)
+    escalation: mgmt-strategy-governance
+    escalation_kind: Governance, whose answer returns the matter to the team
+    unresolved: The Board
+
+# For teams with a prefix, every domain agent with that prefix is a member too.

@@ -7,13 +7,13 @@ sources: [mgmt:model/core-principles]
 
 # The founder's intentions
 
-This file records what the founder intends, in the founder's own words where possible. It sits beside the [core principles](principles.md) and makes them sharper: each entry answers a question the principles leave open. The `durion-founder` agent reads it before answering any question, and adds to it only from the founder's own answers.
+This file records what the founder intends, in the founder's own words where possible. It sits beside the [core principles](principles.md) and makes them sharper: each entry answers a question the principles leave open. The founder agents (`durion-ceo` and `durion-cto`) read it before answering any question, and add to it only from the founder's own answers. The founder answers as **The Board**; entries before 7 December 2026 name the earlier single `durion-founder` agent, which the two founder agents replaced.
 
 An intention is not a decision. A decision is made only when it is recorded in a team's "Decisions from review" table. An intention is what the founder wants such decisions to serve.
 
 ## How an entry is added
 
-1. The `durion-founder` agent, or anyone working on the ontology, finds a question the principles and the recorded decisions don't settle.
+1. A founder agent, or anyone working on the ontology, finds a question the principles and the recorded decisions don't settle.
 2. The question is put to the founder.
 3. The founder's answer is added here as a new entry, with its date, the question, the answer, the principles it refines and the questions it settles.
 4. An entry's answer is never edited. If the founder changes their mind, a new entry says which one it supersedes.
