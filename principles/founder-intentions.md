@@ -71,3 +71,12 @@ An intention is not a decision. A decision is made only when it is recorded in a
 - **Refines:** principle 3 (customers, investors and team members are the three even legs of the tripod).
 - **Settles:** the risk appetite part of steward survey Finance & Investor Relations 19 (owned by Strategy & Governance); where the appetite input to drafting delegated limits comes from (Strategy & Governance 5); the gap that no Governance capability sets the appetite (enterprise risk reporting journey, stage 4); and precondition 1 of risk appetite reporting. Enterprise risk supplies input and reports against the appetite; it does not set it.
 
+### I-8. Nobody accepts a risk above appetite
+
+- **Recorded:** 7 December 2026, from the founder's answer to the durion-founder agent's question R2, relayed by the calling session.
+- **Question:** When a risk stays above appetite after treatment, who may accept it on the corporation's behalf? (A: the Management Team by consensus; B: the board, on the Management Team's proposal; C: the CEO or the CTO by domain; D: nobody.)
+- **Founder's words:** "d"
+- **Founder's intent (paraphrase of option D):** nobody accepts a risk above appetite. It must be treated until it is within appetite, or the appetite is changed by whoever sets it. Under I-7 that is the board, on the Management Team's draft.
+- **Refines:** principles 9 (corporate responsibility is not decentralized) and 3 (the investors' leg); builds on I-7.
+- **Settles:** who accepts a residual risk above appetite (risk treatment journey, stage 3 gap): no acceptance step exists above appetite; the only routes are further treatment or a change to the appetite through its setting path. Also settles the above-appetite parts of steward survey Data Management & Security 11 and Shared Operations 5, and limits any team's or role's acceptance of a risk to risks within appetite. It bears on Strategy & Governance 18 (a treatment that is not agreed) and on Risk & Compliance 6.
+
