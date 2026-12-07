@@ -107,7 +107,7 @@ operations:
         to: "open"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 3]
+    guarantees: [1, 3, 4]
     errors:
       - "mgmt.provider-unavailable.benefits-enrolment-not-confirmed"
     permission: "mgmt:permission/benefits-administration/record-enrolment-confirmation"
