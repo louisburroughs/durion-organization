@@ -12,6 +12,10 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - mgmt:catalog/capability/common-consensus-decision-making
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5)
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
 ---
 
@@ -55,12 +59,13 @@ Settled by a source:
 - **Members do not agree who takes a responsibility.** The allocation is "a negotiated team decision" (graph mode reason), and the Consensus facilitator facilitates "the team's consensus on the allocation" (graph). A dispute goes to the team's consensus decision ([Consensus decision-making](consensus-decision-making.md)); nothing is allocated until the team has decided (Team Management 1 keeps whole-team consensus for any dispute).
 - **What AI shows is not an allocation.** AI "can show load, skills and gaps" (graph mode reason); members agree who takes what. The operating model, as evidence only, proposes "restricted AI access for gap/dependency analysis" and says "AI must not make consequential personnel decisions".
 - **A member's long absence or departure.** Reallocation and cover planning sit in the same subdomain (Technical domain map, Decisions from review, rows on resignation and long absence). Cover has its own capability, [Responsibility cover planning](responsibility-cover-planning.md), whose first precondition this capability makes true.
-- **A change to a member's commitments.** A member's TMLU is negotiated in TMLU negotiation and reviewed in TMLU review (separate candidate capabilities); this capability does not change a TMLU.
+- **A change to a member's commitments.** A member's TMLU is negotiated in TMLU negotiation and reviewed in TMLU review (separate candidate capabilities); this capability does not change a TMLU. Allocation comes first; a TMLU or commitment change is then negotiated with the member and affected colleagues and recorded in Responsibilities & TMLUs (Talent Development other 12).
+- **Needs before allocation.** A team's needs are identified with Business Support's TMLU facilitation before responsibilities are allocated, in every journey, including a rebuilt team (Coaching & Advice 5).
+- **A placed person.** A person the Management Team places holds responsibilities only once the Technical Team has admitted the person by consensus (Talent Development 7).
+- **The development plan.** It bears on the first TMLU, weighed in TMLU negotiation; the allocation comes before it (Talent Development 9).
 
 Not settled; each is an open question:
 
-- Whether a new hire placed in the team by the Management Team is a member who can hold responsibilities on placement alone (journey stage 1, gap).
-- How the development plan and the first responsibilities and TMLU relate (journey stage 7, gap).
 - No responsibility fits the new member's assessed starting point, or the member takes none.
 
 ## Rules it depends on
@@ -90,8 +95,8 @@ Which member holds which responsibility, a member's load and skills, and a membe
 
 ## Open questions
 
-1. **Is a placed new hire a member on placement alone?** The journey's stage 1 gap: "The domain map does not say whether a new hire placed by the Management Team also needs the Technical Team's own selection (Membership & hiring) or arrives by placement alone." `tech:journey/graduate-and-developing-employee-placement` has an "Admission to membership" stage before "Allocation of initial responsibilities". Until it is decided, whether the person can be allocated responsibilities at stage 7 cannot be checked.
-2. **How do the development plan and the first responsibilities relate?** The journey's stage 7 gap: "how the development plan and the first TMLU relate is not decided". Nothing says whether a person in development takes the same kind of responsibilities as other members, or whether the plan limits or shapes them.
+1. *Closed (Talent Development 7):* a placed new hire is a member only once the Technical Team admits the person by consensus (`tech:journey/graduate-and-developing-employee-placement` already has an "Admission to membership" stage before allocation). Which Membership & hiring capability records the admission is still to be named in the graph.
+2. *Closed (Talent Development 9 and other 12):* allocation comes first and the plan is weighed in TMLU negotiation. Whether a person in development takes the same kind of responsibilities as other members is not stated.
 3. *Closed (Team Management 1, 7 December 2026):* an allocation needs the agreement of those affected (the member and affected colleagues); only a dispute goes to the whole team's consensus.
 4. **Which capability sets the team's responsibilities out** before they are allocated is not named. `tech:journey/first-tmlu-agreement` stage 1 uses Business Support's TMLU needs identification alongside this capability.
 5. **Where the allocation is recorded, and for how long.** The domain map says the team keeps its own TMLU records; it does not say whether the allocation is a separate record. The retention schedule reaches the records each team keeps itself (Technical domain map, Decisions from review).

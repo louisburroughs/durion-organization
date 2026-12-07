@@ -24,8 +24,8 @@ operations:
       Use it when a Management Team subdomain or the workplace technology plan has stated a need
       for something to be bought for the corporation and a supplier has been chosen.
     when_not_to_use: >-
-      Do not use it for a Product Team's own purchase; the team places its own order. It chooses
-      no supplier, places no order and commits no money.
+      Do not use it for a Product Team's or the Business Support Team's own purchase; the team
+      places its own order. It chooses no supplier, places no order and commits no money.
     inputs:
       - fact: "The need for a purchase"
         from: "open"
@@ -174,11 +174,12 @@ operations:
       - fact: "The purchase for payment"
         to: "mgmt:subdomain/payables"
         personal_data: false
+        note: "Carries the clearance of the vendor checks; Payables pays only a cleared purchase (Finance & Investor Relations other 18)."
       - fact: "That the order is placed"
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4, 6, 8, 11]
+    guarantees: [1, 2, 3, 4, 6, 8, 11, 12]
     errors:
       - "mgmt.not-ready.purchase-order-not-approved"
       - "mgmt.provider-unavailable.supplier-order-not-confirmed"

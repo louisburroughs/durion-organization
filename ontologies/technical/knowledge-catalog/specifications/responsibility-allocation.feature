@@ -46,3 +46,21 @@ Feature: Responsibility allocation
     Given an AI agent has shown the members' load, skills and the gaps in the allocation
     When no member has agreed to take a responsibility
     Then nothing is allocated on what the AI agent has shown
+
+  Scenario: The team's needs are identified before responsibilities are allocated
+    Given the team identifies its needs with Business Support's TMLU facilitation
+    When responsibilities are to be allocated
+    Then the needs are identified first
+    And the allocation follows them
+
+  Scenario: Allocation comes before the TMLU is negotiated
+    Given a new member's first responsibilities have been agreed
+    When the member's first commitments are taken up
+    Then they are negotiated with the member and the affected colleagues in TMLU negotiation
+    And the development plan is weighed there, not in the allocation
+
+  Scenario: Nothing is allocated to a placed person the team has not admitted
+    Given the Management Team has proposed a person's placement in the Technical Team
+    And the Technical Team has not admitted the person by consensus
+    When a responsibility is to be allocated to the person
+    Then nothing is allocated to the person

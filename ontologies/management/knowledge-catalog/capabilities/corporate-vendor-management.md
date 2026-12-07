@@ -13,6 +13,8 @@ sources:
   - mgmt:catalog/contract/corporate-purchasing
   - mgmt:catalog/contract/renewal-and-licence-tracking
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
 ---
 
 # Corporate vendor management

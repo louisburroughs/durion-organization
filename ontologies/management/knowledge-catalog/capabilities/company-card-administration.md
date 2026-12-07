@@ -16,6 +16,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
 ---
 
 # Company card administration
@@ -95,7 +96,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. **Who may hold a card, with what limit, and who decides.** The graph says limits "run by rule"; no rule is recorded. Whether a limit is tied to the team's budget or to the delegated limits Governance sets is not stated.
-2. **Who asks for a card, and whether the card holder's team confirms it.** The spend is charged to the team's budget, which the team owns; no context-map row carries a request from a team to Payables.
+2. **Who asks for a card, and whether the card holder's team confirms it.** The spend is charged to the team's budget, which the team owns; no context-map row carries a request from a team to Payables. Card *spend* is settled for the Business Support Team: it confirms its own card spend against its operating budget, as a Product Team does, and Payables pays (Business Support decision Team Management 12). Who asks for a card, and whether the team confirms the card itself, stay open.
 3. The leaver signal: no context-map row carries it from Employment & separation to Payables. The existing codes `mgmt.undecided.leaver-signal-not-defined` and `mgmt.not-ready.no-leaver-signal` (written for workplace technology) are reused.
 4. Whether withdrawing a leaver's card waits for a role holder's approval (the graph's mode reason says withdrawing needs approval; a leaver's card "must be withdrawn").
 5. How spend on a card is matched to a team and to evidence, and what follows when it cannot be.

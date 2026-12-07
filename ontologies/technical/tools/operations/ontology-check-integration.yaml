@@ -227,10 +227,16 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/ontology-check-integration/pipeline-steps-available"
+    direction: emits
+    fact: "Approved pipeline steps"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "pt:subdomain/devops"
+    operation: "tech:operation/ontology-check-integration/publish-pipeline-steps"
 
 open_questions:
-  - "No event is emitted: the row by which approved steps reach a Product Team is undecided (contract open question 1); once decided, the event references that row's cross-domain contract."
-  - "No step is packaged to stop a team's pipeline on a failed check (contract open question 2)."
+  - "Whether a failed step blocks a team's pipeline is set by the team (Knowledge Engineering 2); no step carries a blocking effect set here."
   - "Automation from Automation & agent tooling has no cross-domain contract (contract open question 4)."
   - "Other journeys use this capability; those uses are outside this design."

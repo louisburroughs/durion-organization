@@ -112,7 +112,7 @@ Edges to other capabilities of `bss:journey/vulnerability-remediation`. Report o
 | Component advisory and withdrawal | requires | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Precondition 3 holds only because the register gives the adopting teams (register contract, guarantee 3; stage 2 before stage 3) |
 | Recommended component watch (`tech:capability/recommended-component-watch`) | precedes | Component advisory and withdrawal | Order only: stage 1 before stage 3. The watch passes on an approved change to a recommendation "for warning adopters" (watch contract, Outputs), but a fault can also come from Vulnerability tracking, so not `requires` |
 | Component advisory and withdrawal | parallel_with | Vulnerability tracking (`bss:capability/vulnerability-tracking`) | Same stage (3); no context-map row carries a confirmed fault between them (entry, open questions 4 and 6) |
-| Component advisory and withdrawal | parallel_with | Security risk assessment (`bss:capability/security-risk-assessment`) | Same stage (3); whether the advisory waits for the rating is open (entry, open question 1) |
+| Component advisory and withdrawal | parallel_with | Security risk assessment (`bss:capability/security-risk-assessment`) | Same stage (3); the rating follows the single notice and is not waited for (Data Management & Security 6) |
 | Component advisory and withdrawal | triggers | Component maintenance and release (`tech:capability/component-maintenance-and-release`) | A decision to correct starts a corrected release there (that contract, Inputs, "That a corrected release is needed"; its entry, Starts when) |
 | Component advisory and withdrawal | precedes | Live product maintenance (`pt:capability/live-product-maintenance`) | Order only: stage 3 before stage 4; the team fixes its own product, and no source says the advisory is what starts that work |
 
@@ -126,9 +126,9 @@ Edges to other capabilities of `bss:journey/vulnerability-remediation`. Report o
 
 ## Open questions
 
-1. Whether an advisory waits for Security risk assessment's rating (entry, open question 1).
+1. Settled in part: one notice for a vulnerability, from Vulnerability tracking, with the rating following (Data Management & Security 6; guarantee 10). How a correction or withdrawal is joined to it is open (entry, open question 1). The codes `tech.undecided.advisory-order-against-security-rating` and `tech.undecided.advisory-reach-beyond-register` are no longer used here.
 2. Whether, and by when, an adopting team must act (entry, open question 2).
-3. How teams not shown in the register are reached (entry, open question 3).
+3. Settled: adoption counts from each team's shipped-component records (Architecture & Standards 9; Data Management & Security 6). A context-map row for reading those records is still needed (entry, open question 3).
 4. The hand-overs with no context-map row, in both directions with Business Support and out to Product engineering (entry, open question 4).
 5. Withdrawing the standard billing integration (entry, open question 5).
 6. Who confirms the fault, and what follows an advisory found wrong (entry, open question 6).

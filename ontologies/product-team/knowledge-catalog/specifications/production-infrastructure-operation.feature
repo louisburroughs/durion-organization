@@ -61,3 +61,15 @@ Feature: Production infrastructure operation
     When the product's switch-off is asked for
     Then the data under the hold is preserved first
     And only then is the product switched off on the Delivery engineer's approval
+
+  # Product Team decisions-steward-survey.md, Product Evolution 13: Product retirement execution holds the plan and
+  # orders the switch-off; Production infrastructure operation carries it out.
+  Scenario: The switch-off is carried out on Product retirement execution's order
+    Given every customer environment closure is confirmed or recorded as an exception
+    And data under any legal hold is preserved
+    And Product retirement execution has not ordered the switch-off
+    When the product's switch-off is asked for
+    Then the product is not switched off
+    When Product retirement execution orders the switch-off
+    And the Delivery engineer approves it
+    Then the product is switched off

@@ -21,6 +21,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
 ---
 
 # Company card administration: capability contract
@@ -107,7 +108,7 @@ Edges to other capabilities of the journey *Setting and managing the team's oper
 
 *Proposed after Finance & Investor Relations 8 and 9* (the graph is not changed here; see the knock-on notes): at a product's end, Company card administration `requires` Product retirement execution (`pt:capability/product-retirement-execution`) for the cards to withdraw; and its settlement `requires` Financial fraud controls (`mgmt:capability/financial-fraud-controls`) for the release of a hold.
 
-The edges with Team purchase payment and Employee expense reimbursement (`parallel_with`) are in those capabilities' contracts. No edge is reported to Operating budget management (`bss:capability/operating-budget-management`, stage 3): whether the team confirms a card or its spend is open.
+The edges with Team purchase payment and Employee expense reimbursement (`parallel_with`) are in those capabilities' contracts. No edge is reported to Operating budget management (`bss:capability/operating-budget-management`, stage 3): the Business Support Team confirms its own card spend against its budget (Team Management 12), but which capability passes the confirmation to Payables is for `bss-team-management` to name, and whether a team confirms a card itself is open.
 
 ## Links
 

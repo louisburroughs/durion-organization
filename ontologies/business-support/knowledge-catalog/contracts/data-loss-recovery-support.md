@@ -20,7 +20,7 @@ sources:
 
 # Data loss recovery support: capability contract
 
-Promises a Product Team that finds customer data lost or corrupted inside its product without a security breach that Data governance & stewardship will help it establish what was lost, who owns it and the state to restore it to, and help it prepare its account of actions taken; that the Privacy officer joins when personal data is involved; and that a security cause moves the case to Security operations & incident response. The team keeps the loss, the restoration and the report. Written for *Preparing a team for the loss of a critical vendor* (`bss:journey/vendor-dependency-preparation`, stage 4), where **what the capability does is not recorded**: no input, output, precondition or guarantee below is specific to that stage (open question 1).
+Promises a Product Team that finds customer data lost or corrupted inside its product without a security breach that Data governance & stewardship will help it establish what was lost, who owns it and the state to restore it to, and help it prepare its account of actions taken; that the Privacy officer joins when personal data is involved; and that a security cause moves the case to Security operations & incident response. The team keeps the loss, the restoration and the report. First written for *Preparing a team for the loss of a critical vendor* (`bss:journey/vendor-dependency-preparation`, stage 4); it was decided on 7 December 2026 (Business Support steward survey, Procurement Advisory 8) that the capability leaves that stage, where exit and data-return terms sit in Vendor management advice with Contract support.
 
 ## Inputs
 
@@ -30,7 +30,6 @@ Promises a Product Team that finds customer data lost or corrupted inside its pr
 | The confirmation of the cause | That no security incident lies behind the loss, or that one does | Security operations & incident response, Security incident responder (graph edge, same domain) | no | always, before restoration is worked on |
 | What the catalog records | The data assets involved and their owners as recorded | Data governance & stewardship (data catalog; Business data ownership assignment) (same subdomain) | no | when the assets are catalogued |
 | The Privacy officer's participation | The check whether the loss triggers a notification duty | Privacy & data protection (same domain; decision from review) | no | when personal data is involved |
-| What the vendor holds and the data-return terms sought | Open: not recorded for this journey (open question 1) | Open | Open | Open |
 
 ## Outputs
 

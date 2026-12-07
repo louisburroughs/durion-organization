@@ -8,9 +8,10 @@
 # an unfulfilled TMLU commitment is one case of this capability (steward survey, Coaching &
 # Advice 8); its scenarios come from the former specification of TMLU commitment conflict
 # coaching. Who may ask, how a request arrives and closes, and what is told follow Coaching &
-# Advice 2 to 4. No scenario covers whether resolution must be attempted before a removal, what
-# else is kept of an engagement, or a complaint raised in conflict coaching: all are open
-# questions in the capability entry or belong to other capabilities.
+# Advice 2 to 4. Between teams and a complaint raised in coaching follow the Product Team's
+# steward survey, Management 14. No scenario covers whether resolution must be attempted before
+# a removal, what else is kept of an engagement, or a complaint of which law puts the employer
+# on notice: all are open questions in the capability entry or belong to other capabilities.
 Feature: Conflict coaching
   The people in a disagreement are coached, at their request, and advised on ways through it,
   so that they reach their own resolution.
@@ -26,6 +27,19 @@ Feature: Conflict coaching
     When the Conflict coach is asked to carry proposals between them or to stand between them as a neutral party
     Then the Conflict coach declines
     And the people are coached and advised on ways to work it through themselves
+
+  Scenario: The Conflict coach is no go-between between teams either
+    Given people of two different teams are in a disagreement and have asked for conflict coaching
+    When the Conflict coach is asked to carry proposals between the teams or to stand between them as a neutral party
+    Then the Conflict coach declines
+    And each person who asked is coached on ways to work it through
+
+  Scenario: A complaint raised in conflict coaching is pointed to Human Resources
+    Given a person in conflict coaching raises a complaint
+    And no law puts the employer on notice of it
+    When the Conflict coach answers
+    Then the person is pointed to Human Resources, to take the complaint there themselves
+    And the Conflict coach passes nothing of it on
 
   Scenario: Conflict coaching gives no approval of a removal and no opinion on it
     Given members who raised that a member should leave the team have been given conflict coaching

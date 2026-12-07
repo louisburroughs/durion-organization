@@ -24,6 +24,10 @@ sources:
   - mgmt:catalog/specification/obligations-register-publication
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - ontologies/management/knowledge-graph/graph.yaml and ontologies/business-support/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
 ---
 
 # Compliance to Regulatory & compliance advisory, legal obligations: cross-domain contract
@@ -86,7 +90,6 @@ The register is the single source: there is no separate Business Support view of
 | --- | --- | --- |
 | A version that is not approved is asked for as published | `mgmt.not-ready.obligations-version-not-approved` | Use the last published version |
 | Nothing is published for the subject and place asked about | `mgmt.not-found.obligation-not-in-register` | Do not read the absence as "no obligation"; ask Compliance to have the subject identified |
-| The register and Business Support's view of the obligations differ | `mgmt.undecided.register-and-advisory-view-differ` | Stop and raise the open question; the published version stands meanwhile |
 | An obligation has changed and no agreed message tells those who rely on it beyond this link | `mgmt.undecided.obligation-change-notice` | Stop and raise the open question |
 
 ## Links
@@ -94,12 +97,12 @@ The register is the single source: there is no separate Business Support view of
 - Capability contracts on each side: Compliance: [`obligations-register-publication`](obligations-register-publication.md). Regulatory & compliance advisory: `bss:catalog/contract/legal-constraint-explanation` (being written by Business Support's Legal agent in the same run; not checked here) and, for the return flow, `bss:capability/legal-obligation-tracking` (no contract yet).
 - Specifications: [`../specifications/obligations-register-publication.feature`](../specifications/obligations-register-publication.feature)
 - Rules: [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
-- Decisions: none recorded for this link.
+- Decisions: steward survey, Business Support, Legal 14 and People Enablement 3 (7 December 2026).
 
 ## Open questions
 
-1. Which side is the source when the register and Business Support's "current view of the legal obligations that bind Durion" differ. The link is two-way in both maps and neither says.
+1. *Decided 7 December 2026 (steward survey, Business Support, Legal 14):* the register is the single source; Regulatory & compliance advisory watches the law and passes changes to Compliance. `mgmt.undecided.register-and-advisory-view-differ` is no longer raised.
 2. The form of the published language and of the notice of a new version (Management context map, Next steps, item 2).
 3. "Obligation", "obligations register" and "required control" are in no glossary.
-4. This link does not reach People Enablement. In `bss:journey/framework-or-law-change-realignment` a changed employment obligation must reach People-practice training & materials; whether it travels on this link and then inside Business Support (Legal to People Enablement), or needs a row of its own, is not decided. No context-map row from Regulatory & compliance advisory to People-practice training & materials was checked or assumed here: that is Business Support's side.
-5. Who engages outside counsel: the Management context map links external legal counsel to Compliance; Business Support has `bss:capability/outside-counsel-engagement`. Not reconciled.
+4. *Decided 7 December 2026 (steward survey, Business Support, People Enablement 3):* a changed employment obligation reaches People-practice training & materials because it reads the published register directly, not over this link; it asks Regulatory & compliance advisory only when it needs an explanation. Whether that reading needs a context-map row of its own is not decided.
+5. Who engages outside counsel. *Decided in part:* there is one outside counsel relationship (steward survey, Business Support, People Enablement 17 and Legal 17), and counsel for disputes and government inquiries is instructed from Disputes & claims (steward survey Risk & Compliance 14). The Management context map still links external legal counsel to Compliance.

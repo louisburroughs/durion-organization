@@ -18,6 +18,10 @@ sources:
   - tech:catalog/contract/sandbox-provisioning
   - tech:catalog/contract/non-production-isolation
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
 ---
 
 # Pipeline tooling provision
@@ -65,7 +69,9 @@ Settled by a domain or context map, or a catalog rule:
 - **Binds no team.** Adoption is driven by demonstrated value; only standards approved by the Management Team's Standards subdomain bind (Technical domain map, purpose, "Demonstrate, don't police"; context map, open host service "Tooling the teams run themselves"). The graph's mode reason says every Product Team's pipeline "inherits" a release; that is read here as the reason for approval, not as an obligation (Open questions 4).
 - **A release is not a recommendation.** Recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)).
 
-- **Released directly, versioned and approved by a second person.** This subdomain releases directly on the row "pipeline tooling, CI checks", with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder; no validation or packaging stage is a gate (decision, Delivery Practices & Tooling 4).
+- **Released directly, versioned and approved by a second person.** This subdomain releases directly on the row "pipeline tooling, CI checks", with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder; no validation or packaging stage is a gate (decision, Delivery Practices & Tooling 4). Tooling is released by the domain that builds it, not through Component maintenance and release, which handles shared components products embed (decision, Architecture & Standards 10).
+- **An adopted check is an optional input the team's pipeline enforces.** A team fits the tooling to its own choices, with help on request; once it adopts a check, the check is one of Delivery pipeline operation's checks in DevOps and a failure returns the change. Only Management-approved standards bind (decisions, Product Development 3 and 8).
+- **Faults are warned about from here.** A fault in tooling supplied here that is not a packaged innovation is handled by this subdomain, which warns its adopters using the one register, not through Adopter fault notification; a team's failed change caused by the tooling is reported here as a tooling fault, with help through Technology transfer support (decision, Experimentation & Innovation 4).
 
 Following from the candidate mode (not a decision):
 

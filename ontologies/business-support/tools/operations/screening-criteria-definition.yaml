@@ -51,7 +51,6 @@ operations:
     errors:
       - "bss.not-ready.role-not-open"
       - "bss.not-ready.screening-not-requested"
-      - "bss.undecided.criteria-equal-employment-check"
       - "bss.declined.selection-stays-with-team"
     permission: "bss:permission/screening-criteria-definition/propose-screening-criteria"
     callers:
@@ -61,7 +60,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether and how criteria are checked against equal-employment rules is open (contract open question 2), as is whether they must stay within published role competencies (3)."
+    open_note: "Whether criteria must stay within published role competencies is open (contract open question 3). The check against the published hiring practices and US federal equal-employment rules is made before the criteria are recorded as agreed (guarantee 5; Team Management 2)."
 
   - id: "bss:operation/screening-criteria-definition/record-agreed-criteria"
     purpose: "Record that the requesting team has agreed the screening criteria for its role, so screening may start against them."

@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1)
 ---
 
 # Sourcing options advice: capability contract
@@ -31,7 +32,7 @@ Promises a team that asks for it the sourcing routes open to it for the need it 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for advice | That a team asks what to buy and how it could be sourced (entry, "Starts when") | Purchasing & outside services (Product Team), over the row "sourcing and vendor advice", which both maps show one-way, out to the team (Open question 6) | no | always |
+| Request for advice | That a team asks what to buy and how it could be sourced (entry, "Starts when") | Purchasing & outside services (Product Team), over the row "sourcing and vendor advice", which both maps show one-way, out to the team (Open question 6). For Business Support's own outside coaching or legal help: the owning role, the Self-management coach (`bss:role/self-management-coach`) or the Regulatory advisor (`bss:role/regulatory-advisor`) (Service Management 1) | no | always |
 | The need | What the team needs a good or an outside service for, as the team states it (specification, Background) | Purchasing & outside services (Product Team) | no. Whether a need can name an outside provider who is one person is not recorded (Open question 8) | always |
 | Partner requirements | What the team needs from a recruiting partner (Recruiting partner search contract, Outputs) | Recruiting partner sourcing (Business Support), over the row "partner requirements" | no | when the need is a recruiting partner |
 | The team's budget | Open: recorded as arriving over the row "team budgets" (that cross-domain contract); meanwhile the team states it itself | Pricing, budgeting & expense advisory (Business Support) | no (subject to that contract's open questions) | Open |
@@ -44,7 +45,7 @@ Promises a team that asks for it the sourcing routes open to it for the need it 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Sourcing options | The sourcing routes open to the team for its need, with a pointer to a vendor held for every product where one serves the need; advice the team may follow or not | Purchasing & outside services (Product Team). In this journey, whether directly or through Recruiting partner sourcing is Open (Open question 7) | no (subject to Open question 8) |
+| Sourcing options | The sourcing routes open to the team for its need, with a pointer to a vendor held for every product where one serves the need; advice the team may follow or not | Purchasing & outside services (Product Team). In this journey, through Recruiting partner sourcing in one hand-back with the fitting partners (guarantee 6; People Enablement 11). For Business Support's own outside help, the owning role that asked (Service Management 1) | no (subject to Open question 8) |
 | The vendors under consideration | Which vendors the options brought into view, for guidance on the team's choice | Vendor management advice (same domain), row "vendors chosen"; what passes and when is Open (Open question 5) | no (subject to Open question 8) |
 | Record of the advice | Open (entry, open question 11) | Open | Open |
 
@@ -64,6 +65,7 @@ Promises a team that asks for it the sourcing routes open to it for the need it 
 7. Where the need is a technical component, the options point the team to a service request for the Technical Team's build-or-buy evaluation and vendor and licence assessment; no build-or-buy decision is taken here. Scenario: "A technical component is pointed to the Technical Team by service request". Procurement Advisory 4.
 8. Where the need is for something used across teams, the options state that the Management Team's Procurement buys it and holds the contract; where it is the team's own AI model provider account, that the team buys and holds it within its limits. Scenarios: "Something used across teams is bought by the Management Team's Procurement"; "A team's own AI model provider account is bought by the team within its limits". Procurement Advisory 4.
 9. Where the advice follows a vendor incident, it draws on the summary of the incident's outcome and the notification decision and never on the incident record. Scenario: "Advice after a vendor incident draws on a summary, not the incident record". Procurement Advisory 10.
+10. Where Business Support lacks coaching or legal capacity and buys outside help for its own services, the owning role receives the same advice a team would, as the first part of the purchase stage (sourcing advice, contract, signature routing) before the engagement; the purchase is from Business Support's own team budget, within its limits, and the advice chooses and approves nothing. Service Management 1. No scenario yet: the specification was not in the request from `bss-service-management`.
 
 ## Error behaviour
 

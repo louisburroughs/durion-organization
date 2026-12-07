@@ -68,6 +68,8 @@ Promises the Technical Team that it can tell whether it has enough experienced m
 
 No policy or invariant in any catalog governs this capability (entry, Rules it depends on). The contract adds none.
 
+- Management steward survey decision of 7 December 2026: Team Management 7 (guarantee 2: raised in one act, without a separate approval). Technical steward survey decisions of 7 December 2026: Talent Development 6 (precondition 3, guarantee 6) and Team Management 6 (use in stage 5 of `tech:journey/membership-adjustment-after-transfer`).
+
 - The decisions of 5 December 2026 (Management domain map, Decisions from review; carried in `mgmt:catalog/contract/common-need-identification`): guarantee 4.
 - "The team keeps its own TMLU records" (Technical domain map, Responsibilities & TMLUs) and the common need's wording that a stated need never names a person (`mgmt:catalog/capability/common-need-identification`, Personal data): guarantee 5 and the Personal data column.
 
@@ -76,7 +78,6 @@ No policy or invariant in any catalog governs this capability (entry, Rules it d
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Mentor capacity monitoring | triggers | Staffing needs planning (`tech:capability/staffing-needs-planning`) | A raised mentor shortfall is one of the triggers of the staffing need ("a skill gap, a mentor shortfall or a cover gap", `tech:journey/member-hiring`, trigger; `tech:journey/mentor-capacity`, stages 1 and 2; graph relation to Membership & hiring, "action on mentor shortfalls"). Not `requires`: a staffing need can be stated with no shortfall |
-
 | Mentor capacity monitoring | triggers | Advancement and transfer reporting (`tech:capability/advancement-and-transfer-reporting`) | A persistent shortfall stated here is reported there (guarantee 6; Talent Development 6; `tech:journey/mentor-capacity`, stages 1 and 5). Replaces the earlier `precedes` |
 
 No edge to Responsibility cover planning is reported: the two are used in the same stage, and no source shows one depending on or starting the other.
@@ -93,7 +94,7 @@ No edge to Responsibility cover planning is reported: the two are used in the sa
 
 1. No context-map row carries a raised shortfall from Mentoring & skill growth to Membership & hiring, so no cross-domain contract was written and the output is named as a fact only (entry, open question 4).
 2. Precondition 3 cannot be met today: the team has set no measure of enough experienced mentors or of persistence, and there is no definition of an experienced mentor or of a person in development (entry, open question 1). Every guarantee holds only once it does. That the team sets it is decided (Talent Development 6).
-3. Whether the Talent pathway steward confirms a shortfall before it is raised (entry, open question 5). The contract follows the graph's candidate mode: raised without a confirmation.
+3. *Closed (Management steward survey, Team Management 7):* a mentor shortfall is raised in one act, without a separate approval, before it reaches Membership & hiring; the Talent pathway steward does not confirm it first (guarantee 2).
 4. What withdraws or closes a raised shortfall (entry, open question 6); no error or output covers it.
 5. When the comparison is made, and when a noted fact is out of date (entry, open question 3).
-6. The other journeys that use the capability (a placement, reporting) are not covered by this contract; the persistent shortfall of `tech:journey/mentor-capacity` is (guarantee 6).
+6. The other journeys that use the capability (a placement, reporting) are not covered by this contract; the persistent shortfall of `tech:journey/mentor-capacity` is (guarantee 6). Decided that stage 5 of `tech:journey/membership-adjustment-after-transfer` also uses the capability, so a transfer out is checked for a mentor shortfall (Team Management 6); the graph change is for pass 2. No edge to that journey's other capabilities is reported: no source shows one depending on or starting the other.

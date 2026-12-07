@@ -17,6 +17,7 @@ providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
 provider", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     HOST [label="Cloud & technology
 providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    CSYS [label="Customers' systems", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
   }
   subgraph cluster_bst { label="Product Team"; fontsize=28; fontcolor="#ffffff"; style="rounded,filled"; fillcolor="#1c2e48"; color="#1c2e48"; margin=28;
   subgraph cluster_DV { label="Product Development"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
@@ -87,7 +88,9 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   CAND -> MB [label="applications, interviews", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   BILL -> PS [label="subscriptions, invoices", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   HOST -> DO [label="hosting, services", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  { rank=min; CUST PROS PRAC REF MCH OSP CAND BILL HOST }
+  CUST -> OE [label="help content, one source to help centre & in-product help", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=back];
+  CSYS -> PD [label="integration with a new customer's systems", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  { rank=min; CUST PROS PRAC REF MCH OSP CAND BILL HOST CSYS }
   { rank=same; PD DO RI MK SA PS BA SU CS FD DM KA CA CT UX OE }
   { rank=same; CD MB RT PJ BU PP PU RM LI NP SC }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;

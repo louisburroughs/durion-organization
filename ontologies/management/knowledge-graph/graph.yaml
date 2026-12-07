@@ -3559,7 +3559,7 @@ nodes:
       hands_from: ["Technical Team transfer pathways (tech-talent-development)"]
       stages:
         - name: "Receipt of the agreed move"
-          roles: ["tech:role/talent-pathway-steward", "pt:role/membership-coordinator", "tech:role/membership-coordinator"]
+          roles: ["tech:role/talent-pathway-steward", "pt:role/membership-coordinator", "tech:role/membership-coordinator", "mgmt:role/reward-and-retention-specialist"]
         - name: "Update of role, pay and agreement"
           roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/employment-and-separation-officer"]
         - name: "Change of profit-share eligibility (corporate to product, or the reverse)"
