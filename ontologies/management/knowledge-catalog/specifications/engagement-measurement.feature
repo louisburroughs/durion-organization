@@ -8,9 +8,10 @@
 #          ontologies/management/domain-models/context-map.md (Organizational well-being and Talent retention,
 #          engagement signals, both ways),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/benefits-programme-renewal stage 1;
-#          mgmt:journey/engagement-and-retention-review stage 1)
+#          mgmt:journey/engagement-and-retention-review stage 1),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17)
 # rules: none in a catalog; the recorded statements are listed in capabilities/engagement-measurement.md
-# Not covered, because undecided: how engagement is measured (what is asked or observed, of whom, how often);
+# Not covered, because undecided: what the anonymous survey asks, of whom and how often;
 # the privacy limits AI works within; the level of aggregation and a group too small for one; a person who does
 # not take part; a signal that holds a complaint; what a team learns about itself; how long answers are kept.
 # See Open questions in capabilities/engagement-measurement.md.
@@ -38,3 +39,14 @@ Feature: Engagement measurement
     Given engagement signals have been gathered across the workforce
     When what one person answered is asked for from outside Human Resources
     Then nothing about an individual is returned
+
+  Scenario: Engagement signals come from anonymous surveys and are shared in aggregate only
+    Given an engagement survey is run across the workforce
+    When the answers are gathered
+    Then no answer is tied to a person
+    And Talent retention and benefits advisers receive the signals in aggregate only
+
+  Scenario: Coaching patterns arrive only after a privacy check
+    Given patterns from coaching are offered as engagement signals
+    When they have not passed a privacy check
+    Then they are not taken in

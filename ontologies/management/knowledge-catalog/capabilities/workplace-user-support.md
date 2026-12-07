@@ -86,7 +86,7 @@ Settled by a recorded decision:
 
 ## Open questions
 
-1. **The limits within which AI resolves a request on its own** are not set, nor is who sets them (Workplace service management defines how support is "offered, requested and resolved", and has no entry). Until they are set, no rule says which requests a person must take.
+1. **The limits within which AI resolves a request on its own.** Decided (Shared Operations 15) that they are set in the capability's approved offering, read here as the support offering approved in Workplace service management, and that a person confirms each irreversible or outward effect. What the offering states is not yet recorded, so no rule yet says which requests a person must take.
 2. **What first-day support adds to an ordinary support request.** The stage lists the capability with no gap and no description: whether support reaches out to every new employee on the first day, or only answers when asked, is not recorded.
 3. **How a new employee asks for help when the device or the accounts do not work**, and whether support may talk to a person before the first day.
 4. **The hand-over of a suspected security incident** to Business Support's Security incident response has no context-map row; nor does the request for access to Identity & access management from support (the one row between Workplace technology & support and Identity & access management carries the joiner signal and the accounts created).

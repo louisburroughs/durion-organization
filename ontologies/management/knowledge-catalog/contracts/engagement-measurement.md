@@ -103,7 +103,8 @@ No edge is reported to the other capabilities of the journey (obligations regist
 
 1. Preconditions 1 and guarantees 2 and 5 rest on the capability's candidate mode, not on a recorded decision; the limits they name are not recorded.
 2. The gathering itself has no scenario and its inputs are open, because how engagement is measured is not decided (entry, open question 1).
-3. What Talent retention receives, and what it sends back the other way of the same context-map row (entry, open questions 5 and 6).
+3. What Talent retention receives is settled (aggregates only, guarantee 6); what it sends back the other way of the same context-map row is open (entry, open question 6). `mgmt.undecided.engagement-signals-shared-within-human-resources` is no longer used here.
+7. The coaching patterns and the aggregates for benefits advisers have no context-map row.
 4. The Technical Team's journey `tech:journey/talent-practice-review` uses this capability at "Collection of member feedback"; this contract has no output for it (Outputs, last row).
 5. Whether take-up of the benefit plans is an engagement signal (entry, open question 10). If it is, benefits administration's contract needs an aggregate output for it.
 6. Aggregate people-risk reporting (`mgmt:capability/aggregate-people-risk-reporting`) has no catalog entry yet; whether it draws on engagement signals is not recorded, and no output is named for it here.

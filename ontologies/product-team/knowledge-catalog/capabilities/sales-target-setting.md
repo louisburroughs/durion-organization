@@ -55,6 +55,7 @@ The team has agreed by consensus the sales targets and their measures, and they 
 
 Settled by recorded text:
 
+- The targets are to reach the team's budget: they reach Team budget & P&L only as the revenue expectation, never directly (steward survey, Marketing & Analytics Enablement other 18).
 - The team does not reach consensus on the draft: there are no agreed sales targets; no vote or tie-breaker settles them ([Consensus, never voting](../invariants/consensus-not-voting.md)).
 - The team asks Business Support to set its targets: Business Support declines and supplies the method and help in applying it ([Marketing and analytics: methods and training only](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)).
 

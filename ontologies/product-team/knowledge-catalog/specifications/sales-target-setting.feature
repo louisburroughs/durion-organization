@@ -6,9 +6,10 @@
 #          ontologies/product-team/domain-models/journey-map.md (Setting sales and marketing goals, stages 2, 4 and 5),
 #          ontologies/business-support/domain-models/journey-map.md (Help for a team applying a method, stage 3),
 #          pt:catalog/invariant/consensus-not-voting,
-#          bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+#          bss:catalog/policy/marketing-and-analytics-methods-and-training-only,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
 # Not covered, because undecided: the period targets are set for; which measures and whether they use common metric
-# definitions; changing agreed targets; how targets reach Team budget & P&L; targets for a named customer.
+# definitions; changing agreed targets; targets for a named customer.
 # See Open questions in capabilities/sales-target-setting.md.
 Feature: Sales target setting
 
@@ -41,3 +42,9 @@ Feature: Sales target setting
     When the draft is recorded
     Then only what the Account executive has chosen is in the draft
     And no modelled scenario is a sales target until the team has agreed it
+
+  Scenario: Agreed targets reach the budget only through the revenue expectation
+    Given the team has agreed its sales targets by consensus
+    When the team's budget is prepared
+    Then the targets are used in Revenue expectation forecasting
+    And Team budget & P&L receives the revenue expectation, not the targets
