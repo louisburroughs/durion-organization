@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/corporate-purchasing
   - mgmt:catalog/contract/renewal-and-licence-tracking
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 ---
 
 # Corporate vendor management

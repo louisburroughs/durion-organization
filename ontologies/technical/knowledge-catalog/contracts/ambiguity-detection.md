@@ -67,7 +67,7 @@ Promises every Product Team that applies it, and the stewards who resolve what i
 
 ## Error behaviour
 
-`tech.not-ready.knowledge-engineering-method-not-available` and `tech.not-ready.domain-agent-method-not-published` exist (the first is worded for the rule-proposal method; its use here is proposed in the notes); the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.not-ready.knowledge-engineering-method-not-available` and `tech.not-ready.domain-agent-method-not-published` exist (the first is worded for the rule-proposal method; its use here is proposed in the notes); the other codes are new with this contract and are proposed in the notes. `tech.not-ready.ambiguity-criteria-not-written` (replacing `tech.undecided.ambiguity-criteria-not-defined`) and `tech.not-ready.method-version-not-trialled-and-tested` follow from the steward survey (AI & Agent Engineering 10) and are listed for the error vocabulary in the survey knock-on notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -111,8 +111,8 @@ Edges to other capabilities of `tech:journey/domain-agent-method-release` only. 
 
 ## Open questions
 
-1. What counts as ambiguous or conflicting; no criteria are written (entry, open question 1): the second input and the `undecided` criteria row.
-2. How a method version is tested for missed ambiguities (entry, open question 2).
+1. Decided: the Ontology methodologist writes the criteria first (AI & Agent Engineering 10); the criteria themselves are not yet written (entry, open question 1).
+2. Decided: a version must pass a trial and a missed-ambiguity test in Domain agent methods before approval (AI & Agent Engineering 10); how the test is run is not defined (entry, open question 2).
 3. No context-map row carries a Product Team's need for a method into Domain agent methods; the third input is open.
 4. Whether the Agent methods engineer alone approves (entry, open question 4).
 5. What happens to open questions raised under a revised version (entry, open question 5).

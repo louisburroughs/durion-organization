@@ -45,6 +45,7 @@ Promises the team's members that a sandbox they ask for within the limits is cre
 
 1. A sandbox template exists (scenario "A member who needs a non-production environment is given a sandbox from the template"; graph mode reason).
 2. The request is within the sandbox limits (scenarios "A member who needs a non-production environment is given a sandbox from the template", "A request outside the sandbox limits is not met").
+3. Data placed in a sandbox is synthetic or masked; any other data has an exception from Security policy & risk (scenarios "A sandbox receives only synthetic or masked data" and "Other data enters a sandbox only with an exception"; Product Development 15).
 
 ## Guarantees
 
@@ -95,7 +96,7 @@ Edges within `pt:journey/feature-delivery`.
 
 ## Open questions
 
-1. Whether production or customer data may enter a sandbox, and on what terms (journey-map gap, `pt:journey/sandbox-lifecycle`, stage 2).
+1. Settled on 7 December 2026 (Product Development 15): synthetic or masked data only; anything else needs an exception in Security policy & risk. Needs agreement from `bss-data-management-security`; no context-map row yet carries the exception from Security policy & risk to SRE. What counts as masked enough is not recorded.
 2. Retiring sandboxes nobody asks to remove, and their cost (journey-map gap, stage 4).
 3. What the sandbox template and limits hold, and how a change to them is agreed.
 4. Whether anyone outside the team may use its sandbox.

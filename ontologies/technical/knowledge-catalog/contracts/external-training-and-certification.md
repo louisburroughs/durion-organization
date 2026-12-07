@@ -123,10 +123,10 @@ Edges to other capabilities of `tech:journey/external-training-and-certification
 
 ## Open questions
 
-1. Who commits the team's budget to an arrangement: the Mentor's approval, the Team budget steward, or the team by consensus (entry, open question 1). `tech.undecided.training-purchase-route-not-defined` stands in for the answer; the tool design names the Mentor as approver because it is the accountable role.
-2. Whether the Technical Team buys training for itself within a limit or through Procurement, and what limit (entry, open question 2).
-3. How the approved arrangement reaches the team's budget and Payables; no context-map row carries it (entry, open question 3). Whether completion may be noted before payment is not recorded.
-4. Where a completion or certification is recorded (entry, open question 4).
+1. *Closed (Talent Development 8, as amended):* paid training is checked against the team's agreed budget in Team budget & profit-share allocation; within an agreed line no new decision is needed, and a budget change goes to the team's consensus. The Mentor approves the arrangement; the approval does not commit the spend.
+2. Whether the Technical Team buys training for itself within a limit or through Procurement, and what limit (entry, open question 2). `tech.undecided.training-purchase-route-not-defined` stands in for this answer only.
+3. How the approved arrangement reaches Payables, and the context-map row that carries the budget check to Team budget & profit-share allocation (entry, open question 3). Whether completion may be noted before payment is not recorded.
+4. *Closed (Talent Development 5):* course and certification records stay in the Technical Team's own record, in Mentoring & skill growth. `tech.undecided.certification-record-holder-not-defined` is no longer raised.
 5. What follows a course not completed or a provider that cannot deliver (entry, open question 5).
 6. The member leaving while an arrangement is open (entry, open question 6).
 7. What may be passed to a training provider about the member (entry, open question 9).

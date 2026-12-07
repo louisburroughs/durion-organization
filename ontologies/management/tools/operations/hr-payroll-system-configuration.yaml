@@ -134,7 +134,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the HR/payroll system is to hold the published rate for each published role."
     open: true
-    open_note: "Whether a change must be tested before it takes effect, and who may approve, are open (contract open questions 2 and 3)."
+    open_note: "A change is tested before a loaded rate takes effect (steward survey Human Resources 11); where the testing sits, and who may approve, are open (contract open questions 2 and 3)."
 
   - id: "mgmt:operation/hr-payroll-system-configuration/decline-rate-load"
     purpose: "Decline a prepared change, so that the HR/payroll system keeps the rates it held."

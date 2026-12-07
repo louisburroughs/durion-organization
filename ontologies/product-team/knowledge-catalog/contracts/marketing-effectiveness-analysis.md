@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
 ---
 
 # Marketing effectiveness analysis: capability contract
@@ -29,7 +30,8 @@ Promises Marketing that insights on which positioning, materials and campaigns w
 | --- | --- | --- | --- | --- |
 | Prepared campaign and marketing data | Data about positioning, materials and campaigns, made ready for analysis | Business analytics (`pt:capability/analytics-data-preparation`) | Open: yes where it tracks a prospect or customer who is a person (entry, open question 2) | always |
 | The agreed measures | The measures the team agreed with its marketing goals | Marketing (`pt:journey/commercial-goal-setting`, outcome; same domain). Open: what they are (entry, open question 1) | no | always |
-| The analytics method | How the analysis is done | Business analytics methods & training (Business Support Team), as adopted by the team | no | when the team has adopted one |
+| The analytics method | How the analysis is done, with the method's version | Business analytics methods & training (Business Support Team), as adopted by the team | no | when the team has adopted one |
+| A notice that a method is retired | Which method and version is retired | Business analytics methods & training (Business Support Team) | no | when one is sent |
 
 ## Outputs
 

@@ -85,7 +85,7 @@ All codes are new and are proposed in this run's notes. No scenario covers the `
 | A release is to be approved and it is needed what must be checked first (approved standards, security and privacy policy, licence clearance, testing) | `tech.undecided.component-release-checks` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 2) |
 | It is needed what a version means, what may change between versions, or how long an earlier release stays available | `tech.undecided.component-versioning-scheme` | Releases keep the versions they carry; nothing is promised between versions | Stops and raises the open question (entry, open question 3) |
 | It is needed how adopting teams are told of a release, or whether or by when a team must take one | `tech.undecided.component-release-notice-and-uptake` | The release stays available; no product is changed (guarantee 7) | Stops and raises the open question (entry, open question 4) |
-| It is needed whether something is released here at all: the standard billing integration, or tooling and assets products do not embed | `tech.undecided.component-release-scope` | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 1 and 5) |
+| It is needed whether an item the decision does not name is released here (for example the design system), or which approval operation carries the one approval of the billing integration. The billing integration and tooling products do not embed are settled (guarantees 9 and 10) | `tech.undecided.component-release-scope` | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 1 and 5) |
 
 ## Rules enforced
 
@@ -100,8 +100,8 @@ Edges to other capabilities of `tech:journey/billing-service-sourcing-and-integr
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Component maintenance and release | parallel_with | Standard billing integration (`tech:capability/standard-billing-integration`) | Same stage (5); no source makes one wait for the other, and how they divide the work is open (entry, open question 1) |
-| Component maintenance and release | precedes | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Order only: stage 5 before stage 7. Whether a release is itself entered in the register is open (entry, open question 7) |
+| Standard billing integration (`tech:capability/standard-billing-integration`) | precedes | Component maintenance and release | The integration built there is released here (steward survey, Architecture & Standards 10); replaces the earlier parallel_with edge |
+| Component maintenance and release | triggers | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Every released version is entered in the register (guarantee 12; Architecture & Standards 10); replaces the earlier order-only precedes edge |
 | Component maintenance and release | precedes | Billing integration operation (`pt:capability/billing-integration-operation`) | Order only: stage 5 before stage 7. That capability's `requires` edge is to Standard billing integration, reported in that contract |
 
 No edge to Shared vendor contract ownership, Contract drafting or Billing provider management (stage 4) is reported from this side: no source shows any of them giving this capability anything. No edge to the two Billing service configuration capabilities (stage 6) is reported: no source shows a release waiting for, or feeding, configuration.

@@ -40,11 +40,11 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-assisted**, secondary **AI-autonomous**; provider **in-house**. Reason given there: "Scheduling, invitations and logistics can run by AI within limits; hosting the walk between teams needs a person." *Proposed:* AI helps the host draft the walk plan and the invitations; a person hosts the walk; no AI agent decides what is shown or adopted. Whether invitations may go out with no person present (the secondary mode) is not decided (open question 6).
+Candidate, from the graph: mode **AI-assisted**, secondary **AI-autonomous**; provider **in-house**. Reason given there: "Scheduling, invitations and logistics can run by AI within limits; hosting the walk between teams needs a person." Decided (steward survey, Coaching & Advice 9): AI may send invitations and settle logistics for a walk a person set up, and a person hosts; no AI agent decides what is shown or adopted. The primary candidate mode (AI-assisted) does not allow an unattended command, so the tool design keeps a person with AI until the mode is reviewed (open question 6).
 
 ## Starts when
 
-- A walk is due, or a team offers an improvement to show (`bss:journey/kaizen-gemba-walk`, trigger). How often walks happen is not decided (gap, same journey, stage 1; open question 2).
+- A team offers an improvement to show, or asks for a walk (steward survey, Coaching & Advice 9). Only process changes a team offers through its Cross-team improvement sharing reach a walk, once the team says the change is in use; "in use" is part of the offer, not a separate record (steward survey, Coaching & Advice 10). No cadence is needed for a walk to start.
 - In `bss:journey/team-process-improvement`, stage 4, "Sharing through kaizen and gemba walks": the Business Support Team has carried out a process change it adopted by consensus, and it is available to show at a walk (`bss:catalog/contract/team-process-improvement`, guarantee 4).
 
 ## Ends when

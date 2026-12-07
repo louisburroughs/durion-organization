@@ -31,11 +31,12 @@ Promises Disputes & claims and the corporation that outside counsel acts for the
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The claim record | Who claims what against whom, and where its handling stands | Disputes & claims (`mgmt:capability/lawsuit-and-claim-intake`) | yes where the other party is a person; held in Disputes & claims | always |
+| The claim record | Who claims what against whom, and where its handling stands | Disputes & claims (`mgmt:capability/lawsuit-and-claim-intake`) | yes where the other party is a person; held in Disputes & claims | always, for a dispute |
+| A request for counsel in a government inquiry | That Compliance, leading an inquiry or audit, needs outside counsel | Compliance (`mgmt:capability/government-inquiry-response`; steward survey Risk & Compliance 14); same domain | Open: as the inquiry record | for an inquiry |
 | The comparison of firms and the draft instruction | Firms compared for the claim, and a drafted instruction; prepared with AI help, never a choice | Disputes & claims (this capability) | Open: the draft may carry facts of the claim | always |
 | The choice of firm and the confirmed instruction | That the accountable role holder has chosen the firm and confirmed the instruction | Disputes and claims coordinator | no | before any instruction |
 | Legal background and earlier advice | What Business Support's Legal domain supplies for the case | Business Support Team (context-map row "Legal advice and case support on disputes and litigation"; `bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support`) | Open | when supplied. Open: whether the third-party service's analysis may go to counsel (entry, open question 6) |
-| The insurer's position | Whether the insurer has a say in counsel | Enterprise risk (`mgmt:capability/insurance-programme-management`, Outputs); same domain | no | Open (entry, open question 3) |
+| The consent check for an insured claim | What the policy's consent terms require of the choice of counsel | Enterprise risk (`mgmt:capability/insurance-programme-management`, guarantee 8; steward survey Risk & Compliance 14); same domain | no | when the claim is insured |
 | Counsel's bill | What counsel asks to be paid for, and for what work | External legal counsel (external party, through Disputes & claims' anti-corruption layer). Open: whether the bill reaches Disputes & claims or Payables first (counsel's invoice is on the Suppliers row to Payables) | Open | for a review |
 
 ## Outputs
@@ -45,12 +46,12 @@ Promises Disputes & claims and the corporation that outside counsel acts for the
 | The instruction to counsel | That the firm acts for the corporation in the claim, and on what | External legal counsel (external party, through the anti-corruption layer) | Open: depends on the claim |
 | The record of the engagement | Which firm is instructed for which claim, the instruction, and the reviews of its bills | Held in Disputes & claims, with the claim record | no: the firm, not a person |
 | That outside counsel is instructed | Which counsel acts for the corporation in the claim | Disputes & claims (`mgmt:capability/defence-direction`, Inputs) | no |
-| The engagement, as a purchase | That the corporation engages the firm | Procurement (`mgmt:capability/corporate-purchasing`). Open: whether it goes there, and no context-map row carries it (entry, open question 1) | no |
+| The engagement, as a purchase | That the corporation engages the firm | Procurement (`mgmt:capability/corporate-purchasing`; steward survey Risk & Compliance 14). No context-map row carries it yet (entry, open question 1) | no |
 | The bill review | Whether the bill matches the instruction and the work, as reviewed by the role holder | Payables (`mgmt:capability/supplier-invoice-processing`). Open: who approves for payment and no context-map row carries it (entry, open question 5) | no |
 
 ## Preconditions
 
-1. A claim is recorded in Disputes & claims (`mgmt:catalog/contract/lawsuit-and-claim-intake`, guarantee 1; scenario "Outside counsel is instructed for a recorded claim on the role holder's choice", first Given).
+1. A claim is recorded in Disputes & claims, or Compliance has asked for counsel in a government inquiry it leads (steward survey Risk & Compliance 14) (`mgmt:catalog/contract/lawsuit-and-claim-intake`, guarantee 1; scenario "Outside counsel is instructed for a recorded claim on the role holder's choice", first Given).
 2. For an instruction: the Disputes and claims coordinator has chosen the firm and confirmed the instruction (same scenario; "Nothing reaches a firm on a comparison or a draft alone").
 3. For a bill review: counsel is instructed for the claim and has sent a bill ("Counsel's bill is reviewed in Disputes & claims and is not paid here", Given).
 

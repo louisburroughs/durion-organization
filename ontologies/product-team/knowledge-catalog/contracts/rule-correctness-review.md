@@ -20,6 +20,8 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 ---
 
 # Rule correctness review: capability contract
@@ -33,7 +35,7 @@ Promises the team, and Catalog error correction in the same subdomain, that an a
 | The rule under review | An approved policy, invariant, state model or term of the product's catalog | Catalog stewardship & change control | no | always |
 | Why the rule is reviewed | A suspected error (from a rule review, incident, support question or customer dispute), a flag from coverage or freshness measures, a due review, or a defect that may lie in the catalog | Catalog steward. From Customer support or Product engineering no context-map row carries it (open question 4) | Open: a support question or an incident report may hold a customer's details, held in Customer support or SRE (open question 5) | always |
 | Practitioner evidence and real cases | Findings of practitioner research and RAG sources, each with its provenance, and cases where the rule applied | Knowledge acquisition & practitioner research (row "evidence"; Evidence handoff, `pt:capability/evidence-handoff`); Practitioner researcher | Open (open question 5) | always |
-| The method for checking that a rule is right | How to check that a rule is right in practice, not only consistent | Ontology quality & validation tooling, Technical Team (row "The method for checking that a rule is right"). Which Technical Team method applies at stage 2 of `pt:journey/catalog-error-correction` is Open (open question 1) | no | always |
+| The method for checking that a rule is right | How to check that a rule is right in practice, not only consistent | Ontology quality & validation tooling, Technical Team (row "The method for checking that a rule is right"): the rule correctness review method governs; the rule correction method is optional coaching (Product Ontology 12) | no | when the team uses it; a review without it is recorded as such (Product Ontology 12) |
 | Consistency checks | Whether the rule is consistent with the rest of the catalog | Ontology quality & validation tooling, Technical Team (row "ontology validation tooling"), run by the team | no | when available; never enough on its own (guarantee 3) |
 | The rule's fit with the domain model | How the rule sits in the agreed domain model | Domain modeler (graph contributing edge) | no | always |
 | The Catalog steward's judgement | Confirmed, found wrong, or to be remodeled | Catalog steward | Open: whether the role or the person judging is recorded is not decided (`pt:catalog/contract/catalog-version-history`, open question 4) | always, before an outcome stands |
@@ -45,7 +47,7 @@ Promises the team, and Catalog error correction in the same subdomain, that an a
 | The comparison of evidence with the rule | How the evidence and cases agree or disagree with the rule, prepared by AI | Catalog steward | Open (open question 5) |
 | The review outcome | That the rule is confirmed, found wrong, or to be remodeled | Catalog steward; recorded where is Open (open question 3) | no |
 | The rule found wrong, with the evidence | The finding that an approved entry is wrong and what shows it | Catalog stewardship & change control (Catalog error correction, `pt:capability/catalog-error-correction`); Product engineer at stage 3 of `pt:journey/defect-resolution` (no row, open question 4) | Open (open question 5) |
-| The rule to be remodeled, with the evidence | The finding that the rule cannot be put right without remodeling the domain | Domain modeling & context mapping (same domain); entry point Open (open question 6) | Open (open question 5) |
+| The rule to be remodeled, with the evidence | The finding that the rule cannot be put right without remodeling the domain | Product roadmap & improvement (`pt:subdomain/product-roadmap-improvement`), as a scope change that then reaches Domain modeling & context mapping (Product Ontology 13). Open: no context-map row carries it there | Open (open question 5) |
 
 ## Preconditions
 

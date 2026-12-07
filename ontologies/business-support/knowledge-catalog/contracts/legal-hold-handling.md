@@ -52,7 +52,7 @@ The mailbox and chat themselves never enter this capability; they stay in Workpl
 
 1. To place a hold: a legal hold request has been received from the Legal domain, Disputes & claims or Compliance (`bss:catalog/policy/who-may-request-a-legal-hold`; scenarios "A legal hold is placed only once the Records manager has approved what it covers" and "A need for a hold in Tax & statutory filings comes through Compliance").
 2. To place a hold: the holders of the records in scope are known (Inputs; graph `relates_to` edges; scenario "A hold that covers a leaver's mailbox and chat is carried out where they are held", Given).
-3. To lift a hold: the hold is in place, the matter has ended and lifting has been asked for (graph description; scenario "A legal hold is lifted only when the matter has ended and the Records manager approves", Given).
+3. To lift a hold: the hold is in place, the matter has ended and lifting has been asked for by the requester that placed the hold (graph description; scenarios "A legal hold is lifted only when the matter has ended and the Records manager approves" and "Only the requester that placed a hold may ask to lift it"; Data Management & Security 13).
 4. For a check: the records asked about are named (scenario "Where no hold covers the leaver's mailbox and chat, the retention schedule alone applies", When).
 
 ## Guarantees
@@ -65,6 +65,9 @@ The mailbox and chat themselves never enter this capability; they stay in Workpl
 6. A hold is lifted only when the matter has ended and the Records manager has approved the release; the holders are then told and the records return to the retention schedule ("A legal hold is lifted only when the matter has ended and the Records manager approves").
 7. A check discloses whether a hold applies and never the matter behind it (*Proposed* shape, no scenario covers it).
 8. The record of a hold (request, approved scope, holders told, approvals, release) can be read afterwards (Outputs; *Proposed* shape, no scenario covers it).
+9. A request to lift a hold is received only from the requester that placed it ("Only the requester that placed a hold may ask to lift it"; Data Management & Security 13).
+10. An urgent hold request made without the outside legal service's view is received and placed like any other, once the Records manager has approved what it covers; the requester confirms it afterwards ("An urgent hold is placed without waiting for the outside service's view"; Data Management & Security 13).
+11. Every holder of records a hold covers is told, and a holder can check for holds at the moment a disposal takes effect ("Every holder is told, and each disposal checks for holds when it takes effect"; Data Management & Security 14).
 
 ## Error behaviour
 
@@ -77,7 +80,7 @@ The mailbox and chat themselves never enter this capability; they stay in Workpl
 | A hold named for release or reading is not recorded | `bss.not-found.no-legal-hold-recorded` | Nothing is changed | Checks which hold is meant |
 | Release is proposed and the Records manager has not yet approved it | `bss.not-ready.legal-hold-release-not-approved` | The hold stays in place (guarantee 6) | Waits for the approval |
 | The Records manager does not accept the release | `bss.declined.legal-hold-release-not-accepted` | The hold stays in place | Waits until the matter has ended, then asks again |
-| Lifting is asked for by someone other than the Legal domain, and it is not decided who may ask | `bss.undecided.legal-hold-release-requester` | The hold stays in place | Stops and raises the open question (open question 4) |
+| Lifting is asked for by someone other than the requester that placed the hold | `bss.not-permitted.legal-hold-release-by-another-requester` (new) | The hold stays in place (guarantee 9) | Takes the matter to the requester that placed the hold |
 | A notice, a check or its answer is to pass between Records management & retention and a holder and no hand-over is defined | `bss.undecided.legal-hold-notice-handover-message` | The hold is recorded as approved; nothing is reported as told to the holder | Stops and raises the open question (open question 2) |
 | It is asked whether a holder has in fact suspended disposal | `bss.undecided.legal-hold-holder-confirmation` | Only that the holder was told is stated | Stops and raises the open question (open question 3) |
 | A departure is put forward as the reason for a new hold and no request from a recognised requester exists | `bss.undecided.legal-hold-on-departure` | No hold is placed on the departure alone | Stops and raises the open question (open question 1) |
