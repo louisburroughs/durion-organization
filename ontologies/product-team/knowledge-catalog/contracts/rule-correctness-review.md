@@ -52,9 +52,9 @@ Promises the team, and Catalog error correction in the same subdomain, that an a
 ## Preconditions
 
 1. The rule is part of the approved catalog (graph description, "an approved rule"; entry, Exceptions; Background of the specification).
-2. A reason for the review is stated: a suspected error, a flag from coverage or freshness measures, a due review or a defect (`pt:journey/catalog-error-correction`, trigger and stage 1; `pt:journey/rule-correctness-review`, trigger; `pt:journey/defect-resolution`, stage 3). What selects a rule for a due review is Open (open question 2).
+2. A reason for the review is stated: a suspected error, a flag from coverage or freshness measures, a due review or a defect (`pt:journey/catalog-error-correction`, trigger and stage 1; `pt:journey/rule-correctness-review`, trigger; `pt:journey/defect-resolution`, stage 3). A rule is selected for a due review by the criteria of the Technical Team's rule correctness review method (Product Ontology 12).
 3. Practitioner evidence and real cases are held to review the rule against, each with its provenance (Background; graph description; `pt:catalog/contract/evidence-handoff`, guarantee 1).
-4. The Technical Team's method for checking that a rule is right is available (Background; Product Team domain map, Decisions from review; context-map row "The method for checking that a rule is right").
+4. The review is done with the Technical Team's rule correctness review method, or the team records that it reviewed without it (scenario "A review without the Technical method is recorded as such"; Product Ontology 12).
 
 ## Guarantees
 
@@ -64,6 +64,8 @@ Promises the team, and Catalog error correction in the same subdomain, that an a
 4. The review corrects, approves and removes nothing in the approved catalog or the domain model; a confirmed rule leaves the catalog unchanged (scenarios "A rule found right in practice is confirmed", "A rule found wrong in practice is passed to Catalog error correction" and "A rule that cannot be put right without remodeling is passed to remodeling"; `pt:catalog/contract/catalog-error-correction`, precondition 2).
 5. A rule found wrong or to be remodeled is passed on with the evidence that shows it (scenarios "A rule found wrong in practice is passed to Catalog error correction" and "A rule that cannot be put right without remodeling is passed to remodeling").
 6. The evidence and the comparison are not treated as a rule of the product (scenario "AI compares the evidence and the Catalog steward judges"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`, points 1 to 3).
+7. A review done without the Technical Team's method is not held back; that it was done without the method is recorded with its outcome (scenario "A review without the Technical method is recorded as such"; Product Ontology 12).
+8. A rule to be remodeled goes in as a scope change through Product roadmap & improvement (scenario "A rule that cannot be put right without remodeling is passed to remodeling"; Product Ontology 13).
 
 ## Error behaviour
 
@@ -73,11 +75,9 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | --- | --- | --- | --- |
 | A review is asked for something that is not part of the approved catalog | `pt.not-permitted.correctness-review-only-of-approved-rules` (new) | Nothing is reviewed (precondition 1) | Take a draft or proposal to Meaning approval |
 | A review is asked with no reason stated | `pt.not-ready.rule-review-reason-not-stated` (new) | Nothing is reviewed (precondition 2) | State the suspected error, flag, due review or defect |
-| A rule is to be selected for a due review and no rule says what selects it | `pt.undecided.rule-review-selection-not-defined` (new) | Open: no rule is selected on an assumed criterion | Stop and raise the open question (open question 2) |
 | A suspected error from Customer support is to reach the review | `pt.undecided.support-patterns-to-catalog-handover-not-agreed` (existing) | Nothing crosses on an unrecorded link | Stop and raise the open question (open question 4) |
 | No practitioner evidence or real cases are held to review the rule against | `pt.not-ready.rule-review-evidence-not-held` (new) | No outcome is judged (precondition 3) | Have evidence gathered (Practitioner interviews and observation, Evidence handoff) |
-| The Technical Team's method is not available | `pt.provider-unavailable.rule-correctness-method-unavailable` (new) | No outcome is judged (precondition 4) | Ask Ontology quality & validation tooling for the method |
-| Which Technical Team method applies is needed and not decided | `pt.undecided.rule-correctness-method-for-correction-not-defined` (new) | Open | Stop and raise the open question (open question 1) |
+| The Technical Team's method is not available | `pt.provider-unavailable.rule-correctness-method-unavailable` (new) | The review may go on without it, recorded as such (guarantee 7) | Ask Ontology quality & validation tooling for the method, or review without it and record that |
 | A rule is to be confirmed on consistency checks alone | `pt.not-permitted.consistency-is-not-correctness` (new) | The rule is not confirmed (guarantee 3) | Weigh the practitioner evidence and real cases |
 | An outcome is to stand or be passed on and the Catalog steward has not judged it | `pt.not-ready.rule-review-outcome-not-judged` (new) | No outcome stands and nothing is passed on (guarantee 2) | Take the comparison to the Catalog steward |
 | The review is asked to correct, approve or remove an entry, or to change the domain model | `pt.not-permitted.rule-review-changes-no-meaning` (new) | Nothing is changed (guarantee 4) | Take it to Catalog error correction, Meaning approval or Domain modeling & context mapping |

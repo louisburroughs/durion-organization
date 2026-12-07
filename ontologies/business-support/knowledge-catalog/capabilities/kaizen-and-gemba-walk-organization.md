@@ -57,14 +57,15 @@ Settled by a source:
 
 - **Each team decides what it adopts; there is no central quality function.** The host, Team & individual coaching and AI decide, approve or rank no team's process change (domain map, Decisions from review; graph description "leaving each team to decide what it improves and adopts"; `bss:journey/kaizen-gemba-walk` stage 4, gap "There is no central quality function; adoption is each team's own decision").
 - **A walk is a service, never a gate.** A team's process change, once its team has adopted it by consensus, stands and is carried out without waiting for a walk (context map, design principle "Enable, don't gate"; `bss:catalog/contract/team-process-improvement`, guarantee 1).
-- **Hosting needs a person.** AI may help with scheduling, invitations and logistics only (graph mode reason).
+- **Hosting needs a person.** A person sets up and hosts the walk; AI may send invitations and settle logistics for it (graph mode reason; steward survey, Coaching & Advice 9).
+- **A walk is optional.** A team may decline; its absence is not a failure (steward survey, Coaching & Advice 9).
 - **Coaching content is not shown at a walk.** What was said in a coaching engagement stays behind the confidentiality wall (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`). Follow-up coaching after a walk is Team coaching, at the team's request.
+- **What may be shown follows one rule.** Business Support's security and privacy policies hold one rule for every team: customer, personal and confidential material is withheld or redacted (steward survey, Coaching & Advice 11). The rule is not yet written.
 
 Not settled; each is an open question:
 
-- Whether a team must take part in walks, or may decline (open question 3).
 - What form a "walk" (a visit to where the work happens) takes for a remote US workforce (gap, `bss:journey/kaizen-gemba-walk` stage 2; open question 4).
-- Whether an improvement shown may show an individual member's work (open question 7).
+- What is kept of who took part (open question 7).
 
 ## Rules it depends on
 
@@ -88,16 +89,16 @@ The decision "each team improves its own processes; there is no central quality 
 
 ## Personal data
 
-None by design: a walk deals in teams and their process improvements. Which members take part, and whether an improvement shown may show a member's work, are open (open question 7). Nothing is stored in this repository.
+None by design: a walk deals in teams and their process improvements, and personal material is withheld or redacted (steward survey, Coaching & Advice 11). What is kept of which members take part is open (open question 7). Nothing is stored in this repository.
 
 ## Open questions
 
 1. **No context-map row** carries the walks between Team & individual coaching and the Business Support Team's own Project management, though the graph relates them ("participation in the walks as a peer team") and the journey's stage 4 needs it. With it comes a point no source covers: Coaching & Advice hosts a walk at which its own team is a peer. The like point for a hiring disagreement is parked, not decided (domain map, Decisions from review, 5 December 2026).
-2. **How often walks happen**, or whether one is held only when a team offers an improvement (gap, `bss:journey/kaizen-gemba-walk` stage 1). The four domain maps still say "Who organizes the walks is an open question" in one row and answer it in a later row.
-3. **Whether taking part is required of a team** or is a service a team may decline. No source says; the scenarios state neither.
+2. Closed (steward survey, Coaching & Advice 9): a team's offer or request starts a walk; no cadence is needed. The four domain maps still say "Who organizes the walks is an open question" in one row and answer it in a later row.
+3. Closed (steward survey, Coaching & Advice 9): a walk is optional.
 4. **The form of a walk for a remote US workforce** (gap, `bss:journey/kaizen-gemba-walk` stage 2).
 5. **How a walk's usefulness is reviewed** (gap, `bss:journey/kaizen-gemba-walk` stage 5); not in this journey.
-6. **Whether AI may send invitations or settle logistics with no person present** (the graph's secondary mode, AI-autonomous) and within which limits ("within limits" is not defined).
-7. **Whether an improvement shown may show which member did which work**, and what is kept of who took part.
+6. AI may send invitations and settle logistics for a walk a person set up (steward survey, Coaching & Advice 9). Open: whether the capability's mode is changed so those commands may run with no person present (the primary candidate mode, AI-assisted, does not allow it).
+7. Which rule decides what is shown is closed: Business Support's security and privacy rule (steward survey, Coaching & Advice 11), not yet written. Open: what is kept of who took part.
 8. **Publication of the walks** in the service catalog: the graph relates the capability to Service catalog & service levels; the context-map row between them carries "coaching and conflict coaching services" and does not name the walks.
 9. **Role question, parked:** who holds the Improvement walk host role is for the Management domain map's open questions.

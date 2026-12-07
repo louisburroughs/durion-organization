@@ -15,6 +15,7 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
 ---
 
 # Consensus decision-making: capability contract
@@ -58,6 +59,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 6. The capability carries the decision being reached properly, not its content; nobody consents for a member (capability entry, Roles and How it is done; no scenario).
 7. Opening a vacancy for a planned hire whose budget check gave "does not fit" is never a decision of the team: the members' agreement to open it anyway does not make it one, and no vacancy is defined or opened on it (scenario "The team cannot agree to open a vacancy for a hire that does not fit its budget"; decision of 5 December 2026). It promises nothing about what the team does next.
 8. A hiring decision (to open the vacancy, stage 3, or to select a candidate, stage 6) that the team cannot reach by consensus goes first to Business Support's consensus facilitation (subdomain Consensus facilitation & escalation support), then by escalation to the Management Team (Governance, which resolves escalated deadlocks) (scenario "A hiring decision without consensus goes to consensus facilitation first, then to the Management Team"; decision of 5 December 2026, Management domain map, Decisions from review). The outcome of that route is not the team's decision: it only returns the matter to the team. The escalation gives direction, and the team must then reach consensus itself before anything proceeds (scenario "The outcome of an escalation returns a hiring decision to the team"; decision of 5 December 2026, same table). Throughout, guarantees 4 and 5 hold: no vacancy is opened and no candidate is selected on the outcome of an escalation alone, only on the team's own consensus. It promises nothing about how facilitation or escalation works, when a failed consensus counts as a persistent deadlock, or what happens if the team still cannot reach consensus after the matter has returned to it (open questions 2 and 9).
+9. A member with a personal stake in the matter declares it and stands aside, and the decision is reached by consensus of the other members; a decision every decider shares in, such as a bonus allocation, goes ahead with every stake declared (steward survey, Management other 18; applied in `pt:capability/conflict-of-interest-handling`, guarantees 6 and 7).
 
 ## Error behaviour
 
@@ -69,7 +71,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 | A decision on opening a vacancy is asked for and no membership need has been put to the team | `pt.not-ready.membership-need-not-put-to-team` | No decision on a vacancy is made | State the need (`pt:capability/membership-need-identification`), then bring it to the team |
 | A decision on opening a vacancy is asked for and the result of the budget check is not known to the team | Open: no code is defined | No decision on a vacancy is made | Check the planned hire against the team budget (`pt:capability/operating-budget-planning`), then bring the matter to the team |
 | A decision on opening a vacancy is asked for and the result of the budget check is "does not fit" | `pt.declined.hire-does-not-fit-budget` | Opening the vacancy is not a decision of the team, whatever the members' positions; no vacancy is defined or opened (guarantee 7) | Do not open the vacancy. The decision can be taken only when the team's own check gives "fits" against the existing budget; what the team does to get there is not recorded (open question 8) |
-| A member, or a candidate for membership, has a personal stake in the matter | `pt.undecided.personal-stake-in-decision` | Open: no source says how this changes the decision | Stop and raise the open question (the conflict-of-interest rule comes from the Management Team and is not in a catalog) |
+| A candidate for membership has a stake in the matter, or it must be said whether the member whose own matter it is counts as having a personal stake | `pt.undecided.personal-stake-in-decision` | Open: only a member's personal stake and a shared stake are settled (guarantee 9) | Stop and raise the open question (open question 3) |
 | A failed consensus may have become a persistent deadlock | `pt.undecided.persistent-deadlock-criteria` | The matter stays undecided | Stop and raise the open question (domain map, open question 2) |
 
 ## Rules enforced
@@ -102,7 +104,7 @@ No longer hold (decision of 5 December 2026: the need is not agreed by a consens
 
 1. What counts as consensus, and who must take part for a decision to stand, are not defined. Guarantee 1 cannot be checked more closely until they are.
 2. The escalation procedure and the criteria for persistent deadlock are still to define (domain map, open question 2). The decision of 5 December 2026 on where a failed hiring consensus goes (guarantee 8) sets the route only and leaves both open.
-3. Whether a member with a personal stake, or a candidate for membership, takes part in the decision.
+3. Settled for a member with a personal stake (declares it and stands aside) and for a stake every decider shares (goes ahead with every stake declared): guarantee 9, steward survey, Management other 18. Still open: whether a candidate for membership takes part, and whether the member whose own TMLU or removal is decided counts as having a personal stake.
 4. Whether the team may delegate opening a vacancy or the selection to one member under agreed delegated authority (policy `team-selects-its-own-members`, note on point 3). Settled; no longer open, for the need: it is not a consensus decision of its own (decision of 5 December 2026).
 5. No time limit is recorded for any decision, hiring included.
 6. Guarantee 6 and the "reserved outside the team" row have no scenario in the specification.

@@ -9,15 +9,16 @@
 #          ontologies/management/domain-models/journey-map.md (Recovering technology from a leaver,
 #          stage 4),
 #          graph node bss:capability/legal-hold-handling (description, mode reason and relates_to
-#          edges, candidate)
+#          edges, candidate),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13, 14)
 # rules: bss:catalog/policy/who-may-request-a-legal-hold,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Scope: the workplace mail and chat of a departing person, run in Workplace technology & support
 # (mgmt:journey/workplace-leaver-recovery, stage 4) only.
 # Not covered, because undecided: whether the stage only checks for a hold or can lead to a new one;
 # how the holder is told and how it confirms that disposal is suspended; how the check is ordered
-# against the closing of accounts and release of licences; who may ask for a hold to be lifted; what
-# a hold's scope records about a person; what the law requires to be preserved. See Open questions in
+# against the closing of accounts and release of licences in the leaver journey; what a hold's scope
+# records about a person; what the law requires to be preserved. See Open questions in
 # capabilities/legal-hold-handling.md.
 Feature: Legal hold handling
 

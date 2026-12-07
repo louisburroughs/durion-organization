@@ -16,6 +16,8 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)
 ---
 
 # Service agreement management: capability contract
@@ -30,6 +32,8 @@ Promises Business Support's Service catalog & service levels that when Business 
 | The case for the change | Usage, performance and satisfaction behind the change | Business Support (Service Management; journey stage 1) | no | Open: whether the agreement needs it (entry, open question 6) |
 | The service agreement in force | What is currently agreed for the service | Shared services management (held here) | no | always |
 | Service catalog owner's agreement | That the providing side agrees the changed or withdrawn agreement | Service catalog owner (Business Support) | no | always |
+| The Technical Team's service levels and agreement | For a Technical Team service: the service levels the Technical Team drafted and its agreement as a party (Shared Operations 10) | Technical Team, over the "Service agreements" row with Shared services management. Which Technical Team subdomain is open | no | for a Technical Team service |
+| A lasting shortfall | That a service performance review found a shortfall that lasts (Shared Operations 11) | Service performance review (`mgmt:capability/service-performance-review`, same subdomain) | no | when a review found one |
 
 No fact about a person is an input or an output.
 

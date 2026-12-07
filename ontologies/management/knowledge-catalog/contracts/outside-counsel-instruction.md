@@ -63,6 +63,9 @@ Promises Disputes & claims and the corporation that outside counsel acts for the
 4. The legal background and earlier advice Business Support supplies for the case is part of the briefing of counsel, and Business Support instructs nobody ("Counsel is briefed with the legal background and earlier advice Business Support supplies"; graph relates_to edge; context-map row).
 5. Counsel's bills are reviewed in Disputes & claims and the review is recorded with the engagement; nothing is paid here ("Counsel's bill is reviewed in Disputes & claims and is not paid here"; graph edge to Payables).
 6. No legal judgement on the claim is made here; it is counsel's (policy, point 6). No scenario.
+7. Outside counsel for a dispute or a government inquiry is instructed from Disputes & claims and engaged through Corporate purchasing in Procurement; Compliance and other domains instruct no counsel of their own ("Counsel for a government inquiry is instructed from Disputes & claims through Procurement"; steward survey Risk & Compliance 14).
+8. Where a claim is insured, the choice and instruction of counsel follow the policy's consent terms, checked through Insurance programme management before the instruction ("Counsel for an insured claim follows the policy's consent terms"; steward survey Risk & Compliance 14).
+9. Once counsel is instructed, the case rests on counsel's analysis; Business Support's Legal domain supplies history and earlier advice, not the case analysis (steward survey Risk & Compliance 15; guarantee 4).
 
 ## Error behaviour
 
@@ -75,10 +78,9 @@ Codes are *new* unless marked; new ones are proposed in this run's notes, or in 
 | Counsel for a dispute is to be instructed from outside Disputes & claims | `mgmt.not-permitted.dispute-counsel-instructed-outside-disputes-claims` | No counsel is instructed from there (guarantee 3) | Brings the need to Disputes & claims |
 | A bill is to be reviewed and no engagement is recorded for the claim | `mgmt.not-found.counsel-engagement-not-found` | Nothing is recorded | Checks which claim and firm are meant |
 | Counsel cannot act, does not deliver or does not report | `mgmt.provider-unavailable.outside-counsel-not-delivering` (new with `mgmt:catalog/contract/defence-direction`) | The record shows the instruction and that nothing has come back | Open (entry, open question 7) |
-| It must be known whether counsel is bought through Procurement | `mgmt.undecided.counsel-bought-through-procurement` | Nothing is passed to Procurement on an assumption | Stops and raises the open question (entry, open question 1) |
-| The engagement is to reach Procurement and no agreed message carries a need from Disputes & claims | `mgmt.undecided.purchase-need-handover-not-agreed` (existing) | Open | Stops and raises the open question (entry, open question 1) |
+| The engagement is to reach Procurement and no agreed message carries a need from Disputes & claims | `mgmt.undecided.purchase-need-handover-not-agreed` (existing) | Nothing is engaged outside Procurement (guarantee 7) | Stops and raises the open question (entry, open question 1) |
 | The engagement may need a contract and a signature, and who signs and the delegated limits are not defined | `mgmt.undecided.purchase-contract-and-signature` (existing) | Nothing is signed on an assumption | Stops and raises the open question (entry, open question 2) |
-| It must be known whether the insurer chooses, approves or pays counsel | `mgmt.undecided.insurer-control-of-defence` (new with `mgmt:catalog/contract/insurance-programme-management`) | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
+| The claim is insured and the policy's consent terms are not recorded, so they cannot be checked (guarantee 8) | `mgmt.undecided.insurer-control-of-defence` (new with `mgmt:catalog/contract/insurance-programme-management`) | No counsel is instructed on an assumption | Stops and raises the open question (entry, open question 3) |
 | A reviewed bill is to be approved for payment or passed to Payables | `mgmt.undecided.counsel-bill-approval-and-payment-route` | Nothing is paid or passed for payment on an assumption | Stops and raises the open question (entry, open question 5) |
 | The choice of firm depends on where the claim is brought or where counsel may act, and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` (existing) | No state or province is assumed | Stops and raises the open question |
 

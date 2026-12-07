@@ -109,7 +109,7 @@ Not reported, because the sources do not show it: `Company software administrati
 - Capability entry: [`../capabilities/legal-hold-handling.md`](../capabilities/legal-hold-handling.md)
 - Specification: [`../specifications/legal-hold-handling.feature`](../specifications/legal-hold-handling.feature)
 - Rules: [`../policies/who-may-request-a-legal-hold.md`](../policies/who-may-request-a-legal-hold.md), [`../policies/retention-schedule-and-legal-holds-reach-everything.md`](../policies/retention-schedule-and-legal-holds-reach-everything.md)
-- Decisions: Business Support and Management domain maps, Decisions from review, "Who may request a legal hold?" and "How far do legal holds and the retention schedule reach?"
+- Decisions: Business Support and Management domain maps, Decisions from review, "Who may request a legal hold?" and "How far do legal holds and the retention schedule reach?"; Business Support decisions from the steward survey, Data Management & Security 13 and 14 (7 December 2026).
 - Cross-domain contracts it relies on: none. Context-map rows carry "Legal hold requests" into Records management & retention from Regulatory & compliance advisory, Disputes & claims and Compliance; this journey makes no request, and no cross-domain contract for those rows was written here (open question 7). No row carries anything to or from Workplace technology & support (open question 2).
 
 ## Open questions
@@ -117,7 +117,7 @@ Not reported, because the sources do not show it: `Company software administrati
 1. Whether stage 4 only checks for a hold or can lead to a new one (entry, open question 1). The contract covers the check and the general placing and lifting; a hold on a departure alone is not placed.
 2. No context-map row carries the notice to suspend disposal, the check or its answer between Records management & retention and Workplace technology & support (entry, open question 2). Needs agreement from `mgmt-shared-operations`.
 3. How a holder confirms that it has suspended disposal (entry, open question 3).
-4. Who may ask for a hold to be lifted (entry, open question 5).
+4. Decided (Data Management & Security 13): only the requester that placed a hold may ask to lift it (entry, open question 5).
 5. What a request and a scope contain, including what they record about a person, and who may read it (entry, open question 6). Needs a privacy requirement from Privacy & data protection (same domain).
 6. How the check is ordered against the closing of accounts (stage 2) and the release of licences (stage 6) (entry, open question 4). Needs agreement from `mgmt-shared-operations`.
 7. Whether the cross-domain contracts for the "Legal hold requests" rows are written on the requesters' side (they own the request) or here (Records management & retention owns the hold). Not decided; none exists yet.

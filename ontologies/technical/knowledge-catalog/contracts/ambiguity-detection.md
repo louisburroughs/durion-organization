@@ -52,8 +52,8 @@ Promises every Product Team that applies it, and the stewards who resolve what i
 
 1. To draft a version: the knowledge-engineering method it follows is available from Ontology engineering methods (context-map row "knowledge-engineering method"; journey stage 2 before stage 3).
 2. To approve or decline: a drafted version exists (specification, fourth scenario, Given). To approve: it has passed a trial and a missed-ambiguity test in Domain agent methods ("A method version is approved only after it passes a trial and a missed-ambiguity test"; AI & Agent Engineering 10).
-4. To draft a version: the Ontology methodologist has written the ambiguity criteria ("No method version is designed before the Ontology methodologist has written the ambiguity criteria"; AI & Agent Engineering 10).
 3. For a Product Team to rely on the method: the Agent methods engineer has approved the version (fourth and fifth scenarios; graph mode reason).
+4. To draft a version: the Ontology methodologist has written the ambiguity criteria ("No method version is designed before the Ontology methodologist has written the ambiguity criteria"; AI & Agent Engineering 10).
 
 ## Guarantees
 
@@ -99,7 +99,7 @@ Edges to other capabilities of `tech:journey/domain-agent-method-release` only. 
 | Ambiguity detection | requires | Domain modeling and context mapping method (`tech:capability/domain-modeling-and-context-mapping-method`) | Precondition 1: the method it follows comes from Ontology engineering methods, whose contract names Domain agent methods as a receiver on the "knowledge-engineering method" row; stage 2 before stage 3 |
 | Ambiguity detection | parallel_with | Agent-led domain research (`tech:capability/agent-led-domain-research`) | Both in stage 3, "Design of the research, ambiguity-detection and rule-proposal steps" |
 | Ambiguity detection | parallel_with | Rule proposal for stewards (`tech:capability/rule-proposal-for-stewards`) | Both in stage 3; an unsupported point stays an open question under both methods |
-| Ambiguity detection | precedes | Practical experimentation (`tech:capability/practical-experimentation`) | Stage 3 before stage 4, "Trial of the method in a tools-development sandbox" |
+| Ambiguity detection | precedes | Practical experimentation (`tech:capability/practical-experimentation`) | Stage 3 before stage 4, "Trial of the method in a tools-development sandbox". The approval itself waits on the trial and the missed-ambiguity test (AI & Agent Engineering 10); the edge is kept as `precedes` because the design precedes the trial |
 
 ## Links
 

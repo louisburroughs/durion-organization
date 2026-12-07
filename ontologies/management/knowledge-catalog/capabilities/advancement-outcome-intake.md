@@ -15,6 +15,8 @@ sources:
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:catalog/contract/pay-and-reward-decisions
   - tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
 ---
 
 # Advancement outcome intake
@@ -55,12 +57,14 @@ Settled by recorded statements:
 
 - Intake does not decide or reopen a transfer. Moving to another team needs that team to select the member ([Transfer needs selection by the receiving team](../../../technical/knowledge-catalog/policies/transfer-needs-selection-by-the-receiving-team.md), Technical Team); the outcome arrives already agreed.
 - Intake decides no pay. The decision sits in Pay and reward decisions, and base pay stays the published rate for the role ([Published roles and base pay](../policies/published-roles-and-base-pay.md)).
+- Intake receives every agreed move between teams, not only the Technical Team's outcomes: member exchanges, rebuilds of a team and moves to the Management Team included (steward survey Human Resources 10).
+- Intake records the published role the employee holds after the move; pay changes only if the role does (steward survey Human Resources 10).
+- The member must agree to the move, and a move may be withdrawn before it takes effect (steward survey Human Resources 10).
+- Only outcomes that change a person's role cross from the Technical Team by name; its assessments, plans and findings stay with that team (steward survey Human Resources 9).
 
 Not settled; each is an open question:
 
-- The move is not a Technical Team advancement or transfer: a member exchange between Product Teams, or another move between teams. No Human Resources capability receives it explicitly (gap in `mgmt:journey/employee-transfer-between-teams`, stage 1).
-- The outcome does not say which published role the employee holds after it. Whether a transfer changes the member's role and pay is not stated (gap in `tech:journey/transfer-to-product-team`, stage 7).
-- The outcome arrives only as an aggregate report (`tech:journey/advancement-and-transfer-reporting`, stage 2), which names no employee.
+- The outcome arrives only as an aggregate report (`tech:journey/advancement-and-transfer-reporting`, stage 2), which names no employee and changes no one's role.
 
 ## Rules it depends on
 

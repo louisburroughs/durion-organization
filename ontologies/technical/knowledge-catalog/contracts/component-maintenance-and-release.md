@@ -116,11 +116,11 @@ No edge to Shared vendor contract ownership, Contract drafting or Billing provid
 
 ## Open questions
 
-1. How the work divides with Standard billing integration, whose contract already approves each change to, and publishes each release of, the integration (entry, open question 1).
+1. Which approval operation carries the one approval of the billing integration: Standard billing integration's change approval, or the release approval here (entry, open question 1; Architecture & Standards 10 decides only that there is one).
 2. What is checked before a release is approved (entry, open question 2).
 3. What a version means and how long an earlier release stays available (entry, open question 3).
 4. How adopting teams are told of a release, and whether a team must ever take one (entry, open question 4).
-5. Whether tooling and assets products do not embed are released here (entry, open question 5).
+5. Decided for tooling (guarantees 10 and 11); whether the design system and other assets the decision does not name are released here is open (entry, open question 5). A declined code for tooling asked to be released here is not yet defined.
 6. Planned retirement of a healthy component has no capability (entry, open question 6).
 7. The cross-domain contract for the row "frameworks, standard billing integration" states nothing yet for frameworks; it is not rewritten here.
 8. No law is stated. Licence terms that attach to a component released for others to embed (US: federal copyright law and the contract law of the states involved, not listed; Canada differs federally and by province) have no source in the RAG.

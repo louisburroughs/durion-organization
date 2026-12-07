@@ -18,11 +18,15 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
 ---
 
 # Operating budget management: capability contract
 
-Promises the Business Support Team that the cost of a planned vacancy is set against its own operating budget, so that the team knows whether the planned hire fits before the vacancy is opened, that the vacancy can be opened only on a result of "fits", and that its budget changes only by its own consensus. Written for `bss:journey/member-hiring`, stage 2 ("Check of the hire against the team budget"); the capability's other journeys, including setting the budget itself, were not examined. It sits in **Team budget & profit-share allocation** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
+Promises the Business Support Team that the cost of a planned vacancy is set against its own operating budget, so that the team knows whether the planned hire fits before the vacancy is opened, that the vacancy can be opened only on a result of "fits", and that its budget changes only by its own consensus. Written for `bss:journey/member-hiring`, stage 2 ("Check of the hire against the team budget"); the capability's other journeys, including setting the budget itself, were not examined, except where the steward survey (Team Management 9 to 12, 7 December 2026) settled a point, carried in guarantees 7 to 10. It sits in **Team budget & profit-share allocation** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -32,6 +36,7 @@ Promises the Business Support Team that the cost of a planned vacancy is set aga
 | The cost of the planned vacancy | A cost for a planned vacancy for a published role, not for a person. Open: how it is made up | Membership & hiring; Business Support membership coordinator. The published role and base pay rate come from Talent acquisition, Management Team | no | always |
 | The team's operating budget | The budget the cost is set against | Team budget & profit-share allocation; Business Support budget steward | no | always |
 | The team's consensus decision on a budget change | A decision of the team | Consensus decisions & escalation | no | when the team changes its budget. Not a way to open a vacancy for a hire that does not fit: changing the budget first so that the hire fits was not chosen (decision of 5 December 2026; guarantee 6) |
+| The cost of a staffing need or of outside help | The cost of the option the team weighs when no present member can cover a responsibility or the team is short of capacity | Project management (Team capacity planning); Responsibilities & TMLUs (Responsibility cover planning) (steward survey, Team Management 9) | no | when the team weighs a staffing need against outside help |
 
 ## Outputs
 
@@ -40,6 +45,8 @@ Promises the Business Support Team that the cost of a planned vacancy is set aga
 | The result of setting the cost against the budget | Whether the planned vacancy fits the team's operating budget (fits / does not fit). The team's own check, not an approval; its result binds (guarantee 6) | The team, for its consensus decision on opening the vacancy (stage 3), which can be taken only on a result of "fits"; Membership & hiring, where the vacancy is opened only on that result | no |
 | A proposed change to the operating budget | A change put to the team for its consensus decision | Consensus decisions & escalation | no |
 | The agreed operating budget, as changed | The team's consensus decision, recorded | Team budget & profit-share allocation | no |
+| The agreed operating budget, for the books | The agreed budget as a fact the team owns, not for approval; profit share not included (steward survey, Team Management 11) | Bookkeeping, Finance & Investor Relations (Management Team). No context-map row yet | no |
+| The result of the budget check for a staffing need or outside help | Whether the option fits the team's operating budget; a result, not an approval (steward survey, Team Management 9) | The team, for its consensus decision between a staffing need and outside help | no |
 
 The result is the only output of the check. There is no budget confirmation: no role, no other team and not the Management Team confirms or approves the budget for a hire; the team weighs the result in its consensus decision to open the vacancy (decision of 5 December 2026, Management domain map, Decisions from review). The result binds all the same: a result of "does not fit" stops the vacancy, and the consensus to open it can only be taken on a result of "fits" (later decision of 5 December 2026, same table). What is passed on is the result of the team's own check, never a confirmation.
 

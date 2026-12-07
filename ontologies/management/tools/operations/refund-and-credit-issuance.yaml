@@ -30,8 +30,10 @@ operations:
       arrives as a fact.
     when_not_to_use: >-
       It never decides, changes or refuses a credit or refund, and applies no limit of its
-      own. Do not use it for a chargeback (payment dispute handling). Where no team's
-      decision stands behind a final credit or refund at a product's wind-down, it stops.
+      own. Do not use it for a chargeback (payment dispute handling). At a product's
+      wind-down, unused prepayments are refunded by rule under the retirement decision; a
+      discretionary credit is issued only as Customer success & accounts, or Product
+      portfolio management once the team is gone, has decided it.
     inputs:
       - fact: "The decided credit or refund"
         from: "pt:subdomain/customer-success-accounts"
