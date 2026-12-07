@@ -16,6 +16,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
 ---
 
 # Product Team innovation intake: capability contract
@@ -28,7 +29,7 @@ Promises a Product Team that an innovation it shares is recorded as received wit
 | --- | --- | --- | --- | --- |
 | The shared innovation | What a Product Team discovered locally and has shared, in the team's own terms | Local innovation (`pt:subdomain/local-innovation`), Innovation liaison (`pt:role/innovation-liaison`); context-map row "innovations discovered locally". An input fact, not a request to approve | no. Open: whether the member who discovered it is named (entry, Personal data) | always |
 | The origin team | Which Product Team the innovation comes from | Local innovation (`pt:subdomain/local-innovation`) | no | always |
-| The result of the local trial | What the team's own small-scale trial showed | Local innovation (`pt:subdomain/local-innovation`). Open: whether a trial is needed before sharing (entry, open question 4) | no | Open |
+| The result of the local trial | What the team's own small-scale trial, run in its own sandbox, showed; carried in the shared write-up | Local innovation (`pt:subdomain/local-innovation`); a trial is optional (steward survey decision, Experimentation & Innovation 14) | no | when a trial was run |
 | That the innovation comes from a product being retired | That what is shared is the harvest of a retirement (`pt:journey/product-retirement`, stage 8) | Local innovation (`pt:subdomain/local-innovation`). Open: no context-map row says the retirement itself is made known to the Technical Team | no | when the origin team is retiring its product |
 | Reusable knowledge that is not an innovation | Open: whether it comes through this intake at all (entry, open question 3) | Open | Open | Open |
 | Whether the innovation is recorded as Durion intellectual property | Open: when a local innovation needs recording is not decided (entry, open question 10) | Open: Intellectual property support (Business Support Team); no context-map row carries it to the Technical Team | no | Open |
@@ -57,6 +58,7 @@ Promises a Product Team that an innovation it shares is recorded as received wit
 3. Receiving an innovation asks no approval of the Product Team and changes nothing about the team's use of the innovation in its own product ("Receiving an innovation is not an approval of the Product Team's work").
 4. Nothing of the investigation of a received innovation runs in production ("Investigating a received innovation runs nothing in production").
 5. Intake offers nothing of a received innovation to another team for reuse; promising results are available for generalization and validation ("A received innovation is not offered to other teams as received").
+6. An innovation is received whether or not the Product Team trialled it; when a trial was run, its result is recorded with the received innovation as the shared write-up carries it. Intake runs no local trial, and a local trial is the Product Team's, in its own sandbox ("An untrialled innovation is received; a trial's result is kept with it"; steward survey decision, Experimentation & Innovation 14).
 
 Not promised, because nothing recorded supports it: a reply to the origin team (entry, open question 2); that a received innovation is investigated, or when (ranking on the research agenda is undecided; entry, open question 12); that reusable knowledge other than an innovation is taken in (entry, open question 3); any assignment or recording of intellectual property (entry, Exceptions and open question 10).
 
@@ -69,7 +71,7 @@ Every code is new and is reported in the run notes for `errors.md`.
 | An innovation is to be recorded as received and no Product Team has shared one | `tech.not-ready.innovation-not-shared` | Nothing is recorded as received | Waits for the Product Team to share it (Innovation sharing); the Technical Team's own finds go to Technology scouting |
 | Something is to be recorded against an innovation whose receipt a Technology researcher has not confirmed | `tech.not-ready.innovation-receipt-not-confirmed` | The innovation is not recorded as received (guarantee 2) | A person holding the Technology researcher role confirms the record, or sets it aside |
 | An innovation is asked about, or something is to be recorded against one, and no such innovation is recorded as received | `tech.not-found.received-innovation-not-found` | Nothing changes | Records the receipt first, or asks about another |
-| Intake is asked to approve or stop a Product Team's use of its innovation, to run something in production, to offer a received innovation to another team as received, or to assign intellectual property | `tech.declined.outside-product-team-innovation-intake` | Nothing is approved, stopped, run, offered or assigned (guarantees 3 to 5) | Goes to Generalization & validation and Packaging & dissemination for reuse; to the Management Team for an assignment of intellectual property |
+| Intake is asked to approve or stop a Product Team's use of its innovation, to run something in production, to offer a received innovation to another team as received, to assign intellectual property, to require a local trial before receipt, or to run a Product Team's local trial | `tech.declined.outside-product-team-innovation-intake` | Nothing is approved, stopped, run, offered, assigned or required (guarantees 3 to 6) | Goes to Generalization & validation and Packaging & dissemination for reuse; to the Management Team for an assignment of intellectual property |
 | What arrives comes from a team that is not a Product Team, or is a post-incident finding | `tech.undecided.innovation-source-not-a-product-team` | Nothing is recorded as received | Stops and raises the open question (entry, open question 8) |
 | What a retiring team hands over at the harvest is reusable knowledge that is not an innovation | `tech.undecided.harvest-of-knowledge-other-than-innovations` | Nothing of it is recorded as a received innovation | Stops and raises the open question (entry, open question 3) |
 | What is shared holds customer data or personal data, or an experiment would need data from the product | `tech.undecided.innovation-material-data-rules-not-stated` | Nothing of that data is taken in | Stops and raises the open question (entry, open question 6) |

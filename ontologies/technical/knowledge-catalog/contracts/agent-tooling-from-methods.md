@@ -21,6 +21,10 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Agent tooling from methods: capability contract
@@ -33,10 +37,10 @@ Promises whoever relies on agent tooling built from a method (validation beyond 
 | --- | --- | --- | --- | --- |
 | The published domain agent method | A method by which domain agents research, find ambiguities and propose rules, as published to Product Teams | Domain agent methods (context-map row "agent tooling"; same domain) | no | always |
 | Teams' asks for tooling | That teams using the method ask for tooling to run it | Tooling needs gathering, Packaging & dissemination (stage 1). Open: no context-map row carries a stated need into Automation & agent tooling (entry, open question 5) | no | for a method to be selected |
-| The selection of the method | Which published method is to be implemented | Agent methods engineer (`tech:role/agent-methods-engineer`), with the Innovation disseminator (stage 1). Open: on what measure (entry, open question 1) | no | always |
+| The selection of the method | Which published method is to be implemented, once it is used beyond its origin (AI & Agent Engineering 11) | Agent methods engineer (`tech:role/agent-methods-engineer`), with the Innovation disseminator (stage 1). Open: the number of teams (parked) and the deciding role (entry, open question 1) | no | always |
 | The chosen framework and model integration | The agent framework and, where the tooling uses a model, the approved model integration it is built on | Agent tooling engineer (`tech:role/agent-tooling-engineer`; graph, contributing role), from Agent framework evaluation and Model integration (stage 2; same subdomain) | no | always; the model integration only where a model is used |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing | Tools-development sandboxes (Sandbox provisioning; Sandbox steward). Open: no context-map row from that subdomain to this one (entry, open question 5) | no | to build and test |
-| Test data | Data used to test the tooling | Open: which data may enter a sandbox is not stated (entry, open question 3) | Open | Open |
+| Test data | Data used to test the tooling: no customer or personal data unless Business Support's policy allows (AI & Agent Engineering 12) | Open: what that policy allows is not stated (entry, open question 3) | no, unless Business Support's policy allows | Open |
 | The approval or the decline | The Agent methods engineer's finding that the built tooling still matches, or departs from, its method | Agent methods engineer | no | always, before the tooling goes on |
 
 ## Outputs

@@ -92,8 +92,6 @@ operations:
       - "bss.undecided.tmlu-procedure-explanation-record"
       - "bss.undecided.tmlu-procedure-change-after-explanation"
       - "bss.undecided.tmlu-facilitation-for-team-without-link"
-      - "bss.undecided.tmlu-facilitation-of-own-team"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "bss:permission/tmlu-procedure-guidance/issue-procedure-explanation"
     callers:
       roles:
@@ -104,9 +102,9 @@ operations:
       required: true
       approver_role: "bss:role/tmlu-facilitator"
       moment: after_effect
-      what_is_approved: "The explanation given, reviewed afterwards against the TMLU procedures; never the team's TMLU."
+      what_is_approved: "The AI's explanation, reviewed by a person in the TMLU facilitator role against the TMLU procedures (steward survey, Coaching & Advice 7); never the team's TMLU."
     open: true
-    open_note: "The procedures are not recorded (contract open question 1); whether an explanation may reach a team before a person has seen it is open (contract open question 8); what is kept of it is open (contract open question 6); the Technical Team has no context-map row (contract open question 5)."
+    open_note: "The procedures are not recorded (contract open question 1); what is kept of an explanation is open (contract open question 6); the Technical and Management Teams have no context-map row (contract open question 5)."
 
   - id: "bss:operation/tmlu-procedure-guidance/request-facilitator-help"
     purpose: "Pass an unusual case to the TMLU facilitator, who helps the team apply the procedures."

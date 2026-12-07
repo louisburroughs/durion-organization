@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
 ---
 
 # Billing operations: capability contract
@@ -111,7 +112,7 @@ Edges to other capabilities of the journey *Self-service sign-up to an active su
 
 ## Open questions
 
-1. What billing does when a self-service order and payment method are taken, and whether activation waits for the first collected fee (entry, open questions 1 and 2). The edge to order handling is `requires` one way; if activation waits on a collected payment the two depend on each other and the order must be decided.
+1. What billing does when a self-service order and payment method are taken, and whether activation waits for the first collected fee (entry, open questions 1 and 2). Activation itself is the Product Team's Pricing & subscriptions, and billing runs in-house on a bought service (Finance & Investor Relations 5). The edge to order handling is `requires` one way; if activation waits on a collected payment the two depend on each other and the order must be decided.
 2. Whether billing waits for the trade screening result (entry, open question 3): no precondition is claimed.
 3. The split of plan set-up and configuration between the team and central billing (entry, open question 4): precondition 3 names both capabilities.
 4. When fees fall due and what an invoice contains (entry, open question 5).

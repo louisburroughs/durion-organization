@@ -53,6 +53,7 @@ A version of the register is published: each obligation in it stands with its re
 Settled by the sources:
 
 - An obligation is put forward without its required controls: it is not published (graph description; [policy](../policies/obligations-published-once-for-every-domain.md), point 1).
+- Translation of an obligation into working standards starts only after the obligation is published (steward survey Risk & Compliance 12, 7 December 2026). In `mgmt:journey/obligation-adoption`, publication is to come before translation.
 - A version is not approved, or is declined at approval: nothing is published and the last published version stands (graph mode, candidate).
 
 Not settled; each is an open question:

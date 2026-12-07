@@ -231,4 +231,4 @@ open_questions:
   - "The row 'Cover for a product whose team cannot run it' exposes the Management Team's cover; its cross-domain contract is the Management Team's to write and does not exist, so the cover arranged is named as an input fact only."
   - "No command carries an approval block: the mode is AI-assisted. The person's confirmation of readiness is its own operation (record-receivers-ready), which no AI agent may call."
   - "No operation covers the hand-back from cover: what is handed back and by whom is not recorded (contract open question 6)."
-  - "Two inputs are personal data (the identity of the people arranged as cover and of the formed members; the key dependency findings); the flags have not been reviewed by Data Management & Security."
+  - "Inputs that are personal data (the identity of the people arranged as cover and of the formed members; the key dependency findings; the receiving members' on-call duty and production access) have flags not yet reviewed by Data Management & Security."

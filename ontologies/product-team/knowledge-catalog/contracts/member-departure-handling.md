@@ -112,9 +112,9 @@ Not reported, because the sources do not show it: an edge to `bss:capability/acc
 ## Open questions
 
 1. No context-map row links Membership & hiring with Product succession & continuity. The continuity row of the Outputs table rests on the graph only.
-2. Whether the team gives a signal of its own that a member is leaving, to Identity & access management or to Workplace technology & support, and what this capability does at stage 5 of `bss:journey/person-access-lifecycle`. No context-map row carries one; the stage's gap adds that the order of revocation and telling the person is not described for a termination.
+2. Settled: the team sends no leaver signal (guarantee 10; steward survey, Management 15). What this capability does at stage 5 of `bss:journey/person-access-lifecycle` is then only to tell the team's own roles; whether the stage should still use it is for the graph.
 3. What a resignation passed on holds, whether the member's reason is ever taken in, and any time within which it is passed on.
-4. A departure other than by resignation, and how the team learns of it (`mgmt.undecided.team-notification-of-departure` on the Management side).
+4. Settled: every departure is covered, learned from Employment & separation; in a termination the team is told when the member is told, never before (precondition 3, guarantee 9; steward survey, Management 15). No context-map row carries the notice yet; `mgmt.undecided.team-notification-of-departure` on the Management side is that team's to close.
 5. A withdrawn resignation.
 6. Where the team's membership is recorded, and whether this capability records that the person is no longer a member.
 7. What Employment & separation tells the team afterwards. No row carries anything back.

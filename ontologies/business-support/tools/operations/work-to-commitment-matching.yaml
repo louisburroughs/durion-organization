@@ -35,16 +35,16 @@ operations:
       It changes nothing and shows no commitment's content. It states no staffing need and decides nothing
       about what follows for the unmatched work.
     inputs:
-      - fact: "Which planned work is matched to which member, who confirmed it"
+      - fact: "Which planned work is matched to which member, who accepted it"
         from: "bss:subdomain/project-management"
         personal_data: true
         required: always
         note: ""
     outputs:
-      - fact: "Which planned work no member's commitments cover, or no member has confirmed"
+      - fact: "Which planned work no member's commitments cover, or no member has accepted"
         to: "bss:role/bss-work-coordinator"
         personal_data: false
-      - fact: "Which planned work no member's commitments cover, or no member has confirmed"
+      - fact: "Which planned work no member's commitments cover, or no member has accepted"
         to: "bss:role/bss-tmlu-record-keeper"
         personal_data: false
     preconditions: [1]
@@ -67,34 +67,33 @@ operations:
     purpose: "Propose which planned work matches which member's recorded commitments."
     kind: command
     when_to_use: >-
-      Use it when work has been planned or replanned, or a member's TMLU has been recorded or revised, to
-      prepare the match for the member's confirmation and the work coordinator's approval.
+      Use it when work has been planned or replanned and the plan agreed by the team, or a member's TMLU
+      has been recorded or revised, to prepare the match for the member's acceptance.
     when_not_to_use: >-
-      It records no match: the member must confirm and the work coordinator approve. Never use it to
-      change a commitment or to state a staffing need.
+      It records no match: the member must accept the work within the agreed plan. Never use it on a
+      draft plan, to read the content of a TMLU, to change a commitment or to state a staffing need.
     inputs:
       - fact: "Which work the team plans, and which member is planned to do it"
         from: "bss:subdomain/project-management"
         personal_data: true
         required: always
-        note: "Whether a draft plan is enough is open (contract open question 5)."
-      - fact: "What members have committed to in their TMLUs"
+        note: "The plan the team agreed by consensus; a draft is not enough (steward survey, Team Management 8)."
+      - fact: "Facts about members' commitments: capacity and availability"
         from: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
-        required: open
-        note: "What of it matching, or an AI agent doing it, may read is open (contract open question 1)."
+        required: always
+        note: "Commitment facts only, never the content of a TMLU (steward survey, Team Management 8)."
     outputs:
       - fact: "The proposed match of planned work to members"
         to: "bss:role/bss-work-coordinator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 6]
     errors:
       - "bss.not-ready.own-planned-work-not-set-out"
       - "bss.not-ready.own-member-commitments-not-recorded"
       - "bss.declined.own-matching-changes-no-commitment"
-      - "bss.undecided.own-tmlu-commitments-for-matching"
-      - "bss.undecided.own-planning-and-matching-order"
+      - "bss.not-permitted.own-tmlu-content-stays-in-team-records"
     permission: "bss:permission/work-to-commitment-matching/propose-work-match"
     callers:
       roles:
@@ -105,9 +104,9 @@ operations:
       required: true
       approver_role: "bss:role/bss-work-coordinator"
       moment: before_effect
-      what_is_approved: "The proposed match, once the member has confirmed the work assigned against the member's TMLU."
-    open: true
-    open_note: "What an AI agent may read of members' commitments is open, so the agent runs only in a session a person drives (contract open question 1)."
+      what_is_approved: "That the match put to the member is the one proposed; the match stands only on the member's acceptance (steward survey, Team Management 8)."
+    open: false
+    open_note: ""
 
   - id: "bss:operation/work-to-commitment-matching/approve-work-match"
     purpose: "Approve a proposed match that the member has confirmed, so that the work is recorded as matched."

@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/capability/common-need-identification
   - mgmt:catalog/specification/common-need-identification
   - mgmt:catalog/contract/common-need-identification
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 6, 14, 15)
 ---
 
 # Membership needs assessment
@@ -57,7 +58,8 @@ This capability has no specification, contract or tool design of its own. The sl
 | "The team" | The Management Team, for its own membership. |
 | The team's membership role (accountable) | Management Team membership steward (`mgmt:role/management-membership-steward`), which the graph has this capability `owned_by`. |
 | The team's role that holds the view of work against members' commitments (contributing) | Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`), which `relates_to` this capability for the view of uncovered responsibilities. The graph binds a view of responsibilities, not of work against commitments (open question 2). |
-| "A need for a new member" | *Membership need* (Management glossary). |
+| "A need for a new member" | *Membership need* (Management glossary). No role approves it; it goes straight to the team's own budget check (steward survey decision, Team Management 15). |
+| Where a gap comes from | A gap from the coverage review or a departure reaches this capability only when reallocation has not closed it (steward survey decisions, Team Management 5 and 6). |
 | Stage 1 (`need`) | `mgmt:journey/mgmt-member-hiring`, stage 1, "Identification of the membership need". |
 
 Other Management Team capabilities it meets, from the graph (the Management graph holds no typed edge from or to this capability):
@@ -90,5 +92,5 @@ The slot's open questions apply and are not repeated. The Management Team's own:
 2. **Which view the need is worked out from.** The graph binds the view of uncovered responsibilities. Whether the Management Team work coordinator's view of work against members' commitments (Project management) is also an input is not in the graph.
 3. **How this capability meets Responsibility coverage review in stage 1.** No typed edge joins them, so which comes first, or whether one needs the other, is not recorded.
 4. **Workforce planning.** The journey is handed from "Workforce planning (mgmt-human-resources, Talent acquisition)" and this capability is used in the people-strategy journey; how the corporation's workforce plan bears on the Management Team's own need is not recorded (slot entry, open question 2). No context-map row joins Talent acquisition to the team's own Membership & hiring for it.
-5. **A C-level role.** The board sets the C-level roles; whether a need for a C-level member is stated here or by the board is not recorded.
+5. *Settled (steward survey decision, Team Management 14; needs agreement from `mgmt-strategy-governance`):* for the CEO and CTO founder roles the board states the need, not this capability; for any other C-suite role, held as a regular team member, the need is stated here as for any member, within a role the board has set.
 6. **Role question, parked:** who holds the Management Team membership steward role (Management domain map, open question 7).

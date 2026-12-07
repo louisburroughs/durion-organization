@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/capability/common-operating-budget-planning
   - mgmt:catalog/specification/common-operating-budget-planning
   - mgmt:catalog/contract/common-operating-budget-planning
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Operating budget planning

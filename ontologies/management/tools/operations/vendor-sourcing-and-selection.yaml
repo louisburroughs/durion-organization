@@ -89,23 +89,22 @@ operations:
         personal_data: false
         required: conditional
         note: "When technology is sourced. Open: whether it binds the choice."
-      - fact: "The screening result"
+      - fact: "The vendor checks"
         from: "mgmt:subdomain/compliance"
         personal_data: false
-        required: open
-        note: "Open: whether screening is a condition of a choice; no context-map row carries it."
+        required: always
+        note: "Security, privacy, supplier-risk and sanctions checks run during the assessment and are conditions of signature (Shared Operations 6); the result only (Shared Operations other 17). Sanctions screening from Compliance; the security and privacy checks' source subdomain is open. No context-map row carries them."
     outputs:
       - fact: "The proposed supplier, for screening"
-        to: "open"
+        to: "mgmt:subdomain/compliance"
         personal_data: false
       - fact: "The chosen supplier"
         to: "mgmt:role/corporate-buyer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 7, 8]
     errors:
       - "mgmt.not-ready.no-quote-or-proposal-received"
-      - "mgmt.undecided.supplier-checks-before-choice"
       - "mgmt.undecided.supplier-selection-criteria"
       - "mgmt.withdrawn.purchase-need-withdrawn"
     permission: "mgmt:permission/vendor-sourcing-and-selection/propose-supplier-choice"

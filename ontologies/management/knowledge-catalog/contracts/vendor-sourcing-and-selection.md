@@ -59,6 +59,8 @@ Promises a Management Team subdomain with a need of the corporation that a suppl
 4. A need that comes from Human Resources is sourced without any fact about a person passing through Procurement or to a supplier ("Providers for a benefits programme are sourced without facts about any employee").
 5. A vendor every product depends on is never selected here ("A vendor every product depends on is not selected in Procurement").
 6. A Product Team's own supplier is never chosen here ("A Product Team's own supplier is not chosen in Procurement").
+7. The vendor checks run during the assessment and each records only its result; a chosen supplier is contracted only once every check has passed, and a failed check or an unsigned contract returns the need to selection, with nothing integrated or added to the reusable set before signature (Shared Operations 6 and other 17; "The vendor checks run during the assessment and record only their result"; "A supplier whose check failed returns to selection").
+8. A need for something the corporation or more than one team uses is sourced here, and the Technical Team's build-or-buy outcome is taken as a recommendation (Shared Operations 7; "Something more than one team uses is sourced in Procurement"). How this sits with guarantee 5 is open (open question 6).
 
 ## Error behaviour
 
@@ -72,7 +74,7 @@ Promises a Management Team subdomain with a need of the corporation that a suppl
 | The vendor is one every product depends on | `mgmt.not-permitted.shared-vendor-selected-in-technical-team` | No supplier is chosen in Procurement (guarantee 5) | Takes the need to the Technical Team's Component sourcing |
 | A choice is asked about and none has been proposed for the need | `mgmt.not-found.supplier-choice-not-found` | Nothing is returned | Checks the need asked about |
 | A need arrives from another domain and no agreed message carries it | `mgmt.undecided.purchase-need-handover-not-agreed` | Open | Stops and raises the open question (open question 1) |
-| It is needed whether the supplier must be screened, or must meet the vendor security requirements, before it can be chosen | `mgmt.undecided.supplier-checks-before-choice` | The choice still needs the Corporate buyer's approval (guarantee 2) | Stops and raises the open question (open question 2) |
+| A chosen supplier is to be contracted and a vendor check has not been made or has failed | mgmt.not-ready.vendor-checks-not-passed (new, to be defined in errors.md) | Nothing is signed, integrated or added to the reusable set; the need returns to selection (guarantee 7) | Makes the missing check, or chooses another supplier |
 | The need is another domain's outside expert provider and it is not settled where the provider is chosen | `mgmt.undecided.outside-provider-choice-owner` | No supplier is chosen in Procurement meanwhile | Stops and raises the open question (entry, open questions 1 and 2) |
 | It is needed what a choice is measured against, or how many quotes are required | `mgmt.undecided.supplier-selection-criteria` | Open | Stops and raises the open question (entry, open question 5) |
 | Nobody has confirmed the need and the budget, and no rule says whether that is required before sourcing | `mgmt.undecided.purchase-without-confirmed-budget` | Open | Stops and raises the open question |
@@ -109,7 +111,8 @@ Benefits programme design (`mgmt:capability/benefits-programme-design`) is in th
 ## Open questions
 
 1. A need from Organizational well-being (benefits providers), and from any other Management domain, reaches Procurement with no context-map row.
-2. Whether screening under the trade-compliance programme and Business Support's vendor security requirements are conditions of a choice, and how a proposed supplier reaches Compliance: no context-map row links Procurement and Compliance.
+2. The checks are decided to be conditions of signature (Shared Operations 6; needs agreement from `bss-data-management-security`, `bss-procurement-advisory` and `bss-legal`). Still open: how a proposed supplier reaches Compliance and the check results come back (no context-map row links Procurement and Compliance, or Procurement and Business Support's security checks).
 3. Who chooses a benefits provider, and how the Corporate buyer's approval here relates to the approval of the benefits programme in Organizational well-being (entry, open question 1). Needs agreement from `mgmt-human-resources`.
 4. Guarantees 1 and 2 rest on a candidate mode, not on a recorded decision; whether the approval of the choice and of the order are one approval or two is open (entry, open question 6).
 5. What follows when no supplier answers, or the need is withdrawn after a choice was approved: no rule is recorded.
+6. Shared Operations 7 brings anything more than one team uses into Procurement and makes build-or-buy a recommendation, while the earlier decision behind guarantee 5 has the Technical Team selecting a vendor every product depends on. How the two fit is for the steward.

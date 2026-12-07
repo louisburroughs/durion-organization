@@ -16,6 +16,7 @@ sources:
   - pt:catalog/contract/payment-terms-and-service-suspension
   - mgmt:catalog/contract/central-revenue-collection
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
 ---
 
 # Billing operations
@@ -98,7 +99,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. What billing operations does in stage 3 of the self-service journey. The team's subscription order handling activates the subscription and its payment terms capability sets it up for card on file or prepayment; this capability runs the invoicing and collection. Whether the first charge is part of taking the order, and which of the three confirms that a payment method can be used, is not stated (the Product Team's contracts stop on `pt.undecided.payment-terms-split-with-central-billing`).
+1. What billing operations does in stage 3 of the self-service journey. **Partly settled** (Finance & Investor Relations 5, 7 December 2026): Durion runs billing itself on a bought service (provider stays in-house; the billing service provider is an external party, not a provider hand-over), and Pricing & subscriptions in the Product Team activates subscriptions; this capability runs the invoicing and collection. Whether the first charge is part of taking the order, and which capability confirms that a payment method can be used, is still not stated (the Product Team's contracts still stop on `pt.undecided.payment-terms-split-with-central-billing`).
 2. Whether a subscription counts as active before its first fee is collected. The journey's outcome says "active ... paid by card on file or prepayment"; the order-handling contract activates on a payment method being given, not on a payment collected.
 3. Whether billing waits for the result of trade screening for a self-service sign-up (gap at stage 2: whether screening is automated in the billing or sign-up flow is not decided; `mgmt:journey/sanctions-screening`, stage 2, names billing operations).
 4. How the team's plan set-up and central billing's configuration divide (journey gaps in both teams' maps; the billing service configuration entries of both teams record it).

@@ -37,7 +37,7 @@ operations:
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
         required: always
-        note: "From Meaning approval; who approves is open (contract open question 1)."
+        note: "From Meaning approval, approved under the team's decision rights (Product Ontology 1)."
     outputs:
       - fact: "The catalog update, prepared"
         to: "pt:role/catalog-steward"
@@ -46,7 +46,6 @@ operations:
     guarantees: [1, 6]
     errors:
       - "pt.not-ready.change-of-meaning-not-approved"
-      - "pt.undecided.approver-of-meaning-not-defined"
       - "pt.undecided.change-of-meaning-or-fix"
     permission: "pt:permission/catalog-change-control/propose-catalog-update"
     callers:
@@ -60,7 +59,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the prepared update records the approved change of meaning in the catalog."
     open: true
-    open_note: "Who approves the change of meaning itself is open (contract open question 1)."
+    open_note: "Decided 7 December 2026 (Product Ontology 1): the meaning is approved under the team's decision rights. Still open: where the line falls between a change of meaning and an ordinary fix (contract open question 3)."
 
   - id: "pt:operation/catalog-change-control/check-ontology"
     purpose: "Run the validation tooling on the ontology with a prepared update, and give the result."
@@ -84,11 +83,10 @@ operations:
         to: "pt:role/catalog-steward"
         personal_data: false
     preconditions: []
-    guarantees: [3]
+    guarantees: [3, 7]
     errors:
       - "pt.not-found.catalog-update-not-found"
       - "pt.provider-unavailable.validation-tooling-unavailable"
-      - "pt.undecided.validation-fault-handling"
     permission: "pt:permission/catalog-change-control/check-ontology"
     callers:
       roles:
@@ -96,8 +94,8 @@ operations:
         - "pt:role/product-engineer"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "What follows a fault found by the checks is open (contract open question 2)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 10): a fault is a finding weighed under the team's decision rights, blocking only under an approved standard or a check the team adopted. The code for a failed blocking check is still to be defined."
 
   - id: "pt:operation/catalog-change-control/approve-catalog-update"
     purpose: "Approve a prepared catalog update, so the change is recorded in the catalog."
@@ -121,10 +119,9 @@ operations:
         to: "pt:subdomain/contracts-mcp-tool-catalog"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 6]
+    guarantees: [1, 2, 6, 7]
     errors:
       - "pt.not-ready.catalog-update-not-approved"
-      - "pt.undecided.validation-fault-handling"
     permission: "pt:permission/catalog-change-control/approve-catalog-update"
     callers:
       roles:
@@ -136,8 +133,8 @@ operations:
       approver_role: "pt:role/catalog-steward"
       moment: before_effect
       what_is_approved: "That the catalog records the change, after the checks."
-    open: true
-    open_note: "Whether an update with a fault found by the checks may be approved is open (contract open question 2)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 1 and 10): approved under the team's decision rights; a fault is weighed as a finding unless a blocking check applies."
 
   - id: "pt:operation/catalog-change-control/decline-catalog-update"
     purpose: "Decline a prepared catalog update; the catalog is unchanged."
@@ -215,3 +212,4 @@ operations:
 open_questions:
   - "No event: no cross-domain contract carries anything from Catalog stewardship & change control to Product engineering or Project management; the updated catalog reaches Contracts & MCP tool catalog inside the Product Ontology domain."
   - "Whether the team must use the Technical Team's validation tooling is open (contract open question 5)."
+  - "No operation yet gathers the pre-release report for Release planning (guarantee 8, Product Ontology 11) or records a rollback that leaves the catalog unchanged (guarantee 9, Product Ontology 14); to be added when the permissions are reassembled."

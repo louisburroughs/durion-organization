@@ -34,10 +34,12 @@ Marketing methods & training (Business Support Team, Marketing & Analytics Enabl
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | Published marketing methods | The shared marketing methods, each approved by the Marketing methods steward | no | Once approved and published (`bss:catalog/contract/marketing-method-library`, guarantee 1) |
-| Published marketing templates | Reusable marketing templates the team adapts for its product, each approved by the Marketing methods steward | no | Once approved (`bss:catalog/contract/marketing-template-provision`, guarantee 1). Open: whether the row carries templates (open question 1) |
-| Constraints the methods and templates carry | The approved advertising, consent and privacy constraints built into a method or template | no | With the method or template, once approved (`bss:catalog/contract/marketing-compliance-guidance`, guarantees 1 to 3) |
-| Approved marketing training | Marketing training in the shared methods, each release approved by the Marketing and analytics trainer | no | Once approved (`bss:catalog/contract/marketing-training-delivery`, guarantee 2); delivered to the members who asked (guarantee 1) |
-| Training delivered | That the requesting members have received the training | Open (`bss:catalog/contract/marketing-training-delivery`, open question 5) | When the training has been delivered |
+| Published marketing templates | Reusable marketing templates the team adapts for its product, each approved by the Marketing methods steward | no | Once checked and approved (`bss:catalog/contract/marketing-template-provision`, guarantee 1; Marketing & Analytics Enablement 5) |
+| Constraints the methods and templates carry | The approved advertising, consent and privacy constraints built into a method or template | no | With the method or template, once its check has passed (`bss:catalog/contract/marketing-compliance-guidance`, guarantees 1 to 3 and 6) |
+| Superseded-constraint flag | That a published method or template carries a constraint that has changed, until its update is approved; the team re-checks its own material | no | When a built-in rule changes (Marketing & Analytics Enablement 3) |
+| Retired method or template | A method or template marked retired at the library's review, still readable for a notice period | no | From the approved review until the notice period ends (Marketing & Analytics Enablement 4) |
+| Approved marketing training | Marketing training in the shared methods, its method content approved by the Marketing methods steward and its delivery by the Marketing and analytics trainer | no | Once approved (`bss:catalog/contract/marketing-training-delivery`, guarantee 2); delivered to the members who asked (guarantee 1) |
+| Training delivered | That the requesting members have received the training; only a count per team and session is kept, in Marketing methods & training | no (Marketing & Analytics Enablement 6) | When the training has been delivered |
 
 ## Required
 
@@ -52,7 +54,7 @@ This is a **service**: an open host service, published once (Business Support co
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Marketing methods & training | Publish, revise and explain methods and templates; build in the constraints Legal explained and Privacy & data protection published; design and deliver training | Produce, check or approve the team's campaigns or material; adapt a template for the team; set or change a product brand; make a method, template or training a condition of the team's marketing |
-| Marketing (Product Team) | Use any published method or template and adapt it for its product; take any approved training; ask for a method, template or training | Treat a draft method, template or unapproved training as shared |
+| Marketing (Product Team) | Use any published method or template and adapt it for its product; take any approved training; ask for a method, template or training; check its own material using the guidance, in its own capability (Marketing & Analytics Enablement 8) | Treat a draft method, template or unapproved training as shared |
 
 ## Shared meaning
 
@@ -77,9 +79,8 @@ This is a **service**: an open host service, published once (Business Support co
 | Training is looked for and none is approved for the need | `bss.not-found.no-marketing-training-published` | Asks for training |
 | Training is to be taken and has not been approved | `bss.not-ready.marketing-training-not-approved` | Takes the last approved training, or waits |
 | Business Support is asked to produce the team's marketing | `bss.declined.marketing-and-analysis-stay-with-team` | Produces its own with the methods, templates and training |
-| Business Support is asked to approve or check the team's campaign or material | `bss.declined.team-marketing-not-approved-by-business-support` | Releases its own material on its own judgement; for a plan it wants to know is legally possible, may ask for compliant-path design |
-| A template is to cross and whether this row carries templates is not recorded | `bss.undecided.marketing-template-publication-route` | Stops and raises the open question |
-| Teams using an updated method or template are to be told | `bss.undecided.template-update-notice-to-teams` | Reads the published method or template; stops and raises the open question |
+| Business Support is asked to approve or check the team's campaign or material | `bss.declined.team-marketing-not-approved-by-business-support` | Checks its own material using the guidance and releases it on its own judgement; for a plan it wants to know is legally possible, may ask for compliant-path design |
+| Teams using a flagged or updated method or template are to be told by a route that is not recorded | `bss.undecided.template-update-notice-to-teams` | Reads the flag on the published method or template and re-checks its own material |
 
 ## Links
 

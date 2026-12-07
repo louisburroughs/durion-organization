@@ -233,7 +233,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: []
-    guarantees: [2, 4, 6]
+    guarantees: [2, 4, 6, 7]
     errors:
       - "mgmt.not-found.obligation-not-in-register"
       - "mgmt.not-ready.obligations-version-not-approved"
