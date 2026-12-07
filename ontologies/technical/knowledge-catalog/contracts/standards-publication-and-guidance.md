@@ -48,14 +48,15 @@ Promises the Product Teams help to meet every approved standard, and promises ev
 | An answer to a team's question | Help on meeting an approved standard | The team that asked (Product engineer). Open: route (entry, open question 2) | no |
 | The standards guidance in force | Which approved standards have guidance, and which proposals are shown as advice | Anyone who asks | no |
 
-The approved text itself: Open, whether it is an output here or only of Standards' publication (entry, open question 1).
+The approved text itself is not an output here: Standards publishes it (steward survey, Architecture & Standards 5).
 
 ## Preconditions
 
-1. For guidance: Standards has approved the standard and it is published (scenarios "An approved standard is given guidance to meet it" and "Nothing unapproved is given guidance as a standard"; `mgmt:catalog/contract/standards-publication-and-versioning`, precondition 1 and guarantee 1).
+1. For guidance: Standards has approved the standard and it is published, and its testable checks are defined (scenarios "An approved standard is given guidance to meet it" and "Nothing unapproved is given guidance as a standard"; `mgmt:catalog/contract/standards-publication-and-versioning`, precondition 1 and guarantee 1; steward survey, Architecture & Standards 5).
 2. For showing a proposal to teams: it is a proposed standard Standards has not decided; when it may be shown is Open (entry, open question 3).
 3. For an answer: the question has reached Technical standards by an agreed route. Open (entry, open question 2).
 4. For guidance or an answer to be read or reviewed: it has been given (guarantee 1).
+5. For advice to be marked "returned": the proposal was shown as advice and Standards has returned it with reasons (scenario "Advice for a returned proposal is marked \"returned\" with the reason").
 
 ## Guarantees
 
@@ -65,8 +66,10 @@ The approved text itself: Open, whether it is an output here or only of Standard
 4. No guidance is published as a standard for anything Standards has not approved ("Nothing unapproved is given guidance as a standard"; `mgmt:catalog/contract/standards-publication-and-versioning`, guarantee 2).
 5. Guidance and answers are given without waiting for a person, and every one given since the last review is in the Standards proposer's next review ("Guidance is given without waiting for a person and reviewed afterwards"; graph mode and mode reason, candidate).
 6. Guidance approves, refuses or gates no team's choice; the team makes and records its own ("Guidance is help, not an approval of the team's choice"; `pt:catalog/contract/architecture-and-framework-selection`, guarantee 1). It decides no exception, and approves, versions or retires no standard (entry, Exceptions).
+7. Guidance names the testable checks for the standard it helps to meet; the approved text is published by Standards, never here ("An approved standard is given guidance to meet it", "The approved text is published by Standards, not here"; steward survey, Architecture & Standards 5).
+8. Advice for a proposal Standards returns is marked "returned" with the reason, is not withdrawn, and binds no team ("Advice for a returned proposal is marked \"returned\" with the reason"; steward survey, Architecture & Standards 5).
 
-Not promised, because nothing recorded supports it: that this capability publishes the approved text (entry, open question 1); that a team's question is answered by a set time; that guidance is given for a superseded version.
+Not promised, because nothing recorded supports it: that a team's question is answered by a set time; that guidance is given for a superseded version.
 
 ## Error behaviour
 
@@ -79,7 +82,8 @@ New codes are reported in the run notes; the others exist in a team's `errors.md
 | A proposal is to be shown as binding, or without the advice marking | `tech.declined.standard-proposal-binds-no-team` (existing, Technical) | It is not shown that way (guarantee 3) | Shows it as advice, or waits for Standards' decision |
 | Guidance is asked to require more than the approved standard, or to approve or gate a team's choice | `tech.declined.standard-guidance-adds-no-requirement` | Nothing is required or approved (guarantees 2 and 6) | The team decides within the approved standard; for an exception, asks Standards |
 | Guidance or an answer is asked for and none exists | `tech.not-found.standard-guidance-not-found` | Nothing is returned | Checks which standard is meant, or asks for guidance |
-| It must be decided whether this side or Standards publishes the approved text | `mgmt.undecided.standards-publication-boundary-with-technical-team` (existing, Management) | The approved text is not published here on an assumed boundary | Stops and raises the open question (entry, open question 1) |
+| The approved text is asked to be published here | `mgmt.not-ready.standard-not-approved` (existing, Management) is not used; the request is declined as `tech.declined.standard-guidance-adds-no-requirement` (existing, Technical) | Nothing is published here as the approved text (guarantee 7) | Reads the approved text from Standards' publication |
+| Advice is to be marked "returned" and no returned proposal exists | `tech.not-found.standard-proposal-not-found` (existing, Technical) | Nothing is marked (precondition 5) | Checks which proposal is meant |
 | A team's question is to be taken in and no row carries it to Technical standards | `tech.undecided.standards-question-route-not-defined` | Nothing is answered on an assumed route | Stops and raises the open question (entry, open question 2) |
 | A proposal is to be shown to teams before submission and it is not decided whether they are consulted | `tech.undecided.standards-consultation-before-submission` (existing, Technical) | Nothing is shown on an assumed rule | Stops and raises the open question (entry, open question 3) |
 | The review afterwards finds guidance or an answer wrong and no rule says what follows | `tech.undecided.standard-guidance-found-wrong-at-review` | The guidance stays as given; nothing is withdrawn on an assumption | Stops and raises the open question (entry, open question 4) |

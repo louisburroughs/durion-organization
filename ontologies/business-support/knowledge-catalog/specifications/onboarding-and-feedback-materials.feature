@@ -3,6 +3,7 @@
 # steward: TBD
 # capability: bss:capability/onboarding-and-feedback-materials
 # Roles named here are candidate roles from the graph; none is agreed.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5)
 Feature: Onboarding and feedback training and materials
   Teams are trained in onboarding new members and giving each other
   feedback, and are given the materials they use to do both.

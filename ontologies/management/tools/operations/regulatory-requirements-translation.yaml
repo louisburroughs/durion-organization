@@ -73,7 +73,7 @@ operations:
     purpose: "Approve a drafted working standard, passing it to publication, or approve a finding that existing standards already meet the requirement, recording it."
     kind: command
     when_to_use: >-
-      Use it when a person holding the approving role has read the draft against the requirement Compliance handed over.
+      Use it to record that the Management Team, by consensus with the CTO's agreement, has approved the draft against the requirement Compliance handed over.
     when_not_to_use: >-
       Never called by an AI agent. It publishes nothing itself and does not change the obligation.
       A draft that is not accepted is changed and put forward again.
@@ -82,11 +82,11 @@ operations:
         from: "mgmt:subdomain/standards"
         personal_data: false
         required: always
-      - fact: "Technical judgement"
+      - fact: "The CTO's agreement"
         from: "mgmt:role/chief-technology-officer"
         personal_data: false
-        required: open
-        note: "Whether the CTO's agreement is a condition of approval is open (contract, open question 3)."
+        required: always
+        note: "A condition of approval, with the Management Team's consensus (Shared Operations 1)."
     outputs:
       - fact: "The approved working standard"
         to: "mgmt:subdomain/standards"
@@ -94,8 +94,8 @@ operations:
       - fact: "The coverage finding"
         to: "mgmt:subdomain/standards"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5, 6]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 5, 6, 7]
     errors:
       - "mgmt.not-ready.standard-not-approved"
       - "mgmt.declined.working-standard-draft-not-accepted"

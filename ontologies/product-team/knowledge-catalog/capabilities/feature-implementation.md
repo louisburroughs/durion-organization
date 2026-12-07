@@ -19,6 +19,10 @@ sources:
   - tech:catalog/contract/mandatory-change-tooling
   - tech:catalog/contract/cross-team-migration-method
   - mgmt:catalog/contract/standards-to-product-engineering-approved-standards
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
 ---
 
 # Feature implementation

@@ -47,7 +47,7 @@ operations:
         to: "mgmt:role/enterprise-risk-officer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "mgmt.undecided.risk-insight-link-not-agreed"
       - "mgmt.undecided.risk-insight-limits-not-set"
@@ -67,7 +67,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was shared was the insight that concerns the recipient and stayed within the limits."
     open: true
-    open_note: "No context-map row carries insight to any domain or team and no limits are set, so nothing can be shared today (contract open questions 1 and 2). The recipient and the review are open (open questions 4 and 6)."
+    open_note: "Insight goes back to every reporter over agreed rows (steward survey Risk & Compliance 6), and six rows now carry it; rows for other reporters are missing and no limits are set, so sharing still stops on those (contract open questions 1 and 2). The recipient and the review are open (open questions 4 and 6)."
 
   - id: "mgmt:operation/risk-insight-sharing/read-risk-insight"
     purpose: "Read the risk insight that was shared with a domain or team."

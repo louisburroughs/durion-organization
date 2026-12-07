@@ -101,6 +101,6 @@ No edge to New-hire intake, Workforce planning or Member selection and hiring (P
 2. What a profile holds, who may see it and for how long (entry, open question 3). No law is stated; evidence is needed for the US (federal and the states involved, not listed) and Canada.
 3. The Business Support side: the Technical context map has the row, the Business Support context map does not, so no cross-domain contract was written for it (entry, open question 6).
 4. Whether a member may decline to be put forward, and what follows (entry, open question 4).
-5. When a listing ends and which role ends it (entry, open question 5); `tech.withdrawn.member-no-longer-available` is named with no rule behind it.
+5. When a listing ends and which role ends it (entry, open question 5); `tech.withdrawn.member-no-longer-available` is named with no rule behind it. A lapsed finding ends a listing (guarantee 6; Talent Development 3); its code is still to be added to the error vocabulary.
 6. Whether preconditions 2 and 3 are one confirmation or two, and in which order; the graph says only "the member and a role confirm it".
-7. Whether the transfer criteria are published, which Readiness review depends on (Advancement criteria definition), is outside this contract and has no catalog entry yet.
+7. Whether the transfer criteria are published, which Readiness review depends on (Advancement criteria definition), is outside this contract; none are published yet.

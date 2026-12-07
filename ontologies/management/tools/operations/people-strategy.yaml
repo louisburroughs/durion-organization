@@ -30,11 +30,11 @@ operations:
         personal_data: false
         required: always
         note: "Open: no context-map row carries them to Talent acquisition (contract open question 1)."
-      - fact: "The portfolio plans and the funding envelopes"
-        from: "open"
+      - fact: "The portfolio's team capacity needs"
+        from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: open
-        note: "Open: whether the strategy, or only the workforce plan, uses them (contract open question 4)."
+        note: "Never funding envelopes (steward survey Human Resources 15). Open: whether the strategy, or only the workforce plan, uses them (contract open question 4)."
       - fact: "The teams' own staffing intentions"
         from: "open"
         personal_data: false

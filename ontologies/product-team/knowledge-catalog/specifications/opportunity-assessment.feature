@@ -6,18 +6,19 @@
 #          "New product & ontology proposals"; open question 5);
 #          ontologies/product-team/domain-models/context-map.md ("Local innovation | New product & ontology proposals | new product ideas");
 #          ontologies/product-team/domain-models/journey-map.md ("Proposing a new product or ontology", stages 1 and 2);
-#          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason)
-# Not specified because undecided: what an assessment must contain (incubation criteria); how an idea that was
-#          not referred from Local innovation arrives; what happens to an idea within the existing scope or
-#          within another team's product; whether the team agrees the assessment by consensus.
+#          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1, 7, 8 and 9)
+# Not specified because undecided: what an assessment must contain beyond evidence of customer needs (incubation
+#          criteria); what happens to an idea within the existing scope or within another team's product.
 #          See Open questions in capabilities/opportunity-assessment.md.
 Feature: Opportunity assessment
   Assembling the case for a new product idea, including who it serves and why it falls
   outside the existing product's scope.
 
   Scenario: An approved opportunity assessment supports a proposal
-    Given a new product idea has been referred to New product & ontology proposals
+    Given a new product idea has been taken up in New product & ontology proposals
     And the case for the idea has been assembled, stating who the product would serve and why it falls outside the existing product's scope
+    And the case carries evidence of customer needs with its basis stated
     When the Venture proposer approves the opportunity assessment
     Then the opportunity assessment can support a venture proposal
 

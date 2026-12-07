@@ -19,7 +19,7 @@ sources:
 
 # Agent requirements drafting
 
-Drafts the requirements for product AI agents' behaviour, autonomy and checks that the Technical Team proposes through the standards path (graph description). It writes the draft; Technical standards puts it forward, the Management Team's Standards subdomain approves it, and only then does it bind a team.
+Drafts the requirements for product AI agents' behaviour, autonomy and checks that the Technical Team proposes through the standards path (graph description). It writes the draft; AI agent standards proposal hands the finished draft to Technical standards, which submits it to the Management Team's Standards subdomain, where it is decided in Standards' one approval capability; only then does it bind a team (decisions-steward-survey, AI & Agent Engineering 5 and Architecture & Standards 4).
 
 ## Where it sits
 
@@ -50,7 +50,7 @@ In `tech:journey/agent-evaluation-tooling-release`, stage 1, "Intake of the requ
 
 ## Ends when
 
-The Agent tooling engineer has confirmed a draft of the AI agent requirements, and it is available to be put forward through Technical standards and, in this journey, to be read as the requirements to evaluate against. Whether drafted, not approved, requirements may serve as evaluation criteria is open (Open questions 3). The draft binds no team until Standards approves it.
+The Agent tooling engineer has confirmed a draft of the AI agent requirements, and it is available to AI agent standards proposal to hand to Technical standards. A draft is not evaluation criteria: agent evaluation tooling evaluates against criteria the Product Team supplies from its catalog and approved standards (decisions-steward-survey, AI & Agent Engineering 5). The draft binds no team until Standards approves it.
 
 ## Exceptions
 
@@ -60,14 +60,13 @@ Settled by a recorded decision, a domain or context map, the graph (candidate) o
 - **A person writes the draft.** AI helps; a draft no person has confirmed is not put forward and not offered as requirements to evaluate against (graph mode reason).
 - **Security and privacy policies are applied as published.** They are published once and accepted as they are; the draft keeps no version of its own and changes none of them ([policy](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md), points 3 and 4).
 - **The Product Team owns and oversees its own agent.** The draft sets no team's autonomy level, judges no team's agent and approves no release ([policy](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md), points 1 and 2).
-- **Proposing is Technical standards'.** The draft goes forward as a proposed standard through Technical standards (graph relation); this capability submits nothing to Standards.
+- **Drafting is here; submitting is not.** AI agent requirements are drafted only here; AI agent standards proposal hands the finished draft to Technical standards, which submits it to Standards. This capability submits nothing to Standards (decisions-steward-survey, AI & Agent Engineering 5 and Architecture & Standards 4).
+- **A draft is not evaluation criteria.** Agent evaluation tooling evaluates against criteria the Product Team supplies from its catalog and approved standards, not against a draft (decisions-steward-survey, AI & Agent Engineering 5).
 
 Not settled; each is an open question:
 
-- How the draft reaches Technical standards (Open questions 1).
+- By which context-map row the finished draft reaches AI agent standards proposal in Technical standards (Open questions 1).
 - How the security and privacy policies reach this subdomain (Open questions 2).
-- Whether a draft may serve as evaluation criteria before approval (Open questions 3).
-- Where drafting ends and AI agent standards proposal begins (Open questions 4).
 
 ## Rules it depends on
 
@@ -95,7 +94,7 @@ None. The requirements are about agents' behaviour, autonomy and checks, not abo
 
 ## Open questions
 
-1. **Route to Technical standards.** The graph puts the draft forward through Technical standards, but no context-map row runs from Automation & agent tooling to Technical standards. Needs agreement from `tech-architecture-standards`.
+1. **Route to Technical standards.** Decided: the finished draft goes to AI agent standards proposal, in Technical standards (decisions-steward-survey, AI & Agent Engineering 5 and Architecture & Standards 4). Still open: no context-map row runs from Automation & agent tooling to Technical standards. Needs agreement from `tech-architecture-standards`.
 2. **Route of the policies.** The graph names Security policy & risk as the source of the security and privacy policies the requirements apply; the only row ends in Technical standards. Whether they reach this subdomain directly or through Technical standards is not recorded. Needs agreement from `bss-data-management-security`.
 3. **Drafts as evaluation criteria.** The evaluation journey's trigger allows "approved or proposed" requirements; whether a team may rely on evaluation tooling built on requirements not yet approved is not recorded (`tech.undecided.proposed-requirements-as-evaluation-criteria`).
 4. **Line with AI agent standards proposal.** Technical standards' `tech:capability/ai-agent-standards-proposal` is described as "Drafting and proposing for approval the requirements for how product AI agents behave ..."; this capability is described as drafting them. Which one drafts is not recorded. Needs agreement from `tech-architecture-standards`.

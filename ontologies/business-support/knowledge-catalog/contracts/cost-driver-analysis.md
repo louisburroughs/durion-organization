@@ -91,10 +91,10 @@ Edges within `bss:journey/pricing-advice` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/service-request-intake` | precedes | `bss:capability/cost-driver-analysis` | Stage 1 comes before stage 3. Not `requires`: nothing says an analysis is made only on a recorded request (Open question 1) |
+| `bss:capability/service-request-intake` | precedes | `bss:capability/cost-driver-analysis` | Stage 1 comes before stage 3. Not `requires`: nothing says an analysis is made only on a recorded request |
 | `bss:capability/delegated-limits-publication` | precedes | `bss:capability/cost-driver-analysis` | Stage 2 comes before stage 3; the analysis uses no limit |
-| `bss:capability/cost-driver-analysis` | parallel_with | `bss:capability/product-p-l-reporting` | Same stage 3. Not `requires`: the graph names the team books and actuals, not the view, as the source (Open question 2) |
-| `bss:capability/cost-driver-analysis` | precedes | `bss:capability/pricing-advice` | Stage 3 comes before stage 4. Not `requires`: the Pricing advice contract's precondition 4 names product results from Product P&L reporting, not the cost drivers |
+| `bss:capability/cost-driver-analysis` | requires (proposed; the graph has `parallel_with`) | `bss:capability/product-p-l-reporting` | Precondition 3: the view is the standing basis of the analysis (Financial Advisory 1) |
+| `bss:capability/pricing-advice` | requires (proposed; the graph has this capability `precedes` it) | `bss:capability/cost-driver-analysis` | Pricing advice requires the analysis (Financial Advisory 1) |
 
 No edge is reported to `mgmt:capability/delegated-limit-setting` (stage 2) or to the Product Team capabilities of stages 4 and 5: no source relates them to this capability beyond the order of the stages.
 
@@ -111,9 +111,9 @@ No edge is reported to `mgmt:capability/delegated-limit-setting` (stage 2) or to
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. When the analysis is made (each closed period, each request, or both) and whether it may rest on a period that is not closed (entry, open question 1). Would change guarantee 1.
-2. What the analysis is built from: the books alone, or the product-level P&L view and its allocated costs (entry, open question 2). If the view, this capability `requires` Product P&L reporting and stage 3 of the journey has an order inside it.
-3. Whether the analysis reaches the team itself, as the graph's edge to Team budget & P&L says, and over which message (entry, open question 3). Would add a guarantee, a scenario and a context-map row in both teams' maps. Needs agreement from `pt-finance`.
+1. *Decided 7 December 2026 (Financial Advisory 1):* the analysis rests on the view for a closed period (precondition 3). Whether a new analysis is made for every closed period or only when advice asks for one is not stated.
+2. *Decided 7 December 2026 (Financial Advisory 1):* the analysis is built from the product-level P&L view; it `requires` Product P&L reporting.
+3. *Decided 7 December 2026 (Financial Advisory 3):* the analysis reaches the team in "team P&L explained", landing in Team budget & P&L (guarantee 7). The Product Team context-map row is still to be changed.
 
 Parked:
 

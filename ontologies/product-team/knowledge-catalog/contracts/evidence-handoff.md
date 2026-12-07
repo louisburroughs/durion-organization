@@ -93,8 +93,8 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 
 ## Open questions
 
-1. Whether provenance may name the practitioner (entry, open question 1). The personal-data flags marked open stay open until it is answered.
+1. *Decided* (Product Ontology 4): guarantee 7. Whether a pseudonymous reference is personal data under the applicable US state law is not in the RAG.
 2. Evidence resting on a source later withdrawn (entry, open question 2).
 3. What the Catalog steward's review afterwards decides, and what follows an incomplete package (entry, open question 3).
-4. Who approves the meaning (entry, open question 4); outside this contract.
-5. Whether the handoff comes before or after the team's agreement of the model (entry, open question 5).
+4. *Decided* (Product Ontology 1); outside this contract.
+5. *Decided* (Product Ontology 2): guarantee 6.

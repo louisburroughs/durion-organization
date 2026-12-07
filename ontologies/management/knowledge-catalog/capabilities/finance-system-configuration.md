@@ -11,6 +11,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/capability/funding-envelope-accounting
   - mgmt:catalog/capability/capital-allocation
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)
 ---
 
 # Finance system configuration
@@ -52,13 +53,15 @@ Settled by a recorded decision or an existing rule:
 - A prepared change would set or alter a funding envelope: it is not made. An envelope comes only from the decided capital allocation (Management glossary, "Funding envelope" and "Capital allocation"; capital allocation contract, guarantee 5).
 - What is asked for is a change to the billing service: it is not made here; the billing service is separate (decision above).
 
+- A change is put forward before the capital allocation is approved, or where the accounts and forms already held fit the approved envelopes: no change is made (Finance & Investor Relations 3, 7 December 2026).
+- A change has not been tested: it does not take effect. Every change can be reversed (Finance & Investor Relations 3).
+- The role holder who configures is to post entries: they do not; whoever configures does not post entries (Finance & Investor Relations 3).
+
 Not settled; each is an open question:
 
-- A change has to be tested before it is in use. No capability covers testing a finance system change (gap in `mgmt:journey/finance-system-change`, stage 4).
-- The same role holder who may change configuration also posts entries. Segregating the two is named in the same gap and nowhere decided.
+- How a test is run and recorded; no capability names testing a finance system change (gap in `mgmt:journey/finance-system-change`, stage 4).
 - What has to be configured for an envelope depends on what a funding envelope contains, which is not defined (Management glossary, "Funding envelope").
 - A change needs platform work first and that work is not done.
-- Whether the finance system needs any change at all for a planning round's envelopes when the products and teams already have their accounts.
 
 ## Rules it depends on
 

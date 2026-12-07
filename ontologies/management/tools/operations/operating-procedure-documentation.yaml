@@ -184,7 +184,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 6]
     errors:
       - "mgmt.not-ready.operating-rule-text-not-approved-by-owner"
       - "mgmt.not-ready.operating-rule-not-decided"

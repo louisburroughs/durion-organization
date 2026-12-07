@@ -30,9 +30,10 @@ operations:
       or when work slips, a member leaves or is absent, or spending drifts.
       The draft binds no member until it is approved.
     when_not_to_use: >-
-      Never use it to allocate a responsibility, to make or change a decision, or to plan work to open a vacancy or hand
-      over a candidate on direction from the CEO or the CTO alone.
-      Do not use it for an outcome the CEO or the CTO decided on a matter other than hiring: that is undecided.
+      Never use it to allocate a responsibility, to make or change a decision, or to plan work that carries out
+      direction from the CEO or the CTO (on people and hiring, finance or sales) before the team has reached consensus.
+      A CEO's answer on strategy and product direction, or a CTO's on technical matters, is planned as it stands.
+      Do not use it while it is not set which subject an executive's outcome falls under.
     inputs:
       - fact: "A decision of the team as a source of work for its plan"
         from: "mgmt:subdomain/consensus-decisions-escalation"
@@ -43,7 +44,12 @@ operations:
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: conditional
-        note: "In mgmt:journey/mgmt-own-deadlock. Depends on the matter; for a hiring decision it is direction (guarantee 4)."
+        note: "In mgmt:journey/mgmt-own-deadlock. Depends on the matter: on strategy and product direction or technical matters the CEO's or the CTO's answer settles it (guarantee 3); on people and hiring, finance and sales it is direction (guarantee 4)."
+      - fact: "That a member's responsibilities need cover for a time, with no complaint content"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: conditional
+        note: "When a complaint about a member is being investigated (steward survey decision, Team Management 11). No context-map row carries it yet."
       - fact: "Which commitments of a leaving or absent member need replanning"
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true

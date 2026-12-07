@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - mgmt:catalog/policy/compliance-leads-every-government-inquiry
   - bss:catalog/capability/security-incident-response
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
 ---
 
 # Breach notification
@@ -54,7 +55,7 @@ Which outside service this is, and how it is engaged, is not recorded: the conte
 ## Ends when
 
 - "Every notification duty is assessed and met, or the decision not to notify is recorded with its reasons" (outcome of `bss:journey/personal-data-breach-notification`, candidate).
-- In this journey, as far as the sources settle it: the Privacy officer's decision, with its reasons, is recorded, and where notices are needed they are prepared. How they are approved and delivered is open (open questions 4 and 5).
+- In this journey: the Privacy officer's decision, with its reasons, is recorded; where notices are needed they are approved in Privacy & data protection and delivered, to authorities on the Data protection authorities row; and the decision has reached the affected team's Customer success & accounts, which tells its customers (Data Management & Security 7).
 
 ## Exceptions
 

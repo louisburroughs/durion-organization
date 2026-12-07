@@ -11,7 +11,8 @@
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions (points 1 and 2);
 #        tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them (point 1);
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 and 2)
-# Not covered, because undecided: whether a decision not to adopt is recorded; how an adoption reaches the record;
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
+# Not covered, because undecided: how an adoption or a shared decision not to adopt reaches the record;
 # the versioning convention; how a team leaves the record; retention; readers outside the registry.
 # See Open questions in capabilities/model-adoption-record.md.
 Feature: Model adoption record
@@ -47,3 +48,15 @@ Feature: Model adoption record
     When the recorded adopters of the model are asked for within the registry
     Then each recorded adopter is given with the version it adopted
     And a model no team is recorded as having adopted is shown as having no recorded adopter
+
+  Scenario: A decision not to adopt is recorded only when the team shares it
+    Given a Product Team has decided not to adopt a registered model
+    When the team chooses to share its decision with its reason
+    Then the model adoption record shows the decision and its reason for that team
+    And the team is not counted as an adopter of the model
+
+  Scenario: A decision not to adopt that the team keeps to itself is not recorded
+    Given a Product Team has decided not to adopt a registered model
+    When the team does not choose to share its decision
+    Then nothing is recorded
+    And nothing is asked of the team

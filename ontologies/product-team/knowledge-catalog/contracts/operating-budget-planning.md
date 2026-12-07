@@ -69,6 +69,12 @@ The result is the only output of the check. No role, no other team and not the M
 5. It promises nothing about fit with the corporate personnel and budget procedures: they are not defined (journey gap on stage 2; domain map open question 3).
 6. The result binds. On a result of "does not fit" the vacancy cannot be opened until the hire fits the existing budget, and the team's consensus to open it can only be taken on a result of "fits". The check stays the team's own and nobody approves or confirms it. Opening the vacancy anyway by consensus, and changing the budget by consensus first so that the hire fits, do not open it (scenarios "A planned hire that does not fit the budget stops the vacancy", "A hire that does not fit is not opened by the team agreeing to open it anyway" and "A hire that does not fit is not opened by changing the budget first"; decision of 5 December 2026, Management domain map, Decisions from review). It promises nothing about what the team does next (Open questions, 8 to 10).
 
+7. The draft is made from the forecast alone: cost, roadmap and people inputs reach it only through Revenue and cost forecasting (scenario "The draft budget is not started without an approved forecast"; Finance 6).
+8. Business Support's budget advice and limit guidance come on the draft, and the team's consensus is the last step; the guidance is an input and never an approval or a refusal (scenario "Business Support's advice and limit guidance come on the draft, before the team's consensus"; Finance 5; `bss:catalog/policy/financial-advice-is-advisory`).
+9. Only the budget and any change to it are agreed by consensus. A plan that shapes spending stands on its accountable role's approval, and nothing commits spend until the agreed budget holds it (scenario "A plan that shapes spending commits no spend until the agreed budget holds it"; Finance 7).
+10. The agreed budget, and each agreed change to it, is sent to Accounting & financial reporting as an agreed message (scenario "The team agrees its operating budget by consensus"; Finance 8). Actuals come back from the books to Budget tracking and variance, not here.
+11. An item above a limit may stay in the plan, but is not committed until the Management Team has decided it, as for signature; the limit is checked once, against the value published in the service catalog (scenario "An item above a limit may be planned, and the Management Team decides it"; Finance 11). Extra funding is a separate request to Product portfolio management, and the agreed budget is unchanged until the team agrees a revision (scenario "Extra funding is a separate request to Product portfolio management"; Finance 9).
+
 ## Error behaviour
 
 Codes are proposed in the notes for the team's `contracts/errors.md`.
@@ -81,6 +87,8 @@ Codes are proposed in the notes for the team's `contracts/errors.md`.
 | The caller asks whether the hire fits the corporate personnel and budget procedures | `pt.undecided.hire-budget-procedures-undefined` | Only the result against the team's own budget is given | Raise the open question (domain map open question 3) |
 | The result of the check is "does not fit" and the vacancy is to be agreed, defined or opened | `pt.declined.hire-does-not-fit-budget` (replaces the earlier `undecided` code for a hire that does not fit: the case is decided) | The result "does not fit" stands; the vacancy is not opened and no consensus to open it stands (guarantee 6) | Do not open the vacancy. It can be opened only when the team's own check gives "fits" against the existing budget; what the team does to get there is not recorded (Open questions, 8 to 10) |
 | The hire changes the budget and the team does not reach consensus on the change | Open: the code belongs to Consensus decision-making's contract | The budget is not agreed and stays as it was (scenario "The team cannot reach consensus on the budget") | Ask Business Support to coach and advise; an unresolved issue goes to the Management Team. Whether this row still applies to a hire is for the steward (question 2) |
+| The operating budget is to be drafted and no approved forecast exists (precondition 4) | `pt.not-ready.forecast-not-approved` (existing; Revenue and cost forecasting) | No draft is made (guarantee 7) | Have the forecast approved first |
+| Spend is to be committed under an item above a limit that the Management Team has not decided | New code needed (listed in the survey knock-on notes) | Nothing is committed for the item; it stays in the plan (guarantee 11) | Send the item to the Management Team for its decision |
 
 Failures of the advice itself are defined by `bss:catalog/contract/budget-planning-advice`, not here.
 
@@ -89,7 +97,8 @@ Failures of the advice itself are defined by `bss:catalog/contract/budget-planni
 - `pt:catalog/invariant/consensus-not-voting`: guarantee 4. Precondition 1 no longer rests on it (the need is stated, not agreed by consensus).
 - Guarantee 6 rests on the decision of 5 December 2026 (Management domain map, Decisions from review, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?"). No policy or invariant in a catalog states it yet.
 - `mgmt:catalog/policy/hiring-within-corporate-procedures`: the reason the check exists in this journey; its content is undefined, so it shows only as guarantee 5 and the `undecided` code.
-- `bss:catalog/policy/financial-advice-is-advisory` (Business Support's rule; honoured from the team's side): guarantee 3.
+- `bss:catalog/policy/financial-advice-is-advisory` (Business Support's rule; honoured from the team's side): guarantees 3 and 8.
+- Guarantees 7 to 11 rest on the steward survey decisions Finance 5 to 9 and 11 (Product Team, Decisions from review).
 
 ## Related capabilities
 

@@ -75,7 +75,7 @@ Not promised, because nothing recorded supports it: a version named by any conve
 | An adoption of a registered model is put forward for the recommendation and adoption register | `tech.declined.shared-semantic-models-are-registered-separately` (existing) | It is not entered there (guarantee 3) | Has it recorded here |
 | A version must be recorded, the registry entry names none, and no versioning convention exists | `tech.undecided.registered-model-versioning-not-defined` (existing) | Nothing is recorded on an assumed version | Stops and raises the open question (entry, open question 3) |
 | The record is asked to approve, require or stop an adoption, judge compatibility, change a model or its governing team, or change a team's ontology | `tech.declined.outside-model-adoption-record` | Nothing is approved, judged or changed (guarantee 4) | The adopting team decides in Shared model registration; the governing team changes its model; compatibility is judged in Model reuse compatibility assessment |
-| A team's decision not to adopt is put forward for the record | `tech.undecided.decision-not-to-adopt-recording-not-defined` | Nothing is recorded on an assumed rule | Stops and raises the open question (entry, open question 1) |
+| A team's decision not to adopt is to be recorded and the team has not chosen to share it | `tech.declined.outside-model-adoption-record` | Nothing is recorded and nothing is asked of the team (guarantee 6) | The team shares it, with its reason, if it chooses |
 | A team is to be removed from, or have its adoption ended in, the record (it stopped using the model, or its product was handed over, retired or sold) | `tech.undecided.model-adoption-end-not-defined` | The record stands unchanged | Stops and raises the open question (entry, open question 4) |
 | An adoption is asked for that is not recorded | `tech.not-found.model-adoption-not-found` | Nothing changes | Checks which model and team are meant |
 
@@ -108,7 +108,7 @@ Outside this journey and not reported as an edge here: `tech:capability/shared-m
 
 ## Open questions
 
-1. Whether a decision not to adopt is recorded (entry, open question 1).
+1. Settled 7 December 2026 (Knowledge Engineering 6): a decision not to adopt is recorded only when the team chooses to share it, with its reason (guarantee 6).
 2. How an adoption reaches this record: the cross-domain contract's "Required" table lists the team's decision to adopt only for adoption help; adding "An adopted model" there needs agreement from `pt-product-ontology` (entry, open question 2).
 3. The versioning convention (entry, open question 3).
 4. How a team leaves the record or changes its version outside `tech:journey/shared-model-version-update` (entry, open question 4).

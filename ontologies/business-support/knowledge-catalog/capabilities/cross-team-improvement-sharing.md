@@ -11,6 +11,8 @@ sources:
   - bss:catalog/capability/team-process-improvement
   - bss:catalog/contract/team-process-improvement
   - pt:catalog/invariant/consensus-not-voting
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Cross-team improvement sharing
@@ -55,11 +57,11 @@ Settled by a source:
 - **Bringing back adopts nothing.** An improvement brought back is a starting point for a proposal in Team process improvement; the team's way of working changes only when the team adopts a change by consensus (`bss:journey/kaizen-gemba-walk`, stage 4 gap, "adoption is each team's own decision"; `bss:catalog/contract/team-process-improvement`, guarantee 2; `pt:catalog/invariant/consensus-not-voting`).
 - **No one decides for another team.** Neither another team, the walk host nor any central function decides what the Business Support Team adopts, and the Business Support Team decides nothing for another team (domain map, Decisions from review, "There is no central quality function"; `bss:journey/kaizen-gemba-walk`, outcome).
 - **No AI agent takes part for the team** (graph mode human-only).
+- **Showing needs no consensus of its own.** Showing a carried-out change at a walk binds nobody, so it is not a consensus decision; the team's consensus is for what binds it, such as adopting a process change (steward survey, Team Management 4, 7 December 2026, where the option to make what is shown at a walk a consensus decision was not chosen).
+- **A walk shows only the process.** No coaching or conflict-coaching content is shown, and nothing that identifies a member unless that member agrees (steward survey, Team Management 14, 7 December 2026).
 
 Not settled; each is an open question:
 
-- Whether the team must agree, by consensus, which of its process changes are shown (open question 2).
-- Whether a process change that touches the team's confidential work (coaching, conflict coaching) or shows a member's work may be shown to other teams (open question 3).
 - How often walks are held and what form a "walk" takes for a remote workforce (`bss:journey/kaizen-gemba-walk`, stage 1 and stage 2 gaps; Team & individual coaching's question, open question 4).
 
 ## Rules it depends on

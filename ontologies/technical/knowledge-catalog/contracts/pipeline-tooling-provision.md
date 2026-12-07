@@ -88,6 +88,7 @@ Codes marked (existing) are in the Technical `contracts/errors.md`; the others a
 - `tech:catalog/policy/one-register-of-recommendations-and-adoptions`: guarantee 6.
 - Technical domain map, purpose, "Practices and tooling, not execution" and "Demonstrate, don't police" (no catalog entry): guarantees 4 and 5.
 - The capability's candidate mode (graph: "a role approves each release"): preconditions 3 and 4, guarantee 2. A candidate, not a rule.
+- Decision, Delivery Practices & Tooling 4 (Technical decisions from the steward survey): precondition 4, guarantee 7, `tech.declined.pipeline-tooling-release-approved-by-builder`, `tech.not-ready.pipeline-tooling-release-not-versioned`.
 
 ## Related capabilities
 
@@ -99,7 +100,7 @@ Edges to other capabilities of `tech:journey/pipeline-tooling-development` only.
 | Practical experimentation (`tech:capability/practical-experimentation`) | precedes | Pipeline tooling provision | Stage 2 before stage 3; an experiment's finding is the other input of precondition 1. Not `requires`, for the same reasons |
 | Pipeline tooling provision | requires | Sandbox provisioning (`tech:capability/sandbox-provisioning`) | Precondition 2 holds only because Sandbox provisioning set the sandbox up (its precondition 1 names "the development of a tool", its guarantee 1) |
 | Pipeline tooling provision | requires | Non-production isolation (`tech:capability/non-production-isolation`) | Precondition 2 holds only because Non-production isolation keeps the sandbox separate (its guarantees 1 and 2) |
-| Pipeline tooling provision | precedes | Cross-context validation (`tech:capability/cross-context-validation`) | Stage 3 before stage 4; the release is what is validated. Not `requires` from that side: no row carries the release to Generalization & validation (entry, open question 2) |
+| Pipeline tooling provision | precedes | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | The release (stage 3) comes before it is recorded (stage 6). Proposed in place of the `precedes` edge to Cross-context validation, which no longer stands between the release and the teams (decision, Delivery Practices & Tooling 4) |
 
 ## Links
 
@@ -111,8 +112,8 @@ Edges to other capabilities of `tech:journey/pipeline-tooling-development` only.
 
 ## Open questions
 
-1. The release and versioning practice, whether a release goes to teams directly or only once packaged, and whether it waits for validation (entry, open question 1): the second and third outputs are partly open.
-2. Hand-overs to and from other Technical domains with no context-map row (entry, open question 2): the first two inputs and the third output.
-3. Which role approves a release; preconditions 3 and 4 assume the Pipeline tooling engineer (entry, open question 3).
+1. *Closed* (Delivery Practices & Tooling 4): released directly, with Semantic Versioning, no validation or packaging gate.
+2. Hand-overs to and from other Technical domains with no context-map row (entry, open question 2): the first two inputs.
+3. *Closed* (Delivery Practices & Tooling 4): a Pipeline tooling engineer other than the builder approves.
 4. Whether a check for an approved standard may be made mandatory in team pipelines (entry, open question 4); guarantee 5 holds for every release until that is decided.
 5. What the deterministic secondary mode covers (entry, open question 6).

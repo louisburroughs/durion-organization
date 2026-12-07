@@ -81,7 +81,8 @@ Edges within `bss:journey/framework-or-law-change-realignment`.
 | --- | --- | --- | --- |
 | `bss:capability/onboarding-and-feedback-materials` | requires | `mgmt:capability/role-and-pay-frameworks` | Materials can match the frameworks only once they are published (precondition 1) |
 | `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/onboarding-and-feedback-materials` | Stage 2 (assessment of the materials affected) before stage 3 (update) |
-| `bss:capability/legal-constraint-explanation` | precedes | `bss:capability/onboarding-and-feedback-materials` | Stage 2 before stage 3. Not `requires`: no context-map row carries the explanation to this subdomain |
+| `bss:capability/legal-constraint-explanation` | precedes | `bss:capability/onboarding-and-feedback-materials` | Stage 2 before stage 3. Not `requires`. *Decided 7 December 2026 (People Enablement 3):* the explanation is on request and revision does not wait for it, so this order no longer holds; the edge's removal is listed for the graph |
+| `mgmt:capability/obligations-register-publication` | triggers | `bss:capability/onboarding-and-feedback-materials` | *Proposed for the graph (People Enablement 3):* a changed obligation in the published register starts a revision. Not yet a graph edge |
 | `bss:capability/onboarding-and-feedback-materials` | parallel_with | `bss:capability/hiring-and-interviewing-training` | Both at stage 3; no source orders them |
 | `bss:capability/onboarding-and-feedback-materials` | parallel_with | `bss:capability/screening-criteria-definition` | Both at stage 3; no source orders them |
 
@@ -95,10 +96,10 @@ Edges within `bss:journey/framework-or-law-change-realignment`.
 
 ## Open questions
 
-1. How People Enablement learns of a changed framework, procedure or obligation: no agreed message (entry, open question 1).
-2. What the materials must say after a change in employment law, and how Legal's explanation reaches this subdomain (entry, open question 2). United States federal and state law first, the states not listed; Canada after.
+1. How People Enablement learns of a changed framework or procedure: no agreed message (entry, open question 1). For an employment obligation it reads Compliance's published register (People Enablement 3).
+2. What the materials must say after a change in employment law (entry, open question 2). United States federal and state law first, the states not listed; Canada after. Legal's explanation is on request (People Enablement 3).
 3. The boundary with the Technical Team's onboarding of technical talent (entry, open question 3).
-4. How teams are told that the materials changed: no capability covers it (entry, open question 4). The journey's outcome, "teams and screeners have been told what changed", is therefore not a guarantee here.
+4. *Decided 7 December 2026 (People Enablement 5):* teams and screeners are told what changed (guarantee 8). No operation yet marks a release "under revision" or sends the notice, and no error code says a release is under revision when a team picks it up; both are listed in the survey knock-on notes.
 5. Whether training is required or offered (entry, open question 5). This contract treats it as offered.
 6. Which release applies to a team mid-training or mid-onboarding when the materials are revised (entry, open question 7).
 7. People-practice training for the Technical and Management Teams has no context-map row (entry, open question 9).

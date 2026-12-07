@@ -58,12 +58,11 @@ The team's decision is **not** an output of this capability. It is the team's, r
 | No team has asked for consensus facilitation | `bss.not-ready.consensus-facilitation-not-requested` | Nothing is facilitated; the team's own decision-making goes on | The team asks, or decides without facilitation |
 | The Consensus facilitator, or AI, is asked to decide the matter or to settle it for the team | `bss.declined.facilitator-does-not-decide` | Nothing is decided for the team | The team goes on seeking consensus |
 | A vote or tie-breaker is proposed to end the discussion | `pt.declined.vote-or-tie-breaker` (exists; raised by the team's own capability) | The matter is not decided | Return to seeking consensus |
-| The facilitated discussion ends without consensus | `pt.declined.consensus-not-reached` (exists; raised by the team's own capability) | The matter is not a decision of the team; no option stands | Keep working on it; for a hiring decision, escalate to the Management Team (guarantee 4) |
+| The facilitated discussion ends without consensus | `pt.declined.consensus-not-reached` (exists; raised by the team's own capability) | The matter is not a decision of the team; no option stands | Keep working on it, or escalate to the Management Team (Governance) (guarantee 4) |
 | It must be known whether a failed consensus has become a persistent deadlock | `pt.undecided.persistent-deadlock-criteria` (exists) | The matter stays undecided | Raises the open question (open question 7) |
-| Somebody outside the facilitation asks what was said | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said is passed on | On escalation, asks for the steps already taken (`bss:capability/escalation-process-history`) |
-| The request comes from a team to which no context-map row carries consensus facilitation (a Product Team; the Technical Team on a matter other than hiring) | `bss.undecided.consensus-facilitation-for-team-without-link` | Open: no source says the service is withheld; none says how it is requested | Raises the open question (open question 1) |
-| The request is for a decision of the Business Support Team itself | `bss.undecided.consensus-facilitation-of-own-team` | Open: parked, not decided | Raises the open question (domain map, Decisions from review, 5 December 2026) |
-| It must be known whether a facilitation has ended, or whether its outcome may be noted | `bss.undecided.consensus-facilitation-end-and-note` | Nothing said, and no outcome, is recorded | Raises the open question (open question 4) |
+| Somebody outside the facilitation asks what was said, or whether the team reached consensus | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said, and no outcome, is passed on | On escalation, asks for the steps already taken (`bss:capability/escalation-process-history`) |
+| The request comes from a team to which no context-map row yet carries consensus facilitation (a Product Team; the Technical Team on a matter other than hiring) | `bss.undecided.consensus-facilitation-for-team-without-link` | Open: the service is decided for every team through Service request intake (steward survey, Coaching & Advice 4), but the context-map rows are not yet recorded | Raises the open question (open question 1) |
+| It must be known what may be kept of a facilitation beyond that it took place and that the help has ended | `bss.undecided.consensus-facilitation-end-and-note` | Nothing said, and no outcome, is recorded | Raises the open question (open question 4) |
 | Something the team said is to be given to AI, to prepare or to record proposals | `bss.undecided.facilitation-content-given-to-ai` | Nothing said is given to AI | Raises the open question (open question 5) |
 | The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question |
 | The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
@@ -72,7 +71,7 @@ The team's decision is **not** an output of this capability. It is the team's, r
 
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 5; error `bss.not-permitted.coaching-content-behind-confidentiality-wall`.
 - `pt:catalog/invariant/consensus-not-voting`: guarantees 1 to 3; errors `bss.declined.facilitator-does-not-decide` (the name is *Proposed* shape), `pt.declined.vote-or-tie-breaker` and `pt.declined.consensus-not-reached`.
-- Guarantee 4 rests on the decisions of 5 December 2026 (Management domain map, Decisions from review; Business Support domain map, last row); no policy or invariant in a catalog states it yet.
+- Guarantee 4 rests on the steward survey, Coaching & Advice 1, which extends the decisions of 5 December 2026 (Management domain map; Business Support domain map) to every matter; guarantees 7 to 10 rest on Coaching & Advice 2 to 6 and the Business Support domain map's decision of 7 December 2026. No policy or invariant in a catalog states them yet.
 - Context-map design principle 2, "Enable, don't gate": guarantee 6. Not a catalog entry of its own.
 
 ## Related capabilities
@@ -95,10 +94,10 @@ No edge to the capabilities of stages 1 to 4 or 6 is reported: only the order of
 
 ## Open questions
 
-1. No context-map row carries consensus facilitation to a Product Team, though the decisions of 5 December 2026 name it as the Product Team's route (entry, open question 1).
-2. Whether a request for consensus facilitation is routed through the service catalog like coaching and conflict coaching; the context-map row names those two only.
-3. Whether a newly formed team asks for facilitation of its first decisions or is offered it, and how Coaching & Advice learns that the team exists (entry, open question 2).
-4. When a facilitation ends, who says so, and whether its outcome may be noted (entry, open question 4).
+1. The context-map rows that carry consensus facilitation to a Product Team (and to the other teams for every matter) are decided (steward survey, Coaching & Advice 4) but not yet recorded (entry, open question 1).
+2. Closed (steward survey, Coaching & Advice 4): a request is routed through Service request intake as a catalog service.
+3. Closed (steward survey, Coaching & Advice 4): a new team is offered facilitation and accepts it by asking. How Coaching & Advice learns that the team exists is still open (entry, open question 2).
+4. Partly closed: Business Support reports when its help ends and notes no outcome (steward survey, Coaching & Advice 2 and 4); what else is kept is open (entry, open question 4).
 5. What AI may be given of what the team says (entry, open question 6; policy, open question 4).
 6. What intake, service usage and usage reports may record of a request for a confidential service (existing undecided codes of Service Management).
 7. The criteria for persistent deadlock and the escalation procedure, and whether the hiring route holds for other matters (entry, open question 5).

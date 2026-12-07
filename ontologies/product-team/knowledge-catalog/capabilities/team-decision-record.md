@@ -52,10 +52,12 @@ Settled by the sources:
 - **Outcome of consensus facilitation or of an escalation.** For a hiring decision, such an outcome is direction and only returns the matter to the team (decision of 5 December 2026, Management domain map, Decisions from review; Consensus decision-making contract, guarantee 8). It is therefore not recorded as a decision of the team. Whether the same holds for other matters, a bonus decision included, is not recorded (open question 8).
 - **Wording not confirmed.** A drafted entry does not stand as the team's record until its wording has been confirmed (graph, mode reason; candidate).
 - **Legal hold.** The retention schedule and legal holds reach "the records each team keeps itself"; "Records management & retention sets the rules and whoever holds the record carries them out" (Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"). The decision record is not disposed of while a hold covers it.
+- **What the record holds.** Every decision that binds the team, including those it receives (such as a declared emergency's binding decision), each with a stable id others can link to; a received decision is marked as received and is not the team's own consensus (steward survey, Management 7, 7 December 2026).
+- **Reopening.** A recorded decision, including one found to rest on wrong information, is reopened only by the team's consensus (steward survey, Management 7).
 
 Not settled; each is an open question below:
 
-- How a recorded decision is revisited, changed or replaced, and whether a decision has a status.
+- Whether a decision has a status, and how a replaced decision points to its successor.
 - How long the decision record is kept.
 - What the entry for a bonus decision holds about named members (see Personal data).
 - Whether the record shows that a member had a personal stake in the decision.
@@ -89,7 +91,7 @@ Whether an entry holds personal data depends on the decision. A bonus structure 
 
 ## Open questions
 
-1. **Revisiting and status.** The graph says members can "find and revisit" decisions. No source says how a decision is revisited, changed or replaced, whether that needs a new consensus decision, or whether an entry carries a status (the Business Support Team's log records "their status"; the Product Team's description does not).
+1. **Revisiting and status.** Settled in part: a decision is reopened only by the team's consensus (steward survey, Management 7). Still open: whether an entry carries a status (the Business Support Team's log records "their status"; the Product Team's description does not).
 2. **Who confirms the wording.** The graph's reason says "members must confirm"; the accountable candidate role is the Consensus facilitator. Whether one member, the facilitator or every member must confirm is not recorded. The specification avoids depending on the answer.
 3. **Retention period.** The retention schedule reaches the team's decision record, but no period for it is recorded and the schedule's content is not in the repository. Whether a record of bonus allocations must be kept as a pay record under US or Canadian law is not sourced (notes, evidence needed).
 4. **Bonus allocations of named members.** Whether the decision record holds each member's allocation, or only the agreed structure with the allocations held in Profit participation allocation; and who in the team may read such an entry.

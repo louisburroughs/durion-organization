@@ -111,9 +111,9 @@ No edge to Own-deadlock handling: it comes before recording (stage 4 before stag
 
 ## Open questions
 
-1. Whether, outside hiring, an outcome the CEO or the CTO decided is carried out as it stands or returns to the team for consensus (own-deadlock handling, open question 3).
-2. How the members approve their plan: by consensus, or through the accountable role. The approving role is *Proposed*.
-3. Whether the carrying out of an outcome whose work sits in another domain of the Management Team is planned here; no context-map row carries it.
+1. *Partly settled (Management domain map, Decisions from review, 7 December 2026):* guarantees 3 and 4. Which matters fall under which subject is not set.
+2. *Settled (steward survey decision, Team Management 3):* the members approve their plan by consensus. The tool design names the work coordinator as the role that records it, as the graph has no role for a member.
+3. Whether the carrying out of an outcome whose work sits in another domain of the Management Team is planned here; no context-map row carries it. The Board's answer to the survey question (Team Management 2) does not say.
 4. The planning period and its cadence.
 5. Whether the outcome's work is matched to members' commitments before the plan is approved (Commitment matching has no contract yet).
 6. Guarantee 6 has no scenario.

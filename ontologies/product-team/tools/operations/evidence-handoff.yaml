@@ -56,7 +56,7 @@ operations:
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 4]
+    guarantees: [1, 2, 4, 6, 7]
     errors:
       - "pt.not-found.rag-source-not-found"
       - "pt.not-ready.evidence-provenance-missing"

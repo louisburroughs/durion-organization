@@ -21,6 +21,10 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/contract/support-service-design
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6)
 ---
 
 # Support request handling: capability contract
@@ -32,6 +36,9 @@ Promises a customer that its support request is triaged and answered, or guided 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The support request | A customer's question or problem, and who raised it for the customer | External party: customers, through a support channel (context map, section 3, "support requests", two-way, through an anti-corruption layer) | yes (the customer contact; the request may describe a person); held in Customer support | always |
+| A support case raised for the customer | A case Customer success & accounts opens for the customer with its agreement, marked as raised by Customer success & accounts | Customer success & accounts, Customer success partner (same domain; steward survey, Customer Experience 4) | yes (the customer contact) | when Customer success & accounts raises one |
+| The agreed support service design | The AI answering limits and what makes a case escalated, disputed or sensitive, designed against the service levels promised to each customer | Support service design (same subdomain; Customer Experience 6) | no | always, to let AI answer; until one is agreed, a person handles every request |
+| The service levels promised to the customer | What the customer's contract promises | Sales & customer contracts (contract register). Open: the read link needs agreement from `pt-go-to-market` and has no context-map row yet (Customer Experience 6) | Open: yes where the customer is a person | for the design; Open for single requests |
 | The published language | The approved catalog, as the product's language | Catalog stewardship & change control ([grounded answers contract](catalog-stewardship-change-control-to-customer-support-grounded-answers.md)) | no | always, to answer |
 | Reusable answers and help content | Answers and help content for common requests | Education content author (graph, contributing role) | no | when there are any |
 | The approved outside message | What Durion says outside about a declared emergency, approved for the team's customers | Brand & corporate communications (Management Team) ([emergency messages contract](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md)) | no | in a declared emergency |
@@ -43,14 +50,15 @@ Promises a customer that its support request is triaged and answered, or guided 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The answer or guided resolution | What the customer is told, from the published language | External party: customers | yes (addressed to the customer contact) |
-| The recorded resolution | How the request was resolved | Held in Customer support; Support specialist | yes where it names the customer contact (open question 6) |
+| The recorded resolution | How the request was resolved; for a complaint, the remedy chosen or the dispute referral | Held in Customer support; Support specialist; Support performance measurement reads it (same subdomain) | yes where it names the customer contact (open question 6) |
+| The complaint mark | That a request is a complaint | Held in Customer support with the request; Support performance measurement and Customer feedback & discovery (Customer Experience 5) | no |
 | A case taken by a person | An escalated, disputed or sensitive case, with what is known of it | Support specialist | yes |
 | Questions and complaints | What customers asked and complained of | Customer feedback & discovery (context map, section 1, "questions & complaints"; same domain) | Open (as in `pt:catalog/contract/feedback-collection-and-consolidation`, open question 3) |
 | The approved outside message, delivered | The approved message, as delivered to the team's customers | External party: customers | no |
 
 ## Preconditions
 
-1. A support request has reached Customer support from a customer through a support channel (scenario "A customer's support request is answered from the approved catalog and its resolution recorded"; context-map row "support requests").
+1. A support request has reached Customer support from a customer through a support channel, or Customer success & accounts has opened a case for the customer with its agreement (scenarios "A customer's support request is answered from the approved catalog and its resolution recorded" and "Customer success & accounts raises a support case for the customer with its agreement"; context-map row "support requests"; steward survey, Customer Experience 4).
 2. To answer: the published language is available from Catalog stewardship & change control (same scenario; grounded answers contract).
 3. To deliver an emergency message: the Management Team has declared an emergency and Brand & corporate communications has approved the message (scenario "In a declared emergency the team delivers the approved outside message to its own customers"; Management cross-domain contract).
 4. To tell a customer of a breach involving its data: the Privacy officer has recorded a decision to notify in Breach notification (scenario "Whether a breach is notified is not decided in Customer support"; `bss:catalog/contract/breach-notification`, guarantee 2 and precondition 3). By what route that decision reaches Customer support, and who then tells the customer, is Open (open questions 1 and 2).
