@@ -16,6 +16,11 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 19)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
 ---
 
 # Shared vendor contract ownership
@@ -26,7 +31,11 @@ Holds the contract and owns the relationship with each vendor that every product
 
 Procurement subdomain, Shared Operations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Recorded decision: Procurement holds the contract and owns the relationship with a vendor every product depends on, including supplier risk and exit planning; the Technical Team keeps selecting the vendor and Business Support's Legal drafts (Management domain map, Decisions from review).
 
-Procurement buys and holds the contract for anything the corporation or more than one team uses, such as shared components, AI model accounts and security tests; the Technical Team's build-or-buy outcome is a recommendation, and a single team buys its own within its limits (decisions-steward-survey.md, Shared Operations 7). Billing provider performance matters pass to Procurement (Shared Operations 8).
+Procurement buys and holds the contract for anything the corporation or more than one team uses, such as shared components, AI model accounts and security tests; the Technical Team's build-or-buy outcome is a recommendation, and a single team buys its own within its limits (decisions-steward-survey.md, Shared Operations 7; Business Support decisions, Procurement Advisory 4). Billing provider performance matters pass to Procurement (Shared Operations 8).
+
+Procurement publishes which vendors are shared and holds their contracts; a team considers shared vendors first but is not bound to them, and a product's end leaves shared vendors untouched (Product Team decisions, Finance 13).
+
+For an AI model provider, Procurement holds a shared contract with the provider for the corporation, and each team, the Technical Team included for its sandboxes, has its own account under it; the Technical Team keeps selecting the provider (Technical decisions, AI & Agent Engineering 7; Business Support decisions, Coaching & Advice 19). A provider account one Product Team uses alone is that team's own, within its limits (Procurement Advisory 4). Which products depend on which model is recorded in the Technical Team's recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`), not here (Coaching & Advice 19).
 
 What sits elsewhere, by the graph edges of the capability and the same decisions:
 
@@ -65,6 +74,8 @@ Settled by a recorded decision:
 
 - The vendor's security, privacy, supplier-risk or sanctions check has failed, or the contract is unsigned: the matter returns to selection, and nothing is integrated or added to the reusable set before signature (Shared Operations 6).
 - The vendor is to be exited: the Management Team decides by consensus, after Enterprise risk has checked the continuity plan; the contract stays held until that decision (Shared Operations 5).
+- A shared vendor is being replaced: the new contract is signed before any switch-over, and the old one ends only when every product has switched or has an agreed fallback; each team approves its own release by consensus (Technical decisions, Architecture & Standards 15).
+- A product ends: its end leaves the shared vendors' contracts untouched (Finance 13).
 
 Following from the journey's outcome (not a decision of its own):
 
@@ -110,4 +121,4 @@ Not settled; each is an open question:
 8. How this capability, corporate vendor management and supplier risk and exit planning divide the work on one shared vendor: *Resolving a vendor performance issue* uses the first two in the same stage.
 9. Whether a signed contract names a person as signatory, so that the contract held carries personal data. Business Support's cross-domain contract leaves the same point open.
 10. "Supplier" and "vendor" are used for the same parties; only "Supplier" is in the Management glossary, as an open point.
-11. Shared Operations 7 brings anything more than one team uses (shared components, AI model accounts, security tests) into Procurement. Whether those contracts are held in this capability or in corporate vendor management, and whether licence records merge (the survey's note, needing agreement from `tech-architecture-standards`, `pt-product-development` and `bss-procurement-advisory`), is not decided. The decision also calls the Technical Team's build-or-buy outcome a recommendation, while the domain map's earlier decision has the Technical Team selecting a vendor every product depends on; how the two fit is for the steward.
+11. Shared Operations 7 and Procurement Advisory 4 bring anything more than one team uses (shared components, AI model accounts, security tests) into Procurement, and Finance 13 has Procurement publish which vendors are shared. Whether those contracts are held in this capability or in corporate vendor management, where the published list of shared vendors is kept, and whether licence records merge (the survey's note, needing agreement from `tech-architecture-standards`, `pt-product-development` and `bss-procurement-advisory`), is not decided. The decision also calls the Technical Team's build-or-buy outcome a recommendation, while the domain map's earlier decision has the Technical Team selecting a vendor every product depends on; how the two fit is for the steward.

@@ -95,8 +95,9 @@ operations:
       Use it when the employee has been told by a person. Offboarding then hands over final pay
       (steward survey Human Resources 2).
     when_not_to_use: >-
-      Do not use it before the employee has been told. It tells the person's team nothing, hands
-      over no final pay and closes nothing out: final pay and the close-out are offboarding.
+      Do not use it before the employee has been told. It tells the person's team the fact of the
+      departure only, when the member is told and never before (Product Team Management 15). It
+      hands over no final pay and closes nothing out: final pay and the close-out are offboarding.
     inputs:
       - fact: "That the employee has been told"
         from: "mgmt:subdomain/employment-separation"
@@ -106,12 +107,14 @@ operations:
       - fact: "The person, passed on to offboarding"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
+      - fact: "Notice of the departure, to the person's team"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
     preconditions: [1]
-    guarantees: [2, 3, 4, 5]
+    guarantees: [2, 3, 4, 5, 6]
     errors:
       - "mgmt.not-ready.termination-not-decided"
       - "mgmt.not-ready.employee-not-told"
-      - "mgmt.undecided.team-notification-of-departure"
     permission: "mgmt:permission/termination-execution/hand-over-to-offboarding"
     callers:
       roles:
@@ -119,7 +122,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The order rests on candidate journeys (contract open question 2); what the team is told is open."
+    open_note: "The order rests on candidate journeys (contract open question 2). What the team is told and when is settled (Product Team Management 15); the output names the Product Team's Membership & hiring, and the same notice goes to the other teams' Membership & hiring for their members. No context-map row carries it yet."
 
 open_questions:
   - "No event is defined: the hand-overs to Payroll & benefits and to offboarding stay inside Human Resources (one domain, shared model)."

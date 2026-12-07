@@ -83,7 +83,7 @@ operations:
         to: "bss:role/vendor-relationship-advisor"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4, 6, 8]
+    guarantees: [2, 4, 6, 8, 9]
     errors:
       - "bss.not-ready.vendor-relationship-up-for-decision-not-stated"
       - "bss.declined.renewal-decision-stays-with-team"

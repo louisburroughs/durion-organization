@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - tech:catalog/contract/membership-change-handling
 ---
 
 # Member transfer handover: capability contract
@@ -85,7 +87,7 @@ No move date, vacancy, published role, budget result or approval is a preconditi
 
 ## Related capabilities
 
-Edges to other capabilities of `mgmt:journey/employee-transfer-between-teams` only. Report only; proposed.
+Edges to other capabilities of `mgmt:journey/employee-transfer-between-teams`, and the edge from Membership change handling decided in Team Management 6. Report only; proposed.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -111,6 +113,6 @@ Not reported: an edge to `pt:capability/member-exchange`. The two share stage 1;
 4. What the receiving team "needs to know", what is held back, who may see it and for how long (entry, open question 6). No law is stated; evidence is needed for the US (federal and the states involved, not listed) and Canada.
 5. Whether a hand-over is made for a member exchange, for a team rebuilt by Product portfolio management or for a move to the Management Team, and to whom (entry, open question 5).
 6. A selection withdrawn, or a member who leaves, before the hand-over (entry, open question 7); `tech.withdrawn.selection-withdrawn-before-hand-over` is named with no rule behind it.
-7. Whether the hand-over comes before, with or after the adjustment of the Technical Team's membership and the agreement of the move date (entry, open question 8).
+7. *Partly closed (Team Management 6):* the adjustment of the Technical Team's membership requires the hand-over, so the hand-over comes first. Where the agreement of the move date falls is still open (entry, open question 8).
 8. Which role is accountable: the Mentor (graph) or the Talent pathway steward (the journeys' stage roles) (entry, open question 4).
 9. The Business Support side: its member selection does not mention Technical Team members and its context map does not mirror the availability row (entry, open question 9).

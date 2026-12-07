@@ -106,6 +106,7 @@ Edges to other capabilities of `tech:journey/domain-agent-tooling-release` only.
 | Agent tooling from methods (`tech:capability/agent-tooling-from-methods`) | precedes | Cross-context validation | Stage 3 before stage 4; the tooling validated is what stage 3 builds (precondition 1). Not `requires`: no agreed link brings the tooling to this subdomain (entry, open question 1) |
 | Cross-context validation | requires | Sandbox provisioning (`tech:capability/sandbox-provisioning`) | Precondition 2 holds only because Sandbox provisioning set the sandbox up (its guarantee 1; its precondition 1 names "a validation" as a need) |
 | Cross-context validation | requires | Non-production isolation (`tech:capability/non-production-isolation`) | Precondition 3 holds only because Non-production isolation keeps the sandbox separate (its guarantees 1 and 2) |
+| Cross-context validation | precedes | Reuse readiness assessment (`tech:capability/reuse-readiness-assessment`) | For agent tooling, the full innovation path puts reuse readiness after validation (guarantee 7; AI & Agent Engineering 11). Not in the graph's stages for this journey yet |
 
 The edge from Innovation packaging, which requires this capability's guarantee 1, is reported in that contract.
 

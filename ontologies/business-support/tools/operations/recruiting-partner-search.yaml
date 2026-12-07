@@ -163,6 +163,11 @@ operations:
         personal_data: false
         required: always
         note: "Which request the recommendation answers."
+      - fact: "Check results for a partner who will handle personal data"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "Known before the team chooses a partner who will handle personal data (guarantee 7; Data Management & Security 12). The vendor security check's holder is for Data Management & Security to name; no contract or event carries the results yet."
     outputs:
       - fact: "Fitting recruiting partners, with the sourcing advice"
         to: "pt:subdomain/membership-hiring"
@@ -171,7 +176,7 @@ operations:
         to: "pt:subdomain/membership-hiring"
         personal_data: false
     preconditions: [2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 7]
     errors:
       - "bss.not-found.no-fitting-recruiting-partner"
     permission: "bss:permission/recruiting-partner-search/read-partner-recommendation"
@@ -189,5 +194,6 @@ open_questions:
   - "No cross-domain contract carries partner requirements to Sourcing & purchasing advice or sourcing advice back (People Enablement to Procurement Advisory); no event is defined for it. The advice comes back through Recruiting partner sourcing (People Enablement 11); the return direction needs a context-map row."
   - "The team's request is an input, not an operation: under this mode every command needs approval before effect, and an approved request would read as a gate on the team. How a request is recorded is open."
   - "hand-over-partner-requirements has no error code: the contract names no failure for it."
+  - "The checks come before the team's choice of a partner who will handle personal data (Data Management & Security 12); no context-map row, contract or event carries the check results to Recruiting partner sourcing or the team, and no error code covers a choice asked for before them."
   - "The outside-buying limit has no value, so a partner's fee cannot be tested against it (bss.undecided.delegated-limit-values)."
   - "Whether a partner must hold a licence or registration to place candidates is open; US states and Canadian provinces not listed (contract open question 4)."

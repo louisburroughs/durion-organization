@@ -20,6 +20,8 @@ sources:
   - mgmt:catalog/contract/common-consensus-decision-making
   - tech:catalog/capability/consensus-decision-making
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
 ---
 
 # Escalation to Management

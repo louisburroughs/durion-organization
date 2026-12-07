@@ -41,14 +41,14 @@ Promises the team, and the roles who keep contracts, help content and positionin
 | --- | --- | --- | --- |
 | The impact report | The contracts, code, help content and positioning the change reaches, by kind | Contract and tool curator (`pt:role/contract-and-tool-curator`), Education content author (`pt:role/education-content-author`), Product marketer (`pt:role/product-marketer`) (graph role edges); Catalog steward (`pt:role/catalog-steward`) for the review | no |
 | The changed entries, for help content | The catalog change, so that the help content it affects is found | Help content currency (`pt:capability/help-content-currency`), Customer onboarding & education, which finds the affected content; it is rewritten there, approved in step with the catalog and published at release (Product Ontology 14). Row "approved knowledge" | no |
-| The report for re-prioritization, in this journey | The same report, as an input to the roadmap | Roadmap steward (`pt:role/roadmap-steward`), Product roadmap & improvement. Open: no context-map row carries it (open question 4) | no |
+| The report for a proposed change | The impact report of a change not yet approved, to inform its approval; it is not approved meaning (Product Evolution 16) | Catalog steward, for Meaning approval | no |
 | The review afterwards | That the Catalog steward has reviewed the report, with any missed links found | Catalog steward | no |
 
 No input or output is personal data as the sources describe them.
 
 ## Preconditions
 
-1. A change of meaning to trace is identified by the catalog entries it concerns (entry, "Starts when"; scenario "A change of meaning is traced to what it affects", Given; made true by Catalog change control in guide 3's order).
+1. A change of meaning to trace, approved or proposed, is identified by the catalog entries it concerns (entry, "Starts when"; scenarios "A change of meaning is traced to what it affects" and "A proposed change of meaning may be traced to inform its approval", Given; made true by Catalog change control in guide 3's order, or by a change put for Meaning approval; Product Evolution 16).
 2. The knowledge graph and the text references are available to trace through (graph, mode reason: "follows graph edges and text references"; scenario "A change of meaning is traced to what it affects", When).
 
 ## Guarantees
@@ -59,6 +59,8 @@ No input or output is personal data as the sources describe them.
 4. Tracing changes no contract, code, help content, positioning or catalog entry; each is updated where it is held, after the tracing (scenario "Tracing changes nothing it finds"; guide 3, steps 4 and 5).
 5. The report decides no roadmap order: the order is set only by the team's consensus (scenario "The impact report decides no roadmap order"; `pt:catalog/invariant/consensus-not-voting`).
 6. Help content is not traced to the last item here: the change goes to Help content currency, which finds the affected help content; the rewritten content is approved in step with the catalog and published at release (scenario "Help content currency finds the help content a change affects"; Product Ontology 14).
+7. A proposed change of meaning may be traced to inform its approval; the report then approves nothing, and the change's version is recorded only at approval and is in force only from release (scenario "A proposed change of meaning may be traced to inform its approval"; Product Evolution 16).
+8. An imposed change (a mandatory cross-team change, a retired standard, an ending AI model) is not assessed here: Product engineering assesses it and its report is the required input to Roadmap prioritization. A change of meaning that follows from it is traced here like any other (scenario "An imposed change is assessed in Product engineering, not traced here"; Product Evolution 3).
 
 ## Error behaviour
 
@@ -66,12 +68,10 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The change named is not in the catalog, or no entry is named | `pt.not-found.change-to-trace-not-found` (*new*) | Nothing is traced | Name the catalog entries the change concerns |
+| The change named is not in the catalog, or no entry is named; this includes an imposed change that changes no catalog meaning | `pt.not-found.change-to-trace-not-found` (*new*) | Nothing is traced (guarantee 8) | Name the catalog entries the change concerns; take an imposed change to Product engineering's assessment |
 | An impact report is asked for and none exists for that change | `pt.not-found.impact-report-not-found` (*new*) | Nothing is returned as a report | Check which change is meant, or have it traced |
 | The graph, or a contract, code, help content or positioning, cannot be read for tracing | `pt.provider-unavailable.trace-source-not-readable` (*new*) | No report is given as complete. Open: whether a partial report is issued (open question 5) | Restore access to what could not be read and trace again |
 | Tracing is asked to change a contract, code, help content, positioning, a catalog entry or the roadmap | `pt.not-permitted.tracing-changes-nothing` (*new*) | Nothing is changed (guarantees 4 and 5) | Take the update where it is held, or the order to the team's consensus |
-| The change to trace is an imposed change that changes no meaning in the catalog | `pt.undecided.imposed-change-without-change-of-meaning` (*new*) | Nothing is traced on an assumption | Stop and raise the open question (open question 1) |
-| The change to trace has not yet been approved and recorded in the catalog | `pt.undecided.tracing-before-approval` (*new*) | Nothing is traced on an assumption | Stop and raise the open question (open question 3) |
 | The review afterwards finds a missed link or a wrong report | `pt.undecided.missed-link-follow-up` (*new*) | The finding of the review stands as recorded; nothing else is assumed | Stop and raise the open question (open question 2) |
 
 ## Rules enforced
@@ -83,6 +83,7 @@ Recorded statements the contract shows, without adding a rule:
 - Guide 3, Change control, steps 3 to 5 (Established): precondition 1 and guarantee 4.
 - Guidelines rule 2 (Established): the report is not approved meaning.
 - The graph's mode and mode reason (candidates): guarantee 3.
+- Steward survey, Product Evolution 16: precondition 1 and guarantee 7; Product Evolution 3: guarantee 8.
 
 ## Related capabilities
 
@@ -94,7 +95,8 @@ Edges to capabilities of `pt:journey/external-change-into-roadmap` only. Propose
 | `mgmt:capability/standards-publication-and-versioning` | precedes | `pt:capability/change-impact-tracing` | Order only: stage 1 before stage 2 |
 | `tech:capability/model-provider-watch` | precedes | `pt:capability/change-impact-tracing` | Order only: stage 1 before stage 2; the notice lands in Product engineering, not here, so not `triggers` |
 | `pt:capability/change-impact-tracing` | parallel_with | `pt:capability/production-ai-agent-oversight` | Both used at stage 2, with no order given |
-| `pt:capability/change-impact-tracing` | precedes | `pt:capability/roadmap-prioritization` | Order only: stage 2 before stage 3; the report is an input, but no source makes it a condition of re-prioritization, so not `requires` |
+
+The earlier proposed edge `pt:capability/change-impact-tracing` precedes `pt:capability/roadmap-prioritization` is withdrawn: Product engineering's assessment of an imposed change, not the impact report, is the input to re-prioritization (Product Evolution 3; the graph change is listed in the Product Evolution survey knock-on notes).
 
 Not reported: Catalog change control (`pt:capability/catalog-change-control`) makes precondition 1 true in guide 3's order, but it is not used in this journey.
 
@@ -103,14 +105,14 @@ Not reported: Catalog change control (`pt:capability/catalog-change-control`) ma
 - Capability entry: [`../capabilities/change-impact-tracing.md`](../capabilities/change-impact-tracing.md)
 - Specification: [`../specifications/change-impact-tracing.feature`](../specifications/change-impact-tracing.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions (domain map "Decisions from review" row, ADR or DDR): steward survey, Product Ontology 14 (`ontologies/product-team/domain-models/decisions-steward-survey.md`; needs agreement from `pt-customer-experience`).
+- Decisions (domain map "Decisions from review" row, ADR or DDR): steward survey, Product Ontology 14 (`ontologies/product-team/domain-models/decisions-steward-survey.md`; needs agreement from `pt-customer-experience`), Product Evolution 3 and 16 (same file).
 - Cross-domain contracts it relies on: none. The published-language contracts owned by Catalog stewardship & change control ([to Marketing](catalog-stewardship-change-control-to-marketing-accurate-positioning.md), [to Customer onboarding & education](catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge.md)) carry the published language, not an impact report (open question 4).
 
 ## Open questions
 
-1. Whether this capability assesses an imposed change (a mandatory cross-team change, a retired standard, an ending model) that changes no meaning in the catalog (entry, open question 1). If it does not, stage 2 of `pt:journey/external-change-into-roadmap` needs another capability, and the fourth input and the second output leave this contract.
+1. *Decided* (Product Evolution 3): it does not; Product engineering assesses an imposed change (guarantee 8). The imposed-change input and the report for re-prioritization have left this contract; stage 2 of `pt:journey/external-change-into-roadmap` is to use a Product engineering assessment capability not yet named.
 2. What follows a review that finds a missed link or a wrong report (entry, open question 4).
-3. Whether a change may be traced before it is approved (entry, open question 3). If it may, precondition 1 widens to proposed changes.
+3. *Decided* (Product Evolution 16): a proposed change may be traced to inform approval (precondition 1, guarantee 7).
 4. No context-map row brings the change or the text references into Catalog stewardship & change control, or carries the report to Product roadmap & improvement or Product engineering; whether the rows to Marketing and Customer onboarding & education carry it is not recorded (entry, open question 6). Reported in the run's notes.
 5. What the report says of a part that cannot be read, and whether a partial report is issued (entry, open question 5).
 6. The roles at stage 2 of the journey are not the capability's roles (entry, open question 2).

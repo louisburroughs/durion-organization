@@ -30,7 +30,9 @@ operations:
     when_to_use: >-
       Use it when MCP tool generation has made a catalog refresh step available, including one that
       runs a newly released or corrected generator version, so that Product Teams can take it into
-      their own pipelines.
+      their own pipelines. Only a generator version released after its permission-mapping test is
+      offered (decision, Product Ontology 19). In a team's run, an operation with a missing input is
+      left out, named, and the catalog marked incomplete (decision, Product Ontology 8).
     when_not_to_use: >-
       It packages no generator version and changes nothing in the step it offers. It installs the step
       in no team's pipeline, runs it for no team and requires no team to take it.
@@ -44,12 +46,11 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6, 8]
     errors:
       - "tech.not-ready.catalog-refresh-step-not-published"
       - "tech.not-found.catalog-refresh-step-not-found"
       - "tech.undecided.catalog-refresh-packaging-line-not-drawn"
-      - "tech.undecided.catalog-refresh-stale-input-handling-not-defined"
       - "tech.undecided.catalog-refresh-api-version-not-defined"
       - "tech.declined.outside-mcp-catalog-refresh"
     permission: "tech:permission/mcp-catalog-refresh/publish-refresh-step"
@@ -59,7 +60,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 5 and 6: the line with Tool-catalog refresh in pipelines, the onward row to the teams (Proposed), missing or stale inputs, and the API version refreshed against."
+    open_note: "Contract open questions 1, 2 and 6: the line with Tool-catalog refresh in pipelines, the onward row to the teams (Proposed), and the API version refreshed against. Missing or stale inputs are settled (Product Ontology 8)."
 
   - id: "tech:operation/mcp-catalog-refresh/list-refresh-steps"
     purpose: "List the catalog refresh steps offered as pipeline tooling and the released generator version each runs, or that none is offered yet."
@@ -106,11 +107,13 @@ operations:
     purpose: "Withdraw from the offer a catalog refresh step that runs a generator version found faulty or withdrawn."
     kind: command
     when_to_use: >-
-      Use it only once a rule says what happens to an offered step whose generator version has been
-      found faulty or withdrawn; until then it stops and raises the open question.
+      Use it only once a rule says what happens to the offer of a step whose generator version has
+      been withdrawn; until then it stops and raises the open question.
     when_not_to_use: >-
-      It removes nothing from a team's pipeline and warns no team; warning adopting teams is AI & Agent
-      Engineering's. It changes no generator version.
+      Not for a faulty version: adopting teams are warned at once with the risk and a workaround and
+      advised, not required, to move (decision, Product Ontology 19). It removes nothing from a team's
+      pipeline and warns no team; warning adopting teams is AI & Agent Engineering's. It changes no
+      generator version.
     inputs:
       - fact: "An offered catalog refresh step"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
@@ -126,7 +129,7 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: []
-    guarantees: [2, 5]
+    guarantees: [2, 5, 7]
     errors:
       - "tech.not-found.catalog-refresh-step-not-found"
       - "tech.undecided.catalog-refresh-step-withdrawal-not-defined"
@@ -138,7 +141,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: whether a step running a faulty or withdrawn version is withdrawn, kept with a warning or superseded is not recorded."
+    open_note: "Contract open question 4: what happens to the offer of a step running a withdrawn version is not recorded. A faulty version is settled by guarantee 7 (Product Ontology 19)."
 
 events:
   - id: "tech:event/mcp-catalog-refresh/catalog-refresh-step-offered"

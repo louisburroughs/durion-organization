@@ -15,6 +15,10 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
 ---
 
 # Recommendation and adoption register
@@ -67,6 +71,9 @@ Settled by a recorded decision or a catalog rule:
 - **Billing is entered marked "required by policy".** The standard billing integration is in the register, marked so that the non-binding rule above does not apply to it; its binding force comes from the billing policy, not from the register (steward survey, Architecture & Standards 9; [one standard billing service](../policies/one-standard-billing-service-for-every-product.md)).
 - **Products' AI model dependencies are not kept here.** Model provider watch reads them from each product's shipped-component record (steward survey, Architecture & Standards 9).
 - **Adoption counts from shipped-component records.** No team is asked to report an adoption (steward survey, Architecture & Standards 9).
+- **Ontology quality tooling is a component in the register.** Its adoption is shown by the team's own dependency record, with no report asked of the team (Technical steward-survey decisions, Knowledge Engineering 4).
+- **AI & Agent Engineering items.** Every released version of an MCP generator, agent framework, automation tool or model integration is entered, with its adopters (AI & Agent Engineering 1).
+- **One owning record per fact.** The register owns only what was recommended and who adopted it; it refers to a product's shipped-component record, a shared semantic model and a data asset without owning them (Business Support steward-survey decisions, Data Management & Security 17). For a vulnerability, Vulnerability tracking finds adopters from each team's shipped-component inventory, not from the register (Data Management & Security 6).
 - **Retention and legal hold.** The register is a record the Technical Team keeps itself; Records management & retention sets the rules and the holder carries them out, including suspending disposal under a legal hold ([policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), Business Support, draft).
 
 Not settled; each is an open question:

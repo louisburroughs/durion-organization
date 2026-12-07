@@ -18,6 +18,10 @@ sources:
   - tech:catalog/policy/one-standard-billing-service-for-every-product
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
 ---
 
 # Recommendation and adoption register: capability contract
@@ -30,7 +34,7 @@ Promises the Technical Team, and whoever must reach the teams that adopted somet
 | --- | --- | --- | --- | --- |
 | A recommendation | That the Technical Team recommends a component, a framework or a packaged innovation, and which one | Component sourcing (build or buy), Sourcing analyst (graph: "Sourcing recommendations for entry in the register"); Packaging & dissemination, for packaged innovations; Reusable frameworks & components itself | no | always, to enter an item |
 | A change to a recommendation | That a recommendation is confirmed, changed or withdrawn, and why (`tech:journey/recommended-component-watch`, outcome) | Component sourcing (build or buy); Reusable frameworks & components | no | when a recommendation changes |
-| A product's shipped-component record | Which recommended items a product embeds, and so which team adopted them (steward survey, Architecture & Standards 9) | Product engineering, Product Team (`pt:capability/shipped-component-inventory`); no context-map row carries it in yet (entry, open question 5) | no | always, to record an adoption |
+| A product's shipped-component record | Which recommended items a product embeds, and so which team adopted them (steward survey, Architecture & Standards 9); for ontology quality tooling, the team's own dependency record (Knowledge Engineering 4) | Product engineering, Product Team (`pt:capability/shipped-component-inventory`); no context-map row carries it in yet (entry, open question 5) | no | always, to record an adoption |
 | A released version | A version of an item released through Component maintenance and release, or by the domain that builds it (steward survey, Architecture & Standards 10) | Reusable frameworks & components; the releasing domain | no | when a version is released |
 | The retention and legal-hold rules | How long an entry is kept; that a legal hold covers entries, or no longer does | Records management & retention, Business Support (no context-map row; entry, open question 5) | no | Open: no period is set |
 
@@ -65,6 +69,8 @@ The register names teams, never a person.
 10. The standard billing integration is shown marked "required by policy", and guarantee 7's non-binding rule is not shown as applying to it ("The standard billing integration is entered marked \"required by policy\""; same decision; `tech:catalog/policy/one-standard-billing-service-for-every-product`).
 11. A product's AI model dependencies are never entered; Model provider watch reads them from the shipped-component records ("A product's AI model dependencies are not kept in the register"; same decision).
 12. Every released version of an MCP generator, agent framework, automation tool or model integration is entered, with the teams that adopted it ("Every released version of an AI & Agent Engineering item is entered"; steward survey, Architecture & Standards 10, citing AI & Agent Engineering 1).
+13. Ontology quality tooling is entered as a component, and its adoption is shown by the adopting team's own dependency record, with no report asked of the team ("Ontology quality tooling is entered as a component"; Technical steward-survey decisions, Knowledge Engineering 4).
+14. The register owns only what the Technical Team recommended and who adopted it. It refers to, and does not own, a product's shipped-component record, a shared semantic model or a data asset; for a vulnerability, Vulnerability tracking finds adopters from each team's shipped-component inventory, not from the register (Business Support steward-survey decisions, Data Management & Security 6 and 17). No scenario states it.
 
 It promises nothing about whether the register is complete: when the register is reconciled with what products ship is open (open question 3).
 

@@ -44,9 +44,34 @@ Feature: Legal constraint explanation
     Then the explanation names the state as an open point
     And no state has been chosen for the team
 
-  Scenario: A changed employment obligation is explained so the affected materials can be assessed
-    Given Compliance has reported a changed employment obligation
-    And the People-practice trainer has asked which constraints it places on training, materials and screening guides
-    When the Regulatory advisor has approved the explanation
+  Scenario: A changed employment obligation is explained only when the trainer asks
+    Given Compliance has published a changed employment obligation in its obligations register
+    And the People-practice trainer has read the register and needs an explanation of what it places on training, materials and screening guides
+    When the trainer asks and the Regulatory advisor has approved the explanation
     Then the People-practice trainer and the Candidate screener are told which constraints apply and why
     And the training, materials and screening guides are changed where they sit, not in Regulatory & compliance advisory
+
+  Scenario: A revision of the people-practice materials does not wait for an explanation
+    Given a changed employment obligation is published in Compliance's register
+    And the People-practice trainer has not asked for an explanation
+    When the trainer revises the affected materials
+    Then the revision goes ahead
+    And no explanation is a step it must wait for
+
+  Scenario: The screening role asks only when unsure
+    Given the screening role has checked screening criteria against the published hiring practices and US federal equal-employment rules
+    When the screening role is sure of the result
+    Then screening starts without an explanation from Regulatory & compliance advisory
+    And Regulatory & compliance advisory is asked only when the screening role is unsure
+
+  Scenario: New or changed advertising and consent constraints in a method are confirmed
+    Given a marketing or analytics method, template or data-use guidance carries a new or changed advertising or consent constraint
+    And the method steward has asked for it to be confirmed
+    When the Regulatory advisor has approved the confirmation
+    Then the method steward is told the constraint is confirmed, or what is wrong with it
+    And the method steward, not Regulatory & compliance advisory, approves the method
+
+  Scenario: Reused confirmed constraints need no second confirmation
+    Given an advertising or consent constraint has already been confirmed
+    When a method, template or guidance reuses it unchanged
+    Then no second confirmation is asked for

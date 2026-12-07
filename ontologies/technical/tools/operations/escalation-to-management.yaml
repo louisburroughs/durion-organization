@@ -46,20 +46,14 @@ operations:
         personal_data: true
         required: always
         note: ""
-      - fact: "That a mentor shortfall persists after the team's decision and hiring"
-        from: "tech:role/talent-pathway-steward"
-        personal_data: false
-        required: open
-        note: "Whether a persistent mentor shortfall is escalated here is open (contract open question 2). No context-map row carries it."
     outputs:
       - fact: "A drafted referral, kept in the team"
         to: "tech:role/consensus-facilitator"
         personal_data: true
     preconditions: [1]
-    guarantees: [5]
+    guarantees: [5, 8]
     errors:
       - "tech.not-ready.consensus-not-sought"
-      - "tech.undecided.escalation-without-failed-consensus"
     permission: "tech:permission/escalation-to-management/propose-escalation"
     callers:
       roles:
@@ -67,7 +61,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put, are open (contract open question 6); so is the mentor-shortfall use (open question 2)."
+    open_note: "What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put, are open (contract open question 6). A persistent mentor shortfall is not escalated here (Talent Development 6)."
 
   - id: "tech:operation/escalation-to-management/hand-over-escalation"
     purpose: "Take an issue the team cannot resolve by consensus to the Management Team (Governance) for resolution."
@@ -109,14 +103,13 @@ operations:
         to: "tech:role/consensus-facilitator"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 5, 6, 7]
+    guarantees: [1, 2, 3, 5, 6, 7, 8, 9]
     errors:
       - "tech.not-ready.consensus-not-sought"
       - "tech.not-ready.failed-consensus-not-judged-by-members"
       - "tech.not-ready.consensus-facilitation-not-tried"
       - "mgmt.undecided.persistent-deadlock-criteria"
       - "tech.undecided.escalation-procedure-not-defined"
-      - "tech.undecided.escalation-without-failed-consensus"
     permission: "tech:permission/escalation-to-management/hand-over-escalation"
     callers:
       roles:

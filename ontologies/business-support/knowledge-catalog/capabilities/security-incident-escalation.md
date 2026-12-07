@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - mgmt:catalog/contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
   - bss:catalog/capability/security-incident-response
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
 ---
 
 # Security incident escalation
@@ -62,6 +63,7 @@ Settled by a recorded source:
 - **The referral is a person's judgement.** AI may flag an incident; the Security incident responder decides to refer (graph mode reason, candidate).
 - **What is said outside is not approved here.** During a declared emergency it is coordinated and approved in Brand & corporate communications ([Management policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), point 3; graph relation).
 - **Notification duties are not decided here.** The Privacy officer's notification assessment informs the escalation (graph contribution); the notification decision sits in Breach notification, in Privacy & data protection (context-map row "breach notification triggers").
+- **The referral does not wait for the notification assessment** (Management steward survey, Risk & Compliance 2): Security operations & incident response may refer a security case to Enterprise risk directly; the first referral opens the case and a second joins it.
 
 Not settled; each is an open question:
 

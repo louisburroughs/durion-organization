@@ -18,7 +18,7 @@ Promises every team that the privacy requirements it must meet are published onc
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The legal requirements | What privacy law requires of Durion, and the jurisdiction of each requirement | Regulatory & compliance advisory (context map, section 1, "legal requirements"). Open: which capability hands them over (entry, open question 4) | no | when requirements are drafted or changed |
+| The legal requirements | What privacy law requires of Durion, and the jurisdiction of each requirement, as read from Compliance's obligations register | Compliance (Management Team), obligations register, which Privacy & data protection reads; Regulatory & compliance advisory passes changes in the law to Compliance, not here (Business Support steward survey, Legal 14). The context-map row "legal requirements" from Regulatory & compliance advisory states an old position | no | when requirements are drafted or changed |
 | Privacy obligations | The privacy obligations exchanged with the Management Team | Compliance (Management Team); both context maps, "privacy obligations", two-way. Open: which side publishes what (entry, open question 4) | no | Open |
 | The data inventory | Which kinds of data Durion holds | Data governance & stewardship (context map, section 1, "data inventory"; same domain, shared model) | no | Open: whether publication waits on it (entry, open question 9) |
 | The jurisdictions in scope | Which US states, and whether Canada and which provinces, the requirements must cover | Open: not recorded anywhere | no | when known; where it is not, see guarantee 3 |
@@ -37,7 +37,7 @@ The requirements are rules, not records about people: no input or output of this
 
 ## Preconditions
 
-1. For drafting or changing requirements: the legal requirements have reached Privacy & data protection from Regulatory & compliance advisory (scenario "Privacy requirements are published for every team once the Privacy officer has approved them"; policy, point 6).
+1. For drafting or changing requirements: the obligation is in Compliance's obligations register, which Privacy & data protection reads (scenario "Privacy requirements are published for every team once the Privacy officer has approved them"; policy, point 6; Business Support steward survey, Legal 14).
 2. For an explanation or help: a team or role has asked about a published requirement and has said what its question concerns (scenario "A requirement comes with an explanation and help to meet it"). The request is the team's; it is an input fact, never something this capability approves.
 3. For an explanation or help: a requirement that covers the matter has been approved and published (scenarios "A draft that is not approved is not a privacy requirement" and "People-practice materials are revised against the published privacy requirements").
 

@@ -16,6 +16,7 @@ sources:
   - pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 ---
 
 # Scope change initiation
@@ -56,6 +57,7 @@ Candidate, from the graph:
 
 - A roadmap item or customer need is found to change what the product covers (trigger of `pt:journey/product-scope-change`).
 - In particular: an improvement known to go beyond the product's existing scope is put forward for the roadmap's order and is declined there (`pt:catalog/contract/roadmap-prioritization`, error `pt.declined.improvement-outside-existing-scope`, "Take it up as a scope change"); or a stated need reaches the roadmap over the row "feedback & needs" (`pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`).
+- Catalog stewardship & change control finds, in a catalog correction or a rule correctness review, that a business rule needs remodeling: the rule goes in here as a scope change (decisions from the steward survey, Product Ontology 13).
 
 ## Ends when
 

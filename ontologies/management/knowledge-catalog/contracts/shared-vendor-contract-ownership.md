@@ -20,6 +20,11 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 19)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
 ---
 
 # Shared vendor contract ownership: capability contract
@@ -44,6 +49,8 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 | The contract with a vendor every product depends on | Context-map wording. Open: what of the contract the teams receive (entry, open question 5) | Product Teams, Purchasing & outside services (context map, "Contracts with vendors every product depends on", out to the team) | no |
 | The contract facts for a claim | The facts of the contract a claim against the vendor rests on | Disputes & claims (graph edge). Open: no context-map row carries it | Open, as for the signed contract |
 | That the contract is not held here | That the contract put to Procurement is a team's own, or is not signed | Whoever put it to Procurement | no |
+| The list of shared vendors | Which vendors are shared, for teams to consider first; not binding on them (Finance 13) | Product Teams (published). Open: where it is published and by which row | no |
+| An account under a shared AI model provider contract | That a team has its own account under the shared contract (AI & Agent Engineering 7) | The team that uses the provider, the Technical Team included for its sandboxes. Open: no context-map row carries it | no |
 
 ## Preconditions
 
@@ -61,6 +68,10 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 6. The contract is made known to the Product Teams on the row "Contracts with vendors every product depends on" (context map; no scenario, because what they receive is open).
 7. A vendor whose checks failed, or whose contract is unsigned, is not held as contracted; the matter returns to selection ("A vendor whose checks failed is not contracted"; Shared Operations 6).
 8. The contract stays held until the Management Team has decided an exit by consensus, after Enterprise risk has checked the continuity plan ("The contract stays held until an exit is decided"; Shared Operations 5).
+9. The contract for anything used across teams is bought and held in Procurement; a provider account or vendor one Product Team uses alone stays that team's own (Procurement Advisory 4; Shared Operations 7).
+10. For an AI model provider used across teams, one shared contract is held here and each team has its own account under it; the Technical Team selects the provider, and which products depend on which model is recorded in the Technical Team's recommendation and adoption register, not here (AI & Agent Engineering 7; Coaching & Advice 19; "An AI model provider is held under one shared contract with an account per team").
+11. Procurement publishes which vendors are shared; a team considers them first but is not bound to them; a product's end leaves a shared vendor's contract untouched (Finance 13; "A product's end leaves a shared vendor's contract untouched").
+12. When a shared vendor is replaced, the new contract is signed before any switch-over, and the old contract ends only when every product has switched or has an agreed fallback (Architecture & Standards 15; "The old contract ends only when every product has switched").
 
 ## Error behaviour
 
@@ -113,4 +124,5 @@ Both edges start at the other capability; they are reported in this run's notes 
 3. Guarantee 6 says only that the contract is made known: what the Product Teams receive is open, and so is whether the receiving subdomain is Purchasing & outside services (Product Team context map) or DevOps (graph edge).
 4. Which register holds the signed copy, and how this capability relates to Corporate records keeping in the same stage (entry, open question 3).
 5. How the work on one shared vendor is divided between this capability, corporate vendor management and supplier risk and exit planning (entry, open question 8).
-6. The contract covers the filing and the standing ownership only. Escalation with the vendor and contract termination, which two Management journeys place here, have no rule to write from.
+6. The contract covers the filing and the standing ownership only. Escalation with the vendor has no rule to write from. For termination, only the order on a replacement is decided (guarantee 12); no error code yet names an old contract ended while a product has neither switched nor an agreed fallback.
+7. Where the list of shared vendors is published, and which context-map rows carry it and the per-team AI model provider accounts (guarantees 10 and 11), are not recorded.

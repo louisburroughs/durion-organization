@@ -21,6 +21,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
 ---
 
 # Renewal and exit advice: capability contract
@@ -67,6 +70,10 @@ Promises a team that asks for it advice on whether and how to renew, renegotiate
 7. Where the team has stated a notice date and the advice is not approved before it, the team is warned, before the date passes, that the advice is not ready; unapproved advice is not released, and the decision and any notice stay the team's. Scenario: "The team is warned before its notice date that the advice is not ready"; decisions-steward-survey.md, Procurement Advisory 3. How long before the date the warning goes is not recorded.
 8. Where the advice follows a vendor incident, it draws on the summary of the incident's outcome and the notification decision and never on the incident record. Scenario: "Advice after a vendor incident draws on a summary, not the incident record"; Procurement Advisory 10.
 
+9. Where a team's vendor is already failing, the advice on the way out is given here, as advice only; the team's own dependency and exit plans are drafted and approved in Team vendor exit planning (`pt:capability/team-vendor-exit-planning`), never here. Product Team decisions-steward-survey.md, Finance 15. No scenario yet.
+
+For Business Support's own outside training providers (`bss:journey/external-training-programme-adoption`, stage 6), the review is People Enablement's Training provider review and this advice is given when the People-practice trainer asks (People Enablement 8 and 9).
+
 At stage 4 of `bss:journey/vendor-dependency-preparation`, advice on securing exit and data-return terms with a vendor sits here, with Contract support drafting the terms (Procurement Advisory 8). That journey was not examined for this contract; the guarantees above apply to it as to any use, and no scenario of its own is written.
 
 ## Error behaviour
@@ -84,7 +91,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The contract up for decision is a customer contract | `bss.undecided.renewal-advice-for-customer-contract` | No advice on a customer renewal is given on an unrecorded basis | Open: Open question 1 |
 | Performance, spend, contract terms or the team's decision are to cross to or from a subdomain no context-map row links to Vendor management advice | `bss.undecided.renewal-advice-facts-handover` | Nothing is taken from or passed to another subdomain by an unrecorded rule | The team states the facts itself, and takes its decision to Contract support itself; the open question stays raised (Open questions 2 and 4) |
 | It must be known whether a security re-check has to come before the advice or the renewal | `bss.undecided.vendor-check-required` (existing) | No check is made a condition by an unrecorded rule | Open: Open question 5 |
-| The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 8 |
+| The request comes neither from a Product Team nor from the People-practice trainer for a training provider | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 8 |
 | Advice is looked for and none has been asked for or prepared | `bss.not-found.no-renewal-and-exit-advice-given` | Nothing is returned as advice | Asks for the advice |
 
 ## Rules enforced
@@ -125,7 +132,7 @@ Questions 1, 5 and 6 are for the steward (the answer would change a stage or a s
 5. Whether a security re-check must come before the advice or the renewal (entry, open question 5). Would add a stage or a precondition.
 6. Whether this advice waits for contract obligation advice or runs beside it (entry, open question 7). Would order stage 2.
 7. What the approval covers and what follows a refusal (entry, open question 8).
-8. Which teams may ask, including the Management Team for the vendors it holds (entry, open question 6).
+8. Which teams may ask, including the Management Team for the vendors it holds (entry, open question 6). Settled for Business Support's own training providers (People Enablement 8 and 9).
 9. Whether a vendor can be an individual; if so, inputs and outputs are personal data (entry, open question 11).
 10. The record of the advice and the service level (entry, open question 10).
 11. How long before a notice date the not-ready warning is given (guarantee 7; Procurement Advisory 3 does not say).

@@ -19,7 +19,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
-  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9; Experimentation & Innovation 9)
 ---
 
 # Ontology coverage measurement: capability contract
@@ -60,6 +60,8 @@ Promises the Technical Team, and the Product Teams that take up the tooling, tha
 4. The Technical Team's own measurements run only in a tools-development sandbox; nothing is run in production ("The Technical Team measures coverage only in its tools-development sandboxes").
 5. Coverage tooling is offered only once validated, for each Product Team to run on its own ontology by its own choice; the offer is not an approval gate ("Coverage tooling is offered for Product Teams to run themselves"; Technical context map, domain coupling, "Open host service").
 6. A Product Team's results reach the Technical Team only when the team chooses to share them, on "ontology validation tooling" ("Results reach the Technical Team only when the team shares them"; Knowledge Engineering 9).
+7. A coverage measurement states both domain coverage and guide 6 completeness (scenario "Coverage states domain coverage and guide 6 completeness"; Experimentation & Innovation 9).
+8. After a product's technology transfer, the ontology is measured against the product's catalog and graph before the transfer: the same concepts, rules and contracts, with their specifications still passing; the Product Team runs the check, and this capability supplies the tooling it runs (scenario "A product's transfer is measured against its catalog and graph before the transfer"; Experimentation & Innovation 9). How this applies to a trial transfer with no product catalog is not promised (open question 2).
 
 Not promised, because nothing recorded supports it: that a measurement shows an ontology preserved after a transfer (entry, open question 2); which meaning of coverage is measured (entry, open question 1); what follows an estimate found wrong (entry, open question 6).
 
@@ -109,8 +111,8 @@ Edges to other capabilities of `tech:journey/migration-method-development` only.
 
 ## Open questions
 
-1. What coverage means and what the coverage definition holds (entry, open question 1): precondition 2 cannot be traced to a capability with a contract.
-2. What "without losing its ontology" is measured against (entry, open question 2): nothing is promised about preservation.
+1. What the coverage definition holds (entry, open question 1): that coverage states both domain coverage and guide 6 completeness is decided (guarantee 7); precondition 2 still cannot be traced to a capability with a contract.
+2. What "without losing its ontology" is measured against: decided for a product's transfer (Experimentation & Innovation 9; guarantee 8); still open for a trial transfer or a pattern on a sample application (entry, open question 2).
 3. The sources and limits of the AI comparison (entry, open question 3): the third input is open.
 4. Settled 7 December 2026: results are shared back only by the team's choice (Knowledge Engineering 9; guarantee 6).
 5. The migration journey's hand-overs with no context-map row (entry, open question 5).

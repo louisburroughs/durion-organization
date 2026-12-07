@@ -107,9 +107,9 @@ Jurisdiction: support requests and breach notices carry personal data of custome
 
 ## Open questions
 
-1. **Which Product Team role and capability tell customers of a breach.** The journey map puts Support request handling at stage 3 but names the Customer success partner, not the Support specialist. Whether the notice to a business customer goes through Customer support or through the account relationship in Customer success & accounts is not recorded.
-2. **No route from Privacy & data protection to the Product Team.** No context-map row carries a breach notice, or the decision to notify, from Privacy & data protection (Business Support) to Customer support or any Product Team subdomain. What Customer support receives, and when, is not recorded.
-3. **Who notifies the individuals** when Durion serves a business customer, and who approves a notice outside a declared emergency (breach journey gaps at stages 3 and 4).
+1. **Which capability tells customers of a breach.** Settled as to where (steward survey, Data Management & Security 7): through Customer success & accounts, not Customer support. Still open: which capability there; the journey map still puts Support request handling at stage 3.
+2. **Route from Privacy & data protection.** Settled (Data Management & Security 7): a new row carries the decision to Customer success & accounts.
+3. **Who notifies the individuals** when Durion serves a business customer is still open; who approves a notice is settled (Privacy & data protection; in a declared emergency Brand & corporate communications approves only public messages). Neither is a question for Customer support any longer.
 4. **The set limits for AI.** Settled as to where they are set (steward survey, Customer Experience 6): in the agreed support service design, and until it is agreed a person handles every request. The limits a team agrees, and whether a breach-related request is a sensitive case, are not recorded.
 5. **Requests about an individual's personal data.** No Product Team capability routes them to Business Support's privacy request handling (Product Team journey map, *Resolving a customer support request*, "Leads to"); no context-map row carries them.
 6. **What is kept about a support request**, who may read it and for how long; whether a recorded resolution may name a person.

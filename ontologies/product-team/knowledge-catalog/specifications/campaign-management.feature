@@ -8,12 +8,20 @@
 #          agencies; Business analytics to Marketing, insights); ontologies/product-team/domain-models/journey-map.md
 #          ("Running a marketing campaign"); pt:catalog/contract/marketing-materials-production;
 #          bss:catalog/policy/marketing-and-analytics-methods-and-training-only;
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 13 and 14)
-# Not specified because undecided: whether a plan needs the team's consensus;
-#          the advertising and marketing-consent rules and who checks them; how an agency is engaged; how results and
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 13 and 14),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
+# Not specified because undecided:
+#          the advertising and marketing-consent rules; how an agency is engaged; how results and
 #          spend reach the team budget; prospect data. See Open questions in capabilities/campaign-management.md.
 Feature: Campaign management
   Planning, running and reviewing the team's campaigns through marketing channels and agencies.
+
+  Scenario: The Product marketer approves a campaign within the team's agreed approach
+    Given the team has agreed its marketing approach by consensus
+    And a campaign plan falls within that approach
+    When the Product marketer checks and approves the plan and its spend
+    Then the plan is approved without a consensus of its own
+    And a plan outside the agreed approach is not approved until the team has agreed the approach it needs
 
   Scenario: A campaign runs only on an approved plan and spend
     Given a campaign plan has been prepared with its goals, channels, materials and spend

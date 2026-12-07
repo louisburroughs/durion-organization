@@ -2,11 +2,11 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/capacity-and-cost-planning
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/revenue-and-cost-forecasting
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/revenue-and-cost-forecasting; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
 # Roles are candidates from the Product Team graph. No amounts, periods, margins or thresholds are stated because none is recorded.
-# The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: what the role's approval commits when the agreed budget does not cover the plan;
-#          what a capacity plan must contain and the periods it covers; where the tracked cost of capacity comes from;
+# The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason,
+# and on Finance 7: plans that shape spending stand on the accountable role's approval.
+# Not specified because undecided: what a capacity plan must contain and the periods it covers; where the tracked cost of capacity comes from;
 #          what happens to an earlier plan when a new one is approved; whether usage trends are a condition of a plan.
 Feature: Capacity and cost planning
   Forecasting production load, planning the infrastructure capacity to meet it
@@ -18,7 +18,21 @@ Feature: Capacity and cost planning
     And a load forecast, a capacity plan to meet it and a forecast of what that capacity costs have been drafted
     When the Delivery engineer approves the draft
     Then the capacity plan is available in DevOps with the load forecast it rests on
-    And the production and infrastructure cost forecast is at hand for the team's planned spend
+    And the production and infrastructure cost forecast goes to Revenue and cost forecasting
+
+  # Product Team decisions-steward-survey.md, Finance 6: cost inputs reach the draft budget through Revenue and cost forecasting.
+  Scenario: The capacity cost reaches the draft budget only through the forecast
+    Given the Delivery engineer has approved a capacity plan and its cost forecast
+    When the team's draft budget is prepared
+    Then the capacity cost is in it only as part of the forecast from Revenue and cost forecasting
+    And it is not passed to Operating budget planning by a link of its own
+
+  # Product Team decisions-steward-survey.md, Finance 7.
+  Scenario: A capacity plan stands on the Delivery engineer's approval and commits no spend
+    Given a capacity plan and its cost forecast have been drafted
+    When the Delivery engineer approves them
+    Then the plan stands without the team's consensus
+    And no spend is committed for it until the team's agreed budget holds it
 
   Scenario: A drafted capacity plan is not the plan until the Delivery engineer has approved it
     Given a capacity plan and its cost forecast have been drafted

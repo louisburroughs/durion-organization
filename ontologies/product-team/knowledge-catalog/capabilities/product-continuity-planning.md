@@ -19,6 +19,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
 ---
 
 # Product continuity planning
@@ -75,7 +76,7 @@ Not settled; each is an open question:
 - What may be recorded of a member's own intentions and circumstances, and who may see it.
 - The members cannot agree a plan.
 - Who plans when most members have left (gap on stage 1 of `mgmt:journey/product-cover-arrangement`).
-- Whether the plan covers a dependency on a single vendor or provider.
+- Whether the plan covers a dependency on a single vendor or provider. Reliability monitoring in SRE publishes the vendor services the product depends on and sends vendor failure notice to Product succession & continuity (Product Development 11); what the plan does with them is not stated.
 
 ## Rules it depends on
 

@@ -16,6 +16,9 @@ sources:
   - mgmt:catalog/capability/joiner-and-leaver-setup
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
 ---
 
 # Offboarding
@@ -98,7 +101,7 @@ This entry was written for the first journey; the others are listed from the gra
 2. The leaver signal: offboarding gives it (steward survey Human Resources 2); which facts it carries and by what message is not recorded. Several journeys start from a "signal of offboarding" (leaver recovery, signing-authority change, company-card withdrawal), and no context-map row runs from Employment & separation to Workplace technology & support, to Governance or to Payables. *Proposed:* the term "leaver signal", mirroring the joiner signal in the Management glossary. Needs agreement from `mgmt-shared-operations`, `mgmt-strategy-governance`, `mgmt-finance-investor-relations` and `bss-data-management-security`.
 3. Outside evidence is missing: what an employer owes or must tell a person who leaves (final pay and when it is due, continuation of benefits, notices), and what applies after a death, in the US (federal and each state where a person works) and in Canada. Listed as evidence needed in the run notes.
 4. What closing out means for the employment record: `mgmt:journey/death-in-service` has a stage "Closing of the employee record" in employee record keeping; that capability's entry covers only opening the record.
-5. Who tells the person's team of a departure the team did not start, and what it may be told (Business Support journey gap).
+5. **Closed** (Product Team Management 15): Employment & separation tells the member's team of every departure, the fact only, and the team sends no leaver signal; in a termination the team is told when the member is told, never before. Also settled: the leaver signal goes to Governance, so that signing authority is removed at once (Strategy & Governance 8), and on the signal access is revoked at once while closures wait for the legal hold check (Shared Operations 14).
 6. Exit feedback: **closed** (steward survey Human Resources 4): beside offboarding, in exit feedback collection, asked before access is recovered.
 7. What "retirement" is at Durion: nothing is recorded. It reaches offboarding by the resignation route (steward survey Human Resources 2).
 8. Whether a close-out can be approved while equipment is not returned or a payment is outstanding.

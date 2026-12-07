@@ -7,6 +7,7 @@ graph_nodes: [pt:capability/campaign-management]
 sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 13)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -68,8 +69,12 @@ Settled by the graph and the maps:
 
 Not settled; each is an open question:
 
-- Whether a campaign plan is a collective decision the team agrees by consensus, or the accountable role's approval within the agreed marketing approach (open question 2).
-- Which advertising and marketing-consent rules a campaign must meet when it contacts prospects, and who checks them (open question 3).
+- Which advertising and marketing-consent rules a campaign must meet when it contacts prospects (open question 3). Who checks material is settled (below).
+
+Settled by decision (steward survey, Marketing & Analytics Enablement 8):
+
+- The Product marketer approves campaigns within an approach the team agreed by consensus; a plan within it needs no consensus of its own.
+- The team's own material is checked against advertising and marketing-consent rules in a new Go-to-Market capability, Marketing material compliance check, using Business Support's marketing compliance guidance.
 
 ## Rules it depends on
 
@@ -93,8 +98,8 @@ Not settled; each is an open question:
 ## Open questions
 
 1. Settled (Go-to-Market 13): the "agreed budget" is the committed marketing fund, or the agreed operating budget until a profit share exists. Still open: no context-map row carries the operating budget to Marketing; the gap at stage 1 of `pt:journey/marketing-campaign` is to be updated. Needs agreement from `pt-finance`.
-2. Whether a campaign plan needs the team's consensus, or only the accountable role's approval within the marketing approach the team agreed. Parked in the Product Team domain map's open questions.
-3. Which advertising and marketing-consent rules govern contacting prospects by each channel (US federal and state first, then Canada; the states are not listed), and who checks a campaign against them; the RAG holds no source, and the marketing campaign journey records the missing check at stage 3.
+2. Settled (steward survey, Marketing & Analytics Enablement 8): the accountable role's approval within the marketing approach the team agreed by consensus.
+3. Which advertising and marketing-consent rules govern contacting prospects by each channel (US federal and state first, then Canada; the states are not listed). Who checks the material is settled (Marketing material compliance check; Marketing & Analytics Enablement 8); the RAG holds no source, and the marketing campaign journey records the missing check at stage 3.
 4. How the team asks Purchasing & outside services to engage an agency or channel: no context-map row runs from Marketing to Purchasing & outside services.
 5. Whether a campaign's results and spend are reported to Team budget & P&L, and by what route: no context-map row runs from Marketing to Finance.
 6. How far the corporate brand's usage rules, and Governance's disclosure gate, apply to a campaign (as for Marketing materials production). Needs agreement from `mgmt-strategy-governance`.

@@ -5,13 +5,20 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation),
 #          ontologies/management/knowledge-graph/graph.yaml (mode reason; edge to Payroll & benefits),
 #          ontologies/management/domain-models/journey-map.md (termination; collective-separation),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: whether access is revoked before the person is told; what the
-# person's team is told; when the employment ends and what is owed by then (the law is not in the
-# RAG).
+# Not covered, because undecided: whether access is revoked before the person is told; when the
+# employment ends and what is owed by then (the law is not in the RAG).
 # See Open questions in capabilities/termination-execution.md.
 Feature: Termination execution
+
+  Scenario: The team is told when the member is told, never before
+    Given a decision to terminate a team member's employment is recorded
+    And a person has not yet told the member
+    When the member's team is to be told of the departure
+    Then nothing is passed to the team
+    And the team is told the fact of the departure only once the member has been told
 
   Scenario: A decided termination is carried out and a person tells the employee
     Given a decision to terminate an employee's employment is recorded

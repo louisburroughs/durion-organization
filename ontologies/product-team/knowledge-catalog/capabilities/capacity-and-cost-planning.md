@@ -13,6 +13,8 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/contract/revenue-and-cost-forecasting
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
 ---
 
 # Capacity and cost planning
@@ -71,7 +73,7 @@ The outcome of "Planning production capacity and its cost" is "Capacity is plann
 
 - **The draft is not approved.** A drafted capacity plan the accountable role does not approve is not the plan, and its cost forecast is not given to the budget; the draft does not stand (graph mode reason; candidate).
 - **Measurements are missing.** Without load and reliability measurements there is nothing to forecast load from (graph edge to SRE).
-- **The plan would cost more than the agreed budget allows.** The graph has a role approve "plans that commit the team's budget"; the budget itself is agreed only by consensus. What the role's approval commits, and what happens to a plan the agreed budget does not cover, is not recorded (open question 1). Business Support's journey "Finding a viable path when a plan does not fit the budget" uses this capability at its stage 1.
+- **The plan would cost more than the agreed budget allows.** The graph has a role approve "plans that commit the team's budget"; the budget itself is agreed only by consensus. Settled (Finance 7): the plan stands on the accountable role's approval, and nothing in it commits spend until the agreed budget holds it; the capacity cost reaches the draft budget only through Revenue and cost forecasting (Finance 6). Business Support's journey "Finding a viable path when a plan does not fit the budget" uses this capability at its stage 1.
 - **Usage trends change.** A change in usage trends is a trigger for a new plan (journey trigger). What happens to the earlier approved plan is not recorded (open question 4).
 
 ## Rules it depends on
@@ -113,7 +115,7 @@ Other teams' journeys (from their graphs; not examined for this draft):
 
 ## Open questions
 
-1. **What the role's approval commits.** The graph's mode reason has "a role" approve "plans that commit the team's budget". The operating budget is agreed only by the team's consensus, and purchases stay within it. Whether a capacity plan stands on the Delivery engineer's approval alone, whether that approval can commit spend the agreed budget does not yet hold, and whether a plan above some size goes to the team's consensus, are not recorded. For the steward.
+1. **What the role's approval commits.** The graph's mode reason has "a role" approve "plans that commit the team's budget". The operating budget is agreed only by the team's consensus, and purchases stay within it. Settled (Finance 7): a capacity plan stands on the Delivery engineer's approval alone; only the budget and any change to it are agreed by consensus, and nothing commits spend until the agreed budget holds it.
 2. **What a capacity plan must contain and the periods it covers.** Neither is recorded, nor how the periods relate to the budget period (itself not recorded; `operating-budget-planning`, open question 7).
 3. **Where the tracked cost comes from.** The graph says the capability tracks "what that capacity costs" and that cost tracking is rule-based. Whether the tracked cost is read from the provider's own figures, or from the spend the Management Team reports back against the team's budget (context-map row "Expense and company-card spend reported against the team's budget", into Team budget & P&L), is not recorded; nor is where tracked cost is compared with the budget (Budget tracking and variance sits in Team budget & P&L).
 4. **What happens to an approved plan when a new one is approved**, and how long plans are kept. The retention schedule reaches "the records each team keeps itself" (domain map, Decisions from review); no period is set.

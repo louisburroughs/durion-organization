@@ -18,6 +18,8 @@ sources:
   - guidelines/product-ontology/03-knowledge-authority.md
   - guidelines/product-ontology/README.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
 ---
 
 # ADR method and templates: capability contract
@@ -30,7 +32,7 @@ Promises teams a method, with templates and guidance, for recording architecture
 | --- | --- | --- | --- | --- |
 | The template need | That an ADR template or its guidance needs adding or changing, and why | Specification practice coach (`tech:role/specification-practice-coach`), from `tech:journey/specification-method-release`, stage 1 (trigger) | no | for a revision |
 | The product-ontology guidelines on decision records | Guide 3, "Decision records", and rule 10, which the method must stay consistent with | Published in the organization ontology. Open: no context-map row names the route | no | always |
-| The decision record practice | How DDRs are recorded alongside specifications, for the ADR templates to align with | Specification & contract methods, Knowledge Engineering (`tech:capability/adr-and-ddr-practice`; graph relation "Alignment of the ADR templates with the DDR practice"). Open: no context-map row links the two subdomains (entry, open question 1) | no | when aligning with the DDR practice |
+| The decision record practice | How DDRs are recorded alongside specifications, for the ADR templates to align with | Specification & contract methods, Knowledge Engineering (`tech:capability/adr-and-ddr-practice`; graph relation "Alignment of the ADR templates with the DDR practice"), over the agreed link between ADR and DDR practice (Knowledge Engineering 10). What the link carries is not defined (entry, open question 1) | no | when aligning with the DDR practice |
 | The Reference architect's decision | Whether a drafted method is adopted or set aside | Reference architect (`tech:role/reference-architect`) | no | for a draft to stand |
 
 ## Outputs
@@ -46,7 +48,7 @@ Promises teams a method, with templates and guidance, for recording architecture
 2. For an adoption or a setting aside: a drafted revision exists (scenario "A draft the Reference architect sets aside does not stand").
 3. For the method to be read: an adopted method exists (guarantee 1).
 4. For the method to reach a Product Team: a route is agreed. Open (entry, open question 2).
-5. For a revision that touches the DDR practice: where ADR practice sits is settled. Open (entry, open question 1).
+5. For a revision that touches the DDR practice: it is aligned over the agreed link with DDR practice in Specification & contract methods (Knowledge Engineering 10).
 
 ## Guarantees
 

@@ -16,6 +16,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)
 ---
 
 # Kaizen and gemba walk organization
@@ -97,7 +100,7 @@ None by design: a walk deals in teams and their process improvements, and person
 2. Closed (steward survey, Coaching & Advice 9): a team's offer or request starts a walk; no cadence is needed. The four domain maps still say "Who organizes the walks is an open question" in one row and answer it in a later row.
 3. Closed (steward survey, Coaching & Advice 9): a walk is optional.
 4. **The form of a walk for a remote US workforce** (gap, `bss:journey/kaizen-gemba-walk` stage 2).
-5. **How a walk's usefulness is reviewed** (gap, `bss:journey/kaizen-gemba-walk` stage 5); not in this journey.
+5. **How a walk's usefulness is reviewed** (gap, `bss:journey/kaizen-gemba-walk` stage 5); not in this journey. Where it sits is closed: in Team & individual coaching (Product Team steward survey, Product Evolution 18).
 6. AI may send invitations and settle logistics for a walk a person set up (steward survey, Coaching & Advice 9). Open: whether the capability's mode is changed so those commands may run with no person present (the primary candidate mode, AI-assisted, does not allow it).
 7. Which rule decides what is shown is closed: Business Support's security and privacy rule (steward survey, Coaching & Advice 11), not yet written. Open: what is kept of who took part.
 8. **Publication of the walks** in the service catalog: the graph relates the capability to Service catalog & service levels; the context-map row between them carries "coaching and conflict coaching services" and does not name the walks.

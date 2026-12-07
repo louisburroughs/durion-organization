@@ -33,7 +33,9 @@ operations:
       baseline or diagnosis a Product Team asked for. A coverage definition must exist.
     when_not_to_use: >-
       It changes no entry of the ontology and approves or requires nothing of a team. It never runs
-      in production. Do not use it to show an ontology preserved after a transfer: that measure is
+      in production. Do not use it to show an ontology preserved after a trial transfer: for a
+      product's transfer the measure is decided (its catalog and graph before the transfer, checked by
+      the Product Team; Experimentation & Innovation 9), but for a trial with no product catalog it is
       not defined.
     inputs:
       - fact: "The ontology to measure"
@@ -45,7 +47,7 @@ operations:
         from: "tech:subdomain/ontology-engineering-methods"
         personal_data: false
         required: always
-        note: "Open: what coverage means and what the definition holds (contract open question 1)."
+        note: "Coverage states domain coverage and guide 6 completeness (Experimentation & Innovation 9); what the definition holds for each is open (contract open question 1)."
       - fact: "The sources the AI compares against, and the limits of the comparison"
         from: "open"
         personal_data: false
@@ -60,7 +62,7 @@ operations:
         to: "tech:role/ontology-quality-toolsmith"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 7]
     errors:
       - "tech.not-found.ontology-to-measure-not-found"
       - "tech.not-ready.coverage-definition-not-available"

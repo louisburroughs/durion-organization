@@ -10,13 +10,13 @@
 #          ontologies/technical/domain-models/journey-map.md (Building customer off-boarding automation),
 #          ontologies/business-support/domain-models/journey-map.md (Settling a customer's data when a
 #          subscription ends or a product is retired),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 8, 11 and 12)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 8, 11 and 12),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 15)
 # rules: pt:catalog/policy/team-carries-out-customer-off-boarding,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Not covered, because undecided: what a Technical Team role does when a customer's data is returned; which
-# steps are automated and which stay with a person; how the data rules and privacy requirements reach the
-# tooling; what Business Support's policy allows as test data; how a fault report comes back; what a team does
+# steps are automated and which stay with a person; what Business Support's policy allows as test data; how a fault report comes back; what a team does
 # while no tools exist; evidence of return or deletion.
 # See Open questions in capabilities/customer-off-boarding-automation-tooling.md.
 Feature: Customer off-boarding automation tooling
@@ -81,3 +81,11 @@ Feature: Customer off-boarding automation tooling
     Given the Off-boarding automation engineer has approved the release of the tools
     When they are released
     Then the version is entered in the one register of recommendations and adoptions, with the teams that adopt it
+
+  Scenario: The data steps wait for approved rules; the other steps do not
+    Given Contract support has supplied the customer off-boarding process
+    And the data rules carried inside the process are not yet approved
+    When the off-boarding tools are built
+    Then the steps that return, keep or delete data are not built on an assumed rule
+    And the other steps of the process are built without waiting for the rules
+    And the data rules and the privacy check are taken only as they arrive inside Contract support's process

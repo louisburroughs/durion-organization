@@ -9,12 +9,14 @@
 #          ontologies/product-team/domain-models/context-map.md ("rules to enforce"; "team decisions");
 #          ontologies/product-team/domain-models/journey-map.md (pt:journey/external-change-into-roadmap, stages 2 and 3);
 #          guidelines/product-ontology/03-knowledge-authority.md;
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14; Product Evolution 3
+#          and 16)
 # Decided 7 December 2026 (Product Ontology 14): Help content currency finds the help content a change affects; the
-#          rewritten content is approved in step with the catalog and published at release.
-# Not specified because undecided: whether an imposed change that changes no catalog meaning is traced here; whether
-#          a change may be traced before it is approved; what follows a review that finds a missed link; what the
-#          report says of a part that cannot be read.
+#          rewritten content is approved in step with the catalog and published at release. (Product Evolution 3):
+#          Product engineering assesses an imposed change. (Product Evolution 16): a proposed change of meaning may be
+#          traced to inform approval; its version is recorded at approval and it is in force from release.
+# Not specified because undecided: what follows a review that finds a missed link; what the report says of a part
+#          that cannot be read.
 Feature: Change impact tracing
   Tracing what a change of meaning affects across contracts, code, help content and positioning.
 
@@ -47,3 +49,18 @@ Feature: Change impact tracing
     When the change is traced
     Then the changed entries go to Help content currency, which finds the help content they affect
     And the rewritten help content is approved in step with the catalog and published at release
+
+  # Basis: steward survey, Product Evolution 16
+  Scenario: A proposed change of meaning may be traced to inform its approval
+    Given a change of meaning has been proposed and not yet approved
+    When the change is traced to inform its approval
+    Then an impact report is available to the Catalog steward for the approval
+    And the report approves nothing
+    And the change's version is recorded only at approval and is in force only from release
+
+  # Basis: steward survey, Product Evolution 3
+  Scenario: An imposed change is assessed in Product engineering, not traced here
+    Given a mandatory cross-team change, a retired standard or an ending AI model changes no meaning in the catalog
+    When it is put forward for tracing
+    Then nothing is traced
+    And the imposed change is assessed in Product engineering, whose report is the input to Roadmap prioritization

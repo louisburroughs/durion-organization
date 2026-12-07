@@ -69,9 +69,9 @@ operations:
     purpose: "Read the limits as they stand in the service catalog."
     kind: query
     when_to_use: >-
-      Use it when Signature routing checks a contract against the delegated signature limit (the
-      one limit check, which other capabilities call; steward survey, Service Management 7), or a
-      team wants to know the limit it buys or prices within.
+      Use it when the one check for a limit reads its published value: Signature routing for the
+      delegated signature limit (steward survey, Service Management 7), and the one check for each
+      other limit (Finance 11). A team may also read the limit it buys or prices within.
     when_not_to_use: >-
       It does not say whether a contract is within the limit or who signs it; that is Signature routing.
       Do not use it to run a separate signature-limit check of your own; call Signature routing.
@@ -88,7 +88,7 @@ operations:
         to: "bss:subdomain/contract-support"
         personal_data: false
     preconditions: [3]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 8]
     errors:
       - "bss.not-found.limit-not-published"
       - "bss.undecided.delegated-limit-values"

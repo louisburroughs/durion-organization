@@ -84,6 +84,12 @@ Decisions: `ontologies/business-support/domain-models/decisions-steward-survey.m
 | People Enablement 8 | Business Support | `bss.undecided.partner-summary-found-wrong-at-review` | No longer used by any contract or tool design: retire, or mark decided (corrected, recommendations revisited). |
 | People Enablement 9 | Business Support | `bss.undecided.outside-training-adoption-decision`, `bss.undecided.outside-training-buyer-and-budget` | No longer used: retire. |
 | People Enablement 7 | Business Support | `bss.undecided.training-gap-not-defined` | No longer used by external training programme sourcing; keep for the new `bss:capability/people-practice-materials-feedback` contract, and update its "Used in" column. |
+| Management 4 (Product Team; pass 2) | Business Support | `bss.declined.reference-check-not-in-screening` | Add: a reference check, or its result with the shortlist, is asked for as part of preliminary screening; none is made or handed over, and any reference check is part of the team's selection. Used by `bss:catalog/contract/preliminary-candidate-screening` and `bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates` (rows now "To be defined"); then list it on `propose-screening-result`. |
+| Management 4 (Product Team; pass 2) | Business Support | `bss.undecided.reference-check-in-screening` | Retire: no longer used. |
+| Team Management 2 (pass 2) | Business Support | `bss.not-ready.screening-criteria-not-checked` | Add: screening is to start and the agreed criteria have not been checked against the published hiring practices and US federal equal-employment rules; no candidate is filtered. Used by `bss:catalog/contract/screening-criteria-definition` (row now "To be defined"); then list it on `record-agreed-criteria`. |
+| Team Management 2 (pass 2) | Business Support | `bss.undecided.criteria-equal-employment-check` | Retire: no longer used. |
+| Management 3 (Product Team; pass 2) | Business Support | `bss.undecided.selected-candidate-details-handover` | Retire: no longer used (the record goes to Human Resources on the team's hand-over notice). |
+| Team Management 1 (pass 2) | Business Support | `bss.undecided.intake-without-screening-request` | Narrow: only for another team's open role that the team has not asked to have screened; for the Business Support Team's own roles intake runs. |
 
 ## Context-map links implied
 

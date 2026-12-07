@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/kaizen-and-gemba-walk-organization
 graph_nodes: [bss:capability/kaizen-and-gemba-walk-organization]
-sources: [bss:catalog/capability/kaizen-and-gemba-walk-organization, bss:catalog/specification/kaizen-and-gemba-walk-organization, bss:catalog/contract/team-process-improvement, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)]
+sources: [bss:catalog/capability/kaizen-and-gemba-walk-organization, bss:catalog/specification/kaizen-and-gemba-walk-organization, bss:catalog/contract/team-process-improvement, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 14), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 13), ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)]
 ---
 
 # Kaizen and gemba walk organization: capability contract
@@ -47,6 +47,7 @@ What a team adopts is **not** an output of this capability. It is decided in tha
 5. Nothing said in a coaching engagement is shown at a walk (scenario "Nothing said in coaching is shown at a walk"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
 6. A walk is optional: a team may decline an invitation, and its absence is not a failure (scenario "A team may decline a walk"; steward survey, Coaching & Advice 9).
 7. What is shown at a walk follows one rule in Business Support's security and privacy policies, the same for every team: customer, personal and confidential material is withheld or redacted (steward survey, Coaching & Advice 11). The rule is not yet written.
+8. A walk shows only the process: no coaching content, and nothing that identifies a member unless that member agrees; coaching content offered for a walk is declined on the offering team's side (scenarios "A walk shows only the process and identifies no member without that member's agreement" and "A team declines coaching content offered for a walk"; Business Support steward survey, Team Management 14; Product Team steward survey, Management 13).
 
 ## Error behaviour
 
@@ -58,7 +59,7 @@ All codes below are new with this contract, except where marked (exists).
 | The host, or AI, is asked to approve, reject or rank a team's process change, or to decide what a team adopts | `bss.declined.walk-adoption-stays-with-each-team` | Nothing is decided for the team (guarantee 2) | The team decides by its own consensus |
 | Something said in a coaching engagement is proposed for showing at a walk | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | It is not shown (guarantee 5) | The team shows only what it chooses of its process improvements |
 | It must be known what form a walk takes for a remote workforce | `bss.undecided.walk-form-for-remote-teams` | No form is assumed | Stop and raise the open question (open question 4) |
-| An improvement to be shown, or the record of who took part, would show customer, personal or confidential material, or an individual member's work | `bss.undecided.walk-shows-member-work` | Nothing naming a member is shown or recorded; the material is withheld or redacted (guarantee 7) | The team withholds or redacts it; until Business Support's rule is written, raise the open question (open question 6) |
+| An improvement to be shown, or the record of who took part, would show customer, personal or confidential material, or an individual member's work | `bss.undecided.walk-shows-member-work` | Nothing naming a member is shown or recorded without that member's agreement; the material is withheld or redacted (guarantees 7 and 8) | The team withholds or redacts it; until Business Support's rule is written, raise the open question (open question 6) |
 
 A team that declines a walk is not an error (guarantee 6).
 

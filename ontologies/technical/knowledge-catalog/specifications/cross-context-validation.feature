@@ -9,11 +9,13 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; role relations),
 #          tech:catalog/contract/non-production-isolation (guarantees 1, 2 and 4),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15),
-#          guidelines/product-ontology/README.md (rule 5)
+#          guidelines/product-ontology/README.md (rule 5),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11 and 12;
+#          Delivery Practices & Tooling 4)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: which contexts count as beyond the origin; whether a Product Team's own sandbox
-# may be used; what happens to an item that does not hold up; which data may be used in a run; how the tooling
-# reaches Generalization & validation.
+# Not covered, because undecided: how many teams count as beyond the origin (parked as policy content); whether a
+# Product Team's own sandbox may be used; what happens to an item other than agent tooling that does not hold up;
+# what Business Support's policy allows into a run; how the tooling reaches Generalization & validation.
 # See Open questions in capabilities/cross-context-validation.md.
 Feature: Cross-context validation
 
@@ -46,3 +48,25 @@ Feature: Cross-context validation
     When trials are run in another team's context
     Then the validation result states whether the tooling still leaves meaning to that team's human stewards
     And tooling shown to decide meaning itself in that context is not shown to work there
+
+  Scenario: Agent tooling counts as working beyond its origin only in use beyond its origin team
+    Given agent tooling was built from a domain agent method or from another team's process
+    And it is not in use beyond its origin team in at least one product
+    When a validation result is to show it working beyond its origin
+    Then the result does not show it working beyond its origin
+
+  Scenario: Agent tooling not shown to work beyond its origin is returned
+    Given the Innovation generalizer has approved a validation result for agent tooling
+    When the result does not show the tooling working beyond its origin
+    Then the tooling is returned to Automation & agent tooling
+    And it does not go on to Reuse readiness assessment
+
+  Scenario: Agent tooling shown to work goes on to reuse readiness
+    Given the Innovation generalizer has approved a validation result for agent tooling
+    When the result shows the tooling working beyond its origin
+    Then the tooling goes on to Reuse readiness assessment
+
+  Scenario: No customer or personal data is used in a validation run unless Business Support's policy allows it
+    Given a validation run would use customer or personal data
+    When Business Support's policy does not allow that data in a sandbox, or it is not known whether it does
+    Then the data is not used in the run

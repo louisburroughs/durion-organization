@@ -37,6 +37,12 @@ Feature: Anonymised pattern sharing
     And no outcome is passed on
     And only anonymised patterns and, on escalation to the Management Team, the list of steps already taken cross the confidentiality wall
 
+  Scenario: A pattern reaches Organizational well-being only after a privacy check
+    Given the Self-management coach has an anonymised pattern judged not to identify anyone
+    When the pattern is to go to the Management Team's Organizational well-being
+    Then it is handed over only once a privacy check has passed
+    And a pattern without a passed privacy check is not handed over
+
   Scenario: What a pattern may hold follows one rule for every team
     Given the coach has stripped a recurring theme into a pattern
     When the pattern is to be shared

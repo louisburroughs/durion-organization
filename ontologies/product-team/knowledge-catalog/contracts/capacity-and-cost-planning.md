@@ -16,6 +16,9 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
 ---
 
 # Capacity and cost planning: capability contract
@@ -35,21 +38,21 @@ Promises a Product Team that a capacity plan and the forecast of what the capaci
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The capacity plan | The infrastructure capacity planned to meet the expected production load, with the load forecast it rests on | DevOps; the Delivery engineer | no |
-| The production and infrastructure cost forecast | The forecast cost of the planned capacity, that is, of running the product in production | Team budget & P&L (graph edge), for the planned spend and the forecast of revenue and costs. Open: no context-map row carries it (open question 5) | no |
+| The production and infrastructure cost forecast | The forecast cost of the planned capacity, that is, of running the product in production | Team budget & P&L (graph edge): Revenue and cost forecasting, which carries it into the forecast; it reaches the draft budget only through that forecast (Finance 6). Open: no context-map row carries it (open question 5) | no |
 | The tracked cost of capacity | What the capacity has cost. Open: where the figures come from is not recorded (open question 3) | Open | no |
 
 ## Preconditions
 
 1. Load and reliability measurements are available from SRE (spec scenario "A capacity plan and its cost forecast are prepared from load measurements and approved"; graph edges to SRE and from the Site reliability engineer; made true by `pt:capability/reliability-monitoring`, which no catalog entry describes yet).
-2. Before a draft is the plan: the Delivery engineer has approved it and its cost forecast (scenario "A drafted capacity plan is not the plan until the Delivery engineer has approved it"; rests on the candidate mode and its reason in the graph).
+2. Before a draft is the plan: the Delivery engineer has approved it and its cost forecast. The plan stands on that approval; it needs no consensus of the team (scenario "A drafted capacity plan is not the plan until the Delivery engineer has approved it"; the candidate mode and its reason in the graph; Finance 7).
 
 ## Guarantees
 
-1. An approved capacity plan states the capacity planned for the expected production load, the load forecast it rests on and the forecast of what that capacity costs; the production and infrastructure cost forecast is at hand for the team's planned spend (scenario "A capacity plan and its cost forecast are prepared from load measurements and approved"; graph description).
+1. An approved capacity plan states the capacity planned for the expected production load, the load forecast it rests on and the forecast of what that capacity costs; the production and infrastructure cost forecast goes to Revenue and cost forecasting, and reaches the draft budget only through the forecast (scenario "A capacity plan and its cost forecast are prepared from load measurements and approved"; graph description; Finance 6).
 2. A draft is never given as the plan, and its cost is never given as the production and infrastructure cost forecast, before the Delivery engineer has approved it; a declined draft does not stand, and an earlier approved plan is unchanged by it (scenarios "A drafted capacity plan is not the plan until the Delivery engineer has approved it" and "A draft the Delivery engineer declines does not stand").
-3. An approved plan agrees no budget, buys nothing and changes nothing in production: the team's operating budget changes only by the team's consensus, capacity is bought through Product purchasing within the budget, and production capacity is adjusted in Production infrastructure operation (scenario "An approved capacity plan neither agrees the budget nor buys or changes capacity"; `pt:catalog/invariant/consensus-not-voting`; context-map row "spend within budget"; `pt:journey/capacity-and-cost-cycle`, stages 4 and 5).
+3. An approved plan agrees no budget, commits no spend, buys nothing and changes nothing in production: nothing in the plan commits spend until the agreed budget holds it, the team's operating budget and any change to it are agreed only by the team's consensus (Finance 7), capacity is bought through Product purchasing within the budget, and production capacity is adjusted in Production infrastructure operation (scenario "An approved capacity plan neither agrees the budget nor buys or changes capacity"; `pt:catalog/invariant/consensus-not-voting`; context-map row "spend within budget"; `pt:journey/capacity-and-cost-cycle`, stages 4 and 5).
 
-It promises nothing about the periods a plan covers, what else it contains, how close the forecast comes to the actual load or cost, or what the role's approval commits when the agreed budget does not cover the plan (open questions 1 to 3).
+It promises nothing about the periods a plan covers, what else it contains, or how close the forecast comes to the actual load or cost (open questions 2 and 3).
 
 ## Error behaviour
 
@@ -61,13 +64,13 @@ Codes are proposed in the notes for the team's `contracts/errors.md`. No scenari
 | The plan or its cost forecast is asked for and only a draft exists that the Delivery engineer has not approved (precondition 2) | `pt.not-ready.capacity-plan-not-approved` | The draft is not given as the plan or as the cost forecast (guarantee 2) | Take the draft to the Delivery engineer |
 | The Delivery engineer declines the drafted plan | `pt.declined.capacity-plan-not-accepted` | The draft does not stand; an earlier approved plan is unchanged (guarantee 2) | Change the draft and propose it again |
 | A capacity plan or a cost forecast is looked for and none exists for the product | `pt.not-found.capacity-plan-not-found` | Nothing is returned as a plan or a cost forecast | Have one prepared |
-| The approval of a plan is to be treated as committing spend the team's agreed budget does not hold, or it is asked whether the plan needs the team's consensus | `pt.undecided.capacity-plan-budget-commitment` | Open: no rule says what the role's approval commits. The budget is unchanged (guarantee 3) | Stop and raise the open question (open question 1) |
 | The caller asks for a plan or a cost forecast for a stated period or budget period | `pt.undecided.capacity-plan-periods-undefined` | Open: no rule says which periods a plan covers | Stop and raise the open question (open question 2) |
 | The tracked cost of capacity is asked for | `pt.undecided.capacity-cost-tracking-source-undefined` | Open: no source says where the tracked cost comes from; nothing is given as the tracked cost | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting`: guarantee 3 (a plan and its cost forecast are not an agreed budget).
+- Finance 6 and 7 (Product Team `decisions-steward-survey.md`): guarantees 1 and 3 and precondition 2.
 - Precondition 2 and guarantee 2 rest on the candidate mode in the graph, not on a catalog rule.
 - "Purchases stay within the team budget" (context-map row) is not a catalog rule entry; it shows only in guarantee 3.
 
@@ -95,9 +98,9 @@ Not reported: an edge to `pt:capability/operating-budget-planning` (stage 4). Th
 
 ## Open questions
 
-For the steward:
+Settled:
 
-1. **What the Delivery engineer's approval commits.** The graph has a role approve "plans that commit the team's budget"; the budget is agreed only by the team's consensus and purchases stay within it. Whether a plan stands on the role's approval alone, or needs the team's consensus when it would commit spend, would change precondition 2, guarantee 2 and the scenarios on approval.
+1. **What the Delivery engineer's approval commits.** Settled (Finance 7): the plan stands on the accountable role's approval; only the budget and any change to it are agreed by consensus, and nothing commits spend until the agreed budget holds it.
 
 Parked:
 
@@ -106,4 +109,4 @@ Parked:
 4. **What happens to an approved plan when a new one is approved**, and how long plans are kept (Records management & retention sets the rules; no period is recorded).
 5. **Hand-overs with no context-map row**: usage trends from Business analytics to DevOps; the production and infrastructure cost forecast from DevOps to Team budget & P&L. Needs agreement from `pt-go-to-market` and `pt-finance`.
 6. **Whether automatic adjustment of capacity (autoscaling) is part of this capability** or of Production infrastructure operation.
-7. **Practice from the Technical Team.** `tech:journey/capacity-planning-practice-adoption` offers practice and tooling for forecasting load and capacity cost; the context map's rows into DevOps and SRE carry "pipeline tooling, CI checks" and "observability practices & tooling" and name no capacity planning practice. Needs agreement from `tech-delivery-practices-tooling`.
+7. **Practice from the Technical Team.** Settled (Delivery Practices & Tooling 1): the row to SRE and DevOps becomes "reliability and observability practices & tooling" and carries capacity-planning practice from Reliability & observability practices, offered for the team to use; the context-map row is not yet renamed.

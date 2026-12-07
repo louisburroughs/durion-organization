@@ -123,12 +123,17 @@ operations:
         personal_data: false
         required: always
         note: ""
+      - fact: "The team's agreed marketing approach"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "The plan is approved only within the approach the team agreed by consensus (steward survey, Marketing & Analytics Enablement 8). No context-map row carries it to Marketing."
     outputs:
       - fact: "The approved campaign plan"
         to: "pt:subdomain/marketing"
         personal_data: false
-    preconditions: [1, 3]
-    guarantees: [1, 2, 7]
+    preconditions: [1, 3, 4]
+    guarantees: [1, 2, 7, 9]
     errors:
       - "pt.not-ready.campaign-plan-not-recorded"
       - "pt.declined.campaign-plan-not-accepted"
@@ -145,8 +150,8 @@ operations:
       approver_role: "pt:role/product-marketer"
       moment: before_effect
       what_is_approved: "The campaign plan and its spend, before anything is sent or spent."
-    open: true
-    open_note: "Contract open question 2: whether the plan also needs the team's consensus."
+    open: false
+    open_note: "Settled (Marketing & Analytics Enablement 8): the Product marketer approves within the approach the team agreed by consensus; the plan needs no consensus of its own. The code for a plan outside the agreed approach is still to be added to errors.md."
 
   - id: "pt:operation/campaign-management/hand-over-campaign"
     purpose: "Run the approved campaign through the channels and agencies in the plan, within the approved spend."

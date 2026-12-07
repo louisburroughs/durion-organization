@@ -6,12 +6,12 @@
 #          ontologies/management/domain-models/context-map.md (section 2, Risk & Compliance to all domains;
 #          section 3, External legal counsel and Compliance; Business Support Team and Compliance),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate description and mode),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14; People Enablement 3)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
-# Not covered, because undecided: how a changed obligation reaches People Enablement; what happens when
-# outside counsel cannot say whether an obligation binds; obligations of US states and Canadian provinces
-# (the places are not listed); a difference between the register and Business Support's view of the
-# obligations; when a published version takes effect. No scenario states a law.
+# Not covered, because undecided: what happens when outside counsel cannot say whether an obligation binds;
+# obligations of US states and Canadian provinces (the places are not listed); when a published version
+# takes effect. No scenario states a law.
 # See Open questions in capabilities/obligations-register-publication.md.
 Feature: Obligations register publication
 
@@ -53,3 +53,10 @@ Feature: Obligations register publication
     When Standards is to translate the obligation into working standards
     Then the translation does not start
     And it starts once the version holding the obligation is published
+
+  Scenario: The register is the single source and is read directly
+    Given Regulatory & compliance advisory has learned of a change in the law
+    When it passes the change to Compliance
+    Then Compliance updates the obligations register
+    And no Business Support view of the obligations stands beside the register
+    And Privacy & data protection and People-practice training & materials read the published version directly

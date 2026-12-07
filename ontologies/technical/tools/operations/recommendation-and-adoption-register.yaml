@@ -54,7 +54,7 @@ operations:
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 4, 7, 8, 10, 11, 12]
+    guarantees: [1, 4, 7, 8, 10, 11, 12, 13]
     errors:
       - "tech.not-ready.recommendation-not-stated"
       - "tech.not-found.recommendation-not-in-register"
@@ -89,13 +89,13 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: always
-        note: "Read, not reported (steward survey, Architecture & Standards 9). No context-map row carries it in yet."
+        note: "Read, not reported (steward survey, Architecture & Standards 9). For ontology quality tooling, the team's own dependency record (Knowledge Engineering 4). No context-map row carries it in yet."
     outputs:
       - fact: "The register entry"
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [2, 5, 7, 8, 9, 11]
+    guarantees: [2, 5, 7, 8, 9, 11, 13, 14]
     errors:
       - "tech.not-ready.adoption-report-incomplete"
       - "tech.not-found.recommendation-not-in-register"

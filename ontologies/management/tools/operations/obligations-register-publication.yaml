@@ -28,7 +28,7 @@ operations:
         from: "mgmt:subdomain/compliance"
         personal_data: false
         required: always
-        note: "It may have reached Compliance from regulators, from Business Support (legal or privacy obligations) or from Enterprise risk."
+        note: "It may have reached Compliance from regulators, from Business Support's Regulatory & compliance advisory, which watches the law and passes changes on (steward survey, Business Support, Legal 14), or from Enterprise risk."
       - fact: "Where the corporation's people and customers are"
         from: "open"
         personal_data: false
@@ -56,7 +56,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the question goes to outside counsel."
     open: true
-    open_note: "Who engages outside counsel for this work is not reconciled between the two teams' maps (entry, open question 6), and the places an obligation may depend on are not listed (open question 4)."
+    open_note: "There is one outside counsel relationship (steward survey, Business Support, Legal 17 and People Enablement 17), but who instructs it for this work is not stated (entry, open question 6), and the places an obligation may depend on are not listed (open question 4)."
 
   - id: "mgmt:operation/obligations-register-publication/record-counsel-identification"
     purpose: "Record what outside counsel reports back: whether and how the obligation binds the corporation."
@@ -132,7 +132,6 @@ operations:
       - "mgmt.not-ready.required-controls-not-defined"
       - "mgmt.undecided.published-form-of-obligations"
       - "mgmt.undecided.jurisdictions-not-listed"
-      - "mgmt.undecided.register-and-advisory-view-differ"
     permission: "mgmt:permission/obligations-register-publication/propose-register-version"
     callers:
       roles:
@@ -194,7 +193,7 @@ operations:
         to: "bss:subdomain/privacy-data-protection"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 8]
     errors:
       - "mgmt.declined.obligations-version-not-accepted"
       - "mgmt.not-ready.required-controls-not-defined"
@@ -211,7 +210,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this version of the obligations and their required controls is the one every domain uses."
     open: true
-    open_note: "What the approval covers (the match with counsel's identification, or the legal judgement itself) is open (entry, open question 9), as is how a changed obligation reaches a domain no context-map row covers, People Enablement among them (open question 1)."
+    open_note: "What the approval covers (the match with counsel's identification, or the legal judgement itself) is open (entry, open question 9), as is how a changed obligation reaches a domain no context-map row covers and that does not read the register directly. People-practice training & materials reads it directly (People Enablement 3)."
 
   - id: "mgmt:operation/obligations-register-publication/read-published-obligations"
     purpose: "Read the obligations and required controls of the last published version that apply to a subject and place."
@@ -251,10 +250,11 @@ operations:
         - "mgmt:role/financial-controller"
         - "bss:role/regulatory-advisor"
         - "bss:role/privacy-officer"
+        - "bss:role/people-practice-trainer"
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The callers listed are the roles on the links the context maps carry; the context map says every domain consumes the publication, so the list is not complete. Whether People Enablement's People-practice trainer reads the register directly is open (entry, open question 1)."
+    open_note: "The callers listed are the roles on the links the context maps carry, and the People-practice trainer, who reads the register directly (steward survey, Business Support, People Enablement 3); the context map says every domain consumes the publication, so the list is not complete."
 
 events:
   - id: "mgmt:event/obligations-register-publication/register-version-published"
@@ -266,7 +266,8 @@ events:
     operation: "mgmt:operation/obligations-register-publication/approve-register-version"
 
 open_questions:
-  - "No context-map row and no cross-domain contract carries a changed employment obligation to Business Support's People-practice training & materials, so no event is defined for it (gap in bss:journey/framework-or-law-change-realignment, stage 1)."
+  - "People-practice training & materials reads the published register directly (steward survey, Business Support, People Enablement 3), through read-published-obligations; no context-map row or cross-domain contract carries it yet, so no event is defined for it."
+  - "The register is the single source (steward survey, Business Support, Legal 14); mgmt.undecided.register-and-advisory-view-differ is no longer raised."
   - "Outside counsel is an external party on the Management context map (External legal counsel and Compliance, Regulatory advice), but no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "The links to Standards, Talent acquisition, Payroll & benefits, New investor relations, Tax & statutory filings, Organizational well-being and Privacy & data protection have context-map rows and no cross-domain contract yet; only the link to Regulatory & compliance advisory has one, so only that event is defined."
   - "No operation records a decline: a draft that is not accepted simply stays unpublished and is proposed again (mgmt.declined.obligations-version-not-accepted)."

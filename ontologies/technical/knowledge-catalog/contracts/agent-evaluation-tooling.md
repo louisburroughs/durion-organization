@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
 ---
 
 # Agent evaluation tooling: capability contract
@@ -45,7 +46,7 @@ Promises a Product Team that the evaluation tooling it is offered was built and 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Built evaluation tooling, awaiting approval | The tooling as built with AI and tested in a sandbox; available to no team | Agent tooling engineer | no |
-| The approved evaluation tooling | Tooling a Product Team can run on its own agent, before release and in use | Automation & agent tooling. Open: to the Product Team (Product engineering, SRE), no context-map row (entry, open question 1) | no |
+| The approved evaluation tooling | Tooling a Product Team can run on its own agent, before release and in use | Product engineering and SRE (Product Team), on the tooling's own context-map row (Product Team decisions-steward-survey, Product Development 5); Automation & agent tooling keeps the record | no |
 | That no tooling stands | That the build was declined or is not approved | Whoever asked | no |
 
 ## Preconditions
@@ -65,6 +66,7 @@ Promises a Product Team that the evaluation tooling it is offered was built and 
 6. Drafted or proposed AI agent requirements are never used as criteria ("The Product Team supplies the criteria from its catalog and approved standards"; decisions-steward-survey, AI & Agent Engineering 5).
 7. This capability approves the build and the release; a failed validation or packaging withdraws the approval, and the tooling is not available as released ("A failed validation or packaging withdraws the approval"; decisions-steward-survey, AI & Agent Engineering 8).
 8. Every released version is entered in the one register, with the teams that adopt it ("A released version is entered in the one register"; decisions-steward-survey, AI & Agent Engineering 1).
+9. Approved tooling reaches the Product Team's Product engineering and SRE on its own context-map row; for a model change the team uses fitting tooling when it is offered, and otherwise its own tests with the gap recorded, so nothing here holds the team up ("Approved tooling reaches Product engineering and SRE"; Product Development 5).
 
 ## Error behaviour
 
@@ -82,7 +84,7 @@ Promises a Product Team that the evaluation tooling it is offered was built and 
 | The Agent tooling engineer declines the built tooling | `tech.declined.agent-evaluation-tooling-not-accepted` | The build does not stand; tooling approved earlier is unchanged (guarantee 1) | Changes the build and proposes it again |
 | Built or approved tooling is asked about, approved or declined and none exists | `tech.not-found.agent-evaluation-tooling-not-found` | Nothing is changed or returned; built tooling is not returned as approved | Checks what is meant, or has tooling built |
 | The capability is asked to run the evaluation on a product or in a team's pipeline, judge a team's agent, approve a release, choose or connect a model, halt an agent, or require a team to adopt the tooling | `tech.declined.outside-agent-evaluation-tooling` | None of it is done here (guarantees 2, 3 and 5) | The Product Team runs and judges; Model integration connects a model; the team chooses its model and oversees its agent |
-| Approved tooling is to go to a Product Team, or a team's request is to come in, and no context-map row carries it | `tech.undecided.agent-evaluation-tooling-route-to-teams` | Nothing crosses on an assumed link; the approved tooling stays recorded here | Stops and raises the open question (entry, open question 1) |
+| A team's request is to come in, and no context-map row carries it | `tech.undecided.agent-evaluation-tooling-route-to-teams` | Nothing crosses on an assumed link; approved tooling still goes out on its own row (guarantee 9) | Stops and raises the open question (entry, open question 1) |
 | A replacement model is to be evaluated and it is needed whether existing tooling serves it or must be revised and approved again | `tech.undecided.evaluation-tooling-for-replacement-model` | Existing tooling is not declared fit for the new model on an assumption | Stops and raises the open question (entry, open question 2) |
 
 ## Rules enforced
@@ -110,11 +112,11 @@ Not reported: an edge with Model provider watch (stage 1), whose notice starts t
 - Specification: [`../specifications/agent-evaluation-tooling.feature`](../specifications/agent-evaluation-tooling.feature)
 - Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`../policies/one-register-of-recommendations-and-adoptions.md`](../policies/one-register-of-recommendations-and-adoptions.md)
 - Decisions: Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police"); Decisions from review, "Who owns AI governance for product AI agents?"
-- Cross-domain contracts it relies on: none exists. No row carries the tooling to a Product Team.
+- Cross-domain contracts it relies on: none exists. The tooling's own row to Product engineering and SRE is decided (Product Development 5) and not yet written into the context maps.
 
 ## Open questions
 
-1. How the tooling reaches a Product Team, and a team's request reaches this subdomain (entry, open question 1); the first input and the second output are open.
+1. Decided: the tooling reaches Product engineering and SRE on its own context-map row (Product Development 5); the row is not yet in either context map. Open: how a team's request reaches this subdomain (entry, open question 1); the first input is open.
 2. Whether tooling must be revised or re-approved for a replacement model (entry, open question 2).
 3. Decided: proposed AI agent requirements are not criteria; the Product Team supplies them (decisions-steward-survey, AI & Agent Engineering 5).
 4. Decided by the same row: the Product Team supplies the criteria, so the Agent methods engineer approves none here (entry, open question 4).

@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/invariant/only-management-ends-employment
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/contract/access-revocation
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
 ---
 
 # Member departure handover
@@ -116,7 +117,7 @@ That a member is leaving or is on long absence, which responsibilities and commi
 4. Settled; no longer open: the handover comes before access revocation (steward survey, Data Management & Security 8, 7 December 2026). `bss:journey/person-access-lifecycle` still puts revocation at stage 5 and this handover at stage 6; the reordering is listed for the graph.
 5. **Where this capability ends and Responsibility allocation and Responsibility cover planning begin.** The three are used together in one stage of three journeys; the graph gives no line between "reallocating" here and "deciding which member carries which of the team's responsibilities" there.
 6. **How a reallocated commitment reaches the taking member's TMLU.** `bss:journey/responsibility-reallocation` renegotiates affected TMLUs; the departure journeys have no such stage.
-7. **Whether the reallocation is a consensus decision of the team**, or an agreement between the members concerned. The mode reason says "remaining members must agree who takes each".
+7. Settled for a member who leaves or moves: the team reallocates the responsibilities by consensus (steward survey, Data Management & Security 8, 7 December 2026). Still open: whether cover for a long absence is a consensus decision, or an agreement between the members concerned.
 8. **No remaining member takes a responsibility**, and whether that states a staffing need (`bss:journey/member-resignation`, stage 6).
 9. **The member cannot take part in the handover.**
 10. **The return from a long absence** (`bss:journey/long-absence-cover`, stage 4, gap), and what length makes an absence long.

@@ -18,6 +18,9 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
 ---
 
 # Service level definition: capability contract
@@ -28,7 +31,7 @@ Promises every team one set of published service levels for the marketing and an
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The reviewed offer | Which methods, templates, standards and training are kept, revised or retired | Marketing methods & training and Business analytics methods & training (journey stage 2). Open: no context-map row carries it to Service catalog & service levels (open question 4) | no | always, in this journey |
+| The reviewed offer | Which methods, templates, standards and training are kept, revised or retired, from a method library review the methods steward has approved (Marketing & Analytics Enablement 13) | Marketing methods & training and Business analytics methods & training (journey stage 2). The row carrying the review marks is listed for the context map in the Marketing & Analytics Enablement pass 1 notes (open question 4) | no | always, in this journey |
 | Performance and demand evidence | How the services performed and where demand lies, for the review of service levels | Service usage & demand reporting (Service demand analyst, `bss:role/service-demand-analyst`; graph contribution) | no | always; Open: whether the capacity planned in stage 3 binds the level (open question 5) |
 | The service agreement in force | What has been agreed for the service between the Business Support Team and the Management Team | Shared services management (Management Team), context-map row "Service catalog & service levels \| service agreements \| Two-way" | no | always; Open: a service with no agreement in force (open question 2) |
 | The Service catalog owner's judgement | That the Service catalog owner has set the service level | Service catalog owner (`bss:role/service-catalog-owner`) | no | before a level is published |

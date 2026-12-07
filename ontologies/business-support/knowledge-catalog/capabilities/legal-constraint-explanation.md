@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/legal-constraint-explanation]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)"]
 ---
 
 # Legal constraint explanation
@@ -30,7 +30,9 @@ Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Sayi
 
 A team asks which legal constraints apply to something it wants to do (`bss:journey/compliant-path-design`: "A team asks whether a plan (a feature, campaign, market, deal or practice) is legally possible").
 
-In `bss:journey/framework-or-law-change-realignment`, stage 2: a change has been received (a changed employment obligation reported by Compliance, or a change to hiring procedures or role and pay frameworks) and the materials and screening steps it affects are being assessed. How the change reaches Business Support is a recorded gap (stage 1: "No agreed message tells People Enablement when a framework or obligation changes").
+In `bss:journey/framework-or-law-change-realignment`, stage 2: a change has been received (a changed employment obligation reported by Compliance, or a change to hiring procedures or role and pay frameworks) and the materials and screening steps it affects are being assessed. People-practice training & materials reads Compliance's published obligations register directly and asks here only when it needs an explanation; its revision does not wait for one (decided 7 December 2026, People Enablement 3).
+
+Also on request: the screening role in Candidate screening support checks screening criteria against the published hiring practices and US federal equal-employment rules itself and asks here only when unsure (Team Management 2); and a method steward asks for confirmation of the advertising and consent constraints built into a new or changed marketing or analytics method, template or data-use guidance (Marketing & Analytics Enablement 2).
 
 ## Ends when
 
@@ -44,6 +46,8 @@ Settled by a recorded source:
 - **A jurisdiction that is not known is left open, not chosen.** The US states where Durion's people and customers are located are not listed, so an explanation that depends on the state names that as an open point (gap in `bss:journey/compliant-path-design`, stage 2; repository jurisdiction convention in `CLAUDE.md`).
 - **This capability changes nothing but the team's knowledge.** Training, materials and screening guides are changed in People-practice training & materials and Candidate screening support (journey stage 3), contracts in Contract support, privacy requirements in Privacy & data protection.
 - **Disputes and litigation** are owned by the Management Team's Disputes & claims; Legal advises and supports the case (domain map, Decisions from review).
+- **On request only; nothing waits for it** (People Enablement 3; Team Management 2). A revision of the people-practice materials does not wait for an explanation, and screening does not wait unless the screening role is unsure.
+- **Confirming a method's constraints is not approving the method** (Marketing & Analytics Enablement 2). Regulatory & compliance advisory confirms new or changed advertising and consent constraints; Privacy & data protection confirms privacy constraints; the method steward approves; reused confirmed constraints need no second confirmation.
 
 Not settled; each is an open question:
 
@@ -94,7 +98,7 @@ The Business Support RAG holds one research note on selection and applicant reco
 
 1. Is the third-party expert service the "External law firms" party of the context map, and is it put in place by Outside counsel engagement (`bss:capability/outside-counsel-engagement`, in-house) or by something else? `bss:journey/compliant-path-design` lists "Specialist advice from outside counsel where needed" as a separate stage after the explanation, which reads as if the explanation itself came from somewhere else.
 2. The explanation crosses from Legal to People Enablement in this journey, and no context-map row carries it (the only link from Regulatory & compliance advisory to a team reads "compliant-path design", to Product Teams). Between domains only agreed messages cross.
-3. How a changed obligation reaches Regulatory & compliance advisory: the context maps carry "obligations" two-way with the Management Team's Compliance, with no contract yet; the journey records the gap at stage 1.
+3. *Partly closed by People Enablement 3:* People-practice training & materials reads Compliance's register itself and names the changed obligation when it asks. The context maps still carry "obligations" two-way with the Management Team's Compliance with no contract.
 4. What happens when the outside service cannot deliver, and whether a time limit applies to an explanation, is not recorded.
 5. What the Regulatory advisor's approval covers (that the explanation answers the question asked and is in Durion's terms, or also its legal correctness) is not recorded. The decision says only "approves or works with the result".
 6. Which US states (and whether Canada) an explanation must cover is open, because the states where people and customers are located are not listed.

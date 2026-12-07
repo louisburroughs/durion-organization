@@ -172,7 +172,7 @@ Teams are Management unless another team is named.
 | HR 10 | `pt-management`, `bss-team-management`, `tech-team-management`, `mgmt-team-management` | Member transfer, exchange and rebuild capabilities | Every agreed move is reported to Advancement outcome intake, with the member's agreement and any withdrawal |
 | HR 13 | `pt-finance`, `bss-team-management`, `tech-team-management`, `mgmt-team-management` | Profit-share allocation capabilities | One route to Bonus payout, with a recorded decision; nothing while consensus fails |
 | HR 16 | `pt-management` | knowledge-catalog/contracts/long-absence-cover.md | The team is told the fact only, at start and at return. A non-return is recorded in Employment & separation (`mgmt.undecided.no-return-from-long-absence` no longer used on the Management side) |
-| HR 12 | `bss-people-enablement` | Cross-domain contract `talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks` (Management catalog, owned by the Management side) | Its Exposed table should add the role competencies |
+| HR 12 | `bss-people-enablement` | Cross-domain contract `talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks` (Management catalog, owned by the Management side) | Its Exposed table should add the role competencies (not applied: the file is in the Management catalog and owned by the Management side (Talent acquisition), not a People Enablement file; for `mgmt-human-resources`) |
 | HR 17 | `bss-coaching-advice` | Coaching pattern outputs | Patterns reach Organizational well-being only after a privacy check |
 
 ## Open points

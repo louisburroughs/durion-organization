@@ -11,7 +11,12 @@
 #          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature,
 #          stage 8), ontologies/management/domain-models/journey-map.md (Contracting a vendor every product
 #          depends on, stage 5),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5, 6 and 8)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5, 6 and 8),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4;
+#          Coaching & Advice 19),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7;
+#          Architecture & Standards 15),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Not covered, because undecided: what makes a vendor one every product depends on; which register holds the
 # signed copy when Corporate records keeping is also named; who signs and whether delegated limits apply; what
@@ -71,3 +76,23 @@ Feature: Shared vendor contract ownership
     When the signed contract is put to Procurement to hold
     Then it is not held in Procurement
     And the Product Team manages its own vendor
+
+  Scenario: An AI model provider is held under one shared contract with an account per team
+    Given the Technical Team has selected an AI model provider that more than one team uses
+    When the provider is contracted
+    Then Procurement holds one shared contract with the provider
+    And each team that uses it, the Technical Team included, has its own account under that contract
+    And which products depend on which model is recorded in the Technical Team's recommendation and adoption register
+
+  Scenario: A product's end leaves a shared vendor's contract untouched
+    Given a product that uses a shared vendor ends
+    When the product's vendors are wound down
+    Then the shared vendor's contract stays held in Procurement
+
+  Scenario: The old contract ends only when every product has switched
+    Given a shared vendor is being replaced
+    And the new contract has been signed
+    And a product has neither switched to the new vendor nor an agreed fallback
+    When the old contract is to end
+    Then the old contract stays held
+    And it ends only when every product has switched or has an agreed fallback

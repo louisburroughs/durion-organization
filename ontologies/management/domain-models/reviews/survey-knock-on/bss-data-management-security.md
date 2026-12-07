@@ -206,7 +206,7 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 | DMS 8 | `bss-team-management` | Business Support catalog, `member-departure-handover` and membership entries | Handover precedes revocation; the team keeps responsibilities and membership |
 | DMS 12 | `bss-procurement-advisory` | Business Support catalog, `vendor-security-requirements-guidance` and vendor selection entries | Checks before the choice; classification sets the requirements |
 | DMS 12 | `bss-legal` | Business Support catalog, `contract-drafting` | Receives recommended security and privacy terms the team adopts |
-| DMS 12 | `bss-people-enablement` | Business Support catalog, recruiting partner entries | Vendor checks for recruiting partners come before the choice |
+| DMS 12 | `bss-people-enablement` | Business Support catalog, recruiting partner entries | Vendor checks for recruiting partners come before the choice (applied) |
 | DMS 13 | `bss-legal` | Business Support catalog, `legal-hold-requests` | Only its own holds may be lifted at its request; urgent hold without the outside view, confirmed after; `bss.undecided.lifting-hold-placed-by-another-requester` is settled |
 | DMS 13 | `mgmt-risk-compliance` | Management catalog, Disputes & claims and Compliance hold capabilities | Lift only their own holds; through their own capabilities |
 | DMS 14 | `pt-product-development` | Product Team catalog | Name the capability that disposes of product records |

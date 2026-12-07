@@ -60,10 +60,11 @@ operations:
     purpose: "Offer a prepared improvement of the Management Team to the kaizen and gemba walk organized in Business Support's Team & individual coaching."
     kind: command
     when_to_use: >-
-      Use it when a walk is organized, the team has decided by consensus to show the prepared improvement, and it is
-      to be shown to the other teams there.
+      Use it when the team has decided by consensus to show the prepared improvement to the other teams. The offer
+      states that the improvement is in use, and it starts a walk if none is organized (steward survey decisions,
+      Coaching & Advice 9 and 10).
     when_not_to_use: >-
-      Do not use it when no walk is organized or the team has not decided to show the improvement.
+      Do not use it when the team has not decided to show the improvement, or has declined the walk.
       Never hand over personnel, investor, legal or deal content.
       What is handed over binds no other team and is not a standard; never use it to ask a team to adopt something.
     inputs:
@@ -80,17 +81,16 @@ operations:
       - fact: "That a kaizen and gemba walk is organized, and when"
         from: "bss:subdomain/team-individual-coaching"
         personal_data: false
-        required: always
-        note: "Over the context-map row 'Kaizen and gemba walks for sharing process improvements between teams'; no cross-domain contract yet (contract open question 6)."
+        required: conditional
+        note: "When a walk is already organized; otherwise the offer starts one (steward survey decision, Coaching & Advice 9). Over the context-map row 'Kaizen and gemba walks for sharing process improvements between teams'; no cross-domain contract yet (contract open question 6)."
     outputs:
-      - fact: "The Management Team's agreed improvement, prepared to be shown at the walk"
+      - fact: "The Management Team's agreed improvement, prepared to be shown at a walk, with the team's statement that it is in use"
         to: "bss:subdomain/team-individual-coaching"
         personal_data: false
-    preconditions: [1, 2, 4]
-    guarantees: [1, 3, 4, 6, 7]
+    preconditions: [1, 4]
+    guarantees: [1, 3, 4, 6, 7, 8, 9]
     errors:
       - "mgmt.not-ready.improvement-to-show-not-in-use"
-      - "mgmt.not-ready.no-kaizen-gemba-walk-organized"
       - "mgmt.declined.shared-improvement-binds-no-other-team"
       - "mgmt.declined.consensus-not-reached"
     permission: "mgmt:permission/cross-team-improvement-sharing/hand-over-improvement-to-walk"

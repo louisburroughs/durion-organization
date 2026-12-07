@@ -12,6 +12,10 @@ sources:
   - mgmt:catalog/capability/capital-allocation
   - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
   - mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
 ---
 
 # Board reporting
@@ -59,7 +63,8 @@ Settled by a recorded decision or a map (each is a matter the board decides or a
 - The corporation's own capital spending: routine spending is decided inside the Management Team; larger items go to the board (domain map, Decisions from review, "Where does approval of the corporation's own capital spending sit?").
 - The C-level roles are set by the board (Decisions from review, "Who sets the C-level roles?").
 - A complaint about a C-level executive goes to the board, which manages an external investigator and decides the outcome (Decisions from review). Such a complaint is personal data.
-- The outside auditor reports to the board (Decisions from review, "Is there an independent audit of Durion's books and controls?").
+- The outside auditor reports to the board (Decisions from review, "Is there an independent audit of Durion's books and controls?"); the board appoints the auditor (steward survey decisions, Strategy & Governance 1 and 8).
+- The board's reserved set (Strategy & Governance 1; Finance & Investor Relations 2): only these matters are put to the board for approval, each after the Management Team's consensus; see open question 2. A recorded decision on a larger capital item reaches Procurement before Corporate purchasing buys (Shared Operations 9).
 
 Settled by the capability's candidate mode:
 
@@ -67,7 +72,6 @@ Settled by the capability's candidate mode:
 
 Not settled; each is an open question:
 
-- Whether the capital allocation is approved by the board, by the Management Team's consensus or by the CEO.
 - The board does not approve a matter put to it, or does not decide.
 - A matter needs the board between meetings.
 - Reporting or findings for a cycle are missing when the pack is due.
@@ -106,8 +110,8 @@ No outside evidence is in the RAG for this capability, and the corporate documen
 
 ## Open questions
 
-1. **Whether the capital allocation goes to the board.** The domain map does not say whether the allocation is a Management Team consensus decision, a CEO decision or a board decision (gap in `mgmt:journey/portfolio-capital-allocation`, stage 5; capital allocation entry, open question 1). For the steward: it decides whether board reporting is in stage 5 at all, and the outcome of the allocation's specification.
-2. **Which matters need the board's approval.** Only partly decided (larger items of the corporation's own capital spending, the Management Team's profit rules and its profit share, the C-level roles, the outcome of a complaint about a C-level executive); there is no consolidated list (gap in `mgmt:journey/board-reporting-cycle`, stage 2). Other journeys record their own gap for strategy, a business-model change, company-level transactions, a product sale, the financial statements, a capital raise and borrowing.
+1. *Settled* (Finance & Investor Relations 2): capital allocation, borrowing and capital-raise terms are agreed by the Management Team's consensus and then approved by the board through Board reporting.
+2. *Settled* (Strategy & Governance 1): the board approves a reserved set: signatories and the bank mandate, company-level transactions, a product sale or spin-off, appointing the outside auditor, rules defining reserved authority, the risk appetite, the profit rules the Management Team is paid under, larger capital spending, the C-level roles and changes to its own membership, with capital allocation, borrowing and capital-raise terms added by Finance & Investor Relations 2. The set holds the board approvals recorded so far and any a later recorded decision adds. Everything else (strategy, the business model, measures, partnerships) is decided by the Management Team's consensus and the board oversees it. Whether the financial statements need the board's approval is not in the set and stays with its own journey.
 3. **How a matter reaches the board.** The context map connects the board to Governance and, separately, straight to Team budget & profit-share allocation ("Larger items of the corporation's own capital spending, for approval"). Whether every matter passes through board reporting in Governance, or some go to the board directly, is not recorded. No context-map row carries a matter for approval from any subdomain to Governance, or the board's decision back.
 4. What follows when the board does not approve a matter, or does not decide it: what the subdomain whose matter it is may then do is not recorded.
 5. How a matter is put to the board between meetings.

@@ -15,11 +15,12 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
 ---
 
 # Payment run planning: capability contract
 
-Promises Payables, and the rest of Finance & Investor Relations, that a payment run to execute is one that fits within the cash plan and that a role holder has approved. It covers scheduling a run and its approval; it executes no payment, moves no cash and releases no run. All payments due, tax included, come to it through Payables, and the release under the bank mandate sits in Treasury controls administration, with a role separate from scheduling and paying (Finance & Investor Relations 4). What it promises a payroll is open, because no context-map row links Capital planning and Payroll & benefits.
+Promises Payables, and the rest of Finance & Investor Relations, that a payment run to execute is one that fits within the cash plan and that a role holder has approved. It covers scheduling a run and its approval; it executes no payment, moves no cash and releases no run. All payments due, tax included, come to it through Payables, and the release under the bank mandate sits in Treasury controls administration, with a role separate from scheduling and paying (Finance & Investor Relations 4). For a payroll, Capital planning approves the funding here, Treasury controls administration releases it under the bank mandate, Payroll & benefits runs the payroll and Payables pays (Human Resources 14); no context-map row yet links Capital planning and Payroll & benefits.
 
 ## Inputs
 

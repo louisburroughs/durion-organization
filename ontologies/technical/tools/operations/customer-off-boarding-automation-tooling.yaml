@@ -74,11 +74,11 @@ operations:
         to: "tech:role/off-boarding-automation-engineer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 5, 6, 7]
+    guarantees: [1, 2, 5, 6, 7, 10]
     errors:
       - "tech.not-ready.off-boarding-process-not-supplied"
       - "tech.undecided.off-boarding-steps-to-automate"
-      - "tech.undecided.off-boarding-data-rules-to-tooling"
+      - "tech.not-ready.off-boarding-data-rules-not-approved"
       - "tech.undecided.sandbox-data-rules-not-stated"
       - "tech.not-ready.retest-after-sandbox-breach"
       - "tech.declined.outside-off-boarding-tooling"
@@ -95,7 +95,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built tools, before any Product Team can obtain or run them."
     open: true
-    open_note: "Contract open questions 2, 3, 4 and 6: the steps to automate, the data rules and privacy requirements, test data, and how a change or fault arrives."
+    open_note: "Contract open questions 2, 4 and 6: the steps to automate, test data, and how a change or fault arrives. Settled: the data rules and privacy check arrive inside Contract support's process (Data Management & Security 15)."
 
   - id: "tech:operation/customer-off-boarding-automation-tooling/approve-off-boarding-tools"
     purpose: "Approve built off-boarding tools, so that they are available to the Product Teams to run on their own products."
@@ -273,7 +273,7 @@ events:
 
 open_questions:
   - "bss:journey/subscription-end-data-disposition, stage 3 (return of data to the customer): no operation here returns data; the Product Team runs the approved tools on its own product (contract open question 1)."
-  - "No operation takes in the data rules or a privacy check: no context-map row brings them to Automation & agent tooling (contract open question 3)."
+  - "No operation of its own takes in the data rules or a privacy check: they arrive inside the process Contract support supplies and are inputs of the propose operation (Data Management & Security 15)."
   - "No operation releases or documents the tools through Reusable frameworks & components or Packaging & dissemination, and none takes a fault report from a Product Team: no context-map row (contract open questions 5 and 6)."
   - "A failed validation or packaging withdraws the approval (AI & Agent Engineering 8); what happens to tools already in use when the process changes is not recorded."
   - "The process arrives as an input fact; the cross-domain contract for the row 'The customer off-boarding process the tools automate' would be owned in Contract support and is not written."

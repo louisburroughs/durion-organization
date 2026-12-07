@@ -18,6 +18,7 @@ sources:
   - pt:catalog/contract/team-vendor-exit-planning
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
 ---
 
 # Vendor dependency advice

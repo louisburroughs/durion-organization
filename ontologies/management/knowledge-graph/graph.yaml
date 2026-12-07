@@ -2804,8 +2804,7 @@ nodes:
         - name: "Drafting of the capital allocation and envelopes"
           roles: ["mgmt:role/treasurer", "mgmt:role/portfolio-steward"]
         - name: "Approval of the allocation"
-          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/corporate-secretary"]
-          gap: "The domain map does not say whether the allocation is a Management Team consensus decision, a CEO decision or a board decision."
+          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/corporate-secretary", "mgmt:role/board-member"]
         - name: "Recording of envelopes in the books and notice to teams"
           roles: ["mgmt:role/financial-controller", "mgmt:role/treasurer"]
   - id: mgmt:journey/capital-raise
@@ -3274,8 +3273,7 @@ nodes:
         - name: "Identification of the borrowing need"
           roles: ["mgmt:role/treasurer"]
         - name: "Approval to borrow"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
-          gap: "Who may approve borrowing is not recorded."
+          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/corporate-secretary", "mgmt:role/board-member"]
         - name: "Arrangement with the lender"
           roles: ["mgmt:role/treasurer", "bss:role/contract-counsel"]
         - name: "Covenant reporting"
@@ -31177,18 +31175,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (portfolio-capital-allocation, stage 6)"
       note: "Both are used in stage 6; whether recording an envelope always needs a configuration change first is open, so no requires is claimed."
-  - from: mgmt:capability/capital-allocation
-    to: mgmt:capability/finance-system-configuration
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (portfolio-capital-allocation, stages 4 and 6)"
-      note: "Order only: stage 4 comes before stage 6; configuration takes no envelope and sets none."
-  - from: mgmt:capability/capital-allocation
-    to: mgmt:capability/board-reporting
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/portfolio-capital-allocation, stages 4 and 5)"
-      note: "Order only: the allocation and envelopes are drafted at stage 4 and their approval is at stage 5. Not requires, because whether the allocation goes to the board is not decided."
   - from: mgmt:capability/board-reporting
     to: mgmt:capability/funding-envelope-accounting
     type: precedes
@@ -36441,3 +36427,44 @@ edges:
     type: uses
     props:
       stage: 6
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1, 2)"
+      note: "The capital allocation is agreed by the Management Team's consensus."
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)"
+      note: "After consensus, the board approves the allocation through Board reporting."
+  - from: mgmt:capability/credit-facility-management
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)"
+      note: "Borrowing is agreed by the Management Team's consensus."
+  - from: mgmt:capability/credit-facility-management
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)"
+      note: "After consensus, the board approves the borrowing through Board reporting."
+  - from: mgmt:capability/term-sheet-negotiation
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)"
+      note: "Capital-raise terms are agreed by consensus and then approved by the board through Board reporting."
+  - from: mgmt:capability/term-sheet-negotiation
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)"
+      note: "Every outward raise document passes the compliance gate."
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/finance-system-configuration
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)"

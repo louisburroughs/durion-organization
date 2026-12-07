@@ -109,8 +109,8 @@ Decisions: the Team Management rows of `ontologies/business-support/domain-model
 
 | Decision | Agent | File | What it needs |
 | --- | --- | --- | --- |
-| TM1 | `bss-people-enablement` | ontologies/business-support/knowledge-catalog/*/application-intake.*, preliminary-candidate-screening.* | Intake and applicant record from the first application for every open role of the Business Support Team; screening only on request. |
-| TM2 | `bss-people-enablement` | ontologies/business-support/knowledge-catalog/*/screening-criteria-definition.*, preliminary-candidate-screening.* | Criteria checked against published hiring practices and US federal equal-employment rules before screening, by the screening role. |
+| TM1 | `bss-people-enablement` | ontologies/business-support/knowledge-catalog/*/application-intake.*, preliminary-candidate-screening.* | Intake and applicant record from the first application for every open role of the Business Support Team; screening only on request. (applied) |
+| TM2 | `bss-people-enablement` | ontologies/business-support/knowledge-catalog/*/screening-criteria-definition.*, preliminary-candidate-screening.* | Criteria checked against published hiring practices and US federal equal-employment rules before screening, by the screening role. (applied) |
 | TM2 | `bss-legal` | Regulatory & compliance advisory files | Asked only when the screening role is unsure. |
 | TM3 | `mgmt-human-resources` | ontologies/management/knowledge-catalog/*/talent-acquisition files | Receives a Business Support hire only from the team. |
 | TM6 | `bss-coaching-advice` | Consensus facilitation & escalation support files | Mediation of a first TMLU not agreed, by a member outside the debate. |

@@ -40,6 +40,11 @@ operations:
         personal_data: false
         required: always
         note: "A stated need may come from Customer feedback & discovery over the row 'feedback & needs'; whether it can identify a customer or a person is not recorded (contract open question 6)."
+      - fact: "A rule needing remodeling, taken in as a scope change"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: conditional
+        note: "Sent by Catalog error correction or Rule correctness review (Product Ontology 13); the context-map row is still to be added."
       - fact: "The domain model"
         from: "pt:subdomain/domain-modeling-context-mapping"
         personal_data: false
@@ -55,7 +60,7 @@ operations:
         to: "pt:role/roadmap-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 8]
     errors:
       - "pt.not-found.domain-model-not-found"
       - "pt.undecided.new-product-scope-boundary"

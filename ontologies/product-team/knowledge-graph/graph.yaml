@@ -651,14 +651,14 @@ nodes:
   - id: pt:capability/customer-screening-referral
     type: Capability
     label: "Customer screening referral"
-    description: "Passes a prospective customer's details to Compliance for trade screening before terms are agreed, and acts on the result."
+    description: "Passes a prospective customer's details to Compliance for trade screening before the contract is signed or the subscription activated, and acts on the result."
     props:
       status: candidate
       basis: proposal
       mode: deterministic
       mode_secondary: [ai-assisted]
       provider: in-house
-      mode_reason: "Sending prospect details to Compliance and blocking terms until cleared is rule-driven; acting on an adverse result needs a person."
+      mode_reason: "Sending prospect details to Compliance and blocking signature and activation until cleared is rule-driven; acting on an adverse result needs a person."
     sources: ["pt:catalog/capability/customer-screening-referral", "pt:catalog/contract/customer-screening-referral"]
   - id: pt:capability/customer-dispute-referral
     type: Capability
@@ -698,7 +698,7 @@ nodes:
   - id: pt:capability/billing-service-configuration
     type: Capability
     label: "Billing service configuration"
-    description: "Keeps plans and prices correctly set up in the standard billing service embedded in the product."
+    description: "Hands over the team's agreed and published prices and plans to Revenue collection & billing operations, which configures them in the billing service without re-checking the price."
     props:
       status: candidate
       basis: proposal
@@ -752,7 +752,7 @@ nodes:
       basis: map
       mode: ai-autonomous
       provider: in-house
-      mode_reason: "AI can analyse usage data continuously and report insights; the team judges them when it uses them for the roadmap."
+      mode_reason: "AI can analyse usage data continuously and report insights; routine usage insights are reviewed afterwards, and insights that inform a decision are approved by the Business analyst before use."
     sources: ["pt:catalog/capability/usage-analysis", "pt:catalog/contract/usage-analysis"]
   - id: pt:capability/customer-analysis
     type: Capability
@@ -797,7 +797,7 @@ nodes:
       basis: proposal
       mode: ai-autonomous
       provider: in-house
-      mode_reason: "Channel measurement against agreed measures is recurring analysis; the team reviews the findings when it receives them."
+      mode_reason: "Channel measurement against baselines recorded as starting values is recurring analysis; the team reviews the findings when it receives them."
     sources: ["pt:catalog/capability/channel-performance-analysis", "pt:catalog/contract/channel-performance-analysis"]
   - id: pt:capability/analytics-data-preparation
     type: Capability
@@ -3176,7 +3176,6 @@ nodes:
       stages:
         - name: "Commitment of the marketing fund"
           roles: ["pt:role/profit-participation-steward", "pt:role/product-marketer"]
-          gap: "How a campaign is funded when there is no profit share yet (the operating budget) is not set out; profit definitions and funding for products not yet profitable are an open question in the domain map."
         - name: "Campaign planning"
           roles: ["pt:role/product-marketer", "pt:role/business-analyst", "bss:role/marketing-methods-steward"]
         - name: "Production of materials"
@@ -3304,15 +3303,14 @@ nodes:
           roles: ["pt:role/pricing-steward", "bss:role/pricing-and-budget-advisor"]
         - name: "Check against the team pricing limit"
           roles: ["pt:role/pricing-steward", "bss:role/service-catalog-owner"]
-          gap: "The pricing limit's value and what happens when a proposed price falls outside it (a request route to Governance) are not defined."
+          gap: "The pricing limit's value is not defined."
         - name: "Team agreement of prices and plans"
           roles: ["pt:role/consensus-facilitator", "pt:role/pricing-steward"]
         - name: "Configuration in the billing service"
           roles: ["pt:role/pricing-steward", "pt:role/delivery-engineer", "mgmt:role/billing-operations-specialist"]
-          gap: "The split between the team's plan setup and the Management Team's configuration of the billing service is not drawn in either domain map."
         - name: "Notice and migration of existing subscribers"
           roles: ["pt:role/pricing-steward", "pt:role/customer-success-partner", "bss:role/contract-counsel"]
-          gap: "No capability covers telling existing customers about a price change and moving them between plans; notice obligations depend on each contract and on the customer's state or province (open)."
+          gap: "Notice obligations depend on each contract and on the customer's state or province (open)."
         - name: "Update of revenue expectations"
           roles: ["pt:role/pricing-steward", "pt:role/team-finance-steward"]
   - id: pt:journey/pricing-limit-change
@@ -26328,12 +26326,6 @@ edges:
       basis: "pt:catalog/contract/price-setting precondition 1"
       note: "Prices are proposed for defined plans."
   - from: pt:capability/price-setting
-    to: bss:capability/delegated-limits-publication
-    type: requires
-    props:
-      basis: "pt:catalog/contract/price-setting precondition 2; pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit"
-      note: "A price can be found within the limit only when the limit is published."
-  - from: pt:capability/price-setting
     to: bss:capability/pricing-advice
     type: parallel_with
     props:
@@ -26375,23 +26367,11 @@ edges:
     props:
       basis: "pt:catalog/contract/billing-service-configuration precondition 1"
       note: "Only plans and prices the team has agreed are set up."
-  - from: pt:capability/billing-service-configuration
-    to: pt:capability/billing-integration-operation
-    type: requires
-    props:
-      basis: "graph edge to pt:subdomain/devops; contract precondition 2"
-      note: "The setup is made through the embedded billing integration."
-  - from: pt:capability/billing-service-configuration
-    to: mgmt:capability/billing-service-configuration
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (stage 6 gap)"
-      note: "Both are stage 6 and the split between them is not drawn."
   - from: pt:capability/subscription-order-handling
-    to: pt:capability/billing-service-configuration
+    to: mgmt:capability/billing-service-configuration
     type: requires
     props:
-      basis: "pt:catalog/contract/subscription-order-handling precondition 2"
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5); pt:catalog/contract/subscription-order-handling precondition 2"
       note: "An order is activated only on a plan and price set up in the billing service."
   - from: pt:capability/billing-service-configuration
     to: pt:capability/revenue-expectation-forecasting
@@ -26543,12 +26523,12 @@ edges:
     props:
       basis: "graph edge to pt:subdomain/devops; contract precondition 3"
       note: "The terms are a setting in the billing service, reached through the embedded integration."
-  - from: pt:capability/customer-contract-register
-    to: pt:capability/subscription-order-handling
-    type: precedes
+  - from: pt:capability/subscription-order-handling
+    to: pt:capability/customer-contract-register
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (Winning a customer)"
-      note: "Stage 6 before stage 7; no rule makes a register entry a condition of activation."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)"
+      note: "An order is taken on a signed contract in the register."
   - from: pt:capability/subscription-order-handling
     to: pt:capability/billing-integration-operation
     type: requires
@@ -28825,10 +28805,10 @@ edges:
       note: "Precondition 2: the product brand stands only on the team's consensus."
   - from: pt:capability/product-brand-management
     to: pt:capability/team-decision-record
-    type: precedes
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 4 before stage 5, where the team's agreement is recorded."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)"
+      note: "A product brand stands as the team's once its consensus is recorded in the Team decision record."
   - from: pt:capability/research-privacy-safeguards
     to: bss:capability/privacy-requirements-publication
     type: requires
@@ -30353,3 +30333,37 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)"
       note: "A provider becomes a team vendor in Purchasing & outside services only once the contract is signed."
+  - from: pt:capability/contract-signature-routing
+    to: pt:capability/customer-screening-referral
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)"
+      note: "A trade-screening result is a condition of signing and of activation; negotiation may continue while a match is pending."
+  - from: pt:capability/subscription-order-handling
+    to: pt:capability/customer-screening-referral
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)"
+      note: "A trade-screening result is a condition of signing and of activation; negotiation may continue while a match is pending."
+  - from: pt:journey/price-and-plan-change
+    to: pt:capability/price-setting
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/product-launch
+    to: pt:capability/product-launch-coordination
+    type: uses
+    props:
+      stage: 6
+  - from: pt:capability/product-launch-coordination
+    to: pt:capability/team-decision-record
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)"
+      note: "The team decides go or no-go on a launch by consensus."
+  - from: pt:capability/opportunity-management
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)"
+      note: "Only for an account expansion that commits capacity: pursuing it needs the team's consensus."

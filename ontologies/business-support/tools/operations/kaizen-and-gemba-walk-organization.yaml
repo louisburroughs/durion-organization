@@ -85,7 +85,7 @@ operations:
         to: "bss:role/improvement-walk-host"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [3, 5, 7]
+    guarantees: [3, 5, 7, 8]
     errors:
       - "bss.not-ready.no-walk-due-or-improvement-offered"
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"

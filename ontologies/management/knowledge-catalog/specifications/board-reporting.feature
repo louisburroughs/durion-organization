@@ -5,12 +5,12 @@
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Team budget & profit-share allocation;
 #          Decisions from review on the board and the outside auditor),
 #          ontologies/management/domain-models/context-map.md (Enterprise risk to Governance; External parties),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate capability and mode)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate capability and mode),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1;
+#          Finance & Investor Relations 2)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
-# Not covered, because undecided: whether the capital allocation is approved by the board, by the
-# Management Team's consensus or by the CEO (gap in mgmt:journey/portfolio-capital-allocation, stage 5);
-# the full list of matters that need the board's approval; what follows when the board does not
-# approve; a matter between meetings; whether the board pack passes the disclosure gate.
+# Not covered, because undecided: what follows when the board does not approve; a matter between
+# meetings; whether the board pack passes the disclosure gate.
 # See Open questions in capabilities/board-reporting.md.
 Feature: Board reporting
 
@@ -45,3 +45,16 @@ Feature: Board reporting
     Given the outside auditor has reported findings from the audit of Durion's books and controls
     When the board's reporting is prepared
     Then the board receives the outside auditor's findings
+
+  Scenario: The capital allocation is approved by the board after the Management Team's consensus
+    Given the Management Team has agreed the capital allocation for the portfolio by consensus
+    When the allocation is put to the board through the board pack
+    And the board approves it
+    Then the board's approval is brought back to Capital planning as the board gave it
+
+  Scenario: A matter outside the reserved set is reported for oversight, not put for approval
+    Given the Management Team has agreed a change to Durion's strategic themes by consensus
+    And strategic themes are not in the board's reserved set
+    When the matter is put to the board for approval
+    Then it is not put for approval
+    And the board may see it in its reporting for oversight

@@ -51,7 +51,7 @@ operations:
         to: "mgmt:role/corporate-buyer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 5, 7]
+    guarantees: [1, 2, 3, 5, 7, 9, 10]
     errors:
       - "mgmt.not-ready.shared-vendor-not-selected"
       - "mgmt.not-ready.shared-vendor-contract-not-signed"
@@ -87,8 +87,12 @@ operations:
       - fact: "The contract with a vendor every product depends on"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
+      - fact: "The list of shared vendors"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        note: "Finance 13 (Product Team): teams consider shared vendors first but are not bound; where it is published is open (contract open question 7)."
     preconditions: [1, 2]
-    guarantees: [2, 6]
+    guarantees: [2, 6, 11]
     errors:
       - "mgmt.not-found.shared-vendor-contract-not-held"
       - "mgmt.undecided.shared-vendor-contract-content-for-teams"
@@ -121,7 +125,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 4, 8]
+    guarantees: [1, 4, 8, 11, 12]
     errors:
       - "mgmt.not-found.shared-vendor-contract-not-held"
       - "mgmt.undecided.shared-vendor-not-defined"
@@ -153,6 +157,7 @@ events:
 
 open_questions:
   - "The signed contract is an input fact, not a command from another team: no context-map row carries it from signature to Procurement, so no event is defined for it."
-  - "No operation hands contract facts to Disputes & claims, escalates with the vendor or ends the contract: no context-map row and no rule exists to write them from (contract open questions 2 and 6)."
+  - "No operation hands contract facts to Disputes & claims, escalates with the vendor or ends the contract: no context-map row exists to write them from (contract open questions 2 and 6). For a replacement, the old contract ends only when every product has switched or has an agreed fallback (Architecture & Standards 15, guarantee 12); an end-contract operation and its error code are still to be written."
+  - "Accounts per team under a shared AI model provider contract (AI & Agent Engineering 7, guarantee 10) have no operation: no context-map row carries them."
   - "The draft comes from Business Support on bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors; it is consumed as an input fact upstream of this capability and is not an operation here."
   - "Whether the signed contract carries personal data (a named signatory) is open; the record operation is flagged as touching personal data until it is settled."

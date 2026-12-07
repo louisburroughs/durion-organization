@@ -5,7 +5,9 @@
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for bss:journey/team-process-improvement, stage 4. How a walk starts, whether a team
 # must take part and AI's part follow the steward survey, Coaching & Advice 9; which changes
-# reach a walk, Coaching & Advice 10; what may be shown, Coaching & Advice 11. No scenario covers
+# reach a walk, Coaching & Advice 10; what may be shown, Coaching & Advice 11 and Team
+# Management 14; the team's side declining coaching content, the Product Team's Management 13.
+# No scenario covers
 # the form of a walk for a remote workforce or what is kept of who took part: both are open
 # questions in the capability entry.
 Feature: Kaizen and gemba walk organization
@@ -67,3 +69,15 @@ Feature: Kaizen and gemba walk organization
     When something said in that coaching is proposed for showing at a kaizen and gemba walk
     Then it is not shown
     And only what the team itself chooses to show of its process improvements is shown
+
+  Scenario: A walk shows only the process and identifies no member without that member's agreement
+    Given a team has offered a process improvement to show at a walk
+    When the improvement would show one member's work or identify a member
+    Then it is shown only if that member agrees
+    And otherwise only the process is shown
+
+  Scenario: A team declines coaching content offered for a walk
+    Given a team is preparing what it offers through its own cross-team improvement sharing
+    When coaching content is put forward for the walk
+    Then the team's side declines it
+    And it does not reach the walk

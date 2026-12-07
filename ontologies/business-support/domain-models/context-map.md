@@ -160,7 +160,7 @@ Click the diagram to open it full size.
 
 ## 4. Other Durion teams
 
-<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Business Support interfaces with the Product Teams, the Technical Team and the Management Team" width="100%"></a>
+<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Business Support interfaces with other Durion teams: 48 with the Product Teams, 21 with the Technical Team and 64 with the Management Team" width="100%"></a>
 
 Click the diagram to open it full size.
 

@@ -9,7 +9,8 @@
 #          ontologies/technical/domain-models/journey-map.md (Advisory for a faulty shared component,
 #          stage 2),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9 and 10)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9 and 10;
+#          Knowledge Engineering 4)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/one-standard-billing-service-for-every-product,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
@@ -67,3 +68,10 @@ Feature: Recommendation and adoption register
     Given a legal hold covers entries of the register
     When disposal of one of those entries falls due
     Then the entry is kept
+
+  Scenario: Ontology quality tooling is entered as a component
+    Given Knowledge Engineering releases ontology quality tooling
+    When the release is recorded
+    Then the register shows the tooling as a component
+    And a team's adoption of it is recorded from the team's own dependency record
+    And no team is asked to report the adoption

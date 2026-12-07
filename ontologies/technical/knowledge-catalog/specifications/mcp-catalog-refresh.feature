@@ -8,11 +8,12 @@
 #          in a shared model, generator or validation tool, stages 4 and 5),
 #          tech:catalog/contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
 #          (Permitted interactions), tech:catalog/contract/tool-catalog-refresh-in-pipelines (guarantee 1),
-#          guidelines rule 8 and guide 5 (Established), graph mode and mode reason (candidate)
+#          guidelines rule 8 and guide 5 (Established), graph mode and mode reason (candidate),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8 and 19)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: the line with Tool-catalog refresh in pipelines; what happens to an offered step
-# that runs a faulty or withdrawn generator version; what the step does with missing or stale documentation or
-# permission entries; whether it refreshes against the delivered or the deployed API version.
+# Not covered, because undecided: the line with Tool-catalog refresh in pipelines; what happens to the offer of a
+# step that runs a withdrawn generator version; whether it refreshes against the delivered or the deployed API
+# version.
 # The row used to offer the step to the teams ("pipeline tooling, CI checks") is Proposed.
 # See Open questions in capabilities/mcp-catalog-refresh.md.
 Feature: MCP catalog refresh
@@ -50,3 +51,17 @@ Feature: MCP catalog refresh
     When the request reaches CI/CD practices & pipeline tooling
     Then the request is declined
     And the team runs the step in its own pipeline
+
+  Scenario: An operation with a missing input is left out and named
+    Given a team's pipeline runs a catalog refresh step
+    And an operation has no permissions entry or no maintained documentation standard
+    When the step refreshes the team's MCP tool catalog
+    Then the operation is left out of the catalog and named
+    And the catalog is marked incomplete
+
+  Scenario: Teams that adopted a step running a faulty generator version are advised, not required, to move
+    Given a Product Team runs a catalog refresh step whose generator version has been found faulty
+    When the fault is known
+    Then the team is warned at once with the risk and a workaround
+    And the team is advised, not required, to move to a corrected version
+    And nothing is removed from the team's pipeline

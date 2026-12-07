@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 ---
 
 # Scope change initiation: capability contract
@@ -32,6 +33,7 @@ Promises a Product Team, and Domain modeling & context mapping in particular, th
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The candidate change | A roadmap item, candidate improvement or customer need found to change what the product covers | Product roadmap & improvement (Roadmap steward); or a stated need from Customer feedback & discovery over the row "feedback & needs" | no (*Proposed*: stated by kind). Whether a stated need can identify a customer or a person is not recorded (open question 6) | always |
+| A rule needing remodeling | A business rule that a catalog correction or a rule correctness review found to need remodeling, taken in as a scope change (Product Ontology 13) | Catalog stewardship & change control (`pt:capability/catalog-error-correction`, `pt:capability/rule-correctness-review`). The context-map row is still to be added (open question 3) | no | when one is sent |
 | The domain model | The product's model of its domain, against which the change is compared | Domain modeling & context mapping. Open: no context-map row carries it to Product roadmap & improvement (open question 3) | no | Open (open question 3) |
 | The Domain modeler's input | Modelling input on whether the change alters the product's domain boundaries | Domain modeler (graph, contributing role) | no | Open |
 | The Roadmap steward's confirmation or decline | That the flagged scope change is, or is not, a scope change to start | Roadmap steward | no | always, before anything is handed on |
@@ -46,7 +48,7 @@ Promises a Product Team, and Domain modeling & context mapping in particular, th
 
 ## Preconditions
 
-1. A candidate change has been put forward: a roadmap item, a candidate improvement or a customer need (trigger of `pt:journey/product-scope-change`; entry, Starts when).
+1. A candidate change has been put forward: a roadmap item, a candidate improvement, a customer need, or a rule needing remodeling sent by Catalog stewardship & change control (trigger of `pt:journey/product-scope-change`; entry, Starts when; Product Ontology 13).
 2. A domain model exists to compare the candidate with (graph mode reason; spec scenario "A confirmed scope change starts with the model"). How it reaches this capability is Open (open question 3).
 3. Before a scope change is handed on: the Roadmap steward has confirmed the flag (graph mode reason; scenarios "A confirmed scope change starts with the model" and "A flag alone starts nothing").
 
@@ -61,6 +63,7 @@ The team's consensus is not needed before a scope change starts: the Roadmap ste
 5. Starting a scope change leaves the agreed roadmap unchanged, makes no team decision on the scope change and neither replaces nor changes the product mandate (scenario "Starting a scope change decides nothing"; `pt:catalog/invariant/consensus-not-voting`; `mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team`, point 3).
 6. The Roadmap steward's confirmation is enough to start a scope change; nothing waits for the team's consensus until the scope change is to be agreed (scenario "The Roadmap steward starts a scope change without waiting for consensus"; Product Evolution 1).
 7. A confirmed scope change may be traced for its impact while it is still a proposal, to inform the team's decision; starting it records no version of meaning and puts nothing in force, since the version is recorded at approval and the meaning is in force from release (Product Evolution 16).
+8. A rule that Catalog stewardship & change control finds to need remodeling is taken in here as a scope change and goes the same way as any other: flagged, confirmed by the Roadmap steward and started with the model; it is not remodelled by a catalog correction (scenario "A rule needing remodeling is taken in as a scope change"; Product Ontology 13).
 
 It promises nothing about where the existing scope ends, whether a change amounts to replacing the product mandate (journey stage 3, a recorded gap), what becomes of a declined candidate, or whether a handed-on scope change can be withdrawn (open questions 1, 4 and 5).
 
@@ -93,6 +96,8 @@ Edges within `pt:journey/product-scope-change` only.
 | `pt:capability/scope-change-initiation` | triggers | `pt:capability/scope-change-modeling` | The confirmed scope change handed over the row "scope changes" starts the modelling (context map, "A change of scope starts with the model"; trigger of `pt:journey/scope-change-remodeling`) |
 | `pt:capability/scope-change-initiation` | precedes | `pt:capability/bounded-context-mapping` | Stage 1 before stage 2. Mere order |
 | `pt:capability/scope-change-initiation` | precedes | `pt:capability/change-impact-tracing` | Stage 1 before stage 2. Mere order |
+| `pt:capability/catalog-error-correction` | triggers | `pt:capability/scope-change-initiation` | A rule needing remodeling goes in as a scope change (guarantee 8; Product Ontology 13); to be applied in the graph |
+| `pt:capability/rule-correctness-review` | triggers | `pt:capability/scope-change-initiation` | As above (Product Ontology 13); to be applied in the graph |
 
 Not reported: edges to stages 3 to 6 (not adjacent; no contract shows them using this capability's output directly).
 
