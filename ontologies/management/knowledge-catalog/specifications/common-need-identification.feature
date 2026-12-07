@@ -6,11 +6,12 @@
 #        pt:catalog/invariant/consensus-not-voting. The need is not a consensus decision of its own (decision of 5 December 2026).
 # sources: ontologies/management/domain-models/journey-map.md ("Common journey shapes", stage 1);
 #          bss:catalog/specification/staffing-needs-identification (the only filler with a specification);
-#          ontologies/management/domain-models/domain-map.md (Decisions from review, 4 and 5 December 2026)
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, 4 and 5 December 2026);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 15)
 # A slot: written once for "the team"; each team's filler adds only bindings and recorded differences.
 # Not specified because undecided: what makes a gap a membership need; missing or out-of-date views;
-#          a gap closed without a hire; how workforce planning bears on the need; approval of the drafted
-#          need by the accountable role (one team's version only). See the entry's Differences and Open questions.
+#          a gap closed without a hire; how workforce planning bears on the need. See the entry's Differences and
+#          Open questions.
 Feature: Need identification (common)
   The team works out that it needs a new member and what the member is needed for.
 
@@ -22,6 +23,12 @@ Feature: Need identification (common)
     When what the team lacks is worked out from those views
     Then the membership need states what the team lacks and what a new member is needed for
     And the membership need goes to the check of the planned hire against the team budget
+
+  Scenario: No role approves a stated membership need
+    Given a membership need has been stated
+    When it goes on
+    Then it goes straight to the team's own check of the planned hire against the team budget
+    And no role approves it first
 
   Scenario: Stating a membership need does not open a vacancy
     Given a membership need has been stated

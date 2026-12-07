@@ -72,11 +72,11 @@ Edges within `mgmt:journey/corporate-strategy-cycle`.
 - Specification: [`../specifications/market-and-competitor-research-methods.feature`](../specifications/market-and-competitor-research-methods.feature)
 - Rules: [`../policies/marketing-and-analytics-methods-and-training-only.md`](../policies/marketing-and-analytics-methods-and-training-only.md)
 - Decisions: Business Support domain map, Scope decisions, "Marketing and business analytics".
-- Cross-domain contracts it relies on: none exists. The rows "marketing methods, training", Out to the team, for Product Teams and for the Management Team (Brand & corporate communications) have no cross-domain contract; neither was written here, because neither carries this journey's hand-over to Strategy. The Product Team's side is `pt:catalog/contract/market-and-competitor-analysis`.
+- Cross-domain contracts it relies on: none exists for this hand-over. The new row to Strategy (Marketing & Analytics Enablement 12) is not yet in the context maps, so no cross-domain contract could be written for it. The Product Team's side is `pt:catalog/contract/market-and-competitor-analysis`.
 
 ## Open questions
 
-1. Whether the capability serves corporate market intelligence, and the missing row to Strategy (entry, open questions 1 and 2).
+1. The row to Strategy is decided (Marketing & Analytics Enablement 12) but not yet in either context map, and has no cross-domain contract (entry, open question 2).
 2. Whether the methods are published through the Marketing method library (entry, open question 3).
 3. Revision and retirement (entry, open question 4).
 4. Legal limits on competitor research and on the use of market and customer data (entry, open question 5). United States federal and state law first, the states not listed; Canada after.

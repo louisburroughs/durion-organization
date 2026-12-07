@@ -40,7 +40,7 @@ The result of the review, the TMLU and any revision are **not** outputs of this 
 1. A team has asked for support with the review of a member's TMLU (scenario "A team that asks is supported through a member's TMLU review"; entry, "Starts when").
 2. The TMLU procedures have reached TMLU facilitation from Governance (specification, Background; context map, section 4, Management Team, "TMLU procedures | Into Business Support").
 
-That a review is due on a set interval is not a precondition any source states (open question 2).
+That a review is due on a set interval is not a precondition any source states; the interval stays Governance's procedure content (open question 2; steward survey, Coaching & Advice 7).
 
 ## Guarantees
 
@@ -49,7 +49,9 @@ That a review is due on a set interval is not a precondition any source states (
 3. The TMLU and the result of the review are kept in the team's own TMLU records; Business Support holds no TMLU record and no record of the review (scenario "The review and its record stay in the team").
 4. Nothing that was said in the review is passed on; on escalation only the list of steps already taken crosses the confidentiality wall (scenario "What is said in a supported review stays behind the confidentiality wall").
 5. Support is never a condition of a review: a team that does not ask holds its review itself and no approval from Business Support is needed (scenario "A team reviews a TMLU without asking for support").
-6. A self-management need the review shows is not handed to a coach: coaching starts only if the member or the team asks for it, and TMLU facilitation passes nothing of the review to Team & individual coaching (scenario "A self-management need found in a review is not handed to a coach").
+6. A self-management need the review shows is not handed to a coach: individual coaching starts only if the member asks for it, the team or its TMLU steward may only suggest it, and TMLU facilitation passes nothing of the review to Team & individual coaching (scenario "A self-management need found in a review is not handed to a coach"; steward survey, Coaching & Advice 3).
+7. Review dates are held only when the team asks for reminders, and a reminder is sent only on a date the team gave; without the request, no date is held and no reminder sent (scenarios "Review dates are held only when the team asks, to send reminders" and "No reminder without the team's request"; steward survey, Coaching & Advice 7).
+8. The Business Support Team's own reviews are supported when it asks, by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits (steward survey, Coaching & Advice 6).
 
 ## Error behaviour
 
@@ -61,12 +63,10 @@ That a review is due on a set interval is not a precondition any source states (
 | Business Support is asked to keep, hold or supply a TMLU or the result of a review | `bss.not-permitted.tmlu-record-not-held-in-business-support` (exists) | No TMLU record and no record of the review is held | Goes to the team's own TMLU records |
 | Another team, or the Management Team, asks what was said in the review | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said is passed on | On escalation, asks for the steps already taken (`bss:capability/escalation-process-history`) |
 | Something of the review is to be passed to Team & individual coaching, or to another Coaching & Advice subdomain | `bss.not-permitted.engagement-notes-stay-in-subdomain` | Nothing of the review leaves TMLU facilitation | The member or the team asks for coaching themselves |
-| A reminder is to be sent that a review is due, and no interval is set in the TMLU procedures, or it is not decided whether TMLU facilitation may hold the team's review dates | `bss.undecided.tmlu-review-due-date-not-known` | No reminder is sent on a date TMLU facilitation works out itself | Raises the open question (open questions 2 and 3); the team keeps its own dates |
+| A reminder is to be sent that a review is due, and the team has given no dates and no interval is set in the TMLU procedures | `bss.undecided.tmlu-review-due-date-not-known` | No reminder is sent on a date TMLU facilitation works out itself | The team gives its dates, or keeps them itself (open question 2) |
 | A member's TMLU, or material about the member, is to be given to AI to prepare an agenda | `bss.undecided.tmlu-content-given-to-ai-in-facilitation` | Nothing of a TMLU is given to AI | Raises the open question (open question 5); the agenda is prepared without it |
 | Something of the review is to be noted in TMLU facilitation and it cannot be told whether the note would be a TMLU record in another form | `bss.undecided.tmlu-facilitation-note-content` (exists) | Nothing of the review is noted | Raises the open question (open question 7) |
-| The request is for a review inside the Business Support Team itself | `bss.undecided.tmlu-facilitation-of-own-team` (exists) | Open | Raises the open question (open question 4) |
-| The request comes from the Technical Team, for which no context-map row carries TMLU facilitation | `bss.undecided.tmlu-facilitation-for-team-without-link` (exists) | Open | Raises the open question (open question 4) |
-| The request comes from the Management Team for one of its own members | `mgmt.undecided.management-tmlu-not-ratified` (exists) | No support starts on an unratified TMLU | Raises the open question (Management domain map, open question 2) |
+| The request comes from the Technical Team, or from the Management Team for one of its own members, for which no context-map row carries TMLU facilitation | `bss.undecided.tmlu-facilitation-for-team-without-link` (exists) | Open. Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13) | Raises the open question (open question 4) |
 | The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question |
 | The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
 
@@ -105,8 +105,8 @@ No edge to `tech:capability/tmlu-review` or `bss:capability/tmlu-review` (also i
 
 1. How a request for TMLU facilitation arrives, and what intake may record of it (entry, open question 1).
 2. What the TMLU procedures require of a review, including its interval; precondition 2 can be checked only as "received" (entry, open question 2).
-3. Whether TMLU facilitation may hold a team's review dates for reminders (entry, open question 3).
-4. Requests from the Technical Team, the Management Team and the Business Support Team itself (entry, open question 4).
+3. Closed: TMLU facilitation holds a team's review dates only when the team asks, for reminders (steward survey, Coaching & Advice 7).
+4. Requests from the Technical Team and the Management Team (entry, open question 4). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6).
 5. What AI may be given to prepare an agenda (entry, open question 5).
 6. Whether the cross-domain contract for "TMLU negotiation & reviews" is widened to reviews (entry, open question 6).
 7. What a facilitator's note of a review may hold (entry, open question 7).

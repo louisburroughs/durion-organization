@@ -52,7 +52,7 @@ Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: s
 - Service is stopped, the customer has been told, and the status is there for the Product Team to see; or
 - service is resumed on payment, the customer has been told, and the status is there for the team to see.
 
-The journey's outcome also allows that service "stays stopped and passes to customer off-boarding". When that happens, and on whose call, is not decided (journey gap, stage 5).
+The journey's outcome also allows that service "stays stopped and passes to customer off-boarding": a subscription stopped past a set period ends, and Customer success & accounts in the Product Team carries out off-boarding (Finance & Investor Relations 6). The period is not set.
 
 ## Exceptions
 
@@ -65,11 +65,11 @@ Settled by a map, a decision or a catalog entry:
 
 Not settled; each is an open question:
 
-- How this capability and the Product Team's subscription payment terms capability divide the work (Open questions 1).
-- When a stopped subscription ends and passes to off-boarding (Open questions 2).
+- The set period after which a stopped subscription ends, and the set time after which a pending resumption becomes an incident (policy content, parked; Open questions 2).
 - What a stop withholds from the customer (Open questions 3).
 - What the notice says and how a customer who cannot be reached in-app is told (Open questions 4).
-- The product's embedded billing integration does not carry out the stop or the resumption.
+
+Settled by Finance & Investor Relations 5 and 6 (7 December 2026): the stop and resumption are set here and applied by the product's billing integration, which reports back; a paid customer awaiting resumption sees "paid, resumption pending"; disputes of a stop return here; a subscription stopped past the set period ends and Customer success & accounts off-boards.
 
 ## Rules it depends on
 

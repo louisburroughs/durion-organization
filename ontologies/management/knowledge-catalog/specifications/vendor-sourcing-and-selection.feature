@@ -8,13 +8,13 @@
 #          ontologies/management/domain-models/context-map.md (Suppliers and Procurement; Technical Team and
 #          Procurement; Human Resources, "Personal data stays inside this domain"),
 #          ontologies/management/domain-models/journey-map.md (Choosing and renewing the benefits programme,
-#          stage 3; Buying for the corporation, stage 2)
+#          stage 3; Buying for the corporation, stage 2),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6, 7 and other 17)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The approval in these scenarios rests on the capability's candidate mode (AI-led and human-approved; the
 # graph: "a role holder makes each choice because it commits the corporation"). It is not a recorded decision.
 # Not covered, because undecided: who chooses a benefits provider (this capability or benefits programme
-# design); whether screening under the trade-compliance programme or the vendor security requirements are
-# conditions of a choice; what a choice is measured against and how many quotes are needed; a need with no
+# design); what a choice is measured against and how many quotes are needed; a need with no
 # confirmed budget; no supplier answering; a need withdrawn during the comparison.
 # See Open questions in capabilities/vendor-sourcing-and-selection.md.
 Feature: Vendor sourcing and selection

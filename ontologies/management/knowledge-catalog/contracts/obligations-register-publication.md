@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
 ---
 
 # Obligations register publication: capability contract
@@ -66,6 +67,7 @@ The named parts follow the context-map rows and the graph's `relates_to` edges; 
 4. Nothing is published until the accountable role has approved the version; until then the last published version stands ("Nothing is published without approval"; graph mode, candidate).
 5. The publication never advises a team on how to meet an obligation and never approves or stops a team's work: explanation and help sit in Business Support (entry; policy, point 4; graph edge to Regulatory & compliance advisory, "advice to Product Teams on them").
 6. A published version holds no personal data (Inputs; context map, section 2, "HR sends aggregates only").
+7. Translation of an obligation into working standards starts only after the obligation is published: Standards takes the published version, never a draft ("Translation into standards starts only after publication"; steward survey Risk & Compliance 12). In `mgmt:journey/obligation-adoption`, publication (stage 5) comes before translation (stage 4 today).
 
 ## Error behaviour
 

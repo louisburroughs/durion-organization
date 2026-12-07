@@ -13,6 +13,7 @@ sources:
   - bss:catalog/contract/staffing-needs-identification
   - pt:catalog/capability/consensus-decision-making
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 15)
 ---
 
 # Need identification (common)
@@ -91,7 +92,7 @@ A stated membership need names skills, roles and responsibilities, never a perso
 
 ## Differences between the teams' versions
 
-Only the Business Support Team's filler has a catalog entry, so the common content is derived from it and from the shape. Nothing here is decided, except item 4.
+Only the Business Support Team's filler has a catalog entry, so the common content is derived from it and from the shape. Nothing here is decided, except items 3 and 4.
 
 1. **The Product Team's filler.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review) that every team fills every slot: the Product Team had no filler, and Membership need identification (`pt:capability/membership-need-identification`) was added, mirroring Business Support's filler until the team's domain agent reviews it. It has no catalog files of its own. Its stage 1 also uses Responsibility allocation, a deliberate difference. The wording "membership need" is the Product Team's (glossary); the Business Support and Technical Teams say "staffing need".
 2. **What the need is worked out from.** Business Support: service demand and members' commitments (it adds Team capacity planning and Demand and capacity planning). Product Team: a responsibility no present member takes. Management Team: adds Responsibility coverage review. Technical Team: adds Mentor capacity monitoring and Responsibility cover planning. The common text says only "the team's views of its work, responsibilities and members' commitments".

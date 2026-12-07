@@ -207,7 +207,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether a topic chosen between planning cycles may go on without the team's consensus is open (contract open question 1)."
+    open_note: "A scouted topic may go on alone within the reserved share (Experimentation & Innovation 12), but the size of the share is policy content not yet written (contract open question 1); until it is, such a topic stops on tech.undecided.topic-selection-outside-agreed-agenda. The code for a used-up share is to be defined (survey knock-on notes)."
 
   - id: "tech:operation/research-agenda-setting/read-research-agenda"
     purpose: "Read the agreed research agenda, or the agenda draft marked as a draft."

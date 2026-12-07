@@ -52,8 +52,8 @@ This is an **agreed message**: the team sends what it has decided, and the Manag
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Profit participation allocation (Product Team) | Send the bonus allocations the team agreed by consensus | Send allocations the team has not agreed; pay a bonus itself |
-| Payroll & benefits (Management Team) | Pay the allocations through payroll, with tax withheld. What it checks before paying is Open (gap on stage 3 of `mgmt:journey/profit-share-bonus-payout`) | Change who receives what, or substitute its judgment for the team's on the structure |
+| Profit participation allocation (Product Team) | Send the bonus allocations that follow from the standing structure, "nothing allocated", or a correction before payment | Send allocations without a standing structure and an agreed bonus portion; send a correction that changes the split before the team's consensus; pay a bonus itself |
+| Payroll & benefits (Management Team) | Pay the allocations through payroll, with tax withheld. Check only facts: current employee, member of the team, total within the bonus portion; return only a failing item, with reasons (Finance 3; needs agreement from `mgmt-human-resources`) | Change who receives what, approve the team's choice, or substitute its judgment for the team's on the structure |
 
 ## Shared meaning
 
@@ -67,22 +67,23 @@ This is an **agreed message**: the team sends what it has decided, and the Manag
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The team has not agreed the allocations by consensus | `pt.not-ready.bonus-allocations-not-agreed` | Nothing: nothing is sent |
-| An allocation is for a person whose membership changed within the period, or who is no longer a member or an employee | `pt.undecided.bonus-coverage-on-membership-change` | Nothing until the open question is answered |
-| Payroll & benefits cannot pay an allocation it has received | Open: the code belongs to `mgmt:catalog/contract/bonus-payout` (expected id) | Open |
+| The team has no standing structure or has not agreed the bonus portion | `pt.not-ready.bonus-structure-not-agreed`; `pt.not-ready.bonus-portion-not-agreed` | Nothing: nothing is sent |
+| A correction would change the split and the team has not agreed the changed split | `pt.not-ready.profit-share-split-not-agreed` | Nothing: the correction is not sent; the allocations already sent stand |
+| An allocation is for a person whose membership changed within the period | `pt.undecided.bonus-coverage-on-membership-change` | Nothing until the open question is answered |
+| An allocation fails Payroll & benefits' check of facts, or cannot be paid | Open: the code belongs to `mgmt:catalog/contract/bonus-payout` (expected id) | Payroll returns only the failing item, with reasons; the team corrects it (Finance 3) |
 
 ## Links
 
 - Capability contracts on each side: [`bonus-structure-design.md`](bonus-structure-design.md); Management side: the contract for `mgmt:capability/bonus-payout`, written by the Management Team's agent (expected: `../../../management/knowledge-catalog/contracts/bonus-payout.md`).
 - Specifications: [`../specifications/bonus-structure-design.feature`](../specifications/bonus-structure-design.feature)
 - Rules: [`../policies/bonus-structure-within-corporate-rules.md`](../policies/bonus-structure-within-corporate-rules.md); [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions: none on bonus allocations. Management domain map, Human Resources, Payroll & benefits row ("including paying the bonuses teams allocate from their profit participation").
+- Decisions: steward survey, Finance 1, 3 and 4 (Product Team, `decisions-steward-survey.md`). Management domain map, Human Resources, Payroll & benefits row ("including paying the bonuses teams allocate from their profit participation").
 
 ## Open questions
 
 1. The two context maps word what crosses differently; which wording stands is not chosen here.
-2. Both maps show the link one-way. Whether the team is told that the bonuses were paid, or that one could not be, has no row.
+2. Both maps show the link one-way. A failing item now comes back (Finance 3), so the link needs to be two-way; whether the team is also told that the bonuses were paid is not decided.
 3. The period allocations are for, and by when they must arrive, are not recorded.
-4. What Payroll & benefits checks before paying (for example that the people are current employees) is not decided (Management journey gap). A check there must not become an approval of the team's decision.
+4. Settled (Finance 3): Payroll & benefits checks only facts (current employee, member of the team, total within the bonus portion) and returns only a failing item, with reasons; no role approves the team's choice. Needs agreement from `mgmt-human-resources`.
 5. Privacy requirements for a member's bonus crossing this link are not written (Business Support, Privacy & data protection).
 6. The Management map's row names "Product Teams" as a whole; whether the other teams' bonus allocations cross to Payroll & benefits under the same contract is not recorded.

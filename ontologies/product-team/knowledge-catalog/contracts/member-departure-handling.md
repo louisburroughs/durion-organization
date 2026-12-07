@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
 ---
 
 # Member departure handling: capability contract
@@ -32,7 +33,7 @@ Promises the Product Team that a member's resignation received in the team is pa
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The member's resignation | That a Product Team member has told the team the member is resigning. What else it holds is Open (open question 3) | The member, received in Membership & hiring by the Membership coordinator (no role in the graph stands for a member) | yes; held in Membership & hiring | when a resignation starts it |
-| A departure that is not a resignation | That a member leaves by termination, retirement or death | Open: no source says how the team learns of it (open question 4) | yes | Open |
+| A departure that is not a resignation | That a member leaves by termination, retirement, death or any other departure; in a termination, told when the member is told, never before | Employment & separation, Management Team (steward survey, Management 15). No context-map row carries it yet | yes | when a departure other than a resignation starts it |
 | The team's membership | Who the members of the Product Team are | Membership & hiring. Where it is recorded is Open (open question 6) | yes; held in Membership & hiring | always |
 
 ## Outputs
@@ -42,7 +43,9 @@ Promises the Product Team that a member's resignation received in the team is pa
 | The resignation, passed on for the employment side | That a Product Team member has resigned | Employment & separation, Management Team (Employment and separation officer; context maps, "A team member's resignation, passed on for the employment side") | yes; held in Membership & hiring, and in Employment & separation once passed on |
 | Notice that a member is leaving, for reallocation | That the member's responsibilities need reallocating | Responsibilities & TMLUs (TMLU steward; graph, "Reallocation of the departing member's responsibilities"). Same domain, shared model | yes |
 | Notice that a member is leaving, for continuity | That a departure may affect the product's continuity | Product succession & continuity (Continuity steward; graph, "Assessment of the departure's effect on product continuity"). No context-map row carries it (open question 1) | yes |
-| A signal for the removal of access | Open: whether the team gives one, to whom and when (open question 2) | Open. No context-map row from Membership & hiring to Identity & access management or to Workplace technology & support | Open |
+
+
+The team sends **no** signal for the removal of access: the leaver signal is not an output of this capability (steward survey, Management 15).
 
 ## Preconditions
 

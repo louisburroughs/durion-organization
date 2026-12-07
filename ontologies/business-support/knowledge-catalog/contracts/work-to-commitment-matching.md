@@ -63,18 +63,16 @@ All codes below are new with this contract, except where marked.
 | --- | --- | --- | --- |
 | Work is to be matched and it is not set out in the work plan the team agreed (a draft is not enough) | `bss.not-ready.own-planned-work-not-set-out` | Nothing is matched | Have the work planned and the plan agreed (Team work planning), then start again |
 | Work is to be matched to a member whose commitments are not recorded in the team's own TMLU records | `bss.not-ready.own-member-commitments-not-recorded` | Nothing is matched to that member | Have the member's TMLU negotiated and recorded (TMLU negotiation, TMLU record keeping) |
-| A match is to be recorded and the member has not confirmed the work assigned | `bss.not-ready.own-matching-member-not-confirmed` | No match is recorded; the work is shown as unmatched (guarantee 2) | Ask the member. What happens when the member does not confirm is Open (open question 3) |
-| A match is to be recorded and the Business Support work coordinator has not approved it | `bss.not-ready.own-matching-not-approved` | No match is recorded | Put the proposed match to the Business Support work coordinator |
+| A match is to be recorded and the member has not accepted the work assigned | `bss.not-ready.own-matching-member-not-confirmed` | No match is recorded; the work is shown as unmatched (guarantee 2) | Ask the member. What happens when the member does not accept is Open (open question 3) |
 | Matching is asked to change a commitment, or to state a staffing need | `bss.declined.own-matching-changes-no-commitment` | No commitment is changed and no need stated (guarantee 4) | Take it to TMLU review and TMLU negotiation, or to Staffing needs identification |
-| It must be known what of a member's commitments matching, or an AI agent doing it, may read | `bss.undecided.own-tmlu-commitments-for-matching` (new with `bss:catalog/contract/tmlu-record-keeping`) | Open; no content of a TMLU is passed on (guarantee 5) | Stop and raise the open question (open question 1) |
+| Matching, or an AI agent proposing a match, asks for the content of a member's TMLU | `bss.not-permitted.own-tmlu-content-stays-in-team-records` (exists) | Nothing of the TMLU's content is read; only commitment facts are (guarantee 6) | Use the commitment facts (capacity, availability) |
 | It matters to the caller what follows for unmatched work | `bss.undecided.own-unmatched-work-next-step` | Open; the work stays shown as unmatched | Stop and raise the open question (open question 4) |
-| It matters whether matching runs on a draft plan or an approved one | `bss.undecided.own-planning-and-matching-order` (new with `bss:catalog/contract/team-work-planning`) | Open | Stop and raise the open question (open question 5) |
 
 ## Rules enforced
 
 - `bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records`: guarantee 5 and the Personal data columns.
 
-Guarantees 1 and 2 rest on the graph's mode and mode reason, which are candidates. Guarantee 4 rests on the domain map's rows for Responsibilities & TMLUs and Membership & hiring.
+Guarantees 1, 2, 6 and 7 rest on the steward survey, Team Management 8 (7 December 2026). Guarantee 4 rests on the domain map's rows for Responsibilities & TMLUs and Membership & hiring.
 
 ## Related capabilities
 
@@ -83,7 +81,7 @@ Edges to capabilities of `bss:journey/new-member-onboarding` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/work-to-commitment-matching` | requires | `bss:capability/tmlu-record-keeping` | Precondition 2: the member's commitments are recorded in the team's own TMLU records only because record keeping recorded them (its contract, guarantee 1; graph, "source of members' commitments"; stage 4 before stage 5) |
-| `bss:capability/work-to-commitment-matching` | requires | `bss:capability/team-work-planning` | Precondition 1: the work to be matched is set out only because planning set it out (`bss:journey/team-work-planning-cycle`, stage 2 before stage 3). In the onboarding journey both are in stage 5; whether a draft plan is enough is open question 5 |
+| `bss:capability/work-to-commitment-matching` | requires | `bss:capability/team-work-planning` | Precondition 1: the work to be matched is set out only because planning set it out (`bss:journey/team-work-planning-cycle`, stage 2 before stage 3). In the onboarding journey both are in stage 5; work is planned and the plan agreed first, then matched (steward survey, Team Management 8) |
 
 No edge to `bss:capability/tmlu-negotiation` or `bss:capability/responsibility-allocation`: matching reads recorded commitments, not the negotiation or the allocation.
 
@@ -98,10 +96,10 @@ No edge to `bss:capability/tmlu-negotiation` or `bss:capability/responsibility-a
 
 ## Open questions
 
-1. What of a member's commitments matching may read, and whether an AI agent may read them at all. The graph's mode reason assumes AI analyses "recorded commitments"; the record-keeping policy keeps a TMLU's content in the team's own TMLU records.
-2. What the work coordinator's approval adds to the member's confirmation, and whether it is wanted.
-3. What happens when a member does not confirm the work assigned.
+1. Settled; no longer open: matching, and an AI agent proposing a match, reads commitment facts only (steward survey, Team Management 8, 7 December 2026). Whether Data Management & Security has agreed, as the survey's recommendation required, is not recorded.
+2. Settled; no longer open: no approval by the work coordinator; a match stands on the member's acceptance (steward survey, Team Management 8).
+3. What happens when a member does not accept the work assigned.
 4. What follows for unmatched work: replanning, a TMLU review, a staffing need or outside help.
-5. Whether matching runs on a draft plan or an approved one.
+5. Settled; no longer open: matching runs on the plan the team agreed (steward survey, Team Management 8).
 6. How notice of a leave reaches matching (`mgmt:journey/leave-request`, stage 3); no context-map row carries it.
-7. Guarantee 5 has no scenario.
+7. Guarantee 7 has no scenario, and how the evidence of delivered work reaches the TMLU record keeper (an operation or a shared model inside Team Management) is not described.
