@@ -214,7 +214,7 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 | DMS 15 | `bss-legal` | Business Support catalog, customer off-boarding process | Carries the data rules and the privacy check to Automation & agent tooling; data steps wait for approved rules |
 | DMS 15 | `tech-ai-agent-engineering` | Technical catalog, off-boarding automation | Takes the rules inside Contract support's process |
 | DMS 16 | `bss-coaching-advice` | Business Support catalog, consensus facilitation | Facilitation on an unfixed data problem, at the owner's request |
-| DMS 17 | `tech-architecture-standards`, `tech-knowledge-engineering` | Technical catalog, Shared semantic model registry | Registry owns models and lists data assets by reference; licence and decision records need agreement (applied) |
+| DMS 17 | `tech-architecture-standards`, `tech-knowledge-engineering` | Technical catalog, Shared semantic model registry | Registry owns models and lists data assets by reference; licence and decision records need agreement (applied: tech-knowledge-engineering) |
 | DMS 18 | `pt-product-ontology`, `tech-knowledge-engineering`, `tech-talent-development`, `mgmt-human-resources` | Their research and assessment entries | Record consent; keep personal data in the team's own restricted store under the retention schedule; referral alongside (mgmt-human-resources: not applied: no Human Resources entry is research or assessment work in the decision's journeys, and the row names no Human Resources file) (applied: tech-knowledge-engineering) |
 
 ## Open points

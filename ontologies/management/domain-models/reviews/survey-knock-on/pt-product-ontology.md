@@ -167,3 +167,33 @@ Checked against `ontologies/product-team/domain-models/context-map.md`; none of 
 | PO 2, 5, 15 | Journey stage reorders and the edges above cannot be carried without editing `graph.yaml` |
 | PO 14 | Approved knowledge publishing was not changed: publishing help content at release sits in Customer onboarding & education |
 | PO 10 | `tech.undecided.ontology-check-failure-effect-not-defined` is no longer used by Product Team files; whether it retires is the Technical Team's |
+
+## Pass 2: rows from other domains
+
+Files are under `ontologies/product-team/`; "four files" means the capability entry, specification, contract and tool design. Every file changed keeps `status: draft` and has the decision added to its sources. No new error code was needed; codes no longer used are listed in Error codes needed above, marked "(pass 2)". `validate_catalog.py` and `validate_tools.py` could not be run (no shell in this pass).
+
+| From | Decision | File | What changed, or why not |
+| --- | --- | --- | --- |
+| `bss-data-management-security` | DMS 18 | research-privacy-safeguards (four files) | Personal data from the research kept in the team's own restricted store under the retention schedule, at the data classification's sensitivity; a privacy referral runs alongside and does not stop the research. New input (the data classification), guarantees 10 and 11, 2 scenarios; where the store sits left as an open question (entry 8, contract 7) |
+| `tech-knowledge-engineering` | KE 1 | research-privacy-safeguards (four files); practitioner-interviews-and-observation (entry, contract, tool design) | The Technical Team's safeguards are offered for adoption and bind only where Standards approves them or they carry Business Support's privacy policy. Guarantee 9 and 1 scenario in Research privacy safeguards; open question 4 settled in both; `pt.undecided.technical-research-safeguards-binding` removed from both contracts and tool designs. Practitioner interviews and observation was changed too because it raised the same code |
+| `tech-knowledge-engineering` | KE 9 | bundle-indexing-and-competency-testing (four files) | Quality results and method experience reach the Technical Team's practice assessment only when the team chooses to share them, on the "ontology validation tooling" row: new output, guarantee 9, 1 scenario; no operation added (needs reassembly of permissions) |
+| `tech-knowledge-engineering` | KE 6 | shared-model-registration (four files) | A decision not to adopt reaches the registry only by the team's choice, with its reason: new output, guarantee 8, 1 scenario; no operation added (same reason) |
+| `pt-product-development` | Product Development 8 | catalog-change-control (entry, contract) | Catalog stewardship & change control reads the ontology results of Technical Team checks the team adopted into Delivery pipeline operation (DevOps); added to the pre-release findings input, and the missing row to open question 6. This also confirms the capability named in Product Development's Graph changes row |
+| `pt-product-development` | Product Development 15 | research-privacy-safeguards | Not applied: the decision lets usability session material sit in the research repository with restricted access and its own retention, but does not say that Research privacy safeguards covers it; recorded as an open question (entry 7, contract 7) |
+| `pt-product-evolution` | PE 2 | strategic-domain-modeling (four files) | Drafts the outline of a new product idea's proposed ontology, kept as `status: draft` in the proposing team's repository and moved to the new product's once the venture is authorized; Scope change modeling stays for existing products. Guarantee 7, 1 scenario; open questions 1 and 5 (contract 1 and 6) settled |
+| `pt-product-evolution` | PE 3, 16 | change-impact-tracing (four files); approved-knowledge-publishing (four files) | Tracing: a proposed change may be traced to inform approval (precondition 1, guarantee 7, new output to the Catalog steward); an imposed change is assessed in Product engineering, not here (guarantee 8); imposed-change input and report for re-prioritization removed; withdrawn edge to Roadmap prioritization; 2 scenarios; two undecided codes removed. Publishing: version recorded at approval, before publishing, in every journey; in force from release (precondition 2, guarantee 6, 1 scenario) |
+| `pt-product-evolution` | PE 15 | catalog-version-history (four files); also PE 16 there and in catalog-error-correction (entry, contract, tool design) | The whole history passes on a transfer with its holds (guarantee 8, output renamed, 1 scenario); who holds it afterwards stays open. PE 16 applied here too because the same file asked which moment is "in force": recorded at approval, in force from release (guarantee 7, 1 scenario); `pt.undecided.version-in-force-not-defined` removed from this capability and from Catalog error correction |
+| `tech-ai-agent-engineering` | AAE 2 | mcp-catalog-generation | No change: guarantee 9, its scenario and the entry already say moving after a generator fault is advised, not required (Product Ontology 19) |
+| `mgmt-shared-operations` | SO 20 | `pt:journey/catalog-error-correction` | Not applied: the row is a journey's stages (in `graph.yaml`, the knowledge steward's), and it conflicts with Product Ontology 12, which makes the rule correction method optional coaching rather than the method used for correction and tracing |
+| `pt-customer-experience` | PO 13, 14 | help-content-currency, support-request-handling | Not applied: the row names no change to this domain's files; those capabilities sit in Customer Experience |
+
+Left open by pass 2:
+
+| Decision | Why |
+| --- | --- |
+| PE 2 | Scope change modeling's entry (and graph description, relation to New product & ontology proposals and Venture proposer edge) still says it models a proposed ontology; not addressed to this domain by a row, and the graph is the knowledge steward's |
+| PE 3 | Stage 2 of `pt:journey/external-change-into-roadmap` still uses Change impact tracing; the Product engineering capability that replaces it is not named |
+| PE 16 | `pt:journey/product-transfer`, stage 2, still shows version recording and publishing with no order |
+| SO 20 | Conflicts with Product Ontology 12 (see above) |
+| KE 6, KE 9 | Sharing operations not added until `permissions.yaml` and `access-capabilities.yaml` are reassembled |
+| DMS 18 | Where the team's restricted store sits is not recorded |

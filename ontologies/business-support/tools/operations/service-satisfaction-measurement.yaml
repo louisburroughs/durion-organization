@@ -39,12 +39,12 @@ operations:
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
         required: always
-        note: "Open: whether a usage record names the person who asked."
+        note: "A usage record names no individual (Team Management other 17)."
       - fact: "That the request has been handled"
         from: "bss:role/service-request-coordinator"
         personal_data: false
         required: open
-        note: "No capability covers closing a request with the requesting team (contract open question 4)."
+        note: "For Coaching & Advice services, the providing domain's report that help has ended (Coaching & Advice 4); for the others no capability covers closing a request with the requesting team (contract open question 3)."
     outputs:
       - fact: "The satisfaction question"
         to: "pt:subdomain/purchasing-outside-services"
@@ -69,7 +69,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that the teams asked were teams that used the service and were asked about their own requests."
     open: true
-    open_note: "Contract open questions 2, 4 and 7: no context-map row carries the question to a team (the graph's subdomain is used as the destination); when a request counts as handled, and how often and what teams are asked, are not defined."
+    open_note: "Contract open questions 2, 3 and 6: no context-map row carries the question to a team (the graph's subdomain is used as the destination); when a request counts as handled, and how often and what teams are asked, are not defined."
 
   - id: "bss:operation/service-satisfaction-measurement/record-satisfaction-answer"
     purpose: "Record what a team said about how well its request was handled."
@@ -86,7 +86,7 @@ operations:
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
         required: always
-        note: "Flagged: a person gives it and free text may be about a person; held in Service usage & demand reporting. Open: no context-map row carries it (contract open questions 2 and 6)."
+        note: "Flagged: a person gives it and free text may be about a person; held in Service usage & demand reporting. Open: no context-map row carries it (contract open questions 2 and 5)."
       - fact: "The recorded request to ask about"
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
@@ -203,7 +203,8 @@ events: []
 
 open_questions:
   - "No event is written: no context-map row and no cross-domain contract carries the question, the answer or the result across a domain boundary (contract open questions 1 and 2)."
-  - "The review afterwards has no operation of its own: it is the after-effect approval on each command. What it covers, and what follows a poor result, are not recorded (contract open question 5)."
-  - "The satisfaction answer is flagged as personal data on a cautious reading; Privacy & data protection has not reviewed the flags (contract open question 6)."
+  - "The review afterwards has no operation of its own: it is the after-effect approval on each command. What it covers, and what follows a poor result, are not recorded (contract open question 4)."
+  - "The satisfaction answer is flagged as personal data on a cautious reading; Privacy & data protection has not reviewed the flags (contract open question 5)."
+  - "People Enablement 6: the result no longer goes to People-practice training & materials, and screeners' feedback is not taken in here."
   - "'It returns no single team's answer' in read-satisfaction-result is proposed shape: no source says at what level a result is reported."
   - "Other journeys use this capability at the close of every request and for the Management Team's service performance review; those uses are outside this design."

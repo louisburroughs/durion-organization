@@ -70,6 +70,8 @@ Promises the rest of Finance & Investor Relations, and Procurement, that a suppl
 5. Nothing here places or changes an order, and no payment due is supplied for an invoice whose purchase Procurement has not passed on ("Paying a supplier places no order").
 6. No cash is released here: a supplier is paid only from a run Treasury controls administration has released, by a role holder who neither scheduled nor released it ("A supplier is paid only from a released run, by a separate role").
 7. No supplier is paid for a purchase that has not cleared the security, privacy and sanctions checks ("A purchase that has not cleared its checks is not paid").
+8. No supplier is paid for a purchase whose receipt the requester has not confirmed ("A purchase whose receipt is not confirmed is not paid"; Shared Operations 9).
+9. The payments recorded are available to Procurement for its spend overview, with no new duty on any team (Shared Operations 8; no scenario).
 
 ## Error behaviour
 
@@ -83,7 +85,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The supplier is to be paid and no approved payment run includes the invoice | `mgmt.not-ready.payment-run-not-approved` | The supplier is not paid (guarantee 3) | Waits for an approved run; the payment due stays supplied |
 | The supplier is to be paid and the run has not been released | Code to be added (see the knock-on notes for this domain) | The supplier is not paid (guarantee 6) | Waits for Treasury controls administration to release the run |
 | The supplier is to be paid and the purchase has not cleared its checks | Code to be added (see the knock-on notes for this domain) | The supplier is not paid (guarantee 7) | Takes it back to Procurement |
-| It is asked who confirms that what was bought was received before payment | `mgmt.undecided.receipt-confirmation-before-payment` | Open | Stops and raises the open question (entry, open question 2) |
+| The supplier is to be paid and the requester has not confirmed receipt | Code to be added (see the Shared Operations knock-on notes, SO9) | The supplier is not paid (guarantee 8) | Asks the requesting subdomain to confirm receipt |
 | The bank has not confirmed the payment | `mgmt.provider-unavailable.bank-payment-not-confirmed` | The supplier is not treated as paid and nothing is passed on as a payment made | Asks the bank again; Open |
 | A payment is returned, or was made in error or twice | `mgmt.undecided.supplier-payment-returned-or-in-error` (*new*) | Nothing is corrected by assumption | Stops and raises the open question (entry, open question 6) |
 | It must be settled which accounts a payment for a corporate purchase is recorded in | `mgmt.undecided.corporate-purchase-accounts-not-defined` (*new*) | The payment is passed on for recording; it is charged to no team by assumption | Stops and raises the open question (entry, open question 5) |
@@ -123,7 +125,7 @@ The pair with payment run planning runs both ways: planning needs the payments d
 
 1. Release is settled (Finance & Investor Relations 4): Treasury controls administration releases, by a separate role. Whether the mandate needs two authorizations is Governance's to record. How Procurement's clearance of the checks reaches Payables (with the purchase for payment, or separately) is for the procurement-to-payables contract to say.
 2. The two-way dependency with payment run planning: supplying the payments due comes before the run, paying comes after its approval. Whether these are one capability's two moments or belong to two capabilities (with supplier invoice processing supplying the payments due) is not stated (entry, open question 3).
-3. Whether receipt is confirmed before payment (entry, open question 2).
+3. *Settled* (Shared Operations 9): the requester confirms receipt before payment, and invoice matching stays in Payables (precondition 6). Still open: the context-map row that carries the confirmation from the requesting subdomain.
 4. Which accounts a corporate purchase is charged to (entry, open question 5): guarantee 4 says the payment is recorded, not where.
 5. The procurement-to-payables contract names supplier invoice processing as the receiving capability; this contract takes the same purchase as an input. Both hold only if the purchase is read by both capabilities of Payables.
 6. The output "What became of the invoice" is *Proposed* shape with no row behind it.

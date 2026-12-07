@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/ip-recording
 graph_nodes: [bss:capability/ip-recording]
-sources: [bss:catalog/capability/ip-recording, bss:catalog/specification/ip-recording, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, pt:catalog/policy/reference-material-rights-not-assumed, bss:catalog/capability/licence-clearance-recording, mgmt:catalog/contract/ip-ownership-and-assignment-approval, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 16)"]
+sources: [bss:catalog/capability/ip-recording, bss:catalog/specification/ip-recording, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, pt:catalog/policy/reference-material-rights-not-assumed, bss:catalog/capability/licence-clearance-recording, mgmt:catalog/contract/ip-ownership-and-assignment-approval, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 16)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)"]
 ---
 
 # IP recording: capability contract
@@ -38,6 +38,7 @@ Promises Durion, and Product portfolio management which owns Durion's intellectu
 2. The asset's origin is stated (graph description; scenario "A new asset is recorded with its origin").
 3. Where the origin includes third-party material: its licence, or the licence clearance record, is available (`pt:catalog/policy/reference-material-rights-not-assumed`; scenario "Third-party material in an origin is not recorded as Durion's").
 4. Before an entry is relied on as reviewed: the IP recorder has reviewed it (graph mode; scenario "A new asset is recorded with its origin").
+5. For a product's ontology bundle: the team has made its inventory of existing knowledge and gives notice after it (Product Ontology 15; scenario "A product's ontology bundle is recorded by notice after the inventory and updated when its origin changes").
 
 ## Guarantees
 

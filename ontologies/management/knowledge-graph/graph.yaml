@@ -36608,3 +36608,15 @@ edges:
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4, 5)"
       note: "The Management Team decides an exit, and declares a change mandatory, by consensus."
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: tech:capability/standards-publication-and-guidance
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)"
+      note: "Standards publishes the approved text; Technical standards then publishes guidance naming the testable checks."
+  - from: mgmt:capability/supplier-risk-and-exit-planning
+    to: tech:capability/recommended-component-watch
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)"
+      note: "Supplier risk and exit planning feeds findings into the watch."

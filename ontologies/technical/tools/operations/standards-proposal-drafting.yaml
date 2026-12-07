@@ -80,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted standard, revision or retirement, before anything is submitted to Standards."
     open: true
-    open_note: "Contract open questions 1, 2 and 6: drafting from a packaged innovation, from a team's request, or from a regulatory requirement."
+    open_note: "Contract open questions 2 and 6: which capability holds the one intake for teams' requests, and drafting from a regulatory requirement."
 
   - id: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
     purpose: "Approve a draft as the Technical Team's proposal and submit it to Standards."
@@ -90,8 +90,9 @@ operations:
       Technical Team's proposed standard, revision or retirement.
     when_not_to_use: >-
       Never called by an AI agent. Approving here submits a proposal; it approves, publishes or retires
-      no standard and binds no team. Not usable while the content of a proposal or consultation of the
-      teams first is undecided where the draft needs it.
+      no standard and binds no team. Not usable before the teams the proposal would bind have been
+      heard and their comments recorded, or while the content of a proposal is undecided where the
+      draft needs it.
     inputs:
       - fact: "A draft awaiting the Standards proposer"
         from: "tech:subdomain/technical-standards"
@@ -101,6 +102,11 @@ operations:
         from: "tech:role/standards-proposer"
         personal_data: false
         required: always
+      - fact: "Comments of the teams the proposal would bind"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the teams concerned; for a product ontology guideline, Product Teams' stewards (Shared Operations 2; Product Ontology 18). A comment approves nothing. No context-map row carries them yet."
     outputs:
       - fact: "A proposed standard or revision"
         to: "mgmt:subdomain/standards"
@@ -108,14 +114,13 @@ operations:
       - fact: "A proposal to retire a standard"
         to: "mgmt:subdomain/standards"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4, 5, 6]
+    preconditions: [1, 2, 3, 6]
+    guarantees: [1, 2, 4, 5, 6, 8, 10]
     errors:
       - "tech.not-found.standard-proposal-draft-not-found"
       - "tech.not-ready.standard-proposal-not-approved"
       - "mgmt.not-found.standard-not-published"
       - "tech.declined.standard-proposal-binds-no-team"
-      - "tech.undecided.standards-consultation-before-submission"
       - "tech.undecided.standard-proposal-content-not-defined"
       - "tech.undecided.standard-proposal-resubmission-after-decline"
     permission: "tech:permission/standards-proposal-drafting/approve-standard-proposal"
@@ -130,7 +135,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the draft is the Technical Team's proposal and goes to Standards."
     open: true
-    open_note: "Contract open questions 3 to 5: consultation first, what a proposal holds, resubmission after a return."
+    open_note: "Contract open questions 4 and 5: what a proposal holds, resubmission after a return. The teams a proposal would bind are heard first and their comments recorded (Shared Operations 2)."
 
   - id: "tech:operation/standards-proposal-drafting/decline-standard-draft"
     purpose: "Decline a draft, so that nothing is submitted to Standards."

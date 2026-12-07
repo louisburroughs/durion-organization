@@ -125,7 +125,7 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 | PE 18 | bss-coaching-advice | kaizen capabilities | Kaizen walks reviewed there, not in Improvement outcome review |
 | PE 15 | bss-data-management-security | access-provisioning, access-revocation | Grant and revoke on a transfer with an overlap |
 | PE 12 | bss-legal | contract-ending-and-transfer-support (Legal 12) | Signed notices before a contract ends; hold counts as complete |
-| PE 20, 17 | mgmt-human-resources, bss-procurement-advisory | well-being support, vendor checks | Their own decisions on sourcing (not applied by bss-procurement-advisory: the row names no exact change; vendor checks are carried by Data Management & Security 12, People Enablement 10 and Shared Operations 6) |
+| PE 20, 17 | mgmt-human-resources, bss-procurement-advisory | well-being support, vendor checks | Their own decisions on sourcing (not applied by bss-procurement-advisory: the row names no exact change; vendor checks are carried by Data Management & Security 12, People Enablement 10 and Shared Operations 6) (not applied by mgmt-human-resources: names no exact change; well-being sourcing was carried by Human Resources 18 in pass 1, and PE 17's "people's assessments in the Management Team's employee record" conflicts with Human Resources 9 and Talent Development 5) |
 
 ## Open points
 

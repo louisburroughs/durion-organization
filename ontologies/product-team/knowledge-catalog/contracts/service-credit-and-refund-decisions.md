@@ -21,6 +21,10 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
 ---
 
 # Service credit and refund decisions: capability contract
@@ -35,7 +39,7 @@ Promises a customer that a request for a credit or refund, or a case that sugges
 | What the contract obliges | The signed contract's terms and the service levels promised to the customer | Sales & customer contracts (customer contract register; graph: "source of the signed contract and the service levels promised, from the contract register"). Open: no context-map row (open question 3) | Open, as above | always |
 | Advice on what the contract obliges | The approved written advice | Contract support, Business Support Team (context map, section 4: "Advice on what a contract obliges when a service credit or refund is considered") | Open, as above | when the team asks for it |
 | Advice on the financial effect | What the credit or refund does to the team's revenue and results | Pricing, budgeting & expense advisory, Business Support Team (context map, section 4: "Advice on the financial effect of a service credit or refund") | no | when the team asks for it |
-| The team pricing limit | The published limit credits and refunds fall under | Governance (Management Team) sets it; Service catalog & service levels (Business Support Team) publishes it. Open: its value, what it measures, and no context-map row brings it to Customer success & accounts (open questions 1 and 3) | no | Open |
+| The team pricing limit | The published limit credits and refunds fall under, read by the one limit check against the value published in the service catalog (steward survey, Finance 11) | Governance (Management Team) sets it; Service catalog & service levels (Business Support Team) publishes it. Open: its value, what it measures, and no context-map row brings it to Customer success & accounts (open questions 1 and 3) | no | Open |
 | The approval of the decision | Approved or declined | Customer success partner | no | before anything is passed on |
 
 ## Outputs
@@ -45,7 +49,9 @@ Promises a customer that a request for a credit or refund, or a case that sugges
 | The credit or refund case | The request or case, what the contract obliges, any advice received and the recommended decision | Customer success partner | Open, as above |
 | The decided credit or refund | That the team has decided a service credit or refund for a customer, and what it is (context map, section 4: "Service credits and refunds the team has decided, to be issued through central billing"). Open: what it carries (open question 6) | Revenue collection & billing operations, Management Team ([cross-domain contract](customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided.md)) | Open, as above |
 | The decision, for the customer | What was decided on the request | External party: customers. Open: how and where it is communicated (open question 7) | Open, as above |
-| The cost of decided credits and refunds | What the credits and refunds decided here cost | Team budget & P&L (graph: "tracking of the cost of credits and refunds against the budget"). Open: no context-map row (open question 4) | Open: no, if only totals are carried |
+| An above-limit credit or refund, for decision | A credit or refund the team plans that is above the team pricing limit | The Management Team, which decides it, as for signature (steward survey, Finance 11). Open: which subdomain receives it and no context-map row carries it | Open, as above |
+
+No output carries the cost of decided credits and refunds: an issued credit or refund reaches the team from the books as a cost that reduces net subscription profit (steward survey, Finance 10).
 
 ## Preconditions
 

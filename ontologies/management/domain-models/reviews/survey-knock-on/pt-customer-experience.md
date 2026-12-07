@@ -120,7 +120,7 @@ Carried by `pt-customer-experience`. All files under `ontologies/product-team/`.
 | CE 10 | pt-go-to-market | product-launch-coordination entry and contract | Stage 4 uses the release-education-readiness result |
 | CE 11 | tech-architecture-standards | accessibility-practice-guidance | Covers help content and training |
 | CE 8 | bss-data-management-security | Privacy policy (privacy-requirements-published-once-for-every-team) | Agreement that it governs off-boarding directly |
-| PO 13, PO 14 | pt-product-ontology | help-content-currency, support-request-handling | Their decisions touch these files; not carried here |
+| PO 13, PO 14 | pt-product-ontology | help-content-currency, support-request-handling | Their decisions touch these files; not carried here (not applied: names no change to Product Ontology's files; the files are Customer Experience's) |
 | GTM 11 | pt-go-to-market | none | Already carried in user-guide-and-help-content-authoring; avoid duplicating |
 
 ## Open points

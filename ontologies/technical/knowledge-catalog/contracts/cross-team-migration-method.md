@@ -48,7 +48,7 @@ Promises the Management Team's Shared services management, and through it the te
 
 ## Preconditions
 
-1. The change has been declared mandatory, with its fixed date, in Shared services management ("The method for a declared mandatory change is supplied to Shared services management", Given; "No method is supplied for a change that has not been declared mandatory"; Management contract, guarantee 1).
+1. The change has been declared mandatory, with its fixed date, in Shared services management, by Management Team consensus on a recorded decision; the declaration is what triggers work on the method ("The method for a declared mandatory change is supplied to Shared services management", Given; "No method is supplied for a change that has not been declared mandatory"; Management contract, guarantee 1; steward survey decision, Shared Operations 4).
 2. For the method to be supplied: a person holding the Portability method steward role has decided it ("A method drafted with AI help is not supplied until a person has decided it"; graph mode reason).
 3. For the method to be read: it has been supplied (guarantee 1).
 4. For the method to be supplied: it has been tried in Technology transfer experiments, and the trial was not declined ("A method is supplied only after a trial"; "A method whose trial was declined is revised, not supplied"; steward survey decision, Experimentation & Innovation 8).
@@ -60,10 +60,12 @@ Promises the Management Team's Shared services management, and through it the te
 3. No method is supplied until the Portability method steward has decided it; a draft prepared with AI help is not a method ("A method drafted with AI help is not supplied until a person has decided it"). Rests on the graph's candidate mode.
 4. Supplying the method does no work of the change in any product, runs nothing in production, tracks nothing, selects no vendor and sets no date ("Supplying the method runs and tracks nothing"; Technical domain map, Decisions from review; Management policy, points 1 to 3; `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`).
 
-5. The method is offered, not required: only the change by the fixed date binds a team, and nothing here tells a team it must follow the method or stops a team that makes the change its own way ("The method is offered; only the change by the fixed date binds"; steward survey decision, Experimentation & Innovation 8).
+5. The method is offered, not required: only the change by the fixed date binds a team, and nothing here tells a team it must follow the method or stops a team that makes the change its own way; the method would bind only if it were approved as a standard ("The method is offered; only the change by the fixed date binds"; steward survey decisions, Experimentation & Innovation 8 and Architecture & Standards 14).
 6. No method is supplied until it has been tried in Technology transfer experiments; a method whose trial was declined is revised and not supplied (same scenarios; same decision).
+7. When the method cannot be ready by the fixed date, Shared services management is told ("Shared services management is told of a late method"; steward survey decision, Architecture & Standards 14).
+8. Nothing here collects or judges the evidence that a team has made the change: the evidence is the team's own record, which the team sends to Shared services management (same decision). No scenario states it.
 
-Not promised, because nothing recorded supports it: that the method reaches each team, or by which route (entry, open question 4); that it is matched with the tooling (entry, open question 7).
+Not promised, because nothing recorded supports it: that the method reaches each team, or by which route (entry, open question 4); that it is matched with the tooling (entry, open question 7); how long before the date a late method is reported.
 
 ## Error behaviour
 
@@ -78,7 +80,9 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | The method is asked to select the replacement vendor, to set or move the fixed date, or to supply the tooling | `tech.declined.outside-cross-team-migration-method` | Nothing is selected, dated or supplied as tooling here (guarantee 4) | Goes to Component sourcing for the vendor, to Shared services management for the date, to CI/CD practices & pipeline tooling for the tooling |
 | A method is to be supplied and no transfer experiment has tried it | `tech.not-ready.migration-method-not-tried` (existing) | Nothing is supplied (guarantee 6) | Asks Technology transfer experiments to try it |
 | A method is to be supplied and its trial was declined | Code to be defined (proposed in the survey knock-on notes) | Nothing is supplied (guarantee 6) | Revises the method and has it tried again |
-| A team is to be told it must follow the method | Code to be defined (proposed in the survey knock-on notes) | Nothing is required of the team; only the change by the fixed date binds (guarantee 5) | Offers the method and help through Technology transfer support; the team may make the change its own way |
+| A team is to be told it must follow the method | Code to be defined (proposed in the survey knock-on notes) | Nothing is required of the team; only the change by the fixed date binds (guarantee 5) | Offers the method and help through Technology transfer support; the team may make the change its own way; a method that must bind goes to the standards path |
+| The method cannot be ready by the fixed date | Code to be defined (proposed in the survey knock-on notes) | Shared services management is told (guarantee 7); nothing is supplied untried or undecided | Goes on preparing the method; Shared services management decides what follows for the date |
+| This capability is asked to collect or judge a team's evidence that the change is made | `tech.declined.running-or-tracking-a-mandatory-change` (existing) | Nothing is collected or judged here (guarantee 8) | The team sends its own record to Shared services management |
 | It is needed whether the change, and so the method, reaches Business Support or the Technical Team | `mgmt.undecided.mandatory-change-team-scope` (existing, Management) | The method is supplied for the teams the declaration names | Stops and raises the open question (entry, open question 2) |
 | The declaration is to reach the Technical Team, the method is to reach the teams, the replacement vendor is to come from Component sourcing, or the tooling is to be matched, by a link no context-map row carries | `tech.undecided.migration-method-route-not-agreed` | Nothing crosses on an assumed link; the method supplied to Shared services management stands | Stops and raises the open question (entry, open questions 3, 4, 5 and 7) |
 

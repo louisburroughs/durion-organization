@@ -151,7 +151,9 @@ operations:
     when_to_use: >-
       Use it when the accountable role finds the draft is not a need to pass on to the budget check.
     when_not_to_use: >-
-      It does not decide for the team that it has no staffing need; a member can still bring the matter to the team.
+      It declines a draft's wording only. It does not decide for the team that it has no staffing need, and it
+      does not stop a member from stating the need, which then goes straight to the budget check (Management
+      steward survey, Team Management 15).
     inputs:
       - fact: "The skills and roles the team lacks, as drafted"
         from: "bss:subdomain/membership-hiring"
@@ -163,7 +165,7 @@ operations:
         to: "bss:subdomain/membership-hiring"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 5]
     errors: []
     permission: "bss:permission/staffing-needs-identification/decline-staffing-need"
     callers:
@@ -184,4 +186,4 @@ events: []
 open_questions:
   - "No event is written: no context-map row and no cross-domain contract carries the demand view or workforce planning into Membership & hiring (contract open question 1)."
   - "The approved need passes to Team budget & profit-share allocation (the budget check, stage 2) inside Team Management, where subdomains may share a model; no event is defined. It no longer passes straight to Consensus decisions & escalation (decision of 5 December 2026, Management domain map)."
-  - "The line 'a member can still bring the matter to the team' in decline-staffing-need follows from the consensus rule, not from a scenario of this capability."
+  - "Declining a draft's wording does not stop a member from stating the need (contract guarantee 5; Management steward survey, Team Management 15). The operation ids approve-staffing-need and decline-staffing-need and the code bss.not-ready.staffing-need-not-approved keep the word 'approve' although what is confirmed is the wording only; ids are stable, and the code's wording is for errors.md."

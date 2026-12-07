@@ -6,6 +6,7 @@ version: 0.1.0
 graph_nodes: [mgmt:capability/outbound-disclosure-compliance-check]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Governance)
   - ontologies/management/domain-models/context-map.md (section 2, Risk & Compliance to all domains; Finance & Investor Relations to investors and regulators; section 3, External parties)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise, stage 3; mgmt:journey/outbound-disclosure-check)
@@ -50,6 +51,7 @@ Settled by the sources:
 - Material that does not meet an obligation is not cleared: it is returned for change, or stopped (`mgmt:journey/outbound-disclosure-check`, outcome and stage 4).
 - A result is Compliance's half of the gate only. Material has passed the gate only when both halves are passed ([policy](../policies/disclosure-gate-for-what-leaves-the-company.md), point 2).
 - A result the AI has prepared is not a result until a role holder has approved it (graph, mode; candidate).
+- Every outward raise document passes the check: offering filings (New investor relations) and periodic disclosures (Existing investor relations) are submitted only after outside counsel prepares them and the check clears them (steward survey Finance & Investor Relations 14).
 
 Not settled; each is an open question:
 
