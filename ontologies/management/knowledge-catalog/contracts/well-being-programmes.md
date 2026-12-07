@@ -90,9 +90,9 @@ Edges to capabilities of `mgmt:journey/collective-separation` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Well-being programmes | requires | Collective separation measures (`mgmt:capability/collective-separation-measures`) | Support is for the people affected, and only the measure records who they are (precondition 2; journey stages 2 and 7) |
-| Well-being programmes | parallel_with | Outplacement support (`mgmt:capability/outplacement-support`) | Both are in stage 7, "Outplacement and well-being support"; rests on the candidate journey's stage only |
+| Well-being programmes | parallel_with | Outplacement support (`mgmt:capability/outplacement-support`) | Both are in stage 7, "Outplacement and well-being support". To be revised: support starts at the announcement, stage 4 (steward survey Human Resources 4) |
 
-Not reported, because the sources do not show them: an edge to Corporate purchasing (stage 7 does not say whether the purchase serves well-being support, entry open question 6), and an order after Termination execution or Payroll processing (when support starts is open, entry open question 4).
+Not reported: an edge to Corporate purchasing (the provider is contracted in advance, not in the event, steward survey Human Resources 18).
 
 ## Links
 
@@ -106,7 +106,7 @@ Not reported, because the sources do not show them: an edge to Corporate purchas
 
 1. Preconditions 2 and 3 and guarantees 1 and 4 rest on a candidate mode, a candidate role and a candidate journey, not on a recorded decision.
 2. Who may receive support and what it holds (entry, open questions 1 to 3): the Outputs table leaves the recipients open.
-3. When support starts in a collective separation (entry, open question 4): no order with the termination or the final pay is stated here.
-4. Three hand-overs have no context-map row: the engagement of a provider between Organizational well-being and Procurement; the announcement of a programme to Brand & corporate communications; the cost of a programme to whichever budget carries it.
+3. Settled (guarantee 4; steward survey Human Resources 4): support starts at the announcement.
+4. Three hand-overs have no context-map row: the provider choice and contract between Organizational well-being and Procurement (decided, steward survey Human Resources 18); the announcement of a programme to Brand & corporate communications; the cost of a programme to whichever budget carries it.
 5. Whether a context-map row with an external party gets a contract of its own (the same question as in the benefits programme design contract).
 6. The level of aggregation (entry, open question 8): guarantee 2 names no number.
