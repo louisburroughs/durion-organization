@@ -61,3 +61,10 @@ Feature: Budget tracking
     When the overspend is taken further
     Then it goes to Business Support's consensus facilitation, then to Governance
     And the outcome returns the matter to the team, which must then agree itself
+
+  Scenario: Paid training outside every agreed budget line is not committed
+    Given Mentoring & skill growth has proposed a member's paid training
+    And its cost falls outside every line of the team's agreed budget
+    When the cost is checked against the budget
+    Then the check shows that it falls outside the agreed budget
+    And nothing is committed until the team agrees a budget change by consensus

@@ -80,7 +80,7 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | The shared innovation is asked for and the drafted write-up has not been approved | `pt.not-ready.innovation-sharing-not-approved` | No innovation has been handed over (guarantee 2) | Take the drafted write-up to the Innovation liaison for approval |
 | The Innovation liaison declines the drafted write-up | `pt.declined.innovation-sharing-not-accepted` | Nothing is handed over; the innovation stays in Local innovation | Change the write-up and propose it again, or leave the innovation where it is |
 | Sharing is asked to assign intellectual property, or is treated as an assignment | `pt.not-permitted.sharing-assigns-no-intellectual-property` | No intellectual property is assigned (guarantee 3) | Take the assignment to Intellectual property support (Business Support Team), which prepares it for the Management Team's approval |
-| It must be said whether the innovation has to be trialled, or recorded as Durion IP, before it is shared, and no rule says | `pt.undecided.innovation-sharing-prior-steps` | Open: nothing is handed over on an assumed rule | Stop and raise the open question (open questions 1 and 2) |
+| It must be said whether the innovation has to be recorded as Durion IP before it is shared, and no rule says | `pt.undecided.innovation-sharing-prior-steps` | Open: nothing is handed over on an assumed rule. A trial is not a prior step (guarantee 6) | Stop and raise the open question (open question 2) |
 | The write-up would hold customer information or name a person, or it cannot be said what it must contain | `pt.undecided.innovation-write-up-content-undefined` | Open: nothing is handed over that holds such a fact | Stop and raise the open question (open question 3) |
 | The Technical Team cannot or does not take the innovation in | Open: the code belongs to the Technical Team's side | Open (open question 5) | Open |
 
@@ -102,6 +102,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 | Innovation sharing | precedes | Production infrastructure operation (`pt:capability/production-infrastructure-operation`) and Records disposal (`bss:capability/records-disposal`) | The harvest comes before switch-off and record disposal (Product Evolution 10). Replaces the earlier `precedes` from Product retirement execution to Innovation sharing; to be applied in the graphs |
 | Innovation capture (`pt:capability/innovation-capture`) | precedes | Innovation sharing | At a retirement, Innovation capture gathers the innovations and reusable knowledge first (Product Evolution 10); to be applied in the graph |
 | Innovation sharing | precedes | Product results reporting (`pt:capability/product-results-reporting`) | Journey stage 8 before stage 9. Mere order |
+| Innovation adoption reporting (`tech:capability/innovation-adoption-register`) | triggers | Innovation sharing | The adoption report sent to the origin team is attached to the innovation's record (guarantee 7; Experimentation & Innovation 2); in `pt:journey/local-innovation-sharing`, stage 7; to be applied in the graphs |
 
 ## Links
 
@@ -113,7 +114,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 
 ## Open questions
 
-1. Whether a local trial must come before sharing.
+1. *Settled (Experimentation & Innovation 14):* a local trial is optional; the write-up carries its result when there is one.
 2. Whether, and when, an innovation must be recorded as Durion IP before it is shared.
 3. What a write-up must contain, and whether it may hold customer information or name the member who made the discovery. *Proposed:* it names no person and no customer.
 4. *Settled (Product Evolution 1):* the Innovation liaison's approval suffices.

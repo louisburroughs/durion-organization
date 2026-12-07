@@ -34,7 +34,7 @@ Promises the Management Team's Disputes & claims, for a dispute or claim it runs
 
 ## Preconditions
 
-1. Disputes & claims runs a dispute or claim: it has opened one, or has taken a team's referral (`bss:journey/dispute-case-support`, trigger; scenario "Disputes & claims has the legal analysis, contract history and earlier advice for the case", Given). Open: whether support may start before a matter is recorded (entry, open question 6).
+1. Disputes & claims runs a dispute or claim: it has opened one, or has taken a team's referral (`bss:journey/dispute-case-support`, trigger; scenario "Disputes & claims has the legal analysis, contract history and earlier advice for the case", Given). Legal's first reading of the matter runs beside intake, so it may start while intake is under way (Risk & Compliance 15; scenario "Legal's first reading runs beside intake").
 2. Disputes & claims has said what the case needs (same scenario; *Proposed* shape: no source says how).
 3. For legal analysis: the third-party expert service can be instructed (`bss:catalog/policy/legal-advice-from-third-party-expert-service`). Open: which capability puts the service in place.
 4. To hand over legal analysis: the service has given it, and a person holding the Regulatory advisor role has worked with the service on it (graph, mode reason; scenario "The legal analysis for a case is the third-party expert service's").
@@ -50,6 +50,8 @@ Promises the Management Team's Disputes & claims, for a dispute or claim it runs
 6. Nothing goes to the outside service or to Disputes & claims except through a person holding the Regulatory advisor or Contract counsel role (graph, mode reason; *Proposed* shape for the unattended case; no scenario covers it).
 7. What was supplied for a case can be read afterwards by the roles that supplied it and by Disputes & claims (Outputs; *Proposed* shape, no scenario covers it).
 8. When a team's question about what a contract obliges becomes a dispute and passes whole to Disputes & claims, Contract support's further work on it is given here, as case support, and contract obligation advice on it ends (Legal 7; scenario "A contract-obligation question that became a dispute continues here as case support").
+9. Once Disputes & claims has instructed outside counsel, the case rests on counsel's analysis: the Legal domain supplies the contract history and earlier advice, and no case analysis of its own or from the third-party expert service (Risk & Compliance 15; scenario "Once counsel is instructed, Legal supplies history and earlier advice, not the case analysis").
+10. The Legal domain's first reading of a matter runs beside Disputes & claims' intake and does not wait for it to finish (Risk & Compliance 15; scenario "Legal's first reading runs beside intake").
 
 ## Error behaviour
 

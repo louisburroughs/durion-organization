@@ -23,6 +23,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
 ---
 
 # Agent tooling fault notification: capability contract
@@ -33,7 +35,7 @@ Promises the teams that adopted an agent framework, automation tool or model int
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The suspected fault | Which recommended agent tooling (framework, automation tool or model integration) and which version, what is wrong with it and what shows it; in this journey, the analysis of a Product Team's post-incident findings (stage 3) | Automation & agent tooling, same subdomain (Agent evaluation tooling, Model integration); Domain agent methods, same domain (Agent-led domain research). Open: the findings themselves come from a Product Team's SRE on no context-map row (entry, open question 1) | no | always |
+| The suspected fault | Which recommended agent tooling (framework, automation tool or model integration) and which version, what is wrong with it and what shows it; in this journey, the analysis of a Product Team's post-incident findings (stage 3) | Automation & agent tooling, same subdomain (Agent evaluation tooling, Model integration); Domain agent methods, same domain (Agent-led domain research). A Product Team's lesson from the incident goes directly into Incident practice guidance (Reliability & observability practices), not through Product Team innovation intake (decisions-steward-survey, Delivery Practices & Tooling 3). Open: no context-map row carries the findings on to this subdomain (entry, open question 1) | no | always |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing the corrected version | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build the corrected version |
 | Incident data to reproduce the fault | Data from the incident used to reproduce the fault in a sandbox | No customer or personal data unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12). Open: what that policy allows is not recorded (entry, open question 9) | Open | Open |
 | The adopting teams | Which teams the register shows as having adopted the tooling | Reusable frameworks & components (register contract, Outputs, "The adopting teams of an item"). Every released version of agent tooling is in the register (decisions-steward-survey, AI & Agent Engineering 1). Open: no context-map row between the domains yet (entry, open question 4) | no | to send |
@@ -114,7 +116,7 @@ Edges to other capabilities of `tech:journey/agent-incident-learning` only. Repo
 | Model integration (`tech:capability/model-integration`) | precedes | Agent tooling fault notification | Order only: stage 3 before stage 4; same reason |
 | Agent tooling fault notification | precedes | Agent requirements drafting (`tech:capability/agent-requirements-drafting`) | Order only: stage 4 before stage 5. The journey's outcome is revised tooling, methods "or" a proposal to revise the requirements; no source shows either using the other's output |
 
-Not reported: an edge with Product Team innovation intake (stage 2), because the findings reach this capability through no recorded route (entry, open question 1); and with Recommendation and adoption register, which this journey does not use (precondition 4 is shown by `tech:journey/agent-tooling-fault-correction`, stage 3, not here).
+Not reported: an edge with Incident practice guidance, which replaces Product Team innovation intake at stage 2 (Delivery Practices & Tooling 3 and 7), because the findings reach this capability from there through no recorded route (entry, open question 1); and with Recommendation and adoption register, which this journey does not use (precondition 4 is shown by `tech:journey/agent-tooling-fault-correction`, stage 3, not here).
 
 ## Links
 

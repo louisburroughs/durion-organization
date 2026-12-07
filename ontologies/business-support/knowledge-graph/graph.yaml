@@ -421,7 +421,7 @@ nodes:
   - id: bss:capability/contract-obligation-advice
     type: Capability
     label: "Contract obligation advice"
-    description: "Advising a team on what a signed contract obliges Durion and the other party to do, including notice, service level, credit, refund and liability terms."
+    description: "Advising a team on what a signed contract obliges Durion and the other party to do, including notice, service level, credit, refund and liability terms, and on a customer contract renewal."
     props:
       status: candidate
       basis: map
@@ -432,7 +432,7 @@ nodes:
   - id: bss:capability/contract-ending-and-transfer-support
     type: Capability
     label: "Contract ending and transfer support"
-    description: "Preparing the notices, terminations and assignments of customer and vendor contracts when a product is retired, sold or spun off, for the Product Team or the Management Team to carry out."
+    description: "Preparing the notices, terminations and assignments of customer and vendor contracts for any contract ending a team or the Management Team asks support for (a product retired, sold or spun off, a single team vendor's exit, or a customer non-renewal where the contract requires a written notice), for the Product Team or the Management Team to carry out."
     props:
       status: candidate
       basis: proposal
@@ -479,7 +479,7 @@ nodes:
   - id: bss:capability/legal-obligation-tracking
     type: Capability
     label: "Legal obligation tracking"
-    description: "Keeping a current view of the legal obligations that bind Durion and exchanging it with the Management Team's compliance owner."
+    description: "Watching the law for changes that bind Durion and passing them to the Management Team's Compliance, whose obligations register is the single source; it keeps no obligations view of its own."
     props:
       status: candidate
       basis: proposal
@@ -3430,7 +3430,6 @@ nodes:
           roles: ["pt:role/customer-success-partner", "pt:role/team-purchasing-coordinator", "mgmt:role/corporate-buyer"]
         - name: "Advice on whether and how to renew, renegotiate or end"
           roles: ["bss:role/vendor-relationship-advisor", "bss:role/contract-counsel"]
-          gap: "No Business Support capability advises on customer renewals; renewal advice is framed for vendors only."
         - name: "Drafting of renewal, amendment or termination terms"
           roles: ["bss:role/contract-counsel"]
         - name: "Negotiation with the counterparty"
@@ -17077,11 +17076,6 @@ edges:
     props:
       stage: 4
   - from: bss:journey/contract-request-to-signature
-    to: bss:capability/purchase-requirements-definition
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/contract-request-to-signature
     to: bss:capability/contract-negotiation-support
     type: uses
     props:
@@ -24399,18 +24393,6 @@ edges:
     props:
       basis: "bss:journey/contract-template-upkeep stages 1 and 2"
       note: "Stage 1 (collection of changes) before stage 2 (specialist drafting where needed)."
-  - from: bss:capability/legal-obligation-tracking
-    to: bss:capability/contract-template-maintenance
-    type: precedes
-    props:
-      basis: "bss:journey/contract-template-upkeep; Business Support context map, section 1, 'regulatory terms'"
-      note: "Stage 1 before stage 3; the regulatory terms the templates must carry come from the view. Not requires: a review falling due or negotiation experience also starts a revision."
-  - from: bss:capability/legal-obligation-tracking
-    to: bss:capability/privacy-requirements-publication
-    type: precedes
-    props:
-      basis: "bss:journey/contract-template-upkeep; Business Support context map, section 1, 'legal requirements'"
-      note: "Stage 1 before stage 3; legal requirements go to Privacy & data protection. Not requires: which capability hands them over is open in the privacy contract."
   - from: bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
     to: bss:term/legal-requirements-for-privacy
     type: relates_to
@@ -27338,3 +27320,32 @@ edges:
     type: uses
     props:
       stage: 4
+  - from: bss:capability/signature-routing
+    to: mgmt:capability/signing-authority-register
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1); ontologies/management/domain-models/reviews/survey-knock-on/bss-legal.md"
+      note: "Within the limit a Contract support role on Governance's list of signatories signs; the check reads that list."
+  - from: bss:capability/contract-template-maintenance
+    to: bss:capability/legal-obligation-tracking
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4, 14); ontologies/management/domain-models/reviews/survey-knock-on/bss-legal.md"
+      note: "Only for a template carrying regulatory terms, which is held until the law change behind it is assessed; no template is a precondition of drafting."
+  - from: bss:capability/contract-negotiation-support
+    to: bss:capability/contract-drafting
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-legal.md"
+      note: "Drafting and negotiation alternate: first draft before negotiation, final draft after it."
+  - from: bss:capability/legal-obligation-tracking
+    to: mgmt:capability/obligations-register-publication
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14); ontologies/management/domain-models/reviews/survey-knock-on/bss-legal.md"
+      note: "Regulatory & compliance advisory passes changes in the law to Compliance, which updates the obligations register, the single source."
+  - from: bss:capability/outside-counsel-engagement
+    to: bss:capability/team-capacity-planning
+    type: relates_to
+    props:
+      role: "cover for the role that instructs outside counsel and approves its work comes from the team's own capacity planning; outside counsel never stands in for it"

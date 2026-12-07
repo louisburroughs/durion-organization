@@ -77,14 +77,14 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | The capability is asked to approve or correct meaning | `pt.not-permitted.history-approves-and-corrects-nothing` (new) | Nothing is approved or corrected here (guarantee 6) | Take it to Meaning approval or Catalog error correction |
 | Disposal of history is asked for and a legal hold covers it | `pt.declined.catalog-history-under-legal-hold` (new) | The history is kept (guarantee 5) | Wait for Records management & retention (Business Support Team) to lift the hold |
 | Disposal of history is asked for and no retention period is set for it | `pt.undecided.catalog-history-retention-period` (new) | The history is kept | Stop and raise the open question (open question 3) |
-| It must be said when a version came into force and no rule says which moment counts | `pt.undecided.version-in-force-not-defined` (new) | Open | Stop and raise the open question (open question 2) |
 | It must be said who approved and no rule says whether a role, the team or a person is recorded | `pt.undecided.approver-of-meaning-not-defined` (new) | Open | Stop and raise the open question (open question 4) |
-| It must be said whether the history is complete for a handover, what passes to the receivers or who holds it afterwards | `pt.undecided.catalog-history-in-product-transfer` (new) | Open: the ontology passes by Product handover | Stop and raise the open question (open question 1) |
+| It must be said who holds the history after a transfer and carries out retention and legal holds | `pt.undecided.catalog-history-in-product-transfer` (new) | The whole history passes with its holds (guarantee 8); nothing more is assumed | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: precondition 3 and guarantee 5; the errors `pt.declined.catalog-history-under-legal-hold` and `pt.undecided.catalog-history-retention-period`.
 - `bss:catalog/policy/who-may-request-a-legal-hold`: guarantee 5 (the team sets no hold of its own).
+- Steward survey, Product Evolution 16: precondition 1 and guarantee 7; Product Evolution 15: guarantee 8.
 - Guarantees 1, 2, 3 and 6 rest on the graph's description and mode reason, and on product ontology guidelines rule 2 (Established) and rule 11 (Proposed, not ratified); no policy or invariant in a catalog states them.
 
 ## Related capabilities
@@ -93,7 +93,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/catalog-version-history` | parallel_with | `pt:capability/product-handover` | Both at stage 2 of `pt:journey/product-transfer`; the Continuity steward contributes "Completeness of the history for handover". In `pt:journey/ontology-handover-readiness` the history (stage 2) comes before the hand-over (stage 4), so the steward may prefer `precedes` (open question 1) |
+| `pt:capability/catalog-version-history` | parallel_with | `pt:capability/product-handover` | Both at stage 2 of `pt:journey/product-transfer`; the Continuity steward contributes "Completeness of the history for handover". In `pt:journey/ontology-handover-readiness` the history (stage 2) comes before the hand-over (stage 4), so the steward may prefer `precedes`. The Product Evolution survey knock-on notes propose `pt:capability/product-handover` requires this capability (Product Evolution 15) |
 
 The edge `pt:capability/approved-knowledge-publishing` requires `pt:capability/catalog-version-history` is reported in the [approved knowledge publishing contract](approved-knowledge-publishing.md).
 

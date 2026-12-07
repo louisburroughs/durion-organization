@@ -12,21 +12,6 @@
 # Not covered, because undecided: which restrictions and lists are screened against; what "blocked" obliges
 # for a vendor; what the prospect is told on a blocked result; what must follow a true match; rescreening
 # when a list changes and a live subscription on a match; how a self-service sign-up reaches screening.
-Feature: Sanctions and export screening
-
-  Scenario: A pending match lets negotiation go on and signing waits for the result
-    Given a prospective customer referred by a Product Team has a match that awaits a decision
-    When the team goes on negotiating terms
-    Then negotiation may go on
-    And no contract is signed and no subscription is activated before the party is cleared
-    And a self-service sign-up is not billed before a clear result
-
-  Scenario: A blocked result closes the opportunity
-    Given the Trade compliance officer has decided that a prospective customer is blocked
-    When Sales & customer contracts receives the result
-    Then the result binds
-    And the opportunity is closed
-#
 # States no law: the RAG holds no source on sanctions or export controls.
 # See Open questions in capabilities/sanctions-and-export-screening.md.
 Feature: Sanctions and export screening
@@ -78,3 +63,16 @@ Feature: Sanctions and export screening
     When contract drafting is to start
     Then it waits for the party's screening result
     And the wait rests on a legal obligation, not on a routine approval
+
+  Scenario: A pending match lets negotiation go on and signing waits for the result
+    Given a prospective customer referred by a Product Team has a match that awaits a decision
+    When the team goes on negotiating terms
+    Then negotiation may go on
+    And no contract is signed and no subscription is activated before the party is cleared
+    And a self-service sign-up is not billed before a clear result
+
+  Scenario: A blocked result closes the opportunity
+    Given the Trade compliance officer has decided that a prospective customer is blocked
+    When Sales & customer contracts receives the result
+    Then the result binds
+    And the opportunity is closed

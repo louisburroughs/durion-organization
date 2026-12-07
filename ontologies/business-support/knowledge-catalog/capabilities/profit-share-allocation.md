@@ -19,6 +19,10 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - mgmt:rag/organizational-operating-model
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
 ---
 
 # Profit-share allocation
@@ -106,7 +110,7 @@ Yes. Which member is allocated which part of the team's share is personal data a
 4. **How the calculated share reaches this subdomain.** Product economics & profit participation and Team budget & profit-share allocation are in different domains of the same team; no context-map row carries the calculated participation between them. Whether the figures are also explained to the team is a recorded gap (`bss:journey/profit-share-allocation`, stage 2). Needs agreement from `bss-financial-advisory`.
 5. **A person who joined or left during the period** (same policy, open questions; the Product Team's `pt.undecided.bonus-coverage-on-membership-change`).
 6. **Personal stake.** Each member decides on an allocation that includes the member's own part. What Governance's conflict-of-interest rule requires is not recorded (Consensus decision-making contract, open question 3).
-7. **What follows a failed consensus on the allocation.** The route decided on 5 December 2026 (consensus facilitation, then escalation) speaks of hiring decisions only (Consensus decision-making contract, open question 10).
+7. Settled; no longer open: a failed consensus on the allocation follows the common route, consensus facilitation and then escalation to Governance (Technical steward survey, Team Management 2; Coaching & Advice 1, 7 December 2026).
 8. **What the decision log holds** of the allocation, and how long the allocation record is kept.
 9. **Whether anybody checks the allocation against corporate bonus rules.** They are not defined (Bonus payout contract, open question 2).
 10. **The secondary mode.** The graph says the arithmetic after the decision is rule-based; what that arithmetic is (for example turning agreed proportions into amounts) is not recorded.

@@ -32,7 +32,7 @@ Promises a customer whose service central billing has stopped for non-payment th
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The stopped-service status | That central billing has stopped or resumed the customer's service for non-payment | Revenue collection & billing operations (Management Team), over the row "Status of service stopped or resumed for non-payment, for the team to see", which lands in Customer support. Open: how it is read (open question 1) | Open: yes where the customer is a person; held in Revenue collection & billing operations | always |
+| The stopped-service status | That central billing has stopped or resumed the customer's service for non-payment, or that the customer has paid and resumption is pending ("paid, resumption pending"; steward survey, Finance & Investor Relations 6) | Revenue collection & billing operations (Management Team), over the row "Status of service stopped or resumed for non-payment, for the team to see", which lands in Customer support. Open: how it is read (open question 1) | Open: yes where the customer is a person; held in Revenue collection & billing operations | always |
 | The customer's enquiry | A customer's question or dispute about the stopped or resumed service | External party: customers, through a support channel (context map, section 3, "support requests"; as in `pt:catalog/contract/support-request-handling`) | yes (the customer contact); held in Customer support | always |
 | The plan and subscription state | The customer's plan and the state of its subscription | Pricing & subscriptions (graph edge, "source of the customer's plan and subscription state"). Open: no context-map row (open question 3) | Open, as above | Open |
 | The restoration steps | How a customer pays to restore service (overdue fee, card on file, prepayment) | Open: not published to the team (open question 2) | no | Open |
@@ -44,6 +44,7 @@ Promises a customer whose service central billing has stopped for non-payment th
 | The answer to the enquiry | Why service stopped, or that it has resumed, and that payment restores it | External party: customers | yes (addressed to the customer contact) |
 | The recorded answer | What the customer asked and was told, for review afterwards | Held in Customer support; Support specialist | yes where it names the customer contact (open question 7) |
 | A disputed case taken by a person | A dispute of the stop or the charge, with what is known of it | Support specialist | yes |
+| A dispute of the stop | The customer's dispute of the stop, with what is known of it, sent on by the Support specialist | Revenue collection & billing operations, Management Team (steward survey, Finance & Investor Relations 6). Open: no context-map row yet | yes |
 | Notice of the stopped account | That an account's service has stopped (or resumed) | Customer success & accounts (same domain; graph edge, "recipient of notice when an account's service has stopped"); Customer success partner | Open, as for the status |
 
 ## Preconditions
@@ -55,7 +56,7 @@ Promises a customer whose service central billing has stopped for non-payment th
 
 1. A customer who asks about a stop for non-payment is told, from the stopped-service status, why the service stopped and that payment restores it; the answer is given without a person approving it first and is recorded for the Support specialist to review afterwards ("A customer whose service is stopped for non-payment is told why and what restores it"; graph description, mode and mode reason, candidate; the reviewer is *Proposed*).
 2. The team never stops, resumes or waives service for non-payment, never gives customer credit and never sends the notice of a stop or a resumption; a customer asking for any of these is pointed to card on file or prepayment ("The team neither resumes nor waives a stop, nor grants credit"; `pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment`, points 1, 3 and 4).
-3. A customer who disputes the stop or the charge has the case taken by the Support specialist, never answered by AI alone ("A disputed stop is taken by a person"; graph mode reason). What follows is Open (open question 4).
+3. A customer who disputes the stop or the charge has the case taken by the Support specialist, never answered by AI alone, and a dispute of the stop is sent on to Revenue collection & billing operations, which decides it; nothing about the dispute is decided here ("A disputed stop is taken by a person and sent to Revenue collection"; graph mode reason; steward survey, Finance & Investor Relations 6).
 4. Customer success & accounts is told that an account's service has stopped, and nothing is decided for the account by that notice alone ("Customer success learns that an account's service has stopped"; graph edge; `pt:journey/stopped-service-enquiry`, stage 3).
 5. A customer who asks after payment is told, from the status, that service has resumed; the team resumed nothing ("A customer is told that service has resumed"; `pt:journey/stopped-service-enquiry`, stage 4).
 

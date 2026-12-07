@@ -21,6 +21,9 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 14)
 ---
 
 # Complaint intake: capability contract

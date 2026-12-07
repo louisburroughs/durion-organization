@@ -12,6 +12,8 @@ sources:
   - bss:catalog/contract/legal-hold-handling
   - mgmt:catalog/contract/regulatory-filings-and-inspections
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Tax assessment handling

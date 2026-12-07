@@ -4259,7 +4259,6 @@ nodes:
           roles: ["mgmt:role/compliance-officer", "mgmt:role/enterprise-risk-officer"]
         - name: "Closure of the emergency and return to the teams"
           roles: ["mgmt:role/continuity-and-emergency-coordinator"]
-          gap: "How an emergency is closed and its decisions recorded is not defined."
         - name: "Review and feedback into the continuity plan and risk register"
           roles: ["mgmt:role/continuity-and-emergency-coordinator", "mgmt:role/enterprise-risk-officer", "pt:role/incident-coordinator", "bss:role/security-incident-responder"]
           gap: "No capability names a corporate review of a declared emergency; the post-incident reviews belong to the teams."
@@ -4271,14 +4270,14 @@ nodes:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "A Product Team has lost or corrupted customer data without a security breach and has acted on it"
+      trigger: "A Product Team learns that customer data has been lost or corrupted without a security breach"
       outcome: "The event and the actions taken are in the enterprise risk register, any resulting obligation is handled, and insurers and regulators are told where required"
       hands_from: ["Product Team: customer data loss handling"]
-      hands_to: ["Disputes & claims: a customer claim arising from the loss (customer-dispute-claim)"]
+      hands_to: ["Disputes & claims: a customer claim arising from the loss (customer-dispute-claim)", "The security incident journey, when a security cause is found later; Enterprise risk is still told (Risk & Compliance 4)"]
       stages:
         - name: "Handling of the loss inside the Product Team"
           roles: ["pt:role/site-reliability-engineer", "pt:role/incident-coordinator", "bss:role/data-steward"]
-        - name: "Report of the actions taken to Enterprise risk"
+        - name: "First report to Enterprise risk as soon as the loss is known"
           roles: ["pt:role/site-reliability-engineer", "mgmt:role/enterprise-risk-officer"]
         - name: "Check for legal, contractual or notice obligations"
           roles: ["mgmt:role/compliance-officer", "bss:role/contract-counsel", "bss:role/regulatory-advisor"]
@@ -4287,6 +4286,8 @@ nodes:
           roles: ["mgmt:role/enterprise-risk-officer"]
         - name: "Escalation to an emergency where it crosses teams"
           roles: ["mgmt:role/continuity-and-emergency-coordinator"]
+        - name: "Final report of the actions taken to Enterprise risk"
+          roles: ["pt:role/site-reliability-engineer", "mgmt:role/enterprise-risk-officer"]
   - id: mgmt:journey/ai-agent-risk-reporting
     type: Journey
     label: "Reporting the risk from Product Teams' AI agents"
@@ -4358,7 +4359,7 @@ nodes:
           roles: ["mgmt:role/compliance-officer", "mgmt:role/financial-controller", "mgmt:role/treasurer"]
         - name: "Testing by the outside auditor"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/compliance-officer", "mgmt:role/standards-steward", "mgmt:role/outside-auditor"]
-          gap: "The split between the outside financial audit (Governance), certification audits (Standards) and control testing (Compliance) is not spelled out."
+          gap: "Certification findings, a refusal or a loss reach Compliance from Standards as shortfalls that start remediation and a retest (Risk & Compliance 9); no capability edge carries them yet."
         - name: "Recording of shortfalls and agreement of fixes"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/standards-steward"]
         - name: "Reporting of control status to Enterprise risk"
@@ -33078,12 +33079,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (Introducing, running and retiring an internal system, stage 1)"
       note: "Same stage 1, 'Requirements with the owning function'."
-  - from: mgmt:capability/risk-assessment-and-treatment
-    to: mgmt:capability/delegated-limit-setting
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Setting and revising delegated limits, stages 2 and 3)"
-      note: "Stage 2 (risk and capital input) before stage 3 (drafting of the limits). No source says the drafting waits for the input, so not requires."
   - from: mgmt:capability/capital-allocation
     to: mgmt:capability/delegated-limit-setting
     type: precedes
@@ -36506,3 +36501,37 @@ edges:
     type: uses
     props:
       stage: 2
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: relates_to
+    props:
+      role: "Binding decisions in an emergency in the CEO's domain, for its duration only, reviewed afterwards; acts for the CTO if the CTO is unavailable"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1); domain map, Decisions from review, row on emergencies that cannot wait"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: relates_to
+    props:
+      role: "Binding decisions in an emergency in the CTO's domain, for its duration only, reviewed afterwards; acts for the CEO if the CEO is unavailable"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1); domain map, Decisions from review, row on emergencies that cannot wait"
+  - from: mgmt:journey/customer-data-loss-risk-report
+    to: pt:capability/customer-data-loss-handling
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/customer-data-loss-risk-report
+    to: mgmt:capability/enterprise-risk-register
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:capability/risk-assessment-and-treatment
+    to: mgmt:capability/enterprise-risk-register
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)"
+      note: "A risk is entered in the register before it is assessed."
+  - from: mgmt:capability/delegated-limit-setting
+    to: mgmt:capability/risk-assessment-and-treatment
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)"
+      note: "Risk assessment and treatment supplies the conditions the risk position requires."

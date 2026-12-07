@@ -95,6 +95,7 @@ Only capabilities of `bss:journey/service-change-or-retirement`, and only what t
 | Team decision log (`bss:capability/team-decision-log`) | precedes | Service agreement management | Stage 2 then stage 3; precondition 2 needs the decision recorded |
 | Service agreement management | precedes | Service request intake (`bss:capability/service-request-intake`) | Stage 3 then stage 4 (journey order only) |
 | Service level definition (`bss:capability/service-level-definition`) | requires | Service agreement management | Its precondition 3 ("A service agreement is in force for the service") and guarantee 2 (levels in step with the agreement in force) hold only because this capability produced the agreement (`bss:catalog/contract/service-level-definition`) |
+| Service standards alignment (`mgmt:capability/service-standards-alignment`) | precedes | Service agreement management | For a new Business Support service, the check against the service standards is finished before the agreement is made (Service Management 5; precondition 5). Replaces any `parallel_with` between the two |
 | Service agreement management | precedes | Service catalog publication (`bss:capability/service-catalog-publication`) | Stage 3 then stage 5; whether a listing change needs the agreement first is Business Support's open question (`bss:catalog/capability/service-catalog-publication`, open question 9) |
 
 ## Links

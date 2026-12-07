@@ -126,7 +126,7 @@ Edges to other capabilities of `bss:journey/vulnerability-remediation`. Report o
 
 ## Open questions
 
-1. Settled in part: one notice for a vulnerability, from Vulnerability tracking, with the rating following (Data Management & Security 6; guarantee 10). How a correction or withdrawal is joined to it is open (entry, open question 1). The codes `tech.undecided.advisory-order-against-security-rating` and `tech.undecided.advisory-reach-beyond-register` are no longer used here.
+1. Settled in part: one notice for a vulnerability, from Vulnerability tracking, with the rating following (Data Management & Security 6; guarantee 10). How a correction or withdrawal is joined to it is open (entry, open question 1). The undecided error rows for the order against the rating and for reach beyond the register were removed.
 2. Whether, and by when, an adopting team must act (entry, open question 2).
 3. Settled: adoption counts from each team's shipped-component records (Architecture & Standards 9; Data Management & Security 6). A context-map row for reading those records is still needed (entry, open question 3).
 4. The hand-overs with no context-map row, in both directions with Business Support and out to Product engineering (entry, open question 4).

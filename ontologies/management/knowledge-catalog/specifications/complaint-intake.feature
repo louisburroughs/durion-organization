@@ -6,7 +6,8 @@
 #          "Who owns employee relations ...?", "Who handles a complaint about a Management Team member?"),
 #          ontologies/management/domain-models/journey-map.md (Handling a conduct complaint; Handling a wage complaint),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason, relates_to edges),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5; Team Management 8, 9),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 14)
 # rules: mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance,
 #        mgmt:catalog/policy/people-risk-reported-in-aggregate-only
 # Not covered, because undecided: what a complaint holds; a person at intake named in the complaint; who says a

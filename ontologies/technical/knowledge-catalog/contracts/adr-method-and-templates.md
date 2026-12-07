@@ -100,7 +100,7 @@ Edges to other capabilities of `tech:journey/specification-method-release` only.
 
 ## Open questions
 
-1. Settled: ADR practice sits here, DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10; guarantee 6). What the link carries is not defined. The code `tech.undecided.adr-practice-overlap-not-settled` is no longer used here.
+1. Settled: ADR practice sits here, DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10; guarantee 6). What the link carries is not defined. The undecided error row for the overlap was removed.
 2. How the method reaches Product Teams (entry, open question 2): precondition 4 and the first output are open.
 3. How teams learn that the method changed (entry, open question 3).
 4. Which Product Team capability records ADRs (entry, open question 4). What a team's ADR links to is settled (Product Development 16; guarantee 7).

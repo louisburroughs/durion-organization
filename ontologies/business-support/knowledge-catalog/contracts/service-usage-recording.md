@@ -28,7 +28,8 @@ Promises Business Support's reporting, planning and satisfaction measurement tha
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The recorded service request | That a team asked, for which service, as the team worded it (output of Service request intake). In this journey: that a team asked for hiring or interviewing training | Service catalog & service levels (Service request intake; context-map row "service usage": "Requests are recorded as usage") | no. Open: whether the record names the person who asked (entry, Personal data) | always |
+| The recorded service request | That a team asked, for which service, as the team worded it (output of Service request intake). In this journey: that a team asked for hiring or interviewing training | Service catalog & service levels (Service request intake; context-map row "service usage": "Requests are recorded as usage") | no: the usage record takes the team and the service only (Team Management other 17) | for every service except screening |
+| Screening delivered | That a screening was delivered to the requesting team; no candidate data | Candidate screening support (`bss:capability/preliminary-candidate-screening`; People Enablement 1) | no | for a screening, after delivery |
 | The fixed rules for recording | What a usage record holds and how a request becomes one (graph, reason for the mode: "under fixed rules") | Open: not recorded. The Service demand analyst (`bss:role/service-demand-analyst`) contributes the "Shape of the usage record needed for reporting and planning" | no | always; Open (open question 2) |
 | What the team used beyond its request | That the service asked for was delivered | Open: no source says what it is or where it comes from (open question 1) | Open | Open |
 
@@ -36,11 +37,11 @@ Promises Business Support's reporting, planning and satisfaction measurement tha
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Recorded service usage | That a team requested a Business Support service, and which service; as a record of use and never as a charge | Held in Service usage & demand reporting, for Team usage reporting, Demand and capacity planning and Service satisfaction measurement (same subdomain); read by the Service demand analyst and the Service request coordinator | no. Open: to be reviewed by Privacy & data protection once the shape of the usage record is written (entry, open question 8) |
+| Recorded service usage | That a team requested a Business Support service, and which service; as a record of use and never as a charge | Held in Service usage & demand reporting, for Team usage reporting, Demand and capacity planning and Service satisfaction measurement (same subdomain); read by the Service demand analyst and the Service request coordinator | no: per team and per service only, no named individuals (Team Management other 17), subject to confirmation by Data Management & Security |
 
 ## Preconditions
 
-1. The team's service request has been recorded at intake (`bss:capability/service-request-intake`, contract guarantees 1 and 5; context map, "Requests are recorded as usage"; specification, first scenario).
+1. The team's service request has been recorded at intake (`bss:capability/service-request-intake`, contract guarantees 1 and 5; context map, "Requests are recorded as usage"; specification, first scenario); or, for a screening, Candidate screening support has reported that it was delivered (People Enablement 1; specification, screening scenario).
 2. Service usage has been recorded before it is read (specification, fifth scenario).
 
 ## Guarantees

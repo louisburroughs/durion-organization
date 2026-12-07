@@ -67,6 +67,7 @@ Promises a Product Team that its running product is observed, that its reliabili
 5. It handles no incident, changes nothing in production, keeps no record of what was promised, changes no register entry and decides no service credit or refund ("A failing or degraded product is detected and the detection is available for incident handling"; "Reliability monitoring keeps no record of what was promised and decides no service credit").
 6. The vendor services the product depends on are published, and a detected failure in one of them is sent as notice to Purchasing & outside services and to Product succession & continuity ("The vendor services the product depends on are published"; "A vendor's failure is noticed to Purchasing & outside services and Product succession & continuity"; Product Development 11).
 7. Whether the product's monitoring is working is available to the go-live readiness check; a product does not serve its first customers without working monitoring ("A product does not serve its first customers without working monitoring"; Product Development 6).
+8. The security events agreed with Security operations & incident response are forwarded from the product's observability to Security monitoring; watching them is Business Support's, not SRE's ("Agreed security events are forwarded to Security monitoring"; Data Management & Security 1).
 
 It promises nothing about how soon a failure is detected, what the targets are, or to whom measured reliability is reported outside SRE (open questions 2 and 3).
 
@@ -110,7 +111,7 @@ Not reported: `requires` on `pt:capability/production-infrastructure-operation` 
 - Specification: [`../specifications/reliability-monitoring.feature`](../specifications/reliability-monitoring.feature)
 - Rules: [`../policies/team-keeps-its-customer-contract-register.md`](../policies/team-keeps-its-customer-contract-register.md)
 - Decisions (domain map "Decisions from review" row, ADR or DDR): Product Team domain map, "Which Product Team subdomain keeps the record of service levels promised to customers?"
-- Cross-domain contracts it relies on: [`sales-customer-contracts-to-sre-service-levels-promised-to-each-customer.md`](sales-customer-contracts-to-sre-service-levels-promised-to-each-customer.md). The row "SRE | observability practices & tooling | Into the Product Team" exposes the Technical Team's practices and tooling, so its contract is the Technical Team's to write; none was found. "DevOps | SRE | operational signals" is inside one domain and has no contract of its own.
+- Cross-domain contracts it relies on: [`sales-customer-contracts-to-sre-service-levels-promised-to-each-customer.md`](sales-customer-contracts-to-sre-service-levels-promised-to-each-customer.md). The row "SRE | observability practices & tooling | Into the Product Team" (to be renamed "reliability and observability practices & tooling", Delivery Practices & Tooling 1) exposes the Technical Team's practices and tooling, so its contract is the Technical Team's to write; none was found. "DevOps | SRE | operational signals" is inside one domain and has no contract of its own.
 
 ## Open questions
 

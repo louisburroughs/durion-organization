@@ -49,6 +49,8 @@ Promises those who draft the corporate strategy that investor expectations and f
 2. Investor feedback is evidence: the choice of themes and goals remains the Management Team's ("Investor feedback informs the strategy and does not set it"; `mgmt:catalog/contract/strategic-theme-setting`, guarantee 4).
 3. Nothing is said to investors in reply except through Existing investor relations and as the disclosure policy in force allows; internal plans and the portfolio model are never exposed directly ("Taking feedback in does not bypass the disclosure policy").
 4. A summary is given as a summary only; nothing is given as the weighed view of what investors expect unless a person holding an accountable role has weighed it ("A summary of investor feedback is not its weighing"; rests on the candidate mode).
+5. Investor feedback is taken in only from Existing investor relations; feedback that reaches Strategy any other way is passed to Existing investor relations and not taken in directly ("Investor feedback comes only through Existing investor relations"; Strategy & Governance 2).
+6. An investor's expectation binds the strategy only through an agreement, a board seat or a vote; otherwise it is evidence ("An investor's expectation binds only through an agreement, a board seat or a vote"; Strategy & Governance 2).
 
 ## Error behaviour
 
@@ -62,8 +64,7 @@ All codes below are new with this contract, except `mgmt.not-found.disclosure-po
 | Something is to be said to investors in reply that has not been cleared under the disclosure policy | `mgmt.not-ready.reply-to-investors-not-cleared` | It does not leave the company | Take it through the disclosure gate, by way of Existing investor relations |
 | A reply is to go to investors from Strategy directly, not through Existing investor relations | `mgmt.not-permitted.reply-to-investors-outside-investor-relations` | Nothing is sent (guarantee 3) | Pass what is proposed to Existing investor relations |
 | Investor feedback is to be passed on as the corporate themes and goals | `mgmt.not-permitted.investor-feedback-passed-on-as-strategy` | Nothing is passed on as themes and goals (guarantee 2) | Take it to the drafting of themes and goals as evidence |
-| An investor's expectation is said to bind the strategy (an investor agreement, a board seat, a vote) | `mgmt.undecided.investor-expectation-binding-force` | Open | Stop and raise the open question (entry, open question 2) |
-| Feedback reaches a person in Strategy directly, or from an investor acting as a board member | `mgmt.undecided.investor-feedback-outside-investor-relations` | Open | Stop and raise the open question (entry, open question 3) |
+| Feedback reaches a person in Strategy directly, not through Existing investor relations | `mgmt.not-permitted.investor-feedback-outside-investor-relations` | It is not taken in (guarantee 5) | Pass it to Existing investor relations |
 | The feedback names an investor or a person | `mgmt.undecided.investor-named-in-feedback` | Open: nothing naming a person is recorded in Strategy meanwhile | Stop and raise the open question (entry, open question 4) |
 
 ## Rules enforced
