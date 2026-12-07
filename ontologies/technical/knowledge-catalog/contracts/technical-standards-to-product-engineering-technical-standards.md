@@ -11,7 +11,7 @@ context_map_link:
   carries: "technical standards"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/technical-standards, pt:subdomain/product-engineering, tech:capability/standards-publication-and-guidance]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/domain-models/journey-map.md, tech:catalog/capability/standards-publication-and-guidance, tech:catalog/specification/standards-publication-and-guidance, tech:catalog/contract/standards-publication-and-guidance, mgmt:catalog/contract/standards-to-product-engineering-approved-standards, pt:catalog/contract/architecture-and-framework-selection]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/domain-models/journey-map.md, tech:catalog/capability/standards-publication-and-guidance, tech:catalog/specification/standards-publication-and-guidance, tech:catalog/contract/standards-publication-and-guidance, mgmt:catalog/contract/standards-to-product-engineering-approved-standards, pt:catalog/contract/architecture-and-framework-selection, "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)"]
 ---
 
 # Technical standards to Product engineering, technical standards: cross-domain contract
@@ -35,9 +35,10 @@ Source capability: `tech:capability/standards-publication-and-guidance`. Receivi
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Guidance to meet an approved standard | Help to meet the standard, naming the approved standard and version it helps with | no | Once Standards has approved and published the standard (capability contract, precondition 1 and guarantee 1) |
-| A proposal marked as advice | A proposed standard Standards has not decided, shown as advice that binds nobody | no | When a proposal is shown to teams. Open: when (capability contract, precondition 2) |
-| The approved standard | The approved text | no | Open: whether it is exposed here or only on Standards' row (Open questions 2) |
+| Guidance to meet an approved standard | Help to meet the standard, naming the approved standard and version it helps with and the testable checks (steward survey, Architecture & Standards 5) | no | Once Standards has approved and published the standard (capability contract, precondition 1 and guarantee 1) |
+| A proposal marked as advice | A proposed standard Standards has not decided, shown as advice that binds nobody; marked "returned", with the reason, when Standards has returned it (Architecture & Standards 5) | no | When a proposal is shown to teams. Open: when (capability contract, precondition 2) |
+
+The approved text is not exposed here: Standards publishes it, on its own row (Architecture & Standards 5).
 
 ## Required
 
@@ -70,7 +71,6 @@ Kind of interface: help with a published constraint, open to every Product Team 
 | Guidance is taken as adding a requirement or as approving a choice | `tech.declined.standard-guidance-adds-no-requirement` | Decides within the approved standard; asks Standards for an exception if needed |
 | Guidance is asked for and none exists | `tech.not-found.standard-guidance-not-found` | Checks which standard is meant, or works from the approved standard |
 | A team's question is to be sent and no row carries it | `tech.undecided.standards-question-route-not-defined` | Either side stops and raises the open question |
-| Which side publishes the approved text is needed | `mgmt.undecided.standards-publication-boundary-with-technical-team` | Either side stops and raises the open question |
 
 ## Links
 
@@ -82,6 +82,6 @@ Kind of interface: help with a published constraint, open to every Product Team 
 ## Open questions
 
 1. **What the row carries.** Approved standards with help to meet them (graph description), or proposed standards offered as advice (Product Team contract), or both. Needs agreement from `pt-product-development`.
-2. **The boundary with Standards' row.** Whether the approved text crosses here as well as on "approved standards" (`mgmt.undecided.standards-publication-boundary-with-technical-team`; `mgmt:catalog/contract/standards-to-product-engineering-approved-standards`, open question 3). Needs agreement from `mgmt-shared-operations`.
+2. **The boundary with Standards' row.** Decided (steward survey, Architecture & Standards 5): Standards publishes the approved text on its own row; this row carries guidance naming the testable checks, and advice. `mgmt:catalog/contract/standards-to-product-engineering-approved-standards`, open question 3, is for `mgmt-shared-operations` to close.
 3. **Questions from teams.** The row is one-way; the graph's mode reason has AI answering teams' questions. No row carries a question into Technical standards.
 4. **New versions.** How long a team has to move to a new version (`mgmt.undecided.standard-version-and-transition-rules`).

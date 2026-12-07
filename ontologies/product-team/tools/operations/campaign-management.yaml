@@ -37,8 +37,23 @@ operations:
       - fact: "The marketing fund committed"
         from: "pt:subdomain/profit-participation-allocation"
         personal_data: false
-        required: open
-        note: "Whether a campaign may be funded otherwise is open (contract open question 1)."
+        required: conditional
+        note: "When the campaign is paid from the fund; a purchase from it is checked against what remains (steward survey, Go-to-Market 13)."
+      - fact: "The agreed operating budget"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: conditional
+        note: "Until a profit share exists (Go-to-Market 13). No context-map row carries it to Marketing."
+      - fact: "The published prices and plans"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+        note: "Go-to-Market 14."
+      - fact: "The team's sales channels"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+        required: always
+        note: "Go-to-Market 14."
       - fact: "The team's marketing goals"
         from: "pt:subdomain/marketing"
         personal_data: false
@@ -64,11 +79,12 @@ operations:
         to: "pt:role/product-marketer"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 7, 8]
     errors:
       - "pt.not-ready.marketing-material-not-approved"
       - "bss.declined.marketing-and-analysis-stay-with-team"
-      - "pt.undecided.campaign-funding-without-profit-share"
+      - "pt.not-ready.campaign-funding-not-available"
+      - "pt.declined.campaign-spend-beyond-marketing-fund"
       - "pt.undecided.campaign-plan-consensus"
       - "pt.undecided.marketing-compliance-check-before-release"
       - "pt.undecided.corporate-brand-rules-for-product-marketing"
@@ -86,7 +102,7 @@ operations:
       moment: before_effect
       what_is_approved: "The campaign plan and its spend, before anything is sent or spent."
     open: true
-    open_note: "Contract open questions 1, 2, 3 and 6: funding, consensus on the plan, compliance check, corporate brand and disclosure gate."
+    open_note: "Settled: funding (Go-to-Market 13) and published prices and channels as inputs (Go-to-Market 14). Still open, contract open questions 2, 3 and 6: consensus on the plan, compliance check, corporate brand and disclosure gate."
 
   - id: "pt:operation/campaign-management/approve-campaign-plan"
     purpose: "Approve a proposed campaign plan and its spend after checking it; or decline it."
@@ -113,10 +129,12 @@ operations:
         to: "pt:subdomain/marketing"
         personal_data: false
     preconditions: [1, 3]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 7]
     errors:
       - "pt.not-ready.campaign-plan-not-recorded"
       - "pt.declined.campaign-plan-not-accepted"
+      - "pt.not-ready.campaign-funding-not-available"
+      - "pt.declined.campaign-spend-beyond-marketing-fund"
     permission: "pt:permission/campaign-management/approve-campaign-plan"
     callers:
       roles:

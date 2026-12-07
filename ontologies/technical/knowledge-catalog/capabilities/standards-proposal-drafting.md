@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/contract/standards-publication-and-versioning
   - bss:catalog/policy/security-policies-published-once-for-every-team
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
 ---
 
 # Standards proposal drafting
@@ -109,6 +110,6 @@ None. A proposal names a standard, what it requires and what it draws on; it nam
 5. **After a decline.** A proposal may be "returned to the Technical Team with reasons" (Management journey outcome); whether it may be redrafted and submitted again, and how the reasons are kept, is not recorded.
 6. **Who drafts a working standard from a regulatory requirement.** "Whether Standards drafts the translated standard itself or asks the Technical Team to propose it is not set" (gap, `mgmt:journey/regulatory-requirement-to-standard`, stage 3; `mgmt.undecided.working-standard-drafting-route`).
 7. **The two context maps word the row differently.** Technical: "proposed ⇄ approved standards (Standards)", two-way; Management: "Technical standards", out to the Technical Team. Needs agreement from `mgmt-shared-operations`.
-8. **The boundary with publication.** Two publication capabilities exist (Management's publication and versioning; Technical's publication with guidance) and the boundary is not stated (`mgmt.undecided.standards-publication-boundary-with-technical-team`). This capability publishes nothing.
+8. **The boundary with publication.** Decided (steward survey, Architecture & Standards 5): Standards publishes the approved text; Technical standards publishes guidance naming the testable checks and marks advice for a returned proposal "returned" with the reason. This capability publishes nothing.
 9. **Role question, parked:** who holds the Standards proposer role is for the Management domain map's open questions.
 10. **Product ontology guideline proposals.** The decision (steward survey, Architecture & Standards 4) has Technical standards submit them; that this capability is the submitting step is a reading, to be confirmed with `tech-knowledge-engineering` and `mgmt-shared-operations`. `mgmt:journey/product-ontology-guideline-approval` would gain this capability at its submission stage (survey knock-on notes). Which Knowledge Engineering capability drafts them is that domain's.

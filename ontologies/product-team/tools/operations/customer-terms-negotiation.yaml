@@ -89,10 +89,11 @@ operations:
         to: "pt:subdomain/sales-customer-contracts"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "pt.not-ready.prices-and-plans-not-set"
       - "pt.not-ready.no-terms-to-negotiate"
+      - "pt.not-ready.expansion-setup-not-agreed"
       - "pt.declined.customer-credit-not-agreed"
       - "pt.undecided.negotiated-term-against-pricing-limit"
       - "pt.declined.prospect-blocked-by-screening"
@@ -104,7 +105,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether terms outside the set plans and prices need the team's consensus is open (contract open question 6). Settled: screening need not come first; a pending match does not stop negotiation, a blocked result ends it (steward survey, Go-to-Market 2)."
+    open_note: "Whether terms outside the set plans and prices need the team's consensus is open (contract open question 6). Settled: screening need not come first; a pending match does not stop negotiation, a blocked result ends it (steward survey, Go-to-Market 2); a negotiated expansion is one request with any renewal, with its setup agreed (Go-to-Market 15)."
 
   - id: "pt:operation/customer-terms-negotiation/record-negotiation-ended-without-agreement"
     purpose: "Record that a negotiation ended without agreed terms."

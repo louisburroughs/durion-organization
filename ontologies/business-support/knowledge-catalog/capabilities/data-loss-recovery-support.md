@@ -12,6 +12,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - bss:catalog/capability/vendor-dependency-advice
   - bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
 ---
 
 # Data loss recovery support
@@ -58,12 +59,12 @@ Settled by a recorded source:
 - **A security cause moves the case.** If a security incident lies behind the loss, Security operations & incident response takes over (graph edge; journey gap in `bss:journey/non-breach-customer-data-loss`, stage 2).
 - **Privacy & data protection joins when personal data is involved**, including the check of whether the loss triggers a notification duty (decision from review; graph edge).
 - **The report of actions taken is the Product Team's**; this capability helps prepare it (graph description and edge).
+- **Customer data inside a product is recorded as the Product Team's** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 16). So "who owns it" for lost customer data is the Product Team whose product holds it, as recorded in Business data ownership assignment.
 
 Not settled; each is an open question:
 
 - What the capability does when securing data-return terms with a vendor before any loss (this journey).
 - How the account of actions taken reaches Enterprise risk: no context-map row joins Data governance & stewardship and Enterprise risk.
-- What "who owns it" means for customer data: the business customer, the Product Team, or a business data owner assigned in Data governance & stewardship (Business data ownership assignment is used beside it in `bss:journey/non-breach-customer-data-loss`, stage 3).
 
 ## Rules it depends on
 
@@ -91,7 +92,7 @@ Nothing in the RAG covers a business's duties when customer data is lost or corr
 
 1. **Its part in this journey.** The graph places the capability at stage 4 of `bss:journey/vendor-dependency-preparation`, "Securing of exit and data-return terms". Its description covers recovery after a non-breach loss inside a product, not preparing data-return terms with a vendor. Either the stage should use another capability (for example a Data governance & stewardship capability on what data a vendor holds and who owns it, which the graph does not have), or this capability's description should be widened. A *Proposed* reading, not adopted here: at stage 4 the Data steward would help the team establish what customer data the vendor holds, who owns it and what state it should be returned in, for Contract drafting to put into the terms. Needs agreement from `bss-procurement-vendors` and `bss-legal`.
 2. **The account to Enterprise risk.** The graph makes Enterprise risk the "destination of the Product Team's report"; no context-map row carries the account from Data governance & stewardship, and the Product Team's map has no row to Enterprise risk for it either. Whether the help ends with a draft handed to the team is *Proposed* here.
-3. **"Who owns it"** for customer data (see Exceptions).
+3. **"Who owns it"** for customer data. Decided (Data Management & Security 16): the Product Team (see Exceptions).
 4. **What starts the help**: whether the team must ask, or whether every non-breach loss reported by a team reaches Data governance & stewardship. The context-map row is "Out to the team", a service.
 5. **Who approves a restore** during a customer data loss (`pt.undecided.restore-approver-in-incident`, Product Team): outside this capability, but the state to restore it establishes feeds it.
 6. **The notice to affected customers** sits in the Product Team's Customer support (graph edge); whether this capability helps draft it is not recorded.

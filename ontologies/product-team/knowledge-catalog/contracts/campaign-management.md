@@ -119,7 +119,7 @@ Precondition 3 is made true by `pt:capability/marketing-materials-production`, b
 
 ## Open questions
 
-1. Funding before a profit share exists, and what the "agreed budget" of the mode reason is. Needs agreement from `pt-finance`.
+1. Settled (Go-to-Market 13): before a profit share exists the agreed operating budget may fund campaigns; a purchase paid from the marketing fund is checked against the fund. Still open: no context-map row carries the operating budget from Team budget & P&L to Marketing. Needs agreement from `pt-finance`.
 2. Whether a campaign plan needs the team's consensus.
 3. The advertising and marketing-consent rules for each channel (US federal and state first, then Canada), and who checks a campaign against them; the RAG holds no source.
 4. How Marketing asks Purchasing & outside services to engage an agency or channel (no context-map row).

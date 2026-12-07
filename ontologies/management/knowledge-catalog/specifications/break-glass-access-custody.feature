@@ -9,7 +9,8 @@
 #          ontologies/management/domain-models/journey-map.md (Holding and using emergency access to
 #          critical accounts, stages and outcome),
 #          ontologies/technical/domain-models/journey-map.md (Handling a member's resignation, stage 4),
-#          ontologies/management/knowledge-graph/graph.yaml (the capability's mode and relates_to edges)
+#          ontologies/management/knowledge-graph/graph.yaml (the capability's mode and relates_to edges),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
 # rules: bss:catalog/policy/emergency-access-not-held-in-identity-access-management,
 #        mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
 # Scope: a critical account that a departing Technical Team member holds alone
@@ -44,3 +45,10 @@ Feature: Break-glass access custody
     When the account has to be recovered
     Then a person holding the Workplace technology administrator role uses the emergency access
     And no AI agent uses it
+
+  Scenario: A departing person's sole-held account goes into custody first
+    Given a person is leaving
+    And an account is held by that person alone
+    When the leaver's access is revoked
+    Then the account is taken into custody in Workplace technology & support
+    And no account is closed, licence released or device wiped before it is in custody and the legal hold check has cleared

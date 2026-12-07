@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [pt:capability/campaign-management]
 sources:
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -52,6 +54,11 @@ The campaign has run within its approved plan and spend and its review is approv
 
 ## Exceptions
 
+Settled by decision:
+
+- **Funding.** Until a profit share exists, the agreed operating budget may fund campaigns; a purchase paid from the marketing fund is checked against the fund; agreeing the profit-share split by consensus commits the fund (steward survey, Go-to-Market 13).
+- **Prices and channels.** A campaign takes the published prices and plans and the team's chosen channels as an input (Go-to-Market 14).
+
 Settled by the graph and the maps:
 
 - No campaign runs and nothing is spent on it until the accountable role has approved the plan and its spend (graph, mode reason; candidate).
@@ -61,7 +68,6 @@ Settled by the graph and the maps:
 
 Not settled; each is an open question:
 
-- How a campaign is funded when there is no profit share yet (gap in `pt:journey/marketing-campaign`, stage 1; domain map open question 4) (open question 1).
 - Whether a campaign plan is a collective decision the team agrees by consensus, or the accountable role's approval within the agreed marketing approach (open question 2).
 - Which advertising and marketing-consent rules a campaign must meet when it contacts prospects, and who checks them (open question 3).
 
@@ -86,7 +92,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. How a campaign is funded before the product makes a profit share, and whether the "agreed budget" of the mode reason is the committed marketing fund, the team's operating budget, or both. Needs agreement from `pt-finance`.
+1. Settled (Go-to-Market 13): the "agreed budget" is the committed marketing fund, or the agreed operating budget until a profit share exists. Still open: no context-map row carries the operating budget to Marketing; the gap at stage 1 of `pt:journey/marketing-campaign` is to be updated. Needs agreement from `pt-finance`.
 2. Whether a campaign plan needs the team's consensus, or only the accountable role's approval within the marketing approach the team agreed. Parked in the Product Team domain map's open questions.
 3. Which advertising and marketing-consent rules govern contacting prospects by each channel (US federal and state first, then Canada; the states are not listed), and who checks a campaign against them; the RAG holds no source, and the marketing campaign journey records the missing check at stage 3.
 4. How the team asks Purchasing & outside services to engage an agency or channel: no context-map row runs from Marketing to Purchasing & outside services.

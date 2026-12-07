@@ -42,11 +42,11 @@ operations:
         to: "bss:role/data-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6]
     errors:
       - "bss.not-found.data-asset-not-in-catalog"
       - "bss.declined.product-ontology-stays-with-team"
-      - "bss.undecided.customer-data-ownership-meaning"
+      - "bss.declined.customer-data-owned-by-product-team"
     permission: "bss:permission/business-data-ownership-assignment/propose-ownership"
     callers:
       roles:
@@ -54,7 +54,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether customer data inside a product is a business data asset owned here, and what an owner and a steward are, are open (contract open questions 1 and 2)."
+    open_note: "Decided (Data Management & Security 16): customer data inside a product is recorded as the Product Team's. What an owner and a steward are is open (contract open question 2)."
 
   - id: "bss:operation/business-data-ownership-assignment/record-ownership"
     purpose: "Record the owner and steward of a business data asset once the people concerned have agreed the owner's accountability."
@@ -80,13 +80,13 @@ operations:
         to: "bss:subdomain/data-governance-stewardship"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6]
     errors:
       - "bss.not-found.data-asset-not-in-catalog"
       - "bss.declined.data-ownership-not-agreed"
       - "bss.declined.product-ontology-stays-with-team"
       - "bss.declined.data-loss-restoration-stays-with-team"
-      - "bss.undecided.customer-data-ownership-meaning"
+      - "bss.declined.customer-data-owned-by-product-team"
       - "bss.undecided.data-owner-and-steward-kind"
     permission: "bss:permission/business-data-ownership-assignment/record-ownership"
     callers:

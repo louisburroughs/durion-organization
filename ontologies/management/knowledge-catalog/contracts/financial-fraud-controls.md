@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
 ---
 
 # Financial fraud controls: capability contract
@@ -35,7 +36,11 @@ Promises the corporation that transactions in payments, expenses, cards, billing
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The result of the check | That the transaction passed the controls, or that an anomaly was found. Open: whether and when a transaction is blocked or held (entry, open question 3) | The subdomain where the transaction arose | follows the input |
+| The result of the check | That the transaction passed the controls, or that an anomaly was found and the payment or claim is held; never a rejection (Finance & Investor Relations 9) | The subdomain where the transaction arose | follows the input |
+| The release of a hold | That a role other than the requester has released a held payment or claim (Finance & Investor Relations 9) | The subdomain where the transaction arose | follows the input |
+| The state of the alerts for a period | That every alert is cleared or carried forward with a reason (Finance & Investor Relations 9) | Period close (same subdomain) | no |
+| Findings, without names | What the controls found, with no person named (Finance & Investor Relations 9) | Compliance (Risk & Compliance) | no |
+| A finding implicating someone in Accounting & financial reporting | A named hand-over, for Compliance to have an outside investigator investigate (Finance & Investor Relations 9) | Compliance (Risk & Compliance) | yes |
 | A fraud alert | That a control found an anomaly, in which transaction and area | Financial controller, for review afterwards; financial fraud investigation (same subdomain). Held in Accounting & financial reporting | yes, flagged: an alert may point at a person |
 | Alerts and outcomes for review | The alerts raised and what became of each | Financial controller | yes, flagged |
 
@@ -54,6 +59,9 @@ Promises the corporation that transactions in payments, expenses, cards, billing
 5. An alert is available to financial fraud investigation as what was detected ("A flagged anomaly is available to start an investigation"; trigger of `mgmt:journey/suspected-financial-fraud`).
 6. The controls make no finding about a person; establishing the facts and the loss is left to financial fraud investigation ("Operating the controls establishes no facts about a person").
 7. No control is invented where none is recorded: where it is not stated what a control requires, the check stops on the open question and does not pass or block by guess (entry, open question 2; no scenario).
+8. A control may hold a payment or claim but never rejects it; a held item is released only by a role other than the one that requested it ("A control holds but never rejects, and another role releases"; Finance & Investor Relations 9).
+9. For each period, every alert is cleared or carried forward with a reason before the period may lock ("A period locks only with every fraud alert cleared or carried forward"; Finance & Investor Relations 9).
+10. Findings reach Compliance without names, except a finding that implicates someone in Accounting & financial reporting, which passes to Compliance by named hand-over so that Compliance has it investigated by an outside investigator ("Findings reach Compliance without names"; Finance & Investor Relations 9).
 
 ## Error behaviour
 
@@ -63,11 +71,11 @@ All codes are *new*, proposed in this run's notes. No scenario covers the `undec
 | --- | --- | --- | --- |
 | The controls are to be operated and no fraud-prevention strategy has reached Accounting & financial reporting | `mgmt.not-ready.fraud-prevention-strategy-not-received` | No control is operated as if the strategy called for it | Asks Compliance for the strategy |
 | A transaction is to be checked and what the controls for its area require is not recorded | `mgmt.undecided.fraud-controls-not-defined` | The transaction is neither passed nor blocked by guess (guarantee 7) | Stops and raises the open question (entry, open question 2) |
-| A control would block or hold a transaction | `mgmt.undecided.transaction-held-by-fraud-control` | Open: no rule says who releases it or what the team or person is told | Stops and raises the open question (entry, open question 3) |
+| A held payment or claim is to be released by the role that requested it, or a control is to reject a transaction | Code to be added (see the knock-on notes for this domain) | The item stays held and is not rejected (guarantee 8) | Has a role other than the requester release it |
 | It is asked what the AI may block by itself | `mgmt.undecided.fraud-control-ai-limits-not-set` | Open | Stops and raises the open question (entry, open question 5) |
-| A period is to be locked and it is asked what the controls must show first | `mgmt.undecided.fraud-controls-at-period-lock` | Nothing is added as a condition of the lock by this contract | Stops and raises the open question (entry, open question 4) |
+| A period is to be locked and an alert for it is neither cleared nor carried forward with a reason | Code to be added (see the knock-on notes for this domain) | The period does not lock (guarantee 9) | Clears the alert or carries it forward with a reason |
 | A finding about a person is asked of the controls | `mgmt.not-permitted.finding-about-a-person-by-fraud-controls` | No finding is made (guarantee 6); the alert stands as what was detected | Takes the matter to financial fraud investigation |
-| An alert concerns the accountable role holder or someone who applies the controls | `mgmt.undecided.fraud-alert-about-controls-operator` | The alert is kept; it is not reviewed by the person it concerns by assumption | Stops and raises the open question (entry, open question 6) |
+| An alert concerns the accountable role holder or someone else in Accounting & financial reporting | None: the alert passes to Compliance by named hand-over (guarantee 10) | It is not reviewed by the person it concerns; Compliance has an outside investigator investigate | Hands it to Compliance |
 | A control is to be changed | `mgmt.undecided.fraud-control-change-authority` | The control stays as it was | Stops and raises the open question (entry, open question 7) |
 | A transaction arises in an area the description does not name (payroll) | `mgmt.undecided.fraud-controls-outside-named-areas` | Nothing is assumed about the area | Stops and raises the open question (entry, open question 8) |
 | Alerts are asked for and none exists for the area or period | `mgmt.not-found.fraud-alert-not-found` | Nothing is returned as an alert | Checks the area and the period |
@@ -84,7 +92,7 @@ Edges to other capabilities of the journey *Closing the books for a period* (`mg
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Financial fraud controls | parallel_with | Period close (`mgmt:capability/period-close`) | Both are used in stage 5, "Review and lock of the period". Whether the lock waits on the controls is open (entry, open question 4), so no `requires` is claimed |
+| Period close (`mgmt:capability/period-close`) | requires | Financial fraud controls | *Proposed after Finance & Investor Relations 9*, replacing `parallel_with` (the graph is not changed here): the period locks only with every alert cleared or carried forward |
 | Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`) | precedes | Financial fraud controls | Order only: stages 2 and 4 come before stage 5. The books are an area the controls cover; no precondition here rests on a bookkeeping guarantee |
 
 ## Links
@@ -98,10 +106,10 @@ Edges to other capabilities of the journey *Closing the books for a period* (`mg
 ## Open questions
 
 1. The content of the strategy and of the controls (entry, open questions 1 and 2): guarantees 1 and 2 promise that controls run, not what they test.
-2. Blocking and holding (entry, open question 3): the Outputs table leaves it open, and no operation holds or releases a transaction.
-3. What the controls do at the lock of a period (entry, open question 4): the only thing `mgmt:journey/period-close` asks of this capability, and it is not recorded.
-4. The limits the AI works within (entry, open question 5).
-5. Review of an alert about someone who operates the controls (entry, open question 6).
+2. Settled: hold, never reject, and release by another role (Finance & Investor Relations 9). No operation yet holds or releases a transaction; one is needed (knock-on notes).
+3. Settled: the period locks only with every alert cleared or carried forward with a reason (Finance & Investor Relations 9).
+4. The limits the AI works within (entry, open question 5); holding is now within them.
+5. Settled: an alert about someone in Accounting & financial reporting goes to Compliance by named hand-over (Finance & Investor Relations 9). The context-map row for findings to Compliance does not exist yet.
 6. Who changes a control (entry, open question 7): no guarantee covers a change.
 7. The control status for Compliance's testing and fraud risk for Enterprise risk cross a domain boundary with no context-map row (entry, open question 9).
 8. Which security, privacy and retention rules bind the alerts (entry, Personal data).

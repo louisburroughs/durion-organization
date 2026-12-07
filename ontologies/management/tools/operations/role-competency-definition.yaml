@@ -64,7 +64,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2 and 4: whether competencies are part of the role and pay frameworks, that no context-map row carries them to the other teams, and whether a role may be published without them."
+    open_note: "Competencies are published with each role (steward survey Human Resources 12). No context-map row carries them to the other teams (contract open question 2)."
 
   - id: "mgmt:operation/role-competency-definition/check-need-against-published-roles"
     purpose: "Compare a described need for a role with the competencies of the published roles, to find whether an existing role fits."
@@ -73,14 +73,14 @@ operations:
       Use it in the journey "Adding a role a team needs", after a need has been described and
       before any new role is defined. It changes nothing and defines no role.
     when_not_to_use: >-
-      Do not use it to answer a team's request: whether a team may request a new role, and what
-      counts as a fit, are not decided. It never decides which role a team hires for.
+      Do not use it to answer a team's request: the Management Team decides (steward survey Human
+      Resources 12), and what counts as a fit is not decided. It never decides which role a team hires for.
     inputs:
       - fact: "A team's described need"
         from: "open"
         personal_data: false
-        required: open
-        note: "No context-map row carries a team's request for a role to Talent acquisition; whether a team may ask is not decided."
+        required: always
+        note: "A team may request a role (steward survey Human Resources 12); no context-map row carries the request to Talent acquisition."
     outputs:
       - fact: "The result of matching a described need: which published role fits, or that none fits"
         to: "open"
@@ -97,7 +97,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Guarantee 5 is open: contract open question 3 (whether a team may request a role that is not published, and how its need is matched)."
+    open_note: "Guarantee 5 is open: how a need is matched is not decided (contract open question 3)."
 
   - id: "mgmt:operation/role-competency-definition/propose-role-competencies"
     purpose: "Draft the competencies a role requires, for approval."
@@ -118,7 +118,7 @@ operations:
         from: "tech:subdomain/onboarding-capability-assessment"
         personal_data: false
         required: conditional
-        note: "When the role is a technical one. Open: no context-map row carries it."
+        note: "When the role is a technical one; read, and it must fit the competencies (steward survey Human Resources 12). Open: no context-map row carries it."
       - fact: "Reward and advancement signals"
         from: "mgmt:subdomain/talent-retention"
         personal_data: false
@@ -127,18 +127,17 @@ operations:
       - fact: "A team's described need"
         from: "open"
         personal_data: false
-        required: open
-        note: "Only if it is decided that a team may request a new role."
+        required: conditional
+        note: "When a team has requested the role and the Management Team decided to define it (steward survey Human Resources 12); no context-map row carries the request."
     outputs:
       - fact: "The drafted competencies of the role, awaiting approval"
         to: "mgmt:role/people-and-pay-framework-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 7, 8]
     errors:
       - "mgmt.not-ready.role-not-identified"
       - "mgmt.undecided.new-role-request"
-      - "mgmt.undecided.competencies-and-technical-skills-framework"
     permission: "mgmt:permission/role-competency-definition/propose-role-competencies"
     callers:
       roles:
@@ -152,7 +151,7 @@ operations:
       moment: before_effect
       what_is_approved: "The competencies the role requires, before they stand as part of the role frameworks."
     open: true
-    open_note: "Precondition 1 is open for a role a team asks for (contract open question 3); how the technical skills framework is kept in line is open."
+    open_note: "The skills framework must fit the competencies and a team's request is decided by the Management Team (steward survey Human Resources 12). How fast a request is answered is open (contract open question 3)."
 
   - id: "mgmt:operation/role-competency-definition/approve-role-competencies"
     purpose: "Approve drafted competencies so that they stand as the competencies of the role."
@@ -172,7 +171,7 @@ operations:
         to: "mgmt:subdomain/talent-acquisition"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 6]
     errors:
       - "mgmt.declined.role-competencies-not-accepted"
     permission: "mgmt:permission/role-competency-definition/approve-role-competencies"
@@ -194,4 +193,4 @@ events: []
 open_questions:
   - "No event is defined: no cross-domain contract names the competencies. The contract for the row to Business Support exposes the published roles and their base pay rates only (contract open question 1)."
   - "No context-map row carries the competencies to the Technical Team or to Candidate screening support, the technical skills framework in, or a team's request for a role in (contract open question 2)."
-  - "Whether a team may request a role that is not published is not decided, so no request operation is designed; the matching query is marked open."
+  - "A team may request a role and the Management Team decides (steward survey Human Resources 12); no request operation is designed for the team's side, and no context-map row carries the request. The contract for the row to Business Support should now expose the competencies (steward survey Human Resources 12)."

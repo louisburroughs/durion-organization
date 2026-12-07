@@ -70,7 +70,7 @@ operations:
         to: "mgmt:subdomain/procurement"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2]
+    guarantees: [2, 7]
     errors:
       - "mgmt.not-found.licence-not-tracked"
       - "mgmt.not-ready.no-licence-available"
@@ -84,7 +84,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Whether a use is reported directly or read from the asset register, and whether the tracking names the person, are open (contract open question 1)."
+    open_note: "Whether a use is reported directly or read from the asset register, and whether the tracking names the person, are open (contract open question 1). A leaver's licence stays in use until the legal hold check clears (Shared Operations 14); no operation releases it yet, and the new code mgmt.not-ready.legal-hold-check-not-cleared is to be defined in errors.md."
 
   - id: "mgmt:operation/renewal-and-licence-tracking/record-licence-need"
     purpose: "Record a reported need for a licence the corporation does not hold, and show it to the Corporate buyer for purchase."
@@ -105,7 +105,7 @@ operations:
         to: "mgmt:role/corporate-buyer"
         personal_data: false
     preconditions: [3]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 6]
     errors:
       - "mgmt.not-found.licence-not-tracked"
       - "mgmt.not-permitted.tracking-places-no-order"

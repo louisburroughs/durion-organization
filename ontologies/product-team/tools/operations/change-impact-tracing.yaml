@@ -111,8 +111,11 @@ operations:
       - fact: "The report for re-prioritization, in this journey"
         to: "pt:role/roadmap-steward"
         personal_data: false
+      - fact: "The changed entries, for help content"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
     preconditions: [1]
-    guarantees: [2, 3, 4, 5]
+    guarantees: [2, 3, 4, 5, 6]
     errors:
       - "pt.not-found.impact-report-not-found"
       - "pt.not-permitted.tracing-changes-nothing"

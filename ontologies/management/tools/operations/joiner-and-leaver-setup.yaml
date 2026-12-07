@@ -75,7 +75,7 @@ operations:
         to: "bss:subdomain/identity-access-management"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [3]
+    guarantees: [3, 4]
     errors:
       - "mgmt.not-ready.no-joiner-signal"
       - "mgmt.undecided.security-and-access-policies-not-defined"
@@ -86,7 +86,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Where granting access sits was decided on 4 December 2026 (split: the joiner setup creates the accounts, Identity & access management grants the access; contract open question 2, answered). Still open: what the request says about the access needed (entry open question 5), and the cross-domain contract for the request, which is not yet written (contract open question 3)."
+    open_note: "Where granting access sits was decided on 4 December 2026 (split: the joiner setup creates the accounts, Identity & access management grants the access; contract open question 2, answered). Only payroll, finance or billing access needs an approval, given in Identity & access management (Shared Operations 13). Still open: what the request says about the access needed (entry open question 5), and the cross-domain contract for the request, which is not yet written (contract open question 3)."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/record-joiner-equipped"
     purpose: "Record that the new employee has a working device, the company software and the accounts, all within the policies."
@@ -107,12 +107,17 @@ operations:
         personal_data: true
         required: always
         note: "Open: no cross-domain contract carries the outcome back yet (contract open question 3)."
+      - fact: "That a missing licence is bought"
+        from: "mgmt:capability/corporate-purchasing"
+        personal_data: false
+        required: conditional
+        note: "When a licence the standard bundle needs was missing; set-up waits for it (Shared Operations 13)."
     outputs:
       - fact: "That the new employee is equipped"
         to: "open"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 4, 5]
     errors:
       - "mgmt.not-ready.no-device-available"
       - "mgmt.not-ready.access-not-granted"
@@ -128,6 +133,75 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "Who is told that the new employee is equipped, and what happens when the person is not equipped by the first day or the hire does not go ahead, are open (contract open question 4; entry open question 7)."
+
+  - id: "mgmt:operation/joiner-and-leaver-setup/request-missing-licence"
+    purpose: "Start a corporate purchase for a licence the standard bundle needs and a joiner lacks, and hold the set-up until it is bought."
+    kind: command
+    when_to_use: >-
+      Use it when the standard software bundle is being set up for a new employee and a licence it
+      needs is missing.
+    when_not_to_use: >-
+      Do not use it to buy anything outside the standard bundle, or to approve the purchase: the
+      order is approved and placed in corporate purchasing.
+    inputs:
+      - fact: "The joiner signal"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The need for a purchase of a missing licence"
+        to: "mgmt:capability/corporate-purchasing"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-ready.no-joiner-signal"
+    permission: "mgmt:permission/joiner-and-leaver-setup/request-missing-licence"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Shared Operations 13. The new code mgmt.not-ready.licence-not-bought is to be defined in errors.md before it is listed here; the need names the licence, never the joiner."
+
+  - id: "mgmt:operation/joiner-and-leaver-setup/request-leaver-access-revocation"
+    purpose: "On a departure, ask for the leaver's access to be revoked at once, put any account only the leaver held into break-glass custody, and hold closing, releasing and wiping until the legal hold check clears."
+    kind: command
+    when_to_use: >-
+      Use it when a person is leaving.
+    when_not_to_use: >-
+      It closes no account, releases no licence and wipes no device: those wait for the legal hold
+      check to clear. It does not revoke access itself; Identity & access management does.
+    inputs:
+      - fact: "The leaver signal"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: no context-map row carries it (contract open question 6)."
+      - fact: "That the legal hold check has cleared"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "Before anything is closed, released or wiped (Shared Operations 14). Where the check sits is for mgmt-risk-compliance."
+    outputs:
+      - fact: "The request to revoke a leaver's access"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+      - fact: "A sole-held account for custody"
+        to: "mgmt:capability/break-glass-access-custody"
+        personal_data: false
+    preconditions: []
+    guarantees: [6]
+    errors: []
+    permission: "mgmt:permission/joiner-and-leaver-setup/request-leaver-access-revocation"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Only the order of steps from Shared Operations 14 is designed. The leaver signal, the legal hold check and the cross-domain contract for revoking access are open (contract open question 6); the new code mgmt.not-ready.legal-hold-check-not-cleared is to be defined in errors.md. The graph's secondary mode has a role holder confirm a leaver's access is closed; that confirmation is not designed here."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/check-joiner-setup"
     purpose: "Tell how far the setup of a new employee has got: device, company software and accounts."
@@ -165,7 +239,7 @@ operations:
 events: []
 
 open_questions:
-  - "Only the joiner side is designed. The leaver side (recovering devices, closing accounts, the role holder's confirmation in the graph's secondary mode) has no contract yet, so no operation is defined for it."
+  - "Of the leaver side only the order of steps from Shared Operations 14 is designed (request-leaver-access-revocation). Recovering devices, closing accounts after the legal hold check and the role holder's confirmation in the graph's secondary mode have no operation yet. The two operations added for Shared Operations 13 and 14 need permissions.yaml and access-capabilities.yaml regenerated."
   - "No event is defined: the joiner signal, the request for access and its outcome, and the security and access policies each cross a domain or team boundary with no cross-domain contract. A context-map row for the access hand-over (Workplace technology & support and Identity & access management) is being added with the decision of 4 December 2026; its cross-domain contract is the next step (contract open question 3). The joiner signal and the policies still have no context-map row."
   - "The decision of 4 December 2026 places creating the new employee's accounts in this capability. No operation is defined for it: the contract has no separate guarantee for creating the accounts."
   - "The joiner signal is an input fact from Talent acquisition, not a command with an approval: the setup never gates the hire."

@@ -17,6 +17,8 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 ---
 
 # Capability assessment: capability contract
@@ -36,7 +38,7 @@ Promises a person placed in the Technical Team, and development planning that wo
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The assessment | What the person can already do and where the person needs to grow, against the approved framework | Onboarding & capability assessment (Development planning; the Capability assessor role); held in Onboarding & capability assessment. Open: what may be held and who else may read it (entry, open question 2) | yes |
+| The assessment | What the person can already do and where the person needs to grow, against the approved framework | Mentoring & skill growth (Mentor matching, which matches the mentor from it first; Talent Development 8); Onboarding & capability assessment (Development planning; the Capability assessor role). Kept in the Technical Team's own record, in Onboarding & capability assessment, and not reported to the Management Team (Talent Development 5). Open: who else may read it and for how long (entry, open question 2) | yes |
 | Prepared evidence, awaiting the assessor's judgement | Exercises prepared and evidence summarised for the Capability assessor | Capability assessor (role) | yes |
 
 ## Preconditions
@@ -49,8 +51,9 @@ Promises a person placed in the Technical Team, and development planning that wo
 1. The assessment states what the person can already do and where the person needs to grow ("An onboarded person is assessed against the approved technical skills framework"; graph description).
 2. The assessment is measured against the approved technical skills framework, never against a draft of it (same scenario; "No assessment is measured against a framework that is not approved"; `tech:catalog/contract/technical-skills-framework`, guarantees 1 and 2).
 3. An assessment is the judgement of a person holding the Capability assessor role. Exercises an AI agent prepares and evidence it summarises are not given as the assessment ("Prepared evidence is not an assessment until the Capability assessor has judged it"). Rests on the capability's candidate mode.
-4. A recorded assessment passes on to development planning ("An assessment passes on to development planning"; journey stage 5).
+4. A recorded assessment passes on to mentor matching, which matches a mentor from it, and to development planning, where the person and the matched mentor agree the plan ("An assessment passes on to mentor matching and development planning"; Talent Development 8).
 5. An assessment never makes, changes or ends the person's employment or placement, and sets no published role and no base pay ("An assessment leaves employment, role and base pay as the Management Team set them").
+6. An assessment is kept in the Technical Team's own record and is not reported to the Management Team; only named advancement and transfer outcomes are, from Advancement and transfer reporting ("An assessment stays in the Technical Team's own record"; Talent Development 5).
 
 ## Error behaviour
 
@@ -67,6 +70,7 @@ Promises a person placed in the Technical Team, and development planning that wo
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 5.
 - `mgmt:catalog/policy/published-roles-and-base-pay`: point 1 (guarantee 5).
 - No policy or invariant on assessment itself exists (entry, Rules it depends on). Guarantee 3 rests on the candidate mode only.
+- Technical steward survey decisions of 7 December 2026: Talent Development 8 (guarantee 4), Talent Development 5 (guarantee 6).
 
 ## Related capabilities
 
@@ -76,7 +80,8 @@ Edges to other capabilities of `tech:journey/new-hire-onboarding-and-assessment`
 | --- | --- | --- | --- |
 | Capability assessment | requires | New-hire onboarding (`tech:capability/new-hire-onboarding`) | Precondition 1 holds only because onboarding passes the person on (its guarantee 5; stages 3 and 4) |
 | Capability assessment | requires | Technical skills framework (`tech:capability/technical-skills-framework`) | Precondition 2 holds only because the framework has been approved there (its guarantees 1 and 2; both in stage 4) |
-| Development planning (`tech:capability/development-planning`) | requires | Capability assessment | Its precondition 1 holds only because an assessment was recorded (guarantee 4; stages 4 and 5). Reported from the other side as well |
+| Development planning (`tech:capability/development-planning`) | requires | Capability assessment | Its precondition 1 holds only because an assessment was recorded (guarantee 4). Reported from the other side as well |
+| Mentor matching (`tech:capability/mentor-matching`) | requires | Capability assessment | Its precondition 1 holds only because an assessment was recorded (guarantee 4; Talent Development 8). Proposed; replaces "Mentor matching requires Development planning" in the graph |
 
 No edge is reported to the capabilities of stages 1 and 2: they reach this capability only through New-hire onboarding.
 
@@ -85,14 +90,14 @@ No edge is reported to the capabilities of stages 1 and 2: they reach this capab
 - Capability entry: [`../capabilities/capability-assessment.md`](../capabilities/capability-assessment.md)
 - Specification: [`../specifications/capability-assessment.feature`](../specifications/capability-assessment.feature)
 - Rules: [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md), [`published-roles-and-base-pay`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md)
-- Decisions: none names capability assessment. The Technical domain map gives the subdomain's responsibility ("assessing their capabilities").
+- Decisions: Technical steward survey, 7 December 2026, Talent Development 5 and 8. The Technical domain map gives the subdomain's responsibility ("assessing their capabilities").
 - Cross-domain contracts it relies on: none. The passes from onboarding and to development planning stay inside one subdomain; the Mentor's observations stay inside Talent Development, whose subdomains may share a model.
 
 ## Open questions
 
 1. What an assessment consists of (entry, open question 1). The contract names kinds of fact only.
-2. What the Technical Team may hold about the person's assessment, and who may read it (entry, open question 2). No output to the person, a receiving team or the Management Team is promised.
+2. Partly settled (Talent Development 5): the assessment stays in the Technical Team's own record and goes to the Management Team only as part of a named advancement or transfer outcome. Who else may read it, and for how long, stays open (entry, open question 2).
 3. A disputed assessment (entry, open question 3): `tech.undecided.assessment-disputed-by-person` stands in for the answer.
 4. Precondition 1 is written for the initial assessment only; a reassessment and a periodic assessment have no recorded precondition (entry, open question 6).
-5. Whether anything is reported to the Management Team, and whether Team Management reads the assessment before the first responsibilities and TMLU (entry, open questions 4 and 7). No context-map row carries either.
+5. *Partly closed (Talent Development 5):* nothing from the assessment is reported to the Management Team. Whether Team Management reads the assessment before the first responsibilities and TMLU stays open (entry, open question 7); the first TMLU takes the development plan and the mentor match (Talent Development 9).
 6. Whether any law bears on the assessment or its record (entry, open question 9). No source is in the RAG, so no check is in this contract.

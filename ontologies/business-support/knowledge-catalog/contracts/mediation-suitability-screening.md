@@ -29,7 +29,6 @@ Promises people who ask for conflict coaching that the Conflict coach checks, be
 | The kind of matter | Whether the matter is a disagreement coaching and advice can help with, or a conduct or wage complaint | `bss:role/mediator`, and the people who asked; it stays in the engagement. What is kept of it is open (open question 7) | yes: about a named person, and sensitive where it is a complaint |
 | That the person is to be told the complaint route | That complaint route signposting applies | Team & individual coaching (`bss:capability/complaint-route-signposting`, a candidate with no contract yet) | yes |
 
-
 That conflict coaching was not the applicable step is **not** an output: the process history the Management Team learns on escalation lists the steps taken and nothing of their content or result (steward survey, Coaching & Advice 2). A complaint is **not** an output: nothing is reported to Human Resources or to Governance by this capability. The person reports, or does not.
 
 ## Preconditions
@@ -55,7 +54,7 @@ That conflict coaching was not the applicable step is **not** an output: the pro
 | Somebody outside the engagement asks what was said or whether a complaint was raised | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing is passed on | Nothing; a complaint, if made, is followed where it was made |
 | The person told the route does not report, and it must be known whether Business Support must do anything more | `bss.undecided.complaint-heard-in-conflict-coaching` | Nothing said is passed on by this capability | Raises the open question (open question 2) |
 | The matter holds both a disagreement and a complaint | `bss.undecided.matter-both-disagreement-and-complaint` | Open: no source says conflict coaching stops; none says it goes on | Raises the open question (open question 3) |
-| It is to be recorded, for the process history, that conflict coaching was not the applicable step | `bss.undecided.coaching-not-applicable-record` | Nothing is recorded | Raises the open question (open question 1) |
+| It is to be recorded, for the process history, that conflict coaching was not the applicable step | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing is recorded for the process history (steward survey, Coaching & Advice 2) | Nothing; the process history lists only the steps taken |
 | Something about a check is to be kept | `bss.undecided.suitability-check-record` | Nothing said, and no result, is recorded | Raises the open question (open question 7) |
 
 ## Rules enforced
@@ -72,7 +71,7 @@ Edges to capabilities of `mgmt:journey/escalated-deadlock-resolution` only.
 | --- | --- | --- | --- |
 | `bss:capability/disagreement-mediation` | requires | `bss:capability/mediation-suitability-screening` | Precondition 2 of the conflict coaching contract ("the matter is a disagreement between people"; it names this capability) holds because of guarantee 1 here. Both are in stage 2; the check also runs during the coaching. If the steward folds the check into conflict coaching (open question 6), the edge falls away |
 
-No edge to `bss:capability/escalation-process-history` (stage 4): the only link is the record that conflict coaching was not the applicable step, and whether that record exists is open (open question 1). No edge to the capabilities of stage 1 or stage 3: only the order of the stages links them.
+No edge to `bss:capability/escalation-process-history` (stage 4): the record that conflict coaching was not the applicable step is not kept for it (steward survey, Coaching & Advice 2). No edge to the capabilities of stage 1 or stage 3: only the order of the stages links them.
 
 ## Links
 
@@ -85,7 +84,7 @@ No edge to `bss:capability/escalation-process-history` (stage 4): the only link 
 
 ## Open questions
 
-1. Whether "conflict coaching was not the applicable step" may be recorded for the process history (entry, open question 1).
+1. Closed: "conflict coaching was not the applicable step" is not recorded for the process history (steward survey, Coaching & Advice 2; entry, open question 1).
 2. What law bears on a complaint heard in conflict coaching, and what Business Support must do when the person does not report (entry, open question 2). None is stated.
 3. A matter that holds both a disagreement and a complaint (entry, open question 3).
 4. No context-map row links Conflict coaching & advice with Employment & separation, Organizational well-being or Governance (entry, open question 4).

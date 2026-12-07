@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
 ---
 
 # Customer terms negotiation: capability contract
@@ -53,6 +54,7 @@ Promises the Product Team that the commercial terms agreed with a customer rest 
 3. Agreed terms bind nobody, and this capability never signs: a contract is signed only under delegated authority within the limits or by the Management Team above them ("Agreed terms bind nobody until the contract is signed").
 4. Every term is accepted or refused by the Account executive for the team; a position from Business Support remains advice ("The team decides every term").
 5. No customer credit is agreed: payment is by card on file or prepayment ("No customer credit is agreed").
+6. A negotiated expansion is negotiated as one request, together with any renewal that comes with it, and its agreed terms include the setup, agreed before the subscription changes; a self-service upgrade within the plan's rules is not negotiated here and goes straight to Subscription order handling ("A negotiated expansion is one request with any renewal"; steward survey, Go-to-Market 15).
 
 ## Error behaviour
 
@@ -62,6 +64,7 @@ Promises the Product Team that the commercial terms agreed with a customer rest 
 | --- | --- | --- | --- |
 | Terms are to be agreed and the team has set no plans and prices | `pt.not-ready.prices-and-plans-not-set` | No terms are recorded as agreed | Has the prices and plans set (Pricing & subscriptions) |
 | A negotiation is asked for and there is no opportunity, renewal, expansion or change of terms to agree | `pt.not-ready.no-terms-to-negotiate` | Nothing is negotiated | Qualifies the opportunity or brings the renewal or expansion first |
+| An expansion's terms are to be recorded as agreed and its setup has not been agreed | `pt.not-ready.expansion-setup-not-agreed` (new with the steward-survey decisions) | The terms are not recorded as agreed (guarantee 6) | Agrees the setup with the customer |
 | Agreed terms are looked for and none are recorded | `pt.not-found.agreed-terms-not-found` | Nothing is returned | Checks whether the negotiation has ended |
 | Agreed terms are to be treated as a signed contract, or this capability is asked to sign | `pt.not-permitted.agreed-terms-not-a-signed-contract` | Nobody is bound (guarantee 3) | Takes the final contract to Contract signature routing |
 | Customer credit is asked for | `pt.declined.customer-credit-not-agreed` | No credit is agreed; payment is by card on file or prepayment (guarantee 5) | Offers card on file or prepayment |

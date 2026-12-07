@@ -8,17 +8,18 @@
 #          Management Team, "new hires placed"),
 #          ontologies/technical/domain-models/journey-map.md (Bringing graduate hires into the Technical Team),
 #          ontologies/management/domain-models/journey-map.md (Placing a person in the Technical Team),
-#          ontologies/management/domain-models/domain-map.md (Human Resources, Talent acquisition)
+#          ontologies/management/domain-models/domain-map.md (Human Resources, Talent acquisition),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7 and 11;
+#          Experimentation & Innovation 11)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: what the capability does while the person to place is being identified
-# (stage 1 of the placement journey); whether a placed graduate also needs the Technical Team's own
-# selection; what makes a hire a graduate hire; what a university or research partner passes or is told;
-# a graduate who leaves before intake ends; what an intake record holds.
+# Not covered, because undecided: what makes a hire a graduate hire; what a university passes, and what may
+# be shared about a named graduate; a graduate who leaves before intake ends; what an intake record holds.
 # See Open questions in capabilities/graduate-intake.md.
 Feature: Graduate intake
 
-  Scenario: A graduate hire placed in the Technical Team is received into onboarding
-    Given the Management Team has placed a graduate hire in the Technical Team as an employee
+  Scenario: A graduate hire admitted by the Technical Team is received into onboarding
+    Given the Management Team has proposed the placement of a graduate hire in the Technical Team as an employee
+    And the Technical Team has admitted the graduate hire by consensus
     When the Onboarding guide receives the graduate hire
     Then the graduate hire has entered onboarding
     And an Onboarding guide is assigned to the graduate hire
@@ -29,6 +30,19 @@ Feature: Graduate intake
     When the graduate is put to graduate intake
     Then the graduate is not received into onboarding
     And the hiring of the graduate is left to corporate hiring procedures
+
+  Scenario: A graduate not admitted by the team is not received
+    Given the placement of a graduate hire in the Technical Team has been proposed
+    And the Technical Team has not admitted the graduate hire by consensus
+    When the graduate is put to graduate intake
+    Then the graduate is not received into onboarding
+    And graduate intake takes no part in identifying whom to place
+
+  Scenario: Nothing goes to a research partner without an agreed partnership and a research agreement
+    Given feedback on how graduates fared is to be given to a research partner
+    When the Management Team has not agreed the partnership, or no research agreement is in place
+    Then nothing about the graduates is told to the research partner
+    And any feedback given later is drawn from Talent Development's own facts
 
   Scenario: Scheduling an assessment assesses nobody
     Given a graduate hire has entered onboarding

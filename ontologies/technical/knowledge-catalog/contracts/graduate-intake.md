@@ -72,7 +72,8 @@ Promises a graduate hire whose placement in the Technical Team was proposed and 
 | A new hire is put to intake and it is in doubt whether the person is a graduate hire | `tech.undecided.graduate-hire-not-defined` | Nothing is recorded under graduate intake; New-hire onboarding is not affected | Stops and raises the open question (entry, open question 4) |
 | Intake is to be recorded as ended and no Onboarding guide is assigned or no initial assessment is scheduled | `tech.not-ready.guide-or-initial-assessment-not-arranged` | The graduate hire is not passed on as received (guarantees 1 and 2) | Assigns a guide, or schedules the assessment with the Capability assessor |
 | Intake is asked to hire, select or place a graduate, to assess the graduate, or to change anything of the employment | `tech.declined.outside-graduate-intake` | Nothing changes (guarantee 4) | Goes to hiring within corporate procedures, to Talent acquisition for a placement, or to Capability assessment |
-| A university or research partner offers or asks for facts about a named graduate, or intake is asked to identify whom to place | `tech.undecided.graduate-source-exchange-not-defined` | Nothing about a person is taken in from, or told to, an external party | Stops and raises the open question (entry, open questions 1, 2 and 5) |
+| A university or research partner offers or asks for facts about a named graduate | `tech.undecided.graduate-source-exchange-not-defined` (meaning narrowed: whether and when feedback is given is settled by Talent Development 11; what may be shared about a named graduate stays open) | Nothing about a named person is taken in from, or told to, an external party | Stops and raises the open question (entry, open questions 2 and 5) |
+| Intake is asked to identify whom to place | `tech.declined.outside-graduate-intake` | Nothing changes (guarantee 4) | Goes to Talent acquisition (Talent Development 7) |
 | The graduate leaves, or the placement is withdrawn, before intake ends | `tech.withdrawn.person-left-during-onboarding` (existing code) | Open; guarantee 4 still holds: intake ends no employment | Open (entry, Exceptions) |
 
 ## Rules enforced
@@ -80,6 +81,7 @@ Promises a graduate hire whose placement in the Technical Team was proposed and 
 - `mgmt:catalog/policy/hiring-within-corporate-procedures`: precondition 1 and guarantee 3.
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 4.
 - "Hiring ends where the common shape ends" (Technical and Management domain maps, Decisions from review, 5 December 2026; no catalog entry): guarantee 4 and the error `tech.declined.outside-graduate-intake`.
+- Technical steward survey decisions of 7 December 2026: Talent Development 7 (precondition 2, guarantee 5), Talent Development 11 (guarantee 6), Experimentation & Innovation 11 (a university is a separate kind of party, handled here).
 
 ## Related capabilities
 
@@ -87,7 +89,7 @@ Edges to other capabilities of `mgmt:journey/technical-team-placement` only. Rep
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Graduate intake | requires | Technical Team placement (`mgmt:capability/technical-team-placement`) | Precondition 2 holds only because the placement's guarantees 1 and 4 place the new hire and pass the person to the Technical Team. The journey puts both in stage 1; `tech:journey/graduate-intake` puts the placement in stage 2 and intake in stage 3 (open question 1) |
+| Graduate intake | requires | Technical Team placement (`mgmt:capability/technical-team-placement`) | Precondition 2 holds only because the placement's guarantees 1 and 4 propose the placement and pass the person to the Technical Team. Decided that intake comes after admission and takes no part in stage 1 identification (Talent Development 7); graduate intake is to leave stage 1 of the journey in the Management graph |
 | Graduate intake | precedes | New-hire onboarding (`tech:capability/new-hire-onboarding`) | Order only: stage 1 before stage 4; the graph description receives graduate hires "into onboarding". Not `requires`: onboarding also starts for placed people who are not graduates |
 | Graduate intake | precedes | Capability assessment (`tech:capability/capability-assessment`) | Order only: intake schedules the initial assessment (guarantee 2) that stage 4 makes. Not `requires`: that contract's precondition is an onboarded person, not a schedule |
 
@@ -98,15 +100,15 @@ No edge to Member selection (Technical Team), Employee record keeping, Employmen
 - Capability entry: [`../capabilities/graduate-intake.md`](../capabilities/graduate-intake.md)
 - Specification: [`../specifications/graduate-intake.feature`](../specifications/graduate-intake.feature)
 - Rules: [`hiring-within-corporate-procedures`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md), [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)
-- Decisions: Technical domain map, Decisions from review, 5 December 2026, "Is placement in the team part of hiring a Technical Team member?"
+- Decisions: Technical domain map, Decisions from review, 5 December 2026, "Is placement in the team part of hiring a Technical Team member?"; Technical steward survey, 7 December 2026, Talent Development 7 and 11 and Experimentation & Innovation 11
 - Cross-domain contracts it relies on: [`talent-acquisition-to-onboarding-capability-assessment-placed-people`](../../../management/knowledge-catalog/contracts/talent-acquisition-to-onboarding-capability-assessment-placed-people.md) (Management Team, draft). None exists for the external-party row "Universities & research community, graduate hires": the Technical Team does not own what an external party exposes, and what the row carries is open.
 
 ## Open questions
 
-1. Where the capability belongs in `mgmt:journey/technical-team-placement`: stage 1 (identification) as the graph has it, or after the placement as its description and `tech:journey/graduate-intake` have it (entry, open question 1). The contract follows the description.
-2. Placement or own selection (entry, open question 3): precondition 2 cannot be checked fully until it is decided.
+1. *Closed (Talent Development 7):* intake comes after the placement is proposed and the team admits the person; it takes no part in stage 1 identification. The Management graph still has it in stage 1.
+2. *Closed (Talent Development 7):* the team admits by consensus. Still open: which capability in Membership & hiring records the admission, for `tech-team-management` to name.
 3. What a graduate hire is, and where the fact comes from (entry, open question 4): precondition 3 and the second input are open.
-4. The external-party row (entry, open questions 2 and 5): the fourth input and the third output are open; nothing is taken in or told until decided. No law is stated; evidence is needed for the US (federal and the states involved, not listed) and Canada.
+4. The external-party row (entry, open questions 2 and 5): partly settled. A university is a separate kind of party handled here (Experimentation & Innovation 11); feedback is given from Talent Development's facts, and to a research partner only after Management agreement and a research agreement (Talent Development 11; needs agreement from `mgmt-strategy-governance`). What may be shared about a named graduate stays open; `tech.undecided.graduate-source-exchange-not-defined` stands in for that only. No law is stated; evidence is needed for the US (federal and the states involved, not listed) and Canada.
 5. Outputs to New-hire onboarding and Capability assessment stay inside one subdomain, which may share a model; no cross-domain contract is needed. Where intake ends and onboarding starts is open (entry, open question 7).
 6. `tech.not-ready.person-not-handed-over` and `tech.withdrawn.person-left-during-onboarding` are worded for New-hire onboarding in the error vocabulary; they are reused because the condition is the same. Whether graduate intake should have its own is for the vocabulary's steward.
 7. Preconditions and guarantees 1 and 2 rest on a candidate journey's outcome, not on a recorded decision.

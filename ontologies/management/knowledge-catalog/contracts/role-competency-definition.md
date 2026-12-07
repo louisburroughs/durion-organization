@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
 ---
 
 # Role competency definition: capability contract
@@ -27,9 +28,9 @@ Promises every team that the competencies shown for a published role are the one
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The role to define | A role the company needs, as workforce planning has identified it, or a published role to be revised | Talent acquisition (workforce planning; role and pay frameworks) | no | always, to define |
-| The technical skills framework | The technical skills and levels the Technical Team maintains | Onboarding & capability assessment (Technical Team). Open: no context-map row carries it, and how the two are kept in line is not decided (entry, open question 6) | no | when the role is a technical one |
+| The technical skills framework | The technical skills and levels the Technical Team maintains; read here, and it must fit the competencies (steward survey Human Resources 12) | Onboarding & capability assessment (Technical Team). Open: no context-map row carries it | no | when the role is a technical one |
 | Reward and advancement signals | What reward and advancement outcomes say about the role | Talent retention | no | when available |
-| A team's described need | What the team needs of a role it does not find in the published role framework | The team's Membership & hiring. Open: whether a team may ask at all is not decided (entry, open question 1) | no | open |
+| A team's described need | What the team needs of a role it does not find in the published role framework; a team may request a role and the Management Team decides (steward survey Human Resources 12) | The team's Membership & hiring. Open: no context-map row carries it | no | when a team requests a role |
 | The role asked about | Which published role the competencies are read for | Whoever reads the role frameworks | no | when competencies are read |
 
 ## Outputs
@@ -53,7 +54,10 @@ No output is about a person: the competencies belong to the role.
 2. Approved competencies are part of the role frameworks teams hire within, and a team that reads the frameworks to hire for a published role can see them ("The competencies a role requires stand once they are approved"; "A team can read what a published role requires").
 3. The competencies state what the role requires. They name no person and select, reject and assess nobody ("Competencies describe the role and never a person").
 4. Defining competencies sets no base pay rate and publishes no role: both are done in Role and pay frameworks (entry, Where it sits and Ends when).
-5. Open: a described need matched against the published roles yields the role that fits, or that none fits (`mgmt:journey/new-role-request`, stage 2 and outcome; a candidate journey). No scenario supports it until entry open questions 1 and 2 are answered.
+5. Open: a described need matched against the published roles yields the role that fits, or that none fits (`mgmt:journey/new-role-request`, stage 2 and outcome; a candidate journey). How "fits" is judged is open (entry, open question 2).
+6. A role is published with its competencies, never without them ("Competencies are published with the role"; steward survey Human Resources 12).
+7. The Technical Team's skills framework is read when competencies are defined, and it must fit them ("The skills framework must fit the competencies"; steward survey Human Resources 12).
+8. A team's request for a role that is not published is put to the Management Team, which decides ("A team's request for a role is decided by the Management Team"; steward survey Human Resources 12).
 
 ## Error behaviour
 
@@ -64,8 +68,7 @@ No output is about a person: the competencies belong to the role.
 | Drafted competencies are to be read or used as the role's and are not approved | `mgmt.not-ready.role-competencies-not-approved` | The draft does not stand (guarantee 1) | Takes the draft to approval |
 | The drafted competencies are declined at approval | `mgmt.declined.role-competencies-not-accepted` | The draft does not stand; any earlier approved competencies stay as they were | Changes the draft and proposes it again |
 | Competencies are to be defined for a role that is neither published nor identified as needed | `mgmt.not-ready.role-not-identified` | Nothing is drafted | Has the role identified in workforce planning; for a team's request see the next row |
-| A team asks for a role that is not published to be matched or defined | `mgmt.undecided.new-role-request` | No rule exists: nothing is promised to the team and no role is defined on the request alone | Stops and raises the open question (entry, open questions 1 and 2) |
-| The competencies and the Technical Team's technical skills framework say different things | `mgmt.undecided.competencies-and-technical-skills-framework` | No rule says which prevails or whether the Management Team must agree the framework; approved competencies stay as they were | Stops and raises the open question (entry, open question 6) |
+| A team's request is to be answered and how fast, or how "fits" is judged, is asked | `mgmt.undecided.new-role-request` | No role is defined on the request alone; the Management Team decides (guarantee 8) | Raises the open question (entry, open questions 1 and 2) |
 
 ## Rules enforced
 
@@ -93,9 +96,10 @@ No edge is reported to the stage 1 capabilities (`bss:capability/vacancy-definit
 
 ## Open questions
 
-1. Whether role competencies are part of "the role and pay frameworks" the domain map and the policy name (entry, open question 3). Guarantee 2 follows the graph's description.
+1. Settled (guarantee 6; steward survey Human Resources 12): competencies are part of the frameworks. The policy `published-roles-and-base-pay` and the cross-domain contract to People-practice training & materials do not yet name them.
+7. `mgmt.undecided.competencies-and-technical-skills-framework` is no longer used here; a code for a skills framework that does not fit the competencies is needed (knock-on notes).
 2. No context-map row carries the competencies out of Talent acquisition, the technical skills framework in, or a team's request for a role in (entry, open question 9). No cross-domain contract was written and no event is defined.
-3. Whether a team may request a role that is not published, and how its need is matched (entry, open questions 1 and 2). Guarantee 5 and `mgmt.undecided.new-role-request` stand in for the answer.
-4. Whether a role may be published before its competencies are approved (entry, open question 4); it decides whether `mgmt.not-found.role-competencies-not-defined` can occur at all.
+3. How fast a team's request is answered, and how its need is matched (entry, open questions 1 and 2).
+4. Settled for a newly published role (guarantee 6). `mgmt.not-found.role-competencies-not-defined` can still occur for a role published before competencies were defined.
 5. Whether approval by the accountable role is enough or the Management Team agrees the competencies by consensus (entry, open question 8).
 6. What the law allows an employer to require of a person in a role (US federal and the states involved, which are not listed; then Canada). No source is in the RAG, so no check is in this contract.

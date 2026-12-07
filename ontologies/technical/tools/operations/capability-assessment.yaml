@@ -119,8 +119,11 @@ operations:
       - fact: "The assessment"
         to: "tech:subdomain/onboarding-capability-assessment"
         personal_data: true
+      - fact: "The assessment"
+        to: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "tech.not-ready.person-not-onboarded"
       - "tech.not-found.technical-skills-framework-not-approved-yet"

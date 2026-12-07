@@ -11,6 +11,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
 ---
 
 # Renewal and licence tracking
@@ -49,7 +51,8 @@ In this journey: the licence the new employee uses is counted as in use, or the 
 
 None of these is settled by a recorded decision; each is an open question.
 
-- No licence is available for software a new employee is to have. The need is shown for purchase; whether the set-up waits, and what happens by the first day, is not recorded.
+- No licence is available for software a new employee is to have. The need is shown for purchase, a corporate purchase is started and the set-up waits for it (decisions-steward-survey.md, Shared Operations 13); what happens by the first day is not recorded.
+- A leaver's licence is not released until the legal hold check clears (Shared Operations 14).
 - A use or a need is reported for software or a subscription the tracking does not hold.
 - The use reported and the asset register disagree.
 
@@ -79,7 +82,7 @@ Settled by a recorded decision:
 
 1. **Where the use of a licence comes from, and in what order.** The graph gives the Workplace technology administrator's contribution as "licence use from the asset register", and the mode reason of the register says it is kept from purchasing and joiner-leaver records. In this journey the tracking is at stage 4 and the register at stage 5. Whether a use is reported to the tracking directly when software is set up, or read from the register afterwards, is not recorded.
 2. **Where tracking ends and the asset register begins.** The register records company software, "what exists, who holds it and what state it is in"; the tracking holds subscriptions, licences and renewals. Whether the tracking names the person who uses a licence or only counts licences is not stated. This draft has it count.
-3. **Whether set-up of company software waits for a licence**, and what follows when none is available by the first day (also [Company software administration](company-software-administration.md), open question 4).
+3. **Whether set-up of company software waits for a licence**: decided, it waits (Shared Operations 13). Still open: what follows when none is available by the first day (also [Company software administration](company-software-administration.md), open question 4).
 4. **How a licence need becomes an order.** The need is shown in Procurement; Corporate purchasing starts from "the need for a purchase" and its contract leaves open whether a confirmed budget is required before every order. Who states the need to purchasing, the tracking or Workplace technology & support, is not recorded.
 5. How far ahead of a renewal point notice is given, and to whom, is not recorded (outside this draft's scope).
 6. Whether the tracking also covers contracts that are not software, as its use in `mgmt:journey/benefits-programme-renewal` and `bss:journey/contract-renewal-renegotiation-termination` suggests, and which facts about those contracts it then holds.

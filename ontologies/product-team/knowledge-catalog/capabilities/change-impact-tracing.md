@@ -16,6 +16,7 @@ sources:
   - pt:catalog/capability/roadmap-prioritization
   - pt:catalog/capability/production-ai-agent-oversight
   - pt:catalog/capability/approved-knowledge-publishing
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
 ---
 
 # Change impact tracing
@@ -66,6 +67,8 @@ Settled by the sources:
 - **The report is taken for a roadmap decision.** It is not: "The roadmap is a collective decision" (context map, Consensus decisions & escalation to Product roadmap & improvement).
 - **The report is taken for approved meaning.** It is not: only the approved catalog is authoritative (guidelines rule 2, Established).
 - **The report is wrong or incomplete.** A role reviews it, and missed links, afterwards (graph, mode reason). What follows a finding of the review is not recorded (open question 4).
+
+Decided 7 December 2026 (steward survey, Product Ontology 14; needs agreement from `pt-customer-experience`): Help content currency (`pt:capability/help-content-currency`, Customer onboarding & education) finds the help content a change affects; the content is rewritten there, approved in step with the catalog and published at release; on a rollback the help content reverts, and the catalog reverts only if the meaning is withdrawn.
 
 Not settled; each is an open question:
 

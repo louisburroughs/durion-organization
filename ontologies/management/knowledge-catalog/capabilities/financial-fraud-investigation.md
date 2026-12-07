@@ -9,6 +9,7 @@ sources:
   - ontologies/management/domain-models/context-map.md (section 1, Compliance to Accounting & financial reporting; no row carries fraud findings out of Accounting & financial reporting)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/supplier-or-third-party-claim; mgmt:journey/suspected-financial-fraud; mgmt:journey/insurance-claim; mgmt:journey/fraud-prevention-strategy-cycle)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, its edges, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
   - mgmt:catalog/capability/financial-fraud-controls
   - mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
@@ -100,7 +101,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. Who investigates when the suspicion concerns the Financial controller or someone who works on the investigation. The decision that nobody investigates a complaint about themselves covers complaints about Management Team members only.
+1. **Settled (Finance & Investor Relations 9, amended in review, 7 December 2026):** a finding or suspicion that implicates someone in Accounting & financial reporting passes to Compliance by named hand-over, and Compliance has it investigated by an outside investigator; other findings reach Compliance without names. No context-map row carries either yet, and how the outside investigator is engaged is not recorded.
 2. How an investigation that involves an employee joins HR's investigation (`mgmt:capability/complaint-investigation`) and what facts about the employee cross (gap in `mgmt:journey/suspected-financial-fraud`, stage 4).
 3. How the findings reach Compliance, Employment & separation, Disputes & claims and Enterprise risk: the graph names all four as destinations, and no context-map row carries any of them.
 4. How records are preserved: Accounting & financial reporting may not request a legal hold itself; the journey gap says it "would go through Compliance or Disputes & claims", which is not recorded as a route.

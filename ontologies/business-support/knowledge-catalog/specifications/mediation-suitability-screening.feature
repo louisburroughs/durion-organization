@@ -6,9 +6,10 @@
 # Written for mgmt:journey/escalated-deadlock-resolution, stage 2. The capability is a
 # proposal (label: Conflict coaching suitability check; the id keeps the earlier name).
 # No scenario covers a matter that holds both a disagreement and a complaint, what Business
-# Support must do when the person does not report, whether "conflict coaching was not the
-# applicable step" is recorded for the process history, or what is kept of a check: all are
-# open questions in the capability entry. No scenario states any law.
+# Support must do when the person does not report, or what is kept of a check: all are open
+# questions in the capability entry. That "conflict coaching was not the applicable step" is
+# not recorded for the process history follows the steward survey, Coaching & Advice 2.
+# No scenario states any law.
 Feature: Conflict coaching suitability check
   Before and during conflict coaching the Conflict coach checks whether the matter is
   a disagreement that coaching and advice can help with, or a conduct or wage complaint.
@@ -43,3 +44,9 @@ Feature: Conflict coaching suitability check
     Given the Conflict coach has judged a matter raised in conflict coaching
     When somebody outside the engagement asks what was said or whether a complaint was raised
     Then nothing that was said is passed on
+
+  Scenario: Nothing of the check is recorded for the process history
+    Given the Conflict coach has judged that conflict coaching is not the applicable step
+    When the matter later escalates to the Management Team
+    Then nothing is recorded for the process history that conflict coaching was not the applicable step
+    And the Management Team learns only which steps took place

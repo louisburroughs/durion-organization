@@ -7,7 +7,8 @@
 #          protection), ontologies/business-support/domain-models/journey-map.md (Producing records for an
 #          inquiry, audit or dispute, stage 4), graph node bss:capability/data-catalog-maintenance
 #          (description, mode and mode reason, candidate) and the Privacy officer's contribution,
-#          bss:catalog/capability/records-production
+#          bss:catalog/capability/records-production,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
 # rules: bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams,
 #        bss:catalog/policy/access-follows-access-policy
 # Scope: the catalog as used to know where the records called for live
@@ -39,3 +40,16 @@ Feature: Data catalog maintenance
     When the Records manager asks the catalog where those records live
     Then the catalog gives the places its entries record
     And the catalog collects no record, hands no record over and grants no access
+
+  Scenario: Each fact has one owning record
+    Given a business data asset is described in the data catalog
+    And the Technical Team's registry lists the asset for a model
+    When the registry's listing is read
+    Then the listing refers to the catalog entry
+    And the asset's description is owned only by the catalog
+
+  Scenario: Where two records disagree, the owner's side changes
+    Given the data catalog and the registry disagree about a business data asset
+    When the disagreement is settled
+    Then the catalog's entry is the one that is corrected where it is wrong, and the registry refers to it
+    And the change to the catalog stands once the Data steward has approved it

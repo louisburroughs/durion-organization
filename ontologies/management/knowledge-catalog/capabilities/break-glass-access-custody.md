@@ -14,6 +14,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - bss:catalog/policy/emergency-access-not-held-in-identity-access-management
   - tech:catalog/contract/responsibility-cover-planning
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
 ---
 
 # Break-glass access custody
@@ -62,6 +63,7 @@ None of these is settled by a recorded decision; each is an open question.
 Settled by a recorded decision:
 
 - A request for emergency access that reaches Identity & access management is not granted there: emergency access is held in Workplace technology & support (both domain maps, Decisions from review). How such a request is passed on is open.
+- A person leaves holding an account alone: on the departure the account goes into custody here first, while access is revoked at once, and no account is closed, licence released or device wiped until the legal hold check clears (decisions-steward-survey.md, Shared Operations 14). Whether emergency access is used before the departure, while the member is still available, stays open (first bullet above).
 
 ## Rules it depends on
 

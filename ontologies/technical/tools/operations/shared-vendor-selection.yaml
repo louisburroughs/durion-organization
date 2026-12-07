@@ -81,10 +81,10 @@ operations:
         personal_data: false
         required: always
       - fact: "That a vendor must be replaced"
-        from: "open"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: conditional
-        note: "When a vendor is reselected. Open: who decides it (contract open question 4)."
+        note: "When a vendor is reselected: a changed recommendation approved in Build-or-buy evaluation on the watch's finding (steward survey, Architecture & Standards 13)."
     outputs:
       - fact: "The shared vendor selection"
         to: "tech:subdomain/component-sourcing-build-or-buy"
@@ -99,7 +99,7 @@ operations:
       - "tech.declined.not-a-shared-component-vendor"
       - "tech.undecided.shared-vendor-not-defined"
       - "tech.undecided.vendor-selection-agreement-not-defined"
-      - "tech.undecided.vendor-replacement-decision-not-defined"
+      - "tech.not-ready.recommendation-change-not-approved"
     permission: "tech:permission/shared-vendor-selection/record-vendor-selection"
     callers:
       roles:
@@ -107,7 +107,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Whether anyone besides the Sourcing analyst must agree a selection, and who decides that a vendor must be replaced, are open (contract open questions 2 and 4). The personal-data flags are false on the footing that a vendor is an organization; a sole trader or a named contact person would make them true."
+    open_note: "Whether anyone besides the Sourcing analyst must agree a selection is open (contract open question 2); what starts a reselection is decided (Architecture & Standards 13). The personal-data flags are false on the footing that a vendor is an organization; a sole trader or a named contact person would make them true."
 
   - id: "tech:operation/shared-vendor-selection/hand-over-vendor-selection"
     purpose: "Hand a decided selection, or reselection, over to Procurement for contracting."

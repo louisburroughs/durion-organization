@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/mediation-suitability-screening]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/disagreement-mediation, bss:catalog/contract/disagreement-mediation]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/disagreement-mediation, bss:catalog/contract/disagreement-mediation, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3)]
 ---
 
 # Conflict coaching suitability check
@@ -50,7 +50,7 @@ Where complaints are received is the Management Team's decision: Human Resources
 - The matter holds both a disagreement and a complaint: Open whether conflict coaching goes on for the disagreement (open question 3).
 - The matter is a collective decision of a whole team: neither of the two; that is consensus facilitation, another subdomain (`bss:catalog/capability/disagreement-mediation`, Exceptions).
 - Somebody outside the engagement asks what was said, or whether a complaint was raised: not permitted (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`; graph description: "nothing said is passed on").
-- Conflict coaching was not the applicable step and the issue later escalates: the graph has the Consensus facilitator recording that for the process history. Whether that record may be made, and what it shows, is Open: it would tell another subdomain, and on escalation the Management Team, that a complaint may exist (open question 1).
+- Conflict coaching was not the applicable step and the issue later escalates: nothing is recorded for the process history; on escalation the Management Team learns only which steps took place, never their content or result (steward survey, Coaching & Advice 2).
 - Nobody has asked for conflict coaching: there is nothing to check. A concern raised in team or individual coaching is complaint route signposting, not this capability.
 
 ## Rules it depends on
@@ -84,7 +84,7 @@ This entry, its specification and its contract were written for the first of the
 
 ## Open questions
 
-1. Whether "conflict coaching was not the applicable step" may be recorded for the process history at all. The record would be about named people and would show, without saying so, that a complaint may exist; the description of this capability says nothing said is passed on.
+1. Closed (steward survey, Coaching & Advice 2): "conflict coaching was not the applicable step" is not recorded for the process history. The graph's contributing role for the Consensus facilitator ("Recording that conflict coaching was not the applicable step") no longer applies.
 2. What law bears on a complaint heard in conflict coaching: whether the check is required, whether Durion is taken to know of a complaint once a Conflict coach has heard it, and whether anything must be reported or acted on when the person chooses not to report (US: federal law and the states where people work; Canada: federal and provincial). No source is in the RAG.
 3. What happens when a matter holds both a disagreement and a complaint, and whether conflict coaching may go on while a complaint is with Human Resources.
 4. No context-map row links Conflict coaching & advice with Employment & separation, Organizational well-being or Governance; the graph's `relates_to` edges are the only source. Whether the Conflict coach may, at the person's wish, pass a complaint on is not recorded.

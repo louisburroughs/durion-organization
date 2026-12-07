@@ -5,7 +5,7 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (Sales & customer contracts; Pricing & subscriptions;
 #          Decisions from review, customer credit and non-payment), ontologies/product-team/domain-models/context-map.md
 #          (plans & prices), bss:catalog/contract/contract-negotiation-support (guarantees 3 and 5),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2 and 15)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Not covered, because undecided: a discount or non-standard term against the team pricing limit; a
 # negotiation that ends without agreement or by withdrawal; the order of negotiation and drafting.
@@ -50,3 +50,9 @@ Feature: Customer terms negotiation
     When terms are to be agreed with the prospect
     Then no terms are recorded as agreed
     And the opportunity is closed
+
+  Scenario: A negotiated expansion is one request with any renewal
+    Given a customer asks for an expansion that needs negotiated terms, at the same time as a renewal
+    When the terms are negotiated
+    Then the expansion and the renewal are negotiated as one request
+    And the terms are recorded as agreed only once the setup is agreed with them

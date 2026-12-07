@@ -46,11 +46,12 @@ operations:
         to: "bss:subdomain/data-governance-stewardship"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 6]
+    guarantees: [1, 2, 6, 7]
     errors:
       - "bss.undecided.data-catalog-format"
       - "bss.declined.product-ontology-stays-with-team"
       - "bss.undecided.data-catalog-coverage-of-other-holders"
+      - "bss.declined.data-asset-owned-by-catalog"
     permission: "bss:permission/data-catalog-maintenance/record-catalog-entry"
     callers:
       roles:
@@ -63,7 +64,7 @@ operations:
       moment: after_effect
       what_is_approved: "A sample of entries, reviewed after they were recorded."
     open: true
-    open_note: "The catalog format, the source of descriptions and whether the catalog reaches data held by other teams are open (contract open questions 1 to 3)."
+    open_note: "The catalog format, the source of descriptions and whether the catalog reaches data held by other teams are open (contract open questions 1 to 3). Decided (Data Management & Security 17): the catalog owns business data assets and the Data steward approves catalog changes; whether that approval moves before the effect for every entry, against the graph's AI-autonomous mode, is open (contract open question 8), so the approval here is left after the effect."
 
   - id: "bss:operation/data-catalog-maintenance/record-personal-data-marking"
     purpose: "Mark a catalog entry as describing an asset that holds personal data, so that it is part of the data inventory."

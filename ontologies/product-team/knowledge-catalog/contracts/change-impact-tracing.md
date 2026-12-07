@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/03-knowledge-authority.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
 ---
 
 # Change impact tracing: capability contract
@@ -38,6 +39,7 @@ Promises the team, and the roles who keep contracts, help content and positionin
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The impact report | The contracts, code, help content and positioning the change reaches, by kind | Contract and tool curator (`pt:role/contract-and-tool-curator`), Education content author (`pt:role/education-content-author`), Product marketer (`pt:role/product-marketer`) (graph role edges); Catalog steward (`pt:role/catalog-steward`) for the review | no |
+| The changed entries, for help content | The catalog change, so that the help content it affects is found | Help content currency (`pt:capability/help-content-currency`), Customer onboarding & education, which finds the affected content; it is rewritten there, approved in step with the catalog and published at release (Product Ontology 14). Row "approved knowledge" | no |
 | The report for re-prioritization, in this journey | The same report, as an input to the roadmap | Roadmap steward (`pt:role/roadmap-steward`), Product roadmap & improvement. Open: no context-map row carries it (open question 4) | no |
 | The review afterwards | That the Catalog steward has reviewed the report, with any missed links found | Catalog steward | no |
 
@@ -55,6 +57,7 @@ No input or output is personal data as the sources describe them.
 3. The report is issued without a decision on each link, and the Catalog steward reviews it, including the links it missed, afterwards; the report does not wait for that review (scenario "The impact report is reviewed after it is issued"; graph mode reason).
 4. Tracing changes no contract, code, help content, positioning or catalog entry; each is updated where it is held, after the tracing (scenario "Tracing changes nothing it finds"; guide 3, steps 4 and 5).
 5. The report decides no roadmap order: the order is set only by the team's consensus (scenario "The impact report decides no roadmap order"; `pt:catalog/invariant/consensus-not-voting`).
+6. Help content is not traced to the last item here: the change goes to Help content currency, which finds the affected help content; the rewritten content is approved in step with the catalog and published at release (scenario "Help content currency finds the help content a change affects"; Product Ontology 14).
 
 ## Error behaviour
 
@@ -99,7 +102,7 @@ Not reported: Catalog change control (`pt:capability/catalog-change-control`) ma
 - Capability entry: [`../capabilities/change-impact-tracing.md`](../capabilities/change-impact-tracing.md)
 - Specification: [`../specifications/change-impact-tracing.feature`](../specifications/change-impact-tracing.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions (domain map "Decisions from review" row, ADR or DDR): none.
+- Decisions (domain map "Decisions from review" row, ADR or DDR): steward survey, Product Ontology 14 (`ontologies/product-team/domain-models/decisions-steward-survey.md`; needs agreement from `pt-customer-experience`).
 - Cross-domain contracts it relies on: none. The published-language contracts owned by Catalog stewardship & change control ([to Marketing](catalog-stewardship-change-control-to-marketing-accurate-positioning.md), [to Customer onboarding & education](catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge.md)) carry the published language, not an impact report (open question 4).
 
 ## Open questions

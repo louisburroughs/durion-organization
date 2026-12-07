@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [pt:capability/sales-channel-selection]
 sources:
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; What the team decides; Decisions from review, sales partners)
   - ontologies/product-team/domain-models/context-map.md
@@ -55,6 +57,8 @@ Settled by recorded text:
 - **No consensus.** The proposal stays a proposal and there are no newly agreed channels; no vote or tie-breaker settles them ([Consensus, never voting](../invariants/consensus-not-voting.md)).
 - **Sales partners.** Resellers, referral partners and marketplaces are out of scope for now (domain map, Decisions from review, "Who owns sales partners ...?"); channel selection is limited to direct and self-service channels until that changes (journey gap, stage 2).
 - **Findings taken as the choice.** Channel findings are evidence and choose no channel ([Channel performance analysis contract](../contracts/channel-performance-analysis.md), guarantee 4).
+- **A new product.** With no channel history, the proposal rests on the market evidence and baselines recorded at stage 1 (steward survey, Go-to-Market 8).
+- **Existing customers on a changed or dropped channel** keep their terms until renewal; Customer success & accounts tells them and moves them at renewal, and Pricing & subscriptions makes the subscription change (Go-to-Market 14).
 
 Resting on the graph's mode (candidate):
 
@@ -63,8 +67,6 @@ Resting on the graph's mode (candidate):
 Not settled; each is an open question:
 
 - What counts as a sales channel beyond the two examples, and how often the review runs.
-- What happens to existing customers when a channel they bought through is dropped.
-- A new product with no channel findings yet.
 
 ## Rules it depends on
 
@@ -88,8 +90,8 @@ Not settled; each is an open question:
 
 1. **What a sales channel is.** The graph names direct sales and self-service sign-up as examples and the journey limits selection to direct and self-service channels; whether any other kind exists, and how a channel is described, is not recorded.
 2. **How often channels are reviewed.** The journey says "periodically" and "a channel review in the planning cycle"; no period is recorded.
-3. **A new product with no findings.** The journey's first trigger is a new product, when no channel performance can yet have been measured; what the proposal rests on then is not recorded (compare the baseline question in the Channel performance analysis entry, open question 1).
-4. **Existing customers on a dropped channel.** Whether a customer who bought through a channel the team drops keeps that route, moves, or is unaffected is not recorded; it may touch Customer success & accounts and the customer contract register. Needs agreement from `pt-customer-experience`.
+3. **A new product with no findings.** Settled (Go-to-Market 8): market evidence and baselines from stage 1.
+4. **Existing customers on a dropped channel.** Settled (Go-to-Market 14): they keep their terms until renewal. Still open: no context-map row carries the notice to Customer success & accounts. Needs agreement from `pt-customer-experience`.
 5. **How the proposal reaches the team's consensus.** It crosses from Go-to-Market to the Management domain (Consensus decisions & escalation); the consensus contract takes "the matter to decide" from any of the team's domains, but no context-map row carries a Go-to-Market matter there.
 6. **Whether the agreed channels must go to Pricing & subscriptions** (self-service sign-up runs on the plans and the billing service there) and whether they are entered in the team decision record. Not recorded.
 7. **Law.** Whether any US federal or state rule, or Canadian rule, binds the choice of a channel (for example selling by online self-service sign-up) is not in the RAG; no law is stated.

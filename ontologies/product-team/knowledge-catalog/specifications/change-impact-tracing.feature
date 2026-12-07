@@ -8,7 +8,10 @@
 #          role edges); ontologies/product-team/domain-models/domain-map.md (Catalog stewardship & change control);
 #          ontologies/product-team/domain-models/context-map.md ("rules to enforce"; "team decisions");
 #          ontologies/product-team/domain-models/journey-map.md (pt:journey/external-change-into-roadmap, stages 2 and 3);
-#          guidelines/product-ontology/03-knowledge-authority.md
+#          guidelines/product-ontology/03-knowledge-authority.md;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
+# Decided 7 December 2026 (Product Ontology 14): Help content currency finds the help content a change affects; the
+#          rewritten content is approved in step with the catalog and published at release.
 # Not specified because undecided: whether an imposed change that changes no catalog meaning is traced here; whether
 #          a change may be traced before it is approved; what follows a review that finds a missed link; what the
 #          report says of a part that cannot be read.
@@ -38,3 +41,9 @@ Feature: Change impact tracing
     When the team re-prioritizes its roadmap
     Then the report is one of the inputs to the team's decision
     And the order of the roadmap is set only by the team's consensus
+
+  Scenario: Help content currency finds the help content a change affects
+    Given the approved meaning of an entry has changed in the catalog
+    When the change is traced
+    Then the changed entries go to Help content currency, which finds the help content they affect
+    And the rewritten help content is approved in step with the catalog and published at release

@@ -17,11 +17,16 @@ sources:
   - mgmt:catalog/contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
   - tech:catalog/capability/new-hire-onboarding
   - tech:catalog/capability/capability-assessment
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
 ---
 
 # Graduate intake
 
 Receives graduate hires coming from universities and the research community into onboarding. It receives; it hires nobody, places nobody and assesses nobody.
+
+Decided 7 December 2026 (Technical steward survey): graduate intake comes after employment, the proposed placement and the Technical Team's admission by consensus, and takes no part in identifying whom to place (Talent Development 7). A university graduates are hired from is a separate kind of party from a research partner, handled in Talent Development (Experimentation & Innovation 11). Graduate feedback is given from Talent Development's facts; to a research partner only once the Management Team has agreed the partnership and a research agreement is in place (Talent Development 11).
 
 ## Where it sits
 
@@ -40,7 +45,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Onboarding guide (`tech:role/onboarding-guide`).
 - **Contributing:** Capability assessor (`tech:role/capability-assessor`): "Entry assessment of graduate hires".
-- **In `mgmt:journey/technical-team-placement`, stage 1,** "Identification of the person to place": the stage's roles are the People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`) and the Talent pathway steward (`tech:role/talent-pathway-steward`). Neither role of this capability is named in that stage (Open questions 1).
+- **In `mgmt:journey/technical-team-placement`, stage 1,** "Identification of the person to place": the stage's roles are the People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`) and the Talent pathway steward (`tech:role/talent-pathway-steward`). Decided that intake takes no part in that stage (Talent Development 7).
 - **In `tech:journey/graduate-intake`, stage 3,** "Graduate intake into onboarding": the Onboarding guide and the Capability assessor.
 
 ## How it is done
@@ -51,8 +56,8 @@ What an intake record holds, and which steps follow fixed rules, is not recorded
 
 ## Starts when
 
-- Graduates from universities or the research community are hired for the Technical Team and placed in it (`tech:journey/graduate-intake`, trigger and stage 2, "Placement of the graduates in the Technical Team").
-- In `mgmt:journey/technical-team-placement` the capability is used in stage 1, "Identification of the person to place", before the placement is agreed. What it does there is not recorded (Open questions 1).
+- Graduates from universities or the research community are hired for the Technical Team, their placement is proposed, and the Technical Team admits them by consensus (`tech:journey/graduate-intake`, trigger and stage 2, "Placement of the graduates in the Technical Team"; Talent Development 7).
+- The Management graph still uses the capability in stage 1 of `mgmt:journey/technical-team-placement`, "Identification of the person to place"; decided that it takes no part there (Talent Development 7), so the graph is to change.
 
 ## Ends when
 
@@ -66,11 +71,15 @@ Settled by a recorded decision or a catalog rule:
 - **Intake places nobody and changes nothing about the employment.** Placement sits in Talent acquisition (Management domain map); [only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md).
 - **Scheduling an assessment is not the assessment.** The assessment is the Capability assessor's judgement ([Capability assessment](capability-assessment.md)).
 
+Settled by the Technical steward survey, 7 December 2026:
+
+- **A graduate the team has not admitted is not received.** Placement is proposed, then the team admits by consensus (Talent Development 7). Needs agreement from `tech-team-management` and `mgmt-human-resources`.
+- **Nothing goes to a research partner without an agreed partnership and a research agreement;** feedback comes from Talent Development's facts (Talent Development 11). Needs agreement from `mgmt-strategy-governance`.
+
 Not settled; each is an open question:
 
-- The graduate arrives by placement without the Technical Team's own selection, or by the team's selection without a placement (Open questions 3).
 - A person is put to intake who is a new hire but not a graduate hire; what makes a hire a graduate hire is not defined (Open questions 4).
-- A university or research partner offers, or asks for, facts about a named graduate (Open questions 2 and 5).
+- A university or research partner offers, or asks for, facts about a named graduate: what may be shared stays open (Open questions 2 and 5).
 - The graduate leaves, or the placement is withdrawn, before intake ends.
 
 ## Rules it depends on
@@ -81,11 +90,13 @@ Not settled; each is an open question:
 - "External parties always connect through an anti-corruption layer" (context-map design rules; Technical context map, section 3). Recorded; no catalog entry.
 - "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry. Which facts about a placed graduate cross to the Technical Team is open on the Management side too (`mgmt:catalog/contract/talent-acquisition-to-onboarding-capability-assessment-placed-people`, open question 3).
 
-No rule was written for this capability: no domain map, decision or operating-model line states one. The operating model does not mention graduates or universities.
+- The order of employment, placement, admission and intake (Talent Development 7), the research-partner condition on feedback (Talent Development 11) and the university as a separate kind of party (Experimentation & Innovation 11) are recorded decisions (Technical steward survey, 7 December 2026); no catalog entry.
+
+No policy or invariant was written for this capability. The operating model does not mention graduates or universities.
 
 ## Used by
 
-- `mgmt:journey/technical-team-placement`, "Placing a person in the Technical Team", stage 1, Identification of the person to place. The specification and contract are written for this journey and for `tech:journey/graduate-intake`, on which its use rests.
+- `mgmt:journey/technical-team-placement`, "Placing a person in the Technical Team", stage 1, Identification of the person to place. Decided that intake takes no part in this stage (Talent Development 7); the Management graph is still to change.
 - `tech:journey/graduate-intake`, "Bringing graduate hires into the Technical Team", stage 3, Graduate intake into onboarding (not taken through phase 5 yet).
 
 ## Specification
@@ -104,11 +115,11 @@ No law is stated here. Which rules bear on what an employer and a university or 
 
 ## Open questions
 
-1. **What the capability does in stage 1 of `mgmt:journey/technical-team-placement`.** The stage identifies the person to place; the capability's description receives graduate hires into onboarding, which `tech:journey/graduate-intake` puts in stage 3, after the placement. No source says intake takes part in identifying whom to place. The contract is written for receipt after placement.
-2. **What crosses from universities and the research community.** The external-party row carries "graduate hires" into this subdomain; the graph gives the hiring of the graduates to Talent acquisition. Whether the row means a source of candidates (which would then reach Talent acquisition or Membership & hiring, not this subdomain), a relationship kept here, or facts about a person, is not recorded. No Management context-map row names universities.
-3. **Placement or the team's own selection.** Whether graduate hiring is driven by the Technical Team's own selection or by Management placement is not stated (gap, `tech:journey/graduate-intake`, stage 1; the same gap in `mgmt:journey/technical-team-placement`, stage 2). Needs agreement from `tech-team-management` and `mgmt-human-resources`.
+1. *Closed (Talent Development 7):* intake takes no part in stage 1 of `mgmt:journey/technical-team-placement`; it receives after the placement is proposed and the team admits the person.
+2. **What crosses from universities.** Partly settled: a university graduates are hired from is a separate kind of party, and the relationship is handled in Talent Development (Experimentation & Innovation 11). Whether the row means a source of candidates (which would then reach Talent acquisition or Membership & hiring) or facts about a person is not recorded. No Management context-map row names universities.
+3. *Closed (Talent Development 7):* the placement is proposed and the Technical Team admits by consensus. Still open: which capability in Membership & hiring records the admission. Needs agreement from `tech-team-management` and `mgmt-human-resources`.
 4. **What a graduate hire is,** and how intake differs from the receipt of any other placed new hire. The placement contract passes on only whether the person is a new hire or a developing employee; nothing says a new hire is marked as a graduate.
-5. **Feedback to the university or research partner.** No capability covers telling graduate sources how their graduates fared; whether to do so, and what may be shared without personal data, is undecided (gap, `tech:journey/graduate-intake`, stage 4).
+5. **Feedback on graduates.** Partly settled (Talent Development 11): feedback is given from Talent Development's facts, and to a research partner only after Management agreement and a research agreement; Research partnership coordination leaves stage 4 of `tech:journey/graduate-intake` unless a recorded research partnership exists (Experimentation & Innovation 11). What may be shared about a named graduate stays open.
 6. **What an intake record holds and which steps are deterministic.** The Technical Team keeps no personnel records in this repository, and the employment record stays with the Management Team; what the team itself may record about an incoming graduate is not stated.
 7. **Where intake ends and New-hire onboarding starts.** Both are used in stage 3 of `tech:journey/graduate-intake`; the Onboarding guide role's description runs "until a mentor and development plan are in place". When onboarding ends is open in the onboarding entry too (its open question 2).
 8. **"Entry assessment" and "initial assessment".** The graph edge of the Capability assessor says "Entry assessment of graduate hires"; the glossary has "Initial assessment" (made after onboarding). Whether they are one thing is not recorded; the specification uses the glossary's term.

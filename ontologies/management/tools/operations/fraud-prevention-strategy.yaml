@@ -140,3 +140,4 @@ open_questions:
   - "Who agrees the strategy (the Compliance officer or the Management Team) is not recorded; the record operation is called by the accountable role until it is set."
   - "Fraud findings and the operation of the controls cross no context-map row back to Compliance; no event is consumed for them."
   - "Fraud risk to Enterprise risk stays inside Risk & Compliance; no cross-domain contract is needed."
+  - "Contract guarantee 8 (steward survey Risk & Compliance 15): fraud implicating the Financial controller is investigated under Compliance with an outside investigator. No operation is defined for it: it needs a capability, a permission and an outside-investigator hand-over first (listed in the steward-survey knock-on notes)."

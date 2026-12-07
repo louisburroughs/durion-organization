@@ -6,9 +6,10 @@
 #          ontologies/product-team/domain-models/journey-map.md (Choosing and reviewing sales channels, stages 1 to 4 and the stage 2 gap),
 #          ontologies/product-team/domain-models/domain-map.md (Decisions from review, sales partners),
 #          pt:catalog/invariant/consensus-not-voting,
-#          pt:catalog/contract/channel-performance-analysis (guarantee 4)
-# Not covered, because undecided: what counts as a sales channel; how often channels are reviewed; a new product with no
-# channel findings; existing customers on a dropped channel; whether the agreed channels go to Pricing & subscriptions.
+#          pt:catalog/contract/channel-performance-analysis (guarantee 4),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8 and 14)
+# Not covered, because undecided: what counts as a sales channel; how often channels are reviewed; whether the agreed
+# channels are entered in the team decision record.
 # See Open questions in capabilities/sales-channel-selection.md.
 Feature: Sales channel selection
 
@@ -42,3 +43,14 @@ Feature: Sales channel selection
     When a reseller, referral partner or marketplace is put forward as a sales channel
     Then it is not put in the channel proposal
     And the question is raised for the team's open questions
+
+  Scenario: A new product's channels rest on market evidence and baselines
+    Given the product is new and has no channel history
+    When sales channels are proposed
+    Then the proposal rests on the market evidence and baselines recorded at stage 1
+
+  Scenario: Existing customers keep their terms until renewal when a channel changes
+    Given existing customers bought through a channel the team has changed or dropped
+    When the team's new sales channels stand
+    Then those customers keep their terms until renewal
+    And Customer success & accounts is notified to tell them and move them at renewal
