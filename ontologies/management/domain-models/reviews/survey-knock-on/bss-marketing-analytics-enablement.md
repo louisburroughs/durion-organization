@@ -128,3 +128,11 @@ None.
 | 11 | Which US states (and Canadian provinces) apply to identifiable analytics data is not known |
 | 12 | Whether training in research methods also crosses on the new Strategy row is not stated |
 | 1, 2, 6, 7, 10 | `validate_catalog.py` and `validate_tools.py` could not be run in this session (no shell); the five new codes above will fail both until pass 2 adds them to `errors.md` |
+
+## Pass 2: rows from other domains
+
+No other agent's "Other domains' files" section has a row addressed to `bss-marketing-analytics-enablement` (searched every notes file in this folder for the agent name, "marketing" and "analytics"), so nothing was applied and no file was changed.
+
+| From | Decision | File | What changed, or why not |
+| --- | --- | --- | --- |
+| None. | | | |
