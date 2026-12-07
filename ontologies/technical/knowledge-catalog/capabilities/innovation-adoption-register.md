@@ -16,6 +16,8 @@ sources:
   - tech:catalog/contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
   - pt:catalog/capability/shared-asset-dependency-tracking
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 4)
 ---
 
 # Innovation adoption reporting
@@ -99,7 +101,7 @@ None. What is passed names the recommended item and the *teams* that adopted it 
 1. **Is the validation tooling a recommendation the register holds? Settled** (Knowledge Engineering 4): ontology quality tooling is a component in the one register in Reusable frameworks & components. Whether other items not packaged here count as a recommendation stays open (`tech.undecided.what-counts-as-a-recommendation`).
 2. **What makes an item recommended.** The graph says "each packaged innovation the Technical Team has recommended". Whether every packaged innovation is recommended once its package and documentation are approved, or a separate decision recommends it, and which role makes that decision, is not recorded.
 3. **The hand-over to the register.** The row "reusable components" says "Packaged assets become maintained components"; no row names recommendations or adoption reports (cross-domain contract, open question 2).
-4. **What shows an adoption.** The graph names Product engineering's "confirmation of what was adopted"; in this journey the teams record the validation tooling version in Shared asset dependency tracking (Domain modeling & context mapping, not Product engineering) and run the checks in Delivery pipeline operation. No row carries any of these back to the Technical Team (`tech.undecided.adoption-confirmation-source`).
+4. **What shows an adoption. Settled** (Architecture & Standards 9; Knowledge Engineering 4): adoption counts from the team's own record, with no report asked of the team: each product's shipped-component record, and for ontology quality tooling the team's own dependency record (in this journey, Shared asset dependency tracking). Still open: no context-map row carries either record to this subdomain, and which record governs when a team has both is not said.
 5. **Changes and withdrawals.** The graph description covers recommended items and adopters only. Whether a withdrawn or changed recommendation of a packaged innovation is passed here or straight to the register is not recorded.
 6. **Settled** (steward survey decision, Experimentation & Innovation 2): the report of adoption back to the originating team (`pt:journey/local-innovation-sharing`, stage 7) is part of this capability, sent as an agreed message on the existing "innovations discovered locally" link. Open: the link's rows in both teams' context maps still run one way and name only the innovations; adding the adoption report to them is a context-map change. What the report holds beyond the item and the adopting teams, and when it is sent, are not recorded.
 7. **Role question, parked:** who holds the Innovation disseminator role belongs in the Management domain map's open questions.

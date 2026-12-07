@@ -46,6 +46,7 @@ Promises the team's members and the Management Team's Enterprise risk that a sit
 | The emergency referral | That the team has a situation that crosses teams or cannot wait for consensus, and what is known of it | Enterprise risk, Management Team (context-map row "Emergency referrals to the Management Team; its emergency declaration and coordination back", two-way) | Open (open question 8) |
 | The team's record of the referral and of the answer | That the referral was made, and whether it was declared | Consensus decisions & escalation (Consensus facilitator; graph role "Recording of the referral and of the binding decisions received") | no |
 | A binding decision as received | The binding decision, recorded as received from the Management Team | Consensus decisions & escalation (Consensus facilitator); Project management (Work coordinator, graph role "Fitting of the binding decisions into the team's planned work") | Open |
+| A binding decision for the incident | A declared emergency's binding decision that bears on the product incident; it prevails over the Incident coordinator's own decisions | SRE (Incident coordinator, `pt:role/incident-coordinator`; `pt:capability/incident-response`; steward survey, Product Development 1) | Open |
 
 ## Preconditions
 
@@ -61,6 +62,7 @@ Promises the team's members and the Management Team's Enterprise risk that a sit
 4. A referral that is not declared is recorded, and the incident stays with the team below the level of a declared emergency (scenario "A referral that is not declared an emergency stays with the team"; `mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 3).
 5. A binding decision that binds the team is recorded as a decision received, never as a decision the team reached, and is taken into the team's planned work (scenario "A binding decision from a declared emergency is carried out in the team"; `pt:catalog/invariant/consensus-not-voting`; graph roles of the Consensus facilitator and the Work coordinator).
 6. No outside message about a declared emergency is approved in the team; the team delivers approved messages to its own customers, from Customer support (scenario "The team does not approve outside messages in a declared emergency"; `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3).
+8. A declared emergency's binding decisions reach the Incident coordinator through this capability, and prevail over the coordinator's own decisions in the product incident (steward survey, Product Development 1). No scenario.
 7. Nothing here uses or grants break-glass access, or notifies a regulator, insurer or customer of a breach: those sit in Workplace technology & support, Regulatory filings and inspections, Insurance programme management and Breach notification (Product Team domain map, same decision; `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk`, point 5; stages 3 to 5 of `mgmt:journey/cross-team-emergency`). No scenario.
 
 ## Error behaviour

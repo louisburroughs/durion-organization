@@ -18,11 +18,12 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Financial fraud investigation: capability contract
 
-Promises the corporation that suspected financial fraud is investigated with a person leading, that the facts and the loss are established by the investigation and not taken from an alert, and that the findings are reported without the investigation deciding an employee's conduct, pursuing a claim, changing the controls or booking the loss. Written for `mgmt:journey/supplier-or-third-party-claim`, stage 1 ("Report of the failure"). Where the findings go once they leave Accounting & financial reporting has no context-map row, so the contract promises findings ready to report, not their delivery to another domain.
+Promises the corporation that suspected financial fraud is investigated with a person leading, that the facts and the loss are established by the investigation and not taken from an alert, and that the findings are reported without the investigation deciding an employee's conduct, pursuing a claim, changing the controls or booking the loss. Written for `mgmt:journey/supplier-or-third-party-claim`, stage 1 ("Report of the failure"). A row runs from Accounting & financial reporting straight to Disputes & claims (Risk & Compliance 15), so a fraud loss that becomes a claim is delivered there; for Employment & separation and Enterprise risk no row exists, so the contract promises findings ready to report, not their delivery.
 
 ## Inputs
 
@@ -39,7 +40,7 @@ Promises the corporation that suspected financial fraud is investigated with a p
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The investigation record | That a suspicion was taken up, from which alert or report, in which area, and where the investigation stands | Accounting & financial reporting; Financial controller | yes, flagged |
-| The findings | The facts established and the loss, with which of the destinations the graph names the case concerns: Compliance, Employment & separation, Disputes & claims, Enterprise risk | Financial controller. To Compliance without names (Finance & Investor Relations 9). Open: delivery to the other domains has no context-map row (entry, open question 3) | yes, flagged: findings may concern a person; none named to Compliance |
+| The findings | The facts established and the loss, with which of the destinations the graph names the case concerns: Compliance, Employment & separation, Disputes & claims, Enterprise risk | Financial controller. To Compliance without names (Finance & Investor Relations 9); a loss for a claim to Disputes & claims (Risk & Compliance 15). Open: delivery to Employment & separation and Enterprise risk has no context-map row (entry, open question 3) | yes, flagged: findings may concern a person; none named to Compliance |
 | A suspicion implicating someone in Accounting & financial reporting | Named hand-over, for an outside investigator (Finance & Investor Relations 9) | Compliance (Risk & Compliance) | yes |
 | A report of a failure by a supplier or another party | That the findings show a supplier or another party failed to meet what it owes the corporation, and the loss | Open: Disputes & claims, per `mgmt:journey/supplier-or-third-party-claim` stage 1 and the graph edge; no context-map row | yes, flagged where the other party is a person |
 

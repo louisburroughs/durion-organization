@@ -7,10 +7,11 @@
 #          exception to one?"), ontologies/technical/domain-models/context-map.md (Management Team, advice on a
 #          team's request for an exception), ontologies/management/domain-models/domain-map.md (Standards),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, roles),
-#          mgmt:catalog/contract/standards-exception-and-non-conformance-handling
+#          mgmt:catalog/contract/standards-exception-and-non-conformance-handling,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
 # rules: none in a catalog (see "Rules it depends on" in the entry)
-# Not covered, because undecided: advice to a team before it asks Standards; advice on a shortfall; a standard
-# that embeds a security policy or a legal obligation; requests from teams other than Product Teams; whether the
+# Not covered, because undecided: advice to a team before it asks Standards; advice on a shortfall not brought
+# as a request; requests from teams other than Product Teams; whether the
 # requesting team receives the advice; what the advice holds and by when; how the advice is kept for later
 # revision; what an exception means for a mandatory change or an ending AI model.
 # See Open questions in capabilities/standards-exception-advice.md.
@@ -41,3 +42,10 @@ Feature: Standards exception advice
     When advice on the request is sought
     Then no exception advice is given
     And the unapproved standard does not bind the team
+
+  Scenario: No advice is given on an exception to a security policy or a legal obligation
+    Given a team asks for an exception to a Business Support security policy or to a legal obligation
+    When advice on the request is sought from Technical standards
+    Then no exception advice is given
+    And an exception to a security policy is asked of Business Support's Security policy & risk
+    And a legal obligation is not excepted

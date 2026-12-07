@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
 ---
 
 # Budget and limit guidance: capability contract
@@ -30,7 +31,7 @@ Promises a team that asks for it guidance on how what it plans to buy fits withi
 | --- | --- | --- | --- | --- |
 | Request for guidance | That a team asks for budget and limit guidance (entry, "Starts when") | Purchasing & outside services (Product Team), over the row "sourcing and vendor advice". In this journey the stage names the Team finance steward, whose budget work sits in Team budget & P&L (Open question 3) | no | always |
 | Planned buying | What the team plans to buy from outside and what it expects it to cost (specification, Background) | Purchasing & outside services (Product Team) | no. Whether a planned purchase can name an outside provider who is one person is not recorded (Open question 7) | always |
-| The team's budget | What of the team's budget the buying must fit (glossary, "Team budget (for sourcing advice)"). Whether the current period's budget counts while the next is being set is Open (Open question 1) | Pricing, budgeting & expense advisory (Business Support), over the row "team budgets"; what is passed on, and when, is Open in that row's contract, and meanwhile the team states it itself | no. Whether a budget shows any member's own pay is not recorded (that contract's open question 4) | when it exists; when missing, the budget part is "not given, values missing" (guarantee 7) |
+| The team's budget | What of the team's budget the buying must fit (glossary, "Team budget (for sourcing advice)"). While the budget is being set, the team's draft (guarantee 8; Finance 5) | Pricing, budgeting & expense advisory (Business Support), over the row "team budgets"; what is passed on, and when, is Open in that row's contract, and meanwhile the team states it itself | no. Whether a budget shows any member's own pay is not recorded (that contract's open question 4) | when it exists; when missing, the budget part is "not given, values missing" (guarantee 7) |
 | The published outside-buying limits | The limits within which a team may buy from outside, as the service catalog publishes them (domain map, Decisions from review) | Service catalog & service levels (Business Support). No context-map row carries them to this subdomain (Open question 5) | no | when they have values; they have none yet, and the limits part is then "not given, values missing" (guarantee 6) |
 
 ## Outputs
@@ -93,7 +94,7 @@ Edges within `pt:journey/operating-budget-setting` only.
 | `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/budget-planning-advice` | Same stage 3, "Budget advice from Business Support"; neither is named as the other's input |
 | `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/expense-advice` | Same stage 3. Expense advice is the graph's source of the team budget for sourcing advice, but that hand-over is open, so not `requires` |
 | `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/funding-and-phasing-options` | Same stage 3. Guarantee 5 points to it; not `triggers`, because asking for alternatives is the team's choice |
-| `bss:capability/budget-and-limit-guidance` | precedes | `pt:capability/operating-budget-planning` | Stage 3 comes before stage 4, "Drafting of the operating budget"; no source names the guidance as an input the draft needs |
+| `bss:capability/budget-and-limit-guidance` | precedes | `pt:capability/operating-budget-planning` | As the graph has it: stage 3 before stage 4, "Drafting of the operating budget". Finance 5 puts the guidance on the draft, so the edge is to be reversed with the journey's stages (a Product Team graph change, not made here) |
 | `pt:capability/commitment-and-capacity-matching` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 2 comes before stage 3; no output of it is named as a precondition |
 | `bss:capability/team-usage-reporting` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 2 comes before stage 3; no output of it is named as a precondition |
 
@@ -113,7 +114,7 @@ Stage 2 collects "purchasing costs", which is where the planned buying (precondi
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. Whether the current period's agreed budget counts as the budget to guide within while the next is being set (entry, open question 1). Where no budget exists, Procurement Advisory 2 settles it: "not given, values missing" and the journey goes on, so stage 3 does not wait for stage 4.
+1. Settled: the budget to guide within while the next is being set is the team's draft (guarantee 8; Finance 5). Where no budget exists, Procurement Advisory 2 settles it: "not given, values missing" and the journey goes on.
 2. What follows when planned buying is above an outside-buying limit (entry, open question 4). Would add a scenario and possibly a stage in `bss:journey/over-limit-purchase-advice`.
 3. Who gives the guidance in stage 3 and where it arrives: the stage names the Pricing and budget advisor and the Team finance steward; the capability's accountable role is the Sourcing advisor and the row lands in Purchasing & outside services (entry, open questions 2 and 3).
 4. Whether the guidance reaches the team before or after a role has reviewed it, and what follows when the review finds it wrong (entry, open question 6). Would add a scenario and change the operations.

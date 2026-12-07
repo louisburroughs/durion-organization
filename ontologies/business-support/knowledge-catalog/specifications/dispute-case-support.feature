@@ -56,3 +56,17 @@ Feature: Dispute case support
     When Disputes & claims needs Contract support's work on it
     Then that work is given as dispute case support for Disputes & claims
     And contract obligation advice on that question has ended
+
+  Scenario: Once counsel is instructed, Legal supplies history and earlier advice, not the case analysis
+    Given Disputes & claims runs a dispute or claim
+    And it has instructed outside counsel for the case
+    When it asks the Legal domain for support
+    Then the Legal domain supplies the contract history and the earlier advice found
+    And no case analysis is supplied by the Legal domain
+    And the case rests on outside counsel's analysis
+
+  Scenario: Legal's first reading runs beside intake
+    Given Disputes & claims is taking a dispute or claim in
+    When the Legal domain gives its first reading of the matter
+    Then the first reading runs beside intake
+    And it does not wait for intake to finish

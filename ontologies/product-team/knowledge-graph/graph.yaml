@@ -1589,7 +1589,7 @@ nodes:
   - id: pt:capability/member-departure-handling
     type: Capability
     label: "Member departure handling"
-    description: "Receiving a member's resignation and passing it to Employment & separation, and handling the team's side of the departure."
+    description: "Handling the team's side of every member's departure, which the team learns of from Employment & separation."
     props:
       status: candidate
       basis: map
@@ -1673,7 +1673,7 @@ nodes:
   - id: pt:capability/work-planning
     type: Capability
     label: "Work planning"
-    description: "Turning roadmap items into planned work for the team."
+    description: "Turning roadmap items, and work that lands on the team from other journeys, into planned work for the team."
     props:
       status: candidate
       basis: map
@@ -3794,6 +3794,8 @@ nodes:
       outcome: "The person is no longer a member of the team, their responsibilities are reallocated, and any employment question sits with Employment & separation"
       hands_to: ["Termination decision and execution (Management Team, Employment & separation)"]
       stages:
+        - name: "Raising and recording of the removal"
+          roles: ["pt:role/membership-coordinator"]
         - name: "Attempt to resolve the concern, with coaching and advice where asked"
           roles: ["pt:role/tmlu-steward", "bss:role/self-management-coach", "bss:role/mediator"]
           gap: "Whether resolution must be attempted before a removal is not defined."
@@ -5803,7 +5805,7 @@ nodes:
   - id: pt:capability/vacancy-definition
     type: Capability
     label: "Vacancy definition"
-    description: "Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures."
+    description: "Describing the role the team needs to fill; the role description is agreed inside the team's consensus to open the vacancy under the corporate hiring procedures."
     props:
       status: candidate
       basis: proposal
@@ -13741,7 +13743,7 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "destination of the resignation from the team; handling of the employment side"
+      role: "source of the notice of every member's departure; handling of the employment side (steward survey, Management 15)"
   - from: pt:capability/member-departure-handling
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
@@ -15370,7 +15372,7 @@ edges:
     to: pt:capability/facilitation-and-mediation-requests
     type: relates_to
     props:
-      role: "Submission of the team's agreed request to Business Support"
+      role: "Submission of a request for help to Business Support; any member may also ask alone (steward survey, Management 11)"
   - from: pt:capability/deadlock-escalation
     to: pt:role/consensus-facilitator
     type: owned_by
@@ -24097,62 +24099,62 @@ edges:
     to: pt:capability/tmlu-review
     type: uses
     props:
-      stage: 1
+      stage: 2
   - from: pt:journey/member-removal
     to: bss:capability/team-coaching
     type: uses
     props:
-      stage: 1
+      stage: 2
   - from: pt:journey/member-removal
     to: bss:capability/disagreement-mediation
     type: uses
     props:
-      stage: 1
+      stage: 2
   - from: pt:journey/member-removal
     to: pt:capability/member-removal-from-team
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: pt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: pt:capability/conflict-of-interest-handling
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: mgmt:capability/conflict-of-interest-rule-setting
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: pt:capability/team-decision-record
     type: uses
     props:
       stage: 3
   - from: pt:journey/member-removal
-    to: pt:capability/responsibility-allocation
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/member-removal
+    to: pt:capability/conflict-of-interest-handling
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/member-removal
+    to: mgmt:capability/conflict-of-interest-rule-setting
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/member-removal
+    to: pt:capability/team-decision-record
     type: uses
     props:
       stage: 4
+  - from: pt:journey/member-removal
+    to: pt:capability/responsibility-allocation
+    type: uses
+    props:
+      stage: 5
   - from: pt:journey/member-removal
     to: pt:capability/commitment-and-capacity-matching
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: pt:journey/member-removal
     to: pt:capability/member-removal-from-team
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/member-removal
     to: mgmt:capability/termination-decision
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/member-removal
     to: pt:domain/management
     type: relates_to
@@ -25813,12 +25815,12 @@ edges:
     props:
       basis: "pt:catalog/contract/conflict-of-interest-handling; pt:journey/consensus-decision stages 2 and 3; pt:journey/tmlu-agreement stage 3"
       note: "Declared stakes are known to the team before it decides (contract guarantee 1). Not requires: the consensus contract has no precondition on it and the rule's content is open."
-  - from: pt:capability/consensus-decision-making
-    to: pt:capability/tmlu-record-keeping
-    type: precedes
+  - from: pt:capability/tmlu-record-keeping
+    to: pt:capability/consensus-decision-making
+    type: requires
     props:
-      basis: "pt:catalog/contract/tmlu-record-keeping; ontologies/product-team/domain-models/journey-map.md (Agreeing a member's TMLU)"
-      note: "Stage 3 before stage 4 of pt:journey/tmlu-agreement. Mere order: whether the team's agreement is a condition of recording is open."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 8)"
+      note: "A TMLU is agreed by team consensus with the member as a decider, and recorded only after."
   - from: pt:capability/payment-terms-and-service-suspension
     to: pt:policy/subscription-fees-by-card-on-file-or-prepayment
     type: governed_by
@@ -26614,12 +26616,12 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md, 'Facilitating a team's consensus decision'; bss:catalog/contract/consensus-facilitation"
       note: "The team's request starts the facilitation (journey trigger; bss consensus-facilitation contract precondition 1)."
-  - from: pt:capability/tmlu-review
-    to: pt:capability/member-removal-from-team
-    type: precedes
+  - from: pt:capability/member-removal-from-team
+    to: pt:capability/tmlu-review
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md, 'Removing a member from the team'; pt:catalog/contract/member-removal-from-team (input 'That resolution was attempted' is Open)"
-      note: "Stage 1 before stage 2 of pt:journey/member-removal; mere order, because whether resolution must be attempted before a removal is not defined."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)"
+      note: "A TMLU review or direct renegotiation is a condition before the team decides a member's removal."
   - from: pt:capability/tmlu-review
     to: bss:capability/team-coaching
     type: parallel_with
@@ -30561,3 +30563,73 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: pt:capability/team-process-improvement
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)"
+      note: "A process change binds the team, so the team's consensus is a precondition."
+  - from: pt:capability/profit-share-allocation
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)"
+      note: "The period's profit-share split binds the team, so the team's consensus is a precondition."
+  - from: pt:capability/sales-channel-selection
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)"
+      note: "A sales channel choice binds the team, so the team's consensus is a precondition."
+  - from: pt:capability/new-venture-proposal
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)"
+      note: "A product proposal binds the team, so the team's consensus is a precondition."
+  - from: pt:capability/member-selection-and-hiring
+    to: bss:capability/applicant-record-keeping
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)"
+      note: "The team's hand-over triggers a direct transfer of the selected person's applicant record from Candidate screening support to Human Resources."
+  - from: pt:capability/tmlu-record-keeping
+    to: bss:capability/tmlu-commitment-negotiation-support
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 9)"
+      note: "A fact-only event that a facilitated first TMLU was recorded, never its content."
+  - from: pt:capability/member-removal-from-team
+    to: pt:capability/tmlu-review
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 12)"
+      note: "A removal is raised and recorded first, then reviewed; a member with no TMLU skips the review with a recorded reason."
+  - from: pt:capability/facilitation-and-mediation-requests
+    to: bss:capability/escalation-readiness-guidance
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11)"
+      note: "Every request for help in a disagreement goes through Facilitation and mediation requests, which gains a check of remaining steps."
+  - from: pt:capability/cross-team-improvement-sharing
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: pt:capability/team-process-improvement
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: pt:journey/member-removal
+    to: pt:capability/member-removal-from-team
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/support-service-review
+    to: pt:capability/work-planning
+    type: uses
+    props:
+      stage: 4
+  - from: pt:capability/consensus-decision-making
+    to: pt:capability/long-absence-cover
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 16)"
+      note: "On non-return the cover stands until the team reallocates by consensus."

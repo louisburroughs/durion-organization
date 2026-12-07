@@ -21,6 +21,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)
 ---
 
 # Outside counsel instruction: capability contract
@@ -66,6 +68,7 @@ Promises Disputes & claims and the corporation that outside counsel acts for the
 7. Outside counsel for a dispute or a government inquiry is instructed from Disputes & claims and engaged through Corporate purchasing in Procurement; Compliance and other domains instruct no counsel of their own ("Counsel for a government inquiry is instructed from Disputes & claims through Procurement"; steward survey Risk & Compliance 14).
 8. Where a claim is insured, the choice and instruction of counsel follow the policy's consent terms, checked through Insurance programme management before the instruction ("Counsel for an insured claim follows the policy's consent terms"; steward survey Risk & Compliance 14).
 9. Once counsel is instructed, the case rests on counsel's analysis; Business Support's Legal domain supplies history and earlier advice, not the case analysis (steward survey Risk & Compliance 15; guarantee 4).
+10. Counsel is instructed here within the corporation's one outside counsel relationship, the same one Business Support's Legal domain uses; Disputes & claims sets up no second relationship of its own (steward survey, Business Support, People Enablement 17 and Legal 17). No scenario. Whether "one relationship" means one firm, and so whether firms are still compared for a claim (guarantee 2), is not stated.
 
 ## Error behaviour
 

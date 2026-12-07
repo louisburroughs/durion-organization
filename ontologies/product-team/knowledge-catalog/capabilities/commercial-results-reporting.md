@@ -17,6 +17,7 @@ sources:
   - pt:catalog/contract/budget-tracking-and-variance
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
 ---
 
 # Commercial results reporting
@@ -31,7 +32,7 @@ Business analytics subdomain, Go-to-Market domain, Product Team (`pt:subdomain/b
 
 The graph relates the capability to one other subdomain:
 
-- **Team budget & P&L** (Finance domain, `pt:subdomain/team-budget-pl`): "use of the results alongside the product P&L". No context-map row runs from Business analytics to Team budget & P&L (open question 3).
+- **Team budget & P&L** (Finance domain, `pt:subdomain/team-budget-pl`): "use of the results alongside the product P&L". No context-map row runs from Business analytics to Team budget & P&L (open question 3). Where the results inform the next budget, they do so through Revenue and cost forecasting, not directly: Operating budget planning requires only the forecast (steward survey, Finance 6).
 
 ## Roles
 

@@ -14,6 +14,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 13)
 ---
 
 # MCP specification tracking: capability contract
@@ -38,7 +39,6 @@ Promises the Technical Team that a published change to the MCP specification is 
 | The effect assessment | Which generators the change affects, and how | MCP generator maintainer | no |
 | The proposed generator update | What the generators need to change to support the specification change | MCP generator maintainer, for approval | no |
 | The approved generator update | A generator update the MCP generator maintainer has approved for release | MCP tool catalog generation (same subdomain; `tech:journey/mcp-specification-change-uptake`, stage 3). Open: where tracking stops and generation begins (entry, open question 4) | no |
-| A change worth an experiment | That a specification change is a candidate for scouting or the research agenda | Open: Technology research & experiments; no context-map row (entry, open question 5) | no |
 
 ## Preconditions
 
@@ -54,6 +54,7 @@ Promises the Technical Team that a published change to the MCP specification is 
 4. Tracking regenerates no Product Team's tool catalog and asks nothing of a team; regenerating its own catalog is left to the Product Team ("Tracking regenerates no product's tool catalog and asks nothing of a team"; Technical domain map, scope decision "Production operations"; context-map design rules).
 5. Tracking runs and tracks no change every team must make by a fixed date (entry, Exceptions; Technical domain map, Decisions from review; no scenario of its own).
 6. Nothing is recorded on a guess: when the specification cannot be read, no change is recorded (entry, open question 7; no scenario of its own).
+7. A change to the MCP specification does not start the scouting journey: it is taken up in `tech:journey/mcp-specification-change-uptake`, and nothing is passed from here to scouting or the research agenda ("A specification change is taken up in its own journey, not in scouting"; decisions-steward-survey, Experimentation & Innovation 13).
 
 ## Error behaviour
 

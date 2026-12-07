@@ -50,7 +50,7 @@ Promises the Technical Team's members that the team's share of total company pro
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The agreed allocation | What each member is allocated from the team's share, as the team agreed by consensus | The team's members; Team budget & profit-share allocation (the team's own records) | yes; a member's allocation, held in Team budget & profit-share allocation |
-| The agreed allocation, for payout | The same fact, stating the person, the amount and the allocating team | Payroll & benefits (Management Team), where paying sits (graph: "payout of what the team allocates"). Open: no context-map row carries it from the Technical Team (open question 5) | yes; held in Payroll & benefits once received |
+| The agreed allocation, for payout | The same fact, stating the person, the amount and the allocating team, with the team's recorded decision | Bonus payout in Payroll & benefits (Management Team), which takes every team's allocation by one route (Human Resources 13). Open: no context-map row carries it from the Technical Team (open question 5) | yes; held in Payroll & benefits once received |
 | That no allocation is agreed | That the matter is undecided in the team | Team budget steward; Consensus facilitator | no |
 
 ## Preconditions
@@ -67,6 +67,7 @@ Promises the Technical Team's members that the team's share of total company pro
 4. How members share is proposed, weighed and agreed by the team's members themselves; no AI agent proposes or agrees a member's share ("No AI agent settles how members share"; graph mode human-only, candidate). It promises nothing about the arithmetic, which the graph calls rule-based and for which no rule is recorded (open question 7).
 5. The capability pays nothing and changes no base pay: paying sits in Payroll & benefits, and base pay stays the published rate for the role ("Allocating pays nothing and changes no base pay").
 6. A member's proposed or agreed allocation stays in the team's own records, in Team budget & profit-share allocation, and leaves them only for payout (entry, opening paragraph; *Proposed*; no scenario). Who within the team may see it is open (open question 9).
+7. The agreed allocation goes to Bonus payout by the one route every team's allocation takes, with the team's recorded decision; the allocation stays the team's; nothing is passed on while consensus fails (Human Resources 13). Payroll checks the recorded decision, payroll status and total on its side (`mgmt:catalog/contract/bonus-payout`).
 
 ## Error behaviour
 
@@ -84,7 +85,7 @@ Promises the Technical Team's members that the team's share of total company pro
 | Part of the share is to go to something other than the members | `tech.undecided.profit-share-use-not-defined` | Open; nothing is allocated outside the members on an assumption | Stop and raise the open question (open question 3) |
 | A person's membership changed within the period, or the person is no longer a member or an employee | `tech.undecided.profit-share-coverage-on-membership-change` | Open | Stop and raise the open question (open question 4) |
 | The allocation does not add up to the team's calculated share | `tech.undecided.allocation-total-against-calculated-share` | Open: no rule says whether it must, or what happens to a part left over | Stop and raise the open question (open question 7) |
-| The agreed allocation is to be passed to Payroll & benefits | `tech.undecided.allocation-hand-over-to-payroll-not-defined` | The agreed allocation stands in the team's records; what is handed over, and how, is open | Stop and raise the open question (open question 5) |
+| The agreed allocation is to be passed to Payroll & benefits | `tech.undecided.allocation-hand-over-to-payroll-not-defined` | The agreed allocation stands in the team's records; it goes to Bonus payout by the one route with the recorded decision (Human Resources 13), but no context-map row or cross-domain contract yet says how it crosses | Stop and raise the open question (open question 5) |
 | Every member has a personal stake in the allocation | `mgmt.undecided.personal-stake-in-decision` | Open: the conflict-of-interest rule's content is not recorded | Stop and raise the open question (open question 8) |
 | The team changes or withdraws an allocation after passing it on | `mgmt.withdrawn.bonus-allocation-withdrawn` | Open; see the bonus payout contract | Open |
 
@@ -104,7 +105,7 @@ Edges to capabilities of `mgmt:journey/profit-share-bonus-payout` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Profit-share allocation | requires | Profit participation calculation (`bss:capability/profit-participation-calculation`) | The share allocated is the one calculated for the team (precondition 1) |
-| Profit-share allocation | precedes | Bonus payout (`mgmt:capability/bonus-payout`) | Stage 2 before stages 3 and 4; the bonus payout contract covers a Product Team's allocations only, so no precondition there rests on this capability yet |
+| Profit-share allocation | precedes | Bonus payout (`mgmt:capability/bonus-payout`) | Stage 2 before stages 3 and 4; Bonus payout takes every team's allocation by one route, with a recorded decision (Human Resources 13; guarantee 7) |
 | Profit-share allocation | requires | Consensus decision-making (`tech:capability/consensus-decision-making`) | Precondition 3: the allocation requires the team's consensus, and stage 2 uses each team's Consensus decision-making (Team Management 2). The edge and the stage change are for pass 2 |
 
 ## Links

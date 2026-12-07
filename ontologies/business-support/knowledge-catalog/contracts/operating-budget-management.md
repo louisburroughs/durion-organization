@@ -28,7 +28,7 @@ sources:
 
 # Operating budget management: capability contract
 
-Promises the Business Support Team that the cost of a planned vacancy is set against its own operating budget, so that the team knows whether the planned hire fits before the vacancy is opened, that the vacancy can be opened only on a result of "fits", and that its budget changes only by its own consensus. Written for `bss:journey/member-hiring`, stage 2 ("Check of the hire against the team budget"); the capability's other journeys, including setting the budget itself, were not examined, except where the steward survey (Team Management 9 to 12, 7 December 2026) settled a point, carried in guarantees 7 to 10. It sits in **Team budget & profit-share allocation** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
+Promises the Business Support Team that the cost of a planned vacancy is set against its own operating budget, so that the team knows whether the planned hire fits before the vacancy is opened, that the vacancy can be opened only on a result of "fits", and that its budget changes only by its own consensus. Written for `bss:journey/member-hiring`, stage 2 ("Check of the hire against the team budget"); the capability's other journeys, including setting the budget itself, were not examined, except where the steward survey (Team Management 9 to 12, People Enablement 9 and Service Management 1, 7 December 2026) settled a point, carried in guarantees 7 to 12. It sits in **Team budget & profit-share allocation** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 

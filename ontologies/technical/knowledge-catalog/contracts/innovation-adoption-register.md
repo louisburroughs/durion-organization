@@ -17,6 +17,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 4)
 ---
 
 # Innovation adoption reporting: capability contract

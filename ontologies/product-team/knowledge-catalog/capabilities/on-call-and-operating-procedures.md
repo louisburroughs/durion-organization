@@ -10,6 +10,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 2)
   - pt:catalog/contract/product-handover
   - pt:catalog/invariant/consensus-not-voting
 ---
@@ -27,7 +29,7 @@ Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:sub
 The graph relates the capability to three other subdomains:
 
 - **Responsibilities & TMLUs** (Product Team, Management domain): the record of who has taken on on-call duty. No context-map row carries it from SRE (open question 5).
-- **Reliability & observability practices** (Technical Team): source of incident and reliability practices. The context-map row into SRE carries "observability practices & tooling".
+- **Reliability & observability practices** (Technical Team): source of incident and reliability practices. The context-map row into SRE carries "observability practices & tooling", to become "reliability and observability practices & tooling" (Delivery Practices & Tooling 1). The runbook practice sits in Reliability practice guidance, and on-call stage 2 uses it (Delivery Practices & Tooling 2; the journey stage is the graph's).
 - **Security operations & incident response** (Business Support Team): point reached through the on-call route for security incidents. The context-map row is "SRE | incident handling | Two-way".
 
 ## Roles

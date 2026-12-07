@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/service-agreement-management
   - mgmt:catalog/capability/standards-publication-and-versioning
   - mgmt:catalog/contract/standards-publication-and-versioning
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
 ---
 
 # Service standards alignment

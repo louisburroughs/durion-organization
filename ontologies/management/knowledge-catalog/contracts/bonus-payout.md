@@ -70,11 +70,10 @@ Promises every team that the bonuses it has allocated from its profit participat
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | No bonus allocations have been received from the team | `mgmt.not-found.bonus-allocation-not-received` | Nothing is paid | The team passes its allocations on |
-| An allocation does not state the person, the amount or the allocating team | `mgmt.not-ready.bonus-allocation-facts-missing` | That allocation is not paid. Open: whether the team's other allocations are paid meanwhile | The team supplies the missing fact |
-| A person an allocation names is not on payroll | `mgmt.not-found.allocated-person-not-on-payroll` | That bonus is not paid. Open: whether the others are, and what applies to a person who has left | Returns the matter to the team; Open |
-| The allocations add up to more than the total they are checked against | `mgmt.undecided.bonus-allocation-exceeds-bonus-portion` | Nothing is paid on that allocation (guarantee 6). Open: what the total is and what follows | Stops and raises the open question |
-| An allocation is questioned against the corporate rules a bonus structure must fit | `mgmt.undecided.bonus-corporate-rules-not-defined` | Guarantee 2 holds: the payout changes nothing in the allocation | Stops and raises the open question |
-| The team withdraws or changes an allocation after passing it on | `mgmt.withdrawn.bonus-allocation-withdrawn` | Open: nothing is recorded for an allocation already taken into a pay run | Open |
+| An allocation does not state the person, the amount or the allocating team | `mgmt.not-ready.bonus-allocation-facts-missing` | That allocation is not paid and is returned as a failing item with its reasons; the team's other allocations are paid (guarantee 7) | The team supplies the missing fact |
+| A person an allocation names is not on payroll | `mgmt.not-found.allocated-person-not-on-payroll` | That bonus is not paid and is returned as a failing item with its reasons; the others are paid (guarantee 7). Open: what applies to a person who has left | The team decides what to do with the item |
+| A person an allocation names is not a member of the allocating team, or the allocations add up to more than the team's bonus portion | Code to be added (see the knock-on notes: a failing item) | The failing item is not paid and is returned with its reasons (guarantee 7); for a total over the portion, nothing is paid on that allocation | The team corrects the allocation and sends it again |
+| The team withdraws or corrects an allocation after passing it on | `mgmt.withdrawn.bonus-allocation-withdrawn` | Before payment, the correction replaces the allocation (guarantee 8). Open: what is recorded for an allocation already taken into a pay run | Sends the correction before payment |
 | The rules for withholding are not published for the place where a person works | `mgmt.not-ready.payroll-rules-not-published-for-work-location` | See the [payroll tax withholding contract](payroll-tax-withholding.md) | See that contract |
 
 ## Rules enforced
@@ -106,8 +105,8 @@ Promises every team that the bonuses it has allocated from its profit participat
 
 ## Open questions
 
-1. What is checked is settled (guarantee 6; steward survey Human Resources 13); what follows a failed check is not. `mgmt.undecided.bonus-allocation-checks-not-defined` is no longer used here. No code covers an allocation whose decision is not recorded, or a Management Team allocation without board-approved rules (preconditions 1 and 4).
-2. Whether the payout tests an allocation against corporate bonus rules, which are not defined (entry, open question 2).
+1. What is checked, and what follows a failed check, are settled (guarantees 6 and 7; steward survey Human Resources 13; Product Team Finance 3). `mgmt.undecided.bonus-allocation-checks-not-defined` is no longer used here. No code covers an allocation whose decision is not recorded, a Management Team allocation without board-approved rules (preconditions 1 and 4), or a failing item; they are listed in the knock-on notes.
+2. Settled (guarantee 6; Product Team Finance 3): Governance sets the corporate bonus rules and the payout does not test an allocation against them. `mgmt.undecided.bonus-corporate-rules-not-defined` and `mgmt.undecided.bonus-allocation-exceeds-bonus-portion` are no longer used here.
 3. How the allocations reach Payroll & benefits and which Product Team capability hands them over (entry, open question 3); the first input rests on the context-map row alone.
 4. The pay cycle a bonus is paid in, and where the approval before money moves sits (entry, open question 4).
 5. Who receives "that the team's bonuses have been paid" (Outputs).

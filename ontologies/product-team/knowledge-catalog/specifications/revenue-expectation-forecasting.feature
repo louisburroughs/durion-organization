@@ -32,7 +32,7 @@ Feature: Revenue expectation forecasting
   Scenario: Drafted revenue expectations do not enter the budget until the Pricing steward has approved them
     Given revenue expectations have been drafted
     And the Pricing steward has not approved them
-    When revenue expectations are asked for to prepare the forecast or to draft the operating budget
+    When revenue expectations are asked for to prepare the forecast
     Then the draft is not given as the revenue expectations
 
   Scenario: A draft the Pricing steward declines does not stand

@@ -19,6 +19,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
 ---
 
 # Innovation sharing
@@ -96,7 +98,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. Where in the Technical Team the innovation arrives. Both context maps and the Technical Team's intake capability name Technology research & experiments; the Product Team graph's edge from this capability names Generalization & validation ("destination of innovations to generalize"). The contract follows the context maps; the difference is reported, not resolved.
-2. Whether a local trial must come before sharing (`pt:capability/local-innovation-trials`: "before sharing or proposing it"; the Technical journey's trigger says "discovered and trialled locally"). No rule makes it a condition.
+2. *Settled (Experimentation & Innovation 14):* a local trial is optional and the write-up carries its result when there is one. Earlier text: whether a local trial must come before sharing (`pt:capability/local-innovation-trials`: "before sharing or proposing it"; the Technical journey's trigger says "discovered and trialled locally"). No rule makes it a condition.
 3. Whether, and when, an innovation must be recorded as Durion IP before it is shared (`pt:journey/local-innovation-sharing`, stage 4, gap: "When a local innovation needs to be recorded as Durion IP is not decided").
 4. What a write-up must contain, and whether it may hold customer information or name the member who made the discovery. *Proposed:* it describes the innovation and names no person and no customer; not reviewed by Data Management & Security.
 5. *Settled (Product Evolution 1):* the Innovation liaison's approval suffices to pass an innovation on; the team's consensus is not needed for sharing.

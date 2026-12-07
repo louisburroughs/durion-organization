@@ -4,11 +4,11 @@
 # capability: mgmt:capability/investor-feedback-intake
 # sources: ontologies/management/domain-models/context-map.md (Existing investor relations to Strategy;
 #          Governance to Existing investor relations; Finance & Investor Relations to investors and regulators),
-#          ontologies/management/domain-models/domain-map.md (Strategy; Existing investor relations)
+#          ontologies/management/domain-models/domain-map.md (Strategy; Existing investor relations),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 # rules: mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-# Not covered, because undecided: an investor's expectation that an agreement, a board seat or a vote
-# gives force to; feedback given directly to a person in Strategy or by a board member; feedback that
-# names an investor; what goes back to investors about their feedback.
+# Not covered, because undecided: a board member's view as investor feedback or board oversight; feedback
+# that names an investor; what goes back to investors about their feedback.
 # The last scenario rests on the capability's candidate mode (AI-assisted).
 # See Open questions in capabilities/investor-feedback-intake.md.
 Feature: Investor feedback intake
@@ -38,3 +38,15 @@ Feature: Investor feedback intake
     When the investor feedback is asked for in the drafting of themes and goals
     Then the summary is given as a summary only
     And nothing is given as the weighed view of what investors expect
+
+  Scenario: Investor feedback comes only through Existing investor relations
+    Given an investor has given feedback directly to a person in Strategy
+    When the feedback is to be taken into the strategy
+    Then it is not taken in directly
+    And it is passed to Existing investor relations
+
+  Scenario: An investor's expectation binds only through an agreement, a board seat or a vote
+    Given investor feedback has been taken in
+    And no investor agreement, board seat or vote gives the expectation force
+    When the corporate themes and goals are drafted
+    Then the expectation is evidence only

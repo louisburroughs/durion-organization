@@ -72,7 +72,8 @@ No fact about a person is an input or an output.
 | An alignment amendment is to pass on before the Shared services agreement owner has approved it | `mgmt.not-ready.alignment-amendment-not-approved` (new) | Nothing passes on; the agreement is unchanged (guarantee 4) | Put the drafted amendment to the Shared services agreement owner |
 | The Shared services agreement owner declines the drafted amendment | `mgmt.declined.alignment-amendment-declined` (new) | Nothing passes on; the agreement is unchanged (guarantee 4) | Redraft from the standards alignment result, or raise the gap (open question 2) |
 | The new service cannot meet an applicable service standard however its agreement is worded | `mgmt.undecided.service-standard-cannot-be-met` (new) | Nothing is amended or passed on for that gap. Open: what follows | Stop and raise the open question (entry, open question 2) |
-| The agreement is to be agreed before the check is finished, or with a gap still open | `mgmt.undecided.standards-check-before-first-agreement` (new) | Open | Stop and raise the open question (entry, open question 1) |
+| The agreement is to be agreed before the check is finished | mgmt.not-ready.service-standards-check-not-finished (new, to be defined in errors.md; replaces `mgmt.undecided.standards-check-before-first-agreement`, Service Management 5) | No first agreement is made (guarantee 8) | Finish the check |
+| The agreement is to be agreed with a gap still open | `mgmt.undecided.service-standard-cannot-be-met` (existing) | Nothing is amended or passed on for that gap. Open: what follows | Stop and raise the open question (entry, open question 2) |
 
 ## Rules enforced
 
@@ -87,7 +88,7 @@ Only capabilities of `bss:journey/new-service-introduction`, and only what the s
 | Team decision log (`bss:capability/team-decision-log`) | precedes | Service standards alignment | Stage 2 then stage 5; precondition 1 needs the decision recorded. Not `requires`: the recorded decision is an input fact, not a result made for this capability |
 | Service catalog publication (`bss:capability/service-catalog-publication`) | precedes | Service standards alignment | Stage 3 then stage 5 (journey order; the described service is an input whose need is open) |
 | Service level definition (`bss:capability/service-level-definition`) | precedes | Service standards alignment | Stage 4 then stage 5 (journey order; the service level is an input whose need is open) |
-| Service standards alignment | parallel_with | Service agreement management (`mgmt:capability/service-agreement-management`) | Both at stage 5 of this journey. The Management lifecycle journey orders them (stage 3, then stage 4); which holds for a new service is open (open question 1) |
+| Service standards alignment | precedes | Service agreement management (`mgmt:capability/service-agreement-management`) | The check precedes the agreement for a new service, as in the Management lifecycle journey (Service Management 5; guarantee 8). Replaces the earlier `parallel_with` |
 | Service standards alignment | precedes | Team capacity planning (`bss:capability/team-capacity-planning`) | Stage 5 then stage 6 (journey order only) |
 
 ## Links
@@ -100,7 +101,7 @@ Only capabilities of `bss:journey/new-service-introduction`, and only what the s
 
 ## Open questions
 
-1. Whether the agreement for a new service may be agreed before the check is finished, or with a gap open (entry, open question 1). For the steward: it would split stage 5 of the journey into a check and an agreement, as in the lifecycle journey.
+1. Decided (Service Management 5): the check is finished before the agreement for a new service is made. Whether it may be agreed with a gap open is part of open question 2. Splitting stage 5 of `bss:journey/new-service-introduction` into a check and an agreement is a graph change for the steward.
 2. What follows when a new service cannot meet an applicable service standard (entry, open question 2). For the steward: it changes this specification's outcome and may add a stage (an exception request in Standards).
 3. Which service standards apply to which service (entry, open question 3).
 4. Whether Business Support sees the standards alignment result, and over which row (entry, open question 4).

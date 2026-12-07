@@ -9,8 +9,10 @@
 #          "Setting and managing the team's operating budget", stage 2);
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
 #          mgmt:catalog/specification/common-operating-budget-planning (the common version);
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9, Team Management 10)
-# Scope: the hiring journey, stage 2, and the points the steward survey settled (Team Management 9 and 10). Setting the
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9, Team Management 10,
+#          People Enablement 9, Service Management 1)
+# Scope: the hiring journey, stage 2, and the points the steward survey settled (Team Management 9 and 10,
+#          People Enablement 9, Service Management 1). Setting the
 #          budget and the rest of managing spending through the period are not specified.
 # Not specified because undecided: what the team does after a result of "does not fit"; what "the existing budget" covers
 #          when the budget later changes; how a planned vacancy is costed; fit with corporate personnel and budget
@@ -81,3 +83,19 @@ Feature: Operating budget management
     When the divergence is acted on
     Then the work plan is adjusted in Project management under the team's usual planning agreement
     And the operating budget itself changes only if the team agrees the change by consensus
+
+  # Steward survey, People Enablement 9 (7 December 2026).
+  Scenario: A purchase within the agreed budget needs no consensus of its own
+    Given the people-practice trainer judges an outside training programme fit
+    And its cost fits the team's agreed operating budget and the Management Team's limits
+    When the trainer buys the programme
+    Then no consensus decision of the team is asked for that purchase
+    And Payables, in the Management Team, pays
+
+  # Steward survey, Service Management 1 (7 December 2026).
+  Scenario: Outside help in a shortfall is bought from the team's own budget
+    Given the team lacks coaching or legal capacity
+    And the team's own budget check shows that outside help fits its operating budget
+    When the team chooses outside help by consensus
+    Then the help is bought from the team's own operating budget, within its limits
+    And the purchase goes through sourcing advice, a contract and signature routing before the engagement

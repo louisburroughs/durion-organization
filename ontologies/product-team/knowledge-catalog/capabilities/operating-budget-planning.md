@@ -16,6 +16,10 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
 ---
 
 # Operating budget planning
@@ -73,6 +77,9 @@ Drawn from the triggers of the journeys that use the capability (candidates):
 - **The planned hire does not fit the budget.** The result binds: the vacancy cannot be opened until the hire fits the existing budget, and the team's consensus to open it can only be taken on a result of "fits" (decision of 5 December 2026, Management domain map, Decisions from review). The check stays the team's own and nobody approves or confirms it. Opening the vacancy anyway by consensus, and changing the budget by consensus first so that the hire fits, were put to the steward and not chosen. As advice only: Business Support explores funding, phasing, pricing or cost alternatives with the team; it does not simply say no. It advises and the Product Team decides. (Operating model, section 09; evidence only, see "Rules it depends on".) Taking an alternative does not by itself open the vacancy; which alternatives can still lead to a result of "fits" against the existing budget is not recorded (open question 11).
 - **The team cannot reach consensus on the budget.** The budget is not settled by a vote or a tie-breaker. Business Support can coach and advise the team; an unresolved issue goes to the Management Team. (Domain map, Consensus decisions & escalation.)
 - **The need is not covered after reprioritization** (a need other than a planned hire; for a hire, see the first exception). The journey "Revising the budget for an unplanned need" ends with the need covered by a revised agreed budget, deferred or refused. A revised draft budget goes to the team's consensus; Budget tracking and variance records a deferral or refusal; extra funding is a separate funding request to Product portfolio management (Management Team), which decides with Capital planning (Finance 9).
+- **The limits or the budget have no values yet.** Business Support's limit guidance on the draft is not skipped and does not hold up the budget: it is recorded as "not given, values missing" and the team goes on to its consensus (Procurement Advisory 2, Business Support).
+- **The team asks for budget advice without product results or a forecast.** The team assembles what it has (product results, forecast, recorded spend) and shares it with its request; advice still goes out, as partial advice naming the missing inputs (Financial Advisory 5 and 7, Business Support). For the operating budget itself the forecast is always there (Finance 6).
+- **Sales targets.** They never reach the draft; commercial plans arrive only as the revenue expectation carried in the forecast (Marketing & Analytics Enablement other 18, Business Support).
 - **An item in the draft is above a limit** (outside buying, contract signature or team pricing). The team may plan it in the draft; the Management Team decides the item, as for signature. Whether it is above the limit is checked once, by the one check against the value published in the service catalog (Finance 11). The limits are not yet defined.
 
 ## Rules it depends on

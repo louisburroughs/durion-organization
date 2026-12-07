@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)
 ---
 
 # Restricted repository management: capability contract
@@ -91,11 +92,7 @@ Edges to capabilities of `bss:journey/applicant-record-lifecycle` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/restricted-repository-management` | parallel_with | `bss:capability/applicant-record-keeping` | Both are used at stage 1; no source orders them |
-| `bss:capability/restricted-repository-management` | parallel_with | `bss:capability/access-provisioning` | Both are used at stage 1; no source orders them. The context-map row carries access to restricted records from Identity & access management |
-| `bss:capability/restricted-repository-management` | precedes | `bss:capability/access-review` | Stage 1 before stage 3 |
-
-Not reported, because the sources do not show it: `applicant-record-keeping requires restricted-repository-management` (that contract holds the record in Candidate screening support and names no repository; open question 1); any edge with `bss:capability/records-disposal` or `bss:capability/non-hire-record-disposal` at stage 6, which turns on the same question.
+None stands. The capability leaves stage 1 of the journey (People Enablement 2), so the edges written for it (`parallel_with` `bss:capability/applicant-record-keeping`, `parallel_with` `bss:capability/access-provisioning`, `precedes` `bss:capability/access-review`) no longer hold; removing them from the graph is for the Business Support knowledge steward (the first is listed in `bss-people-enablement`'s notes).
 
 ## Links
 
@@ -107,7 +104,7 @@ Not reported, because the sources do not show it: `applicant-record-keeping requ
 
 ## Open questions
 
-1. Whether the applicant record is kept in a restricted repository provided here, and who is then its holder (entry, open question 1). Needs agreement from `bss-people-enablement`.
+1. Decided (People Enablement 2): the applicant record is not kept in a restricted repository provided here; Candidate screening support holds it (guarantee 7).
 2. No context-map row carries a record, a deposit or its record between Records management & retention and Candidate screening support or any other team's subdomain (entry, open question 4).
 3. The repository rules are not written, and what the Records manager may decide for a case they do not cover is not recorded (entry, open question 3).
 4. Which records count as sensitive, and what a "company record" is (entry, open question 2).
