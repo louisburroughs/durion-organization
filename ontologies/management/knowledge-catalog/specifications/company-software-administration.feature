@@ -22,15 +22,22 @@ Feature: Company software administration
 
   Scenario: A new employee gets the company software
     Given the joiner setup has started for a new employee
-    And a set-up of the company software for the new employee has been proposed
-    When the Workplace technology administrator approves the set-up
-    Then the company software is set up for the new employee
+    When the company software is set up
+    Then the standard software bundle is set up for the new employee
     And it is set up within Business Support's security and access policies
 
-  Scenario: Nothing is set up before the set-up is approved
-    Given a set-up of the company software for a new employee has been proposed
-    When the Workplace technology administrator has not approved it
-    Then no company software is set up for the new employee
+  Scenario: The standard bundle is set up with no per-joiner approval
+    Given the joiner setup has started for a new employee
+    And the corporation holds every licence the standard bundle needs
+    When the standard bundle is set up
+    Then no approval is asked for this joiner
+    And only access to the payroll, finance or billing system waits for an approval, granted in Identity & access management
+
+  Scenario: A missing licence holds the set-up
+    Given a licence the standard bundle needs is missing
+    When the need is passed to Procurement
+    Then a corporate purchase is started
+    And the set-up waits for the licence
 
   Scenario: Company software that is not held is bought through Procurement
     Given the set-up for a new employee needs company software or a licence that the corporation does not hold

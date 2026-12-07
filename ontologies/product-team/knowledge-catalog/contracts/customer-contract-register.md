@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 16)
 ---
 
 # Customer contract register: capability contract
@@ -34,6 +35,7 @@ Promises the Product Team, and those who read from it, that the register holds t
 | The proposed entry | The obligations and the promised service levels extracted from the signed contract | Sales & customer contracts (prepared there, by AI in the candidate mode) | Open, as the contract | always |
 | The confirmation | That the proposed entry states what the contract says | Account executive | no | always |
 | A change to a contract in the register | A signed amendment or renewal, or that the contract has ended | Account executive; Customer success partner (renewal and expansion entries); Retirement coordinator (ending on product retirement) | Open, as the contract | when terms change or the contract ends |
+| A request for chargeback evidence | Which customer and charge a card chargeback concerns | Revenue collection & billing operations, Management Team (`mgmt:journey/card-chargeback`, stage 2). Open: no context-map row carries it (steward survey, Go-to-Market 16) | Open: yes where the customer is a person | when a chargeback is raised |
 | The retention rule and any notice of a legal hold | How long a contract record is kept; that a hold covers records the team holds | Records management & retention (Business Support Team). Open: no context-map row carries either | no | for disposal |
 
 ## Outputs

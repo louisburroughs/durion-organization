@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
 ---
 
 # Leave administration: capability contract
@@ -35,7 +37,7 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | The leave benefits that are administered | Which leave Durion offers. Open: none is recorded (entry, open question 3) | Organizational well-being | no | when an entitlement is worked out |
 | A request for leave, or leave taken | A fact about the employee's leave. Open: whether anyone agrees the timing (entry, open question 5) | The employee; held in Payroll & benefits | yes | when leave is recorded |
 | That an employee will be or has been away for a long period | A fact about the employee. Open: what makes an absence long, and from whom the notice comes | Open; held in Payroll & benefits | yes | in a long absence |
-| That the person is leaving, and when the employment ends | The ending of the person's pay and benefits. Open: the date, and whether it comes from offboarding or termination execution (entry, open question 2) | Employment & separation (offboarding) | yes | at separation |
+| That the person is leaving, and when the employment ends | The ending of the person's pay and benefits, for every leaver (steward survey Human Resources 2). Open: the date | Employment & separation (offboarding) | yes | at separation |
 
 ## Outputs
 
@@ -44,7 +46,10 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | The leave record | Leave requested, taken and remaining for the employee | Payroll & benefits; held there | yes |
 | What the leave means for pay and benefits | Leave taken in a pay period, for application to pay and benefits. Open: its content (entry, open question 8) | Payroll processing and benefits administration (Payroll & benefits) | yes |
 | The remaining leave balance at separation | The balance up to the end of employment, for the settlement of final pay. Open: whether it is paid (entry, open question 1) | Payroll processing (Payroll & benefits); Employment & separation (graph: "settlement of leave balances at separation") | yes |
-| Notice of an absence to the member's team | Open: no context-map row carries it; never the reason is the teams' own wording, not decided here (entry, open question 6) | Open (Responsibilities & TMLUs and Project management of the member's own team) | Open |
+| Notice of a long absence and of the return to the member's team | That the member is away from a date, and that the member has returned; fact only, never the reason (steward survey Human Resources 16). No context-map row carries it | Responsibilities & TMLUs of the member's own team | yes |
+| The facts of an incident, for Compliance | De-identified facts (steward survey Human Resources 16) | Compliance | no |
+| A request for an accommodation on return | That an accommodation is needed | Organizational well-being (steward survey Human Resources 16) | yes |
+| That the person has not returned from a long absence | A fact about the employee | Employment & separation, which records the non-return (steward survey Human Resources 16) | yes |
 
 ## Preconditions
 
@@ -60,6 +65,9 @@ Promises an employee that their leave requested, taken and remaining is recorded
 4. In a long absence the leave is administered in Payroll & benefits; the reallocation of the absent member's responsibilities and the planning of cover stay in the member's own team, and leave administration allocates no responsibility ("In a long absence the leave is administered here and the cover is planned in the member's team"; Decisions from review, "Where does a team member's long absence sit?").
 5. The leave record, and the reason for a leave, stay inside Human Resources (entry, Rules it depends on: "Personal data stays inside this domain"; no scenario; what a team is told is open).
 6. A leave balance is settled for a departure only; a team's removal of a member alone settles nothing (entry, Rules it depends on; offboarding contract, guarantee 4; no scenario of its own).
+7. At the start of a long absence and at the return, Payroll & benefits tells the member's team the fact only, never the reason ("The team is told the fact of a long absence and of the return"; steward survey Human Resources 16).
+8. An enquiry about health or leave is put to a person first; facts of an incident that go to Compliance are de-identified ("A health or leave enquiry goes to a person first"; steward survey Human Resources 16).
+9. A need for an accommodation on return is passed to Organizational well-being, and a non-return is passed to Employment & separation to be recorded; leave administration ends no employment ("A non-return is recorded in Employment & separation"; steward survey Human Resources 16).
 
 ## Error behaviour
 

@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/capability/tax-assessment-handling
   - mgmt:catalog/capability/statutory-financial-filing
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 11)
 ---
 
 # Tax return preparation
@@ -62,7 +63,7 @@ Settled by a map, a decision or a catalog entry:
 Not settled; each is an open question:
 
 - Which tax returns the corporation must file, with which authorities and by when.
-- Whether an outside tax firm is used, and how it is engaged.
+- How the outside tax firm is engaged (that one firm is used is settled: Finance & Investor Relations 11).
 - The outside tax firm does not hand back a prepared return, or a date is at risk.
 - Who signs a return for the corporation (gap in `mgmt:journey/tax-and-statutory-filing-cycle`, stage 4).
 - A return is late, or the tax authority rejects it or asks a question about it.
