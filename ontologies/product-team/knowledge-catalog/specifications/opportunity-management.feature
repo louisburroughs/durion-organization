@@ -5,7 +5,7 @@
 # sources: ontologies/product-team/domain-models/context-map.md (Marketing to Sales & customer contracts, leads;
 #          Business Support Team, contract drafts for deals), ontologies/product-team/knowledge-graph/graph.yaml,
 #          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 1),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2 and 15)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Not covered, because undecided: what makes a lead qualified; what an AI agent may decide alone for a
 # self-service opportunity; what makes an opportunity won; a prospect who withdraws.
@@ -41,3 +41,15 @@ Feature: Opportunity management
     When the result is recorded
     Then the opportunity is closed
     And it is not worked further
+
+  Scenario: An expansion opportunity ends on signature and change
+    Given a qualified expansion opportunity for an existing customer
+    When the contract is signed and the subscription has changed
+    Then the opportunity is closed as won
+    And if the expansion fails instead, the opportunity is closed as lost
+
+  Scenario: An expansion that commits capacity needs the team's consensus
+    Given an expansion opportunity would commit capacity
+    And the team has not reached consensus to pursue it
+    When it is to be worked further
+    Then it is not worked further until the team has reached consensus

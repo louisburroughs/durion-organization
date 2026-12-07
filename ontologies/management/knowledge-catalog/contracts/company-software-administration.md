@@ -16,21 +16,22 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
 ---
 
 # Company software administration: capability contract
 
-Promises that, once the joiner setup has started for a new employee and the set-up is approved, the new employee has the company software, set up within Business Support's security and access policies. It buys nothing, grants no access and changes no configuration or data of the HR/payroll, finance or billing systems. It covers the set-up for a new employee only (`mgmt:journey/workplace-joiner-equipping`, stage 4).
+Promises that, once the joiner setup has started for a new employee, the new employee has the standard software bundle, with no per-joiner approval (Shared Operations 13), set up within Business Support's security and access policies. It buys nothing, grants no access and changes no configuration or data of the HR/payroll, finance or billing systems. It covers the set-up for a new employee only (`mgmt:journey/workplace-joiner-equipping`, stage 4).
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | That the joiner setup has started | That a new employee is being equipped, with the accounts created for the person | Workplace technology & support (Joiner and leaver setup; same subdomain) | yes; held in Workplace technology & support | always |
-| The company software the new employee is to have | Which company software and services are set up for the person. Open: no rule says which (entry, open question 3) | Open | no | always |
+| The company software the new employee is to have | The standard software bundle (Shared Operations 13). Open: what the bundle holds (entry, open question 3) | Open | no | always |
 | The security and access policies | Published policies | Security policy & risk and Identity & access management (Business Support Team). Open: no context-map row carries them to the Management Team | no | always |
 | Whether a licence is available | For software that needs one, whether the corporation holds a licence the new employee can use | Procurement (Renewal and licence tracking; same domain) | no | when the software needs a licence |
-| The approval of the set-up | That the proposed set-up may be carried out | Workplace technology administrator | no | always (graph mode, a candidate; entry, open question 1) |
+| The approval of the set-up | That the proposed set-up may be carried out | Workplace technology administrator | no | Not for the standard bundle (Shared Operations 13). Kept only because the graph's candidate mode still requires an approval; see open question 1 |
 
 ## Outputs
 
@@ -45,15 +46,15 @@ Promises that, once the joiner setup has started for a new employee and the set-
 
 1. The joiner setup has started for the new employee (`mgmt:catalog/contract/joiner-and-leaver-setup`, guarantee 1; "A new employee gets the company software").
 2. Business Support's security and access policies for workplace technology are published (`mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`; "A new employee gets the company software"). Open: their content is not in the repository.
-3. The Workplace technology administrator has approved the proposed set-up ("Nothing is set up before the set-up is approved"; graph mode, a candidate). Needed for guarantee 1 only.
-4. The corporation holds the company software, and a licence for it where one is needed ("Company software that is not held is bought through Procurement"). Open: whether the rest of the set-up waits (entry, open question 4).
+3. The software is in the standard bundle (Shared Operations 13; "The standard bundle is set up with no per-joiner approval"). Software outside the bundle is open.
+4. The corporation holds the company software, and a licence for it where one is needed ("Company software that is not held is bought through Procurement"). The set-up waits for a missing licence (Shared Operations 13).
 
 ## Guarantees
 
-1. Once the set-up is approved, the new employee has the company software ("A new employee gets the company software").
+1. Once the joiner setup has started, the new employee has the standard software bundle ("A new employee gets the company software").
 2. The company software is set up within Business Support's security and access policies (same scenario).
-3. No company software is set up for the new employee before the Workplace technology administrator has approved the set-up ("Nothing is set up before the set-up is approved").
-4. A need for company software or a licence that the corporation does not hold is passed to Procurement; nothing is bought in Workplace technology & support ("Company software that is not held is bought through Procurement").
+3. The standard bundle is set up with no per-joiner approval; only payroll, finance or billing access needs an approval, and it is granted in Identity & access management, not here (Shared Operations 13; "The standard bundle is set up with no per-joiner approval").
+4. A need for company software or a licence that the corporation does not hold is passed to Procurement, a corporate purchase is started and the set-up waits for it; nothing is bought in Workplace technology & support ("Company software that is not held is bought through Procurement"; Shared Operations 13).
 5. It grants no access: access is granted, reviewed and revoked in Identity & access management ("Setting up software grants no access").
 6. It changes no configuration and no data of the HR/payroll system, the finance system or the billing service ("Platform administration leaves a system's configuration and data alone").
 
@@ -64,9 +65,9 @@ Promises that, once the joiner setup has started for a new employee and the set-
 | A set-up is asked for a person for whom no joiner setup has started | `mgmt.not-ready.no-joiner-signal` (existing) | Nothing is set up | Waits for the joiner setup, which starts on Talent acquisition's signal |
 | Which company software the new employee is to have is needed and no rule states it | `mgmt.undecided.company-software-for-a-new-employee-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
 | The security and access policies are not published | `mgmt.undecided.security-and-access-policies-not-defined` (existing) | Open | Stops and raises the open question |
-| The set-up is to be carried out and has not been approved | `mgmt.not-ready.software-setup-not-approved` | Nothing is set up (guarantee 3) | Brings the proposed set-up to the Workplace technology administrator |
-| The Workplace technology administrator does not accept the proposed set-up | `mgmt.declined.software-setup-not-accepted` | Nothing is set up | Changes the proposal and proposes again. Open: on what grounds a set-up is declined |
-| The software needs a licence and none is available, or the software is not held | `mgmt.not-ready.no-licence-available` | That software is not set up; the need is passed to Procurement (guarantee 4). Open: the rest of the set-up | Waits for Procurement; see the [licence tracking contract](renewal-and-licence-tracking.md) and the [purchasing contract](corporate-purchasing.md) |
+| Software outside the standard bundle is to be set up, and the candidate mode's approval has not been given | `mgmt.not-ready.software-setup-not-approved` | Nothing outside the bundle is set up | Brings the proposed set-up to the Workplace technology administrator. Open: whether software outside the bundle is set up at all |
+| The Workplace technology administrator does not accept a proposed set-up outside the standard bundle | `mgmt.declined.software-setup-not-accepted` | Nothing outside the bundle is set up | Changes the proposal and proposes again |
+| The software needs a licence and none is available, or the software is not held | `mgmt.not-ready.no-licence-available` | That software is not set up; the need is passed to Procurement and the set-up waits for the purchase (guarantee 4) | Waits for Procurement; see the [licence tracking contract](renewal-and-licence-tracking.md) and the [purchasing contract](corporate-purchasing.md) |
 | It is asked to grant, change or remove access | `mgmt.not-permitted.access-granted-in-identity-access-management` | No access is changed (guarantee 5) | Asks Identity & access management (Business Support Team) |
 | It is asked to change the configuration or the data of the HR/payroll system, the finance system or the billing service | `mgmt.not-permitted.system-configuration-or-data-change` | Nothing is changed (guarantee 6) | Asks the subdomain that owns the system's configuration and data |
 | The hire does not go ahead after the set-up has started | `mgmt.withdrawn.selected-person-withdrew` (existing), passed on | Open: releasing the software and the licence is the leaver side, not covered by this draft | Open (entry, open question 9) |
@@ -97,9 +98,9 @@ Promises that, once the joiner setup has started for a new employee and the set-
 
 ## Open questions
 
-1. Whether routine set-up of ordinary company software needs an approval at all (entry, open question 1). It decides preconditions 3 and guarantee 3.
-2. Which company software a new employee gets (entry, open question 3).
-3. Whether set-up waits for a licence, and what follows when none is available by the first day (entry, open question 4).
+1. Decided (Shared Operations 13): the standard bundle needs no per-joiner approval. The graph's candidate mode (AI-led and human-approved) still puts an approval on every command; a mode change is reported in the knock-on notes. Until then the tool design keeps the approval blocks.
+2. What the standard bundle holds, and whether software outside it is set up for a new employee (entry, open question 3).
+3. Decided (Shared Operations 13): set-up waits for a missing licence. What follows when none is available by the first day is open (entry, open question 4).
 4. Whether a new employee is set up on the HR/payroll, finance or billing platforms in this journey; the cross-domain contracts for those three context-map rows are still to be written (entry, open question 5).
-5. Whose work the set-up is, this capability's or the joiner setup's own (entry, open question 2).
+5. Whose work the set-up is, this capability's or the joiner setup's own (entry, open question 2). Shared Operations 13 says "joiner and leaver setup installs a standard software bundle"; whether that leaves the install itself here is not recorded.
 6. Who is told that the software is set up, and what happens when the hire does not go ahead (entry, open questions 8 and 9).

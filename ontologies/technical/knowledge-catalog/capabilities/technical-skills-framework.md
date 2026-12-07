@@ -99,8 +99,8 @@ Not settled by any recorded decision; each is an open question:
 
 ## Open questions
 
-1. Whether the Management Team must agree the technical skills framework, or only be informed, and which prevails where the framework and the role competencies differ (gap in `tech:journey/technical-skills-framework-upkeep`, stage 5; Role competency definition, open question 6). The Technical graph says the role frameworks are what "the skills framework must fit"; the Management contract takes the skills framework as an input to the competencies. The two directions are not reconciled by any decision.
-2. What stage 2 of *Defining and publishing roles and base pay* asks of this capability: reading the approved framework, or revising it together with the competencies. No scenario covers a revision started from that stage.
+1. Partly settled (Talent Development 2): the two frameworks are drafted in parallel and neither waits; the existing `parallel_with` edge in the graph holds. Still open: whether the Management Team must agree the technical skills framework, or only be informed, and which prevails where the framework and the role competencies differ (gap in `tech:journey/technical-skills-framework-upkeep`, stage 5; Role competency definition, open question 6).
+2. Partly settled (Talent Development 2): stage 2 of *Defining and publishing roles and base pay* runs in parallel with the framework's own drafting and does not wait for it. Whether that stage may start a revision of the framework is not recorded, and no scenario covers one.
 3. Whether the framework stands on the accountable role's approval, or needs the Technical Team's consensus first (upkeep journey, stage 4, a candidate). The graph's mode reason says only "a role must approve them".
 4. What the framework holds (which skills, how many levels, how a level is described) is not recorded. Nothing here assumes it.
 5. Whether the framework covers only people placed in the Technical Team (graph description), or also technical roles in Product Teams and Business Support, whose competencies the Management Team defines. The transfer journeys use it to match members to another team's need.

@@ -14,6 +14,8 @@ sources:
   - mgmt:catalog/contract/payment-run-planning
   - mgmt:catalog/contract/team-spend-reporting
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
 ---
 
 # Employee expense reimbursement
@@ -101,3 +103,4 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 7. Who the role holder for exceptions is; the graph names the accountable Payables specialist only.
 8. Whether an employee's company-card spend and expense claims are handled as one process.
 9. Outside law (US federal tax and wage law; the states where employees work, which are not listed; then Canada) has no source in the RAG.
+10. **Settled (Finance & Investor Relations 9, 7 December 2026):** a financial fraud control may hold a claim but never reject it, and a role other than the claimant releases it. **Settled (Finance & Investor Relations 4):** a reimbursement paid in a payment run waits for its release by Treasury controls administration. Whether reimbursements go with payroll instead (question 4) is still open.

@@ -77,14 +77,25 @@ operations:
         personal_data: false
         required: conditional
         note: "When Compliance has returned one (steward survey, Go-to-Market 2)."
+      - fact: "That the contract is signed and the subscription changed"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: conditional
+        note: "To close an expansion opportunity as won (Go-to-Market 15)."
+      - fact: "The team's consensus to pursue an expansion that commits capacity"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When an expansion opportunity commits capacity (Go-to-Market 15)."
     outputs:
       - fact: "The recorded outcome"
         to: "pt:subdomain/sales-customer-contracts"
         personal_data: false
     preconditions: [2]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 6]
     errors:
       - "pt.not-ready.opportunity-not-qualified"
+      - "pt.not-ready.capacity-commitment-not-agreed"
       - "pt.not-found.opportunity-not-found"
       - "pt.undecided.opportunity-won-not-defined"
       - "pt.withdrawn.prospect-withdrew"
@@ -97,7 +108,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What makes an opportunity won is open (contract open question 1), as is what follows a prospect's withdrawal."
+    open_note: "Settled for expansions: won on signature and subscription change, consensus before committing capacity (Go-to-Market 15). Still open: what makes a new-customer opportunity won (contract open question 1), and what follows a prospect's withdrawal."
 
   - id: "pt:operation/opportunity-management/request-contract-for-deal"
     purpose: "Ask for a contract for the deal and hand the deal facts to Contract support."

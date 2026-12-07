@@ -11,6 +11,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
 ---
 
 # Payroll processing
@@ -42,7 +43,13 @@ In this journey: the new employee is on payroll, at the published base pay rate 
 
 ## Exceptions
 
-None is settled by a recorded decision; each is an open question.
+Settled by a recorded decision for the pay run, which this entry does not otherwise cover (steward survey Human Resources 14):
+
+- Payroll & benefits runs the payroll; Capital planning approves the payroll funding and releases it under the bank mandate, in a role separate from scheduling and paying; Payables pays.
+- Payroll taxes are remitted on time even when a payment fails.
+- In the year of a move between teams, profit share is split by time in each team, product-to-product moves included, under a rule Accounting & financial reporting publishes; the eligibility set-up requires that rule.
+
+Not settled; each is an open question:
 
 - A fact the set-up needs has not been supplied (for example how the person is to be paid).
 - The person works in a high-wage area of the US: whether pay adjustment bands exist is not decided (Management domain map, open question 4). The published rate stays the South Carolina benchmark meanwhile.
@@ -81,4 +88,4 @@ None is settled by a recorded decision; each is an open question.
 4. Who is told that the person is on payroll: the journey's outcome needs it before the hand-over to the team (stage 9), but new-hire intake's contract names no such input.
 5. How "personal data stays inside this domain" fits pay data passing to banks and, in a government inquiry, facts and records passing to Compliance (Management context map).
 6. Pay adjustment bands for high-wage areas of the US (Management domain map, open question 4).
-7. The rest of the capability (the pay run, the approval before money moves, the payroll costs passed to the books) is not specified here; the context-map row "Payroll costs" to Accounting & financial reporting has no cross-domain contract yet.
+7. The rest of the capability (the pay run, the payroll costs passed to the books) is not specified here; the context-map row "Payroll costs" to Accounting & financial reporting has no cross-domain contract yet. Where the approval before money moves sits is settled (Capital planning approves and releases the funding; steward survey Human Resources 14), so the graph's secondary-mode reason ("a role holder approves each pay run before money moves") states an old position if read as a Payroll & benefits approval.

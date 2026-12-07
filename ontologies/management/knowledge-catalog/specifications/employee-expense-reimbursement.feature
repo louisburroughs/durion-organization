@@ -6,6 +6,7 @@
 #          employee expenses, company cards and financial fraud),
 #          ontologies/management/domain-models/context-map.md (Payables to Accounting & financial
 #          reporting, "Payments"), ontologies/management/knowledge-graph/graph.yaml (candidate mode)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4, 9)
 # rules: mgmt:catalog/policy/spend-reported-back-to-each-team, mgmt:catalog/policy/books-kept-per-team-and-consolidated
 # Not covered, because undecided: what the expense rules are and where they are set; whether the team
 # confirms a claim; a claim with no team or the wrong team; payment in a payment run or with payroll;
@@ -31,3 +32,9 @@ Feature: Employee expense reimbursement
     Given an employee has been reimbursed for an expense that belongs to a team
     When the reimbursed expense is passed on for recording
     Then the expense is in the books of that team
+
+  Scenario: A claim held by a fraud control waits for release by another role
+    Given a financial fraud control has held an employee's expense claim
+    When the claim is to be reimbursed
+    Then it is neither reimbursed nor rejected
+    And it waits until a role other than the employee who claimed it releases it

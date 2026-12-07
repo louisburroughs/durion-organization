@@ -138,8 +138,8 @@ operations:
       - fact: "The reimbursed expense, for recording by team"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
-    preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4, 5]
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "mgmt.undecided.expense-rules-not-defined"
       - "mgmt.not-ready.expense-exception-not-decided"
@@ -161,7 +161,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that the reimbursements paid were within the expense rules and charged to the right team."
     open: true
-    open_note: "The expense rules, the limits AI pays within, what the review afterwards tests and payment with payroll are open (contract open questions 1, 4 and 5). Until the rules exist nothing is within them, so nothing is paid without a person."
+    open_note: "The expense rules, the limits AI pays within, what the review afterwards tests and payment with payroll are open (contract open questions 1, 4 and 5). Until the rules exist nothing is within them, so nothing is paid without a person. Settled: a claim held by a fraud control waits for release by a role other than the claimant (Finance & Investor Relations 9), and a run is released by Treasury controls administration (Finance & Investor Relations 4); the code for a held claim is to be added (knock-on notes)."
 
 open_questions:
   - "No operation records the role holder's decision on an exception: the validator requires every command of an AI-autonomous capability to be unattended, and a person's decision cannot be. The decision is named as an input fact; how the secondary mode (AI-led and human-approved) is written is for the Technical Team's method."
