@@ -69,11 +69,12 @@ Settled by a domain map, a context map, a recorded decision, the guidelines or a
 - **Results come back only by the team's choice.** A Product Team's check results feed the Technical Team's practice assessment only when the team chooses to share them, on the row "ontology validation tooling" (Knowledge Engineering 9).
 - **Not a gate, not a non-conformance by itself.** A failed check is a finding the team weighs, and the team sets whether it blocks its own pipeline; it is a non-conformance only where an approved standard requires the check (Knowledge Engineering 2).
 - **In the one register.** Consistency tooling is a component in the one register in Reusable frameworks & components; a team's adoption is shown by its own dependency record (Knowledge Engineering 4).
+- **A fault in the tooling is warned about here.** A fault in consistency tooling goes to Ontology quality & validation tooling, the subdomain that supplied it, which warns its adopters using the one register; a team's failed change caused by the tooling is reported here as a tooling fault, with help through Technology transfer support (decided 7 December 2026, Technical survey decisions, Experimentation & Innovation 4). No capability of this subdomain yet carries the warning; the graph's stage 3 of `tech:journey/ontology-quality-tool-fault` still uses Adopter fault notification.
+- **What a transfer is measured against.** "Without losing its ontology" is measured against the product's catalog and graph before the transfer: the same concepts, rules and contracts, with their specifications still passing; the Product Team runs the check, and Technology portability & migration methods supplies tooling and helps on request (decided 7 December 2026, Experimentation & Innovation 9).
 
 Not settled; each is an open question:
 
 - What the checks test: the quality criteria (open question 1).
-- What "with its ontology intact" is measured against after a transfer (open question 2).
 - Whether check results reach Technology portability & migration methods (open question 3).
 - The limits of unattended flagging (open question 4).
 - The node and edge types of a product graph (open question 5).

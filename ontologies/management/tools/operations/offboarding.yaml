@@ -143,7 +143,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the leaver signal is given for this person, and when."
     open: true
-    open_note: "Offboarding gives the leaver signal, after exit feedback has been asked, and it triggers joiner-and-leaver setup, device recovery and access revocation (steward survey Human Resources 2 and 4). No context-map row carries it, and its content is open, including whether it is given before a terminated person is told (contract open question 2)."
+    open_note: "Offboarding gives the leaver signal, after exit feedback has been asked, and it triggers joiner-and-leaver setup, device recovery and access revocation (steward survey Human Resources 2 and 4); access is revoked at once and closures wait for the legal hold check (Shared Operations 14); Governance receives it to remove signing authority at once (Strategy & Governance 8). No context-map row carries it, and its content is open, including whether it is given before a terminated person is told (contract open question 2)."
 
   - id: "mgmt:operation/offboarding/propose-close-out"
     purpose: "Prepare the close-out of a leaving person's employment for approval."
@@ -206,7 +206,6 @@ operations:
     errors:
       - "mgmt.not-ready.close-out-not-approved"
       - "mgmt.undecided.close-out-with-items-outstanding"
-      - "mgmt.undecided.team-notification-of-departure"
     permission: "mgmt:permission/offboarding/approve-close-out"
     callers:
       roles:
@@ -219,7 +218,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this person's employment is closed out."
     open: true
-    open_note: "What closing means for the employment record, and what the team is told, are open (contract open question 5; entry, open question 5)."
+    open_note: "What closing means for the employment record is open (contract open question 5). What the team is told is settled (Product Team Management 15; operation notify-team-of-departure)."
 
   - id: "mgmt:operation/offboarding/decline-close-out"
     purpose: "Decline a proposed close-out, so that it does not stand."
@@ -254,9 +253,45 @@ operations:
       what_is_approved: "That the proposed close-out is declined."
     open: false
 
+  - id: "mgmt:operation/offboarding/notify-team-of-departure"
+    purpose: "Tell the member's own team that the member is leaving, the fact only."
+    kind: command
+    when_to_use: >-
+      Use it for every departure the team did not pass on itself, so that the team learns of it from
+      Employment & separation (Product Team Management 15).
+    when_not_to_use: >-
+      Never for a termination before the member is told: in a termination the notice goes from
+      termination execution when the member is told. Never carries the reason for the departure.
+    inputs:
+      - fact: "The departure, recorded"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Notice of the departure, to the person's team"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [7, 13]
+    errors:
+      - "mgmt.not-ready.departure-not-established"
+    permission: "mgmt:permission/offboarding/notify-team-of-departure"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That the member's team is told of this departure."
+    open: true
+    open_note: "The output names the Product Team's Membership & hiring; the same notice goes to the Business Support, Technical or Management Team's Membership & hiring for their members. No context-map row carries it yet (listed in the knock-on notes)."
+
 open_questions:
   - "No event is defined. The rows that carry a resignation into Employment & separation have no cross-domain contract (the member's team owns what is exposed), and the leaver signal and the signals to Governance and Payables have no context-map row (contract open question 2)."
   - "The mode's rule puts an approval block on record-departure. A resignation passed on by a team is an input fact; the approval must not become a gate on it. Whether this step is better treated under the capability's secondary mode (deterministic) is for the Technical Team's method and the steward."
   - "Which of offboarding and termination execution hands over final pay and gives the leaver signal is open (contract open question 1); both designs carry a hand-over to Payroll & benefits until it is decided."
-  - "No operation tells the person's team, Governance or Payables of the departure: each is open."
+  - "notify-team-of-departure tells the person's team, and request-leaver-recovery gives the leaver signal to Governance; no operation tells Payables of the departure (open)."
   - "No operation records sensitive handling; the graph says sensitive cases need human contact and nothing records what counts as one."

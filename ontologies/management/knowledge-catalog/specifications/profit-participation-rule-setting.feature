@@ -7,12 +7,14 @@
 #          Product Team members and corporate profits; the board's approval of the Management Team's rules),
 #          ontologies/management/domain-models/context-map.md (Business Support Team and Accounting &
 #          financial reporting), ontologies/management/domain-models/journey-map.md (Moving an employee
-#          between teams, stage 3)
+#          between teams, stage 3),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support, mgmt:catalog/policy/profit-sharing-follows-team-membership
-# Not covered, because undecided: how profit share is apportioned in the year of a move; who approves the
-# rules for the Product, Business Support and Technical Team shares; how the Management Team's share is
-# set; what the rules contain (distributable profit, losses, reserves); how a disagreement is settled;
-# whether calculated allocations are confirmed. See Open questions in
+# Not covered, because undecided: the wording of the time-split rule for the year of a move (only that
+# it splits by time is decided); who approves the rules for the Product, Business Support and Technical
+# Team shares; how the Management Team's share is set; what the rules contain (distributable profit,
+# losses, reserves); which capability confirms calculated allocations. See Open questions in
 # capabilities/profit-participation-rule-setting.md.
 Feature: Profit participation rule-setting
 
@@ -40,6 +42,20 @@ Feature: Profit participation rule-setting
     And a profit participation period begins after the employee has become a member of the Product Team
     When the rule that applies to the employee for that period is made known
     Then the employee shares in the profits of the Product Team's own product only
+
+  Scenario: In the year of a move profit share is split by the time spent in each team
+    Given Accounting & financial reporting has published the rule for the year of a move
+    And two teams have agreed that an employee moves between them, from one product to another included
+    When the rule that applies to the employee for the year of the move is made known
+    Then the employee's profit share for that year is split by the time spent in each team
+    And the eligibility set-up in Payroll & benefits uses the published rule
+
+  Scenario: Calculated figures are confirmed against the books before they are issued
+    Given Business Support has calculated each team's share under the rules in force
+    And a Business Support role has reviewed the figures
+    When the figures are to be issued
+    Then Accounting & financial reporting has confirmed them against the books
+    And a team's dispute on the rules comes to Accounting & financial reporting after Product economics & profit participation has heard it
 
   Scenario: A modelled effect is not a rule
     Given the effects of a proposed rule have been modelled

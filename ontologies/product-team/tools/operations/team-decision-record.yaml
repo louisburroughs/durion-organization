@@ -49,10 +49,9 @@ operations:
         to: "pt:role/consensus-facilitator"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 7]
     errors:
       - "pt.not-ready.no-consensus-decision-to-record"
-      - "pt.undecided.named-member-allocation-in-decision-entry"
     permission: "pt:permission/team-decision-record/propose-decision-entry"
     callers:
       roles:
@@ -67,7 +66,7 @@ operations:
       moment: before_effect
       what_is_approved: "The wording of the decision entry, before it stands as the team's record."
     open: true
-    open_note: "Contract open question 3: who confirms the wording; the approver here is the capability's candidate owner. Open question 5: whether a named member's bonus allocation is recorded."
+    open_note: "Contract open question 3: who confirms the wording; the approver here is the capability's candidate owner. That no member's allocation is recorded was settled by Finance 4 (7 December 2026); its code is new and listed once it is in errors.md."
 
   - id: "pt:operation/team-decision-record/approve-decision-entry"
     purpose: "Confirm the wording of a drafted entry so that it stands in the record as the team's decision."
@@ -95,12 +94,14 @@ operations:
       - fact: "The decision, in confirmed wording, with its stable id"
         to: "pt:subdomain/profit-participation-allocation"
         personal_data: false
+      - fact: "The decision, in confirmed wording, with its stable id"
+        to: "pt:subdomain/marketing"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 7, 8, 9]
     errors:
       - "pt.not-ready.no-consensus-decision-to-record"
       - "pt.declined.decision-entry-wording-not-accepted"
-      - "pt.undecided.named-member-allocation-in-decision-entry"
     permission: "pt:permission/team-decision-record/approve-decision-entry"
     callers:
       roles:
@@ -119,7 +120,8 @@ operations:
     purpose: "Find a decision of the team in the record and read it."
     kind: query
     when_to_use: >-
-      Use it to find or revisit what the team decided: in the bonus journey, the agreed bonus structure.
+      Use it to find or revisit what the team decided: in the bonus journey, the agreed bonus structure and split;
+      for Marketing, the team's launch and product brand decisions (Go-to-Market 10 and 12); for an architecture decision record, the business decision it links to by stable id (Go-to-Market 20).
     when_not_to_use: >-
       It changes nothing and shows no member's position.
       A draft whose wording is not confirmed is not returned as a decision.

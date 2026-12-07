@@ -7,9 +7,9 @@
 #          Responsibilities & TMLUs and role edges of the capability), ontologies/technical/domain-models/journey-map.md
 #          (team-work-planning-cycle stages 2 and 3; first-tmlu-agreement stages 4 and 5;
 #          graduate-and-developing-employee-placement stage 4)
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4, Team Management 5)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4, Team Management 5;
+#          Talent Development 7)
 # rules: none in the Technical Team's catalog; pt:catalog/policy/team-keeps-its-own-tmlu-records
-# Not specified because undecided: whether a placed person is a member on placement alone.
 # See Open questions in capabilities/commitment-matching.md.
 Feature: Commitment matching
   Matching planned work to the commitments members have made in their TMLUs.
@@ -49,6 +49,12 @@ Feature: Commitment matching
     When work is matched for the placed person
     Then only the person's first responsibilities are matched
     And the full match is made after the person's first TMLU is recorded
+
+  Scenario: Nothing is matched for a placed person the team has not admitted
+    Given the Management Team has proposed a person's placement in the Technical Team
+    And the Technical Team has not admitted the person by consensus
+    When work is to be matched for the person
+    Then nothing is matched for the person
 
   Scenario: A proposed match does not stand until the member has confirmed it
     Given an AI agent has compared the planned work with the recorded commitments and proposed a match

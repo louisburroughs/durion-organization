@@ -85,7 +85,6 @@ operations:
       - "bss.declined.marketing-and-analysis-stay-with-team"
       - "pt.not-ready.campaign-funding-not-available"
       - "pt.declined.campaign-spend-beyond-marketing-fund"
-      - "pt.undecided.campaign-plan-consensus"
       - "pt.undecided.marketing-compliance-check-before-release"
       - "pt.undecided.corporate-brand-rules-for-product-marketing"
       - "pt.undecided.product-marketing-disclosure-gate"
@@ -102,7 +101,7 @@ operations:
       moment: before_effect
       what_is_approved: "The campaign plan and its spend, before anything is sent or spent."
     open: true
-    open_note: "Settled: funding (Go-to-Market 13) and published prices and channels as inputs (Go-to-Market 14). Still open, contract open questions 2, 3 and 6: consensus on the plan, compliance check, corporate brand and disclosure gate."
+    open_note: "Settled: funding (Go-to-Market 13); published prices and channels as inputs (Go-to-Market 14); the Product marketer approves within the team's agreed approach and material is checked in Marketing material compliance check (Marketing & Analytics Enablement 8). Still open, contract open questions 3 and 6: which advertising and consent rules apply, corporate brand and disclosure gate."
 
   - id: "pt:operation/campaign-management/approve-campaign-plan"
     purpose: "Approve a proposed campaign plan and its spend after checking it; or decline it."

@@ -7,7 +7,8 @@
 #          Decisions from review: "Who plans the corporation's own capital spending?" and "Where does approval of the
 #          corporation's own capital spending sit?"),
 #          ontologies/management/domain-models/context-map.md (Board of directors & advisors and Team budget & profit-share allocation),
-#          ontologies/management/domain-models/journey-map.md (corporate-purchase stage 1; mgmt-corporate-capital-spending stages 1 to 5)
+#          ontologies/management/domain-models/journey-map.md (corporate-purchase stage 1; mgmt-corporate-capital-spending stages 1 to 5),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
 # rules: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending,
 #        mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Not covered, because undecided: where the line between routine and larger items runs (so no scenario says which an
@@ -36,6 +37,12 @@ Feature: Corporate capital spending planning
     When the Management Team has agreed to put it forward
     Then the item is taken to the board for approval
     And the item is not approved, and nothing is passed on to be bought, until the board has approved it
+
+  Scenario: A recorded capital decision reaches Procurement
+    Given the Management Team has decided a routine capital item, or the board has approved a larger one
+    When what the plan provides for is passed on to Procurement
+    Then the recorded capital decision goes with it
+    And Corporate purchasing does not buy until it has the recorded decision
 
   Scenario: Portfolio capital and corporate retained funds are not planned here
     Given a request concerns capital for the product portfolio or corporate retained funds

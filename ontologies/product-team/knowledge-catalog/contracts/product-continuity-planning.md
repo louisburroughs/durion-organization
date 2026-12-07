@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
 ---
 
 # Product continuity planning: capability contract
@@ -37,6 +38,7 @@ Promises the team that it has one continuity plan for its product, that no plan 
 | The agreed key dependency findings | What rests with a single holder, and its agreed remedy | Product succession & continuity (`pt:catalog/contract/key-dependency-tracking`, Outputs) | yes; held in Product succession & continuity | when findings exist |
 | Operational continuity input | What running the product needs to keep going as people change | Site reliability engineer (contributing role). No context-map row from SRE (open question 5) | no | Open (open question 2) |
 | The team's vendor arrangements | Which vendors the product depends on, and how the arrangements continue | Team purchasing coordinator (contributing role). No context-map row from Purchasing & outside services (open question 5) | no | Open (open question 2) |
+| The vendor services the product depends on, and vendor failure notice | The vendor services Reliability monitoring publishes as those the product depends on, and notice that one of them has failed (Product Development 11) | Reliability monitoring, SRE (`pt:capability/reliability-monitoring`). The context-map row is still to be added (open question 5) | no | Open: what the plan does with a failure notice is not stated (open question 2) |
 | Members' own intentions and circumstances | What each member has said of their own plans, as far as it bears on support of the product | The members themselves, in discussion (graph, reason for the mode) | yes; held in the team. Open: what may be recorded (open question 3) | Open (open question 3) |
 | The Management Team's decision on a transfer, a split or a succession | That the product is to be transferred, the team split or successors recruited | Product portfolio management, Management Team. The context-map row that carries succession decisions ends in New product & ontology proposals (open question 5) | no | when a decided action or a handover is planned |
 | The members' agreement | That the members agree, or do not agree, the plan at its periodic review | The team's members, by consensus, recorded with Consensus decisions & escalation (Product Evolution 1) | no | at the periodic review; an update between reviews does not wait for it |

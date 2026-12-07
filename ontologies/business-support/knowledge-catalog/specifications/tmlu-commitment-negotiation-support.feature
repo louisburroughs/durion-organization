@@ -19,6 +19,12 @@ Feature: TMLU commitment negotiation support
     Then the commitments are those the member and the team agreed
     And the team keeps the record in its own TMLU records
 
+  Scenario: TMLU facilitation learns only that a facilitated first TMLU was recorded
+    Given a member's first TMLU was negotiated with facilitation
+    When the team records the agreed TMLU in its own TMLU records
+    Then TMLU facilitation receives a fact-only event that it was recorded
+    And nothing of the TMLU's content reaches TMLU facilitation
+
   Scenario: Business Support holds no TMLU record
     Given a facilitated TMLU negotiation has ended
     When the team records what was agreed

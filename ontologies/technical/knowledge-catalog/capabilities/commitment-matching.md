@@ -59,9 +59,9 @@ Settled by a source:
 - **What an AI agent compares is a proposal.** The comparison "is analysis AI can do" (graph mode reason); the mode is AI-led and human-approved, so nothing stands until a person approves it. The operating model, as evidence only, proposes "restricted AI access for gap/dependency analysis" and says "AI must not make consequential personnel decisions".
 - **A member's commitments need to change.** A TMLU is negotiated in TMLU negotiation and reviewed in TMLU review (separate capabilities); this capability changes no TMLU and no allocation. `tech:journey/team-work-planning-cycle` hands to "Reviewing and revising TMLUs (this domain), when commitments change".
 - **The commitments stay in the team's own records.** "The team keeps its own TMLU records" (Technical domain map, Responsibilities & TMLUs).
+- **A placed person the team has not admitted.** A person the Management Team places is a member only once the Technical Team has admitted the person by consensus; nothing is matched before then (Talent Development 7).
 
-Not settled; each is an open question:
-
+Not settled: see Open questions.
 
 ## Rules it depends on
 
@@ -90,7 +90,7 @@ A member's TMLU commitments, which planned work is matched to which member, and 
 ## Open questions
 
 1. *Closed (Team Management 5, 7 December 2026):* at placement only the placed person's first responsibilities are matched; the full match follows the first TMLU.
-2. **Is a placed person a member on placement alone?** The journey's stage 2 gap: "Whether the Technical Team selects people Talent acquisition places with it, or accepts every placement, is not decided." The same question is open in Responsibility allocation and New-hire onboarding.
+2. *Closed (Talent Development 7):* a placed person is a member only once the Technical Team admits the person by consensus; nothing is matched for the person before then.
 3. *Closed (Team Management 5):* unmatched work returns to Team work planning, then to the team, then to Staffing needs planning.
 4. *Closed (Team Management 4):* the member's agreement is the approval; the match is recorded in the team's own record and a disagreement goes to the team. Which role records it stays parked (Management open question 7).
 5. **What an AI agent may read of a TMLU to compare.** TMLUs are confidential to the team; the operating model's "restricted AI access" is a proposal, not policy.

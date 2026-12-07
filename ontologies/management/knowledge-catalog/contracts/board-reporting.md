@@ -60,6 +60,7 @@ Promises the board that what it receives as its reporting has been approved by t
 4. A matter the board has not approved is never brought back as approved ("A matter the board has not approved is not brought back as approved").
 5. The outside auditor's findings reach the board ("The outside auditor's findings reach the board"; domain map, Decisions from review, "an outside auditor who reports to the board").
 6. Board reporting decides nothing: it does not take the board's decision, and it does not take or change the decision of the subdomain that puts the matter (graph description, "reports ... and brings back"; entry, How it is done; no scenario).
+7. A matter outside the board's reserved set is never put to the board for approval; it is decided by the Management Team's consensus and the board oversees it through its reporting ("A matter outside the reserved set is reported for oversight, not put for approval"; Strategy & Governance 1).
 
 ## Error behaviour
 
@@ -73,8 +74,7 @@ Codes marked *new* are proposed in this contract's notes and are not in `errors.
 | The outcome of a matter is asked for and the board has not decided it | `mgmt.not-ready.board-decision-not-given` (*new*) | Nothing is brought back as approved (guarantee 4) | Wait for the board's decision. Open: a matter between meetings (entry, open question 5) |
 | The board does not approve a matter put to it | `mgmt.declined.board-approval-not-given` (*new*) | The matter is brought back as not approved (guarantees 3 and 4). Open: what the subdomain may then do | Open (entry, open question 4) |
 | The outcome is asked for a matter that was never put to the board | `mgmt.not-found.board-decision-not-found` (*new*) | Nothing is returned as a decision of the board | Check with the subdomain where the matter sits whether it was put |
-| A matter is put for the board's approval and no recorded decision says the board decides it | `mgmt.undecided.matter-for-board-not-defined` (*new*) | Open: there is no consolidated list of matters for the board | Stops and raises the open question (entry, open question 2) |
-| The capital allocation is to be approved and no rule says where approval sits | `mgmt.undecided.capital-allocation-approval-not-defined` | Open; no funding envelope is set meanwhile (capital allocation contract, guarantee 5) | Stops and raises the open question (entry, open question 1) |
+| A matter is put for the board's approval and it is not in the board's reserved set | `mgmt.not-permitted.matter-not-reserved-to-board` | The matter is not put for approval; it may be reported for oversight (guarantee 7) | Takes the matter to the Management Team's consensus |
 | The pack is to be passed and no rule says whether it passes the disclosure gate, or what the gate tests | `mgmt.undecided.board-pack-disclosure-gate` (*new*) | Open | Stops and raises the open question (entry, open question 6) |
 
 Other journeys' own codes for the same kind of gap (for example `mgmt.undecided.strategy-board-approval`, `mgmt.undecided.corporate-transaction-approval`, `mgmt.undecided.product-sale-decision-authority`) stay with the contracts that raise them.
@@ -91,7 +91,7 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Board reporting | Order only: the allocation and envelopes are drafted at stage 4 and their approval is at stage 5 (journey map). Not `requires`: whether the allocation goes to the board is not decided |
+| Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Board reporting | The allocation and envelopes are drafted at stage 4 and approved by the board at stage 5 (journey map). The board's approval is now decided (Finance & Investor Relations 2), so the funding envelope's recording `requires` the board's decision; the edge is for the graph |
 | Board reporting | precedes | Funding envelope accounting (`mgmt:capability/funding-envelope-accounting`) | Order only: approval at stage 5, recording of the envelopes in the books at stage 6 (journey map) |
 
 No edge is reported between Board reporting and Consensus decision-making (`mgmt:capability/consensus-decision-making`), which share stage 5: the stage's gap leaves open whether one, the other or both apply, so neither `parallel_with` nor an order is shown by the sources.
@@ -106,7 +106,7 @@ No edge is reported between Board reporting and Consensus decision-making (`mgmt
 
 ## Open questions
 
-1. Whether the capital allocation goes to the board (entry, open question 1). In this journey every operation on the allocation stops on `mgmt.undecided.capital-allocation-approval-not-defined` until it is decided.
+1. *Settled* (Finance & Investor Relations 2): capital allocation, borrowing and capital-raise terms are agreed by the Management Team's consensus and approved by the board through Board reporting. `mgmt.undecided.capital-allocation-approval-not-defined` is no longer raised here.
 2. Whether the link with the Board of directors & advisors (an external party) should have a contract of its own, and of which kind: the template allows an external party as one end of a cross-domain contract, but the standing brief covers hand-overs to another domain only.
 3. No context-map row carries a matter for approval to Governance from Capital planning, Accounting & financial reporting or Team budget & profit-share allocation, or the board's decision back; and the map connects the board straight to Team budget & profit-share allocation as well as to Governance (entry, open question 3). The inputs and outputs for those matters are Open.
 4. No context-map row carries audit and control findings from Compliance to Governance; the graph edge is the only source.

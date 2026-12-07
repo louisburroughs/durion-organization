@@ -82,7 +82,7 @@ Promises a person placed in the Technical Team, and the mentoring that works fro
 
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 5.
 - `mgmt:catalog/policy/published-roles-and-base-pay`: point 1 (guarantee 5).
-- Technical steward survey decisions of 7 December 2026: Talent Development 8 (precondition 3, guarantee 2), Talent Development 9 (guarantee 3), Talent Development 5 (guarantee 6). No policy or invariant was written.
+- Technical steward survey decisions of 7 December 2026: Talent Development 8 (precondition 3, guarantee 2), Talent Development 9 (guarantee 3), Talent Development 5 (guarantee 6), Team Management 6 (precondition 5). No policy or invariant was written.
 
 ## Related capabilities
 
@@ -94,6 +94,7 @@ Edges to other capabilities of `tech:journey/new-hire-onboarding-and-assessment`
 | Development planning | requires | Technical skills framework (`tech:capability/technical-skills-framework`) | Precondition 2 holds only because the framework has been approved there |
 | Development planning | requires | Mentor matching (`tech:capability/mentor-matching`) | Precondition 3 (Talent Development 8). Replaces "Mentor matching requires Development planning"; the journey's stages 5 and 6 change places |
 | TMLU negotiation (`tech:capability/tmlu-negotiation`) | requires | Development planning | The first TMLU stage requires the plan (guarantee 3; Talent Development 9) |
+| Development planning | requires | TMLU review (`tech:capability/tmlu-review`) | Precondition 5: a new development plan requires the TMLU review's result (Team Management 6). Replaces the `precedes` edge from stage order; mirrors `tech:catalog/contract/tmlu-review` |
 
 ## Links
 

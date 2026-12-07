@@ -49,7 +49,7 @@ The agreed commitments and the TMLU are **not** outputs of this capability. They
 5. Facilitation is never a condition of a TMLU: a team that does not ask negotiates in the team, and no approval from Business Support is needed (scenario "A team negotiates a TMLU without asking for facilitation").
 6. A TMLU is agreed by consensus before it is recorded; where the member and the team do not reach agreement, nothing is recorded, and the matter goes to consensus facilitation and then to escalation to Governance (scenario "A negotiation without agreement records nothing and goes to consensus facilitation"; steward survey, Coaching & Advice 1 and 12).
 7. The Business Support Team's own negotiations are facilitated when it asks, by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits (steward survey, Coaching & Advice 6 and Team Management 16).
-8. TMLU facilitation learns that a facilitated first TMLU was recorded only as a fact-only event from the team's TMLU record keeping, and receives and keeps nothing of its content (Product Team steward survey, Management 9; `bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`). No scenario.
+8. TMLU facilitation learns that a facilitated first TMLU was recorded only as a fact-only event from the team's TMLU record keeping, and receives and keeps nothing of its content (scenario "TMLU facilitation learns only that a facilitated first TMLU was recorded"; Product Team steward survey, Management 9; `bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`).
 
 ## Error behaviour
 

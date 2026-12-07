@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/capability/board-reporting
   - mgmt:catalog/capability/corporate-purchasing
   - mgmt:catalog/capability/capital-allocation
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
 ---
 
 # Corporate capital spending planning

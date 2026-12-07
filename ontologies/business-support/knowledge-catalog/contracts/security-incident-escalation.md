@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
 ---
 
 # Security incident escalation: capability contract
@@ -32,7 +33,7 @@ Promises the Management Team's Enterprise risk that a security incident which cr
 | --- | --- | --- | --- | --- |
 | The incident record | What is known, decided and done in the security incident | Security operations & incident response (Security incident response, same subdomain) | Open: yes where it names people affected or accounts compromised; held in Security operations & incident response | always |
 | A product incident with a security cause | That a product incident has a security cause and may cross teams | Product Team, SRE (graph relation; context-map row "incident handling") | Open | when the incident is a product's |
-| The notification assessment | The Privacy officer's assessment of whether notification duties may apply | Privacy & data protection, Privacy officer (graph contribution; same domain) | Open | when available; the referral does not wait for it (Open, open question 1) |
+| The notification assessment | The Privacy officer's assessment of whether notification duties may apply | Privacy & data protection, Privacy officer (graph contribution; same domain) | Open | when available; the referral does not wait for it (Management steward survey, Risk & Compliance 2) |
 | The decision to refer | That the Security incident responder judges the incident crosses teams or cannot wait for consensus | Security incident responder | no | before a referral |
 | The declaration, or the decision not to declare | That the referred incident is, or is not, a declared emergency | Enterprise risk (cross-domain contract, Exposed) | no | after a referral |
 | Binding decisions that bind Business Support | What the Management Team decided and that it binds Business Support | Enterprise risk (cross-domain contract, Exposed) | Open | during a declared emergency |
@@ -60,6 +61,7 @@ Promises the Management Team's Enterprise risk that a security incident which cr
 4. Under a declared emergency the security response runs under Enterprise risk's coordination and binding decisions; Business Support leads no part of the emergency ("Under a declared emergency the security response goes on under the Management Team's coordination"; policy, point 2).
 5. No outside message is approved here ("Under a declared emergency ...", last line; `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3).
 6. No notification duty is decided here; the Privacy officer's assessment informs the escalation ("The notification assessment informs the escalation without being decided in it"; graph contribution; context-map row "breach notification triggers").
+7. Security operations & incident response may refer a security case to Enterprise risk directly, without waiting for the Privacy officer's notification assessment; the first referral opens the case and a second joins it ("A security referral does not wait for the notification assessment"; Management steward survey, Risk & Compliance 2).
 
 ## Error behaviour
 
@@ -103,7 +105,7 @@ Not reported as edges: Emergency referral and response (Product Team, Technical 
 
 ## Open questions
 
-1. The escalation criteria, and whether the referral waits for the notification assessment (entry, open question 1).
+1. The escalation criteria (entry, open question 1). Decided (Management steward survey, Risk & Compliance 2): the referral does not wait for the notification assessment.
 2. Who runs which part of the security response under a declared emergency (entry, open question 2).
 3. Whether the Product Team, Business Support or both refer a product security incident that grows (entry, open question 3).
 4. What the referral and its record hold about people, and who may read them (entry, open question 4).

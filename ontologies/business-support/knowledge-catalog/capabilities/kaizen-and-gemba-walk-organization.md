@@ -49,7 +49,7 @@ Candidate, from the graph: mode **AI-assisted**, secondary **AI-autonomous**; pr
 
 ## Ends when
 
-The walk has been held: the teams that took part have shown each other their process improvements, and each takes back what it chooses, to decide for itself what to adopt (`bss:journey/kaizen-gemba-walk`, outcome "Teams have seen each other's improvements and each has decided for itself what to adopt"). Each team's decision is made in that team, not here. How the walk's usefulness is reviewed is a later stage of the home journey and is not covered here (open question 5).
+The walk has been held: the teams that took part have shown each other their process improvements, and each takes back what it chooses, to decide for itself what to adopt (`bss:journey/kaizen-gemba-walk`, outcome "Teams have seen each other's improvements and each has decided for itself what to adopt"). Each team's decision is made in that team, not here. The review of a kaizen walk sits here, in Team & individual coaching, not in a Product Team's Improvement outcome review, which covers product improvements only (Product Team steward survey, Product Evolution 18). How the review is done is a later stage of the home journey and is not covered here (open question 5).
 
 ## Exceptions
 
@@ -59,7 +59,7 @@ Settled by a source:
 - **A walk is a service, never a gate.** A team's process change, once its team has adopted it by consensus, stands and is carried out without waiting for a walk (context map, design principle "Enable, don't gate"; `bss:catalog/contract/team-process-improvement`, guarantee 1).
 - **Hosting needs a person.** A person sets up and hosts the walk; AI may send invitations and settle logistics for it (graph mode reason; steward survey, Coaching & Advice 9).
 - **A walk is optional.** A team may decline; its absence is not a failure (steward survey, Coaching & Advice 9).
-- **Coaching content is not shown at a walk.** What was said in a coaching engagement stays behind the confidentiality wall (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`). Follow-up coaching after a walk is Team coaching, at the team's request.
+- **A walk shows only the process.** No coaching content is shown, and nothing that identifies a member unless that member agrees (Business Support steward survey, Team Management 14). What was said in a coaching engagement stays behind the confidentiality wall (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`), and the policy also governs each team's own process-improvement and walk-sharing capabilities, whose side declines coaching content offered for a walk (Product Team steward survey, Management 13). Follow-up coaching after a walk is Team coaching, at the team's request.
 - **What may be shown follows one rule.** Business Support's security and privacy policies hold one rule for every team: customer, personal and confidential material is withheld or redacted (steward survey, Coaching & Advice 11). The rule is not yet written.
 
 Not settled; each is an open question:

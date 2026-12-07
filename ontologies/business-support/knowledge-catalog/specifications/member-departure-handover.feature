@@ -8,11 +8,15 @@
 #          long absence sit?", "Where does granting a new employee's access to company systems sit");
 #          ontologies/business-support/knowledge-graph/graph.yaml (description, mode and mode reason of the capability);
 #          ontologies/business-support/domain-models/journey-map.md ("Handling a member's resignation", stages 3 to 5;
-#          "Covering a member's long absence", stages 1 and 2; "Granting, changing and removing a person's access", stage 6)
+#          "Covering a member's long absence", stages 1 and 2; "Granting, changing and removing a person's access", stage 6);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
+# Decided 7 December 2026 (steward survey, Data Management & Security 8): the team's handover comes first, then
+#          access revocation; the team reallocates a departing member's responsibilities by consensus and records
+#          membership changes in Membership & hiring.
 # Not specified because undecided: what the team hands over at the "handover of shared secrets"; how the team
-#          learns of a departure it did not start or of a long absence; the order with access revocation; a
-#          responsibility no remaining member takes; a member who cannot take part in the handover; the return
-#          from a long absence. See Open questions in capabilities/member-departure-handover.md.
+#          learns of a departure it did not start or of a long absence; a responsibility no remaining member takes;
+#          a member who cannot take part in the handover; the return from a long absence. See Open questions in
+#          capabilities/member-departure-handover.md.
 Feature: Member departure handover
   Reallocating a departing or long-absent member's responsibilities and commitments among the remaining
   members, planning cover for a long absence and handing over the work in progress.
@@ -20,8 +24,24 @@ Feature: Member departure handover
   Scenario: A departing member's responsibilities and commitments are taken by remaining members
     Given a member of the Business Support Team is leaving the team
     When the remaining members agree who takes each of the member's responsibilities and commitments
+    And the team agrees the reallocation by consensus
     Then each responsibility and commitment is carried by a remaining member who agreed to take it
     And the member's work in progress is handed over to the members who take it
+
+  # Steward survey, Data Management & Security 8 (7 December 2026).
+  Scenario: A departing member's responsibilities are reallocated by the team's consensus
+    Given a member of the Business Support Team is leaving the team
+    And a remaining member has agreed to take one of the member's responsibilities
+    When the team has not agreed the reallocation by consensus
+    Then the responsibility is not recorded as reallocated
+    And it is shown as open
+
+  # Steward survey, Data Management & Security 8 (7 December 2026).
+  Scenario: The handover comes before access revocation
+    Given a member of the Business Support Team is leaving or moving to another team
+    When the member's responsibilities, commitments and work in progress are handed over
+    Then the member's access is revoked in Identity & access management only after the handover
+    And the membership change is recorded in Membership & hiring, not by the handover
 
   Scenario: Nothing is reallocated until a remaining member has agreed to take it
     Given a member of the Business Support Team is leaving the team

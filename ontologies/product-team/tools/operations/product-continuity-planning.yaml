@@ -54,6 +54,11 @@ operations:
         personal_data: false
         required: open
         note: ""
+      - fact: "The vendor services the product depends on, and vendor failure notice"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: open
+        note: "Published and sent by Reliability monitoring (Product Development 11); the context-map row is still to be added and what the plan does with a failure notice is not stated (contract open questions 2 and 5)."
       - fact: "Members' own intentions and circumstances"
         from: "open"
         personal_data: true

@@ -19,6 +19,8 @@ sources:
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/03-knowledge-authority.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
 ---
 
 # Change impact tracing: capability contract
@@ -29,10 +31,9 @@ Promises the team, and the roles who keep contracts, help content and positionin
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The change to trace | The catalog entries whose meaning has changed, and how | Catalog stewardship & change control (Catalog change control, `pt:capability/catalog-change-control`; guide 3, step 3) | no | always. Open: whether an imposed change that changes no meaning is a change to trace (open question 1), and whether a change not yet approved is (open question 3) |
+| The change to trace | The catalog entries whose meaning has changed, and how; or a proposed change of meaning, traced to inform its approval (Product Evolution 16) | Catalog stewardship & change control (Catalog change control, `pt:capability/catalog-change-control`; Meaning approval, `pt:capability/meaning-approval`, for a proposed change; guide 3, step 3) | no | always. An imposed change that changes no catalog meaning is not a change to trace: Product engineering assesses it (Product Evolution 3) |
 | The knowledge graph | The typed relationships the change is traced through | Catalog stewardship & change control; the product's ontology (guide 2, step 5) | no | always |
 | The text references | What contracts, code, help content and positioning say that refers to the changed entries | Contracts & MCP tool catalog; Product engineering; Customer onboarding & education; Marketing. Open: no context-map row brings these into Catalog stewardship & change control (open question 4) | no | always |
-| The imposed change, in this journey | A mandatory cross-team change, a retired standard, or a notice that a model is changing or ending | Received at stage 1 in Project management (mandatory change) or Product engineering (approved standards; model-change notice). Open: no context-map row brings it into Catalog stewardship & change control (open question 4) | no | in `pt:journey/external-change-into-roadmap` only; open (open question 1) |
 
 ## Outputs
 

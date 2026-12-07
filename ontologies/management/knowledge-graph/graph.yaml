@@ -380,7 +380,7 @@ nodes:
       mode: deterministic
       mode_secondary: [ai-led-human-approved]
       provider: in-house
-      mode_reason: "Pay calculation and posting to the books are rule-based; a role holder approves each pay run before money moves."
+      mode_reason: "Pay calculation and posting to the books are rule-based; Capital planning approves and releases the payroll funding under the bank mandate and Payables pays (Human Resources 14)."
     sources: ["mgmt:catalog/capability/payroll-processing", "mgmt:catalog/contract/payroll-processing"]
   - id: mgmt:capability/benefits-administration
     type: Capability
@@ -3785,7 +3785,7 @@ nodes:
           roles: ["mgmt:role/well-being-and-safety-coordinator"]
         - name: "Return to work, including any adjustments"
           roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/well-being-and-safety-coordinator", "mgmt:role/workplace-technology-administrator"]
-          gap: "No capability covers workplace accommodation requests (US federal and state disability rules); Well-being and Workplace technology would both be involved."
+          gap: "Accommodation sits in Organizational well-being (Human Resources 16), and no capability names it."
   - id: mgmt:journey/well-being-programme-cycle
     type: Journey
     label: "Running well-being programmes"
@@ -3842,7 +3842,6 @@ nodes:
       stages:
         - name: "Gathering of engagement signals"
           roles: ["mgmt:role/well-being-and-safety-coordinator"]
-          gap: "How engagement is measured while keeping individual data inside the domain is not decided."
         - name: "Gathering of exit feedback"
           roles: ["mgmt:role/reward-and-retention-specialist"]
         - name: "Use of anonymised coaching patterns"
@@ -36437,3 +36436,8 @@ edges:
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)"
       note: "Competencies are published with each role, so a role is published only with its competencies."
+  - from: mgmt:journey/long-absence
+    to: pt:capability/long-absence-cover
+    type: uses
+    props:
+      stage: 6

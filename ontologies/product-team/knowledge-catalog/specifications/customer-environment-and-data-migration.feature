@@ -2,12 +2,12 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/customer-environment-and-data-migration
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/access-follows-access-policy
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/access-follows-access-policy; ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
 # Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # Not specified because undecided: what the capability does when a team vendor is exited (pt:journey/team-vendor-exit,
-#          stage 4); the data handling rules for migrated customer data; a failed or partial migration; a customer
-#          that does not accept the setup; whether customer user accounts fall under Identity & access management.
+#          stage 4); the data handling rules for migrated customer data; a failed or partial migration; whether
+#          customer user accounts fall under Identity & access management.
 Feature: Customer environment and data migration
   Setting up a new customer's environment in the product and migrating the
   customer's data into it as part of customer-specific setup.
@@ -39,3 +39,13 @@ Feature: Customer environment and data migration
     Given a customer's environment has been set up
     When access to it is needed
     Then no access is granted within Customer environment and data migration
+
+  # Product Team decisions-steward-survey.md, Customer Experience 1: a non-acceptance returns setup with a defect list;
+  # a second refusal goes to Customer success & accounts for a remedy.
+  Scenario: A setup the customer does not accept returns with a defect list
+    Given a customer's environment with its migrated data has been handed back for acceptance
+    When the customer does not accept the setup
+    Then the setup returns from Customer onboarding with a defect list
+    And the defects are corrected and the result is handed back only once the Delivery engineer has approved it again
+    When the customer refuses the setup a second time
+    Then the refusal goes to Customer success & accounts for a remedy and is not handled in Customer environment and data migration

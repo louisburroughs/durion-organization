@@ -6,6 +6,10 @@ version: 0.1.0
 graph_nodes: [mgmt:capability/obligations-register-publication]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from review; open question 8)
   - ontologies/management/domain-models/context-map.md (sections 1, 2 and 3)
   - ontologies/management/domain-models/journey-map.md
@@ -46,7 +50,7 @@ So the work has two parts: the question of which obligations bind is handed to o
 
 ## Ends when
 
-A version of the register is published: each obligation in it stands with its required controls, the version is approved, and it is available to every domain as it is. In `bss:journey/framework-or-law-change-realignment` the outcome that matters is that a changed employment obligation is published; that People Enablement learns of it is not yet secured (see Exceptions).
+A version of the register is published: each obligation in it stands with its required controls, the version is approved, and it is available to every domain as it is. In `bss:journey/framework-or-law-change-realignment` the outcome that matters is that a changed employment obligation is published; People-practice training & materials reads it there directly (People Enablement 3).
 
 ## Exceptions
 
@@ -55,14 +59,15 @@ Settled by the sources:
 - An obligation is put forward without its required controls: it is not published (graph description; [policy](../policies/obligations-published-once-for-every-domain.md), point 1).
 - Translation of an obligation into working standards starts only after the obligation is published (steward survey Risk & Compliance 12, 7 December 2026). In `mgmt:journey/obligation-adoption`, publication is to come before translation.
 - A version is not approved, or is declined at approval: nothing is published and the last published version stands (graph mode, candidate).
+- The register is the single source. Regulatory & compliance advisory watches the law and passes changes to Compliance, which updates the register and declares any mandatory change; Legal's obligation tracking only feeds the register, and Privacy & data protection reads it (steward survey, Business Support, Legal 14). Who declares a mandatory cross-team change is recorded differently in the policy on mandatory cross-team changes (Shared services management); that is left open.
+- People-practice training & materials reads the published register directly and asks Regulatory & compliance advisory only when it needs an explanation; its revision does not wait for one (steward survey, Business Support, People Enablement 3).
 
 Not settled; each is an open question:
 
 - Outside counsel cannot say, or does not deliver, whether an obligation binds.
 - The US states (and Canadian provinces) where people and customers are located are not listed, so state and provincial obligations cannot be identified.
-- An obligation changes and nothing tells those who rely on the earlier version, beyond the links the context maps carry. No agreed message tells People Enablement (gap in `bss:journey/framework-or-law-change-realignment`, stage 1).
+- An obligation changes and nothing tells those who rely on the earlier version, beyond the links the context maps carry and the direct readers above.
 - An obligation is asked for and nothing is published for that subject and place. Absence from the register is not a statement that no obligation exists.
-- Business Support's view of the obligations (`bss:capability/legal-obligation-tracking`) and the register differ.
 
 ## Rules it depends on
 
@@ -86,12 +91,12 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **How a changed obligation reaches People Enablement.** The journey's trigger is "Compliance reports a changed employment obligation", but no context-map row carries obligations from Compliance to People-practice training & materials. The rows that exist go to Talent acquisition ("Employment rules") inside the Management Team and to Regulatory & compliance advisory ("Legal obligations") in Business Support. Whether People Enablement is told directly, through Talent acquisition's changed procedures, or through Regulatory & compliance advisory is not decided.
+1. **How a changed obligation reaches People Enablement.** *Decided 7 December 2026 (steward survey, Business Support, People Enablement 3):* People-practice training & materials reads the published register directly. Proposed graph edges: this capability `triggers` `bss:capability/hiring-and-interviewing-training` and `bss:capability/onboarding-and-feedback-materials`. The context-map row for that reading is not yet added.
 2. The form of the published language for an obligation is not yet a catalog entry (context map, Next steps, item 2; gap in `mgmt:journey/obligation-adoption`, stage 5). *Proposed (shape only):* each obligation in the register carries its jurisdiction, its source, the domains it applies to and its required controls. Nothing decides this.
 3. Whether "the register" is the knowledge catalog itself ("Changes are versioned in the knowledge catalog") or a record of its own.
 4. The US states and Canadian provinces where people and customers are located are not listed, so the register cannot be complete for state or provincial law, and no entry may assume a state.
-5. How the register relates to Business Support's own "current view of the legal obligations that bind Durion" (`bss:capability/legal-obligation-tracking`): the link is two-way, and which side is the source when they differ is not stated.
-6. Who engages outside counsel for this work. Business Support has `bss:capability/outside-counsel-engagement`; the Management context map links external legal counsel directly to Compliance. Not reconciled.
+5. *Decided 7 December 2026 (steward survey, Business Support, Legal 14):* the register is the single source, and Business Support keeps no view of its own beside it.
+6. Who engages outside counsel for this work. *Decided in part:* there is one outside counsel relationship (steward survey, Business Support, People Enablement 17 and Legal 17), and counsel for disputes and inquiries is instructed from Disputes & claims (steward survey Risk & Compliance 14). Who instructs counsel for identifying obligations is not stated.
 7. Who defines the required controls and their owners (stage 3 of `mgmt:journey/obligation-adoption` lists only this capability and the Compliance officer), and whether the domain that must operate a control has a say.
 8. How the register and the published conditions of employment relate when a condition is required by law (Management domain map, open question 8, first item; parked).
 9. What a role holder's approval of a version covers: that the version matches counsel's identification, or the legal judgement itself. The graph gives the mode only.

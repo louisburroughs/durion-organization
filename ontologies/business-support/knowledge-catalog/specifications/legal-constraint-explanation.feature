@@ -4,7 +4,10 @@
 # capability: bss:capability/legal-constraint-explanation
 # sources: ontologies/business-support/domain-models/domain-map.md (Legal; Decisions from review, legal advice
 #          by a third-party expert service), ontologies/business-support/domain-models/context-map.md (design
-#          principle 2), ontologies/business-support/domain-models/journey-map.md
+#          principle 2), ontologies/business-support/domain-models/journey-map.md,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service
 # Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: the outside service cannot deliver; the Regulatory advisor does not accept

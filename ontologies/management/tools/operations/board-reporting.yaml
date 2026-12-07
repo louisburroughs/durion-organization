@@ -21,7 +21,7 @@ operations:
       Use it when work depends on the board's oversight or approval of a matter, for example
       before a larger item of the corporation's own capital spending goes ahead.
     when_not_to_use: >-
-      Do not use it to learn whether a matter needs the board: no consolidated list exists.
+      Do not use it to learn whether a matter needs the board: that is the board's reserved set.
       It never returns an approval the board has not given, and it changes nothing.
     inputs:
       - fact: "A matter for the board's approval"

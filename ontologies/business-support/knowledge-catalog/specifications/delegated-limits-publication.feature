@@ -10,6 +10,7 @@
 #          ontologies/business-support/domain-models/journey-map.md (Contract from request to
 #          signature, stage 6),
 #          ontologies/business-support/knowledge-graph/graph.yaml (description and reason for the mode)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
 # rules: bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
 # Not covered, because undecided: a limit that has no value (none is defined yet); the check of
 # explanatory wording; how those who rely on a limit are told of a change; a "spending" limit; which
@@ -35,6 +36,14 @@ Feature: Delegated limits publication
     When Business Support is asked to set, change or waive a limit
     Then no limit is set, changed or waived by Business Support
     And the published limits stay as the Management Team set them
+
+  Scenario: Each limit's one check reads the value published in the service catalog
+    Given the Management Team has set the outside-buying limit
+    And the limit has been published in the service catalog
+    When a team's planned purchase is checked against the outside-buying limit
+    Then the one check for that limit reads the published value
+    And Delegated limits publication holds no check of its own
+    And a purchase above the limit may be planned by the team and is decided by the Management Team
 
   Scenario: No separate limit is published for service credits and refunds
     Given the Management Team has set the team pricing limit

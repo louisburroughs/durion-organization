@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
 ---
 
 # Profit participation rule-setting: capability contract
@@ -30,14 +32,16 @@ Promises Business Support, and whoever needs to know which profits a member shar
 | The books and actuals | Closed per-team and consolidated results, as the basis for modelling a rule's effect | Accounting & financial reporting (same subdomain) | no | when the effect of a rule is modelled |
 | The board's approval | That the board, as a group, has approved a rule the Management Team is paid under | Governance (board reporting). Open: no context-map row names this approval (open question 3) | no | when the rule is one the Management Team is paid under |
 | The kind of move | That an employee moves from a team that shares in corporate profits into a Product Team, or the reverse; never who | Open: Human Resources; no context-map row carries it (open question 2) | no | in `mgmt:journey/employee-transfer-between-teams`, stage 3 |
-| Calculated allocations | Each team's share as Business Support has calculated it under the rules | Product economics & profit participation (Business Support Team) | no | comes back after the rules are applied; what is done with it here is Open (entry, open question 8) |
+| Calculated allocations | Each team's share as Business Support has calculated it under the rules, reviewed by a Business Support role | Product economics & profit participation (Business Support Team) | no | before the figures are issued, to be confirmed against the books (Financial Advisory 9) |
+| A dispute on the rules | A team's disagreement with a rule, after Product economics & profit participation has heard it (Financial Advisory 9) | Product economics & profit participation (Business Support Team) | no | when a dispute turns on the rules |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The profit participation rules in force | The rules, with the period from which each applies. Open: what the rules contain (entry, open question 4) | Product economics & profit participation (Business Support Team) | no |
-| The rule that applies to a kind of move | Which profits a member shares in after the move; or that no rule covers the case | Open: Payroll & benefits, for the eligibility set-up; no context-map row carries it (open question 2) | no |
+| The rule that applies to a kind of move | Which profits a member shares in after the move, and for the year of the move the published time-split rule (Human Resources 14); or that no rule covers the case | Payroll & benefits, for the eligibility set-up, which requires the published rule (Human Resources 14); no context-map row carries it yet (open question 2) | no |
+| The confirmation of calculated figures | That the calculated figures agree with the books, before issue (Financial Advisory 9) | Product economics & profit participation (Business Support Team) | no |
 | A proposed rule with its modelled effect | A proposal, not a rule | Financial controller | no |
 
 No fact about a person is an input or an output: the capability is asked about a kind of case, and the employee's own eligibility is set and held in Payroll & benefits.

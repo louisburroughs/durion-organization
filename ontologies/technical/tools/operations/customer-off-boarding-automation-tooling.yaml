@@ -41,15 +41,15 @@ operations:
         required: always
         note: "An input fact, by the context-map row; no cross-domain contract for the row is written yet (owned in Contract support)."
       - fact: "The data rules"
-        from: "open"
+        from: "bss:subdomain/contract-support"
         personal_data: false
-        required: open
-        note: "No context-map row carries them to this subdomain (contract open question 3)."
+        required: conditional
+        note: "To build the data steps. Approved rules from Records management & retention, carried inside the process Contract support supplies; only the data steps wait for them (Data Management & Security 15)."
       - fact: "The privacy requirements for data return and deletion"
-        from: "open"
+        from: "bss:subdomain/contract-support"
         personal_data: false
-        required: open
-        note: "No context-map row (contract open question 3)."
+        required: conditional
+        note: "To build the data steps. Business Support's privacy check, carried inside the process Contract support supplies (Data Management & Security 15)."
       - fact: "Which steps are to be automated"
         from: "open"
         personal_data: false

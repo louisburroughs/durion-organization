@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
 ---
 
 # Delegated limits publication: capability contract
@@ -54,6 +55,7 @@ Promises whoever checks a contract against the delegated signature limit that th
 5. Business Support never sets, changes or waives a limit by publishing it or otherwise ("Business Support does not set, change or waive a limit"; policy, points 1 and 2).
 6. No separate limit for service credits and refunds is published; they fall under the published team pricing limit ("No separate limit is published for service credits and refunds"; policy, point 3).
 7. Nothing is published as a limit that the Management Team has not set: no value is assumed where none is defined (precondition 1; entry, open question 1). No scenario: what the catalog shows meanwhile is undecided.
+8. Each limit (outside buying, delegated signature, team pricing) has one check, which other capabilities call and which reads the value published here; publishing holds no check of its own. Above a limit a team may plan the item, and the Management Team decides it, as for signature ("Each limit's one check reads the value published in the service catalog"; product-team decisions-steward-survey.md, Finance 11).
 
 ## Error behaviour
 

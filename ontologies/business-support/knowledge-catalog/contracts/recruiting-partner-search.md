@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/recruiting-partner-search
 graph_nodes: [bss:capability/recruiting-partner-search]
-sources: [bss:catalog/capability/recruiting-partner-search, bss:catalog/specification/recruiting-partner-search, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 11)]
+sources: [bss:catalog/capability/recruiting-partner-search, bss:catalog/specification/recruiting-partner-search, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 11), ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)]
 ---
 
 # Recruiting partner search: capability contract
@@ -22,6 +22,7 @@ Promises a team that asks for it the outside recruiting partners that fit its hi
 | Hiring need | What the team needs filled; what makes a partner "fit" is Open (entry, open question 1) | The requesting team | no | always |
 | Sourcing advice | The same advice as for any other outside service, including any vendor the Management Team's Procurement already holds | Sourcing & purchasing advice (Procurement Advisory), back to Recruiting partner sourcing (People Enablement 11) | no | always |
 | Partner services on offer | What partners and agencies offer | Recruiting partners & agencies (external party, through an anti-corruption layer) | no | always |
+| Check results for a partner who will handle personal data | The privacy impact check and vendor security check results, under the requirements the data classification sets | Data Management & Security (Privacy & data protection; the vendor check's holder is for `bss-data-management-security` to name) | no | before the team chooses such a partner (Data Management & Security 12); how they travel is open |
 
 ## Outputs
 
@@ -44,6 +45,7 @@ Promises a team that asks for it the outside recruiting partners that fit its hi
 4. Business Support does not choose the partner and does not buy (domain map, Decisions from review, "Who buys, and who advises?").
 5. A vendor the Management Team's Procurement already holds that fits the need is listed among the fitting partners; the team may choose it but need not (scenario "A vendor Procurement already holds is listed and the team need not choose it"; People Enablement 11).
 6. The search and the recommendation do not wait for the privacy impact check or the vendor security check; those are conditions of engaging a partner who handles personal data (`bss:capability/recruiting-partner-engagement-support`; People Enablement 10).
+7. For a partner who will handle personal data, the check results are known before the team chooses; the team's choice of such a partner comes after the checks (scenario "The checks come before the team's choice of a partner who will handle personal data"; Data Management & Security 12).
 
 ## Error behaviour
 
@@ -78,5 +80,5 @@ No rule entry of People Enablement's own (entry, "Rules it depends on"). The rul
 
 1. **No context-map row links Recruiting partner sourcing to the Product Teams.** The Business Support and Product Team context maps show rows for "people-practice training" and "screened candidates" only; the nearest row, "sourcing and vendor advice", belongs to Sourcing & purchasing advice and Purchasing & outside services. Stage 4 of `pt:journey/member-hiring` nonetheless uses this capability at a team's request. No cross-domain contract is written for it.
 2. What makes a partner "fit" a need (entry, open question 1).
-3. *Decided 7 December 2026 (People Enablement 10):* the checks are conditions of engaging, not of the search (guarantee 6). Whether they must also come before the team's choice is not stated by the decision.
+3. *Decided 7 December 2026 (People Enablement 10):* the checks are conditions of engaging, not of the search (guarantee 6). *Decided 7 December 2026 (Data Management & Security 12):* they come before the team's choice (guarantee 7). Still open: how the results travel to the team (no context-map row or contract yet), and the error code for a choice asked for before the results are known.
 4. Whether a partner must hold a licence or registration to place candidates: outside law not in the RAG; US states and Canadian provinces not listed (entry, open question 4).

@@ -126,8 +126,8 @@ Precondition 3 is made true by `pt:capability/marketing-materials-production`, b
 ## Open questions
 
 1. Settled (Go-to-Market 13): before a profit share exists the agreed operating budget may fund campaigns; a purchase paid from the marketing fund is checked against the fund. Still open: no context-map row carries the operating budget from Team budget & P&L to Marketing. Needs agreement from `pt-finance`.
-2. Whether a campaign plan needs the team's consensus.
-3. The advertising and marketing-consent rules for each channel (US federal and state first, then Canada), and who checks a campaign against them; the RAG holds no source.
+2. Settled (steward survey, Marketing & Analytics Enablement 8): the Product marketer approves campaigns within an approach the team agreed by consensus (guarantee 9). Still open: where the agreed approach is recorded beyond the Team decision record, and no context-map row carries it to Marketing.
+3. Settled in part (Marketing & Analytics Enablement 8): material is checked in the team's own Marketing material compliance check, using Business Support's guidance (guarantee 10). Still open: the advertising and marketing-consent rules for each channel (US federal and state first, then Canada); the RAG holds no source.
 4. How Marketing asks Purchasing & outside services to engage an agency or channel (no context-map row).
 5. Whether campaign results and spend reach Team budget & P&L (no context-map row).
 6. How far the corporate brand's usage rules and Governance's disclosure gate apply. Needs agreement from `mgmt-strategy-governance`.
