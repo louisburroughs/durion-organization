@@ -49,12 +49,13 @@ Promises the teams that adopted a packaged innovation that, when it is found fau
 | The drafted warning, awaiting approval | The draft | Innovation disseminator | no |
 | The adopter fault warning | That a packaged innovation the team adopted is faulty, what is wrong, and guidance on what to do | Each adopting team. Open: on which row it reaches Product engineering (entry, open question 5) | no |
 | That a warning was issued, and to which teams | The record of the warning | Packaging & dissemination. Open: whether Reusable frameworks & components (Component maintenance and release, Component advisory and withdrawal) is told, for stage 5 (entry, open questions 1 and 5) | no |
+| A security-relevant finding | The security-relevant part of a confirmed fault, sent once | Vulnerability tracking, Security operations & incident response (Business Support Team), which tells the owning team (steward survey decision, Experimentation & Innovation 5). Open: no context-map row yet (entry, open question 3) | no |
 
 The warning names teams, never a person.
 
 ## Preconditions
 
-1. The item is a packaged innovation (graph description; first scenario, Given). Open: faulty tooling that is not a packaged innovation (entry, open question 2).
+1. The item is a packaged innovation that has not been taken into the maintained reusable set (graph description; first scenario, Given; steward survey decisions, Experimentation & Innovation 3 and 4). Faulty Technical Team tooling that is not a packaged innovation, and an item in the maintained reusable set, are warned about elsewhere (fifth and sixth scenarios).
 2. A fault has been reported by an adopting team or found by the Technical Team (journey trigger; third scenario, Given).
 3. The Innovation generalizer has confirmed the fault by re-testing in a tools-development sandbox (journey stage 2; graph `relates_to` Generalization & validation; first and third scenarios; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 4. The register shows the teams that adopted the packaged innovation (journey stage 3; register contract, guarantee 3; first scenario). Open: how teams not shown are reached (entry, open question 4).

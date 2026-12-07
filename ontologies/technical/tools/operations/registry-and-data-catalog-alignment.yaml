@@ -28,11 +28,13 @@ operations:
     kind: query
     when_to_use: >-
       Use it at stage 4 of bringing a business data asset under governance, once the model is in the
-      registry and the asset has a data catalog entry. An agent may run the comparison with no person
-      present; it changes nothing.
+      registry and the asset has a data catalog entry, and whenever a data asset with a registered
+      model is retired in the data catalog (the retirement triggers it; Knowledge Engineering 5). An
+      agent may run the comparison with no person present; it changes nothing.
     when_not_to_use: >-
-      It settles no difference and changes neither side. Do not report anything as conforming to a
-      format that is not recorded.
+      It settles no difference and changes neither side: neither the registry nor the data catalog
+      changes the other automatically (Knowledge Engineering 5). Do not report anything as conforming
+      to a format that is not recorded.
     inputs:
       - fact: "The registry entry"
         from: "tech:subdomain/shared-semantic-model-registry"

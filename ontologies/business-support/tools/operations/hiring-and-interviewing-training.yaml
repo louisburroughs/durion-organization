@@ -36,12 +36,22 @@ operations:
         personal_data: false
         required: conditional
         note: "When an outside programme is used."
+      - fact: "Published obligations register"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "Read directly when an employment obligation changes (steward survey People Enablement 3)."
+      - fact: "Explanation of a changed obligation"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "Only when the trainer asks; revision does not wait for it (People Enablement 3)."
     outputs:
       - fact: "A proposed release of the materials and screening guides awaiting approval"
         to: "bss:role/people-practice-trainer"
         personal_data: false
     preconditions: [1]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 6]
     errors:
       - "bss.not-ready.frameworks-not-published"
     permission: "bss:permission/hiring-and-interviewing-training/propose-materials-release"
@@ -63,7 +73,8 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed release and
-      agrees that it matches the published frameworks.
+      agrees that it matches the published frameworks and the published privacy
+      requirements. The approved release is published with its version.
     when_not_to_use: >-
       An AI agent never calls it. It approves materials only, never a team's vacancy,
       interview or selection.
@@ -73,6 +84,11 @@ operations:
         personal_data: false
         required: always
         note: ""
+      - fact: "Published privacy requirements"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "Checked at approval where published; while none is published the release goes ahead (steward survey People Enablement 4)."
     outputs:
       - fact: "Current hiring and interviewing materials"
         to: "pt:subdomain/membership-hiring"
@@ -80,8 +96,14 @@ operations:
       - fact: "Screening guides"
         to: "bss:subdomain/candidate-screening-support"
         personal_data: false
+      - fact: "Notice of what changed"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Notice of what changed"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
     preconditions: [1]
-    guarantees: [1, 3, 4]
+    guarantees: [1, 3, 4, 5, 7, 8]
     errors:
       - "bss.not-ready.frameworks-not-published"
     permission: "bss:permission/hiring-and-interviewing-training/approve-materials-release"

@@ -86,7 +86,8 @@ Edges to other capabilities of `tech:journey/transfer-to-product-team` only. Rep
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Transfer candidate availability (`tech:capability/transfer-candidate-availability`) | requires | Readiness review | Its contract's precondition 1 ("A readiness review has found the member ready to transfer") holds only because of guarantees 1 and 3 here; stage 1 before stage 2 |
+| Transfer candidate availability (`tech:capability/transfer-candidate-availability`) | requires | Readiness review | Its contract's precondition 1 ("A readiness review has found the member ready to transfer", and the finding has not lapsed) holds only because of guarantees 1, 3 and 6 here. Decided that the transfer journeys start at the finding (Talent Development 3), so the review leaves stage 1 and the edge stays |
+| Readiness review | precedes | Consensus decision-making (`tech:capability/consensus-decision-making`) | Outside this journey: in `tech:journey/member-advancement` the finding goes to the team's consensus on the advancement (Talent Development 1). Proposed with the decision |
 
 No edge to Technical Team member selection, Member transfer handover, Membership change handling, Responsibility cover planning, TMLU record keeping, New member onboarding, TMLU negotiation, Advancement outcome intake or Advancement and transfer reporting is reported: each follows the review only through Transfer candidate availability, and no source shows the finding reaching them directly. Member transfer handover takes a summary from the Capability assessor, not the readiness finding.
 

@@ -44,7 +44,7 @@ Promises a Product Team's members that planned work is matched to a member's com
 
 ## Preconditions
 
-1. The team has planned work to match (specification, Background; `pt:journey/work-planning-cycle`, "Planning of the work" before "Matching of work to members' commitments").
+1. The team has planned work to match (specification, Background; `pt:journey/work-planning-cycle`, "Planning of the work" before "Matching of work to members' commitments"). Work that lands on the team from another journey is not taken directly: it enters through Work planning, or Mandatory change planning for a declared change, and is matched only once it is planned work (steward survey, Management 17, 7 December 2026).
 2. The member whose commitment is matched has commitments recorded in the team's own TMLU records (scenario "Planned work is matched to a commitment the member accepts", first Given; [`team-keeps-its-own-tmlu-records`](../policies/team-keeps-its-own-tmlu-records.md), point 1).
 3. To approve a match: a match has been proposed and the member whose commitment it is has accepted it (same scenario; graph mode reason, a candidate).
 

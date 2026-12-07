@@ -12,6 +12,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - bss:catalog/capability/consensus-decision-making
   - bss:catalog/capability/team-work-planning
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Team process improvement
@@ -59,10 +61,11 @@ Settled by a source:
 - **No central quality function.** No other function decides or approves the team's process changes (domain map, Decisions from review).
 - **A process change is not a change to a service agreement or a published service level.** Agreements sit in the Management Team's Service agreement management; service levels in Service catalog & service levels (domain maps; graph).
 - **Teams are not charged.** Business Support is funded by an agreed percentage of total company profits (domain map, Scope decisions); usage figures are never a basis for charging (`bss:catalog/policy/usage-is-not-a-basis-for-charging`).
+- **An improvement action agreed in a service performance review does not bind the team on its own.** Adopting a process change binds the team, so it is agreed by the team's consensus; an action agreed with the Management Team at stage 4 is put to the team as a proposal (steward survey, Team Management 4, 7 December 2026).
+- **What a walk may show.** A process change shown to other teams at a kaizen and gemba walk shows only the process: no coaching or conflict-coaching content, and nothing that identifies a member unless that member agrees (steward survey, Team Management 14, 7 December 2026).
 
 Not settled; each is an open question:
 
-- Whether an improvement action agreed with the Management Team at stage 4 of the service performance review binds the team without its own consensus (open question 2).
 - What follows a poor review ("Shared-services review enables rather than gates; what follows from a poor review is not decided", journey stage 3, gap).
 - Whether the team's process measures may show an individual member's work (open question 4).
 
@@ -93,8 +96,8 @@ None by design: the capability deals in processes and process changes. Whether a
 ## Open questions
 
 1. **No context-map row** brings usage, demand, service-level performance or satisfaction figures from Service usage & demand reporting to Project management, though the graph relates them; none carries the result of a service performance review from the Management Team's Shared services management to Project management, or the state of the improvement actions back for the follow-up at the next review (journey stage 6).
-2. **Who decides an improvement action from a service performance review.** Stage 4 names the Shared services agreement owner beside the work coordinators, and the stage is called "Agreement of improvements and improvement actions"; the graph says the team itself decides changes to its own processes, and the four domain maps say each team improves its own processes. Whether an action agreed at stage 4 binds the team without its own consensus, or is put to the team as a proposal, is not recorded. No scenario covers it.
-3. **Stage 4 of the journey uses no consensus capability**, though the graph routes adoption through Consensus decisions & escalation.
+2. Settled; no longer open: an improvement action agreed at stage 4 of the service performance review does not bind the team without its own consensus; it is put to the team as a proposal (steward survey, Team Management 4, 7 December 2026). Still open: what the Shared services agreement owner's part at stage 4 is.
+3. **Stage 4 of the journey uses no consensus capability**, though the graph routes adoption through Consensus decisions & escalation, and the steward survey (Team Management 4) makes adoption the team's consensus; listed for the graph.
 4. **Whether process measures may show an individual member's work**, and whether an AI agent reading them may see it.
 5. **How often the team measures its processes**: no source gives a cadence.
 6. **The company-wide decision on process improvement is in no catalog.** It is recorded in all four domain maps; which team's catalog should hold it as a policy is for the steward.

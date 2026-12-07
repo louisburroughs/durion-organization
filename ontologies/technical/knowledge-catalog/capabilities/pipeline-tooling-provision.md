@@ -17,6 +17,7 @@ sources:
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
   - tech:catalog/contract/sandbox-provisioning
   - tech:catalog/contract/non-production-isolation
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
 ---
 
 # Pipeline tooling provision
@@ -31,7 +32,7 @@ What sits elsewhere:
 
 - **Running the pipelines:** each Product Team's **DevOps** (graph relation "adoption and running of the pipelines"; Technical domain map, Scope decisions, "DevOps, CI/CD & reliability": "Practices and tooling only. Product Teams build, deploy and run their own products").
 - **Where tooling is developed and tested:** the Technical Team's **Tools-development sandboxes** (Experimentation & Innovation), never production ([policy](../policies/tools-development-sandboxes-are-non-production.md)).
-- **Validation beyond the originating team, packaging and documentation:** Generalization & validation and Packaging & dissemination (Experimentation & Innovation), stages 4 and 5 of *Developing and releasing pipeline tooling*.
+- **Release:** this subdomain releases pipeline tooling directly to the Product Teams on the row "pipeline tooling, CI checks"; a release does not wait for validation beyond the originating team in Generalization & validation or for packaging in Packaging & dissemination (decision, Delivery Practices & Tooling 4).
 - **What crosses into the subdomain from other Technical domains**, as the context map records it: ontology checks (Ontology quality & validation tooling), the tool-catalog refresh (MCP tool generation), standards checks (Technical standards) and automation (Automation & agent tooling). Inside Delivery Practices & Tooling the subdomains work as a partnership with a shared model ("Pipeline, check, contract, signal"), so contract steps from API documentation & contract tooling and monitoring hooks from Reliability & observability practices reach the tooling without a cross-domain contract.
 
 ## Roles
@@ -44,7 +45,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI builds and maintains templates and tooling; a role approves each release because every Product Team's pipeline inherits it." Which role approves is not named; the contract assumes the accountable role (Open questions 3). What the deterministic secondary mode covers is not recorded.
+Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI builds and maintains templates and tooling; a role approves each release because every Product Team's pipeline inherits it." Each release is approved by a Pipeline tooling engineer other than the one who built it, and is versioned with Semantic Versioning (decision, Delivery Practices & Tooling 4). What the deterministic secondary mode covers is not recorded.
 
 ## Starts when
 

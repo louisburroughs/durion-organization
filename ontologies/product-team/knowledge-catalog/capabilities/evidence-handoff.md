@@ -17,6 +17,9 @@ sources:
   - guidelines/product-ontology/06-quality.md
   - guidelines/product-ontology/README.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
 ---
 
 # Evidence handoff
@@ -57,9 +60,13 @@ Settled by a catalog rule, the graph or the guidelines:
 - Evidence without its provenance is not handed over (graph description: "with its provenance"; guide 6, Provenance, "where the knowledge came from (RAG source, interview, decision)").
 - What is handed over is the evidence drawn from the research, not the research records themselves (Product Team glossary, "Research records": "distinct from the evidence with provenance drawn from them").
 
+Decided 7 December 2026 (steward survey):
+
+- Evidence is handed over before the team's agreement of the model, as evidence (Product Ontology 2).
+- "Attributed" means attributed to a pseudonymous research record in the RAG; the practitioner's name stays in the restricted research store and is never in the handed-over provenance (Product Ontology 4; needs agreement from `tech-knowledge-engineering`).
+
 Not settled (open questions):
 
-- Whether the provenance of practitioner evidence names the practitioner. Guide 4 (*Established* part) says interview findings are recorded as "attributed evidence"; its safeguards (*Proposed*) keep personal details out of the catalog and the graph.
 - What happens to evidence already handed over when its source is later withdrawn.
 
 ## Rules it depends on

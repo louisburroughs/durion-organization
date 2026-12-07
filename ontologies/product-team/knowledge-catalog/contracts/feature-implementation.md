@@ -59,6 +59,8 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 2. Before behaviour is built: the approved catalog and contracts describe it (scenario "Behaviour is built only once the approved catalog and contracts describe it"; domain map; guidelines rule 3, *Established*).
 3. Before a change stands: the Product engineer has approved it (scenario "A built change stands only once the Product engineer has approved it"; graph candidate mode).
 4. For a mandatory change: the Management Team has declared it with its fixed date and the team has planned it into its approved planned work (scenario "A declared mandatory change is built by the team in its own product"; made true by `mgmt:capability/mandatory-cross-team-change-coordination` and `pt:capability/mandatory-change-planning`, guarantee 1).
+5. Before a change goes to DevOps: the Product engineer has approved it and its automated tests have passed (scenario "A built change stands only once the Product engineer has approved it"; made true by `pt:capability/automated-testing`, precondition 4; Product Development 7).
+6. Before a design is built: it is not held for a known accessibility barrier, or the team has recorded an exception by consensus where no legal accessibility obligation applies (scenario "A design held for a known accessibility barrier is not built"; made true by `pt:capability/accessibility-design`; Product Development 14).
 
 ## Guarantees
 
@@ -66,11 +68,13 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 2. Nothing in an unapproved work plan is built as planned work (scenario "Only planned work from an approved plan is built").
 3. No behaviour is built that the approved catalog and contracts do not describe; such work is taken to catalog change first (scenario "Behaviour is built only once the approved catalog and contracts describe it").
 4. A declared mandatory change is built by the team in its own product; the Technical Team makes no change in it (scenario "A declared mandatory change is built by the team in its own product"; Management policy, points 2 and 3).
-5. An approved change leaves this capability only as a release to DevOps; nothing is deployed here (scenario "Built changes are deployed in DevOps, not here").
+5. An approved change whose automated tests pass leaves this capability only as a release to DevOps; nothing is deployed here, and a mandatory change counts as carried out only once Release deployment has deployed it (scenarios "A built change stands only once the Product engineer has approved it" and "Built changes are deployed in DevOps, not here"; Product Development 7 and 9).
 6. A choice that departs from an approved standard is not built without an exception Standards has granted (Product Team domain map, Decisions from review, "Who proposes retiring an approved standard, and who decides an exception to one?"). No scenario: no approved standard is written.
 7. It changes no catalog entry, contract, plan or roadmap and tracks no mandatory change to its date (capability entry, Exceptions; cross-domain contract *planned work*, Permitted interactions). No scenario.
+8. When a design is revised during building, the build follows the new version (scenario "The build follows a design revised during building"; Product Development 14).
+9. A Technical Team method or tooling, for a mandatory change or otherwise, is an optional input the team fits to its own choices; only Management-approved standards bind (scenario "A Technical Team method or tooling for a mandatory change is an optional input"; Product Development 3).
 
-It promises nothing about whether the team follows the Technical Team's method or uses its tooling, how progress goes back, or what follows a missed date (open questions 1, 3 and 4).
+It promises nothing about how progress goes back, or what follows a missed date (open questions 3 and 4).
 
 ## Error behaviour
 
@@ -89,7 +93,8 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | The capability is asked to deploy a change itself | `pt.not-permitted.deployment-sits-in-devops` (existing) | Nothing is deployed here (guarantee 5) | Pass the release to Release deployment in DevOps |
 | A choice departs from an approved standard and no exception has been granted | `pt.declined.choice-departs-from-approved-standard` (existing) | It is not built (guarantee 6) | Choose within the standard, or ask Standards for an exception |
 | A choice must be checked against an approved standard and none is written | `pt.undecided.approved-standards-not-written` (existing) | Nothing is assumed about the standard | Stop and raise the open question with Standards |
-| It is needed whether the team must follow the method or use the tooling | `tech.undecided.migration-method-binding-on-teams` (existing), `tech.undecided.mandatory-change-tooling-use-binding` (existing) | Nothing is required of the team on the method's or the tooling's own authority | Stop and raise the open question (open question 1) |
+| A change is to go to DevOps and its automated tests have not passed (precondition 5) | `pt.declined.change-failed-automated-tests` (existing) | It is not passed to DevOps (guarantee 5) | Correct the change, or fix a broken test as its own change |
+| A design held for a known accessibility barrier is to be built (precondition 6) | `pt.not-ready.design-held-for-accessibility-barrier` | It is not built | Remove the barrier, or record an exception by team consensus where no legal accessibility obligation applies |
 | The method or the tooling is to reach Product engineering and no row carries it | `mgmt.undecided.mandatory-change-method-and-tooling-route` (existing) | Nothing is taken over an assumed link | Stop and raise the open question (open question 2) |
 | How far the change has come is to go back to Project management and no row carries it | `pt.undecided.progress-from-product-engineering-not-agreed` | The change's state stays recorded here; nothing is reported on an unrecorded link | Stop and raise the open question (open question 3) |
 | The team will miss, or has missed, the fixed date | `mgmt.undecided.missed-fixed-date-handling` (existing) | Work goes on; nothing else is assumed | Raise it through Mandatory change planning (open question 4) |

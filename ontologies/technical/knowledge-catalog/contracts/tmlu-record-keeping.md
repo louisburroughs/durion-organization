@@ -122,9 +122,9 @@ No edge to `tech:capability/responsibility-cover-planning` beyond sharing stage 
 1. No context-map row carries the retention schedule or a legal hold to Responsibilities & TMLUs (Technical Team), any confirmation back, the TMLU procedures in, an original out to Governance, or the membership change from Membership & hiring. Every such input above rests on the graph relations, the journeys and the recorded decisions only.
 2. How long a TMLU record is kept, from when the period runs, and whether earlier versions follow it. Precondition 3 cannot be checked until the schedule sets a period.
 3. Who in the team may see the content of a member's TMLU, and whether an AI agent may read TMLU records for gap and dependency analysis (operating model, proposed, evidence only).
-4. What the TMLU procedures require of a record. Not in a catalog.
+4. What the TMLU procedures require of a record. Not in a catalog yet; Governance records them in the Management catalog and tells the team directly (Team Management 10).
 5. Whether the record moves with a member who transfers or stays closed in the Technical Team, and what closing does to the record (journey gap). No scenario covers closing.
-6. When and how custody of an original passes to Governance in a termination case, and what stays with the team.
+6. How custody of an original passes to Governance once a termination case opens. Settled (Team Management 10): only then, and the team keeps a copy. The manner of the hand-over is not recorded, and no context-map row carries it.
 7. How the team confirms a hold or a disposal to Records management & retention, and how it learns a hold is lifted (journey gap).
 8. Guarantees 6 and 7 have no scenario.
 9. Employment-record law for a TMLU (how long it must be kept, a member's right to see it): none is stated (US federal and the states involved, not listed; Canada by province). The RAG holds no source.

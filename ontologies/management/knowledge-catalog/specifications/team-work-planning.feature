@@ -53,10 +53,10 @@ Feature: Team work planning
     And no work that carries it out is planned until the team itself reaches consensus
 
     Examples:
-      | subject          |
+      | subject           |
       | people and hiring |
-      | finance          |
-      | sales            |
+      | finance           |
+      | sales             |
 
   Scenario: Direction on a deadlocked hiring decision is not planned as the team's decision
     Given the Management Team could not reach consensus on one of its own hiring decisions
@@ -69,7 +69,7 @@ Feature: Team work planning
     Given Employment & separation has told the team that a member's responsibilities need cover for a time
     When the team's work is replanned around the member
     Then the plan holds no content of any complaint
-    And the work is replanned as for a member who is absent for a time
+    And the work is replanned from that notice alone
 
   Scenario: The plan allocates no responsibility
     Given the work that carries an outcome out needs a responsibility no member holds

@@ -4,12 +4,12 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/contract-obligation-advice]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/capability/contract-ending-and-transfer-support]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/capability/contract-ending-and-transfer-support, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)"]
 ---
 
 # Contract obligation advice
 
-Advises a team on what a signed contract obliges Durion and the other party to do, including notice, service level, credit, refund and liability terms.
+Advises a team on what a signed contract obliges Durion and the other party to do, including notice, service level, credit, refund and liability terms, and, since 7 December 2026 (Legal 8), on a customer contract's renewal.
 
 The capability comes from the domain map (graph, `basis: map`): Contract support is "also advising on what a contract obliges when a team considers a service credit or refund".
 
@@ -33,7 +33,9 @@ Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Read
 
 "A team asks what a signed customer or vendor contract requires, for example when it considers a service credit or refund" (`bss:journey/contract-obligation-question`, trigger), and the signed contract has been retrieved from the team that holds it (same journey, stage 2).
 
-In `bss:journey/contract-ending-on-product-retirement-or-sale` it starts at stage 3, "Analysis of notice, termination and assignment terms", once the customer and vendor contracts the portfolio decision affects have been listed (stage 2).
+In `bss:journey/contract-ending-on-product-retirement-or-sale` it is used at stage 3, "Analysis of notice, termination and assignment terms", once the customer and vendor contracts the portfolio decision affects have been listed (stage 2), and only when a team, or Contract support for its own preparation, asks (Legal 6).
+
+It also starts when a Product Team asks for advice on a customer contract's renewal (Legal 8; `bss:journey/contract-renewal-renegotiation-termination`, stage 2). Renewal and exit advice for vendors stays in Vendor management advice.
 
 ## Ends when
 
@@ -48,13 +50,15 @@ Settled by a recorded source:
 - **The reading of the contract is the outside service's judgement**, and it reaches the team only after a Business Support role has approved it ([policy](../policies/legal-advice-from-third-party-expert-service.md); graph mode reason).
 - **Advising prepares and ends nothing.** Notices, terminations and assignments are prepared in [contract ending and transfer support](contract-ending-and-transfer-support.md) and carried out by the Product Team or the Management Team; nothing is signed here ([policy](../policies/contract-signature-by-delegated-authority-or-the-management-team.md)).
 - **A dispute is not run here.** Disputes and litigation are owned by the Management Team's Disputes & claims; Legal advises and supports the case (domain map, Decisions from review).
+- **A question that becomes a dispute passes whole to Disputes & claims** (Legal 7). This capability stops advising on it; Contract support's work continues only as [dispute case support](dispute-case-support.md).
+- **Advice is always on request** (Legal 6), from a team or from Contract support for its own preparation, and feeds the capability that asked. It is never a fixed step or a precondition; what the contract obliges binds whether or not advice was asked.
+- **What a vendor contract obliges on data return passes to the capability that recovers the data** (Legal 11), when a team vendor's exit is supported.
 
 Not settled; each is an open question:
 
 - The signed contract cannot be found, or its history is incomplete.
 - The outside service cannot deliver, or the Contract counsel does not accept what it returned.
 - The contract is silent or unclear on the point asked.
-- The question turns into a dispute while advice is being prepared (the journey only says it "leads to" Disputes & claims).
 - A team acts before the advice is approved, or acts against it.
 
 ## Rules it depends on

@@ -126,10 +126,10 @@ operations:
         to: "tech:role/capability-assessor"
         personal_data: true
       - fact: "The finding, for an advancement"
-        to: "open"
+        to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "tech.not-found.advancement-criteria-not-published"
       - "tech.not-ready.mentoring-evidence-not-given"
@@ -144,7 +144,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who else takes part in the judgement, what follows a disputed finding and where a finding of ready to advance goes are open (contract open questions 3 to 5)."
+    open_note: "Who judges is decided (Capability assessor with the Mentor's input) and a finding to advance goes to the team's consensus (Talent Development 1 and 3); still open: the member's part, a disputed finding and the period after which a finding lapses (contract open questions 3 and 4). No context-map row carries the finding to Consensus decisions & escalation yet."
 
   - id: "tech:operation/readiness-review/read-readiness-finding"
     purpose: "Read whether a member has been found ready, or not ready, to advance or to transfer."

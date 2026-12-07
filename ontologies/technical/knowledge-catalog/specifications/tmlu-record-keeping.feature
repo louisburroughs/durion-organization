@@ -8,9 +8,10 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and relations of the capability),
 #          ontologies/technical/domain-models/journey-map.md (first-tmlu-agreement stage 4;
 #          transfer-to-product-team stage 5; team-records-retention-and-hold),
-#          tech:catalog/contract/tmlu-negotiation (guarantee 2)
+#          tech:catalog/contract/tmlu-negotiation (guarantee 2),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 9 and 10)
 # Not specified because undecided: whether the TMLU record moves with a member who transfers or stays closed
-# in the Technical Team; when custody of an original passes to Governance; how long a TMLU record is kept;
+# in the Technical Team; how the original is handed over once a termination case opens; how long a TMLU record is kept;
 # who in the team may see the content of another member's TMLU; how a hold or a disposal is confirmed to
 # Records management. See Open questions in capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping

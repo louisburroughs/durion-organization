@@ -60,6 +60,10 @@ Promises a team that asks for it the sourcing routes open to it for the need it 
 3. A recruiting partner is sourced with the same advice as any other outside service. Scenario: "A recruiting partner is sourced with the same advice as any other service".
 4. What the team buys, by which route and from whom stay with the team, which places its own order; no approval from Business Support is needed. Scenario: "The team decides and buys; the advice chooses nothing and approves nothing".
 5. It chooses no route and no vendor, places no order, pays nothing, charges the team nothing for the advice, and never sets, changes or waives a limit. Same scenario; domain map, scope decisions "Procurement" and "Funding"; policy `procurement-advice-is-advisory`, "What it does not change".
+6. A vendor already held in Procurement is listed and the team may choose it but need not; for a recruiting partner, the advice reaches the team through Recruiting partner sourcing in one hand-back with the fitting partners. Scenarios: "The advice points to a vendor already held for every product"; "A recruiting partner is sourced with the same advice as any other service". People Enablement 11.
+7. Where the need is a technical component, the options point the team to a service request for the Technical Team's build-or-buy evaluation and vendor and licence assessment; no build-or-buy decision is taken here. Scenario: "A technical component is pointed to the Technical Team by service request". Procurement Advisory 4.
+8. Where the need is for something used across teams, the options state that the Management Team's Procurement buys it and holds the contract; where it is the team's own AI model provider account, that the team buys and holds it within its limits. Scenarios: "Something used across teams is bought by the Management Team's Procurement"; "A team's own AI model provider account is bought by the team within its limits". Procurement Advisory 4.
+9. Where the advice follows a vendor incident, it draws on the summary of the incident's outcome and the notification decision and never on the incident record. Scenario: "Advice after a vendor incident draws on a summary, not the incident record". Procurement Advisory 10.
 
 ## Error behaviour
 
@@ -72,12 +76,13 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | It must be known which vendors are held in the Management Team's Procurement for every product, or whether the team must use one | `bss.undecided.shared-vendor-pointer-source` | No vendor is presented as held for every product on a guess (guarantee 2) | Open: Open question 2; the team may ask the Management Team's Procurement itself |
 | A route depends on an outside-buying limit and the limits have no values | `bss.undecided.delegated-limit-values` (existing) | No limit is set, assumed or waived (guarantee 5) | Raises the open question; the routes are still set out |
 | The team's budget is needed and has not arrived over the row "team budgets" | `bss.undecided.team-budget-handover-to-sourcing` (existing) | No budget is assumed | The team states its budget itself; the open question stays raised |
-| The need is a technical component | `bss.undecided.build-or-buy-routing-of-buying-request` (existing) | No build-or-buy decision is taken or assumed here | Open: Open question 3; the decision is the Technical Team's |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 4 |
 | It must be known whether a purchase is unusual or large enough for a person to join | `bss.undecided.person-joining-sourcing-advice` | Open | Open: Open question 9 |
 | The vendors under consideration are to pass to Vendor management advice | `bss.undecided.vendors-under-consideration-handover` | Nothing is passed on by an unrecorded rule | The team states its vendors when it asks for selection guidance; the open question stays raised (Open question 5) |
 | The review afterwards finds advice already handed over to be wrong | `bss.undecided.sourcing-options-found-wrong-at-review` | Open; the team's decisions stay its own | Open: Open question 9 |
 | Sourcing options are looked for and none has been given | `bss.not-found.no-sourcing-options-given` | Nothing is returned as advice | Asks for the advice |
+
+A need that is a technical component is no longer an error: it is pointed to a service request to the Technical Team (guarantee 7; Procurement Advisory 4), so `bss.undecided.build-or-buy-routing-of-buying-request` is not used here.
 
 ## Rules enforced
 

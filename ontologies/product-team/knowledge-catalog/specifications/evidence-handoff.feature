@@ -5,10 +5,14 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, contributing role);
 #          ontologies/product-team/domain-models/context-map.md (row "evidence");
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product,
-#          stage 14; Running a round of practitioner research, stage 6); Product Team glossary ("Research records")
+#          stage 14; Running a round of practitioner research, stage 6); Product Team glossary ("Research records");
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2 and 4)
 # rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
-# Not covered, because undecided: whether provenance may name a practitioner; evidence whose source is later
-# withdrawn; what follows when the review afterwards finds a package incomplete. See Open questions in
+# Decided 7 December 2026: evidence is handed over before agreement, as evidence (Product Ontology 2); practitioner
+# evidence is attributed to a pseudonymous research record in the RAG, and names stay in the restricted research store
+# (Product Ontology 4).
+# Not covered, because undecided: evidence whose source is later withdrawn; what follows when the review afterwards
+# finds a package incomplete. See Open questions in
 # capabilities/evidence-handoff.md.
 Feature: Evidence handoff
 
@@ -41,3 +45,17 @@ Feature: Evidence handoff
     When the Catalog steward reviews the handoff
     Then the review is recorded with the handoff
     And the review does not approve the meaning the evidence supports
+
+  Scenario: Evidence is handed over before the team has agreed the model
+    Given evidence has been gathered while the product's ontology is being built
+    And the team has not yet agreed the model or approved first meaning
+    When the evidence is prepared for the catalog
+    Then it is handed over as evidence
+    And it is not treated as approved meaning
+
+  Scenario: Practitioner evidence is attributed to a pseudonymous research record
+    Given evidence has been drawn from a practitioner interview or observation
+    When the evidence is handed over with its provenance
+    Then its provenance names a pseudonymous research record in the RAG
+    And it does not name the practitioner
+    And the practitioner's name stays in the restricted research store

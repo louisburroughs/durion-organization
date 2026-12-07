@@ -20,11 +20,12 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2, 3, 11)
 ---
 
 # Team work planning: capability contract
 
-Promises the Management Team that it has one current work plan, that a draft or a revision binds no member until it is approved, that the recorded outcome of a deadlock the team resolved is carried out through that plan, that direction on a hiring decision is never planned as the team's decision, and that the plan allocates no responsibility. It sits in **Project management** (Management Team, Team Management). In `mgmt:journey/mgmt-own-deadlock` it is used at stage 6. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the Management Team that it has one current work plan, that a draft or a revision binds no member until the members approve it by consensus, that the recorded outcome of a deadlock the team resolved is carried out through that plan, that a CEO's or CTO's answer that settles a deadlock is carried out as it stands while direction is never planned as the team's decision, and that the plan allocates no responsibility. It sits in **Project management** (Management Team, Team Management). In `mgmt:journey/mgmt-own-deadlock` it is used at stage 6. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 

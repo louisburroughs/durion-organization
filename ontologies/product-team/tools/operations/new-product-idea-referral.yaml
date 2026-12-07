@@ -36,7 +36,7 @@ operations:
         from: "pt:subdomain/local-innovation"
         personal_data: false
         required: always
-        note: "Open: how an idea from a customer need or a scope review arrives (contract open question 1)."
+        note: "Only an innovation: an idea from a customer need or a scope review goes straight to New product & ontology proposals (Product Evolution 7)."
       - fact: "The scope of the existing product"
         from: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
@@ -46,13 +46,12 @@ operations:
       - fact: "The drafted referral, awaiting the Innovation liaison's decision"
         to: "pt:role/innovation-liaison"
         personal_data: false
-    preconditions: [1]
+    preconditions: [1, 3]
     guarantees: [2, 3, 4]
     errors:
       - "pt.not-found.innovation-not-found"
       - "pt.declined.idea-within-existing-product-scope"
       - "pt.undecided.new-product-scope-boundary"
-      - "pt.undecided.new-product-idea-origin-undefined"
     permission: "pt:permission/new-product-idea-referral/propose-new-product-idea-referral"
     callers:
       roles:
@@ -65,7 +64,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the innovation is passed on as a new product idea, before anything reaches New product & ontology proposals."
     open: true
-    open_note: "Contract open questions 1, 3 and 4: other origins of an idea, where the scope line falls, and what a referral must contain."
+    open_note: "Contract open questions 3 and 4: where the scope line falls and what a referral must contain. Other origins are settled (Product Evolution 7); the code refusing a non-innovation idea is not yet in errors.md."
 
   - id: "pt:operation/new-product-idea-referral/approve-new-product-idea-referral"
     purpose: "Decide to pass the drafted referral on, so that the new product idea is with New product & ontology proposals."
