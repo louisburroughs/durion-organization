@@ -20,7 +20,7 @@ How the Business Support Team's subdomains depend on each other, which domains a
 
 Arrows point from the subdomain that provides something to the one that relies on it.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 27 links between 29 subdomains in nine domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 70 links between 29 subdomains in nine domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -37,10 +37,10 @@ Click the diagram to open it full size.
 | Conflict coaching & advice | Consensus facilitation & escalation support | unresolved collective issues | Collective issues that conflict coaching can't settle need consensus facilitation, then escalation |
 | Team & individual coaching | Conflict coaching & advice (both ways) | anonymised patterns | The two kinds of coaching learn from each other without naming people |
 | People-practice training & materials | Team & individual coaching (both ways) | people-practice coaching | People-practice training and coaching reinforce each other |
-| People-practice training & materials | Candidate screening support | screening guides | Screening follows the same practices teams are trained in |
+| People-practice training & materials | Candidate screening support (both ways) | screening guides; screeners' feedback on the materials and guides back | Screening follows the same practices teams are trained in, and screeners' feedback improves them |
 | Business analytics methods & training | Product economics & profit participation | reporting standards | Teams report the same way, so product economics compares like with like |
 | People-practice training & materials | Marketing methods & training (both ways) | training approach | Training is designed the same way across people and marketing practice |
-| Recruiting partner sourcing | Sourcing & purchasing advice | partner requirements | Recruiting partners are sourced with the same advice as any other service |
+| Recruiting partner sourcing | Sourcing & purchasing advice (both ways) | partner requirements; sourcing advice back, listing vendors Procurement already holds | Recruiting partners are sourced with the same advice as any other service |
 | Pricing, budgeting & expense advisory | Sourcing & purchasing advice | team budgets | Sourcing advice works within the team's budget |
 | Sourcing & purchasing advice | Vendor management advice | vendors chosen | Advice follows a vendor from selection into the relationship |
 | Sourcing & purchasing advice | Contract support (both ways) | vendor contracts | Vendor contracts are drafted with Legal |
@@ -51,10 +51,53 @@ Click the diagram to open it full size.
 | Security policy & risk | Identity & access management | access policies | Access follows policy |
 | Identity & access management | Records management & retention | access to restricted records | Restricted records need controlled access |
 | Security operations & incident response | Privacy & data protection | breach notification triggers | A breach may trigger notification duties |
-| Regulatory & compliance advisory | Records management & retention | Legal hold requests | Legal may request a hold directly |
-| Consensus decisions & escalation | Consensus facilitation & escalation support | the team's own failed hiring consensus, for consensus facilitation | When Business Support cannot reach consensus on one of its own hiring decisions, it follows the same route as a Product Team: consensus facilitation first, then escalation to the Management Team. Parked, not decided: whether Business Support can facilitate its own disagreement |
+| Regulatory & compliance advisory | Records management & retention | Legal hold requests, and requests to lift a hold (by the requester that placed it) | Legal may request a hold directly |
+| Consensus decisions & escalation | Consensus facilitation & escalation support | the team's own failed consensus on any matter, for consensus facilitation | When Business Support cannot reach consensus on one of its own decisions, it follows the same route as a Product Team: consensus facilitation first, then escalation to the Management Team. Decided 7 December 2026: a Coaching & Advice member steps outside the debate and mediates |
+| Service catalog & service levels | Consensus facilitation & escalation support | requests for consensus facilitation | Facilitation is requested through service request intake |
+| Service catalog & service levels | Conflict coaching & advice | requests for conflict coaching | Conflict coaching is requested through service request intake |
+| Service catalog & service levels | TMLU facilitation | requests for TMLU facilitation | TMLU facilitation is requested through service request intake |
+| Service catalog & service levels | Contract support | the published delegated signature limit | The one limit check in signature routing reads the published limit |
+| Marketing methods & training | Service catalog & service levels | review marks (keep, revise, retire) | Methods and training are reviewed like any other service |
+| Business analytics methods & training | Service catalog & service levels | review marks (keep, revise, retire) | Methods and training are reviewed like any other service |
+| Service usage & demand reporting | Marketing methods & training | usage evidence for the review | The review rests on usage |
+| Service usage & demand reporting | Business analytics methods & training | usage evidence for the review | The review rests on usage |
+| Candidate screening support | Service usage & demand reporting | screenings delivered, as usage only, no candidate data | Screening is recorded as usage without candidate data |
+| Product economics & profit participation | Team budget & profit-share allocation | the effect of a profit-rule or pricing-limit change, explained before the effective date | Business Support's own team budget hears of a change before it applies, as every team does |
+| Regulatory & compliance advisory | Marketing methods & training | confirmation of new or changed constraints | Methods follow the legal constraints |
+| Privacy & data protection | Marketing methods & training | confirmation of new or changed constraints | Methods follow the privacy constraints |
+| Marketing methods & training | Regulatory & compliance advisory | legal question referral | Legal questions go to Legal |
+| Business analytics methods & training | Regulatory & compliance advisory | legal question referral | Legal questions go to Legal |
+| People-practice training & materials | Regulatory & compliance advisory (both ways) | request for an explanation of a changed obligation, and the explanation back, on request only | Materials follow the obligations; Legal explains a change when asked |
+| Privacy & data protection | People-practice training & materials | published privacy requirements; the Privacy officer's help on request | Materials follow the privacy requirements |
+| Vendor management advice | People-practice training & materials | advice on training provider performance, renewal and exit, on request | Outside training providers are vendors |
+| Team budget & profit-share allocation | People-practice training & materials | the Business Support Team's agreed budget, from which outside programmes are bought | Outside programmes are bought within the team's own budget |
+| Privacy & data protection | Recruiting partner sourcing | privacy impact check result for a recruiting partner, a condition of engaging | A recruiting partner handles personal data |
+| Records management & retention | Candidate screening support | retention schedule, disposal method and legal holds for applicant records, which the holder carries out | Applicant records are kept and disposed of under the retention rules |
+| Candidate screening support | Membership & hiring | applicants and the applicant record from the first application; the screened shortlist only on request | Business Support's own hires use the same screening |
+| Security policy & risk | Contract support | recommended vendor security terms | Vendor contracts carry the security terms |
+| Privacy & data protection | Contract support | recommended vendor privacy terms | Vendor contracts carry the privacy terms |
+| Records management & retention | Contract support | data rules for customer off-boarding | The off-boarding process carries the data rules |
+| Vendor management advice | Contract support (both ways) | exit and data-return terms with a team's vendor | A vendor's exit is advised together with Legal |
+| Security operations & incident response | Vendor management advice | summary of a vendor incident's outcome and the notification decision, without the incident record | Vendor advice learns of the incident without seeing its record |
+| Security operations & incident response | Sourcing & purchasing advice | summary of a vendor incident's outcome and the notification decision, without the incident record | Sourcing advice learns of the incident without seeing its record |
+| Security operations & incident response | Contract support | summary of a vendor incident's outcome and the notification decision, without the incident record | Vendor failure advice uses the outcome |
+| Security policy & risk | Consensus facilitation & escalation support | an unfollowed path | A path that is not followed goes to facilitation |
+| Data governance & stewardship | Consensus facilitation & escalation support | facilitation on an unfixed data problem, if the owner asks | The owner may ask for facilitation |
+| Team & individual coaching | Sourcing & purchasing advice | the need for an outside coach, for Business Support's own capacity or expertise | Outside help is bought with the same advice as any other service |
+| Team & individual coaching | Contract support | a contract with an outside coaching provider, routed for signature | Outside contracts are signed through Legal |
+| Regulatory & compliance advisory | Sourcing & purchasing advice | the choice of an outside law firm, for Business Support's own capacity | Outside help is bought with the same advice as any other service |
+| Team budget & profit-share allocation | Team & individual coaching | the team's own budget, within which outside help is bought | Outside help is bought within the team's own budget |
+| Team budget & profit-share allocation | Regulatory & compliance advisory | the team's own budget, within which outside help is bought | Outside help is bought within the team's own budget |
+| Team & individual coaching | Consensus decisions & escalation | an outside provider that did not deliver, returned to the choice of remedy | The team chooses the remedy |
+| Regulatory & compliance advisory | Consensus decisions & escalation | an outside provider that did not deliver, returned to the choice of remedy | The team chooses the remedy |
+| TMLU facilitation | Responsibilities & TMLUs | TMLU needs, negotiation and reviews for the team's own members, by a member not party | Business Support's own TMLUs are facilitated as a Product Team's are |
+| Responsibilities & TMLUs | Consensus facilitation & escalation support | a first TMLU not agreed, for mediation by a member outside the debate | A first TMLU that cannot be agreed is mediated |
+| Responsibilities & TMLUs | Conflict coaching & advice | an unmet commitment of the team's own member, for coaching by a member not party | Business Support's own commitments follow the same route |
+| Responsibilities & TMLUs | Identity & access management | the member's handover done | Access is revoked after the handover |
+| Team & individual coaching | Membership & hiring | coaching for a new member, on request | New members can ask for coaching |
+| Project management | Team & individual coaching | a process improvement to show at a walk, process only | Business Support shares its own improvements at walks |
 
-Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation).
+All five Team Management subdomains now have recorded links.
 
 ## 2. Domain coupling
 
@@ -111,7 +154,7 @@ Click the diagram to open it full size.
 | Recruiting partners & agencies | Candidate screening support | candidate shortlists | Into Business Support |
 | Candidates | Candidate screening support | applications | Into Business Support |
 | Training & coaching providers | People-practice training & materials | programmes, materials | Two-way |
-| Training & coaching providers | Team & individual coaching | external coaching | Two-way |
+| Training & coaching providers | Team & individual coaching | external coaching, including an outside coach the Business Support Team buys for its own case | Two-way |
 | Data protection authorities | Privacy & data protection | notifications, inquiries | Two-way |
 | Security vendors & incident responders | Security operations & incident response | monitoring, incident response | Two-way |
 

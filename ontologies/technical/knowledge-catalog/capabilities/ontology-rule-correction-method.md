@@ -18,6 +18,8 @@ sources:
   - pt:catalog/contract/catalog-version-history
   - pt:catalog/capability/change-impact-tracing
   - tech:catalog/capability/knowledge-graph-and-catalog-method
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 20)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
 ---
 
 # Ontology rule correction method
@@ -77,6 +79,7 @@ Settled by a domain map, a context map, a recorded decision, the guidelines or a
 - **A revision stands only when approved.** An AI-drafted revision is not offered until the Ontology methodologist has approved it (graph mode reason).
 - **The method is not binding.** "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose and Decisions from review). A team adopts the method because it helps (open host service; policy, point 3).
 - **Checking that a rule is right is not this method.** It comes from Ontology quality & validation tooling (Decisions from review).
+- **Review at confirmation, then this method.** A Product Team correcting a catalog error uses the rule correctness review method at confirmation and then this method for the correction and tracing; the Product Team stays accountable for its catalog (decided 7 December 2026, Management survey decisions, Shared Operations other 20). This method is optional coaching (decided 7 December 2026, Product Team survey decisions, Product Ontology 12). The graph still has this capability at stage 2 of `pt:journey/catalog-error-correction`; moving it after confirmation is a graph change for the Product Team's steward.
 - **A team's case is shared only by its choice.** "Whether the team shares the case is the Product Team's choice" (`tech:journey/wrong-rule-lesson-feedback`, stage 2, gap). No revision is drafted from a case the team has not shared.
 
 Not settled; each is an open question:

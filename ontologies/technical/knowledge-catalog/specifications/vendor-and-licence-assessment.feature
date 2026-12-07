@@ -8,11 +8,12 @@
 #          "Security, identity & compliance"),
 #          ontologies/technical/domain-models/context-map.md (External parties, "Technology vendors &
 #          open-source communities"),
-#          ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on)
+#          ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4 and 6)
 # rules: tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # Not covered, because undecided: where a legal doubt about a licence is referred and on which link; what
 # technical fit is assessed against; how long an assessment stands; whether the security check comes with
-# or after the assessment; what a Product Team or Business Support asks of this capability. No scenario
+# or after the assessment. No scenario
 # states what any licence obliges: the RAG holds no source. See Open questions in
 # capabilities/vendor-and-licence-assessment.md.
 Feature: Vendor and licence assessment
@@ -48,3 +49,9 @@ Feature: Vendor and licence assessment
     Then it says nothing on whether the vendor meets the vendor security requirements
     And it says nothing on sanctions and export screening or on supplier risk
     And no vendor is selected by it
+
+  Scenario: A team reaches vendor and licence assessment by service request
+    Given a Product Team or Business Support needs a vendor or an open-source component assessed
+    When it sends a service request for an assessment
+    Then the assessment is drafted and approved in Component sourcing
+    And the assessment is neither Business Support's licence clearance record nor the component licence record

@@ -6,10 +6,11 @@
 #          ontologies/technical/domain-models/journey-map.md (Revising the product-ontology guidelines, trigger and stage 2),
 #          ontologies/technical/domain-models/domain-map.md (purpose; Decisions from review on standards),
 #          guidelines/product-ontology/README.md (Standards approves; Established and Proposed tags; rules 5 and 6),
-#          CLAUDE.md (Product ontology guidelines: source of wording; no upgrade to Established without a recorded decision)
+#          CLAUDE.md (Product ontology guidelines: source of wording; no upgrade to Established without a recorded decision),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
 # "Guideline change" is a proposed name.
-# Not covered, because undecided: how a draft reaches Standards; whether Product Teams' ontology stewards are heard
+# Not covered, because undecided: which Technical standards capability submits a draft; whether Product Teams' ontology stewards are heard
 # first; what happens to a draft left Proposed; whether a guideline's retirement is drafted here. See Open questions
 # in capabilities/product-ontology-guideline-drafting.md.
 Feature: Product-ontology guideline drafting
@@ -44,3 +45,10 @@ Feature: Product-ontology guideline drafting
     When the change is drafted and put forward
     Then nothing in that team's ontology is changed by the Technical Team
     And the team stays accountable for bringing its own ontology into line or asking Standards for an exception
+
+  Scenario: An approved guideline change goes to Technical standards for submission
+    Given the Ontology methodologist has approved a guideline change
+    When the guideline change is put forward
+    Then it is handed to Technical standards
+    And Technical standards submits it to Standards
+    And drafting submits nothing to Standards itself

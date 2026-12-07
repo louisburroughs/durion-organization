@@ -26,6 +26,11 @@ sources:
   - pt:catalog/policy/team-records-the-components-its-product-ships
   - tech:catalog/contract/pipeline-tooling-provision
   - "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)"
+  - "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3)"
+  - "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)"
+  - "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)"
+  - "ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)"
+  - "ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 3)"
 ---
 
 # Pipeline tooling and CI checks: cross-domain contract
@@ -49,12 +54,16 @@ CI/CD practices & pipeline tooling subdomain, Delivery Practices & Tooling domai
 | --- | --- | --- | --- |
 | A release of pipeline tooling | Pipeline tooling and the practice it carries out, with its Semantic Versioning version number, released directly by CI/CD practices & pipeline tooling on this row (decision, Delivery Practices & Tooling 4; `tech:catalog/contract/pipeline-tooling-provision`, guarantee 7) | no | Once a Pipeline tooling engineer other than its builder has approved it; it does not wait for validation or packaging |
 | The dependency watch tooling | Pipeline tooling that matches the components and versions a product's shipped component inventory lists against advisory, licence and support data, tells the team of each affected component, and drafts upgrades for the team's own decision | no | Once a release of it is made available (capability contract, precondition 1), on the same terms as any release of pipeline tooling (decision, Delivery Practices & Tooling 4) |
+| Packaged ontology check steps | The ontology quality checks packaged as pipeline steps; the tools themselves reach Catalog stewardship & change control on the "ontology validation tooling" row (decision, Knowledge Engineering 3) | no | Once a release of them is made available, on the same terms as any release of pipeline tooling |
+| The MCP generator as a pipeline step | A generator version released by MCP tool generation after its permission mapping was tested against an approved standard, offered here as a pipeline step (decision, Product Ontology 19) | no | Once MCP tool generation has released the version |
+
+Every check or step on this row is an optional input: a team that adopts it fits it to its own choices, and the team's own pipeline enforces it. Once adopted, it becomes one of Delivery pipeline operation's checks in DevOps and a failure returns the change; whether a failed ontology check blocks the team's pipeline is set by the team, and it is a non-conformance only where an approved standard requires the check (decisions, Product Development 3 and 8; Knowledge Engineering 2).
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing from DevOps to make the tooling available | The team takes it into its own pipeline by its own choice | no | Open: whether a team must adopt it (open question 2) |
+| Nothing from DevOps to make the tooling available | The team takes it into its own pipeline by its own choice | no | Never required: adopting is optional; only a Management-approved standard binds (decision, Product Development 3) |
 
 The tooling, once run, needs the team's own shipped component inventory (capability contract, precondition 2); that stays inside the Product Team and does not cross this link.
 
@@ -64,8 +73,8 @@ This is a **service** (open host service) from the Technical Team to the Product
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| CI/CD practices & pipeline tooling | Make the tooling available; say what it watches and what it does not | Run it for a team; patch, upgrade or run anything in a product or in production; require a team to adopt it or to act on a finding; read a team's findings (no row carries them back) |
-| DevOps (Product Team) | Take the tooling into the team's own pipeline, run it, and keep what it finds within the team | Ask the Technical Team to run it or to act on a finding in the product |
+| CI/CD practices & pipeline tooling | Make the tooling available; say what it watches and what it does not | Run it for a team; patch, upgrade or run anything in a product or in production; require a team to adopt it or to act on a finding; set whether an adopted check blocks a team's pipeline; read a team's findings (no row carries them back) |
+| DevOps (Product Team) | Take the tooling into the team's own pipeline, run it, enforce an adopted check there (a failure returns the change), set whether a failed ontology check blocks its pipeline, and keep what it finds within the team; a security-relevant dependency watch finding goes once to Business Support's Vulnerability tracking (decisions, Product Development 8; Knowledge Engineering 2; Data Management & Security 6) | Ask the Technical Team to run it or to act on a finding in the product |
 
 ## Shared meaning
 
@@ -93,7 +102,7 @@ This is a **service** (open host service) from the Technical Team to the Product
 
 ## Open questions
 
-1. The row also carries the subdomain's other tooling and checks (ontology checks, standards checks, the tool-catalog refresh, the inventory tooling); this contract holds only the dependency watch tooling until their capabilities are written.
-2. Whether a team must adopt the tooling: the coupling says teams run it themselves; no rule says they must.
+1. The row also carries the subdomain's other tooling and checks (standards checks, the tool-catalog refresh, the inventory tooling); this contract holds the dependency watch tooling, the packaged ontology check steps and the MCP generator step so far.
+2. *Closed* (Product Development 3 and 8): adopting is optional; an adopted check is enforced by the team's own pipeline, and only a Management-approved standard binds.
 3. *Closed* (Delivery Practices & Tooling 4): a release is made available directly on this row, versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it.
 4. The graph relates the capability to Product engineering, where upgrades are made; this row reaches DevOps. Passing findings within the team is the Product Team's own arrangement (needs agreement from `pt-product-development`).

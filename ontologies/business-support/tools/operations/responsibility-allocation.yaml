@@ -93,6 +93,11 @@ operations:
         personal_data: true
         required: conditional
         note: "Always for first responsibilities of a new or transferred member (steward survey, Team Management 5); for other allocations open (contract open question 1)."
+      - fact: "The needs the team identified, with TMLU facilitation's support where the team asked for it"
+        from: "bss:subdomain/tmlu-facilitation"
+        personal_data: false
+        required: conditional
+        note: "Needs are identified before responsibilities are allocated, in every journey, where the team asked for the support (steward survey, Coaching & Advice 5). No context-map row for this input."
     outputs:
       - fact: "Which member has agreed to carry which responsibility"
         to: "bss:subdomain/responsibilities-tmlus"
@@ -101,7 +106,7 @@ operations:
         to: "bss:role/bss-work-coordinator"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "bss.not-ready.own-allocation-person-not-a-team-member"
       - "bss.not-ready.own-new-member-not-passed-on-for-first-responsibilities"

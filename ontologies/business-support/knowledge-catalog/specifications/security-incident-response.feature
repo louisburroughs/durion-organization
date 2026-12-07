@@ -11,7 +11,8 @@
 #          to deliver, stage 2), graph node bss:capability/security-incident-response (description, mode
 #          reason, relates_to edges and contributing roles, candidate);
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management &
-#          Security 3, 5)
+#          Security 3, 5; Procurement Advisory 10);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
 # rules: bss:catalog/policy/security-incidents-coordinated-below-declared-emergency,
 #        bss:catalog/policy/access-follows-access-policy,
 #        bss:catalog/policy/procurement-advice-is-advisory
@@ -74,3 +75,18 @@ Feature: Security incident response
     Then Identity & access management is asked to suspend the agent's identity
     And the owning team restores the agent only once the Security incident responder agrees
     And a corporate agent is handled the same way as a Product Team agent
+
+  # Product Team steward survey, Product Development 2.
+  Scenario: A hardening is confirmed to close the cause before release
+    Given SRE's Incident response has carried a confirmed report into triage and triggered incident response
+    And the incident is still open
+    When Product engineering has built a hardening for the cause
+    Then Security operations confirms to Product engineering whether the hardening closes the cause
+    And the hardening is released only once that is confirmed
+
+  # Business Support steward survey, Procurement Advisory 10.
+  Scenario: Vendor failure advice receives a summary, not the incident record
+    Given a security incident at a team's vendor has been handled
+    When vendor failure advice reaches its stages 3 to 6
+    Then Vendor management advice receives a summary of the incident's outcome
+    And the incident record itself is not passed on

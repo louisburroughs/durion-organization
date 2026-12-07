@@ -56,7 +56,7 @@ Compliance subdomain, Risk & Compliance domain, Management Team: legal and regul
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| New or changed obligations Business Support has come to know of | That something may bind the corporation, and where it comes from (`bss:capability/legal-obligation-tracking`: "exchanging it with the Management Team's compliance owner") | no | When Regulatory & compliance advisory learns of one |
+| Changes in the law | That something new or changed may bind the corporation, and where it comes from. Regulatory & compliance advisory watches the law and passes each change to Compliance, which updates the register and declares any mandatory change (`bss:capability/legal-obligation-tracking`; steward survey, Business Support, Legal 14) | no | When Regulatory & compliance advisory learns of one |
 
 ## Permitted interactions
 
@@ -69,7 +69,7 @@ Kind of interface: a published constraint with help to meet it. Compliance publi
 | Regulatory & compliance advisory | | Treat a draft that is not approved as published (capability contract, guarantee 4) |
 | Either side | | Pass a fact about a person on this link |
 
-Which side is the source when the register and Business Support's own view of the obligations differ is Open (open question 1).
+The register is the single source: there is no separate Business Support view of the obligations, and Legal's obligation tracking only feeds the register (steward survey, Business Support, Legal 14). Privacy & data protection and People-practice training & materials read the published register directly (steward survey, Business Support, Legal 14 and People Enablement 3); they are readers of the published version, not parties to this link.
 
 ## Shared meaning
 

@@ -19,6 +19,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # Roadmap prioritization: capability contract
@@ -45,7 +47,7 @@ Portfolio decisions, funding and capacity from the Management Team reach the sub
 | --- | --- | --- | --- |
 | The prioritization proposal | A proposed order of improvements within the existing scope, with what informed it | The team, for its consensus decision (Consensus decisions & escalation). Open: the row "team decisions" carries the decision back; no row carries the proposal there (open question 6) | no |
 | The agreed roadmap | The order of improvements the team has agreed by consensus | Product roadmap & improvement (kept there; `pt:capability/roadmap-item-handoff`, same subdomain, takes its items on to planning) | no |
-| The agreed roadmap, for the gathering of planned spend | The same fact, read when the operating budget is gathered | Team budget & P&L. Open: no context-map row carries it and what is supplied is not recorded (open question 1) | no |
+| The agreed roadmap, for the forecast | The same fact, the roadmap input to the draft budget (Finance 6) | Revenue and cost forecasting, Team budget & P&L (`pt:capability/revenue-and-cost-forecasting`); the draft budget takes it only through the forecast. The context-map row is not yet written (open question 1) | no |
 
 ## Preconditions
 
@@ -64,8 +66,10 @@ Which of the other informing inputs must be present before an order is proposed 
 4. An improvement known to go beyond the product's existing scope is not placed in the order by this capability (scenario "An improvement beyond the product's existing scope is not ordered as an improvement").
 5. Strategic themes inform the prioritization and never approve or decline it; the prioritization does not wait for themes that have not been set (scenario "Strategic themes inform the roadmap and do not approve it"; Management Team's cross-domain contract, Permitted interactions and Error behaviour).
 6. An imposed change is placed in the order only on Product engineering's assessment; a declared mandatory change then goes to Mandatory change planning, and any other imposed change to Roadmap item handoff with its binding date (scenario "An imposed change is re-prioritized only on Product engineering's assessment"; Product Evolution 3).
+7. The agreed roadmap reaches the draft budget only through Revenue and cost forecasting, never directly to Operating budget planning (scenario "The agreed roadmap feeds the forecast"; Finance 6).
+8. An agreed roadmap is reopened, changed or replaced only by a new consensus decision of the team; until then it stays as it is (scenario "An agreed roadmap is reopened only by consensus"; Management 7).
 
-It promises nothing about what the roadmap contains beyond the order, the period it covers, the cost of its items, what the operating budget takes from it, or what the team does when it still cannot reach consensus (open questions 1, 2 and 8). It commits no spend and agrees no budget: the operating budget is agreed by its own consensus decision (`pt:catalog/contract/operating-budget-planning`).
+It promises nothing about what the roadmap contains beyond the order, the period it covers, the cost of its items, or what the team does when it still cannot reach consensus (open questions 2 and 8). It commits no spend and agrees no budget: the operating budget is agreed by its own consensus decision (`pt:catalog/contract/operating-budget-planning`).
 
 ## Error behaviour
 
@@ -83,8 +87,7 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | A prioritization proposal is looked for and none exists | `pt.not-found.prioritization-proposal-not-found` | Nothing is returned as a proposal | Have one prepared |
 | Strategic themes are looked for and none has been set | `mgmt.not-found.themes-and-goals-not-set` (Management Team's code) | The prioritization goes on without them (guarantee 5) | Carry on with the team's own roadmap |
 | Themes change while the roadmap rests on them | `mgmt.undecided.themes-changed-while-relied-on` (Management Team's code) | Open; the roadmap stays the team's | Stop and raise the open question |
-| The roadmap, or what it implies for planned spend, is to be supplied to Team budget & P&L for the operating budget | `pt.undecided.roadmap-handover-to-budget-not-agreed` | Open: no context-map row carries it and what is supplied is not recorded; nothing is passed on an unrecorded link | Stop and raise the open question (open question 1) |
-| An agreed roadmap is to be revisited or replaced outside a new consensus decision | `pt.undecided.decision-revisiting` (existing code, team decision record) | The agreed roadmap stays as it is | Stop and raise the open question |
+| An agreed roadmap is to be revisited or replaced outside a new consensus decision | `pt.not-ready.roadmap-order-not-agreed` | The agreed roadmap stays as it is (guarantee 8; Management 7) | Take the new order to the team's consensus decision |
 
 ## Rules enforced
 
@@ -98,7 +101,7 @@ Edges within `pt:journey/operating-budget-setting` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/roadmap-prioritization` | parallel_with | `pt:capability/revenue-expectation-forecasting` | Both in stage 1, "Gathering of revenue expectations and planned spend"; no source shows either using the other's output |
-| `pt:capability/roadmap-prioritization` | parallel_with | `pt:capability/revenue-and-cost-forecasting` | Both in stage 1; that contract names no roadmap among its inputs |
+| `pt:capability/roadmap-prioritization` | precedes | `pt:capability/revenue-and-cost-forecasting` | The agreed roadmap feeds the forecast (guarantee 7; Finance 6). Replaces the earlier `parallel_with`; to be applied in the graph |
 | `pt:capability/roadmap-prioritization` | parallel_with | `pt:capability/capacity-and-cost-planning` | Both in stage 1; no source shows either using the other's output |
 | `pt:capability/roadmap-prioritization` | precedes | `pt:capability/commitment-and-capacity-matching` | Stage 1 before stage 2. Mere order |
 | `pt:capability/roadmap-prioritization` | precedes | `bss:capability/team-usage-reporting` | Stage 1 before stage 2. Mere order |
@@ -117,7 +120,7 @@ Not reported: an edge to `pt:capability/operating-budget-planning` (stage 4, not
 
 For the steward:
 
-1. **What the roadmap supplies to the operating budget, and over which link.** The budget journey uses this capability at stage 1 and names roadmap prioritization under "Comes from"; no context-map row runs from Product roadmap & improvement to Team budget & P&L, and nothing says whether the budget reads the agreed roadmap, a costed roadmap or a fresh prioritization. The answer would change the third output, the stage's content and possibly which capability belongs in the stage. Needs agreement from `pt-finance`.
+1. *Partly settled (Finance 6):* the agreed roadmap reaches the draft budget through Revenue and cost forecasting, and Operating budget planning requires only the forecast; the context-map row from Product roadmap & improvement to Team budget & P&L is still to be added, and whether the forecast reads the agreed roadmap or a costed one is not stated. Earlier text: **What the roadmap supplies to the operating budget, and over which link.** The budget journey uses this capability at stage 1 and names roadmap prioritization under "Comes from"; no context-map row runs from Product roadmap & improvement to Team budget & P&L, and nothing says whether the budget reads the agreed roadmap, a costed roadmap or a fresh prioritization. The answer would change the third output, the stage's content and possibly which capability belongs in the stage. Needs agreement from `pt-finance`.
 
 Parked:
 
@@ -128,4 +131,4 @@ Parked:
 6. **No context-map row carries the prioritization proposal** from Product roadmap & improvement to Consensus decisions & escalation; the row between them runs the other way ("team decisions").
 7. **Whether a stated need or a usage insight can identify a customer or a person.** If so, the personal-data columns above change.
 8. **What follows when the team still cannot reach consensus on the roadmap**: the escalation procedure and deadlock criteria are open (domain map, open question 2), and the decision of 5 December 2026 on failed consensus speaks of hiring decisions only.
-9. **How an agreed roadmap is revisited or replaced**, and how long earlier roadmaps are kept. With it: which Product engineering capability assesses an imposed change, and the row that carries its report to Product roadmap & improvement (Product Evolution 3 places the assessment in Product engineering but names no capability). Needs `pt-product-development`.
+9. **How an agreed roadmap is revisited or replaced**, and how long earlier roadmaps are kept. *Partly settled (Management 7):* only by a new consensus decision; retention is still open. With it: which Product engineering capability assesses an imposed change, and the row that carries its report to Product roadmap & improvement (Product Evolution 3 places the assessment in Product engineering but names no capability). Needs `pt-product-development`.

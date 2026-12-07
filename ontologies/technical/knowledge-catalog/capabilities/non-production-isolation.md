@@ -12,6 +12,7 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/contract/sandbox-provisioning
   - tech:catalog/contract/customer-off-boarding-automation-tooling
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Non-production isolation
@@ -51,9 +52,15 @@ Settled by the domain map:
 - No sandbox is connected to a production system: the Technical Team runs nothing in production and runs only its own tools-development sandboxes (scope decision "Production operations"; policy point 1).
 - No tools-development sandbox is joined with a Product Team's product-development sandbox: both teams keep their own (Decisions from review, "Lab environments"; policy point 2).
 
+Settled by the steward survey (AI & Agent Engineering 12; policy point 3):
+
+- A sandbox holds no customer or personal data unless Business Support's policy allows it; a sandbox found holding data it may not hold is recorded as a breach like one found reaching production.
+- Tools tested in a breached sandbox are tested again: the roles that tested in it are told, and the retest is done where the tools are built.
+- Records still to be kept move before a sandbox is retired; that is Sandbox upkeep's.
+
 Not settled by any recorded decision; each is an open question:
 
-- Which data may enter a sandbox, including whether customer data from a product may be used to test the off-boarding tools (Open questions, 1).
+- What Business Support's policy allows into a sandbox, including whether any customer data from a product may be used to test the off-boarding tools (Open questions, 1).
 - What the isolation rules hold, and who keeps them (Open questions, 2).
 - Whether work in a sandbox stops while a breach is open (Open questions, 3).
 - How a breach is reported to Business Support, and whether a privacy-incident duty arises (Open questions, 4).
@@ -78,11 +85,11 @@ Not settled by any recorded decision; each is an open question:
 
 ## Personal data
 
-None is meant to be held. Whether any personal or customer data may ever enter a sandbox is not decided (Open questions, 1); until it is, nothing here promises anything about a sandbox's data beyond its being non-production.
+None is meant to be held. No customer or personal data enters a sandbox unless Business Support's policy allows it (AI & Agent Engineering 12); what that policy allows is not stated (Open questions, 1).
 
 ## Open questions
 
-1. **Data in a sandbox.** Which data may enter a sandbox, and whether customer data may be used to test the off-boarding tools, "belong[s] to Business Support's security and privacy policies and [is] not yet stated" (`tech:journey/sandbox-lifecycle`, stage 4, gap; policy, "Not settled by this rule"). Needs agreement from `bss-data-management-security`. Until then a sandbox "holding data it must not hold" cannot be tested for.
+1. **Data in a sandbox. Decided in part** (AI & Agent Engineering 12): no customer or personal data unless Business Support's policy allows it; holding forbidden data is a breach; tools tested in a breached sandbox are retested. What the policy allows, including whether customer data may be used to test the off-boarding tools, is Business Support's and not yet stated (`tech:journey/sandbox-lifecycle`, stage 4, gap). Needs agreement from `bss-data-management-security`.
 2. **The isolation rules.** The graph says separation is enforced "by access and network rules a role owns". No source says what the rules hold, where they are kept, or whether keeping them is part of this capability or of Sandbox provisioning's sandbox definition.
 3. **Work during a breach.** Whether a sandbox found reaching production is taken out of use until isolation is restored is not recorded; the breach journey's outcome says only that isolation is restored, reported and its cause fixed.
 4. **Reporting a breach.** "The reporting path and any privacy-incident duty depend on Business Support's policies and on which US states (and possibly Canadian provinces) the data concerns; both are open" (`tech:journey/sandbox-isolation-breach`, stage 3, gap). No context-map row carries a breach from Tools-development sandboxes to Business Support (see the run notes, `handovers_without_row`). No law is stated here: the RAG holds no source on breach notification (`evidence_needed`).

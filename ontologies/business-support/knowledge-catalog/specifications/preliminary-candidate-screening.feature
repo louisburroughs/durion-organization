@@ -3,7 +3,7 @@
 # steward: TBD
 # capability: bss:capability/preliminary-candidate-screening
 # Roles named here are candidate roles from the graph; none is agreed.
-# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1 and 2)
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1 and 2; Team Management 2); ontologies/product-team/domain-models/decisions-steward-survey.md (Management 4)
 Feature: Preliminary candidate screening
   Candidates are filtered at a team's request and the screened shortlist is
   handed back, with the reasons each candidate passed, for the team to decide.
@@ -71,3 +71,17 @@ Feature: Preliminary candidate screening
     When candidates are filtered and the result is handed back
     Then the applicant records the screening creates are held in Candidate screening support
     And Candidate screening support carries out Records management & retention's rules on them
+
+  Scenario: Screening does not include a reference check
+    Given a team has asked for preliminary screening of its candidates
+    When the request asks for a reference check, or for the result of one with the shortlist
+    Then no reference check is carried out as part of the screening
+    And no result of a reference check is handed over
+    And any reference check is left to the team's own selection
+
+  Scenario: Screening starts only against checked criteria
+    Given a team has asked for preliminary screening of its candidates
+    And the screening criteria have been agreed with the team
+    When screening is to start
+    Then the criteria have been checked against the published hiring practices and US federal equal-employment rules
+    And no candidate is filtered against criteria that have not been checked

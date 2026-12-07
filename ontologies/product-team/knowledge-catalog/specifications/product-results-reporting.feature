@@ -2,12 +2,11 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/product-results-reporting
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/management/domain-models/context-map.md; ontologies/management/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/operating-budget-planning
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/management/domain-models/context-map.md; ontologies/management/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/operating-budget-planning; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
 # Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
 # The approval by the Roadmap steward rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # "Product results report" is a proposed name (shape only).
-# Not specified because undecided: how a team asks for funding beyond its budget and which Management capability decides it
-#          (pt:journey/budget-revision, stage 4, gap); which results are reported, how often and for which period;
+# Not specified because undecided: which results are reported, how often and for which period;
 #          whether the team must agree a report by consensus before it is sent; how funding and capacity received reach
 #          Team budget & P&L and the roadmap; what is reported for a product with no results or not yet profitable;
 #          what the team does when it disagrees with a portfolio decision.
@@ -47,3 +46,10 @@ Feature: Product results reporting
   Scenario: Funding received does not by itself revise the operating budget
     Given funding from the Management Team has been recorded as received
     Then the team's operating budget is unchanged until the Product Team agrees a revised budget by consensus
+
+  # Decision: Finance 9 (extra funding is a separate funding request to Product portfolio management).
+  Scenario: A request for extra funding does not travel as product results
+    Given the team needs funding beyond its budget for an unplanned need
+    When the team asks the Management Team for extra funding
+    Then the request goes as a separate funding request to Product portfolio management, which decides with Capital planning
+    And no product results report is sent or treated as the request

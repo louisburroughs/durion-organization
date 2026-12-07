@@ -5,7 +5,8 @@
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for tech:journey/first-tmlu-agreement, stage 2. The sources settle the service for
 # a Product Team only. Uncertain cases and the review of AI's explanation follow the steward
-# survey, Coaching & Advice 7. No scenario says what the TMLU procedures require (their content
+# survey, Coaching & Advice 7; approval before the explanation reaches the team follows the
+# Technical Team's steward survey, Team Management 11. No scenario says what the TMLU procedures require (their content
 # is not recorded), what makes a case unusual, how a question reaches Governance, or what
 # happens when the procedures change: all are open questions in the capability entry.
 Feature: TMLU procedure guidance
@@ -38,11 +39,12 @@ Feature: TMLU procedure guidance
     And the TMLU facilitator helps the team apply the procedures
     And the team applies the procedures itself
 
-  Scenario: A person reviews the explanation AI gives
-    Given AI has given a team an explanation of the TMLU procedures
-    When the explanation is reviewed
-    Then a person in the TMLU facilitator role reviews it against the TMLU procedures
-    And the review is of the explanation only, never of the team's TMLU
+  Scenario: A person approves the explanation AI drafts before it reaches the team
+    Given AI has drafted an explanation of the TMLU procedures for a team's question
+    When the explanation is to be given to the team
+    Then a person in the TMLU facilitator role approves it against the TMLU procedures first
+    And no explanation reaches the team before it is approved
+    And the approval is of the explanation only, never of the team's TMLU
 
   Scenario: Guidance changes no procedure and approves no TMLU
     Given a team is negotiating a TMLU

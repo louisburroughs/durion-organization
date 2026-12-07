@@ -15,6 +15,9 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 17)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
 ---
 
 # Team spend reporting
@@ -55,7 +58,7 @@ Settled by a recorded decision:
 
 Not settled; each is an open question:
 
-- The team's budget is not available where the report is made, so spend cannot be set against it (open question 2).
+- The team has not yet registered an agreed budget in its books, so spend cannot be set against it (open question 2).
 - Spend is asked for a period for which no report has been issued, or for a period that is not closed (open question 3).
 - The team has no accounts in the books yet (a newly formed team).
 
@@ -82,7 +85,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. **Supplier spend: settled.** One spend report holds supplier spend, expenses and card spend (Finance & Investor Relations 1, 7 December 2026). The three context-map rows still say "expense and company-card spend" and need updating; the graph has Team purchase payment only `precedes` this capability.
-2. **Where the team's budget comes from.** The report sets spend "against its budget", but no agreed message carries a team's agreed budget to the Management Team (gap in `pt:journey/operating-budget-setting`, stage 6: "the context map only shows spend reported back against it"). Until that is settled, what the comparison shows cannot be specified.
+2. **Where the team's budget comes from: settled.** Each team's agreed budget is written to the books the Management Team keeps, so spend is reported against it; the team still owns and changes its budget by consensus (Product Team Finance 8; Business Support Team Management 11; Technical Talent Development other 16). The report reads it from the books. Still open: what is reported for a team that has not yet registered an agreed budget.
 3. **The schedule and the period.** How often a report is issued, which period it covers, and whether spend of a period that is not closed may be reported.
 4. **Who may read a team's report besides that team: settled for Financial Advisory.** Payables sends the report to the team and to Financial Advisory (Finance & Investor Relations 1). No context-map row carries it to Financial Advisory yet; which Financial Advisory subdomain receives it (Pricing, budgeting & expense advisory is the likely one) is to be confirmed when the row is added.
 5. **Personal data: partly settled.** The report passes on only aggregates or the minimum needed, and Finance records carry no more personal data than a payment or a fraud finding needs (Finance & Investor Relations other 17). Whether the minimum for a spend report ever includes who claimed or spent is not stated; the flags stay set until Data Management & Security (Business Support) reviews them.

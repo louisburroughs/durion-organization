@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
 ---
 
 # Agent requirements drafting: capability contract
@@ -33,7 +34,7 @@ Promises the Technical Team's Technical standards and Agent evaluation tooling t
 | The call for requirements | That requirements are needed to evaluate against, or that no approved requirements exist, or that evidence shows they need revising | `tech:journey/agent-evaluation-tooling-release` trigger; `tech:journey/agent-requirements-proposal` trigger. Open: no context-map row carries a Product Team's request into Automation & agent tooling | no | always |
 | The published security and privacy policies | The policies the requirements must apply, as published | Security policy & risk (Business Support; graph relation). Open: the only row ends in Technical standards (entry, open question 2) | no | always |
 | Evidence from agent methods and the tool catalog | Requirements drawn from the domain agent methods and from the tool catalog and permission mapping agents call | Agent methods engineer (`tech:role/agent-methods-engineer`), MCP generator maintainer (`tech:role/mcp-generator-maintainer`); same domain (graph, contributing roles) | no | when drafting |
-| The approved AI agent requirements in force | The version Standards approved, if any | Standards (Management Team), through Technical standards. None is approved yet (Technical glossary, "AI agent requirements") | no | when revising |
+| The approved AI agent requirements in force | The version Standards decided, if any: decided in Standards by Management Team consensus with the CTO's agreement and recorded there with its reasons; the AI agent approval is a review step within that decision (Management decisions-steward-survey, Shared Operations 1) | Standards (Management Team), through Technical standards. None is approved yet (Technical glossary, "AI agent requirements") | no | when revising |
 | The confirmation of the draft | That the Agent tooling engineer has written and confirmed the draft | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before the draft goes on |
 
 ## Outputs

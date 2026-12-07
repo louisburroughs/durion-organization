@@ -6,12 +6,13 @@
 #          ontologies/technical/domain-models/context-map.md ("ontology checks"; "pipeline tooling, CI checks";
 #          domain coupling), ontologies/technical/domain-models/journey-map.md (Releasing ontology quality and
 #          validation tooling, stage 4), graph mode and mode reason (candidate),
-#          tech:catalog/contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
+#          tech:catalog/contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks,
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2 and 3),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: which row carries the packaged steps to a Product Team; whether a failed step
-# stops a team's pipeline or release; the line with Pipeline ontology checks; what makes agent automation ready
-# to package; how teams running a faulty step are warned.
+# Not covered, because undecided: the line with Pipeline ontology checks; what makes agent automation ready
+# to package; how teams running a faulty step are given a corrected version.
 # See Open questions in capabilities/ontology-check-integration.md.
 Feature: Ontology check integration
 
@@ -45,3 +46,16 @@ Feature: Ontology check integration
     And no Product Team is required to adopt them
     And nothing in a team's ontology is changed by them
     And the Technical Team approves or blocks nothing in a team's release
+
+  Scenario: Approved steps reach the Product Teams' DevOps on the pipeline tooling row
+    Given packaged pipeline steps have been approved
+    When they are offered to Product Teams
+    Then they are offered to the Product Teams' DevOps on the row "pipeline tooling, CI checks"
+    And the ontology quality tools themselves reach Catalog stewardship & change control on the row "ontology validation tooling"
+
+  Scenario: The team sets whether a failed step blocks its own pipeline
+    Given a Product Team has adopted the packaged steps into its own pipeline
+    When a packaged step fails
+    Then the failure is a finding the team weighs
+    And whether it blocks the pipeline is as the team has set it
+    And the failure is a non-conformance only where an approved standard requires the check

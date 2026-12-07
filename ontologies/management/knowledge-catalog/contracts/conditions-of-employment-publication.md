@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/policy/hire-approval-on-published-conditions
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
 ---
 
 # Conditions of employment publication: capability contract
@@ -23,7 +24,8 @@ Promises the teams and new-hire intake one published set of conditions of employ
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A condition insurers or the risk position require | The requirement and its source | Enterprise risk (context map: "Conditions insurers and the risk position require") | no | when such a source calls for or changes a condition |
+| A condition insurers require | The requirement and its source | Insurance programme management (Enterprise risk), the single insurer-facing capability (context map: "Conditions insurers and the risk position require"; Risk & Compliance 3) | no | when an insurer calls for or changes a condition |
+| A condition the risk position requires | The requirement and its source | Risk assessment and treatment (Enterprise risk), supplied through Insurance programme management (Risk & Compliance 3) | no | when the risk position calls for or changes a condition |
 | A condition the law requires | The requirement, its source and its jurisdiction | Compliance (context map: "Employment rules") | no | when a law calls for or changes a condition |
 
 ## Outputs
@@ -36,7 +38,7 @@ Promises the teams and new-hire intake one published set of conditions of employ
 ## Preconditions
 
 1. A source calls for a condition or changes one: an insurer, the risk position or a law (entry, "Starts when"; decision "How do insurers' requirements reach the published conditions of employment?").
-2. An insurer's requirement has come through Enterprise risk, never directly (same decision).
+2. An insurer's requirement has come through Enterprise risk, never directly (same decision); it is passed on by Insurance programme management (Risk & Compliance 3).
 3. Open: which role approves a condition (entry, open question 9).
 
 ## Guarantees

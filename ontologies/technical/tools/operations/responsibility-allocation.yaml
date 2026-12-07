@@ -126,11 +126,11 @@ operations:
         personal_data: true
         required: always
         note: "Given by the member concerned and the affected colleagues, in person; no whole-team consensus unless disputed (Team Management 1). The graph has no role for a team member as such."
-      - fact: "The development plan"
-        from: "tech:subdomain/onboarding-capability-assessment"
-        personal_data: true
-        required: open
-        note: "Whether and how it bears on the first responsibilities is not decided (contract open question 2)."
+      - fact: "What the team needs, identified with Business Support's TMLU facilitation"
+        from: "bss:subdomain/tmlu-facilitation"
+        personal_data: false
+        required: conditional
+        note: "When the team's needs are identified with TMLU facilitation; that comes before allocation (Coaching & Advice 5). The development plan is not an input here: it is weighed in TMLU negotiation (Talent Development 9)."
     outputs:
       - fact: "Which member holds which responsibility"
         to: "tech:subdomain/responsibilities-tmlus"
@@ -143,18 +143,16 @@ operations:
     errors:
       - "tech.not-ready.responsibilities-not-set-out"
       - "tech.not-ready.person-not-a-team-member"
-      - "tech.undecided.placement-or-own-selection"
       - "tech.not-ready.allocation-not-agreed"
       - "tech.declined.tmlu-not-changed-by-allocation"
-      - "tech.undecided.development-plan-and-first-tmlu-relation"
     permission: "tech:permission/responsibility-allocation/record-allocation"
     callers:
       roles:
         - "tech:role/tmlu-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open questions 1 and 2: whether a placed new hire is a member, and how the development plan bears on it. The agreement of the member and affected colleagues is enough; only a dispute goes to the team's consensus (Team Management 1), so no approval block is written."
+    open: false
+    open_note: "Closed by Talent Development 7 (a placed person is a member only once admitted by consensus) and 9 (the plan bears on the first TMLU, not the allocation). The agreement of the member and affected colleagues is enough; only a dispute goes to the team's consensus (Team Management 1), so no approval block is written."
 
 open_questions:
   - "No event is written: the hand-off to Project management and a disagreement passed to Consensus decisions & escalation stay inside the Team Management domain, and no context-map row or cross-domain contract carries the new member in from Onboarding & capability assessment."

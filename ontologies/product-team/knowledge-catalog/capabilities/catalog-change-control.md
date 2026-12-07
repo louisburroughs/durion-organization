@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
 ---
 
 # Catalog change control
@@ -62,6 +63,7 @@ Decided 7 December 2026 (steward survey):
 - A fault the checks find is a finding weighed under those rights; it stops an update only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking (Product Ontology 10).
 - Before a release, this subdomain gathers all findings into one pre-release report for Release planning (`pt:capability/release-planning-and-rollback`) and the team's release decision; a recurring support question the catalog does not answer is reported as a gap now, and missing support input as a separate gap (Product Ontology 11).
 - When a change of behaviour is rolled back, the catalog reverts only if the meaning is withdrawn (Product Ontology 14).
+- A Technical Team check the team adopts into its pipeline runs as one of Delivery pipeline operation's checks in DevOps, and this subdomain reads its ontology results (Product Development 8).
 
 Not settled (open questions):
 

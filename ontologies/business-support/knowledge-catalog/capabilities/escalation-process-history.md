@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/escalation-process-history]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/consensus-facilitation, bss:catalog/contract/disagreement-mediation, bss:catalog/capability/escalation-readiness-guidance, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/consensus-facilitation, bss:catalog/contract/disagreement-mediation, bss:catalog/capability/escalation-readiness-guidance, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7), ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 17)]
 ---
 
 # Escalation process history
@@ -36,7 +36,7 @@ The facts Coaching & Advice holds about its own engagements are "That conflict c
 
 ## Starts when
 
-An issue a team could not resolve by consensus has been escalated to the Management Team, and the Management Team talks with Business Support to learn which earlier steps have been taken (domain map, Consensus facilitation & escalation support, and Decisions from review, "What is shared on escalation?"). In `mgmt:journey/escalated-deadlock-resolution` that is stage 4, "Consultation on the steps already taken", after the team's escalation in stage 3.
+An issue a team could not resolve by consensus has been escalated to the Management Team, and the Management Team talks with Business Support to learn which earlier steps have been taken (domain map, Consensus facilitation & escalation support, and Decisions from review, "What is shared on escalation?"). In `mgmt:journey/escalated-deadlock-resolution` that is stage 4, "Consultation on the steps already taken", after the team's escalation in stage 3: Escalated deadlock resolution asks Business Support for the steps already taken, and this capability answers (Management steward survey, Strategy & Governance 7). Steps Business Support never saw, such as the team's own direct discussion, are supplied by the team, not by this capability (Management steward survey, Strategy & Governance other 17).
 
 ## Ends when
 

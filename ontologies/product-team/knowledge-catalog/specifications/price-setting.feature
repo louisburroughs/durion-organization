@@ -5,12 +5,19 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions; delegated and reserved),
 #          ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stages 3 to 5),
 #          ontologies/product-team/knowledge-graph/graph.yaml (mode reason),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6, 7, 14)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6, 7, 14),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
 # rules: pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit, pt:catalog/invariant/consensus-not-voting,
 #        bss:catalog/policy/financial-advice-is-advisory
 # Not covered, because undecided: what the limit measures; what follows Governance's answer to a request
 # for a price outside the limit. See Open questions in capabilities/price-setting.md.
 Feature: Price setting
+
+  Scenario: Prices and the discount range are agreed together by consensus
+    Given a price proposal for a plan names the discount range a role may grant on it
+    When the team agrees the proposal by consensus
+    Then the plan's prices and its discount range stand together
+    And a discount outside the range is not granted without the team's consensus
 
   Scenario: The team sets the product's prices within the team pricing limit
     Given the plans to be priced are defined

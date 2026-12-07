@@ -20,6 +20,7 @@ sources:
   - guidelines/product-ontology/02-lifecycle.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
 ---
 
 # Shared model registration: capability contract
@@ -45,6 +46,7 @@ Promises the team that a registered model is adopted into its product only once 
 | An adopted model | That a registered model, in a version, is part of the product's model | Domain modeling & context mapping; Shared asset dependency tracking (same subdomain) for the dependency record; Shared semantic model registry for its record of adoptions (`tech:capability/model-adoption-record`) | no |
 | A model offered for registration | The model, with this team named as its governing team | Shared semantic model registry, Technical Team (`tech:capability/semantic-model-registration`) | no |
 | The governing team's decision on a change | Whether a model the team governs changes, and the new version if it does | Shared semantic model registry, Technical Team | no |
+| A decision not to adopt, with its reason | That the team decided not to adopt a registered model, and why; only when the team chooses to share it (Knowledge Engineering 6) | Shared semantic model registry, Technical Team (`tech:capability/model-adoption-record`) | no |
 | The governing team's authorization of reuse | Whether another Durion product may reuse a model this team governs (Product Ontology 15) | The asking team; Shared semantic model registry, Technical Team. Open: no row names it; Intellectual property support (Business Support) advises, on no recorded row | no |
 
 ## Preconditions
@@ -63,6 +65,7 @@ Promises the team that a registered model is adopted into its product only once 
 5. Nothing is offered, adopted or changed without the Domain modeler's approval (scenario "Nothing is offered or adopted without the Domain modeler's approval").
 6. Whether a model the team governs changes is the team's decision; the team never changes a shared model another team governs (scenario "A change to a model the team governs is the team's decision"; Technical Team domain map, Decisions from review).
 7. Reuse of a model this team governs by another Durion product is authorized or refused by this team, with Intellectual property support advising, and the authorization assigns no intellectual property (scenario "Reuse of a model inside Durion is authorized by its governing team"; Product Ontology 15).
+8. A decision not to adopt a registered model reaches the registry only when the team chooses to share it, and then with its reason; nothing is sent by default (scenario "A decision not to adopt is shared only by the team's choice"; Knowledge Engineering 6).
 
 ## Error behaviour
 
@@ -88,6 +91,7 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 
 - `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 2: precondition 1 and guarantees 3 and 6; the errors `pt.not-permitted.model-not-built-by-team` and `pt.not-permitted.shared-model-changed-only-by-governing-team`.
 - `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`: guarantee 4.
+- Knowledge Engineering 6 (Technical Team, steward survey): guarantee 8.
 - Precondition 3 and guarantee 2 rest on guide 2, "Reuse across products" (*Established*); no catalog policy states it.
 
 ## Related capabilities

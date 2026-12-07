@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
 ---
 
 # Customer terms negotiation: capability contract
@@ -55,6 +56,7 @@ Promises the Product Team that the commercial terms agreed with a customer rest 
 4. Every term is accepted or refused by the Account executive for the team; a position from Business Support remains advice ("The team decides every term").
 5. No customer credit is agreed: payment is by card on file or prepayment ("No customer credit is agreed").
 6. A negotiated expansion is negotiated as one request, together with any renewal that comes with it, and its agreed terms include the setup, agreed before the subscription changes; a self-service upgrade within the plan's rules is not negotiated here and goes straight to Subscription order handling ("A negotiated expansion is one request with any renewal"; steward survey, Go-to-Market 15).
+7. A discount inside the range the team agreed by consensus for the plan is granted by the Account executive; a discount outside that range, or any other term outside the set plans and prices, is recorded as agreed only with the team's consensus; a price beyond the Management Team's pricing limit is not agreed here and goes to Governance as a request through Price setting ("A discount inside the agreed range is granted by the Account executive"; "A discount outside the agreed range needs the team's consensus"; steward survey, Legal 10).
 
 ## Error behaviour
 
@@ -68,7 +70,8 @@ Promises the Product Team that the commercial terms agreed with a customer rest 
 | Agreed terms are looked for and none are recorded | `pt.not-found.agreed-terms-not-found` | Nothing is returned | Checks whether the negotiation has ended |
 | Agreed terms are to be treated as a signed contract, or this capability is asked to sign | `pt.not-permitted.agreed-terms-not-a-signed-contract` | Nobody is bound (guarantee 3) | Takes the final contract to Contract signature routing |
 | Customer credit is asked for | `pt.declined.customer-credit-not-agreed` | No credit is agreed; payment is by card on file or prepayment (guarantee 5) | Offers card on file or prepayment |
-| A discount or non-standard term is asked for and no rule says whether it counts against the team pricing limit | `pt.undecided.negotiated-term-against-pricing-limit` | The term is not recorded as agreed on an assumption | Stops and raises the open question (entry, open question 1) |
+| A discount outside the range the team agreed, or another term outside the set plans and prices, is to be recorded as agreed without the team's recorded consensus | Code needed: pt.not-ready.term-outside-agreed-range-not-agreed (to be added to `errors.md`) | The term is not recorded as agreed (guarantee 7) | Takes the term to the team's consensus (Consensus decision-making) |
+| A discount or non-standard term is asked for and it cannot be told whether the resulting price is within the team pricing limit (what the limit measures is not defined) | `pt.undecided.negotiated-term-against-pricing-limit` | The term is not recorded as agreed on an assumption | Stops and raises the open question (entry, open question 1). What the Account executive may agree without the team is settled (Legal 10) |
 | The team pricing limit must be known and has no value | `bss.undecided.delegated-limit-values` | Nothing is assumed about the limit | Stops and raises the open question |
 | Terms are to be agreed and Compliance has returned a blocked result for the prospect | `pt.declined.prospect-blocked-by-screening` | No terms are recorded as agreed; the opportunity is closed (steward survey, Go-to-Market 2) | Ends the negotiation. A pending result does not stop it |
 | The customer withdraws from the negotiation | `pt.withdrawn.customer-withdrew-from-negotiation` | No terms are recorded as agreed. Open: what else follows | Open |
@@ -103,8 +106,8 @@ No edge is reported to Contract drafting (`bss:capability/contract-drafting`): t
 ## Open questions
 
 1. The order of negotiation and drafting differs between `bss:journey/contract-request-to-signature` (draft, then negotiate) and *Winning a customer* (negotiate, then draft).
-2. Discounts and non-standard terms against the team pricing limit (entry, open question 1). No guarantee covers them.
+2. Settled in part (steward survey, Legal 10; guarantee 7): the team agrees the discount range by consensus, the Account executive grants inside it, anything outside needs consensus, and a price beyond the pricing limit goes to Governance as a request. Still open: whether a negotiated discount counts against the team pricing limit, which has no measure or value (entry, open question 1).
 3. Settled (steward survey, Go-to-Market 2): a trade-screening result is not a condition of agreeing terms; a blocked result ends the negotiation.
 4. No context-map row for negotiation support, or for a renewal or expansion passing from Customer success & accounts to Sales & customer contracts (entry, open question 5).
 5. Personal data: a customer who is a person, or a named contact; no privacy requirement is published to this subdomain.
-6. Whether agreed terms need the team's consensus in any case (for example terms outside the set plans and prices).
+6. Settled (steward survey, Legal 10): terms outside the set plans and prices, including a discount outside the agreed range, need the team's consensus (guarantee 7).

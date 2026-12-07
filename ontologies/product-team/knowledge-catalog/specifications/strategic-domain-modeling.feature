@@ -8,11 +8,14 @@
 #          coaching"; New product & ontology proposals to Domain modeling & context mapping, "proposed ontology");
 #          ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason; roles);
 #          pt:catalog/invariant/consensus-not-voting; guidelines/product-ontology/README.md (rules 2 and 5);
-#          guidelines/product-ontology/02-lifecycle.md (step 1); pt:catalog/contract/proposed-ontology-drafting
+#          guidelines/product-ontology/02-lifecycle.md (step 1); pt:catalog/contract/proposed-ontology-drafting;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)
 # Roles are candidates from the Product Team graph. The mode (AI-assisted) is a candidate.
+# Decided 7 December 2026 (Product Evolution 2): this capability drafts a new product idea's ontology outline, kept as
+#          status: draft in the proposing team's product ontology repository and moved to the new product's repository
+#          once the venture is authorized; Scope change modeling stays for changes to an existing product.
 # Not specified because undecided: whether a draft division for a new product idea needs the team's consensus before
-#          it supports the outline; whether this capability or Scope change modeling models a proposed ontology; what
-#          a model must contain to be agreed; what consensus requires; what becomes of the model when a proposal is
+#          it supports the outline; what a model must contain to be agreed; what consensus requires; what becomes of the model when a proposal is
 #          declined; what the other journeys that use the capability ask of it.
 # See Open questions in capabilities/strategic-domain-modeling.md.
 Feature: Strategic domain modeling
@@ -59,3 +62,12 @@ Feature: Strategic domain modeling
     Then the draft division is available for the outline of the proposed ontology
     And no new venture is authorized by it
     And it is not recorded as approved meaning in any product's catalog
+
+  # Journey: pt:journey/new-product-proposal, stage 3
+  # Basis: steward survey, Product Evolution 2
+  Scenario: The outline of a proposed ontology stays a draft with the proposing team
+    Given an idea for a new product has been taken up in New product & ontology proposals
+    When the proposing team's Domain modeler drafts the outline of its proposed ontology
+    Then the outline is kept as status draft in the proposing team's product ontology repository
+    And it moves to the new product's repository only once the venture is authorized
+    And Scope change modeling is not used to draft it

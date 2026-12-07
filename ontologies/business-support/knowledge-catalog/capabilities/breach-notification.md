@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/policy/compliance-leads-every-government-inquiry
   - bss:catalog/capability/security-incident-response
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
 ---
 
 # Breach notification
@@ -70,6 +71,7 @@ Settled by a recorded source:
 - **In a declared emergency, Brand & corporate communications approves only public messages** (Data Management & Security 7). Notices to authorities and to affected people stay with Privacy & data protection. This narrows, for a breach, the reading of the [Management policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), point 3, "every outside audience".
 - **Customers are told by their team.** A new context-map row carries the decision to the affected Product Team's Customer success & accounts, which tells its customers (Data Management & Security 7; needs agreement from `pt-customer-experience`).
 - **For a breach at a team's vendor**, the team that holds the vendor contract supplies the facts (Procurement Advisory 9, answered with Data Management & Security 7).
+- **Vendor failure advice gets a summary only** (Procurement Advisory 10): a summary of the notification decision passes to stages 3 to 6 of vendor failure advice, without the incident record. No context-map row carries it yet.
 
 Not settled; each is an open question:
 

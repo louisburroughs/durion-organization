@@ -143,7 +143,12 @@ operations:
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: whether the board must also approve (contract open question 1)."
+        note: "The Management Team's consensus."
+      - fact: "The board's approval of the change"
+        from: "mgmt:role/board-member"
+        personal_data: false
+        required: always
+        note: "The board approves a change to the list (Team Management 12)."
       - fact: "The approval of the updated list"
         from: "mgmt:role/corporate-secretary"
         personal_data: false
@@ -159,7 +164,6 @@ operations:
     guarantees: [4, 5, 7]
     errors:
       - "mgmt.not-ready.executive-decision-list-change-not-decided"
-      - "mgmt.undecided.executive-decision-list-board-approval"
     permission: "mgmt:permission/executive-decision-list/approve-list-change"
     callers:
       roles:
@@ -170,9 +174,9 @@ operations:
       required: true
       approver_role: "mgmt:role/corporate-secretary"
       moment: before_effect
-      what_is_approved: "That the updated list states the change as decided and comes into force."
-    open: true
-    open_note: "Whether the board must approve a change is not decided (contract open question 1)."
+      what_is_approved: "That the updated list states the change as decided by the Management Team and approved by the board, and comes into force."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/executive-decision-list/decline-list-change"
     purpose: "Set aside a drafted change that does not state the change as decided, so the list in force stands."
@@ -214,5 +218,5 @@ events: []
 
 open_questions:
   - "No event is defined: no context-map row carries the list from Governance to Consensus decisions & escalation or to Employment & separation, so no cross-domain contract exists."
-  - "No operation records the decision on a change: it is taken by the Management Team's consensus (Consensus decisions & escalation), and whether the board must also approve is open."
+  - "No operation records the decision on a change: it is taken by the Management Team's consensus (Consensus decisions & escalation) and approved by the board (Team Management 12), each where it is taken."
   - "The secondary mode is deterministic: checking a matter against the list follows the list by rule; publishing a decided change still waits on the corporate secretary's approval under the primary mode."

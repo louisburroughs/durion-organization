@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/capability/consensus-decision-making
   - mgmt:catalog/capability/team-decision-recording
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
 ---
 
 # Own-deadlock handling
@@ -72,7 +73,7 @@ Settled by a source:
 - **A declared emergency follows its own rows.** In an emergency that cannot wait for the team's consensus, the CEO or the CTO, by the emergency's domain, takes the binding decisions for its duration, reviewed afterwards; that is not this route (Decisions from review, 7 December 2026, steward survey Risk & Compliance 1).
 - **Steps taken, never coaching content.** The referral to the CEO or the CTO carries the steps taken only (`mgmt:journey/mgmt-own-deadlock`, stage 3; Business Support domain map, Consensus facilitation & escalation support: "the process history, not the content of coaching").
 - **Never a vote.** A deadlock is not settled by a majority or a tie-breaker inside the team (`pt:catalog/invariant/consensus-not-voting`, extended to the Management Team by its domain map).
-- **Another team's deadlock is not handled here.** It is resolved in Governance (Management context map, "escalated deadlocks in").
+- **Another team's deadlock is not handled here.** It is resolved in Governance by the Management Team's consensus (Management context map, "escalated deadlocks in"; steward survey decision, Strategy & Governance 6). Only when the Management Team cannot agree on it does this route apply; a CEO or CTO who is party to the matter then steps aside for the other, and the escalating team is told that the matter has stalled (same decision).
 
 Not settled; each is an open question:
 
@@ -117,7 +118,7 @@ That named members disagree on a matter, and each member's position, are persona
 4. *Settled (Decisions from review, 7 December 2026; steward survey Team Management 2):* it depends on the subject (see above).
 5. **Still no consensus after direction** (now on people and hiring, finance and sales): not recorded (common consensus contract, open question 12). Nor is what follows when the CEO and the CTO do not agree on a reserved matter.
 6. **When coaching has "not resolved" the matter.** No source says who judges that, or after how long.
-7. **An escalated deadlock the Management Team cannot resolve.** `mgmt:journey/escalated-deadlock-resolution` uses this capability at stage 6, and Escalated deadlock resolution is owned by the CEO role with the CTO contributing. Whether the Management Team resolves an escalated deadlock by its own consensus (so that this route applies when it fails) or the CEO resolves it directly is a question for that capability's entry; if the first, a hiring matter would return to the escalating team as direction either way.
+7. *Settled (steward survey decision, Strategy & Governance 6):* the Management Team resolves another team's escalated deadlock by its own consensus; if it cannot agree, this route applies to its decision, a CEO or CTO who is party to the matter steps aside for the other, and the escalating team is told when the matter stalls. Open 3 still stands for the team's own matters.
 8. **No context-map row** carries Governance's operating rules for the route to this subdomain, and none carries the referral to the CEO or the CTO if those roles are taken to act in Governance. Business Support's check of the steps taken (Escalation readiness guidance, Escalation process history, stage 3 of `mgmt:journey/mgmt-own-deadlock`) is assumed to travel on the one row "Coaching through the Management Team's own deadlocks"; the row does not say so. No cross-domain contract exists for that row; Business Support is the side that exposes the coaching.
 9. **No rule in a catalog** states the route. A policy could now be written from the decisions "How are the Management Team's own deadlocks resolved?" and its refinement of 7 December 2026; writing it is a catalog step, not part of carrying the decision through.
 10. **How the outcome is recorded** when the CEO or the CTO decides is open in [Team decision recording](team-decision-recording.md) (open question 1; `mgmt.undecided.executive-outcome-recording`).

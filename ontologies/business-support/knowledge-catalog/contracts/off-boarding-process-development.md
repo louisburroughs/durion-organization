@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/off-boarding-process-development
 graph_nodes: [bss:capability/off-boarding-process-development]
-sources: [bss:catalog/capability/off-boarding-process-development, bss:catalog/specification/off-boarding-process-development, pt:catalog/policy/team-carries-out-customer-off-boarding, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/contract/subscription-end-data-handling, bss:catalog/contract/contract-obligation-advice, pt:catalog/contract/customer-off-boarding, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13)"]
+sources: [bss:catalog/capability/off-boarding-process-development, bss:catalog/specification/off-boarding-process-development, pt:catalog/policy/team-carries-out-customer-off-boarding, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/contract/subscription-end-data-handling, bss:catalog/contract/contract-obligation-advice, pt:catalog/contract/customer-off-boarding, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 15)"]
 ---
 
 # Off-boarding process development: capability contract
@@ -22,7 +22,8 @@ Promises Product Teams a current customer off-boarding process to carry out, and
 | What customer contracts provide for their ending | The ending terms of the signed customer contracts the process follows; kinds of term, not one customer's contract | Sales & customer contracts (Product Team; graph: "the register of signed customer contracts whose ending terms the process follows"). Open: no context-map row carries it (open question 1) | Open: yes where a contract reviewed names a person | always |
 | Advice on what a contract obliges at its ending | The approved written advice on a question met in the design | Contract support ([contract obligation advice](contract-obligation-advice.md)) | Open, as above | when the design raises such a question |
 | The legal constraints on the ending of a subscription | Which constraints apply, as explained from the third-party expert service | Regulatory & compliance advisory (context map, section 1: "regulatory terms"; graph, Regulatory advisor) | no | when the design raises such a question. None is written |
-| The approved data rules | For each kind of customer data: returned, kept as a company record or deleted | Records management & retention ([subscription-end data handling](subscription-end-data-handling.md)). Open: no context-map row carries them to Contract support (open question 1) | no: kinds of data, never the data | before the process says anything about data. None is written yet |
+| The approved data rules | For each kind of customer data: returned, kept as a company record or deleted | Records management & retention ([subscription-end data handling](subscription-end-data-handling.md)). Open: no context-map row carries them to Contract support (open question 1) | no: kinds of data, never the data | for the process's data steps only; the rest is drafted in parallel (Data Management & Security 15). None is written yet |
+| The privacy check | The result of Privacy & data protection's check on the process's data steps | Privacy & data protection (Data Management & Security 15) | no | for the process's data steps |
 | Feedback from teams that carried the process out | How the process works in use | Customer success & accounts (Product Team; graph). Open: the context-map row runs out to the team only (open question 1) | Open: yes where the feedback names a customer or a person | when a revision rests on it |
 
 ## Outputs
@@ -31,7 +32,7 @@ Promises Product Teams a current customer off-boarding process to carry out, and
 | --- | --- | --- | --- |
 | The drafted process | The steps of the off-boarding process, as drafted or as revised | Contract counsel | no |
 | The published off-boarding process | The current process a Product Team carries out when a customer's subscription ends | Customer success & accounts (Product Team), by the context-map row "The customer off-boarding process the team carries out" ([cross-domain contract](contract-support-to-customer-success-accounts-customer-off-boarding-process.md)). Open for DevOps and Pricing & subscriptions: the graph names each and no row carries it there | no |
-| The process the tools automate | The same current process, for those who build the tools | Automation & agent tooling (Technical Team), by the context-map row "The customer off-boarding process the tools automate" ([cross-domain contract](contract-support-to-automation-agent-tooling-customer-off-boarding-process.md)) | no |
+| The process the tools automate | The same current process, for those who build the tools, carrying the approved data rules and the privacy check inside it (Data Management & Security 15) | Automation & agent tooling (Technical Team), by the context-map row "The customer off-boarding process the tools automate" ([cross-domain contract](contract-support-to-automation-agent-tooling-customer-off-boarding-process.md)) | no |
 | The record of publication | Which process is current, and that a person holding the Contract counsel role published it | Contract support | no |
 
 No customer's contract and no customer data leaves this capability. This file names kinds of fact only and holds no personal data.
@@ -40,7 +41,7 @@ No customer's contract and no customer data leaves this capability. This file na
 
 1. There is a ground to develop or revise the process: a standard process is needed, or contract terms, the data rules or feedback from teams call for a change (`bss:journey/customer-off-boarding-process-development`, trigger; scenarios "A current off-boarding process is published to Product Teams and is available for automation" and "A revised process replaces the published one for everyone who uses it").
 2. What customer contracts provide for their ending has been reviewed (same journey, stage 1; first scenario, Given).
-3. For anything the process says about customer data: Records management & retention has supplied the approved data rules (`bss:catalog/contract/subscription-end-data-handling`, guarantee 1; scenario "The process takes its data rules from Records management & retention and sets none itself"). Open: whether the rest of the process may be published before then (open question 3).
+3. For the process's data steps only: Records management & retention has supplied the approved data rules (`bss:catalog/contract/subscription-end-data-handling`, guarantee 1; scenario "The process takes its data rules from Records management & retention and sets none itself"). The process and the data rules are drafted in parallel, and the rest of the process does not wait for them (Data Management & Security 15; scenario "Only the data steps wait for approved data rules").
 4. To publish: a person holding the Contract counsel role has led the design and publishes it (graph, mode reason; first scenario).
 
 ## Guarantees
@@ -55,6 +56,8 @@ No customer's contract and no customer data leaves this capability. This file na
 8. The published process marks which of its parts bind a Product Team (the data rules, legal holds and contract obligations it carries) and which are a service the team may depart from with a recorded reason (Legal 13; scenarios "The data rules, legal holds and contract obligations in the process bind" and "A team may depart from the rest of the process with a recorded reason").
 9. At each ending the published process is read, not developed again (Legal 13; scenario "At an ending the published process is read, not developed again").
 10. A customer non-renewal recorded in Sales & customer contracts' register enters the process like any other ending (Legal 9; scenario "A customer non-renewal goes to off-boarding").
+11. Only the process's data steps wait for approved data rules; the rest of the process is drafted in parallel with the rules and may be published without them (Data Management & Security 15; scenario "Only the data steps wait for approved data rules").
+12. The approved data rules and the privacy check reach Automation & agent tooling inside the process Contract support supplies, not by a separate hand-over (Data Management & Security 15; scenario "The data rules and the privacy check reach the tools inside the process").
 
 ## Error behaviour
 
@@ -63,7 +66,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet. No s
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The process is to be drafted or published and what customer contracts provide for their ending has not been reviewed | `bss.not-ready.contract-ending-terms-not-reviewed` (*new*) | Nothing is published on assumed ending terms (precondition 2) | Has the ending terms reviewed, with the team that holds the contract register |
-| The process is to say what is returned, kept or deleted and the Records manager has approved no data rules | `bss.not-ready.off-boarding-data-rules-not-approved`; `bss.not-found.no-off-boarding-data-rules-published` | The process states no data rule (guarantee 2) | Asks Records management & retention for the rules; waits for the approval |
+| The process is to say what is returned, kept or deleted and the Records manager has approved no data rules | `bss.not-ready.off-boarding-data-rules-not-approved`; `bss.not-found.no-off-boarding-data-rules-published` | The process states no data step; the rest of it may still be published (guarantees 2 and 11) | Asks Records management & retention for the rules; waits for the approval |
 | The process is to be published by an AI agent, or by anyone but a person holding the Contract counsel role | `bss.not-permitted.off-boarding-process-published-without-role-holder` (*new*) | Nothing is published; the process already current stays current (guarantee 6) | Puts the draft before the Contract counsel |
 | This capability is asked to set, change or waive a data rule | `bss.declined.data-rules-set-in-records-management` (*new*) | No data rule is set here (guarantee 2) | Takes it to Records management & retention |
 | This capability is asked to carry out, approve or refuse a customer's off-boarding | `bss.declined.off-boarding-carried-out-by-the-product-team` (*new*) | Nothing is ended, closed, returned, deleted, approved or refused here (guarantee 3) | The customer's Product Team carries the off-boarding out |
@@ -109,7 +112,7 @@ No edge is reported to `bss:capability/retention-schedule-management` (same stag
 
 1. Hand-overs with no context-map row: the contract ending terms in from Sales & customer contracts; the data rules in from Records management & retention; feedback in from Customer success & accounts; the process out to DevOps and Pricing & subscriptions; publication through the service catalog (entry, open question 5). Reported, not invented.
 2. One process for every product, or one per product or contract form (entry, open question 2).
-3. Whether the process may be published before the data rules are approved (entry, open question 3).
+3. *Closed by Data Management & Security 15:* the process and the data rules are drafted in parallel, and only the data steps wait for approved rules (guarantee 11).
 4. Which prevails where a contract's ending terms and a data rule differ (entry, open question 4). Needs agreement from `bss-data-management-security`.
 5. How the process covers a product's retirement and a subscription stopped for non-payment (entry, open questions 7 and 8).
 6. What happens to an off-boarding under way when the process is revised (entry, open question 9).

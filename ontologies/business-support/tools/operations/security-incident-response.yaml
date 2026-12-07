@@ -43,12 +43,17 @@ operations:
         personal_data: false
         required: conditional
         note: "When the vendor gives one; it comes through the team as far as the sources show (contract open question 2)."
+      - fact: "The trigger from Incident response in SRE"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "For a product incident SRE has confirmed (Product Team steward survey, Product Development 2)."
     outputs:
       - fact: "The incident record"
         to: "bss:subdomain/security-operations-incident-response"
         personal_data: true
     preconditions: [1, 2, 6]
-    guarantees: [1, 7]
+    guarantees: [1, 7, 9]
     errors:
       - "bss.undecided.security-incident-classification"
       - "bss.undecided.vendor-incident-report-route"
@@ -92,11 +97,17 @@ operations:
       - fact: "Triage's confirmation of an incident involving an AI agent"
         to: "bss:subdomain/identity-access-management"
         personal_data: false
+      - fact: "Hardening confirmation"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+      - fact: "Summary of the incident's outcome"
+        to: "bss:subdomain/vendor-management"
+        personal_data: false
       - fact: "The incident record"
         to: "bss:subdomain/security-operations-incident-response"
         personal_data: true
     preconditions: [2, 3, 6]
-    guarantees: [1, 2, 5, 8]
+    guarantees: [1, 2, 5, 8, 9, 10]
     errors:
       - "bss.undecided.outside-incident-responder-engagement"
       - "bss.not-found.no-security-incident-recorded"

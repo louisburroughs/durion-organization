@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
 ---
 
 # Technical skills framework
@@ -68,7 +69,7 @@ Settled by the Technical steward survey, 7 December 2026:
 
 Not settled by any recorded decision; each is an open question:
 
-- The framework and the Management Team's role competencies say different things. Which prevails is not decided (gap in `tech:journey/technical-skills-framework-upkeep`, stage 5; `mgmt.undecided.competencies-and-technical-skills-framework`).
+- The framework and the Management Team's role competencies say different things. *Decided (Management steward survey, Human Resources 12):* competencies are published with each role in Talent acquisition, and the skills framework is read against them and must fit them, so a revision that does not fit is not approved and the competencies stand (`mgmt.undecided.competencies-and-technical-skills-framework` is no longer used here; the gap in `tech:journey/technical-skills-framework-upkeep`, stage 5, is settled).
 - No framework has been approved yet when a person is to be assessed. (When role competencies for a technical role are to be defined, neither framework waits for the other: Talent Development 2.)
 - The framework is revised while a person's assessment, development plan or advancement review rests on the earlier version.
 - The team does not reach consensus on a revision (upkeep journey, stage 4).
@@ -99,7 +100,7 @@ Not settled by any recorded decision; each is an open question:
 
 ## Open questions
 
-1. Partly settled (Talent Development 2): the two frameworks are drafted in parallel and neither waits; the existing `parallel_with` edge in the graph holds. Still open: whether the Management Team must agree the technical skills framework, or only be informed, and which prevails where the framework and the role competencies differ (gap in `tech:journey/technical-skills-framework-upkeep`, stage 5; Role competency definition, open question 6).
+1. Partly settled (Talent Development 2): the two frameworks are drafted in parallel and neither waits; the existing `parallel_with` edge in the graph holds. Which prevails where the framework and the role competencies differ is decided: the framework must fit the published competencies (Human Resources 12). Still open: whether the Management Team must agree the technical skills framework, or only be informed (Role competency definition, open question 6).
 2. Partly settled (Talent Development 2): stage 2 of *Defining and publishing roles and base pay* runs in parallel with the framework's own drafting and does not wait for it. Whether that stage may start a revision of the framework is not recorded, and no scenario covers one.
 3. Whether the framework stands on the accountable role's approval, or needs the Technical Team's consensus first (upkeep journey, stage 4, a candidate). The graph's mode reason says only "a role must approve them".
 4. What the framework holds (which skills, how many levels, how a level is described) is not recorded. Nothing here assumes it.

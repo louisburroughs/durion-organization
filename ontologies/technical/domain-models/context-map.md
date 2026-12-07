@@ -18,7 +18,7 @@ How the Technical Team's subdomains depend on each other, how its domains couple
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Technical Team subdomain connections: 28 links between 30 subdomains in seven domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Technical Team subdomain connections: 45 links between 30 subdomains in seven domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -35,7 +35,7 @@ Click the diagram to open it full size.
 | Specification & contract methods | API documentation & contract tooling | capability & cross-domain contracts | Contracts become documented APIs |
 | Ontology engineering methods | Ontology quality & validation tooling | quality criteria | Quality checks test what the method requires |
 | Shared semantic model registry | Packaging & dissemination | shared models for reuse | Registered models are packaged for reuse across products |
-| Ontology engineering methods | Domain agent methods | knowledge-engineering method | Domain agents follow the knowledge-engineering lifecycle |
+| Ontology engineering methods | Domain agent methods | knowledge-engineering method, ambiguity criteria; method revised | Domain agents follow the knowledge-engineering lifecycle |
 | Practitioner research methods | Domain agent methods | interview & observation agents | Agents conduct structured interviews and observation |
 | API documentation & contract tooling | MCP tool generation | OpenAPI.yaml, permissions.yaml | OpenAPI and permission files are the inputs to MCP generation |
 | Domain agent methods | Automation & agent tooling | agent tooling | Agent methods become tooling |
@@ -43,17 +43,34 @@ Click the diagram to open it full size.
 | Architecture decision practice (ADRs) | Technical standards | decisions | Decisions inform standards |
 | Component sourcing (build or buy) | Reusable frameworks & components | sourced or built components | Bought or built components join the reusable set |
 | Technical standards | API documentation & contract tooling | API documentation standards | Standards set how APIs are documented |
-| Reference architectures & patterns | Reliability & observability practices | observability patterns | Architectures include how to observe them |
+| Reference architectures & patterns | Reliability & observability practices | observability patterns; notice that an architecture is withdrawn and its pattern revised or withdrawn | Architectures include how to observe them |
 | Ontology quality & validation tooling | CI/CD practices & pipeline tooling | ontology checks | Ontology checks run in pipelines |
 | MCP tool generation | CI/CD practices & pipeline tooling | tool-catalog refresh | The tool catalog is refreshed on every delivery |
 | Technical standards | CI/CD practices & pipeline tooling | standards checks | Pipelines reject missing or stale documentation and permissions |
 | Automation & agent tooling | CI/CD practices & pipeline tooling | automation | Automation runs in the pipelines teams operate |
-| Onboarding & capability assessment | Mentoring & skill growth | development plans | Assessment sets each person's development plan |
+| Onboarding & capability assessment | Mentoring & skill growth | assessments, pairings and development plans | Assessment sets each person's development plan; the mentor is matched from the assessment and the plan made with the matched mentor (steward survey, Talent Development 8) |
 | Mentoring & skill growth | Advancement & transfer pathways | readiness | Growth leads to advancement or transfer |
 | Technology research & experiments | Mentoring & skill growth (both ways) | learning through experiments | Members learn by doing experiments, and experiments gain from their learning |
 | Tools-development sandboxes | Technology research & experiments | sandboxes for experiments | Tools are developed and tested in the Technical Team's own sandboxes, not in production |
+| MCP tool generation | Reusable frameworks & components (both ways) | released versions for the one register; adopting teams back | Steward survey, AI & Agent Engineering 1 |
+| Automation & agent tooling | Reusable frameworks & components (both ways) | released versions for the one register; adopting teams back | Steward survey, AI & Agent Engineering 1 |
+| Technical standards | MCP tool generation | approved permission-mapping rules | Steward survey, AI & Agent Engineering 3 |
+| Automation & agent tooling | Technical standards | finished AI agent requirements draft, for submission | Steward survey, AI & Agent Engineering 5 and Architecture & Standards 4 |
+| Ontology engineering methods | Technical standards | drafted product ontology guideline proposals, for submission | Steward survey, Architecture & Standards 4 (product-ontology guideline drafting sits in Ontology engineering methods in the graph) |
+| Automation & agent tooling | Reliability & observability practices | released trail tooling and its reader | Steward survey, AI & Agent Engineering 6 |
+| Automation & agent tooling | Component sourcing (build or buy) (both ways) | candidates for the vendor, licence and security checks; checks and licence clearance back | Steward survey, AI & Agent Engineering 9 |
+| Automation & agent tooling | Packaging & dissemination | recommendation for demonstration and adoption help | Steward survey, AI & Agent Engineering 9 |
+| Automation & agent tooling | Generalization & validation (both ways) | approved tooling for validation beyond its origin; failure back | Steward survey, AI & Agent Engineering 11 |
+| Tools-development sandboxes | Automation & agent tooling | a ready sandbox; notice of a breach that requires retesting | Steward survey, AI & Agent Engineering 11 and 12 |
+| Specification & contract methods | Architecture decision practice (ADRs) | decision-record link (DDR to ADR) | Steward survey, Knowledge Engineering 10 |
+| Advancement & transfer pathways | Consensus decisions & escalation (both ways) | readiness finding for advancement; advancement decision by consensus back | Steward survey, Talent Development 1 |
+| Responsibilities & TMLUs | Advancement & transfer pathways | TMLU closed on transfer | Steward survey, Talent Development 4 |
+| Onboarding & capability assessment | Responsibilities & TMLUs | development plan and mentor match for the first TMLU | Steward survey, Talent Development 8 and 9 |
+| Mentoring & skill growth | Responsibilities & TMLUs | development plan and mentor match for the first TMLU | Steward survey, Talent Development 8 and 9 |
+| Mentoring & skill growth | Team budget & profit-share allocation | training cost checked against the agreed budget | Steward survey, Talent Development 8 |
+| Membership & hiring | Onboarding & capability assessment | admission by consensus | Steward survey, Talent Development 7 |
 
-Design systems & UX practices and the five Team Management subdomains have no recorded links inside the team yet.
+Design systems & UX practices and Project management have no recorded links inside the team yet.
 
 ## 2. Domain coupling
 
@@ -107,7 +124,7 @@ Click the diagram to open it full size.
 | Specification bodies OpenAPI · MCP · OKF | MCP tool generation | MCP specification | Into the Technical Team |
 | Specification bodies OpenAPI · MCP · OKF | Shared semantic model registry | knowledge formats | Into the Technical Team |
 | Universities & research community | Technology research & experiments | research partnerships | Two-way |
-| Universities & research community | Onboarding & capability assessment | graduate hires | Into the Technical Team |
+| Universities & research community | Onboarding & capability assessment | graduate hires; graduate feedback back | Two-way |
 | Domain practitioners | Practitioner research methods | method pilots | Two-way |
 | Training providers | Mentoring & skill growth | courses, certifications | Two-way |
 
@@ -123,26 +140,35 @@ Product Teams are where innovation is discovered and where everything the Techni
 
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
-| Technology research & experiments | innovations discovered locally | Into the Technical Team |
+| Technology research & experiments | innovations discovered locally; adoption report back to the team where the innovation started | Two-way |
 | Packaging & dissemination | packaged reusable assets | Out to the team |
 | Technology portability & migration methods | technology transfer support | Two-way |
 | Ontology engineering methods | ontology methods, coaching | Out to the team |
-| Practitioner research methods | practitioner research methods | Out to the team |
+| Practitioner research methods | practitioner research methods; method pilots run in a willing team's research, de-identified findings about the method back (the team holds recordings, transcripts and consent) | Two-way |
 | Specification & contract methods | specification & contract templates | Out to the team |
-| Ontology quality & validation tooling | ontology validation tooling | Out to the team |
+| Ontology quality & validation tooling | ontology validation tooling; ontology quality results and method experience back, when the team chooses to share them | Two-way |
 | Domain agent methods | domain agent methods | Out to the team |
 | MCP tool generation | MCP generators | Out to the team |
-| Reference architectures & patterns | reference architectures | Out to the team |
+| Reference architectures & patterns | reference architectures; notice to adopting teams that one is withdrawn | Out to the team |
 | Technical standards | technical standards | Out to the team |
 | Reusable frameworks & components | frameworks, standard billing integration | Out to the team |
 | Design systems & UX practices | design methods & systems | Out to the team |
-| Shared semantic model registry | shared model registry; originating team governs | Two-way |
+| Shared semantic model registry | shared model registry; originating team governs; notice to the governing team of a difference between the registry and the data catalog | Two-way |
 | CI/CD practices & pipeline tooling | pipeline tooling, CI checks | Out to the team |
-| Reliability & observability practices | observability practices & tooling | Out to the team |
-| Advancement & transfer pathways | members available for selection | Out to the team |
+| Reliability & observability practices | reliability and observability practices & tooling (recovery, incident and capacity-planning practice); lessons from incidents back | Two-way |
+| Advancement & transfer pathways | members available for selection; views on advancement and transfer criteria back | Two-way |
 | Automation & agent tooling | Tools that automate customer off-boarding | Out to the team |
 | Automation & agent tooling | Notice when an AI model provider changes a model or ends support | Out to the team |
 | Ontology quality & validation tooling | The method for checking that a rule is right | Out to the team |
+| Design systems & UX practices | Accessibility practice guidance for help content and training | Out to the team |
+| Automation & agent tooling | Agent evaluation tooling | Out to the team |
+| Generalization & validation | Outcome and credit of a shared innovation | Out to the team |
+| Shared semantic model registry | Harvested ontology of a retired product | Into the Technical Team |
+| Ontology engineering methods | Labelled draft proposals from a running product's code and stories, at the team's request | Out to the team |
+| Architecture decision practice (ADRs) | Architecture decision records the team chooses to share | Into the Technical Team |
+| Reusable frameworks & components | Shipped-component records, read for adoption | Into the Technical Team |
+| Component sourcing (build or buy) | A request for a build-or-buy evaluation and a vendor and licence assessment; the evaluation and assessment back | Two-way |
+| Mentoring & skill growth | A request for a mentor for a directly hired member; the mentoring service | Two-way |
 
 ### Business Support Team
 
@@ -150,15 +176,23 @@ Business Support sets the security and privacy policies the Technical Team build
 
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
-| Advancement & transfer pathways | members available for selection | Out to the team |
+| Advancement & transfer pathways | members available for selection; views on advancement and transfer criteria back | Two-way |
 | Technical standards | security policies | Into the Technical Team |
-| Shared semantic model registry | data catalog, stewardship | Two-way |
+| Shared semantic model registry | data catalog, stewardship: data assets by reference to the catalog; notice that a data asset is retired | Two-way |
 | Automation & agent tooling | access requests | Two-way |
 | Mentoring & skill growth | coaching | Into the Technical Team |
 | Packaging & dissemination | service catalog | Two-way |
 | Automation & agent tooling | The customer off-boarding process the tools automate | Into the Technical Team |
-| Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
-| Consensus decisions & escalation | Consensus facilitation when the team's own hiring consensus fails | Two-way |
+| Project management | Kaizen and gemba walks for sharing process improvements between teams; a request for a walk | Two-way |
+| Consensus decisions & escalation | Consensus facilitation when the team cannot reach consensus, on any matter | Two-way |
+| CI/CD practices & pipeline tooling | Dependency-watch findings, for vulnerability tracking | Out to the team |
+| Packaging & dissemination | Security-relevant findings from adopters' fault reports, once, for vulnerability tracking | Out to the team |
+| MCP tool generation | Referral of a mapping that grants more than `permissions.yaml` allows | Out to the team |
+| Component sourcing (build or buy) | Licence advice, and a pointer to the licence clearance record | Into the Technical Team |
+| Team budget & profit-share allocation | The effect of a profit-rule or pricing-limit change, explained before the effective date | Into the Technical Team |
+| Advancement & transfer pathways | A transfer reported with the first TMLU marked pending | Into the Technical Team |
+| Onboarding & capability assessment | Lab access granted to an existing sandbox | Into the Technical Team |
+| Responsibilities & TMLUs | TMLU facilitation when negotiation or review stalls | Into the Technical Team |
 
 ### Management Team
 
@@ -168,21 +202,36 @@ The Management Team approves standards, receives technical priorities and risk, 
 | --- | --- | --- |
 | Component sourcing (build or buy) | billing requirements ⇄ standard billing service | Two-way |
 | Packaging & dissemination | service agreements: research, tools, methods | Two-way |
-| Technical standards | proposed ⇄ approved standards (Standards) | Two-way |
+| Technical standards | proposed ⇄ approved standards (Standards); a proposal returned with the reason | Two-way |
 | Technology research & experiments | technical priorities | Into the Technical Team |
 | Architecture decision practice (ADRs) | technical risk; risk insight back | Two-way |
 | Onboarding & capability assessment | new hires placed | Into the Technical Team |
-| Advancement & transfer pathways | advancement & transfer outcomes | Out to the team |
+| Advancement & transfer pathways | advancement & transfer outcomes, including a persistent mentor shortfall | Out to the team |
 | Technical standards | AI agent and backup-and-recovery requirements proposed for approval | Out to the team |
 | Component sourcing (build or buy) | Selection of vendors every product depends on | Out to the team |
 | Consensus decisions & escalation | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way |
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into the Technical Team |
-| Team budget & profit-share allocation | Expense and company-card spend reported against the team's budget | Into the Technical Team |
+| Team budget & profit-share allocation | Expense, company-card and supplier spend reported against the team's budget | Into the Technical Team |
 | Membership & hiring | A team member's resignation, passed on for the employment side | Out to the team |
 | Technical standards | Proposals to retire a standard, and advice on a team's request for an exception | Out to the team |
-| Technology portability & migration methods | The method for a mandatory change every team must make by a fixed date | Out to the team |
+| Technology portability & migration methods | A declared mandatory change that starts the method; the method for a mandatory change every team must make by a fixed date | Two-way |
 | CI/CD practices & pipeline tooling | The tooling for a mandatory change every team must make by a fixed date | Out to the team |
-| Consensus decisions & escalation | Hiring decisions escalated when consensus is still not reached after facilitation | Out to the team |
+| Consensus decisions & escalation | Any matter escalated when consensus is still not reached after facilitation; the outcome back to the team, which must then agree itself | Two-way |
+| Membership & hiring | Places offered to people affected by a collective measure | Out to the team |
+| Membership & hiring | Exit feedback in aggregate | Into the Technical Team |
+| Membership & hiring | The selected hire, by the Product Team's route | Out to the team |
+| Membership & hiring | A request for an unpublished role | Out to the team |
+| Onboarding & capability assessment | Role-changing outcomes, by name | Out to the team |
+| Onboarding & capability assessment | The technical skills framework, read to check its fit | Out to the team |
+| Advancement & transfer pathways | The published role and pay framework | Into the Technical Team |
+| Team budget & profit-share allocation | Bonus allocations | Out to the team |
+| Responsibilities & TMLUs | The fact of a long absence and of the return | Into the Technical Team |
+| Responsibilities & TMLUs | TMLU procedures and their changes | Into the Technical Team |
+| Responsibilities & TMLUs | The original TMLU when a termination case opens (the team keeps a copy) | Out to the team |
+| Project management | One approved risk report per cycle ("no risk" when there is none), with residual key-person dependency and continuity input | Out to the team |
+| Project management | Notice that a method or tooling for a mandatory change cannot be ready by the fixed date | Out to the team |
+| Automation & agent tooling | An account under the shared contract with an AI model provider; the provider selection | Two-way |
+| Component sourcing (build or buy) | Supplier-risk findings for the watch | Into the Technical Team |
 
 ## Editing the diagrams
 

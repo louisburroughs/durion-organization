@@ -36,7 +36,8 @@ operations:
       Do not use it when the team has not asked. It never chooses, approves or refuses a
       vendor, signs a contract, places an order or pays, and never sets, changes or waives a
       security requirement. The guidance binds nobody: the team may set it aside. It carries
-      out no sanctions or export screening and no vendor security check. Where the asker is not
+      out no sanctions or export screening and no vendor security check; it places the security
+      and privacy checks before the team's choice but makes none itself. Where the asker is not
       a Product Team, stop and raise the question. It does not compare quotes or set out
       sourcing routes.
     inputs:
@@ -64,6 +65,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When the guidance states security criteria."
+      - fact: "The data classification"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: conditional
+        note: "Sets which vendor security requirements apply, and so where the guidance places the security and privacy checks before the team's choice (steward survey, Data Management & Security 12)."
       - fact: "The standing selection guidance"
         from: "bss:subdomain/vendor-management"
         personal_data: false
@@ -77,13 +83,12 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "bss.not-ready.vendors-under-consideration-not-stated"
       - "bss.declined.vendor-choice-stays-with-team"
       - "bss.not-found.no-vendor-security-requirement-published"
       - "bss.not-found.no-vendor-selection-checklist-published"
-      - "bss.undecided.vendor-check-before-choice"
       - "bss.undecided.vendor-sanctions-screening-route"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/vendor-selection-guidance/issue-vendor-selection-guidance"
@@ -98,7 +103,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the guidance handed to the team was sound; never the team's criteria or its choice of vendor."
     open: true
-    open_note: "Contract open questions 1, 4, 5 and 6: no standing guidance is written, whether a check must come before the choice, how a vendor reaches sanctions and export screening, and which teams may ask."
+    open_note: "Contract open questions 1, 5 and 6: no standing guidance is written, how a vendor reaches sanctions and export screening, and which teams may ask. The checks coming before the team's choice is settled (guarantee 6; Data Management & Security 12)."
 
   - id: "bss:operation/vendor-selection-guidance/list-vendor-selection-guidance"
     purpose: "List the vendor selection guidance handed to teams, for the review afterwards."

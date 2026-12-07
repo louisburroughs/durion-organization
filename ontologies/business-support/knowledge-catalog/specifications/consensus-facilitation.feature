@@ -6,7 +6,9 @@
 # Written for bss:journey/new-team-self-management-start, stage 5, where the team is a Product Team.
 # Who may ask, how a request arrives and closes, the route for every matter, the order against
 # first TMLUs and the Business Support Team's own case follow the steward survey, Coaching &
-# Advice 1 to 6. No scenario covers what counts as consensus, when a failed consensus is a
+# Advice 1 to 6. A first TMLU not agreed after a transfer follows Team Management 6, a data
+# owner's request follows Data Management & Security 16, and the offer of a check of remaining
+# steps follows the Product Team's Management 11. No scenario covers what counts as consensus, when a failed consensus is a
 # persistent deadlock, what else is kept of a facilitation, or what AI may be given of what the
 # team says: all are open questions in the capability entry.
 Feature: Consensus facilitation
@@ -59,6 +61,27 @@ Feature: Consensus facilitation
     When it asks for consensus facilitation
     Then a Coaching & Advice member who is not party to the matter steps outside the debate and mediates
     And that member takes no side on the matter
+
+  Scenario: A first TMLU a transferred member and the team cannot agree is mediated by a member outside the debate
+    Given a member has transferred into a team
+    And the member and the team cannot agree the member's first TMLU
+    When the team asks for help
+    Then a Coaching & Advice member who steps outside the debate mediates, taking no side
+    And a first TMLU still not agreed goes to Governance for a new perspective and returns to the team
+    And the transfer stands
+
+  Scenario: A data owner asks for facilitation on a data problem it has not fixed
+    Given Data governance & stewardship reports a data quality problem that stays open
+    And the team that owns the data asks for facilitation on it
+    When the request reaches Consensus facilitation & escalation support
+    Then the owning team's discussion is facilitated so that it can reach its own decision
+    And nothing is facilitated on the problem unless the owner asks
+
+  Scenario: After a failed facilitation the check of remaining steps may be offered
+    Given a team's facilitated discussion has ended without consensus
+    When the facilitation ends
+    Then the Consensus facilitator may offer the team the check of the steps that remain before escalation
+    And the check is guidance, never a condition of escalation
 
   Scenario: What is said in a facilitated discussion stays behind the confidentiality wall
     Given a team's discussion has been facilitated

@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/off-boarding-process-development]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/product-team/knowledge-graph/graph.yaml, ontologies/technical/knowledge-graph/graph.yaml, pt:catalog/policy/team-carries-out-customer-off-boarding, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/capability/subscription-end-data-handling, bss:catalog/capability/contract-obligation-advice, pt:catalog/contract/customer-off-boarding, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13)"]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/product-team/knowledge-graph/graph.yaml, ontologies/technical/knowledge-graph/graph.yaml, pt:catalog/policy/team-carries-out-customer-off-boarding, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/capability/subscription-end-data-handling, bss:catalog/capability/contract-obligation-advice, pt:catalog/contract/customer-off-boarding, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 15)"]
 ---
 
 # Off-boarding process development
@@ -59,10 +59,10 @@ Settled by a recorded source:
 - **The tools are the Technical Team's to build, and it runs nothing**: the team runs them on its own product ([Product Team policy](../../../product-team/knowledge-catalog/policies/team-carries-out-customer-off-boarding.md), statement 4).
 - **Only part of the process binds** (Legal 13). The data rules, legal holds and contract obligations inside the published process bind a Product Team; the rest of the process is a service the team may depart from, with a recorded reason.
 - **A customer non-renewal enters the process** (Legal 9): it is recorded in Sales & customer contracts' register and goes to off-boarding; a written notice is prepared only where the contract requires one.
+- **The process and the data rules are drafted in parallel** (Data Management & Security 15): only the process's data steps wait for approved rules, and the rules and the privacy check reach Automation & agent tooling inside the process Contract support supplies.
 
 Not settled; each is an open question:
 
-- No approved data rules exist when the process is to be published.
 - A customer contract's ending terms and a data rule differ.
 - Customer contracts differ from each other in what they provide for their ending.
 - A product is retired and every subscription ends at once.
@@ -101,7 +101,7 @@ The RAG holds no source on the ending of a subscription, on cancellation or rene
 
 1. *Closed by Legal 13:* the data rules, legal holds and contract obligations inside the process bind; the rest is a service a team may depart from with a recorded reason. The Product Team's off-boarding contract ("follows the process supplied from Contract support, and no other") now states an old position (listed for `pt-customer-experience`). Where the reason is recorded is open.
 2. Is there one process for every product, or one per product or per contract form? The journey speaks of "a standard off-boarding process"; customer contracts may differ.
-3. Whether the process may be published before the data rules are approved, and what a team does meanwhile. None is written yet.
+3. *Closed by Data Management & Security 15 (7 December 2026):* the process and the data rules are drafted in parallel, and only the data steps wait for approved rules.
 4. Which prevails where a customer contract's ending terms and a data rule differ (the same question as subscription-end data handling, contract open question 3).
 5. Hand-overs with no context-map row: the contract ending terms in from Sales & customer contracts; the data rules in from Records management & retention; feedback in from Customer success & accounts (the row runs out to the team only); the process to DevOps and Pricing & subscriptions, whose steps it holds; publication through the service catalog (`bss:journey/customer-off-boarding-process-development`, stage 4, uses service catalog publication).
 6. Who, if anyone, releases the process besides the Contract counsel, for example the Records manager or the Privacy officer for its data steps, or the Product Teams it was "agreed with" (graph, mode reason). What "agreed with Product Teams" requires is not recorded.

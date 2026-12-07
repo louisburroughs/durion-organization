@@ -10,11 +10,11 @@
 #          ontologies/business-support/domain-models/domain-map.md (Consensus facilitation & escalation support),
 #          Management domain map, Decisions from review, 7 December 2026 ("When the Management Team cannot reach consensus on
 #          its own matter and coaching has not settled it, does the CEO's or the CTO's answer settle it?"; steward survey
-#          Team Management 2)
+#          Team Management 2), ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
 # rules: pt:catalog/invariant/consensus-not-voting (extended to the Management Team by its domain map). The route itself
 #        rests on the recorded decisions; no policy in a catalog states it.
 # Not covered, because undecided: when a failed consensus counts as a deadlock; which matters fall under which subject,
-# and which matters are weighty enough; a deadlock the decider is party to; a reserved matter on which the CEO and the CTO
+# and which matters are weighty enough; a deadlock on the team's own matter that the decider is party to; a reserved matter on which the CEO and the CTO
 # do not agree; what happens when the team still cannot reach consensus after direction.
 # See Open questions in capabilities/own-deadlock-handling.md.
 Feature: Own-deadlock handling
@@ -84,5 +84,19 @@ Feature: Own-deadlock handling
   Scenario: Another team's deadlock is not handled as the Management Team's own
     Given a Product, Business Support or Technical Team has escalated a matter it cannot decide by consensus
     When the matter reaches the Management Team
-    Then it is resolved in Governance as an escalated deadlock
-    And this route applies only if the Management Team itself cannot reach consensus on a decision of its own
+    Then it is resolved in Governance as an escalated deadlock, by the Management Team's consensus
+    And this route applies only if the Management Team itself cannot reach consensus
+
+  Scenario: The Management Team cannot agree on an escalated deadlock
+    Given Governance is resolving another team's escalated deadlock by the Management Team's consensus
+    And the Management Team cannot reach consensus on it
+    When the Management Team consensus facilitator recognizes the deadlock
+    Then the Management Team's own-deadlock route applies to the Management Team's decision
+    And the escalating team is told that the matter has stalled
+
+  Scenario: A CEO or CTO who is party to an escalated matter steps aside
+    Given the Management Team's deadlock on an escalated matter goes to the CEO or the CTO
+    And one of the CEO and the CTO is party to the matter
+    When the matter is referred
+    Then that executive steps aside
+    And the other answers it

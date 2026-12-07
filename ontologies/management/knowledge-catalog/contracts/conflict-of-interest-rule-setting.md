@@ -15,6 +15,11 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
 ---
 
 # Conflict-of-interest rule setting: capability contract
@@ -28,20 +33,20 @@ Promises every team one conflict-of-interest rule in force, changed only by a de
 | A change need | That the rule is due for review, a law has changed, a gap was exposed or a team asks for a change; never a case about a person | Governance (journey stage 1); a team, as a request | no | when a change starts |
 | Feedback from applying the rule | What applying the rule showed, with no person named | Management Team consensus facilitator (graph; candidate). Open: no context-map row | no | Open |
 | A proposed rule, or a change to it | A draft; never the rule | Governance rules steward (graph; candidate) | no | when the rule is set or changed |
-| The decision on the rule or the change | That it is decided. Open: who decides (entry, open question 2) | Open | no | before a change is in force |
+| The decision on the rule or the change | That the Management Team decided it by consensus (Strategy & Governance 1 and 3) | Management Team (Consensus decisions & escalation) | no | before a change is in force |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The conflict-of-interest rule in force | The rule every team applies in its consensus decisions; content not recorded | Each team's Consensus decisions & escalation (Product, Business Support and Technical Teams; context-map rows). The Management Team's own: Open, no row | no |
+| The conflict-of-interest rule in force | The rule every team applies in its consensus decisions, before a deadlock decision and before an investigation; content as in the policy, points 4 to 8 | Each team's Consensus decisions & escalation (Product, Business Support and Technical Teams; context-map rows). The Management Team's own: Open, no row | no |
 | That the rule has changed | A fact about the rule | The same | no |
 | The decided rule, for documentation | The text to document and publish | Operating procedure documentation (Governance) | no |
 
 ## Preconditions
 
-1. For a change to be in force: it has been decided ("A drafted change to the rule is not in force until it is decided"). Open: by whom.
-2. For the rule to be given: a conflict-of-interest rule is in force ("Every team receives the conflict-of-interest rule in force"). Open: none is recorded yet.
+1. For a change to be in force: the Management Team has decided it by consensus ("A drafted change to the rule is not in force until it is decided"; Strategy & Governance 1 and 3).
+2. For the rule to be given: a conflict-of-interest rule is in force ("Every team receives the conflict-of-interest rule in force"). Its content is decided (policy, points 4 to 8); its text is not yet published.
 
 ## Guarantees
 
@@ -49,6 +54,8 @@ Promises every team one conflict-of-interest rule in force, changed only by a de
 2. A draft is never given as the rule ("A drafted change to the rule is not in force until it is decided").
 3. A team's wish for a change is taken as a change need, and the rule in force stands until a change is decided ("A team applies the rule and does not set it").
 4. Setting the rule handles nobody's personal stake and takes in no fact about a member or a stake ("Setting the rule handles nobody's personal stake").
+5. The rule in force states that a member with a personal stake declares it and stands aside; that a decision every decider shares in goes ahead with every stake declared; that anyone may raise a stake and the handling is recorded only if disputed; where a disputed stake goes; and that the deciding team applies the check before a deadlock decision or an investigation ("The rule says declare and stand aside, and a shared stake goes ahead"; policy, points 4 to 8).
+6. A check of a particular person or decision against the rule is made by the deciding team, not here ("Applying the rule to a case is the deciding team's"; Strategy & Governance 3).
 
 ## Error behaviour
 
@@ -58,10 +65,9 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); all are new
 | --- | --- | --- | --- |
 | The rule is asked for and none is in force | `mgmt.not-found.conflict-of-interest-rule-not-in-force` | No draft is given in its place (guarantee 2) | Stops; the applying team's own code then holds (for example `mgmt.undecided.personal-stake-in-decision`) |
 | A drafted change is to be put in force and no decision on it is recorded | `mgmt.not-ready.conflict-of-interest-rule-change-not-decided` | The rule in force stands | Takes the draft to the decision |
-| No rule says who decides the conflict-of-interest rule, or whether the board approves it | `mgmt.undecided.conflict-of-interest-rule-decision-authority` | No change comes into force | Stops and raises the open question (entry, open question 2) |
 | A team, or anyone outside Governance, sets or changes the rule | `mgmt.not-permitted.conflict-of-interest-rule-set-outside-governance` | The rule in force stands (guarantees 1 and 3) | Brings the wish to Governance as a change need |
 | The rule changes while a decision it bears on is under way | `mgmt.undecided.conflict-of-interest-rule-changed-mid-decision` | Open | Stops and raises the open question (entry, open question 6) |
-| This capability is asked to check a particular person or decision against the rule | `mgmt.undecided.conflict-of-interest-case-check-not-placed` | No finding about a person is made or kept here (guarantee 4) | Stops and raises the open question (entry, open questions 3 and 4) |
+| This capability is asked to check a particular person or decision against the rule | `mgmt.not-permitted.conflict-of-interest-case-check-outside-deciding-team` | No finding about a person is made or kept here (guarantees 4 and 6) | Applies the check in the deciding team |
 
 ## Rules enforced
 
@@ -88,7 +94,7 @@ Edges inside `mgmt:journey/operating-rule-revision`.
 
 ## Open questions
 
-1. The content of the rule, and who decides it (entry, open questions 1 and 2). Preconditions 1 and 2 cannot be met until both are answered.
-2. Whether checking a person or a decision against the rule belongs here (entry, open questions 3 and 4). The contract promises only the rule; the journeys that stage a check on this capability have nothing to call.
+1. *Settled*: the content (policy, points 4 to 8) and who decides (Strategy & Governance 1 and 3). Left open: what standing aside covers in detail.
+2. *Settled* (Strategy & Governance 3): the deciding team checks a case. The journeys that stage a check on this capability need re-pointing in the graph.
 3. No context-map row carries the rule to the Management Team's own Consensus decisions & escalation or to Business Support's Consensus facilitation & escalation support, or feedback from applying it back to Governance.
 4. Guarantee 2 rests on a candidate journey stage.

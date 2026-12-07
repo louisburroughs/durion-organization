@@ -5,11 +5,12 @@
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 3),
 #          ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; purpose; Decisions from review on standards),
-#          ontologies/technical/domain-models/context-map.md (open host service), guidelines rules 2 and 5, guide 3
+#          ontologies/technical/domain-models/context-map.md (open host service), guidelines rules 2 and 5, guide 3,
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 10)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
 # "Method revision" is a proposed name.
-# Not covered, because undecided: the node and edge types of a product graph; the quality criteria; which
-# Product Team subdomain receives the method. See Open questions in capabilities/knowledge-graph-and-catalog-method.md.
+# Not covered, because undecided: the node and edge types of a product graph; the quality criteria; what the
+# ambiguity criteria say; which Product Team subdomain receives the method. See Open questions in capabilities/knowledge-graph-and-catalog-method.md.
 Feature: Knowledge graph and catalog method
 
   Scenario: An approved method version is offered to Product Teams
@@ -36,3 +37,10 @@ Feature: Knowledge graph and catalog method
     When the Ontology methodologist decides it should bind teams
     Then it is taken to the revision of the product-ontology guidelines
     And it binds no team until the Management Team's Standards subdomain has approved it
+
+  Scenario: The ambiguity criteria are written before a domain agent method is trialled
+    Given a version of a domain agent method is to be trialled in Domain agent methods
+    And the Ontology methodologist has not written the ambiguity criteria
+    When the trial and the missed-ambiguity test are to start
+    Then no ambiguity criterion is handed to Domain agent methods on an assumption
+    And the Ontology methodologist writes the criteria first

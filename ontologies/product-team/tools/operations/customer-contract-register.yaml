@@ -42,12 +42,17 @@ operations:
         personal_data: true
         required: conditional
         note: "When terms change or the contract ends; brought by the Account executive, the Customer success partner or the Retirement coordinator."
+      - fact: "A customer non-renewal"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+        note: "When a contract is not renewed: recorded only on the team's consensus or as a renewal not agreed or not signed returned from Renewal management; a written notice only where the contract requires one; then it goes to off-boarding (steward survey, Legal 9 and 10; contract guarantee 8)."
     outputs:
       - fact: "The proposed entry"
         to: "pt:role/account-executive"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 8]
     errors:
       - "pt.not-ready.customer-contract-not-signed"
       - "pt.undecided.register-entry-content"
@@ -170,6 +175,9 @@ operations:
       - fact: "The service levels promised to each customer"
         to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
+      - fact: "The service levels promised to each customer"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
     preconditions: [2]
     guarantees: [2, 4]
     errors:
@@ -183,10 +191,11 @@ operations:
         - "pt:role/pricing-steward"
         - "pt:role/account-executive"
         - "pt:role/customer-success-partner"
+        - "pt:role/support-specialist"
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The personal-data flag assumes customers are organizations; where a customer is a person it is open (cross-domain contract, Exposed)."
+    open_note: "The personal-data flag assumes customers are organizations; where a customer is a person it is open (cross-domain contract, Exposed). Customer support reads the promised service levels by decision (steward survey, Customer Experience 6); its context-map row is to be added."
 
   - id: "pt:operation/customer-contract-register/read-register-entry"
     purpose: "Read a confirmed entry: the signed contract and what it obliges the team to do."

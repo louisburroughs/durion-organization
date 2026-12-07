@@ -6,20 +6,29 @@
 #          "Who measures and improves the company's own processes", "Who organizes the kaizen and gemba walks"),
 #          ontologies/business-support/knowledge-graph/graph.yaml (description, mode and edges of the capability;
 #          bss:journey/team-process-improvement stage 4; bss:journey/kaizen-gemba-walk), bss:catalog/contract/team-process-improvement
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4, Team Management 14)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4, Team Management 14,
+#          Coaching & Advice 9, Coaching & Advice 10)
 # rules: pt:catalog/invariant/consensus-not-voting
 # Decided 7 December 2026 (steward survey): showing a change needs no consensus of its own (Team Management 4);
 # a walk shows only the process, with no coaching content and nothing that identifies a member unless that member
-# agrees (Team Management 14).
-# Not covered, because undecided: how often walks are held and in what form; whether an AI agent may prepare or
-# record for the team.
+# agrees (Team Management 14); a walk is optional and has no cadence, and a team's offer starts one (Coaching &
+# Advice 9); only a change the team offers, saying it is in use, reaches a walk (Coaching & Advice 10).
+# Not covered, because undecided: the form of a walk; whether an AI agent may prepare or record for the team.
 Feature: Cross-team improvement sharing
 
   Scenario: A carried-out process change is shown at a kaizen and gemba walk
     Given the Business Support Team has carried out a process change it adopted by consensus
-    And a kaizen and gemba walk is organized in team and individual coaching
-    When the Business Support work coordinator offers the process change for the walk
-    Then the process change is shown to the other teams at the walk
+    And the change is in use
+    When the Business Support work coordinator offers the process change for a walk, saying it is in use
+    Then the process change is shown to the other teams at a walk hosted in team and individual coaching
+
+  # Steward survey, Coaching & Advice 9 and 10 (7 December 2026).
+  Scenario: A walk is optional and starts on the team's offer
+    Given no kaizen and gemba walk is organized
+    When the Business Support work coordinator offers a process change that is in use
+    Then the offer starts a walk in team and individual coaching
+    And the team may decline to take part in a walk another team starts
+    And nothing in the team waits on a walk
 
   # Steward survey, Team Management 4 (7 December 2026).
   Scenario: Offering a change to show needs no consensus of its own

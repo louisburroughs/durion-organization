@@ -79,6 +79,7 @@ Edges to capabilities of `bss:journey/member-hiring`.
 | `bss:capability/non-hire-record-disposal` | requires | `bss:capability/applicant-record-keeping` | The disposal contract's input "Non-hire records ... already held in Candidate screening support" holds only because the record was kept (guarantee 5) |
 | `bss:capability/applicant-record-keeping` | parallel_with | `bss:capability/preliminary-candidate-screening` | Screening steps are recorded as they happen (graph mode reason) |
 | `bss:capability/member-selection` | precedes | `bss:capability/applicant-record-keeping` | Only for its end: who was not hired is known once the team has selected (stage 6 before stage 8) |
+| `pt:capability/member-selection-and-hiring` | triggers | `bss:capability/applicant-record-keeping` | Guarantee 8: the team's hand-over notice triggers the transfer of the selected person's record (Management 3; proposed by `pt-management`, not yet in the graph) |
 
 ## Links
 
@@ -90,7 +91,7 @@ Edges to capabilities of `bss:journey/member-hiring`.
 
 ## Open questions
 
-1. No context-map row and no capability carries the selected candidate's details from Candidate screening support to Talent acquisition (entry, open question 3). Needs agreement from `mgmt-human-resources`.
+1. *Decided (Management 3):* the selected person's record goes directly to Human Resources on the team's hand-over notice (guarantee 8). Still open: the receiving Human Resources subdomain (Talent acquisition, to confirm with `mgmt-human-resources`), the context-map link (to be added) and no cross-domain contract or event yet carries the notice or the record. Does a Business Support Team hand-over (from its own Membership & hiring) send the same notice? Not said.
 2. No context-map row carries privacy requirements from Privacy & data protection, access control from Identity & access management, or the retention schedule and legal holds from Records management & retention, to Candidate screening support. Contracts for these are for `bss-data-management-security`.
 3. No context-map row gives the Business Support Team's own Membership & hiring sight of the record, or carries the end of its hiring; the cross-domain contract with Product Teams lists "End of the hiring" as *Proposed* only.
 4. The journey places this capability at stage 8 only; the record starts at stage 4 (entry, open question 1). The answer would change the journey's stages.

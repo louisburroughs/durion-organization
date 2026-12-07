@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/tmlu-procedure-guidance]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 11)]
 ---
 
 # TMLU procedure guidance
@@ -25,6 +25,8 @@ Candidates from the graph; none is agreed.
 ## How it is done
 
 Candidate, from the graph (basis: proposal): **AI-autonomous**, secondarily AI-assisted, **in-house**. "Explaining Management's published TMLU procedures is question answering from a fixed source; a person helps with unusual cases."
+
+Decided since: the explanation is AI-led and human-approved; a person in the TMLU facilitator role approves each explanation before it reaches the team (Technical Team steward survey, Team Management 11, which belongs to Business Support). The graph's mode is not yet changed, so the tool design still has review after the effect (open question 8).
 
 ## Starts when
 
@@ -87,5 +89,5 @@ This entry, its specification and its contract were written for the first of the
 5. Other teams. The context map carries TMLU facilitation to Product Teams only; no row carries it to the Technical Team or the Management Team. The Business Support Team's own case proceeds, with help from a Coaching & Advice member not party to the matter or an outside coach the team buys within its limits (steward survey, Coaching & Advice 6). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13); whether TMLU facilitation serves them is not decided.
 6. Whether an explanation is kept, where and for how long, and whether a team's question (which may describe a named member's case) is personal data held in TMLU facilitation. The retention schedule reaches it; no period is recorded.
 7. A change to the procedures: how it reaches TMLU facilitation, and what happens to explanations already given and to TMLUs under negotiation (`bss:journey/tmlu-procedure-change-rollout`).
-8. The mode is a proposal. A person in the TMLU facilitator role reviews the AI's explanation (steward survey, Coaching & Advice 7). "AI-autonomous" means an explanation reaches the team before that person has seen it, with review afterwards; whether that is acceptable for a text with standing in employment matters is not decided, and no law on AI use in employment matters is in the RAG (US federal and the states involved, which are not listed; Canada). The operating model (a working draft) says "AI must not make consequential personnel decisions"; an explanation decides nothing, and no recorded decision draws the line.
+8. Partly closed: a person in the TMLU facilitator role approves each explanation before it reaches the team, so the mode is AI-led and human-approved (steward survey, Coaching & Advice 7; Technical Team steward survey, Team Management 11). The graph still has AI-autonomous, and the tool design follows the graph until it is changed. No law on AI use in employment matters is in the RAG (US federal and the states involved, which are not listed; Canada). The operating model (a working draft) says "AI must not make consequential personnel decisions"; an explanation decides nothing, and no recorded decision draws the line.
 9. Whether the TMLU procedures have any effect in employment law (US: Delaware for the entity, federal law and the states where members work, which are not listed; Canada by province). No legal source is in the RAG.

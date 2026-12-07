@@ -63,8 +63,10 @@ Promises every Product Team's SRE that a version of the monitoring tooling offer
 4. Provided, not run: the Technical Team installs, operates and monitors nothing in a product, sets no product's targets and handles no incident; the Product Team's Site reliability engineer installs and operates the tooling ("The Product Team installs and operates the tooling; the Technical Team runs nothing"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations").
 5. Where the tooling carries an agent's action trail, the Product Team holding the logs carries out the retention schedule and legal holds that Records management & retention sets; the Technical Team sets no retention period and disposes of no agent log ("The team holding an agent's logs carries out the retention schedule and legal holds"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`; Technical domain map, Decisions from review).
 6. Offered tooling binds no team; only a standard approved in Standards binds ("Offered monitoring tooling binds no team"; Technical domain map, purpose and Decisions from review, "Who approves technical standards?").
+7. No agent action trail is built here; the trail component built in Automation & agent tooling is fitted only after its sandbox demonstration and release (precondition 4; decision, AI & Agent Engineering 6).
+8. A fault in tooling offered here that is not a packaged innovation is handled in this subdomain, which warns its adopters using the one register; it does not go through Adopter fault notification (decision, Experimentation & Innovation 4; no scenario states it).
 
-It promises nothing about the line with Observability pattern adoption or Agent action observability, about a team's monitoring need, about what the approval checks, about what personal data the tooling captures or about retiring a version (entry, open questions 1 to 6).
+It promises nothing about the line with Observability pattern adoption, about whether agent observability is part of this capability, about a team's monitoring need, about what the approval checks, about what personal data the tooling captures or about retiring a version (entry, open questions 1 to 6).
 
 ## Error behaviour
 
@@ -99,7 +101,7 @@ Edges to other capabilities of `tech:journey/agent-action-trail-tooling-release`
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Agent action trail tooling (`tech:capability/agent-action-trail-tooling`) | precedes | Monitoring tooling provision | Stage 2 builds the trail tooling; stage 3 fits it to the monitoring tooling. Not `requires`: the trail tooling's own contract takes the monitoring tooling as an input, no row carries either side, and the split is not settled (entry, open questions 2 and 7) |
+| Agent action trail tooling (`tech:capability/agent-action-trail-tooling`) | precedes | Monitoring tooling provision | Stage 2 builds the trail tooling; stage 3 fits it to the monitoring tooling, only after its sandbox demonstration and release (precondition 4; decision, AI & Agent Engineering 6). Not `requires`: fitting the trail is one call among several (precondition 1), and no row carries either side (entry, open question 7) |
 | Monitoring tooling provision | parallel_with | Agent action observability (`tech:capability/agent-action-observability`) | Both in stage 3, same subdomain; neither contract names an input from the other, and the line between them is open (entry, open question 2) |
 | Monitoring tooling provision | precedes | Reliability monitoring (`pt:capability/reliability-monitoring`) | Stage 3 before stage 5; Reliability monitoring lists "Observability practices and tooling" as an input whose need is Open, so not `requires` |
 
@@ -116,7 +118,7 @@ Not reported: edges with Retention schedule management and Legal hold handling (
 ## Open questions
 
 1. The line with Observability pattern adoption (entry, open question 1; for the steward).
-2. The line with Agent action observability, and what is fitted for an agent's trail (entry, open question 2; for the steward).
+2. The line with Agent action observability (entry, open question 2; for the steward). *Partly closed* (AI & Agent Engineering 6): the trail is built in Automation & agent tooling and fitted here after release (guarantee 7).
 3. A team's monitoring need, with no row (entry, open question 3).
 4. What the approval of a version checks, and the Reliability practice engineer's part (entry, open question 4).
 5. Personal data in what the tooling captures and which policy applies (entry, open question 5). No law is stated: what US law (federal and the states involved, not listed) and Canadian law allow monitoring to capture has no source in the RAG.

@@ -2376,12 +2376,10 @@ nodes:
           roles: ["pt:role/product-engineer", "pt:role/onboarding-specialist"]
         - name: "Customer acceptance of the setup"
           roles: ["pt:role/onboarding-specialist", "pt:role/account-executive"]
-          gap: "Acceptance criteria and what happens when a customer does not accept are not defined in the domain map."
         - name: "Initial training of the customer's users"
           roles: ["pt:role/education-content-author", "pt:role/onboarding-specialist"]
         - name: "Hand-over to customer success"
           roles: ["pt:role/onboarding-specialist", "pt:role/customer-success-partner"]
-          gap: "The point at which onboarding ends and the relationship passes to Customer success & accounts is not defined."
   - id: pt:journey/support-request-resolution
     type: Journey
     label: "Resolving a customer support request"
@@ -2420,7 +2418,6 @@ nodes:
       stages:
         - name: "Recognition and recording of the complaint"
           roles: ["pt:role/support-specialist"]
-          gap: "No capability distinguishes a complaint from an ordinary support request; whether complaints have their own handling is not decided."
         - name: "Investigation against the contract and the catalog"
           roles: ["pt:role/support-specialist", "pt:role/customer-success-partner"]
         - name: "Choice of remedy"
@@ -2551,8 +2548,10 @@ nodes:
           roles: ["pt:role/account-executive"]
         - name: "Change of the subscription"
           roles: ["pt:role/pricing-steward", "pt:role/customer-success-partner"]
-        - name: "Additional setup and training"
-          roles: ["pt:role/onboarding-specialist", "pt:role/education-content-author"]
+        - name: "Additional setup"
+          roles: ["pt:role/onboarding-specialist"]
+        - name: "Additional training"
+          roles: ["pt:role/education-content-author", "pt:role/onboarding-specialist"]
   - id: pt:journey/customer-account-review
     type: Journey
     label: "Customer account review cycle"
@@ -2593,7 +2592,6 @@ nodes:
           roles: ["pt:role/customer-success-partner", "pt:role/support-specialist"]
         - name: "Recovery actions"
           roles: ["pt:role/customer-success-partner", "pt:role/education-content-author", "pt:role/support-specialist"]
-          gap: "No capability names a recovery plan for an at-risk account; the actions draw on training, support and the roadmap."
         - name: "Check of the result"
           roles: ["pt:role/customer-success-partner"]
         - name: "Passing of the cause as a customer signal"
@@ -2691,7 +2689,6 @@ nodes:
           roles: ["pt:role/education-content-author", "pt:role/catalog-steward"]
         - name: "Accessibility check of the content"
           roles: ["pt:role/education-content-author", "pt:role/product-designer"]
-          gap: "No capability covers the accessibility of help content and training; Accessibility design covers the product interface."
         - name: "Publication and notice to support"
           roles: ["pt:role/education-content-author", "pt:role/support-specialist"]
   - id: pt:journey/release-education-readiness
@@ -2820,15 +2817,14 @@ nodes:
         - name: "Collection of people, purchasing and Business Support usage costs"
           roles: ["pt:role/membership-coordinator", "pt:role/team-purchasing-coordinator", "bss:role/service-demand-analyst"]
           gap: "Whether Business Support services are charged to a team's budget, and on what basis, is not recorded in the domain maps."
-        - name: "Budget advice from Business Support"
-          roles: ["bss:role/pricing-and-budget-advisor", "pt:role/team-finance-steward"]
         - name: "Drafting of the operating budget"
           roles: ["pt:role/team-finance-steward", "pt:role/pricing-steward", "pt:role/membership-coordinator", "pt:role/team-purchasing-coordinator"]
+        - name: "Budget advice from Business Support"
+          roles: ["bss:role/pricing-and-budget-advisor", "pt:role/team-finance-steward"]
         - name: "Agreement of the budget by consensus"
           roles: ["pt:role/consensus-facilitator", "pt:role/team-finance-steward"]
         - name: "Registration of the agreed budget in the books"
           roles: ["mgmt:role/financial-controller"]
-          gap: "No agreed message carries the team's agreed budget to the Management Team's books; the context map only shows spend reported back against it."
   - id: pt:journey/new-product-initial-budget
     type: Journey
     label: "Funding and first budget for a newly authorized product"
@@ -2864,7 +2860,7 @@ nodes:
       stages:
         - name: "Collection of spend and revenue reports"
           roles: ["mgmt:role/payables-specialist", "bss:role/service-demand-analyst", "pt:role/business-analyst", "pt:role/team-finance-steward"]
-        - name: "Inclusion of service credit and refund costs"
+        - name: "Inclusion of issued credits and refunds as a cost from the books"
           roles: ["pt:role/customer-success-partner", "mgmt:role/billing-operations-specialist", "bss:role/service-credit-financial-advisor"]
         - name: "Comparison of actuals with budget"
           roles: ["pt:role/team-finance-steward", "pt:role/team-purchasing-coordinator", "pt:role/membership-coordinator"]
@@ -2905,7 +2901,7 @@ nodes:
       basis: proposal
       kind: cycle
       trigger: "Budget planning begins, or prices, plans, usage or infrastructure costs change materially"
-      outcome: "An agreed forecast of revenue and costs is available to the team"
+      outcome: "An approved forecast of revenue and costs is available to the team"
       hands_from: ["Go-to-Market: revenue expectation forecasting", "Product Development: capacity and cost planning"]
       hands_to: ["pt-finance: operating-budget-setting", "Go-to-Market: price setting"]
       stages:
@@ -3000,9 +2996,8 @@ nodes:
           roles: ["mgmt:role/people-and-pay-framework-steward", "pt:role/profit-participation-steward"]
         - name: "Design or update of the bonus structure"
           roles: ["pt:role/profit-participation-steward", "pt:role/membership-coordinator", "pt:role/tmlu-steward"]
-        - name: "Agreement of the structure and allocations by consensus"
+        - name: "Agreement of the standing bonus structure by consensus"
           roles: ["pt:role/consensus-facilitator", "pt:role/profit-participation-steward"]
-          gap: "How a member's own interest in a bonus allocation is handled is not stated beyond the conflict-of-interest rule."
         - name: "Submission of bonus allocations for payout"
           roles: ["pt:role/profit-participation-steward", "mgmt:role/payroll-and-benefits-administrator"]
   - id: pt:journey/profit-funded-marketing-and-r-d
@@ -16736,7 +16731,7 @@ edges:
     to: pt:capability/customer-training-delivery
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/account-expansion
     to: pt:domain/customer-experience
     type: relates_to
@@ -16798,7 +16793,7 @@ edges:
     props:
       stage: 3
   - from: pt:journey/at-risk-account-recovery
-    to: pt:capability/account-health-monitoring
+    to: pt:capability/customer-account-reviews
     type: uses
     props:
       stage: 4
@@ -17266,27 +17261,27 @@ edges:
     to: bss:capability/budget-planning-advice
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/operating-budget-setting
     to: bss:capability/expense-advice
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/operating-budget-setting
     to: bss:capability/funding-and-phasing-options
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/operating-budget-setting
     to: bss:capability/budget-and-limit-guidance
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/operating-budget-setting
     to: pt:capability/operating-budget-planning
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: pt:journey/operating-budget-setting
     to: pt:capability/consensus-decision-making
     type: uses
@@ -17363,7 +17358,7 @@ edges:
     props:
       home: true
   - from: pt:journey/budget-tracking-and-variance
-    to: mgmt:capability/budget-spend-tracking
+    to: mgmt:capability/team-spend-reporting
     type: uses
     props:
       stage: 1
@@ -17394,11 +17389,6 @@ edges:
       stage: 2
   - from: pt:journey/budget-tracking-and-variance
     to: mgmt:capability/refund-and-credit-issuance
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/budget-tracking-and-variance
-    to: bss:capability/credit-and-refund-advice
     type: uses
     props:
       stage: 2
@@ -17463,22 +17453,7 @@ edges:
     props:
       stage: 3
   - from: pt:journey/budget-revision
-    to: pt:capability/trade-off-reporting
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/budget-revision
-    to: pt:capability/product-results-reporting
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/budget-revision
     to: mgmt:capability/capital-allocation
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/budget-revision
-    to: mgmt:capability/team-spending-decisions
     type: uses
     props:
       stage: 4
@@ -17527,11 +17502,6 @@ edges:
     type: uses
     props:
       stage: 4
-  - from: pt:journey/revenue-and-cost-forecast
-    to: pt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 5
   - from: pt:journey/revenue-and-cost-forecast
     to: pt:domain/finance
     type: relates_to
@@ -17818,7 +17788,7 @@ edges:
     props:
       stage: 6
   - from: pt:journey/product-purchase-to-payment
-    to: mgmt:capability/budget-spend-tracking
+    to: mgmt:capability/team-spend-reporting
     type: uses
     props:
       stage: 7
@@ -17983,7 +17953,7 @@ edges:
     props:
       stage: 2
   - from: pt:journey/team-vendor-exit
-    to: bss:capability/vendor-dependency-advice
+    to: bss:capability/renewal-and-exit-advice
     type: uses
     props:
       stage: 2
@@ -18769,11 +18739,6 @@ edges:
       stage: 4
   - from: pt:journey/product-launch
     to: pt:capability/release-planning-and-rollback
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/product-launch
-    to: pt:capability/user-guide-and-help-content-authoring
     type: uses
     props:
       stage: 4
@@ -24543,10 +24508,10 @@ edges:
       note: "Stage 3 before stage 4; no source makes the record a precondition of the payout."
   - from: pt:capability/bonus-structure-design
     to: mgmt:capability/bonus-payout
-    type: precedes
+    type: triggers
     props:
-      basis: "pt:journey/bonus-structure-and-payout stages"
-      note: "Stage 2 before stage 4; the payout does not test the structure."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)"
+      note: "Profit participation allocation keeps the per-member allocations in its own record and sends them to Payroll & benefits."
   - from: pt:capability/bonus-structure-design
     to: pt:capability/consensus-decision-making
     type: requires
@@ -25317,12 +25282,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md (Setting the team's operating budget, stage 1)"
       note: "Both in stage 1; no source shows either using the other's output."
-  - from: pt:capability/revenue-expectation-forecasting
-    to: pt:capability/operating-budget-planning
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/knowledge-catalog/contracts/operating-budget-planning.md"
-      note: "Stage 1 before stage 4; the expectations are handed to the budget (pt:journey/revenue-expectation stage 3). Not requires: the budget contract names no revenue expectations among its preconditions."
   - from: pt:capability/roadmap-prioritization
     to: pt:capability/commitment-and-capacity-matching
     type: precedes
@@ -25335,12 +25294,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Both are in stage 2; no source orders or relates them."
-  - from: pt:capability/commitment-and-capacity-matching
-    to: pt:capability/operating-budget-planning
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 2 before stage 4; no source shows the draft budget uses an output of the matching."
   - from: pt:capability/revenue-and-cost-forecasting
     to: pt:capability/capacity-and-cost-planning
     type: requires
@@ -27138,10 +27091,10 @@ edges:
     props:
       role: "shared-meaning"
   - from: pt:capability/key-dependency-tracking
-    to: bss:capability/vendor-dependency-advice
+    to: bss:capability/renewal-and-exit-advice
     type: precedes
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/team-vendor-exit)"
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15); ontologies/product-team/domain-models/journey-map.md (pt:journey/team-vendor-exit)"
       note: "Stage 1 before stage 2; the team states the dependency itself, no row carries it."
   - from: pt:capability/reliability-monitoring
     to: bss:capability/vendor-dependency-advice
@@ -30137,14 +30090,14 @@ edges:
     to: pt:capability/customer-training-delivery
     type: precedes
     props:
-      basis: "pt:catalog/contract/customer-account-reviews, Related capabilities"
-      note: "Stage 2 before stage 3; no recovery plan capability is named, so no precondition rests on the diagnosed cause"
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 3); pt:catalog/contract/customer-account-reviews, Related capabilities"
+      note: "Recovery actions are agreed in customer account reviews as review follow-ups and may call for training. Not requires: training also starts from other journeys."
   - from: pt:capability/customer-account-reviews
     to: pt:capability/support-request-handling
-    type: precedes
+    type: triggers
     props:
-      basis: "pt:catalog/contract/customer-account-reviews, Related capabilities"
-      note: "Stage 2 before stage 3; same reason"
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4); pt:catalog/contract/customer-account-reviews, Related capabilities"
+      note: "Customer success & accounts may open a support case for the customer, with its agreement, marked as raised by it."
   - from: pt:capability/customer-account-reviews
     to: pt:capability/feedback-collection-and-consolidation
     type: precedes
@@ -30219,10 +30172,10 @@ edges:
       note: "Stage 4 before stage 5. Mere order."
   - from: pt:capability/customer-onboarding
     to: pt:capability/customer-training-delivery
-    type: parallel_with
+    type: precedes
     props:
-      basis: "ontologies/product-team/knowledge-catalog/contracts/customer-onboarding.md"
-      note: "Both at stage 5 of pt:journey/account-expansion with no order stated. In pt:journey/customer-onboarding training (stage 7) follows acceptance (stage 6): see for_steward."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2); pt:catalog/contract/customer-onboarding"
+      note: "Training follows acceptance in an expansion as for a new customer. Not requires: training also starts from other journeys."
   - from: pt:contract/customer-onboarding-education-to-devops-data-migration-and-environment
     to: pt:term/setup-request
     type: relates_to
@@ -30295,3 +30248,108 @@ edges:
     props:
       basis: "ontologies/product-team/knowledge-catalog/contracts/support-service-design.md; journey map"
       note: "Stage 3 before stage 5; the proposal is what the team agrees; not requires because no row carries it."
+  # Steward survey decisions of 7 December 2026 (survey knock-on, pass 2)
+  - from: pt:capability/account-expansion
+    to: pt:capability/customer-onboarding
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)"
+      note: "An expansion that needs new configuration, migration or integration is asked for setup by Customer success & accounts."
+  - from: pt:journey/at-risk-account-recovery
+    to: pt:capability/customer-account-reviews
+    type: uses
+    props:
+      stage: 3
+  - from: pt:capability/feedback-loop-closure
+    to: pt:capability/feedback-collection-and-consolidation
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7); pt:catalog/contract/feedback-loop-closure, Related capabilities"
+      note: "Feedback not yet in the body of feedback is added before the team replies to the customer."
+  - from: pt:capability/customer-off-boarding
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/product-retirement-execution
+    to: pt:capability/customer-off-boarding
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)"
+      note: "A product retirement opens one off-boarding case per customer in Customer success & accounts."
+  - from: pt:journey/bonus-structure-and-payout
+    to: pt:capability/bonus-structure-design
+    type: uses
+    props:
+      stage: 4
+  - from: pt:capability/operating-budget-planning
+    to: pt:capability/revenue-and-cost-forecasting
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)"
+      note: "Cost, roadmap and people inputs reach the draft budget through Revenue and cost forecasting; Operating budget planning requires only the forecast."
+  - from: pt:capability/commitment-and-capacity-matching
+    to: pt:capability/revenue-and-cost-forecasting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)"
+      note: "People inputs reach the draft budget through the forecast."
+  - from: pt:capability/operating-budget-planning
+    to: bss:capability/budget-and-limit-guidance
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)"
+      note: "The budget is drafted first; Business Support advises and gives limit guidance on the draft before the team's consensus."
+  - from: pt:capability/operating-budget-planning
+    to: bss:capability/budget-planning-advice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)"
+      note: "The budget is drafted first; Business Support advises and gives limit guidance on the draft before the team's consensus."
+  - from: pt:journey/operating-budget-setting
+    to: pt:capability/revenue-and-cost-forecasting
+    type: uses
+    props:
+      stage: 2
+  - from: pt:capability/operating-budget-planning
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)"
+      note: "Team budget & P&L sends the agreed budget to Accounting & financial reporting as an agreed message."
+  - from: pt:capability/budget-tracking-and-variance
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)"
+      note: "Revenue and cost actuals come back from the books; remaining budget is worked out from the latest actuals."
+  - from: pt:capability/operating-budget-planning
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "Receives the team's agreed budget as an agreed message (steward survey, Finance 8)"
+  - from: pt:capability/budget-tracking-and-variance
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "Returns revenue and cost actuals from the books (steward survey, Finance 8)"
+  - from: pt:journey/budget-revision
+    to: pt:capability/budget-tracking-and-variance
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/outside-service-contracting
+    to: pt:capability/outside-service-contracting
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:capability/above-limit-contract-signature
+    to: pt:capability/outside-service-contracting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)"
+      note: "The signature result (signed, or returned with reasons) goes to Outside service contracting."
+  - from: pt:capability/outside-service-contracting
+    to: pt:capability/team-vendor-management
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)"
+      note: "A provider becomes a team vendor in Purchasing & outside services only once the contract is signed."

@@ -20,6 +20,10 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
 ---
 
 # Profit share allocation
@@ -34,7 +38,7 @@ Subdomain **Profit participation allocation**, in the Product Team's **Finance**
 
 The graph relates the capability to two other subdomains:
 
-- **Product economics & profit participation** (Business Support Team): calculation of the profit participation under Management's rules. The context map carries it as "Profit participation allocation | team P&L explained, profit participation | Into the Product Team".
+- **Product economics & profit participation** (Business Support Team): calculation of the profit participation under Management's rules. It arrives as the message "team P&L explained", which lands in Team budget & P&L and is read there by this subdomain (Financial Advisory 3); the context map still ends the row "team P&L explained, profit participation" here until it is moved.
 - **Consensus decisions & escalation** (Product Team, Management domain): the team's agreement of the allocation by consensus. No context-map row carries the proposed split there or the agreed split back (open question 5).
 
 ## Roles
@@ -109,7 +113,7 @@ The journeys "Setting the bonus structure and sending bonuses for payout" and "C
 
 1. **Whether marketing, bonuses and R&D are the only uses**, and whether the whole share must be split in the period (carry-over of unallocated or unspent funds is not decided).
 2. **A nil share or a loss**: what, if anything, is allocated (domain map, open question 4).
-3. Settled (Finance 2): a stake every member shares is declared but does not stop the split; only a stake particular to one member counts under Governance's conflict-of-interest rule, whose content is not recorded.
+3. Settled (Finance 2): a stake every member shares is declared but does not stop the split; only a stake particular to one member counts, and that member declares it and stands aside (Management other 18).
 4. **Whether an agreed split can be changed** once funds have been committed. A correction to bonus allocations before payment that changes the split comes back to the team's consensus (Finance 4); after payment, or after marketing or R&D funds are committed, is not recorded.
 5. **No context-map row** carries the proposed split to Consensus decisions & escalation or the agreed split back; the graph shows the relation. The team decision record holds the split (Finance 4), so a message carrying it there is needed between the two domains.
 6. **How the calculated profit participation arrives.** The row "team P&L explained, profit participation" has no cross-domain contract yet; it is Business Support's to write. Whether a team can question a calculation before it allocates is open in the Management Team's policy.

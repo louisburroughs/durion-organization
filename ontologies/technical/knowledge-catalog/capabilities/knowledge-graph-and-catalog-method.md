@@ -16,6 +16,8 @@ sources:
   - guidelines/product-ontology/08-how-to-build.md (How the ontology grows; steps 15 to 18; status mapping, Proposed)
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/capability/ontology-consistency-checking
+  - tech:catalog/capability/ambiguity-detection
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 10)
 ---
 
 # Knowledge graph and catalog method
@@ -59,6 +61,7 @@ Settled by a domain map, a context map, a recorded decision, the guidelines or a
 - **A revision stands only when approved.** An AI-drafted revision is not offered until the Ontology methodologist has approved it (graph mode reason; guidelines rule 5).
 - **The method is not binding.** "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose and Decisions from review). A team adopts the method because it helps (open host service); a revision that should become a rule goes on to *Revising the product-ontology guidelines* (`tech:journey/ontology-method-development`, "Leads to").
 - **The Product Team stays accountable.** [Policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 to 3: the method changes nothing in a team's ontology and approves nothing.
+- **Ambiguity criteria come first.** The Ontology methodologist role writes the ambiguity criteria first; a domain agent method version must then pass a trial and a missed-ambiguity test in Domain agent methods before the Agent methods engineer role approves it (decided 7 December 2026, Technical survey decisions, AI & Agent Engineering 10). This entry carries the criteria with the method's quality criteria, as the method is the source of the lifecycle Domain agent methods follows (stage 2 of `tech:journey/domain-agent-method-release`); the criteria are not yet written (open question 6).
 
 Not settled; each is an open question:
 
@@ -97,3 +100,4 @@ None. The method holds no product's content and no person's data.
 3. **Receiving subdomain.** The graph relates the method to Catalog stewardship & change control; the context maps carry "ontology methods, coaching" only into Domain modeling & context mapping. Reported as a hand-over without a context-map row.
 4. **Status words.** Guide 8 proposes mapping the house statuses to OKF's and says guide 6 and the catalog-entry template "should be brought into line"; which the method follows is not decided.
 5. **Role question, parked:** who holds the Ontology methodologist role belongs in the Management domain map's open questions.
+6. **Ambiguity criteria.** Decided 7 December 2026 (AI & Agent Engineering 10) that the Ontology methodologist writes them first; what they say is not written, and how the missed-ambiguity test is run is Domain agent methods' (`tech:catalog/capability/ambiguity-detection`, open question 1). Which capability of Ontology engineering methods holds them is read here as this one; the decision does not name it.

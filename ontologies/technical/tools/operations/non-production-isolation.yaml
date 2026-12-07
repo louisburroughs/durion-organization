@@ -42,14 +42,14 @@ operations:
       - fact: "The rules for data in a sandbox"
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
-        required: open
-        note: "Open: not stated, and no context-map row carries them (contract open question 1)."
+        required: conditional
+        note: "No customer or personal data unless Business Support's policy allows it (steward survey decision, AI & Agent Engineering 12). Open: what that policy allows, and no context-map row carries it (contract open question 1)."
     outputs:
       - fact: "The isolated sandbox"
         to: "tech:subdomain/technology-research-experiments"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 6]
     errors:
       - "tech.not-found.sandbox-not-found"
       - "tech.not-found.isolation-rules-not-available"
@@ -62,7 +62,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What the isolation rules hold and which data may enter a sandbox are open (contract open questions 1 and 2). The isolated sandbox goes to the role that stated the need; to the Off-boarding automation engineer in Automation & agent tooling no context-map row carries it."
+    open_note: "What the isolation rules hold and what Business Support's policy allows into a sandbox are open (contract open questions 1 and 2). The isolated sandbox goes to the role that stated the need; to the Off-boarding automation engineer in Automation & agent tooling no context-map row carries it."
 
   - id: "tech:operation/non-production-isolation/record-isolation-breach"
     purpose: "Record that a tools-development sandbox was found to reach a production system or a Product Team's sandbox, so that the Sandbox steward knows of the breach."

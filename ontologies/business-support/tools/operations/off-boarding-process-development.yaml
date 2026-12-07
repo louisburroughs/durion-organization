@@ -52,7 +52,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: conditional
-        note: "Before the process says anything about data. Open: no context-map row carries them to Contract support."
+        note: "For the data steps only; the process and the rules are drafted in parallel (Data Management & Security 15). Open: no context-map row carries them to Contract support."
     outputs:
       - fact: "The drafted process"
         to: "bss:role/contract-counsel"
@@ -95,8 +95,13 @@ operations:
       - fact: "The approved data rules"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
-        required: open
-        note: "Whether the process may be published before the data rules are approved is open (contract open question 3)."
+        required: conditional
+        note: "For the data steps only; the rest of the process is published without waiting for them (Data Management & Security 15)."
+      - fact: "The privacy check"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "For the data steps; carried inside the process to Automation & agent tooling (Data Management & Security 15)."
     outputs:
       - fact: "The published off-boarding process"
         to: "pt:subdomain/customer-success-accounts"
@@ -108,7 +113,7 @@ operations:
         to: "bss:subdomain/contract-support"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 5, 6, 8]
+    guarantees: [1, 2, 5, 6, 8, 11, 12]
     errors:
       - "bss.not-permitted.off-boarding-process-published-without-role-holder"
       - "bss.not-ready.contract-ending-terms-not-reviewed"

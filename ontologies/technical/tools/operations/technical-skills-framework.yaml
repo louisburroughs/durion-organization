@@ -72,7 +72,7 @@ operations:
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: false
         required: conditional
-        note: "When a revision is drafted. Open: no context-map row carries them, and how the two are kept in line is not decided."
+        note: "When a revision is drafted; the revision must fit the published competencies (Human Resources 12). Open: no context-map row carries them."
       - fact: "New technical practices"
         from: "open"
         personal_data: false
@@ -94,8 +94,7 @@ operations:
         personal_data: false
     preconditions: []
     guarantees: [4, 5]
-    errors:
-      - "mgmt.undecided.competencies-and-technical-skills-framework"
+    errors: []
     permission: "tech:permission/technical-skills-framework/propose-framework-revision"
     callers:
       roles:
@@ -110,7 +109,7 @@ operations:
       moment: before_effect
       what_is_approved: "The skill and level descriptions, before they stand as the technical skills framework."
     open: true
-    open_note: "No precondition for drafting is recorded; whether the definition of role competencies starts a revision is open (contract open question 4), as is how the framework and the competencies are kept in line (contract open question 1)."
+    open_note: "No precondition for drafting is recorded; whether the definition of role competencies starts a revision is open (contract open question 4). Decided that the framework must fit the published competencies (Human Resources 12)."
 
   - id: "tech:operation/technical-skills-framework/approve-framework-revision"
     purpose: "Approve a drafted revision so that it stands as the technical skills framework."
@@ -126,6 +125,11 @@ operations:
         from: "tech:subdomain/onboarding-capability-assessment"
         personal_data: false
         required: always
+      - fact: "The role frameworks and role competencies"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: "The revision must fit the published competencies before it is approved (Human Resources 12). The code for a revision that does not fit is still to be added. No context-map row carries them."
     outputs:
       - fact: "The technical skills framework, as approved"
         to: "tech:subdomain/onboarding-capability-assessment"
@@ -133,13 +137,12 @@ operations:
       - fact: "The technical skills framework, as approved"
         to: "tech:subdomain/advancement-transfer-pathways"
         personal_data: false
-    preconditions: [2]
-    guarantees: [1, 2]
+    preconditions: [2, 3]
+    guarantees: [1, 2, 6]
     errors:
       - "tech.not-ready.skills-framework-revision-not-drafted"
       - "tech.declined.skills-framework-revision-not-accepted"
       - "tech.undecided.skills-framework-agreement-not-defined"
-      - "mgmt.undecided.competencies-and-technical-skills-framework"
     permission: "tech:permission/technical-skills-framework/approve-framework-revision"
     callers:
       roles:
@@ -152,7 +155,7 @@ operations:
       moment: before_effect
       what_is_approved: "The skill and level descriptions, before they stand as the technical skills framework."
     open: true
-    open_note: "Contract open questions 1 and 3: whether the team's consensus is needed first, and whether the Management Team must agree the framework or only be informed. This operation is what makes precondition 1 true for the query."
+    open_note: "Contract open questions 1 and 3: whether the team's consensus is needed first, and whether the Management Team must agree the framework or only be informed (fit with the published competencies is decided, Human Resources 12). This operation is what makes precondition 1 true for the query."
 
 events: []
 

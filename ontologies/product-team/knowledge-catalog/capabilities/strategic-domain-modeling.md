@@ -16,6 +16,7 @@ sources:
   - guidelines/product-ontology/02-lifecycle.md
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/capability/proposed-ontology-drafting
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)
 ---
 
 # Strategic domain modeling
@@ -33,7 +34,7 @@ The graph relates the capability to two other subdomains:
 - **Ontology engineering methods** (Technical Team, `tech:subdomain/ontology-engineering-methods`): "source of ontology methods and coaching". Both teams' context maps carry the link: "Domain modeling & context mapping | ontology methods, coaching | Into the Product Team" (Product Team map) and "Ontology engineering methods | ontology methods, coaching | Out to the team" (Technical Team map). The pattern is an open host service: "Methods, tooling and reusable assets, adopted by demonstrated value. The team stays accountable for its ontology and its product."
 - **Catalog stewardship & change control** (Product Team, same domain): "destination of the agreed model for the catalog". The Product Team context map: "Domain modeling & context mapping | Catalog stewardship & change control | agreed model | Agreed models are recorded in the catalog".
 
-The graph gives this capability no relation to New product & ontology proposals, although `pt:journey/new-product-proposal` uses it at the stage where the proposed ontology is drafted (open question 1).
+The graph gives this capability no relation to New product & ontology proposals, although `pt:journey/new-product-proposal` uses it at the stage where the proposed ontology is drafted. It was decided on 7 December 2026 that this capability drafts that outline (steward survey, Product Evolution 2; open question 1).
 
 ## Roles
 

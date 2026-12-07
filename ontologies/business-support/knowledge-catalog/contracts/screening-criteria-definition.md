@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/screening-criteria-definition
 graph_nodes: [bss:capability/screening-criteria-definition]
-sources: [bss:catalog/capability/screening-criteria-definition, bss:catalog/specification/screening-criteria-definition, bss:catalog/policy/screening-is-advisory, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+sources: [bss:catalog/capability/screening-criteria-definition, bss:catalog/specification/screening-criteria-definition, bss:catalog/policy/screening-is-advisory, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)]
 ---
 
 # Screening criteria definition: capability contract
@@ -22,6 +22,8 @@ Promises a team that has asked for screening that candidates for its open role a
 | The role's requirements | What the team needs of a person in the role | The requesting team's Membership & hiring | no | always |
 | Screening guides | The practices screening follows | People-practice training & materials | no | always |
 | The requesting team's agreement | That the team agrees the criteria drawn up | The requesting team's Membership & hiring | no | always, to end |
+| Published hiring practices | The practices the criteria are checked against (Team Management 2) | Not named by the decision | no | always, before screening starts |
+| Advice on a criterion | Regulatory & compliance advisory's view on whether a criterion meets equal-employment rules | Regulatory & compliance advisory | no | only when the screening role is unsure (Team Management 2) |
 
 ## Outputs
 
@@ -40,6 +42,7 @@ Promises a team that has asked for screening that candidates for its open role a
 2. The criteria rest on the requirements of the role the team has given and follow the screening guides (scenario "The criteria rest on the role's requirements and the screening guides"; context map, section 1, "screening guides").
 3. Agreeing criteria is never a gate: without agreed criteria no candidate is filtered, and the team needs neither criteria nor a screening result to decide (scenario "No agreed criteria, no screening, and the team still decides").
 4. Agreeing criteria selects and rejects nobody; the hiring decision is the team's (policy, point 2).
+5. Before screening starts, the criteria are checked against the published hiring practices and US federal equal-employment rules by the screening role in Candidate screening support, which asks Regulatory & compliance advisory only when unsure; no candidate is filtered against criteria not checked (scenarios "Criteria are checked against equal-employment rules before screening starts" and "Regulatory & compliance advisory is asked only when the screening role is unsure"; steward survey Team Management 2).
 
 ## Error behaviour
 
@@ -48,7 +51,7 @@ Promises a team that has asked for screening that candidates for its open role a
 | The team has no open role | `bss.not-ready.role-not-open` | No criteria are drawn up | Opens the vacancy within corporate hiring procedures, then asks again |
 | The team has not asked for screening | `bss.not-ready.screening-not-requested` | No criteria are drawn up | Asks for screening if it wants it; it needs none to decide |
 | Screening is to start and the team has not agreed the criteria | `bss.not-ready.screening-criteria-not-agreed` | No candidate is filtered | Agrees the criteria, or goes on with its own hiring |
-| The criteria are to be checked against equal-employment rules | `bss.undecided.criteria-equal-employment-check` | No rule exists; none is assumed either way | Stops and raises the open question |
+| Screening is to start and the criteria have not been checked against the published hiring practices and US federal equal-employment rules | To be defined (proposed: bss.not-ready.screening-criteria-not-checked) | No candidate is filtered | The screening role checks them, asking Regulatory & compliance advisory if unsure (guarantee 5) |
 | The team and Business Support cannot agree on a criterion | `bss.undecided.criteria-disagreement` | No candidate is filtered; the team's decision is unaffected | Raises the open question |
 | The criteria are to change while screening is under way | `bss.undecided.criteria-change-during-screening` | Open | Stops and raises the open question |
 | The criteria are asked to select or reject a candidate | `bss.declined.selection-stays-with-team` | Criteria remain a filter only | Decides itself, by consensus |
@@ -80,7 +83,7 @@ Edges to capabilities of `bss:journey/member-hiring`.
 ## Open questions
 
 1. No context-map row links the Business Support Team's own Membership & hiring to Candidate screening support, so the request, the role's requirements and the agreement have no agreed message to travel by in `bss:journey/member-hiring`.
-2. Whether criteria are checked against equal-employment rules before screening starts (entry, open question 1). US federal evidence only; states not listed; Canada after. The answer would change the specification.
+2. *Decided 7 December 2026 (Team Management 2):* the check before screening (guarantee 5). Still open: which publication holds the published hiring practices (input "Not named"), state rules (states not listed), Canada, and the error code for criteria not checked (to be added to `errors.md`).
 3. Whether criteria must stay within the competencies the Management Team publishes for the role (entry, open question 2); needs agreement from `mgmt-human-resources`.
 4. Disagreement on a criterion, and a change of criteria during screening (entry, open questions 3 and 4).
 5. Whether the agreed criteria are part of the applicant record and how long they are kept (entry, open question 5).

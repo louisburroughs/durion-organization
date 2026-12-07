@@ -34,10 +34,10 @@ operations:
       a TMLU. Do not use it to see the team's allocation outside an absence: that is Responsibility allocation.
     inputs:
       - fact: "That a member is, or is expected to be, on long absence; never the reason"
-        from: "open"
+        from: "mgmt:subdomain/payroll-benefits"
         personal_data: true
         required: always
-        note: "How the team learns of the absence is open (contract open question 1)."
+        note: "Payroll & benefits tells the team the fact only, at the start (Management steward survey, Human Resources 16). No context-map row carries it yet (contract open question 1)."
     outputs:
       - fact: "Which colleague is proposed for which of the absent member's responsibilities; not yet agreed"
         to: "pt:role/tmlu-steward"
@@ -73,10 +73,10 @@ operations:
       reason for the absence, and not for an absence no source calls a long one. It changes no TMLU.
     inputs:
       - fact: "That a member is, or is expected to be, on long absence; never the reason"
-        from: "open"
+        from: "mgmt:subdomain/payroll-benefits"
         personal_data: true
         required: always
-        note: "The graph relates the capability to Payroll & benefits (Management Team); no context-map row carries a notice (contract open question 1)."
+        note: "Fact only, at the start (Human Resources 16). No context-map row carries it yet (contract open question 1)."
       - fact: "Which responsibilities the absent member holds"
         from: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
@@ -106,7 +106,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2 and 7: how the absence is made known, what makes it long, and what an AI agent may read."
+    open_note: "Contract open questions 1, 2 and 7: the context-map row for the notice, what makes an absence long, and what an AI agent may read. That Payroll & benefits tells the team the fact only was settled by Human Resources 16 (7 December 2026)."
 
   - id: "pt:operation/long-absence-cover/record-cover-arrangement"
     purpose: "Record that a colleague covers one of the absent member's responsibilities, on the colleague's own agreement."
@@ -196,10 +196,10 @@ operations:
       work or the member's fitness to return, and it changes no TMLU.
     inputs:
       - fact: "That the member is back from the long absence"
-        from: "open"
+        from: "mgmt:subdomain/payroll-benefits"
         personal_data: true
         required: always
-        note: "The route is open, as for the notice of the absence (contract open question 1)."
+        note: "Fact only, at the return (Human Resources 16). No context-map row carries it yet (contract open question 1)."
       - fact: "Which colleague covers which responsibility for the absence"
         from: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
@@ -239,10 +239,10 @@ operations:
       handles no departure and records nothing of the reason; it changes no TMLU.
     inputs:
       - fact: "That the member does not come back from the long absence; never the reason"
-        from: "open"
+        from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: always
-        note: "The route is open, as for the notice of the absence (contract open question 1); a departure is told to the team by Employment & separation (steward survey, Management 15)."
+        note: "Employment & separation records the non-return (Human Resources 16) and tells the team of a departure (steward survey, Management 15)."
       - fact: "That the team has decided by consensus how the absent member's responsibilities are reallocated"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true

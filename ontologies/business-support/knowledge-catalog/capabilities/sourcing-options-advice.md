@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 11)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal other 19)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1)
 ---
 
 # Sourcing options advice
@@ -77,11 +78,13 @@ Settled by a recorded source:
 - **The need is a recruiting partner.** The sourcing advice reaches the team through Recruiting partner sourcing, in one hand-back with the fitting partners (People Enablement 11).
 - **The advice is given after a vendor failure that was a security or data incident** (`bss:journey/vendor-failure-advice`, stage 4). It draws on a summary of the incident's outcome and the notification decision, never on the incident record itself (Procurement Advisory 10; needs agreement from `bss-data-management-security`).
 
+- **Business Support buys outside help for its own services.** When Business Support lacks coaching or legal capacity it buys outside help itself, from its own team budget and within its limits, through a purchase stage (sourcing advice, contract, signature routing) before the engagement; the Business Support role that owns the service (the Self-management coach for coaching, the Regulatory advisor for legal help) asks for this advice as a team would (decisions-steward-survey.md, Service Management 1).
+
 Not settled; each is an open question:
 
 - Which sourcing routes exist (Open questions, 1).
 - How the vendors held in the Management Team's Procurement are known to this capability, and what counts as "used across teams" (Open questions, 2).
-- A request from a team that is not a Product Team (Open questions, 4).
+- A request from a team that is neither a Product Team nor Business Support buying outside help for its own services (Open questions, 4).
 - When a person joins, and what follows when the review afterwards finds advice wrong (Open questions, 5).
 
 ## Rules it depends on
@@ -132,7 +135,7 @@ Nothing in the Business Support or Management RAG covers sourcing or buying an o
 1. **Which sourcing routes exist.** The sources name four: a vendor already held in the Management Team's Procurement (graph description), with anything used across teams bought there (Procurement Advisory 4); buying from outside within limits (domain map), which includes a team's own AI model provider account (Procurement Advisory 4); and, for a technical component, a service request for the Technical Team's build-or-buy evaluation and vendor and licence assessment (Procurement Advisory 4). No full list is recorded, and the "self-service guide to the open sourcing routes" is not written.
 2. **How the vendors held in the Management Team's Procurement are known here.** No context-map row carries a list of them, or a request, between Sourcing & purchasing advice and the Management Team's Procurement. Whether a team must use such a vendor is settled for recruiting partners (it need not; People Enablement 11) and is taken here for any need. Which needs count as "used across teams" is to be determined by Procurement under a published rule (Legal other 19), not yet written. Needs agreement from `mgmt-shared-operations`.
 3. **Settled: a need that is a technical component.** The team makes a service request to the Technical Team's build-or-buy evaluation and vendor and licence assessment (Procurement Advisory 4). Which Technical Team subdomain takes the request and how is for `tech-architecture-standards`.
-4. **Which teams may ask.** The domain map scopes the advice to Product Teams. Business Support's own buying (`bss:journey/external-coach-engagement`, `bss:journey/external-programme-adoption`), the Technical Team (`tech:journey/build-or-buy-decision`) and the Management Team (`mgmt:journey/spend-overview-cycle`) appear as users. Needs agreement from `mgmt-shared-operations` and `tech-architecture-standards`.
+4. **Which teams may ask.** The domain map scopes the advice to Product Teams. Business Support's own buying of outside coaching or legal help is settled: its owning roles ask as a team would (Service Management 1). Other Business Support buying (`bss:journey/external-programme-adoption`), the Technical Team (`tech:journey/build-or-buy-decision`) and the Management Team (`mgmt:journey/spend-overview-cycle`) still appear as users with no decision. Needs agreement from `mgmt-shared-operations` and `tech-architecture-standards`.
 5. **When a person joins, and the review afterwards.** "Unusual or large purchases" has no definition; no outside-buying limit has a value. What a role reviews after advice has reached the team, and what follows when it finds advice wrong, is not recorded.
 6. **What passes to Vendor management advice, and when.** The row says "vendors chosen"; the graph and `bss:journey/vendor-selection-advice` stage 1 hand over the vendors under consideration, before any choice.
 7. **Settled: who receives the advice in this journey.** The sourcing advice reaches the team through Recruiting partner sourcing, in one hand-back with the fitting partners (People Enablement 11). No context-map row yet links Recruiting partner sourcing to a Product Team (contract `bss:catalog/contract/recruiting-partner-search`, open question 1); that is for `bss-people-enablement`.

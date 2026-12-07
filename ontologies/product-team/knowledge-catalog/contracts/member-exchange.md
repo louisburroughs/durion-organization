@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
 ---
 
 # Member exchange: capability contract
@@ -56,6 +57,7 @@ No vacancy, published role, budget result or approval is a precondition here: no
 4. An exchange ends nobody's employment: each exchanged member remains an employee of Durion Software Solutions (scenario "An exchange ends nobody's employment"). The capability promises nothing about a member's role, pay, profit-share eligibility, employment record or access.
 5. The agreed exchange is not the reallocation or the new commitments: the outgoing member's responsibilities are reallocated in Responsibilities & TMLUs, the incoming member is brought in through New member onboarding, and first commitments are negotiated in TMLU negotiation. This capability sets no commitment and holds no TMLU (scenario "The agreed exchange is not the reallocation or the new commitments").
 6. No AI agent takes part in proposing, agreeing or recording an exchange (capability entry, How it is done: human-only; no scenario).
+7. Every agreed exchange is reported to Advancement outcome intake in Talent retention, with each moving member's agreement; a member may withdraw before the move takes effect, and the withdrawal is reported the same way and nobody moves (scenarios "No member moves without agreeing" and "An agreed exchange is reported to Advancement outcome intake"; Management steward survey, Human Resources 10). The role after the move, and any change of pay, are recorded there, not here.
 
 ## Error behaviour
 
@@ -64,6 +66,7 @@ No vacancy, published role, budget result or approval is a precondition here: no
 | An agreed exchange is to be recorded and no exchange has been proposed | `pt.not-ready.exchange-not-proposed` | Nothing is recorded as agreed | Record the proposal, then bring it to the team |
 | The team does not reach consensus on the exchange | `pt.declined.consensus-not-reached` | No exchange is agreed and nobody moves (guarantee 2) | Keep working on it, ask Business Support for coaching and advice, or escalate an unresolved issue to the Management Team (`pt:catalog/invariant/consensus-not-voting`, point 3). Whether the order set on 5 December 2026 for hiring decisions applies is Open (open question 5) |
 | An agreed exchange is to be recorded and the other team has not agreed | `pt.not-ready.other-team-agreement-not-received` | No exchange is agreed and nobody moves (guarantee 3) | Wait for the other team's own decision; how it is shown is Open (open question 2) |
+| An agreed exchange is to be recorded and a member who would move has not agreed, or has withdrawn before the move takes effect | pt.not-ready.member-agreement-to-move-not-given (new, not yet in `errors.md`) | No exchange is agreed and nobody moves (precondition 4, guarantee 7) | Report a withdrawal to Advancement outcome intake; the team may propose again |
 | An agreed exchange is looked for and none is recorded | `pt.not-found.agreed-exchange-not-found` | Nothing rests on an exchange that is not recorded | Check whether the exchange was proposed and agreed |
 | This capability is asked to set a commitment of an exchanged member, or to hold a TMLU | `pt.not-permitted.tmlu-content-not-held-here` | No commitment is set here (guarantee 5) | Take it to TMLU negotiation |
 | The exchange depends on a point the exchange procedure would settle (a member's own agreement, which teams, a published role or the team's budget, the shape or length of the exchange, a move decided by the Management Team) | `pt.undecided.member-exchange-procedure` | Open: the procedure for exchanges between teams is not defined | Stop and raise the open question (Product Team domain map, open question 3) |
@@ -82,7 +85,7 @@ Report only; proposed, not in a graph.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/member-exchange` | requires | `pt:capability/consensus-decision-making` | Precondition 2: the team's agreement is that capability's decision (`pt:journey/member-exchange`, stage 1). Not a capability of `mgmt:journey/employee-transfer-between-teams` |
-| `pt:capability/member-exchange` | precedes | `mgmt:capability/advancement-outcome-intake` | Stage 1 before stage 2 of `mgmt:journey/employee-transfer-between-teams`; mere order. The journey records that no Human Resources capability receives the move explicitly |
+| `pt:capability/member-exchange` | triggers | `mgmt:capability/advancement-outcome-intake` | Guarantee 7: every agreed exchange, and any withdrawal, is reported to Advancement outcome intake (Management steward survey, Human Resources 10). Replaces the earlier `precedes`; not yet in a graph |
 | `pt:capability/member-exchange` | precedes | `pt:capability/responsibility-allocation` | Guarantee 5: reallocation follows the agreed exchange (`pt:journey/member-exchange`, stage 2). Not a capability of this journey |
 | `pt:capability/member-exchange` | precedes | `pt:capability/new-member-onboarding` | Guarantee 5: the incoming member is brought in after the exchange is agreed (`pt:journey/member-exchange`, stage 3). Not a capability of this journey |
 | `pt:capability/member-exchange` | precedes | `pt:capability/tmlu-negotiation` | Guarantee 5: first commitments follow (`pt:journey/member-exchange`, stage 3; context map, "new members"). Not a capability of this journey |
@@ -99,12 +102,12 @@ Not reported: an edge to `pt:capability/technical-team-member-selection`, `tech:
 
 ## Open questions
 
-1. Whether each member concerned must agree to an exchange, and what follows when one does not. The graph's mode reason speaks of "personal consent"; no rule states it.
+1. Settled: each member concerned must agree, and may withdraw before the move takes effect (precondition 4, guarantee 7; Management steward survey, Human Resources 10).
 2. How the other team agrees and how its agreement is recorded and shown (gap on stage 1 of `pt:journey/member-exchange`); which teams an exchange may be made with. No context-map row joins the two teams' Membership & hiring for an exchange.
-3. Who outside the team is told of an agreed exchange, and how: no context-map row carries it to the other team, to the Management Team (the journey `mgmt:journey/employee-transfer-between-teams` records that no Human Resources capability receives it) or to Business Support's Identity & access management.
+3. Who outside the team is told of an agreed exchange, and how: Advancement outcome intake in Talent retention receives every agreed move (guarantee 7; Human Resources 10), but no context-map row carries it yet; none carries it to the other team or to Business Support's Identity & access management.
 4. Whether a stated membership need, a published role or the team's own budget check is a condition of an exchange (Product Team domain map, open question 3).
 5. Whether a failed consensus on an exchange follows the order decided on 5 December 2026 for hiring decisions. The decision names hiring decisions.
-6. Whether an exchange changes a member's role, pay or profit-share eligibility (gaps in `mgmt:journey/employee-transfer-between-teams`), and whether the published conditions of employment apply to an exchange (Management domain map, open question 8).
+6. Profit-share eligibility after an exchange (role is recorded by Advancement outcome intake, and pay changes only if the role does: Human Resources 10), and whether the published conditions of employment apply to an exchange (Management domain map, open question 8).
 7. Whether an exchange is one member for one member, and whether it may be for a fixed time.
 8. Whether a move of members the Management Team decides in a product transfer or split is an exchange under this contract (`pt:journey/product-transfer`, stage 5).
 9. What each team is told about the member coming to it, what it may keep and for how long. No source is in the RAG for the handling of an employee's information in an internal move (US federal law first, then the states involved, not listed; Canada differs by province).

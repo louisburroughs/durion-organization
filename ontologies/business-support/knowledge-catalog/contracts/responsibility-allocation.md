@@ -19,6 +19,8 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5)
+  - bss:catalog/contract/tmlu-needs-identification
 ---
 
 # Responsibility allocation: capability contract
@@ -32,6 +34,7 @@ Promises a Business Support Team member and the rest of the team that a responsi
 | The member concerned | That the person is a member of the Business Support Team | Membership & hiring (Business Support membership coordinator), same domain | yes; held in Membership & hiring | always |
 | That first responsibilities are due | That the new member has been introduced and passed on for the allocation of first responsibilities | Membership & hiring (`bss:capability/new-member-onboarding`, its contract's second output) | yes | when first responsibilities are allocated |
 | The team's responsibilities | Which responsibilities the team has to carry | Open: no source names where the list comes from (open question 3) | no | Open |
+| The team's identified needs | The needs the team identified, with TMLU facilitation's support where the team asked for it | TMLU facilitation, Coaching & Advice (`bss:capability/tmlu-needs-identification`). No context-map row for this input (open question 7) | no | before responsibilities are allocated, in every journey, where the team asked for the support (steward survey, Coaching & Advice 5) |
 | The current spread and gaps | Which member carries which responsibility, and which responsibility no member carries | Responsibilities & TMLUs (the team's own records) | yes; held in Responsibilities & TMLUs | always |
 | The member's agreement | That the member agrees to carry the responsibility | The member concerned, in person (no role in the graph stands for a member) | yes | always, before an allocation is recorded |
 | The team's consensus on the allocation | That the team agrees the allocation by consensus | Consensus decisions & escalation (`bss:capability/consensus-decision-making`) | yes | always for first responsibilities, of a new or transferred member (steward survey, Team Management 5); for other allocations Open (open question 1) |
@@ -58,6 +61,7 @@ Promises a Business Support Team member and the rest of the team that a responsi
 4. The allocation negotiates and records no TMLU commitment: that is TMLU negotiation's and TMLU record keeping's ("An allocation negotiates no TMLU and grants no access"; `bss:journey/new-member-onboarding`, stages 3 and 4).
 5. The allocation grants, moves and removes no access (same scenario; `bss:catalog/policy/access-follows-access-policy`).
 6. A new or transferred member's first responsibilities are recorded only on the team's consensus, and the first TMLU is negotiated only after that allocation ("First responsibilities come before the first TMLU, for a transferred member too"; "First responsibilities are not allocated without the team's consensus"; steward survey, Team Management 5).
+7. Responsibilities are allocated after the team's needs are identified, in every journey, a rebuilt team included; where the team asked TMLU facilitation for support, the allocation follows it ("The team's needs are identified before responsibilities are allocated"; steward survey, Coaching & Advice 5).
 
 ## Error behaviour
 
@@ -84,7 +88,7 @@ No policy or invariant in a catalog governs the allocation itself.
 - `bss:catalog/policy/access-follows-access-policy`: guarantee 5 and the error `bss.declined.own-allocation-changes-no-access`.
 - Business Support domain map, Responsibilities & TMLUs row: the capability as a whole.
 
-Guarantees 2 and 3 rest on the graph's mode and mode reason, which are candidates. Guarantee 6 rests on the steward survey, Team Management 5.
+Guarantees 2 and 3 rest on the graph's mode and mode reason, which are candidates. Guarantee 6 rests on the steward survey, Team Management 5; guarantee 7 on Coaching & Advice 5.
 
 ## Related capabilities
 
@@ -92,6 +96,7 @@ Edges to capabilities of `bss:journey/new-member-onboarding` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
+| `bss:capability/tmlu-needs-identification` | precedes | `bss:capability/responsibility-allocation` | Guarantee 7: the team's needs are identified before responsibilities are allocated (steward survey, Coaching & Advice 5; the same row is in the TMLU needs identification contract). Mere order, and only where the team asks for the support; `bss:journey/new-member-onboarding` stages 3 and 4 are to be reordered (listed for the graph by Coaching & Advice) |
 | `bss:capability/new-member-onboarding` | precedes | `bss:capability/responsibility-allocation` | Onboarding passes the new member on for the allocation of first responsibilities (its contract, guarantee 1; stage 2 before stage 3). Not `requires`: precondition 2 holds for first responsibilities only, and this capability is used in seven other journeys without onboarding |
 | `bss:capability/responsibility-allocation` | precedes | `bss:capability/tmlu-negotiation` | Stage 3 before stage 4; the allocation is an input of the negotiation. For a first TMLU the order is now decided (guarantee 6; steward survey, Team Management 5); whether the edge becomes `requires` is listed for the graph |
 | `bss:capability/responsibility-allocation` | requires | `bss:capability/consensus-decision-making` | Precondition 3: first responsibilities are allocated by the team's consensus (steward survey, Team Management 5). Not yet in the graph; listed for it |

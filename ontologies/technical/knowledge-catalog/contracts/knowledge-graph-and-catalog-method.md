@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/03-knowledge-authority.md
   - guidelines/product-ontology/README.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 10)
 ---
 
 # Knowledge graph and catalog method: capability contract
@@ -42,6 +43,7 @@ Promises Product Teams an approved method for moving agreed meaning from a domai
 | The approved method | How agreed meaning moves from a domain model into the graph and the catalog, with its version | Product Teams: Domain modeling & context mapping (cross-domain contract for "ontology methods, coaching"); Domain modeler (`pt:role/domain-modeler`) and Catalog steward (`pt:role/catalog-steward`) | no |
 | The quality criteria in the approved method | What the checks are to test | Ontology quality & validation tooling, same domain (row "quality criteria"). Open (open question 2) | no |
 | A revision for the guidelines | An approved revision that should become a rule | Product-ontology guideline drafting, same subdomain (`tech:journey/ontology-method-development`, "Leads to") | no |
+| The ambiguity criteria | What makes a term or rule ambiguous or conflicting, written before a domain agent method version is trialled | Domain agent methods, Technical Team (row "knowledge-engineering method"); Agent methods engineer (`tech:role/agent-methods-engineer`). Open: not yet written (entry, open question 6) | no |
 
 ## Preconditions
 
@@ -56,6 +58,7 @@ Promises Product Teams an approved method for moving agreed meaning from a domai
 2. The method moves no meaning itself: only meaning a team's steward has approved moves into that team's catalog and graph, and the Technical Team approves, writes or changes nothing in a team's ontology (scenario "The method moves no meaning into a team's catalog"; guidelines rules 2 and 5; guide 3; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 and 2).
 3. Following the method is required of no team; a revision binds teams only once Standards has approved it as a guideline (scenarios "An approved method version ...", last Then, and "A revision that should become a rule goes to the guidelines"; Technical domain map, purpose and Decisions from review).
 4. Every approved version says what it changes and is kept as a version, so a team knows which it follows (entry, "Ends when", *Proposed*; guidelines rule 11, Proposed).
+5. The Ontology methodologist writes the ambiguity criteria before a domain agent method version is trialled; no criterion is handed to Domain agent methods on an assumption (scenario "The ambiguity criteria are written before a domain agent method is trialled"; decided 7 December 2026, AI & Agent Engineering 10).
 
 Not promised, because nothing recorded supports it: any time to approve a revision; that a team is told of a new version (no capability covers notice); the quality criteria or the product graph types.
 
@@ -102,3 +105,4 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 3. Which Product Team subdomain receives the method: the context maps name Domain modeling & context mapping; the graph names Catalog stewardship & change control (entry, open question 3).
 4. How a team learns of a new approved version: no capability or row covers notice.
 5. Guarantee 4 rests on a *Proposed* boundary and a Proposed guideline rule.
+6. What the ambiguity criteria say (entry, open question 6): guarantee 5. Which capability of Ontology engineering methods holds them is read, not decided.

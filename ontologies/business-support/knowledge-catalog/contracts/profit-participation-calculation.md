@@ -23,6 +23,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 ---
 
 # Profit participation calculation: capability contract
@@ -81,7 +82,7 @@ Codes are defined in [`errors.md`](errors.md) or in the Management Team's [`erro
 | A rule turns on a definition that is not set (distributable profit, losses, reserves) | `mgmt.undecided.profit-definitions-not-set` (existing, Management) | Nothing is calculated on that rule | Open: Product Team domain map, open question 4 |
 | The product still runs on a funding envelope, before any profit (precondition 4) | New code needed, proposed bss.not-ready.product-has-no-profit (survey knock-on notes; replaces `bss.undecided.profit-participation-of-product-on-funding-envelope`, Financial Advisory 10) | No figure is calculated or issued (guarantee 8); the envelope is untouched | Waits until the product has profit |
 | No product-level P&L view has been built for the product (precondition 2) | `bss.not-found.no-p-l-view-built` (existing) | Nothing is calculated | Asks for the view to be built, or waits for the books |
-| The cost allocation method is not defined (precondition 3) | `bss.undecided.cost-allocation-method-not-defined` (existing) | Nothing is calculated on costs assigned by a method nobody has recorded | Open: Cost allocation contract, open question 2 |
+| The cost allocation method is not defined (precondition 3) | `bss.undecided.cost-allocation-method-not-defined` (existing) | Nothing is calculated on costs assigned by a method nobody has recorded | Open: Cost allocation contract, open question 2. The method is set in Accounting & financial reporting as an accounting policy (Finance & Investor Relations 10); its content is not recorded |
 | The calculation is asked for a period that is not closed | New code needed, proposed bss.not-ready.period-not-closed (survey knock-on notes; replaces `bss.undecided.p-l-view-from-open-period` here, Financial Advisory 1) | Nothing is calculated | Waits for the period to be closed |
 | Accounting & financial reporting has not yet confirmed the calculated allocation (precondition 5) | New code needed, proposed bss.not-ready.allocation-not-confirmed-by-accounting (survey knock-on notes; replaces `bss.undecided.management-confirmation-of-calculated-allocations`, Financial Advisory 9) | Nothing is issued to the team | Waits for the confirmation |
 | Accounting & financial reporting does not confirm the calculated allocation against the books | New code needed, proposed bss.declined.allocation-not-confirmed-by-accounting (survey knock-on notes; Financial Advisory 9) | Nothing is issued to the team | The calculation is made again |

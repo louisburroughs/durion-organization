@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
 ---
 
 # Workplace health and safety: capability contract
@@ -39,7 +40,7 @@ Promises an employee who reports a hazard, an injury or an illness, or who retur
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The health and safety record | The report and its follow-up | Organizational well-being; held there | yes |
-| The incident facts | The facts of an incident, for the tracking of obligations and reporting. Open: whether they may identify a person (entry, open question 1) | Compliance | Open |
+| The incident facts | The facts of an incident, for the tracking of obligations and reporting, with nothing that identifies a person (Risk & Compliance 7) | Compliance | no |
 | The request for a device or equipment | That a person's device or equipment is to be supplied or replaced | Workplace technology & support. Open: no context-map row | yes |
 | Health and safety trends | Trends in aggregate, as people risk; never individual data | Enterprise risk, by way of aggregate people-risk reporting (Organizational well-being) | no |
 
@@ -58,6 +59,7 @@ Promises an employee who reports a hazard, an injury or an illness, or who retur
 5. Health and safety trends leave Human Resources as people risk only in aggregate; no individual data is passed ("Health and safety trends leave Human Resources only in aggregate"; Management domain map, Organizational well-being).
 6. The follow-up of a return administers no leave and plans no cover ("A return from a long absence is followed up by a person"; Decisions from review, "Where does a team member's long absence sit?").
 7. An obligation is applied only as Compliance has published it for the place where the person works; no place is assumed (entry, Rules it depends on; no scenario of its own).
+8. Nothing that identifies a person reaches Risk & Compliance: incident facts go to Compliance without it, and named health and safety evidence that law requires is kept in Organizational well-being and inspected there. A group too small to hide a person is merged with another or withheld, and the reason is given to Enterprise risk (Risk & Compliance 7).
 
 ## Error behaviour
 
@@ -68,9 +70,8 @@ Promises an employee who reports a hazard, an injury or an illness, or who retur
 | No health and safety obligations are published for the place where the person works | `mgmt.not-ready.health-and-safety-obligations-not-published-for-work-location` | No obligation is applied (guarantee 7); the report is still recorded and followed up | Asks Compliance for the obligations for that place |
 | A request for a workplace accommodation is made | `mgmt.undecided.workplace-accommodation-request` | The request is not decided here | Stops and raises the open question (journey gap; entry, open question 2) |
 | A workers' compensation claim arises from a report | `mgmt.undecided.workers-compensation-claim` | No claim is made or decided here | Stops and raises the open question (journey gap; entry, open question 3) |
-| Whether the incident facts passed to Compliance may identify a person is asked | `mgmt.undecided.incident-facts-identifying-a-person` | No fact that identifies a person is passed on this contract | Stops and raises the open question (entry, open question 1) |
 | Health and safety data about one person is asked for from outside Human Resources | `mgmt.not-permitted.individual-health-and-safety-data-requested` | Nothing about a person is returned (guarantee 5) | Asks for trends in aggregate |
-| The group is so small that a trend could show one person | `mgmt.undecided.health-and-safety-aggregation-level` | No trend is returned for that group | Stops and raises the open question (journey gap; entry, open question 7) |
+| The group is so small that a trend could show one person | `mgmt.undecided.health-and-safety-aggregation-level` | No trend is returned for that group as it stands: it is merged with another or withheld, with the reason given to Enterprise risk (guarantee 8) | Merges or withholds the group; the size below which a group is too small is still open (journey gap; entry, open question 7) |
 | How a request for a device or equipment reaches Workplace technology & support is asked | `mgmt.undecided.equipment-request-route` | The need is recorded in the follow-up; no device is issued here (guarantee 4) | Stops and raises the open question (entry, open question 6) |
 | What the follow-up of a return from a long absence holds, or what may be asked about a person's own workplace, is asked | `mgmt.undecided.return-to-work-follow-up-content` | The return is followed up by a person; nothing further is assumed | Stops and raises the open question (entry, open questions 4 and 5) |
 
@@ -100,7 +101,7 @@ Promises an employee who reports a hazard, an injury or an illness, or who retur
 
 ## Open questions
 
-1. Whether incident facts may identify a person (entry, open question 1). The Outputs row is marked Open, and the two readings of the context map are not reconciled here.
+1. Settled (guarantee 8; Risk & Compliance 7): incident facts identify nobody, and named evidence the law requires stays in Organizational well-being. `mgmt.undecided.incident-facts-identifying-a-person` is no longer used here.
 2. The request for a device or equipment crosses to Shared Operations with no context-map row. Reported, not invented.
 3. The input "That an employee returns to work after a long absence" has no stated source: leave administration records the return, and its contract passes nothing about a person's leave outside Payroll & benefits.
 4. Whether the "reporting back" half of the Compliance row is this capability's incident facts, and whether a cross-domain contract for that half would be Organizational well-being's to write.

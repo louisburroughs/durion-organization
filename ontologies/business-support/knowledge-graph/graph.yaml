@@ -13352,7 +13352,7 @@ edges:
     to: bss:role/mediator
     type: owned_by
   - from: bss:role/tmlu-facilitator
-    to: bss:capability/tmlu-commitment-mediation
+    to: bss:capability/disagreement-mediation
     type: relates_to
     props:
       role: "Hand-over of the unfulfilled commitment after direct discussion and renegotiation, without the TMLU record"
@@ -13367,11 +13367,6 @@ edges:
   - from: bss:capability/mediation-suitability-screening
     to: bss:role/mediator
     type: owned_by
-  - from: bss:role/consensus-facilitator
-    to: bss:capability/mediation-suitability-screening
-    type: relates_to
-    props:
-      role: "Recording that conflict coaching was not the applicable step, for the escalation process history"
   - from: bss:capability/consensus-facilitation
     to: bss:role/consensus-facilitator
     type: owned_by
@@ -20631,7 +20626,7 @@ edges:
     to: bss:capability/tmlu-needs-identification
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: bss:journey/new-member-onboarding
     to: bss:capability/tmlu-commitment-negotiation-support
     type: uses
@@ -20724,11 +20719,6 @@ edges:
       stage: 2
   - from: bss:journey/unfulfilled-commitment-resolution
     to: bss:capability/mediation-suitability-screening
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/unfulfilled-commitment-resolution
-    to: bss:capability/tmlu-commitment-mediation
     type: uses
     props:
       stage: 3
@@ -21492,11 +21482,6 @@ edges:
     props:
       stage: 2
   - from: bss:journey/tmlu-commitment-dispute
-    to: bss:capability/tmlu-commitment-mediation
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/tmlu-commitment-dispute
     to: pt:capability/facilitation-and-mediation-requests
     type: uses
     props:
@@ -21506,11 +21491,6 @@ edges:
     type: uses
     props:
       stage: 4
-  - from: bss:journey/tmlu-commitment-dispute
-    to: bss:capability/tmlu-commitment-mediation
-    type: uses
-    props:
-      stage: 5
   - from: bss:journey/tmlu-commitment-dispute
     to: pt:capability/tmlu-record-keeping
     type: uses
@@ -21633,11 +21613,6 @@ edges:
       stage: 3
   - from: bss:journey/escalation-support
     to: bss:capability/disagreement-mediation
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/escalation-support
-    to: bss:capability/tmlu-commitment-mediation
     type: uses
     props:
       stage: 4
@@ -23736,12 +23711,6 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md; bss:catalog/contract/tmlu-needs-identification"
       note: "Stage 1 before stage 2; mere order, only where the team asks. (The capability's files were written in the run for bss:journey/new-member-onboarding; its contract lists this edge.)"
-  - from: bss:capability/tmlu-needs-identification
-    to: tech:capability/responsibility-allocation
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md; bss:catalog/contract/tmlu-needs-identification"
-      note: "Both are in stage 1, 'Identification of the responsibilities to offer'; no source makes either a precondition of the other."
   - from: bss:capability/tmlu-commitment-negotiation-support
     to: mgmt:capability/tmlu-procedure-stewardship
     type: requires
@@ -25398,42 +25367,30 @@ edges:
   - from: bss:subdomain/regulatory-compliance-advisory
     to: bss:contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
     type: documented_by
-  - from: bss:capability/tmlu-commitment-mediation
-    to: bss:capability/mediation-suitability-screening
-    type: requires
-    props:
-      basis: "ontologies/business-support/knowledge-catalog/contracts/mediation-suitability-screening.md; journey map, stages 4 and 5"
-      note: "Precondition 2 (the matter is a disagreement over a commitment and not a conduct or wage complaint) holds because of the suitability check's guarantees 1 and 2; stage 4 before stage 5. Falls away if the check is folded into conflict coaching."
-  - from: bss:capability/tmlu-commitment-mediation
+  - from: bss:capability/disagreement-mediation
     to: pt:capability/facilitation-and-mediation-requests
     type: requires
     props:
       basis: "ontologies/product-team/knowledge-catalog/contracts/facilitation-and-mediation-requests.md, Outputs; context-map row 'conflict coaching'"
-      note: "Precondition 1: for a Product Team the request for conflict coaching is that capability's output (both in stage 3). Whether a person may ask the Conflict coach directly is open, so the steward may prefer precedes."
+      note: "Precondition 1: for a Product Team the request for conflict coaching is that capability's output (both in stage 3). Whether a person may ask the Conflict coach directly is open, so the steward may prefer precedes. Moved from the folded TMLU commitment conflict coaching, now one case of conflict coaching (steward survey Coaching & Advice 8)."
   - from: bss:capability/tmlu-commitment-negotiation-support
-    to: bss:capability/tmlu-commitment-mediation
+    to: bss:capability/disagreement-mediation
     type: precedes
     props:
       basis: "graph edge bss:role/tmlu-facilitator relates_to bss:capability/tmlu-commitment-mediation; context-map row 'TMLU facilitation | Conflict coaching & advice | unfulfilled commitments'"
-      note: "Stage 2 before stage 3; where the renegotiation was facilitated the TMLU facilitator hands the unfulfilled commitment over without the TMLU record. Mere order: a team may renegotiate without facilitation."
-  - from: bss:capability/tmlu-commitment-mediation
+      note: "Stage 2 before stage 3; where the renegotiation was facilitated the TMLU facilitator hands the unfulfilled commitment over without the TMLU record. Mere order: a team may renegotiate without facilitation. Moved from the folded TMLU commitment conflict coaching, now one case of conflict coaching (steward survey Coaching & Advice 8)."
+  - from: bss:capability/disagreement-mediation
     to: pt:capability/tmlu-record-keeping
     type: precedes
     props:
       basis: "journey map, stage 6 gap ('The team keeps the record; Business Support holds none')"
-      note: "Stage 5 before stage 6. Mere order: the team records its own outcome; nothing from conflict coaching is passed to it."
-  - from: bss:capability/tmlu-commitment-mediation
+      note: "Stage 5 before stage 6. Mere order: the team records its own outcome; nothing from conflict coaching is passed to it. Moved from the folded TMLU commitment conflict coaching, now one case of conflict coaching (steward survey Coaching & Advice 8)."
+  - from: bss:capability/disagreement-mediation
     to: pt:capability/deadlock-escalation
     type: precedes
     props:
       basis: "graph description; journey map, stage 7"
-      note: "Stage 5 before stage 7; 'the conflict coaching step before escalation to the Management Team'. Mere order: no source makes conflict coaching a condition of escalating."
-  - from: bss:capability/tmlu-commitment-mediation
-    to: bss:capability/escalation-process-history
-    type: precedes
-    props:
-      basis: "ontologies/business-support/knowledge-catalog/contracts/escalation-process-history.md, Inputs"
-      note: "Stage 5 before stage 7; a source of 'That conflict coaching took place'. Mere order: the history is given whether or not conflict coaching took place."
+      note: "Stage 5 before stage 7; 'the conflict coaching step before escalation to the Management Team'. Mere order: no source makes conflict coaching a condition of escalating. Moved from the folded TMLU commitment conflict coaching, now one case of conflict coaching (steward survey Coaching & Advice 8)."
   - from: bss:capability/off-boarding-process-development
     to: bss:capability/subscription-end-data-handling
     type: requires
@@ -25994,11 +25951,11 @@ edges:
       basis: "ontologies/business-support/knowledge-catalog/contracts/tmlu-review.md, Related capabilities; bss:journey/unfulfilled-commitment-resolution"
       note: "Stage 1 before stage 2: a commitment the direct discussion does not settle is renegotiated. Mere order: no precondition of the negotiation rests on a review's result."
   - from: bss:capability/tmlu-review
-    to: bss:capability/tmlu-commitment-mediation
+    to: bss:capability/disagreement-mediation
     type: precedes
     props:
       basis: "Business Support context map, section 1, row 'unfulfilled commitments'; bss:catalog/contract/tmlu-commitment-mediation precondition 3 and open question 1"
-      note: "Stage 1 before stage 3, 'after direct discussion and renegotiation'. Mere order: whether the earlier steps are a condition of conflict coaching is undecided."
+      note: "Stage 1 before stage 3, 'after direct discussion and renegotiation'. Mere order: whether the earlier steps are a condition of conflict coaching is undecided. Moved from the folded TMLU commitment conflict coaching, now one case of conflict coaching (steward survey Coaching & Advice 8)."
   - from: bss:capability/licence-clearance-recording
     to: bss:capability/open-source-licence-advice
     type: requires
@@ -27216,12 +27173,6 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md"
       note: "Stage 2 (check of programmes Business Support already offers) before stage 3 (choice of provider and course). Open whether it serves the Technical Team."
-  - from: bss:capability/cross-team-improvement-sharing
-    to: bss:capability/kaizen-and-gemba-walk-organization
-    type: requires
-    props:
-      basis: "graph descriptions of both capabilities; bss:catalog/contract/kaizen-and-gemba-walk-organization, Related capabilities"
-      note: "Sharing is 'taking part in kaizen and gemba walks with the other teams'; the walk is organized and hosted in Kaizen and gemba walk organization (its guarantee 1)."
   - from: bss:capability/team-process-improvement
     to: bss:capability/kaizen-and-gemba-walk-organization
     type: precedes
@@ -27328,3 +27279,43 @@ edges:
     props:
       basis: "graph journey bss:journey/data-quality-issue stages 3 and 4"
       note: "The assessment (stage 3) comes before the fix in the product (stage 4); mere order."
+
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/unfulfilled-commitment-resolution
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 3
+  - from: bss:capability/disagreement-mediation
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: bss:capability/disagreement-mediation
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:capability/tmlu-needs-identification
+    to: tech:capability/responsibility-allocation
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-coaching-advice.md"
+      note: "A team's needs are identified before responsibilities are allocated and commitments negotiated, in every journey."
+  - from: bss:capability/tmlu-needs-identification
+    to: bss:capability/responsibility-allocation
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-coaching-advice.md"
+      note: "A team's needs are identified before responsibilities are allocated and commitments negotiated, in every journey."
+  - from: bss:capability/cross-team-improvement-sharing
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9, 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-coaching-advice.md"
+      note: "A walk is optional; a team's offer (the change in use) or request starts one. Only changes a team offers reach a walk."

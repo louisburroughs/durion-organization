@@ -7,12 +7,13 @@
 #          ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions),
 #          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
 # rules: bss:catalog/policy/financial-advice-is-advisory,
 #        mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
 # Written for bss:journey/new-product-economics, stage 1. Roles named here are candidates from the knowledge graph.
-# Scenarios cover only what recorded sources settle. No scenario is written for: a pricing limit with no value,
-# or a preferred price outside the limit; see the capability entry's open questions.
+# Scenarios cover only what recorded sources settle. No scenario is written for a pricing limit with no value;
+# see the capability entry's open questions.
 Feature: Pricing advice
   Advises a team on pricing options within the published pricing limits.
   The pricing decision stays with the team; advice never becomes approval.
@@ -38,6 +39,13 @@ Feature: Pricing advice
     When those who asked settle on a price within the published team pricing limit that is not one of the options
     Then their decision stands
     And no approval from the Business Support Team is needed for the decision
+
+  Scenario: A preferred price outside the limit goes to Governance as a request
+    Given pricing options have been given as advice
+    When those who asked prefer a price outside the published team pricing limit
+    Then no option outside the limit is given as advice
+    And the price goes from Price setting to Governance as a request
+    And the Business Support Team does not make the request on their behalf
 
   Scenario: Pricing advice does not authorize the proposed product
     Given pricing options have been given for the proposed product

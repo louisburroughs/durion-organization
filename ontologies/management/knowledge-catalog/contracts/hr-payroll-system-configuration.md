@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 12)
 ---
 
 # HR/payroll system configuration: capability contract
@@ -54,6 +55,7 @@ No input or output states the pay of a named person: the rate belongs to the rol
 5. Platform matters (accounts, integrations, vendor contact) are not changed here ("Platform work is not done as configuration").
 6. The load makes no pay and reward decision. When a loaded rate takes effect, the pay of every employee who holds the role moves to it by rule, with no case approval ("Pay moves when a loaded rate takes effect"; steward survey Human Resources 11).
 7. A loaded rate does not take effect until the system change has been tested ("A loaded rate takes effect only after the change is tested"; steward survey Human Resources 11).
+8. Payroll & benefits is the owning function of the HR/payroll system: it states and accepts the system's requirements before sourcing, with a security and data check, confirms who has access, and keeps or disposes of its own records; Workplace technology & support runs the platform (Shared Operations 12). No scenario covers it yet: this contract covers only the loading of rates.
 
 ## Error behaviour
 
@@ -72,7 +74,7 @@ No input or output states the pay of a named person: the rate belongs to the rol
 ## Rules enforced
 
 - `mgmt:catalog/policy/published-roles-and-base-pay`: precondition 1; guarantees 1, 3, 4 and 6.
-- Management domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?" (no catalog entry): precondition 2 and guarantee 5.
+- Management domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?" (no catalog entry): precondition 2 and guarantee 5. Shared Operations 12 (steward survey): guarantee 8.
 - The capability's candidate mode (graph: "a role holder approves each because errors affect pay and personal data"): guarantee 2. A candidate, not a rule.
 
 ## Related capabilities

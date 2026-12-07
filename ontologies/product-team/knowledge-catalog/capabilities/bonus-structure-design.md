@@ -16,6 +16,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
 ---
 
 # Bonus structure design
@@ -71,14 +74,14 @@ A membership change that affects who the structure covers reaches the capability
 
 ## Exceptions
 
-- **The team does not reach consensus on the structure.** No new structure is set; an earlier agreed structure stands. Nothing is settled by a vote or a tie-breaker; Business Support can coach and advise the team, and an unresolved issue goes to the Management Team (invariant Consensus, never voting; domain map, Consensus decisions & escalation).
+- **The team does not reach consensus on the structure.** No new structure is set; an earlier agreed structure stands. Nothing is settled by a vote or a tie-breaker; the common route applies: Business Support's consensus facilitation, then escalation to Governance, which returns the matter to the team (invariant Consensus, never voting; domain map, Consensus decisions & escalation; Team Management 2, Technical Team). Nothing goes to Bonus payout while consensus fails (Human Resources 13).
 - **The draft structure does not stay within corporate rules.** It is not set (domain map: "within corporate rules"). Governance sets the corporate bonus rules (Finance 3); their content is not recorded, so today nothing can be checked against them (open question 1).
 - **A person who is not a member of the team would take part in defining the structure.** Only members take part (Finance 1).
-- **A member's own interest.** A stake every member shares (in the structure, the split or the allocations that follow from them) is declared but does not stop the decision. Only a stake particular to one member counts under Governance's conflict-of-interest rule (Finance 2).
+- **A member's own interest.** A stake every member shares (in the structure, the split or the allocations that follow from them) is declared but does not stop the decision. Only a stake particular to one member counts under Governance's conflict-of-interest rule (Finance 2); that member declares it and stands aside (Management other 18).
 - **The bonus portion of the profit share has not been agreed.** A structure can still be designed, but no allocations can be calculated or sent.
 - **Nothing is allocated for the period**, or no allocation is made: "nothing allocated" is reported and the share is held (Finance 4).
 - **An allocation is withdrawn or corrected before payment.** It goes back to the team's consensus only if it changes the split of the profit share; otherwise the corrected allocations are sent (Finance 4).
-- **Payroll & benefits returns a failing item.** Payroll checks only facts (current employee, member of the team, total within the bonus portion) and returns only the failing item, with reasons; no role approves the team's choice (Finance 3).
+- **Payroll & benefits returns a failing item.** Payroll checks only facts (that the consensus decision is recorded, current employee and payroll status, member of the team, total within the bonus portion) and returns only the failing item, with reasons; no role approves the team's choice (Finance 3; Human Resources 13). Allocations reach Bonus payout by the one route every team uses, carrying the ids of the recorded consensus decisions they rest on (Human Resources 13).
 
 ## Rules it depends on
 
@@ -88,7 +91,7 @@ A membership change that affects who the structure covers reaches the capability
 
 Recorded statements this capability rests on, for which no catalog rule entry exists yet and which this entry does not turn into rules:
 
-- "Code of conduct and conflict-of-interest rule" reaches the team from Governance (Product Team context map, Management Team; Management domain map, Decisions from review). Only a stake particular to one member counts under it for the bonus decision (Finance 2); the rest of its content is not recorded.
+- "Code of conduct and conflict-of-interest rule" reaches the team from Governance (Product Team context map, Management Team; Management domain map, Decisions from review). Only a stake particular to one member counts under it for the bonus decision (Finance 2), and that member declares it and stands aside (Management other 18); the rest of its content is not recorded.
 - The corporate bonus rules are set in Governance (Finance 3). Their content is not recorded.
 - Payroll & benefits pays "the bonuses teams allocate from their profit participation" (Management domain map). The rule would belong to the Management Team.
 - "Base salary, team profit participation and shareholder equity are distinct" (operating model, "Profit participation and compensation"; evidence only).
@@ -113,7 +116,7 @@ The capability also sends the allocations at stage 4 ("Submission of bonus alloc
 ## Open questions
 
 1. **The content of the corporate rules a bonus structure must stay within is not recorded.** Governance sets them (Finance 3); no Governance capability or catalog entry holds them yet, and the journey's stage 1 still uses Role and pay frameworks. Until the content is recorded, "within corporate rules" cannot be checked and no scenario states what a rule requires.
-2. Settled (Finance 2): a stake every member shares is declared but does not stop the decision; only a stake particular to one member counts under the conflict-of-interest rule. How such a particular stake is handled is the rule's content, not recorded.
+2. Settled (Finance 2; Management other 18): a stake every member shares is declared but does not stop the decision; a member with a stake particular to them declares it and stands aside.
 3. Settled (Finance 1): allocations follow by rule from the standing structure; only the structure and the period's split are agreed by consensus.
 4. **What the allocations must add up to.** A nil allocation is reported as "nothing allocated" and the share is held (Finance 4); Payroll checks that the total is within the bonus portion (Finance 3). What happens to a remainder that is held, and what happens when the profit participation for a period is a loss, wait on the profit definitions (domain map open question 4).
 5. **What a bonus structure may be based on** (role, responsibility, TMLU commitments, equal shares, anything else) is not recorded. The context map sends the structure to Responsibilities & TMLUs and the journey names the TMLU steward at stage 2, but no source says how responsibilities or TMLUs enter the structure, or whether the structure is written into TMLUs.

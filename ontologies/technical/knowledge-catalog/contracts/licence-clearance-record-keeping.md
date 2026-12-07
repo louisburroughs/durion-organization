@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 6)
 ---
 
 # Licence clearance record keeping: capability contract
@@ -56,7 +57,7 @@ Promises whoever must later show why the Technical Team recommends a component (
 3. For a recommended component, the licence record shows the approved assessment, the sourcing decision and where the advice is recorded, and gives no legal opinion of its own ("The basis for a recommendation can be shown later").
 4. The licence record never stands in for a product's own record of the components it ships ("The licence record does not stand in for a product's own record of what it ships"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 3).
 5. A record under a legal hold is not disposed of ("A licence record under a legal hold is not disposed of").
-6. On the licence itself, Business Support's licence clearance record is authoritative; this record answers only for the sourcing decision ("Business Support's licence clearance record is authoritative on the licence"; steward survey, Architecture & Standards 7).
+6. On the licence itself, Business Support's licence clearance record is authoritative; this record answers only for the sourcing decision ("Business Support's licence clearance record is authoritative on the licence"; steward survey, Architecture & Standards 7). The two records are linked by component, and each is authoritative for its own (Business Support steward-survey decisions, Procurement Advisory 6).
 
 It promises nothing about records for components not (yet) recommended, about earlier records when an assessment is redone, or about how long a record is kept (open questions 2 to 5).
 

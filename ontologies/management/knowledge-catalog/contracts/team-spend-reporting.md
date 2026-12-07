@@ -18,6 +18,9 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 17)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
 ---
 
 # Team spend reporting: capability contract
@@ -30,7 +33,7 @@ Promises each team that the supplier, expense and company-card spend that belong
 | --- | --- | --- | --- | --- |
 | The team's accounts in the books | That the team has its own accounts (domain map: "per-team and consolidated accounts") | Accounting & financial reporting (same domain) | no | always |
 | The team's recorded spend | Supplier, expense and company-card spend that belongs to the team, as recorded in its books (Finance & Investor Relations 1) | Accounting & financial reporting (same domain); the spend arises in Payables | Only the minimum needed (Finance & Investor Relations other 17); flagged yes until Data Management & Security reviews it (entry, open question 5). Held in Payables and in the books | when a report is issued |
-| The team's budget | The budget the spend is set against. Open: no agreed message carries it (entry, open question 2) | Open (each team's own budget subdomain holds it) | no | when a report is issued |
+| The team's budget | The agreed budget the spend is set against, as registered in the team's books (Finance 8; Team Management 11; Talent Development other 16) | Accounting & financial reporting (same domain; registered by `mgmt:capability/team-and-consolidated-bookkeeping`) | no | when a report is issued |
 | The period the report covers | Open (entry, open question 3) | Open | no | always |
 | A team's wish to read its spend report | That the team the report is about reads it; an input fact, not a request that is approved | The team's own budget subdomain (Team budget & P&L in a Product Team); candidate role Team finance steward | no | when a report is read |
 
@@ -46,7 +49,7 @@ Promises each team that the supplier, expense and company-card spend that belong
 
 1. The team has its accounts in the books (domain map, Accounting & financial reporting; made true by `mgmt:capability/team-and-consolidated-bookkeeping`; specification, "A team's expense and company-card spend is reported back to it against its budget", first Given).
 2. The spend that belongs to the team is recorded in its books (context map, Payables to Accounting & financial reporting: "Every payment is recorded"; graph descriptions of `mgmt:capability/employee-expense-reimbursement` and `mgmt:capability/company-card-administration`; same scenario, second Given).
-3. The team's budget is available to set the spend against (same scenario, third Given). Open: nothing recorded makes this true (entry, open question 2).
+3. The team's budget is available to set the spend against (same scenario, third Given). Made true by the team's agreed budget registered in its books (`mgmt:capability/team-and-consolidated-bookkeeping`, guarantee 8; Finance 8).
 4. For reading: a spend report has been issued for the team and the period asked for (specification, "A team drafting its budget has its recorded spend to hand", first Given).
 
 ## Guarantees
@@ -67,7 +70,7 @@ Codes are defined in [`errors.md`](errors.md). No scenario covers any of these; 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team has no accounts in the books | `mgmt.not-ready.team-accounts-not-opened` | No report is issued for the team | Has the accounts opened in Accounting & financial reporting, then starts again |
-| The team's budget is not available to set the spend against | `mgmt.undecided.team-budget-not-available-for-spend-report` | Nothing is shown as a budget that the team has not set (guarantees 2 and 5). Open: whether spend is then reported without a comparison | Stops and raises the open question (entry, open question 2) |
+| No agreed budget of the team is registered in its books yet | `mgmt.undecided.team-budget-not-available-for-spend-report` | Nothing is shown as a budget that the team has not set (guarantees 2 and 5). Open: whether spend is then reported without a comparison | Stops and raises the open question (open question 2) |
 | A report is to be issued or read for a period no rule defines, or for a period that is not closed | `mgmt.undecided.spend-reporting-period` | Open | Stops and raises the open question (entry, open question 3) |
 | A team asks for its spend report and none has been issued for that period | `mgmt.not-found.spend-report-not-issued` | Nothing is returned as a report; the books are unchanged | Asks again once the report has been issued |
 | A team's spend report is asked for by someone other than that team or Business Support's Financial Advisory | `mgmt.undecided.spend-report-readers` | The team's own report stays available to it and to Financial Advisory; nothing is given on an unrecorded link | Stops and raises the open question (entry, open question 4) |
@@ -99,7 +102,7 @@ Edges to other capabilities of the journey *Advising a team on its budget* (`bss
 ## Open questions
 
 1. Supplier spend is in the report (Finance & Investor Relations 1). The context-map rows still name expense and company-card spend only, and the graph has Team purchase payment only `precedes` this capability; both need updating.
-2. Precondition 3 has no source that makes it true: no agreed message carries a team's agreed budget to the Management Team (entry, open question 2). The code `mgmt.undecided.team-budget-not-available-for-spend-report` marks it.
+2. *Partly settled* (Finance 8; Team Management 11; Talent Development other 16): each team's agreed budget is written to the books, and the report reads it there (precondition 3). Still open: what is reported for a team that has not yet registered an agreed budget; `mgmt.undecided.team-budget-not-available-for-spend-report` now marks only that case.
 3. The schedule and the period, and spend of a period that is not closed (entry, open question 3). The funding envelope contract's `mgmt.not-ready.period-not-closed` is not reused here because no source says a spend report waits for the close.
 4. Financial Advisory receives the report (Finance & Investor Relations 1), but no context-map row or cross-domain contract carries it yet, and `bss:catalog/contract/budget-planning-advice` takes the draft budget and the product results as inputs, not the spend report.
 5. Whether the minimum personal data in a report ever includes who claimed or spent (entry, open question 5). The personal-data cells stay flagged until it is reviewed.

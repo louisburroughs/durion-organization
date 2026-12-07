@@ -14,6 +14,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6)
 ---
 
 # Device provisioning and lifecycle: capability contract
@@ -57,7 +59,7 @@ Promises the joiner setup that a new employee is issued a working workplace devi
 | No device is available to allocate and a purchase has not arrived | `mgmt.not-ready.no-device-available` | No device is issued; the purchase is asked of Procurement (guarantee 3) | Waits for the device |
 | The security and access policies for workplace devices are not published | `mgmt.undecided.security-and-access-policies-not-defined` | Open | Stops and raises the open question (entry, open question 5) |
 | The device has to reach a remote worker and no agreed message carries the work location | `mgmt.undecided.device-delivery-location` | Open | Stops and raises the open question (entry, open question 1) |
-| The device is not with the new employee by the first day | `mgmt.undecided.not-equipped-by-first-day` | Open | Stops and raises the open question (entry, open question 2) |
+| The device is not with the new employee by the first day | `mgmt.undecided.not-equipped-by-first-day` | The hand-over to the team does not wait for the device (Human Resources 6). Open: what follows for the device | Raises the open question (entry, open question 2) |
 | The hire does not go ahead after the device is issued | `mgmt.withdrawn.selected-person-withdrew` (existing), or `mgmt.undecided.eligibility-unverified-after-agreement` (existing), passed on | Open: recovery of the device is not covered by this draft | Open (entry, open question 3) |
 
 ## Rules enforced
@@ -83,7 +85,7 @@ Corporate purchasing (`mgmt:capability/corporate-purchasing`) and the Workplace 
 ## Open questions
 
 1. The work location needed to deliver a device crosses from Human Resources to Shared Operations with no context-map row (entry, open question 1).
-2. Whether the hand-over of the employee to the team waits for the device, and what happens when it is not there by the first day (entry, open question 2).
+2. What happens when the device is not there by the first day (entry, open question 2). Decided (Human Resources 6): a device is usual, not a condition, so the hand-over to the team does not wait for it. Recovery for a leaver starts on Offboarding's leaver signal (Human Resources 2); recovery is not in this draft.
 3. What the request for a device carries about the new employee, and whether what is issued depends on the published role (entry, open question 4).
 4. Whether the record of the device and its holder for the asset register is an output of this capability in this journey (entry, open question 6).
 5. The order of the device issue and the joiner setup differs between journeys: one stage here, stages 2 and 3 in *Equipping a new joiner*.

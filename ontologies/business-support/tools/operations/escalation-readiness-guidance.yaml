@@ -63,7 +63,7 @@ operations:
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 7, 8, 9]
     errors:
       - "bss.not-ready.escalation-readiness-check-not-requested"
       - "bss.declined.escalation-decision-stays-with-team"

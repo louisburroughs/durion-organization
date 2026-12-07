@@ -13,6 +13,8 @@ sources:
   - mgmt:catalog/specification/common-consensus-decision-making
   - mgmt:catalog/contract/common-consensus-decision-making
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1, 2, 13, 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
 ---
 
 # Consensus decision-making
@@ -66,6 +68,8 @@ This capability has no specification, contract or tool design of its own. The sl
 | "Reserved outside the team" | For the Management Team, the graph's own description: the decisions Governance lists as belonging to the CEO or the CTO (`mgmt:subdomain/governance`). The only entry named so far is the outcome of a complaint about a member below C-level (Management domain map, Decisions from review). When the team finds that a matter is on that list, it hands the matter to the executive the list names and the consensus ends for the team; the version of the list in force when the matter was checked holds (steward survey decision, Team Management 13; needs agreement from `mgmt-strategy-governance`). |
 | Where a hiring decision without consensus goes | As the slot states for the Management Team's own hires: Own-deadlock handling (`mgmt:capability/own-deadlock-handling`), same subdomain. The CEO's or the CTO's answer on people and hiring is direction only (Decisions from review, 7 December 2026). |
 | The decision record | The consensus outcome is the team's decision record: recording it is the same act, not a second one in Team decision recording, which is to fold into this capability (steward survey decision, Team Management 1). |
+| A situation that crosses teams | The Management Team, when it owns the situation, refers it to Enterprise risk through this subdomain by its consensus; any member who holds the incident role may refer it without waiting for consensus. The first referral opens the case and a later one joins it; nobody waits for the Privacy officer's notification assessment (steward survey decision, Risk & Compliance 2). |
+| Exit from a vendor every product depends on | The Management Team decides the exit by consensus, after Enterprise risk has checked the continuity plan; Procurement prepares the risk assessment and exit plan (steward survey decision, Shared Operations 5). |
 | Stage 3 (`open`) and stage 6 (`selection`) | `mgmt:journey/mgmt-member-hiring`, stage 3, "Consensus to open, and opening of the search within corporate hiring procedures", and stage 6, "Selection of the new member by consensus". |
 
 Other Management Team capabilities it meets, from the graph (same journey stages; the Management graph holds no typed edge from or to this capability):

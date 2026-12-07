@@ -99,11 +99,11 @@ Edges within `pt:journey/lead-to-signed-contract` only.
 
 ## Open questions
 
-Questions 1 and 5 are for the steward; the rest are parked.
+Questions 1 and 5 are settled by Go-to-Market 3; the rest are parked.
 
-1. **What happens when a subscription cannot be put in place** because the standard billing service cannot be reached or does not confirm it: whether the customer is served meanwhile and where the failure is reported. Would add a scenario and change guarantee 1.
+1. **What happens when a subscription cannot be put in place.** Settled: it is Subscription order handling's; a failed activation leaves the order taken and not active (Go-to-Market 3).
 2. **The split between the team's and central billing's configuration of the billing service** (gaps in `pt:journey/billing-integration-change`, `pt:journey/price-and-plan-change` and `mgmt:journey/product-billing-setup`).
 3. **Hand-overs with no context-map row ending in DevOps:** the subscription order from Pricing & subscriptions; billing data to Revenue collection & billing operations; the standard billing integration from the Technical Team.
 4. **Billing and payment data:** which facts pass, whether any is held in the product, and the security and privacy policy that applies. No source is in the RAG.
-5. **The split of stage 7 between Subscription order handling, the payment terms capability and this one.** If Subscription order handling itself puts the subscription in the billing service and this capability only keeps the integration running, guarantee 1 and the `requires` edge move to that capability.
+5. **The split of stage 7 between Subscription order handling, the payment terms capability and this one.** Settled (Go-to-Market 3): Subscription order handling puts the subscription in place and this capability only keeps the integration running. The `requires` edge is to be removed from the graph.
 6. **Which changes need the role's approval**, in particular a new release of the standard billing integration taken in unchanged.

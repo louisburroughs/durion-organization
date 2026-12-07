@@ -6,12 +6,20 @@
 # Written for bss:journey/consensus-facilitation, stage 6. The capability is kept (steward
 # survey, Coaching & Advice 1). The route for every matter (consensus facilitation, then
 # escalation to Governance) and what is told of an engagement (Coaching & Advice 2) are decided.
+# Who may ask, and the offer after a failed facilitation, follow the Product Team's steward
+# survey, Management 11.
 # No scenario covers when a failed consensus is a persistent deadlock, what is kept of a check,
 # or the Business Support, Technical and Management Teams as the team guided: all are open
 # questions in the capability entry.
 Feature: Escalation readiness guidance
   A team that cannot reach consensus is helped, at its request,
   to check which resolution steps remain before it escalates to the Management Team.
+
+  Scenario: Any member may ask for the check, and the facilitator may offer it after a failed facilitation
+    Given a team's facilitated discussion has ended without consensus
+    When the Consensus facilitator offers the check of remaining steps, or one member asks for it alone through the team's own request
+    Then the check is given once the team or the member takes it up
+    And the team's agreement is not needed for one member to ask
 
   Scenario: A team that asks learns which of the named steps remain
     Given a team that cannot reach consensus on a matter has asked which resolution steps remain

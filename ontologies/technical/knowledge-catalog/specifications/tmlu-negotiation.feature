@@ -8,9 +8,8 @@
 #          ontologies/technical/domain-models/journey-map.md (new-hire-onboarding-and-assessment stage 7;
 #          first-tmlu-agreement stages 1 to 4), ontologies/business-support/domain-models/domain-map.md
 #          (TMLU facilitation), ontologies/technical/domain-models/decisions-steward-survey.md
-#          (Team Management 1, 9 and 10)
-# Not specified because undecided: whether a placed new hire is a member on placement alone; how the
-# development plan and the first TMLU relate; what happens when a dispute over a TMLU is not settled by
+#          (Team Management 1, 9 and 10; Talent Development 7, 9 and other 12)
+# Not specified because undecided: what happens when a dispute over a TMLU is not settled by
 # the team's consensus.
 # See Open questions in capabilities/tmlu-negotiation.md.
 Feature: TMLU negotiation
@@ -48,3 +47,22 @@ Feature: TMLU negotiation
     When a commitment is proposed, negotiated or accepted
     Then it is proposed, negotiated or accepted by the member and the team's members themselves
     And no AI agent proposes, negotiates or accepts a commitment
+
+  Scenario: The development plan is an input to the first TMLU
+    Given a new member's first responsibilities have been allocated
+    And a mentor has been matched and the member's development plan is agreed
+    When the member and the affected colleagues negotiate the first commitments
+    Then they weigh the plan's goals, which limit the first commitments
+    And the mentor may advise
+    And the mentor agrees nothing on the team's behalf
+
+  Scenario: No first TMLU is negotiated before the plan and the mentor match
+    Given a new member has no agreed development plan or no matched mentor
+    When the first TMLU is to be negotiated
+    Then no negotiation is opened
+
+  Scenario: A placed person is not negotiated with before the team admits the person
+    Given the Management Team has proposed a person's placement in the Technical Team
+    And the Technical Team has not admitted the person by consensus
+    When a first TMLU is to be negotiated with the person
+    Then no negotiation is opened

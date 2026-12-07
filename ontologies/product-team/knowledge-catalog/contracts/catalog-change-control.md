@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
 ---
 
 # Catalog change control: capability contract
@@ -35,7 +36,7 @@ Promises the team, and Product engineering in particular, that a change of meani
 | The planned work, in this journey | The work the team has planned, and the behaviour it needs | Project management (Work planning, stage 1). Open: no context-map row carries it to this subdomain (open question 4) | no | in `pt:journey/feature-delivery` |
 | The validation tooling | The checks run on the ontology | Ontology quality & validation tooling (Technical Team; row "ontology validation tooling") | no | always, for an update |
 | The approval or decline | That the Catalog steward approves or declines the prepared update | Catalog steward | no | always, before an update stands |
-| The pre-release findings | Findings of the ontology checks, documentation and permission checks, contract checks and competency tests | Bundle indexing and competency testing; MCP catalog generation; Technical Team checks run by the team (`pt:journey/pre-release-ontology-check`, stages 1 to 5) | no | before a release (Product Ontology 11) |
+| The pre-release findings | Findings of the ontology checks, documentation and permission checks, contract checks and competency tests | Bundle indexing and competency testing; MCP catalog generation; Technical Team checks run by the team (`pt:journey/pre-release-ontology-check`, stages 1 to 5). A Technical Team check the team adopted into its pipeline runs in Delivery pipeline operation (DevOps, `pt:capability/delivery-pipeline-operation`), and its ontology results are read here (Product Development 8). Open: no row carries them from DevOps | no | before a release (Product Ontology 11); the pipeline's ontology results whenever an adopted check has run |
 | Support's unanswered questions | Recurring questions the approved catalog does not answer | Customer support (Support issue pattern capture, `pt:capability/support-issue-pattern-capture`). Open: no context-map row carries them here | no | before a release; their absence is itself reported (Product Ontology 11) |
 | A rollback of behaviour | That a change of behaviour has been rolled back, and whether its meaning is withdrawn | DevOps (Release planning and rollback). Open: no row carries it here | no | when a rollback happens (Product Ontology 14) |
 
@@ -113,4 +114,4 @@ Edges within `pt:journey/feature-delivery` only. Proposed; not in a graph.
 3. Where the line falls between a change of meaning and an ordinary fix (entry, open question 3).
 4. No row carries planned work into this subdomain, or readiness back to Product engineering (entry, open question 4).
 5. Whether the team must use the Technical Team's validation tooling (entry, open question 5).
-6. No row carries support's unanswered questions into this subdomain, the pre-release report to Release planning, or a rollback back here (Product Ontology 11 and 14).
+6. No row carries support's unanswered questions into this subdomain, the pre-release report to Release planning, a rollback back here (Product Ontology 11 and 14), or the ontology results of adopted checks from Delivery pipeline operation (Product Development 8).

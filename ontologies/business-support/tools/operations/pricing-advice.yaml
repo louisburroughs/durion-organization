@@ -72,13 +72,12 @@ operations:
         to: "bss:role/pricing-and-budget-advisor"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [2, 6, 7, 8, 9]
+    guarantees: [2, 6, 7, 8, 9, 10]
     errors:
       - "bss.not-ready.pricing-question-not-stated"
       - "bss.undecided.delegated-limit-values"
       - "bss.not-found.no-cost-driver-analysis-made"
       - "bss.undecided.pricing-advice-for-proposed-product"
-      - "bss.undecided.price-outside-pricing-limit"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/pricing-advice/propose-pricing-options"
     callers:
@@ -123,7 +122,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     errors:
       - "bss.declined.pricing-options-not-accepted"
       - "bss.undecided.pricing-advice-for-proposed-product"
@@ -154,7 +153,7 @@ open_questions:
   - "No operation for the request: it arrives as an input fact, so that it does not read as a gate. For a Venture proposer no context-map row carries it (contract open question 3)."
   - "The team pricing limit has no value, and no check or read operation on it is designed here: publication sits in Service catalog & service levels, and no context-map row carries the limit to this subdomain (contract open questions 1 and 7)."
   - "A proposed product has no product results: the propose operation grounds the options in cost estimates and comparable products (survey decision, Financial Advisory 10); no operation fetches the estimates, because where they come from is open."
-  - "A preferred price outside the limit has no recorded route (contract open question 4): no hand-over operation or event is designed."
+  - "A preferred price outside the limit goes from Price setting (Product Team) to Governance as a request (survey decision, Product Team Go-to-Market 7; contract guarantee 10). It is not this capability's hand-over, so no operation or event for it is designed here."
   - "The decision on the price is not reported back by any recorded message: no record operation for it is designed."
   - "Record of the advice (contract open question 8): no read or list operation is designed, because nothing says the advice is kept."
   - "The secondary mode (ai-assisted) would let a person drive the modelling with an AI agent in the session; nothing decides when it applies."

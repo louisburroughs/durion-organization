@@ -20,6 +20,8 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
 ---
 
 # Team process improvement: capability contract
@@ -59,6 +61,7 @@ Promises the Business Support Team that a change to how it works is made only wh
 5. No central quality function decides or approves the team's process changes (domain map, Decisions from review, "There is no central quality function"; no scenario).
 6. An improvement action agreed with the Management Team in a service performance review is put to the team as a proposal and is carried out only once the team has adopted it by consensus ("An improvement action agreed in a service performance review is a proposal to the team"; steward survey, Team Management 4).
 7. What is made available to show at a walk is the process only: no coaching or conflict-coaching content, and nothing that identifies a member unless that member agrees ("A walk shows only the process"; steward survey, Team Management 14).
+8. A change reaches a walk only when the team offers it through Cross-team improvement sharing, saying it is in use ("in use" is part of the offer, not a separate record); a walk is optional and nothing here waits on one ("Only a change the team offers as in use reaches a walk"; steward survey, Coaching & Advice 9 and 10).
 
 ## Error behaviour
 

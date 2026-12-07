@@ -19,6 +19,7 @@ sources:
   - pt:catalog/contract/catalog-change-control
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9)
 ---
 
 # Bundle indexing and competency testing
@@ -80,6 +81,7 @@ Decided 7 December 2026 (steward survey):
 
 - A first build must pass its competency tests before the bundle becomes the product's working source; other failed checks and unanswered questions are findings for the team's release decision, weighed under its decision rights, blocking only under an approved standard or a check the team adopted into its own pipeline (Product Ontology 10).
 - The findings go to Catalog change control, which gathers them into one pre-release report for Release planning (Product Ontology 11).
+- The team's quality results and its experience with the methods feed the Technical Team's practice assessment only when the team chooses to share them, on the "ontology validation tooling" row (Knowledge Engineering 9, Technical Team).
 
 Not settled; each is an open question:
 

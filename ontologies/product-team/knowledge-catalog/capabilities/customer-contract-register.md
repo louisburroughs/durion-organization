@@ -6,6 +6,9 @@ version: 0.1.0
 graph_nodes: [pt:capability/customer-contract-register]
 sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; Decisions from review)
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -31,7 +34,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Account executive (`pt:role/account-executive`).
 - Contributing: Customer success partner (`pt:role/customer-success-partner`): "Renewal and expansion entries in the register". Retirement coordinator (`pt:role/retirement-coordinator`): "Ending of signed contracts on product retirement".
-- Readers named by the graph's edges to subdomains: SRE (to track reliability against the promised service levels), Pricing & subscriptions (when designing plans), Customer success & accounts (renewals and account reviews). Contract support (Business Support Team) drafts the contracts and advises on their obligations; Records management & retention (Business Support Team) sets the retention and legal-hold rules the team carries out on its contract records.
+- Readers named by the graph's edges to subdomains: SRE (to track reliability against the promised service levels), Pricing & subscriptions (when designing plans), Customer success & accounts (renewals and account reviews). By decision, Customer support also reads the promised service levels, to design its support service against them (steward survey, Customer Experience 6). Contract support (Business Support Team) drafts the contracts and advises on their obligations; Records management & retention (Business Support Team) sets the retention and legal-hold rules the team carries out on its contract records.
 
 ## How it is done
 
@@ -50,6 +53,8 @@ The signed contract is in the register with what it obliges the team to do and t
 Settled by a recorded rule or decision:
 
 - **Chargeback evidence.** At stage 2 of `mgmt:journey/card-chargeback`, evidence is supplied by an evidence-supply step in Sales & customer contracts, drawn from this register; Customer dispute referral still never refers a chargeback (steward survey, Go-to-Market 16). Written as an operation of this capability; whether it becomes its own capability is for the graph.
+
+- **Customer non-renewal.** A customer non-renewal is recorded here and goes to off-boarding (Customer success & accounts). The team's own choice not to renew needs its consensus; a renewal not agreed or not signed comes back from Renewal management as a non-renewal; an automatic renewal passes without a decision. A written notice is drafted and signed only where the contract requires one (steward survey, Legal 9 and 10).
 
 - A contract that is not signed is not entered: a draft, agreed terms and a contract returned with reasons bind nobody ([contract signature rule](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md); [Above-limit contract signature contract](../../../management/knowledge-catalog/contracts/above-limit-contract-signature.md), guarantee 4).
 - An extracted entry that the Account executive has not confirmed is not the register's entry (graph mode reason; candidate).
@@ -91,5 +96,5 @@ Not settled; each is an open question:
 4. Signed partner contracts have no register (journey gap, stage 8). Whether this register holds them is not decided.
 5. No retention period is written for contract records, and no context-map row carries the retention schedule or a legal-hold notice to Sales & customer contracts.
 6. The register names customers, and a signed contract shows who signed. No privacy requirement for it is published to this subdomain. What US federal and state law, and Canadian law, require for keeping contract records is not in the RAG (the states are not listed).
-7. Readers outside Go-to-Market with no context-map row: Customer success & accounts, Customer support, Product succession & continuity, and Business Support's Contract support when it advises on obligations. Only the rows to SRE and to Pricing & subscriptions exist.
+7. Readers outside Go-to-Market with no context-map row: Customer success & accounts, Customer support (its reading of promised service levels is decided, Customer Experience 6; the row is to be added), Product succession & continuity, and Business Support's Contract support when it advises on obligations. Only the rows to SRE and to Pricing & subscriptions exist.
 8. Whether confirming an entry is ever the team's consensus (for example where the entry records an obligation the whole team must meet).

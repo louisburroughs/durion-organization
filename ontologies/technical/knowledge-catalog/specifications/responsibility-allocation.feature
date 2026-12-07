@@ -6,11 +6,10 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (mode reason, relation to Project management and
 #          role edges of the capability), ontologies/technical/domain-models/journey-map.md
 #          (new-hire-onboarding-and-assessment stage 7; first-tmlu-agreement stages 1 and 2),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1; Talent Development 7,
+#          9 and other 12), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5)
 # rules: none in the Technical Team's catalog; consensus follows mgmt:catalog/capability/common-consensus-decision-making
-# Not specified because undecided: whether a placed new hire is a member on placement alone; how the
-# development plan and the first responsibilities relate; which capability sets the responsibilities out;
-# where the allocation is recorded.
+# Not specified because undecided: which capability sets the responsibilities out; where the allocation is recorded.
 # See Open questions in capabilities/responsibility-allocation.md.
 Feature: Responsibility allocation
   Allocating the Technical Team's responsibilities among its members.

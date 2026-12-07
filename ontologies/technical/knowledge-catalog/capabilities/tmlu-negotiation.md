@@ -18,6 +18,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
 ---
 
 # TMLU negotiation
@@ -67,12 +70,12 @@ Settled by a source:
 - **The content of a TMLU stays in the team's own records** ([The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md); Technical domain map). Other capabilities learn only a fact about the negotiation, never its content.
 - **The procedures are not the team's.** The TMLU procedures sit in Governance, Management Team (Management domain map, Decisions from review, "Who owns the TMLU procedures?"). No catalog entry holds them yet; the operating model's template says "review cadence and acceptance procedures to be ratified". Governance will record them in the Management catalog and tell the team's Responsibilities & TMLUs directly; it has no part in a first TMLU (Technical decisions from the steward survey, Team Management 10).
 - **First TMLUs now.** The team may agree and record first TMLUs before the procedures are in force, with Business Support's TMLU facilitation when it asks; a TMLU agreed now stands and is reviewed against the procedures at its next review (Team Management 9).
-- **Who agrees.** A TMLU needs the agreement of those affected (the member and affected colleagues); whole-team consensus in Consensus decisions & escalation is kept for a dispute (Team Management 1).
+- **Who agrees.** A TMLU needs the agreement of those affected (the member and affected colleagues); whole-team consensus in Consensus decisions & escalation is kept for a dispute (Team Management 1). Allocation comes first; a TMLU or commitment change is negotiated with the member and affected colleagues and then recorded in Responsibilities & TMLUs (Talent Development other 12).
+- **A placed person is a member once admitted.** A person the Management Team places is a member, and has a TMLU negotiated, only once the Technical Team has admitted the person by consensus (Talent Development 7).
+- **The development plan is an input to the first TMLU.** The member and affected colleagues weigh the plan's goals, which limit the first commitments; the matched mentor may advise; the stage requires the plan and mentor matching (Talent Development 9).
 
 Not settled; each is an open question:
 
-- Whether a new hire placed by the Management Team is a member whose TMLU is negotiated on placement alone (journey stage 1, gap).
-- How the development plan and the first TMLU relate (journey stage 7, gap).
 - The member and the team do not reach negotiated commitments.
 
 ## Rules it depends on
@@ -104,8 +107,8 @@ A member's TMLU, the commitments proposed and negotiated, and what is said in th
 
 ## Open questions
 
-1. **Is a placed new hire a member on placement alone?** The journey's stage 1 gap. `tech:journey/first-tmlu-agreement` starts when "a person joins the Technical Team as a member"; `tech:journey/graduate-and-developing-employee-placement` has an "Admission to membership" stage. Until it is decided, whether the first TMLU can be negotiated at stage 7 cannot be checked.
-2. **How do the development plan and the first TMLU relate?** The journey's stage 7 gap: "Owned by Team Management; how the development plan and the first TMLU relate is not decided." Nothing says whether the plan's goals become TMLU commitments, whether a person in development has a full TMLU from the start, or whether the mentor takes part.
+1. *Closed (Talent Development 7):* a placed new hire is a member only once the Technical Team admits the person by consensus. Which Membership & hiring capability records the admission is still to be named in the graph.
+2. *Closed (Talent Development 9):* the development plan is an input to the first TMLU; its goals limit the first commitments and the mentor may advise. Whether a person in development has a full TMLU from the start is not stated.
 3. **No context-map row carries Business Support's facilitation to the Technical Team yet.** Decided (Team Management 9): a row in both teams' maps; it waits for pass 2. No cross-domain contract was written.
 4. *Closed (Team Management 1, 7 December 2026):* the member and affected colleagues agree a TMLU; whole-team consensus only for a dispute. `tech:journey/first-tmlu-agreement` still has a separate "Team agreement of the TMLU" stage, which this changes (see the survey knock-on notes).
 5. **What happens when the member and the team do not reach negotiated commitments** on a first TMLU. The operating model's "proposed progression" covers a commitment that is not fulfilled, not a first negotiation.

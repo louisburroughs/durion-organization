@@ -17,6 +17,8 @@ sources:
   - bss:catalog/policy/procurement-advice-is-advisory
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
 ---
 
 # Security incident response
@@ -68,6 +70,8 @@ Settled by a recorded source:
 - **The containment and recovery decisions are a person's**: the Security incident responder's, with AI helping to investigate and document (graph mode reason, candidate).
 - **Triage comes first** (Data Management & Security 5): an alert, a customer report or an exploited vulnerability is triaged; a suspected incident is not handled as an incident until triage confirms it.
 - **An AI agent in an incident** (Data Management & Security 3): the owning team's halt control stops the agent first; once triage confirms an incident involving it, Identity & access management suspends its identity; the owning team restores the agent once the Security incident responder agrees. Corporate agents are treated the same.
+- **SRE hands over a confirmed report** (Product Team steward survey, Product Development 2): Incident response in SRE carries a confirmed report into triage and triggers this capability; while the incident is open, Security operations confirms to Product engineering that a hardening closes the cause before it is released.
+- **Vendor failure advice gets a summary only** (Business Support steward survey, Procurement Advisory 10): a summary of the incident's outcome passes to stages 3 to 6 of vendor failure advice, without the incident record itself. No context-map row carries it yet.
 
 Not settled; each is an open question:
 

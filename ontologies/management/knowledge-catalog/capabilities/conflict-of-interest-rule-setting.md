@@ -11,6 +11,12 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
   - mgmt:catalog/capability/decision-conflict-handling
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
 ---
 
 # Conflict-of-interest rule setting
@@ -49,13 +55,15 @@ The rule, or the change, is decided and in force and has been made known to ever
 Settled by a recorded decision or a map:
 
 - A team applies the rule and does not set it; a change a team wants comes to Governance as a change need ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 1 and 2; journey trigger).
+- **What the rule requires** ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 4 to 8): a member with a personal stake declares it and stands aside; only a stake particular to one member counts; a decision every decider shares in goes ahead with every stake declared; anyone may raise a stake, and the handling is judged and recorded only if the stake is disputed; a disputed stake goes to Governance's intake, or to complaint intake in Employment & separation when the person works in Governance (steward survey decisions: Product Team Management other 18 and Finance 2; Management Team Management 9 and 10).
+- **Applying it to a case is the deciding team's.** The deciding team applies the check before a deadlock decision or an investigation; this capability sets the rule and checks no case (Strategy & Governance 3).
+- **Who decides the rule.** The Management Team agrees a change by consensus; the rule is not in the board's reserved set (Strategy & Governance 1 and 3).
 
 Not settled; each is an open question:
 
-- No rule is in force yet. The teams' catalogs already stop on it (`mgmt.undecided.personal-stake-in-decision` and the codes beside it).
+- The rule's text is not yet published, so the teams' catalogs still stop on it (`mgmt.undecided.personal-stake-in-decision` and the codes beside it) until Operating procedure documentation publishes it.
 - The rule changes while a decision it bears on is under way.
-- A journey asks this capability to check a particular person or decision against the rule (a board nominee; who decides a deadlock; who investigates a complaint). Setting a rule and applying it to a case are different things; no source places the second here.
-- Who decides the rule, and whether the board approves it.
+- What standing aside covers in detail (taking part in the discussion, or only in the consensus).
 
 ## Rules it depends on
 
@@ -79,10 +87,10 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **What the rule says.** Not recorded anywhere: what counts as a personal stake, whether a member with one takes part in the discussion or the consensus, whether interests are declared ahead, and what is recorded. Every team's conflict handling waits on it (Decision conflict handling, open question 1).
-2. **Who decides the rule** or a change to it: the Management Team's consensus (journey stage 4), with or without the board.
-3. **Its reach.** The decision records the rule "for consensus decisions". Several journeys use it for something else: a board nominee, the CEO's or the CTO's decision on a deadlock, the choice of investigator. Whether the rule covers those is not recorded.
-4. **Applying the rule to a case.** Those journeys stage a check on this capability. Whether checking a person or a decision against the rule is part of setting it, a capability of its own in Governance, or the applying team's is not recorded.
+1. *Mostly settled* (see Exceptions): the rule's content is decided. Left open: whether a member who stands aside also leaves the discussion, and whether interests are declared ahead of a matter.
+2. *Settled* (Strategy & Governance 1 and 3): Management Team consensus; the board does not approve it.
+3. **Its reach.** Strategy & Governance 3 extends the check to a deadlock decision and an investigation. Whether it covers a board nominee is not recorded.
+4. *Settled* (Strategy & Governance 3): the deciding team applies the rule to a case. The journeys that stage a check on this capability (board-membership-change stage 2, escalated-deadlock-resolution stage 5, management-member-complaint-investigation stage 2) should use the applying capability instead; listed for the graph.
 5. **The Management Team's own decisions.** No context-map row carries the rule from Governance to the Management Team's own Consensus decisions & escalation, and none carries the facilitator's feedback back.
 6. **A change during a decision**: which text applies.
 7. **Law** (United States first, then Canada): not in the RAG.

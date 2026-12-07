@@ -101,7 +101,6 @@ operations:
       - "pt.not-permitted.non-member-in-bonus-structure"
       - "pt.declined.bonus-structure-outside-corporate-rules"
       - "pt.undecided.corporate-bonus-rules-undefined"
-      - "pt.undecided.personal-stake-in-decision"
     permission: "pt:permission/bonus-structure-design/propose-bonus-structure"
     callers:
       roles:
@@ -111,7 +110,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2 and 5: the content of the corporate rules, how a stake particular to one member is handled, and what a structure may be based on are not recorded. A shared stake is settled (Finance 2)."
+    open_note: "Contract open questions 1 and 5: the content of the corporate rules and what a structure may be based on are not recorded. Settled (Finance 2; Management other 18): a shared stake does not stop the decision; a member with a particular stake declares it and stands aside (code pt.not-permitted.member-with-stake-stands-aside to be added to errors.md before it is listed here)."
 
   - id: "pt:operation/bonus-structure-design/record-bonus-structure"
     purpose: "Records as the team's standing bonus structure the draft the team reached consensus on, and makes it available to Responsibilities & TMLUs."
@@ -229,12 +228,17 @@ operations:
         personal_data: false
         required: conditional
         note: "Only for a correction that changes the split of the profit share (Finance 4)."
+      - fact: "The ids of the recorded consensus decisions on the structure and the split"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Sent with the allocations; Payroll & benefits checks the decision is recorded, and nothing is sent while consensus fails (Human Resources 13)."
     outputs:
-      - fact: "The bonus allocations, a correction, or \"nothing allocated\" with the bonus portion held"
+      - fact: "The bonus allocations, a correction, or \"nothing allocated\" with the bonus portion held, with the ids of the recorded consensus decisions"
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: true
     preconditions: [4, 5]
-    guarantees: [6, 7, 8]
+    guarantees: [6, 7, 8, 11]
     errors:
       - "pt.not-ready.bonus-structure-not-agreed"
       - "pt.not-ready.bonus-portion-not-agreed"

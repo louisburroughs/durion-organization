@@ -111,8 +111,9 @@ operations:
       Use it when a report of a hazard, an injury or an illness has been recorded and
       Compliance needs the incident facts.
     when_not_to_use: >-
-      Never use it to report to a regulator; Compliance does that. Do not pass a fact that
-      identifies a person until it is decided whether incident facts may.
+      Never use it to report to a regulator; Compliance does that. Never pass a fact that
+      identifies a person: named evidence the law requires stays in Organizational well-being
+      (Risk & Compliance 7).
     inputs:
       - fact: "The health and safety record"
         from: "mgmt:subdomain/organizational-well-being"
@@ -123,18 +124,17 @@ operations:
         to: "mgmt:subdomain/compliance"
         personal_data: false
     preconditions: [1]
-    guarantees: [3]
+    guarantees: [3, 8]
     errors:
       - "mgmt.not-found.health-and-safety-report-not-recorded"
-      - "mgmt.undecided.incident-facts-identifying-a-person"
     permission: "mgmt:permission/workplace-health-and-safety/hand-over-incident-facts"
     callers:
       roles:
         - "mgmt:role/well-being-and-safety-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether incident facts may identify a person is open (contract open question 1); the output is flagged as not personal data until it is decided. No cross-domain contract exists for the context-map row, so no event is defined."
+    open: false
+    open_note: "Settled (Risk & Compliance 7): incident facts identify nobody (contract guarantee 8). No cross-domain contract exists for the context-map row, so no event is defined."
 
   - id: "mgmt:operation/workplace-health-and-safety/read-health-and-safety-record"
     purpose: "Read a recorded report and its follow-up."

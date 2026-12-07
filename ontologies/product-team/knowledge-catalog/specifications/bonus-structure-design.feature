@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/bonus-structure-design
-# sources: mgmt:rag/organizational-operating-model; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/domain-map.md; pt:catalog/policy/bonus-structure-within-corporate-rules; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
+# sources: mgmt:rag/organizational-operating-model; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/domain-map.md; pt:catalog/policy/bonus-structure-within-corporate-rules; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4); ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18); ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
 # Roles are candidates from the Product Team graph. No amounts, percentages, periods or dates are stated because none is recorded.
 # Not specified because undecided: what the corporate rules require (Governance sets them; content not recorded);
 #          what happens to a held bonus portion or a loss; who the structure covers when membership changes within a period.
@@ -51,11 +51,12 @@ Feature: Bonus structure design
     When the Product Team seeks consensus on the structure
     Then the shared stake does not stop the decision
 
-  # Decision: Finance 2. How a particular stake is handled is the content of Governance's rule, not recorded.
+  # Decisions: Finance 2; Management other 18.
   Scenario: A stake particular to one member counts under the conflict-of-interest rule
     Given a member has a stake in the bonus decision that the other members do not share
     When the Product Team seeks consensus on the structure
-    Then the stake is handled under Governance's conflict-of-interest rule
+    Then the member declares the stake and stands aside
+    And the rest of the team decides the structure
 
   # Rules: pt policies/bonus-structure-within-corporate-rules (point 5). Journey: stage 4. Decisions: Finance 1 and 4.
   Scenario: Allocations follow by rule from the standing structure and are sent to Payroll & benefits
@@ -103,3 +104,10 @@ Feature: Bonus structure design
     When Payroll & benefits checks the allocations
     Then only the failing item is returned to Profit participation allocation, with reasons
     And no role approves or changes the team's choice
+
+  # Decision: Human Resources 13 (Management).
+  Scenario: Allocations go to Bonus payout only on a recorded consensus decision
+    Given the Product Team's consensus on its bonus structure or on the period's split has failed or is not recorded
+    When the bonus allocations for the period are to be sent
+    Then nothing is sent to Payroll & benefits
+    And when allocations are sent they carry the ids of the recorded consensus decisions they rest on

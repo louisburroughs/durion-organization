@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - mgmt:catalog/capability/lawsuit-and-claim-intake
   - pt:catalog/capability/customer-dispute-referral
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17)
 ---
 
 # Escalated chargeback takeover
@@ -51,11 +52,14 @@ The third-party billing provider has handed a chargeback or payment dispute back
 
 ## Ends when
 
-The Disputes and claims coordinator has accepted the takeover, and the chargeback stands as a legal claim in Disputes & claims with its evidence and history, handled from then on as a claim (graph description and mode reason). Directing the defence, ending the claim and recording it in the books are other capabilities.
+The chargeback is recorded as a claim through Lawsuit and claim intake on the hand-back alone, with its evidence and history, and is handled from then on as a claim (steward survey, Product Team, Go-to-Market 17). Directing the defence, ending the claim and recording it in the books are other capabilities; the books change at the claim's outcome (same decision).
 
 ## Exceptions
 
 Settled by a recorded decision:
+
+- A handed-back chargeback is recorded as a claim through Lawsuit and claim intake on the hand-back alone; the Disputes and claims coordinator may only send the file back for correction, and cannot refuse the takeover (steward survey, Product Team, Go-to-Market 17).
+- The books change at the claim's outcome, not at the takeover (same decision).
 
 - A chargeback the billing provider has not handed back is not taken over: it stays with Revenue collection & billing operations as routine ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), point 4).
 - A card chargeback does not reach Disputes & claims through a Product Team's dispute referral ([Customer dispute referral](../../../product-team/knowledge-catalog/capabilities/customer-dispute-referral.md), which does not refer one, resting on the same decision).
@@ -63,12 +67,11 @@ Settled by a recorded decision:
 
 Following from the capability's candidate mode (not a decision):
 
-- Nothing stands as a claim until the Disputes and claims coordinator has accepted the takeover; an AI agent assembles the claim file and accepts nothing.
+- An AI agent assembles the claim file and sends nothing back for correction. The mode's reason ("a role holder accepts each takeover") no longer matches the decision (open question 1).
 
 Not settled; each is an open question:
 
-- Whether the taken-over claim is recorded through Lawsuit and claim intake, or by this capability (open question 1).
-- What happens if the coordinator does not accept a takeover, when the decision says a handed-back chargeback is a legal claim (open question 2).
+- Who corrects a file sent back for correction (open question 2).
 - What evidence and history the hand-over must hold (open question 3).
 
 ## Rules it depends on
@@ -92,8 +95,8 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Claim record.** Lawsuit and claim intake already takes in "a chargeback the billing provider has handed back" as a claim (its contract, Inputs and precondition 2), and Dispute settlement and resolution requires a claim recorded by intake. Whether a taken-over chargeback is recorded through intake, or this capability makes the claim record itself, is not decided.
-2. **A takeover not accepted.** The decision makes a handed-back chargeback a legal claim; the mode has a role holder accept each takeover. What not accepting means (an incomplete file sent back, or a refusal) is not recorded.
+1. **Claim record.** *Decided 7 December 2026 (steward survey, Product Team, Go-to-Market 17):* Lawsuit and claim intake records a handed-back chargeback as a claim on the hand-back alone. The graph's candidate mode (AI-led and human-approved, with a role holder accepting each takeover) does not match; the mode is for the graph to settle, and the tool design keeps an approval until it is.
+2. **A file sent back.** *Decided in part (same decision):* the coordinator may only send the file back for correction, never refuse the takeover. Who corrects the file is not stated.
 3. What evidence and history the hand-over must hold, and who in a Product Team supplies the evidence (Management domain map, open question 7).
 4. No context-map row carries the customer's account history from the Product Team, the continuing relationship back to it, or the reversed revenue and the costs of the claim to Accounting & financial reporting.
 5. Whether Disputes & claims requests a legal hold for every taken-over chargeback (it may request one directly, policy point 5); nothing says when.

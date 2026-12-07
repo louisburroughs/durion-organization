@@ -80,31 +80,34 @@ operations:
         personal_data: true
         required: conditional
         note: "When a first TMLU is negotiated."
-      - fact: "The development plan"
-        from: "tech:subdomain/onboarding-capability-assessment"
+      - fact: "The new member's agreed development plan"
+        from: "tech:subdomain/mentoring-skill-growth"
         personal_data: true
-        required: open
-        note: "Whether and how it bears on the first TMLU is not decided (contract open question 2)."
+        required: conditional
+        note: "For a first TMLU: its goals limit the first commitments (Talent Development 9). No context-map row inside the team carries it yet."
+      - fact: "That a mentor has been matched to the new member"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: conditional
+        note: "For a first TMLU; the mentor may advise (Talent Development 9)."
     outputs:
       - fact: "That the negotiation is open"
         to: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [4, 5]
+    preconditions: [1, 2, 3]
+    guarantees: [4, 5, 7]
     errors:
       - "tech.not-ready.person-not-a-team-member"
-      - "tech.undecided.placement-or-own-selection"
       - "tech.not-ready.first-responsibilities-not-allocated"
       - "tech.not-permitted.tmlu-negotiation-by-ai-agent"
-      - "tech.undecided.development-plan-and-first-tmlu-relation"
     permission: "tech:permission/tmlu-negotiation/record-negotiation-opened"
     callers:
       roles:
         - "tech:role/tmlu-steward"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Contract open questions 1 and 2: whether a placed new hire is a member on placement alone, and how the development plan and the first TMLU relate."
+    open: false
+    open_note: "Closed by Talent Development 7 (a placed person is a member only once admitted by consensus) and 9 (the plan and the mentor match are inputs to the first TMLU). A plan not agreed or no mentor matched has no error code yet."
 
   - id: "tech:operation/tmlu-negotiation/record-negotiation-concluded"
     purpose: "Record that the member and the team have negotiated the member's commitments, ready for the agreement of the member and the affected colleagues."

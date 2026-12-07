@@ -43,10 +43,10 @@ operations:
         required: always
         note: "Supplier, expense and card spend (Finance & Investor Relations 1). Only the minimum personal data needed (Finance & Investor Relations other 17); flagged until Data Management & Security reviews it (contract open question 5)."
       - fact: "The team's budget"
-        from: "open"
+        from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
-        required: open
-        note: "No agreed message carries a team's agreed budget to the Management Team (contract open question 2)."
+        required: always
+        note: "The agreed budget as registered in the team's books (Product Team Finance 8; Business Support Team Management 11; Technical Talent Development other 16). What is reported before a team has registered one is open (contract open question 2)."
       - fact: "The period the report covers"
         from: "open"
         personal_data: false
@@ -156,4 +156,4 @@ open_questions:
   - "The spend report goes to Business Support's Financial Advisory (Finance & Investor Relations 1), but no context-map row or cross-domain contract carries it yet, so no event is defined for it."
   - "Whether issue-spend-report may run on its schedule with no person present is not decided; the mode is deterministic and the design keeps a person in the session."
   - "The personal-data flags are set to true as a precaution until it is decided whether a report shows which person claimed or spent; Data Management & Security has not reviewed them."
-  - "No operation takes in a team's budget: how it reaches Payables is open, so the comparison cannot be designed beyond 'the budget the team has set'."
+  - "The team's budget is read from the books, where each team's agreed budget is registered (Finance 8); what is reported for a team with no registered budget is open."

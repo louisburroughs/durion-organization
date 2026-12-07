@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17)
 ---
 
 # Lawsuit and claim intake: capability contract
@@ -60,7 +61,7 @@ Promises the corporation that every lawsuit, claim or legal demand by or against
 ## Guarantees
 
 1. A claim that reaches Disputes & claims is recorded there once the accountable role holder has confirmed the prepared record, and its handling starts ("A lawsuit or claim against the corporation is recorded once the role holder confirms it").
-2. Nothing is recorded as a claim, and no legal hold request leaves Disputes & claims, until the role holder has confirmed it ("Nothing is recorded or requested until the role holder has confirmed it"; rests on the capability's candidate mode).
+2. Nothing is recorded as a claim, and no legal hold request leaves Disputes & claims, until the role holder has confirmed it ("Nothing is recorded or requested until the role holder has confirmed it"; rests on the capability's candidate mode). One exception is decided: a chargeback the billing provider has handed back is recorded as a claim on the hand-back alone, and the coordinator may only send its file back for correction (`mgmt:catalog/contract/escalated-chargeback-takeover`, guarantees 1 and 2; steward survey, Product Team, Go-to-Market 17).
 3. The legal hold a claim needs is requested directly from Records management & retention; what the hold covers is set there ("A legal hold is requested directly from Records management & retention"; `bss:catalog/contract/legal-hold-handling`, guarantee 1).
 4. A claim is taken in whoever the other party is, and whether it is by or against the corporation ("A claim is taken in whoever the other party is"; policy, point 3).
 5. A card chargeback the billing provider has not handed back is not taken in as a claim and stays in Revenue collection & billing operations ("A card chargeback is taken in only once the billing provider has handed it back").

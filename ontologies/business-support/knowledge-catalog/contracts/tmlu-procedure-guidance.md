@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/tmlu-procedure-guidance
 graph_nodes: [bss:capability/tmlu-procedure-guidance]
-sources: [bss:catalog/capability/tmlu-procedure-guidance, bss:catalog/specification/tmlu-procedure-guidance, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/contract/tmlu-commitment-negotiation-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13)]
+sources: [bss:catalog/capability/tmlu-procedure-guidance, bss:catalog/specification/tmlu-procedure-guidance, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/contract/tmlu-commitment-negotiation-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 11)]
 ---
 
 # TMLU procedure guidance: capability contract
@@ -45,7 +45,7 @@ No TMLU, no commitment and no decision about a TMLU is an output of this capabil
 4. An unusual case, and a case that cannot be told to be usual, passes with no stop to a person in the TMLU facilitator role, who helps the team (scenario "A person helps with an unusual case"; steward survey, Coaching & Advice 7).
 5. No procedure is changed or waived, and no approval of a TMLU is given or needed from Business Support (scenario "Guidance changes no procedure and approves no TMLU").
 6. Business Support holds no TMLU record (`bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`; entry, "Exceptions"). No scenario of this specification states it; it is the scenario "Business Support holds no TMLU record" of `bss:catalog/specification/tmlu-commitment-negotiation-support`.
-7. A person in the TMLU facilitator role reviews each explanation AI gives (steward survey, Coaching & Advice 7).
+7. A person in the TMLU facilitator role approves each explanation AI drafts before it reaches the team (scenario "A person approves the explanation AI drafts before it reaches the team"; steward survey, Coaching & Advice 7; Technical Team steward survey, Team Management 11). Until the graph's mode is changed from AI-autonomous to AI-led and human-approved, the tool design keeps review after the effect.
 8. The Business Support Team's own questions are answered as any team's; help with an unusual case is given by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits (steward survey, Coaching & Advice 6).
 
 ## Error behaviour

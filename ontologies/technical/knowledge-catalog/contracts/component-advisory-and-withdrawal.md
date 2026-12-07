@@ -21,6 +21,9 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
 ---
 
 # Component advisory and withdrawal: capability contract
@@ -33,8 +36,8 @@ Promises the teams that adopted a shared component that, when it is found faulty
 | --- | --- | --- | --- | --- |
 | The faulty component | Which shared component, in the maintained reusable set, and which of its releases | Reusable frameworks & components, same subdomain | no | always |
 | That the fault or vulnerability is confirmed | What is wrong with the component, and that it has been confirmed | Open: Security operations & incident response, Business Support (Vulnerability tracking; graph edge, no context-map row), or the Component maintainer (`tech:journey/component-fault-advisory`, stage 1, names both); a change to a recommendation from Component sourcing (watch contract, Outputs) | no | always |
-| The adopting teams | Which teams the register shows as having adopted the component | Reusable frameworks & components (register contract, Outputs, "The adopting teams of an item") | no | always |
-| The rating of the vulnerability | Business Support's assessment of the risk | Open: Security policy & risk, Business Support (Security risk assessment; same stage, no context-map row; entry, open question 1) | no | Open |
+| The adopting teams | Which teams the register shows as having adopted the component; the register counts adoption from each team's shipped-component records (steward survey, Architecture & Standards 9) | Reusable frameworks & components (register contract, Outputs, "The adopting teams of an item") | no | always |
+| The rating of the vulnerability | Business Support's assessment of the risk. It follows Vulnerability tracking's single notice and is not waited for (Data Management & Security 6) | Security policy & risk, Business Support (Security risk assessment; same stage, no context-map row) | no | when given |
 | A drafted advisory | The warning, drafted with AI, with the proposal to correct or to withdraw | Reusable frameworks & components, same subdomain | no | always |
 | The decision on the draft | The Component maintainer's approval or decline, and whether to correct or withdraw | Component maintainer (`tech:role/component-maintainer`) | no | always, before anything is sent |
 | A review of the recommendation behind the component | Whether the sourcing recommendation still stands | Sourcing analyst (`tech:role/sourcing-analyst`; graph) | no | when the fault puts the recommendation in question |
@@ -55,7 +58,7 @@ The advisory names teams, never a person.
 
 1. The component is a shared component in the maintained reusable set (specification, first scenario, Given; graph description; Component maintenance and release, precondition 1).
 2. The fault or vulnerability has been confirmed (first scenario, Given; `tech:journey/component-fault-advisory`, stage 1). Open: by whom (entry, open question 6).
-3. The register shows the teams that adopted the component (first scenario, Given; register contract, guarantee 3). Open: how teams not shown are reached (entry, open question 3).
+3. The register shows the teams that adopted the component (first scenario, Given; register contract, guarantee 3). Adoption counts from each team's shipped-component records (Architecture & Standards 9; entry, open question 3).
 4. For an advisory to be sent, or a withdrawal or a request for a corrected release to take effect: the Component maintainer has approved it (first and second scenarios; graph mode reason).
 
 ## Guarantees
@@ -68,25 +71,25 @@ The advisory names teams, never a person.
 6. The Technical Team fixes, deploys and runs nothing in a product (same scenario; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 7. The advisory by itself requires nothing of a team; what binds a team comes only from an approved standard or a Business Support security or privacy policy ("An advisory by itself requires nothing of a team"; `bss:catalog/policy/security-policies-published-once-for-every-team`, point 4).
 8. Tracking a vulnerability to closure, rating it and responding to an incident are not done here (Technical domain map, scope decision "Security, identity & compliance"). No scenario states it.
+9. One owner per item: for an item taken into the maintained reusable set, this capability both warns adopters and corrects or withdraws it; an item that is only a packaged innovation is warned about, corrected or withdrawn in Packaging & dissemination ("A packaged innovation not taken into the set is not warned about here"; Technical steward-survey decisions, Experimentation & Innovation 3).
+10. For a vulnerability, the owning team gets one notice, sent from Vulnerability tracking at once within severity rules with the rating following, and adopters are found from each team's shipped-component inventory; no second security notice is sent from here ("A vulnerability reaches the owning team in one notice"; Business Support steward-survey decisions, Data Management & Security 6).
 
-It promises nothing about when an advisory is sent, whether it waits for the security rating, what a team must do after it, or how teams not shown in the register are reached (entry, open questions 1 to 3 and 7).
+It promises nothing about when an advisory is sent, how a correction or withdrawal for a vulnerability is joined to Vulnerability tracking's notice, or what a team must do after it (entry, open questions 1, 2 and 7).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| An advisory is to be drafted for something that is not a shared component in the maintained reusable set | `tech.declined.advisory-only-for-shared-components` | No advisory is drafted (precondition 1) | The product's own team, with Vulnerability tracking in Business Support |
+| An advisory is to be drafted for something that is not a shared component in the maintained reusable set | `tech.declined.advisory-only-for-shared-components` | No advisory is drafted (precondition 1; guarantee 9) | The product's own team, with Vulnerability tracking in Business Support; Packaging & dissemination for a packaged innovation not taken into the set |
 | An advisory is to be drafted and the fault or vulnerability is not stated as confirmed | `tech.not-ready.component-fault-not-confirmed` | No advisory is drafted (precondition 2) | Has the fault confirmed; Open: by whom (entry, open question 6) |
 | An advisory is to be sent, or a withdrawal or a request for a corrected release made, and the Component maintainer has not approved it | `tech.not-ready.component-advisory-not-approved` | Nothing is sent; releases are unchanged (guarantee 1) | Takes the draft to the Component maintainer |
 | The Component maintainer declines a drafted advisory | `tech.declined.component-advisory-not-accepted` | Nothing is sent; releases are unchanged (guarantee 1) | Changes the draft and proposes it again |
 | A drafted advisory is asked about, approved or declined and none exists | `tech.not-found.component-advisory-draft-not-found` | Nothing is changed | Has the advisory drafted |
 | The register does not show the component | `tech.not-found.recommendation-not-in-register` (existing) | No recipients are given (precondition 3) | Has the recommendation entered, if the Technical Team recommends the component |
-| A team that embeds the component is not shown in the register, or the register shows none | `tech.undecided.advisory-reach-beyond-register` | Nobody is warned on an assumed list | Stops and raises the open question (entry, open question 3) |
 | The capability is asked to fix, patch, upgrade or deploy a component in a product | `tech.declined.components-are-provided-not-run` (existing) | Nothing is changed in any product (guarantees 5 and 6) | The adopting team acts in its own product |
 | The capability is asked to require a team to take a corrected release or to stop embedding a withdrawn one | `tech.declined.advisory-is-not-a-requirement` | Nothing is required of the team by the advisory (guarantee 7) | A requirement comes only from an approved standard (Standards) or a Business Support security or privacy policy |
 | It is needed whether, or by when, an adopting team must act on an advisory | `tech.undecided.advisory-action-required-of-adopters` | The advisory stands; nothing is required on an assumption | Stops and raises the open question (entry, open question 2) |
-| The capability is asked to track a vulnerability to closure, rate it or respond to an incident | `tech.declined.vulnerability-handling-sits-in-security-operations` | None of it is done here (guarantee 8) | Security operations & incident response, or Security policy & risk, in Business Support |
-| An advisory is to be sent and it is needed whether it waits for the security rating | `tech.undecided.advisory-order-against-security-rating` | Nothing is sent on an assumed order | Stops and raises the open question (entry, open question 1) |
+| The capability is asked to track a vulnerability to closure, rate it, respond to an incident, or send a security notice of its own for a vulnerability | `tech.declined.vulnerability-handling-sits-in-security-operations` | None of it is done here (guarantees 8 and 10) | Security operations & incident response, or Security policy & risk, in Business Support; Vulnerability tracking sends the single notice |
 | A confirmed fault is to be taken from, or an advisory passed to, Business Support, or an advisory sent to Product engineering, and no context-map row is shown to carry it | `tech.undecided.component-advisory-handover-not-agreed` | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 4) |
 | A withdrawal of the standard billing integration is proposed | `tech.undecided.standard-billing-integration-withdrawal` | Nothing is withdrawn; the integration stays available | Stops and raises the open question (entry, open question 5) |
 | An issued advisory is later found wrong | `tech.undecided.component-advisory-found-wrong` | The advisory and any withdrawal stand as issued; nothing is reversed on an assumption | Stops and raises the open question (entry, open question 6) |

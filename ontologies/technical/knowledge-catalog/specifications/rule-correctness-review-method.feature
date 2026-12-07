@@ -7,11 +7,13 @@
 #          (Decisions from review, the method for checking that a rule is right; purpose, "Demonstrate, don't police"),
 #          ontologies/product-team/domain-models/journey-map.md (Reviewing that approved rules are right in practice, stage 3, outcome),
 #          ontologies/technical/domain-models/journey-map.md (Learning from a rule found wrong, stage 2 gap),
-#          pt:catalog/contract/rule-correctness-review (guarantees 2 and 3)
+#          pt:catalog/contract/rule-correctness-review (guarantees 2 and 3),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 20)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3);
 #        pt:catalog/policy/domain-agents-propose-stewards-decide (point 2)
-# Not covered, because undecided: what selects a rule for review; where a review outcome is recorded;
-# which method applies at stage 2 of Correcting a wrong catalog entry; how a team learns of a new version;
+# Not covered, because undecided: what the selection criteria say; where a review outcome is recorded;
+# how a team learns of a new version;
 # how a shared case reaches the Technical Team.
 # See Open questions in capabilities/rule-correctness-review-method.md.
 Feature: Rule correctness review method

@@ -17,6 +17,7 @@ sources:
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/capability/ontology-practice-assessment
   - mgmt:catalog/capability/standards-publication-and-versioning
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
 ---
 
 # Product-ontology guideline drafting
@@ -27,7 +28,7 @@ Drafts and revises the product-ontology guidelines that are put forward for appr
 
 Subdomain **Ontology engineering methods**, in the Technical Team's **Knowledge Engineering** domain: "The domain-first lifecycle: strategic domain modeling, decomposition and context mapping, the knowledge graph and the authoritative catalog" (Technical domain map). The guidelines themselves name it: "proposed_by: Technical Team (Ontology engineering methods)", "owner: Management Team (Standards)" (`guidelines/product-ontology/README.md`, front matter). The subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to the Management Team's **Standards** subdomain for "approval of the guidelines as standards". No context-map row carries a guideline from Ontology engineering methods to Standards: every Technical Team row into Standards starts in Technical standards (Technical context map, section 4; Management context map, Technical Team rows). How a draft reaches Standards is the gap at stage 4 of *Revising the product-ontology guidelines* (Open questions 1).
+The graph relates the capability to the Management Team's **Standards** subdomain for "approval of the guidelines as standards". No context-map row carries a guideline from Ontology engineering methods to Standards: every Technical Team row into Standards starts in Technical standards (Technical context map, section 4; Management context map, Technical Team rows). How a draft reaches Standards was the gap at stage 4 of *Revising the product-ontology guidelines*; it was decided on 7 December 2026 that the draft goes to Technical standards, which submits it to Standards (Exceptions; Open questions 1).
 
 ## Roles
 
@@ -60,10 +61,10 @@ Settled by a domain map, the graph, the guidelines or a catalog rule:
 - **Nothing is Established or binding until Standards approves it.** "Only approved rules are binding" (guidelines README); "never upgrade a proposed rule to established without a recorded decision" (`CLAUDE.md`); "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose and Decisions from review).
 - **AI drafts; a person decides.** Guidelines rule 5 (Established): "AI-generated work stays subject to human accountability"; rule 6 (Established): "Don't treat a plausible AI-generated rule as an established industry fact."
 - **It changes nothing in a team's ontology.** [Policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 to 3. Conforming is the Product Team's own work (`pt:journey/guideline-change-adoption`, stages 2 to 5), and an exception is asked of Standards (Technical domain map, Decisions from review on exceptions).
+- **The draft goes to Technical standards for submission.** Specialist subdomains draft product ontology guideline proposals; Technical standards submits them; Standards decides them in its one approval capability (decided 7 December 2026, Technical survey decisions, Architecture & Standards 4). This capability hands an approved draft to Technical standards and submits nothing to Standards itself.
 
 Not settled; each is an open question:
 
-- How a draft reaches Standards (Open questions 1).
 - Whether Product Teams' ontology stewards are heard before a draft is put forward (Open questions 2).
 - What happens to a draft Standards leaves Proposed with reasons (Open questions 3).
 - Whether retiring a guideline is drafted here (Open questions 4).
@@ -95,7 +96,7 @@ None. Guidelines are rules for every product ontology; a draft names no person.
 
 ## Open questions
 
-1. **Route to Standards.** "How a KE draft reaches Standards (directly or through Technical standards) is not stated in the domain map" (gap, `tech:journey/product-ontology-guideline-revision`, stage 4). The graph relates the capability to Standards directly; every context-map row into Standards starts in Technical standards. Until it is decided, nothing is handed over on an assumed route (new code `tech.undecided.guideline-route-to-standards-not-agreed`). Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
+1. **Route to Standards.** Settled 7 December 2026 (Architecture & Standards 4): through Technical standards, which submits the draft (Exceptions). Still open: the graph relates the capability to Standards directly and no context-map row carries a draft from Ontology engineering methods to Technical standards (inside the team); which Technical standards capability submits it is not named in the decision.
 2. **Hearing Product Teams first.** "How Product Teams' ontology stewards are heard before approval is not set" (gap, `mgmt:journey/product-ontology-guideline-approval`, stage 2); existing code `tech.undecided.standards-consultation-before-submission`. Needs agreement from `pt-product-ontology`.
 3. **A draft left Proposed.** Standards may leave a guideline "Proposed with reasons" (outcome, `mgmt:journey/product-ontology-guideline-approval`); whether and how it is redrafted is not recorded (existing code `tech.undecided.standard-proposal-resubmission-after-decline`).
 4. **Retiring a guideline.** The Technical Team proposes a standard's retirement (Technical domain map, Decisions from review), and the graph description says "drafts and revises"; whether a guideline's retirement is drafted here or in Technical standards is not recorded (new code `tech.undecided.guideline-retirement-drafting-not-defined`).

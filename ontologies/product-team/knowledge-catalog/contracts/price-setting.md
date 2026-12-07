@@ -23,6 +23,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
 ---
 
 # Price setting: capability contract
@@ -36,15 +38,16 @@ Promises the team that the product's prices are the ones it has agreed by consen
 | The plans to be priced | The plans and what each includes | Pricing & subscriptions (Plan and subscription design) | no | always |
 | Findings for the proposal | Market, customer and usage findings | Business analytics (Business analyst) | no; findings are about the customer base, not a named person | when available |
 | Pricing advice | Options and their financial effect, as advice | Pricing, budgeting & expense advisory (Business Support Team). Open: the context-map row lands in Team budget & P&L | no | when the team asked for it |
+| Team P&L explained | Financial Advisory's explanations and analyses of the team's results, as advice | Read in Team budget & P&L, where the one message "team P&L explained" lands (steward survey, Financial Advisory 3) | no | when available |
 | The team pricing limit | The limit as published, or that it has no value | Service catalog & service levels (Business Support Team). Open: no row lands it in Pricing & subscriptions; its value is not defined | no | always |
-| The team's agreement | That the team has agreed the proposal by consensus | Consensus decisions & escalation (team decision record) | no | for prices to stand |
+| The team's agreement | That the team has agreed the proposal by consensus: each plan's prices and the discount range a role may grant on it (steward survey, Legal 10) | Consensus decisions & escalation (team decision record) | no | for prices to stand |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The price proposal | Proposed prices and what they rest on | The team (Consensus decision-making); Pricing steward | no |
-| The product's prices | The prices the team has agreed (Product Team glossary, "Plans and prices"), marked for re-check where they stood while the limit had no value | Sales & customer contracts (context map: "plans & prices"); Pricing & subscriptions (Billing service configuration, which hands them over for configuration; Revenue expectation forecasting) | no |
+| The product's prices | The prices the team has agreed (Product Team glossary, "Plans and prices"), with the discount range the team agreed for each plan (Legal 10), marked for re-check where they stood while the limit had no value | Sales & customer contracts (context map: "plans & prices"); Pricing & subscriptions (Billing service configuration, which hands them over for configuration; Revenue expectation forecasting) | no |
 | The request for a price outside the limit | The price the team prefers and why | Governance (Management Team; steward survey, Go-to-Market 7). Open: no context-map row from Pricing & subscriptions | no |
 
 ## Preconditions
@@ -61,6 +64,7 @@ Promises the team that the product's prices are the ones it has agreed by consen
 5. Price setting changes nothing in the billing service and agrees no terms with a customer (entry, "Ends when"; no scenario).
 6. While the limit has no value, agreed prices stand and are re-checked once Governance publishes a value ("Prices stand while the limit has no value and are re-checked once it has one"; Go-to-Market 7).
 7. A revised price leaves existing customers on their terms until renewal ("A revised price leaves existing customers on their terms until renewal"; Go-to-Market 14).
+8. Each plan's prices are agreed together with the discount range a role may grant on them, both by the team's consensus; a discount range stands only once agreed, and Customer terms negotiation grants nothing outside it without consensus ("Prices and the discount range are agreed together by consensus"; steward survey, Legal 10).
 
 ## Error behaviour
 

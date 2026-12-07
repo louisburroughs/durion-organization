@@ -19,6 +19,13 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations other 18)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18)
 ---
 
 # Corporate purchasing: capability contract
@@ -29,7 +36,8 @@ Promises a Management Team subdomain that needs something bought for the corpora
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The need for a purchase | What is to be bought for the corporation, and for which subdomain. Never a fact about a person ("Personal data stays inside this domain", context map, Human Resources) | The subdomain that has the need: Workplace technology & support (devices and software); in the collective separation journey, Employment & separation (an outside outplacement provider; no context-map row carries it, open question 1) | no | always |
+| The need for a purchase | What is to be bought for the corporation, and for which subdomain. Never a fact about a person ("Personal data stays inside this domain", context map, Human Resources) | The subdomain that has the need: Workplace technology & support (devices and software); Organizational well-being (the benefits, well-being and outplacement providers it chooses, Human Resources 4 and 18); Disputes & claims (outside counsel it instructs, Risk & Compliance 14); Governance (the outside auditor it chooses, Strategy & Governance 8). No context-map row carries a need from another domain (open question 1) | no | always |
+| The vendor checks' clearance | That the supplier has cleared the security, privacy and sanctions checks (Finance & Investor Relations other 18; Shared Operations 6) | Vendor sourcing and selection (Procurement, same domain) | no | always |
 | The chosen supplier | Which supplier the order goes to | Procurement (vendor sourcing and selection, `mgmt:capability/vendor-sourcing-and-selection`) | no | always. Open: whether it is chosen in the same journey stage (entry, open question 2) |
 | The recorded capital decision | That spending on the purchase has been decided (Shared Operations 9) | Team budget & profit-share allocation for routine spending; the board through Board reporting for larger items. Open: no context-map row carries either to Procurement | no | always. The amount that separates routine from larger is parked (#659) |
 | The requester's confirmation of receipt | That what was ordered was received | The subdomain that has the need (Shared Operations 9) | no | before payment |
@@ -41,7 +49,7 @@ Promises a Management Team subdomain that needs something bought for the corpora
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The order | What the corporation orders from the supplier | Suppliers (external party; context map, "Quotes, orders, renewals") | no |
-| The purchase for payment | That a purchase has been made for the corporation, to be paid | Payables (context map, "Purchases for payment") | no |
+| The purchase for payment | That a purchase has been made for the corporation, to be paid, with the clearance of the vendor checks (Finance & Investor Relations other 18) | Payables (context map, "Purchases for payment") | no |
 | That the order is placed | A fact about the need | The subdomain that has the need; for devices and software, Workplace technology & support (context map, "Devices and software") | no |
 | The declined order | That the order was declined at approval | The subdomain that has the need | no |
 
@@ -58,13 +66,17 @@ Promises a Management Team subdomain that needs something bought for the corpora
 2. No order is placed, and nothing is passed for payment, before the Corporate buyer has approved it; a declined order is not placed ("No order is placed before the Corporate buyer has approved it"). Rests on the capability's candidate mode.
 3. Every order placed is passed to Payables for payment, and Procurement pays nothing itself ("An approved order is placed for the corporation and passed on for payment"; policy, point 3).
 4. The subdomain that has the need is told that the order is placed; for devices and software that is Workplace technology & support ("Workplace devices and company software are bought through Procurement").
-5. A Product Team's own purchase is never placed here ("A Product Team's own purchase is not placed in Procurement").
+5. A Product Team's own purchase is never placed here, and neither is the Business Support Team's own purchase, which it places and confirms against its operating budget as a Product Team does (Team Management 12, Business Support; "A Product Team's own purchase is not placed in Procurement"; "The Business Support Team's own purchase is not corporate buying").
 6. A need that comes from Human Resources is ordered without any fact about a person passing through Procurement ("An outside outplacement provider is ordered for a collective separation").
 7. No order is prepared without a recorded capital decision (precondition 4; Shared Operations 9).
 8. A purchase passed to Payables is payable only once the requester has confirmed receipt; invoice matching stays in Payables (Shared Operations 9; "A purchase is payable only after the requester confirms receipt").
-9. Anything the corporation or more than one team uses (shared components, AI model accounts, security tests) is bought here and its contract held in Procurement; the Technical Team's build-or-buy outcome is a recommendation (Shared Operations 7; "Something more than one team uses is bought by Procurement").
+9. Anything the corporation or more than one team uses (shared components, AI model accounts, security tests) is bought here and its contract held in Procurement; the Technical Team's build-or-buy outcome is a recommendation, and teams reach a shared component's evaluation by a service request (Shared Operations 7; Go-to-Market 18, Product Team; "Something more than one team uses is bought by Procurement").
 10. A licence a joiner needs is bought when joiner and leaver setup asks for it, and set-up waits for it (Shared Operations 13; "A missing licence for a joiner is bought before set-up continues").
 11. When an AI agent works with no person present, a person confirms each effect that reaches outside, such as placing an order or a payment; otherwise the agent acts within the limits of the approved offering (Shared Operations 15).
+12. The purchase waits on the security, privacy and sanctions checks of the supplier, and the purchase for payment carries their clearance to Payables, which pays only a purchase that has cleared them (Finance & Investor Relations other 18; "A purchase waits on the vendor checks and carries their clearance to Payables").
+13. Benefits, well-being and outplacement providers that Organizational well-being chooses are sourced, contracted and held here, and engaged in advance, not at the time of a departure (Human Resources 4 and 18; "Outside providers chosen by Human Resources are engaged in advance").
+14. Outside counsel that Disputes & claims instructs, for a dispute or an inquiry, is engaged through this capability (Risk & Compliance 14; "Outside counsel is engaged for Disputes & claims").
+15. The outside auditor Governance chooses is ordered here; the choice is not made here (Strategy & Governance 8; "The outside auditor Governance chooses is ordered here").
 
 ## Error behaviour
 
@@ -74,9 +86,10 @@ Promises a Management Team subdomain that needs something bought for the corpora
 | No supplier has been chosen | `mgmt.not-ready.supplier-not-chosen` | No order is prepared | Have a supplier chosen (vendor sourcing and selection) |
 | The order is to be placed and the Corporate buyer has not approved it | `mgmt.not-ready.purchase-order-not-approved` | No order is placed; nothing is passed to Payables | Take the order to approval |
 | The Corporate buyer declines the order | `mgmt.declined.purchase-order-not-accepted` | The order does not stand; no money is committed | Change the need or the order and propose it again |
-| The purchase is a Product Team's own | `mgmt.not-permitted.product-team-own-purchase` | No order is placed in Procurement | The Product Team places its own order within its limits |
+| The purchase is a Product Team's own, or the Business Support Team's own | `mgmt.not-permitted.product-team-own-purchase` (its meaning names Product Teams only; to be widened to the Business Support Team, Team Management 12) | No order is placed in Procurement | The team places its own order within its limits or operating budget |
 | A need arrives from another domain and no agreed message carries it (no context-map row) | `mgmt.undecided.purchase-need-handover-not-agreed` | Open | Stops and raises the open question (open question 1) |
 | No capital decision covering the purchase has been recorded | mgmt.not-ready.capital-decision-not-recorded (new, to be defined in errors.md) | No order is prepared (guarantee 7) | Waits for the decision in Team budget & profit-share allocation or, for a larger item, the board |
+| The supplier has not cleared the security, privacy or sanctions check | mgmt.not-ready.vendor-checks-not-passed (new, to be defined in errors.md) | No order is placed and nothing is passed to Payables (guarantee 12) | Returns to vendor sourcing and selection |
 | Payment is asked for and the requester has not confirmed receipt | mgmt.not-ready.receipt-not-confirmed (new, to be defined in errors.md) | Nothing is payable (guarantee 8) | The requester confirms receipt |
 | It is needed whether a purchase is routine or larger | `mgmt.undecided.purchase-without-confirmed-budget` | No order is prepared without a recorded capital decision (guarantee 7) | Stops and raises the parked question (#659) |
 | The purchase may need a contract and a signature first, and the delegated signature limits are not defined | `mgmt.undecided.purchase-contract-and-signature` | Open | Stops and raises the open question |
@@ -110,7 +123,7 @@ Outplacement support (`mgmt:capability/outplacement-support`) starts this capabi
 
 ## Open questions
 
-1. A need from Employment & separation (outplacement), and from any other Management domain, reaches Procurement with no context-map row. The link to Workplace technology & support is inside Shared Operations and has a row.
+1. A need from Organizational well-being or Employment & separation (benefits, well-being and outplacement providers), Disputes & claims (outside counsel) or Governance (the outside auditor), and from any other Management domain, reaches Procurement with no context-map row. The link to Workplace technology & support is inside Shared Operations and has a row.
 2. A recorded capital decision is required before every order (Shared Operations 9). Still open: whether the Corporate buyer's approval remains a second approval, the amount that separates routine from larger spending (parked, #659), and the context-map rows that carry the decision from Team budget & profit-share allocation and from Board reporting to Procurement (entry, open question 1).
 3. How the approval of the outplacement arrangement "for each departure" (Outplacement support, candidate) relates to the approval of the order (entry, open question 3).
 4. What the purchase for payment must carry so that Payables can match an invoice (cross-domain contract, open questions). Receipt is confirmed by the requester (Shared Operations 9); whether the confirmation travels with the purchase for payment or on its own is to be agreed with `mgmt-finance-investor-relations`.

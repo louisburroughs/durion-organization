@@ -13,6 +13,7 @@ sources:
   - bss:catalog/contract/tmlu-negotiation
   - bss:catalog/contract/member-departure-handover
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5)
 ---
 
 # Responsibility allocation
@@ -64,6 +65,7 @@ Settled by a source:
 - **An allocation is not a TMLU.** The commitments are negotiated in TMLU negotiation and recorded in TMLU record keeping; this capability negotiates and records no TMLU (`bss:journey/new-member-onboarding`, stages 3 and 4).
 - **In a long absence the leave is not the team's.** Administering the leave sits in Payroll & benefits; reallocating the absent member's responsibilities sits here (domain map, Decisions from review, "Where does a team member's long absence sit?").
 - **First responsibilities are allocated by the team's consensus, before the first TMLU.** A new or transferred member's first responsibilities are allocated by the team's consensus; then the first TMLU is negotiated and agreed by consensus; then it is recorded (steward survey, Team Management 5, 7 December 2026).
+- **Needs come before allocation.** In every journey, a rebuilt team included, the team's needs are identified (TMLU facilitation, `bss:capability/tmlu-needs-identification`, where the team asks for the support) before responsibilities are allocated and commitments negotiated (steward survey, Coaching & Advice 5, 7 December 2026). In `bss:journey/new-member-onboarding` needs identification still sits in stage 4, after allocation in stage 3; the reordering is listed for the graph.
 
 Not settled; each is an open question:
 

@@ -14,6 +14,8 @@ sources:
   - bss:catalog/capability/team-work-planning
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
 ---
 
 # Team process improvement
@@ -47,7 +49,7 @@ One of, from the journeys that use it:
 - Usage, demand, satisfaction or delivery figures show a process that needs improving, or a kaizen or gemba walk is held (`bss:journey/team-process-improvement`, trigger and stage 1).
 - A review of Business Support's services against their agreements and published service levels has been held with the Management Team (`mgmt:journey/service-performance-review`, stage 3 before stage 4).
 - Satisfaction results have been consolidated and the services are to be improved (`bss:journey/service-satisfaction-feedback`, stage 3).
-- Improvements are collected to show at a walk (`bss:journey/kaizen-gemba-walk`, stage 1).
+- Improvements are collected for the team to offer, as in use, through Cross-team improvement sharing (`bss:journey/kaizen-gemba-walk`, stage 1). A walk is optional and reads nothing from here directly (steward survey, Coaching & Advice 9 and 10).
 
 ## Ends when
 
@@ -63,6 +65,7 @@ Settled by a source:
 - **Teams are not charged.** Business Support is funded by an agreed percentage of total company profits (domain map, Scope decisions); usage figures are never a basis for charging (`bss:catalog/policy/usage-is-not-a-basis-for-charging`).
 - **An improvement action agreed in a service performance review does not bind the team on its own.** Adopting a process change binds the team, so it is agreed by the team's consensus; an action agreed with the Management Team at stage 4 is put to the team as a proposal (steward survey, Team Management 4, 7 December 2026).
 - **What a walk may show.** A process change shown to other teams at a kaizen and gemba walk shows only the process: no coaching or conflict-coaching content, and nothing that identifies a member unless that member agrees (steward survey, Team Management 14, 7 December 2026).
+- **Only what the team offers reaches a walk.** A change reaches a walk only when the team offers it through Cross-team improvement sharing, saying it is in use; "in use" is part of the offer, not a separate record, and a walk is optional (steward survey, Coaching & Advice 9 and 10, 7 December 2026).
 
 Not settled; each is an open question:
 

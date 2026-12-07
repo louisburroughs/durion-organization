@@ -16,6 +16,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
 ---
 
 # Employee expense reimbursement
@@ -95,7 +96,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. **The expense rules.** What may be claimed, with what evidence and by when, and where the rules are set (Payables, Governance, or each team for its own budget). Business Support advises Product Teams on expenses; no source says it sets the rules. Until they exist, nothing is "in policy" and AI pays nothing: the contract stops on `mgmt.undecided.expense-rules-not-defined`.
-2. **Whether the team confirms a claim before it is paid.** The claim is charged to the team's budget, which the team owns; the graph has AI paying claims in policy with no step in the team. No source says either way.
+2. **Whether the team confirms a claim before it is paid.** The claim is charged to the team's budget, which the team owns; the graph has AI paying claims in policy with no step in the team. *Settled for the Business Support Team:* it confirms its own claims and card spend against its operating budget, as a Product Team does, and Payables pays (Business Support decision Team Management 12). Still open for the other teams: no Product Team, Technical or Management decision records it.
 3. How a claim reaches Payables and how the team it belongs to is known: no context-map row carries it.
 4. Which reimbursements are paid with payroll, and how they cross to Payroll & benefits in Human Resources: no context-map row.
 5. No role in any graph is "an employee who claims"; the tool design cannot name the claimant as a caller.

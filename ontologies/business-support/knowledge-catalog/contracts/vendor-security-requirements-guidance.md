@@ -18,6 +18,9 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
 ---
 
 # Vendor security requirements guidance: capability contract
@@ -28,7 +31,8 @@ Promises a team that asks an explanation of the published security requirements 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for an explanation or a check | That a team asks which requirements a vendor must meet, or asks for help checking a vendor | The team that asks. Open: no context-map row carries it from a Product Team to Vendor management advice (Open question 3). In this journey, whether the team asks or the stage runs for every partner found is Open (Open question 2) | no | always |
+| Request for an explanation or a check | That a team asks which requirements a vendor must meet, or asks for help checking a vendor | The team that asks. Open: no context-map row carries it from a Product Team to Vendor management advice (Open question 3). In this journey the check runs for every recruiting partner the team would engage who handles personal data (People Enablement 10) | no | always |
+| The data classification | The classification of the data the vendor will handle, which sets which vendor security requirements apply (Data Management & Security 12) | Data governance & stewardship (`bss:capability/data-classification`) | no | always |
 | The vendor and what it will handle | Which vendor is considered, and for what purchase; in this journey, a recruiting partner that will handle candidate data | The team that asks; in this journey the fitting partners come from Recruiting partner sourcing (`bss:capability/recruiting-partner-search`) | no. Whether a vendor can be one person is not recorded (Open question 7) | always |
 | The published vendor security requirements | The security requirements vendors must meet, as published | Security policy & risk, over the row "vendor security requirements" (cross-domain contract exists) | no | always |
 | The vendor's evidence | What the vendor shows about its security | The team that asks; no external-party row links a vendor to this subdomain. Open: which evidence is acceptable (Open question 4) | Open: assumed no (Open question 7) | when a vendor is checked |
@@ -46,7 +50,7 @@ Whether a result also passes to Security policy & risk (for a risk assessment or
 
 ## Preconditions
 
-1. A team has asked for the explanation or the check (scenarios "A team is told which published requirements apply to a vendor and what they ask" and "The result of a vendor check reaches the team only once it is approved"). The request is the team's; it is an input fact, never something this capability approves. Nothing requires a team to ask, as far as is recorded (Open question 2).
+1. A team has asked for the explanation or the check (scenarios "A team is told which published requirements apply to a vendor and what they ask" and "The result of a vendor check reaches the team only once it is approved"). The request is the team's; it is an input fact, never something this capability approves. For a recruiting partner who handles personal data the check is a condition of engaging the partner (People Enablement 10), so the team asks for it before it engages one.
 2. Vendor security requirements have been approved and published (specification, Background); made true by Vendor security requirements (`bss:capability/vendor-security-requirements`, Security policy & risk), which is not a capability of this journey.
 3. For a check: the team has named the vendor and provided the vendor's evidence (scenario "The result of a vendor check reaches the team only once it is approved").
 
@@ -58,6 +62,9 @@ Whether a result also passes to Security policy & risk (for a risk assessment or
 4. An approved result says which published requirements the vendor's evidence meets and what is missing. Same scenario.
 5. A result chooses or refuses no vendor and approves or refuses no purchase; the decision about the vendor is the team's; no order is placed, nothing is paid and the team is charged nothing. Scenario: "A result is not a purchase decision".
 6. A result covers the published vendor security requirements only; it sets and checks no privacy requirement. Scenario: "Privacy requirements are not set or checked by this guidance".
+7. The requirements explained or checked against are those the data classification makes apply. Scenario: "The data classification sets which requirements apply". Data Management & Security 12.
+8. The approved result reaches the team before it chooses the vendor. Scenario: "The check comes before the team's choice". Data Management & Security 12; for the Management Team's own purchases the check is a condition of signature and a failed check returns the purchase to selection (Shared Operations 6).
+9. For a recruiting partner who handles personal data, the result is stated as a condition of engaging the partner: a partner whose check is not met is not engaged unless the owning team accepts the risk in writing, for a limited time and within appetite, where the policy allows it, or an exception is recorded in Security policy & risk; nobody accepts a risk above appetite; otherwise another partner is sought; a changed requirement starts a re-check. Scenarios: "A recruiting partner who handles personal data is engaged only after the check"; "A recruiting partner who fails the check is engaged only on a written risk acceptance or a recorded exception"; "A changed requirement starts a re-check of a recruiting partner". People Enablement 10. The acceptance and the exception are the owning team's and Security policy & risk's, never this capability's.
 
 ## Error behaviour
 
@@ -72,9 +79,8 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The approving role declines a proposed result | `bss.declined.vendor-check-result-not-accepted` | No result is passed on. Open: what happens beyond a new check | Has the evidence checked again |
 | The capability is asked whether the team may buy from the vendor, or to choose or refuse it | `bss.declined.vendor-check-is-not-a-purchase-decision` | No vendor is chosen or refused and no purchase approved or refused (guarantee 5) | The team decides, with the result in hand |
 | It cannot be told whether the vendor's evidence is of a kind that may be relied on | `bss.undecided.vendor-evidence-acceptable` (existing) | Open | Stops and raises the open question (Open question 4) |
-| A vendor does not meet a requirement and the team asks what it must do | `bss.undecided.vendor-non-conformance-handling` (existing) | The result stands as approved (guarantee 4); no vendor is chosen or refused (guarantee 5). Open: what follows | Stops and raises the open question (Open question 4) |
-| It must be known which of this capability and Vendor security requirements holds the check, or which role approves the result | `bss.undecided.vendor-check-holder` | Open; no result is passed on unapproved (guarantee 3) | Stops and raises the open question (Open question 1) |
-| It must be known whether a vendor may be chosen or contracted without a check | `bss.undecided.vendor-check-required` | No check is made a condition of the choice or the contract by an unrecorded rule | Stops and raises the open question (Open question 2) |
+| A vendor other than a recruiting partner who handles personal data does not meet a requirement and the team asks what it must do | `bss.undecided.vendor-non-conformance-handling` (existing) | The result stands as approved (guarantee 4); no vendor is chosen or refused (guarantee 5). Open: what follows | Stops and raises the open question (Open question 4) |
+| It must be known which of this capability and Vendor security requirements holds the check, or which role approves the result | `bss.undecided.vendor-check-holder` | Open; no result is passed on unapproved (guarantee 3) | Stops and raises the open question (Open question 1; for `bss-data-management-security` to name, People Enablement 10) |
 | A request, the vendor's evidence or a result is to pass to or from a subdomain or team no context-map row links for it | `bss.undecided.vendor-security-requirements-handover-message` (existing) | Open | Stops and raises the open question (Open questions 3 and 4) |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 5 |
 | A result is looked for and none exists for the vendor | `bss.not-found.no-vendor-check-result` | Nothing is returned as a result | Asks for a check |
@@ -94,7 +100,7 @@ Edges within `bss:journey/recruiting-partner-engagement` only. Precondition 2 re
 | --- | --- | --- | --- |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/vendor-security-requirements-guidance` | Stage 2 before stage 3. The partners to check come from the search, but a team may name a vendor itself, so not `requires` |
 | `bss:capability/vendor-security-requirements-guidance` | parallel_with | `bss:capability/data-protection-impact-checks` | Same stage 3; no source orders them or joins their results (Open question 6) |
-| `bss:capability/vendor-security-requirements-guidance` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4. Whether the check must come before the choice is Open (Open question 2), so not `requires` |
+| `bss:capability/vendor-security-requirements-guidance` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4. The check comes before the choice (Data Management & Security 12), but the choice is the team's (Team vendor management), not this guidance's, so not `requires` |
 | `bss:capability/vendor-security-requirements-guidance` | precedes | `pt:capability/team-vendor-management` | Stage 3 before stage 4, "Choice of partner by the team" |
 
 ## Links
@@ -107,10 +113,10 @@ Edges within `bss:journey/recruiting-partner-engagement` only. Precondition 2 re
 
 ## Open questions
 
-Questions 1, 2 and 6 are for the steward (the answer would change a stage, a capability's owner or a specification outcome); the rest are parked.
+Questions 1 and 6 are for the steward (the answer would change a stage, a capability's owner or a specification outcome); question 2 was settled by the steward survey; the rest are parked.
 
-1. Which of this capability and Vendor security requirements holds the vendor check, and which role approves its result (entry, open question 1). Would change a capability's owner and the approving role in the second scenario.
-2. Whether the check is required before the team's choice or the contract, and whether stage 3 runs for every partner found or only on the team's request (entry, open question 2). Would decide whether Vendor selection guidance `requires` this capability and add a scenario.
+1. Which of this capability and Vendor security requirements holds the vendor check, and which role approves its result (entry, open question 1). Would change a capability's owner and the approving role in the second scenario. People Enablement 10 leaves it to `bss-data-management-security` to name.
+2. Settled: the check comes before the team's choice (guarantee 8; Data Management & Security 12); for a recruiting partner who handles personal data it is a condition of engaging the partner (guarantee 9; People Enablement 10); for the Management Team's own purchases a condition of signature (Shared Operations 6). Whether the team's choice (`pt:capability/team-vendor-management`) `requires` the result waits for the holder of the check (question 1).
 3. No context-map row carries a request, evidence or a result between Vendor management advice and a Product Team, the Technical Team or the Management Team (entry, open question 3).
 4. What follows a result of "not met"; which evidence is acceptable; and no row carries a result on to Security policy & risk (entry, open question 4).
 5. Which teams may ask (entry, open question 5).

@@ -7,11 +7,11 @@
 #          Decisions from review, "Who buys, and who advises?"),
 #          ontologies/business-support/domain-models/context-map.md (design principle 2; rows "vendors chosen",
 #          "vendor security requirements" and "sourcing and vendor advice"),
-#          bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements (Permitted interactions)
+#          bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements (Permitted interactions),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario covers the content of the criteria or steps, whether a security or privacy check must come before the
-# team's choice, how a vendor reaches sanctions and export screening, a team that is not a Product Team, a vendor
+# No scenario covers the content of the criteria or steps, how a vendor reaches sanctions and export screening, a team that is not a Product Team, a vendor
 # already held in the Management Team's Procurement, or the review after the guidance is handed over: each is an
 # open question in the capability entry.
 Feature: Vendor selection guidance
@@ -45,3 +45,9 @@ Feature: Vendor selection guidance
     When vendor selection guidance is prepared for the team
     Then the security criteria in the guidance are those requirements as published
     And no security requirement is set, changed or waived by the guidance
+
+  Scenario: The guidance places the security and privacy checks before the team's choice
+    Given the data the vendor will handle has a classification that makes vendor security requirements apply
+    When vendor selection guidance is prepared for the team
+    Then the guidance places the vendor security and privacy checks before the team's choice
+    And the choice remains the team's own

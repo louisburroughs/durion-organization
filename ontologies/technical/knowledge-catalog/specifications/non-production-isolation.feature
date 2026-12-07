@@ -7,11 +7,12 @@
 #          ontologies/technical/domain-models/journey-map.md (Building customer off-boarding automation, stage 3;
 #          Providing a tools-development sandbox, stage 4; Restoring a breached sandbox isolation, stage 1),
 #          tech:catalog/contract/sandbox-provisioning (output "The provisioned sandbox, for isolation and upkeep"),
-#          tech:catalog/contract/customer-off-boarding-automation-tooling (guarantee 5)
+#          tech:catalog/contract/customer-off-boarding-automation-tooling (guarantee 5),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: which data may enter a sandbox (including customer data for testing the
-# off-boarding tools); what the isolation rules hold; whether work stops while a breach is open; how a breach is
-# reported to Business Support; how a breach is found.
+# Not covered, because undecided: what Business Support's policy allows into a sandbox (including customer data
+# for testing the off-boarding tools); what the isolation rules hold; whether work stops while a breach is open;
+# how a breach is reported to Business Support; how a breach is found.
 # See Open questions in capabilities/non-production-isolation.md.
 Feature: Non-production isolation
 
@@ -38,3 +39,17 @@ Feature: Non-production isolation
     When the finding is recorded
     Then the breach of isolation is recorded against that sandbox
     And the Sandbox steward knows of the breach
+
+  Scenario: A sandbox found holding data it may not hold is recorded as a breach
+    Given a tools-development sandbox is found holding customer or personal data
+    And Business Support's policy does not allow that data in a sandbox
+    When the finding is recorded
+    Then a breach is recorded against that sandbox
+    And the Sandbox steward knows of the breach
+
+  Scenario: Tools tested in a breached sandbox are to be tested again
+    Given a breach has been recorded against a tools-development sandbox
+    And tools were tested in that sandbox
+    When the breach is recorded
+    Then the roles that tested the tools are told that the tools must be tested again
+    And the earlier tests in that sandbox are not relied on

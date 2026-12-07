@@ -11,15 +11,15 @@
 #          person's access, stage 3 and outcome),
 #          graph node bss:capability/access-revocation (description and mode reason, candidate),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management &
-#          Security 8, 9)
+#          Security 8, 9), ontologies/product-team/domain-models/decisions-steward-survey.md
+#          (Product Evolution 15)
 # rules: bss:catalog/policy/access-follows-access-policy, bss:catalog/policy/emergency-access-not-held-in-identity-access-management
 # Scope: an employee who moves from one team to another (mgmt:journey/employee-transfer-between-teams,
 # stage 5), and the triggers and order decided on 7 December 2026 for a leaver, a move, a hire that does
 # not go ahead, review findings and system retirement (Data Management & Security 8), with the change of
 # shared secrets at revocation (Data Management & Security 9).
 # Not covered, because undecided: which fact Joiner and leaver setup sends and on which row; the case
-# where no access policy covers the role; whether the former team's access is removed before, with or
-# after the new team's access is granted; what "promptly" means; a member exchange that is not lasting;
+# where no access policy covers the role; how long a transfer's overlap lasts; what "promptly" means; a member exchange that is not lasting;
 # who is told. See Open questions in capabilities/access-revocation.md.
 Feature: Access revocation
 
@@ -89,3 +89,11 @@ Feature: Access revocation
     When the team's responsibilities and membership change
     Then the team reallocates the responsibilities by consensus
     And the membership change is recorded in Membership & hiring, not in access revocation
+
+  # Product Team steward survey, Product Evolution 15.
+  Scenario: On a transfer, the former team's access is revoked after the overlap
+    Given an employee is transferring from one team to another
+    And the access for the new team has been granted in access provisioning
+    When the overlap during which both teams hold access ends
+    Then the access the former team's role carried is revoked
+    And it was not revoked before the new team's access was granted

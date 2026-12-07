@@ -36,7 +36,7 @@ Promises a Product Team, and Marketing which receives the fund, that the marketi
 | Proposals for the use of the marketing fund | What the Product marketer proposes the fund be used for (graph, contributing role) | Product marketer (Marketing). Open: no context-map row carries anything from Marketing into this subdomain (open question 5) | no | Open: the graph names the contribution; nothing makes it a condition |
 | The named marketing work | The work the fund is to be committed to. Open: what it is (a campaign, a goal, a channel or other) (open question 5) | Open | no | always (spec scenario 1) |
 | The proposed commitment | The marketing portion, or part of it, proposed for named marketing work, with the options modelled | Profit participation steward | no | always, before the team decides |
-| The team's consensus on the commitment | That the Product Team has agreed the commitment by consensus | Consensus decisions & escalation (`pt:capability/consensus-decision-making`). Open: no context-map row between the two subdomains (open question 9) | no | always, before a commitment stands (open question 2) |
+| The team's consensus on the split | That the Product Team has agreed by consensus the split of its profit share, with the marketing portion and the work it is committed to; that consensus commits the fund, and no consensus of its own is needed (Go-to-Market 13) | Consensus decisions & escalation (`pt:capability/consensus-decision-making`). Open: no context-map row between the two subdomains (open question 9) | no | always, before a commitment stands |
 
 ## Outputs
 
@@ -48,14 +48,14 @@ Promises a Product Team, and Marketing which receives the fund, that the marketi
 ## Preconditions
 
 1. The Product Team has agreed the split of its profit share by consensus, and the marketing portion is known (spec scenario "There is no marketing fund before the team has agreed the marketing portion"; made true by `pt:capability/profit-share-allocation`, its guarantee 1).
-2. Before a commitment stands: the Product Team has agreed it by consensus (scenarios "The team commits its marketing portion to named marketing work" and "A proposed commitment is not the marketing fund until the team has agreed it"; `pt:catalog/invariant/consensus-not-voting`; policy `team-allocates-its-own-profit-participation`, point 3, which the steward is asked to confirm; open question 2).
+2. Before a commitment stands: the commitment is part of the split the Product Team has agreed by consensus; agreeing the split commits it, with no consensus of its own (scenarios "The team commits its marketing portion to named marketing work" and "A proposed commitment is not the marketing fund until the team has agreed the split"; `pt:catalog/invariant/consensus-not-voting`; policy `team-allocates-its-own-profit-participation`, point 3; Go-to-Market 13).
 3. The marketing work the fund is committed to is named (scenario "The team commits its marketing portion to named marketing work"; journey "Committing profit-share funds to marketing and R&D", outcome). What naming requires is Open (open question 5).
 
 ## Guarantees
 
 1. Once the team has agreed it by consensus, the marketing fund is recorded as committed to the named marketing work and is available to Marketing (scenario "The team commits its marketing portion to named marketing work"; context-map row "marketing fund"; policy, point 4).
 2. Nothing is committed as the marketing fund for a period before the team has agreed the split with a marketing portion (scenario "There is no marketing fund before the team has agreed the marketing portion").
-3. A proposed commitment is never given as the marketing fund; neither a vote, a tie-breaker nor an option modelled by an AI agent makes it one (scenario "A proposed commitment is not the marketing fund until the team has agreed it"; invariant; graph mode reason).
+3. A proposed commitment is never given as the marketing fund until the team has agreed the split that holds it; neither a vote, a tie-breaker nor an option modelled by an AI agent makes it one (scenario "A proposed commitment is not the marketing fund until the team has agreed the split"; invariant; graph mode reason).
 4. The commitment is the team's own: neither the Business Support Team nor the Management Team commits or changes it (same scenario; policy `team-allocates-its-own-profit-participation`, points 1 and 2).
 5. Committing the marketing fund approves no campaign and spends nothing: the fund is an input to the campaign plan, and a campaign runs and spends only on a plan and spend the Product marketer has approved (scenario "Committing the marketing fund approves no campaign and spends nothing"; `pt:catalog/contract/campaign-management`, input "The marketing fund committed", guarantees 1 and 2).
 6. Committing the marketing fund changes no operating budget (scenario "Committing the marketing fund does not change the operating budget"; glossary, "Profit participation", "on top of its operating budget"; `pt:catalog/contract/operating-budget-planning`, guarantee 4).

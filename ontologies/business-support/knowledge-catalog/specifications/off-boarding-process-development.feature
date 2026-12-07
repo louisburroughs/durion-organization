@@ -10,13 +10,14 @@
 #          ontologies/business-support/domain-models/context-map.md (section 4: the off-boarding process out to the
 #          Product Teams and to the Technical Team),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 15)
 # rules: pt:catalog/policy/team-carries-out-customer-off-boarding,
 #        bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: where a team's reason for departing is recorded; one process or one per
-# product; publication before the data rules are approved; a contract's ending terms and a data rule that differ;
+# product; a contract's ending terms and a data rule that differ;
 # a product's retirement; a subscription stopped for non-payment; an off-boarding under way when the process is
 # revised. See Open questions in capabilities/off-boarding-process-development.md.
 Feature: Off-boarding process development
@@ -82,3 +83,15 @@ Feature: Off-boarding process development
     When the contract reaches its end
     Then the customer is off-boarded by the published process
     And a written notice is prepared only where the contract requires one
+
+  Scenario: Only the data steps wait for approved data rules
+    Given the off-boarding process and the data rules are being drafted in parallel
+    And the Records manager has not yet approved the data rules
+    When the Contract counsel publishes the process
+    Then the process is published without its data steps
+    And the data steps are added once the data rules are approved
+
+  Scenario: The data rules and the privacy check reach the tools inside the process
+    Given the data rules are approved and Privacy & data protection has checked the data steps
+    When the Contract counsel publishes the process
+    Then Automation & agent tooling receives the data rules and the privacy check inside the process it automates

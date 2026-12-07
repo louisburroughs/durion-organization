@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 ---
 
 # Cost allocation: capability contract
@@ -30,7 +31,7 @@ Promises whoever in Financial Advisory builds on allocated costs that shared and
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Cost allocation method | The one agreed method for assigning shared and direct costs to products (Business Support glossary, "Cost allocation method"); until it is agreed, an interim method stated in the output (Financial Advisory 2) | Product economics & profit participation (held there). Its agreed content is Open, and who agrees it is Open (Open question 2) | no | always |
+| Cost allocation method | The one agreed method for assigning shared and direct costs to products (Business Support glossary, "Cost allocation method"); until it is agreed, an interim method stated in the output (Financial Advisory 2) | Accounting & financial reporting (Management Team), where the method is set as an accounting policy, with Business Support advising on it and applying it (Management decision, Finance & Investor Relations 10); held for use in Product economics & profit participation. Its agreed content is Open (Open question 2) | no | always |
 | The costs to be assigned | Shared and direct costs as the team books and actuals record them (context-map row "team books & actuals") | Accounting & financial reporting (Management Team) | Open: payroll costs are recorded in each team's books (Management context map); whether what is handed over shows one person's pay is not recorded (Open question 4). Treated as "no" until then | always; costs in the books only (Financial Advisory 1) |
 | Reporting standards | The standards teams report by (context-map row "reporting standards") | Business analytics methods & training (Business Support) | no | when agreed; until then the interim method applies (Financial Advisory 2) |
 | The closed period the costs belong to | The period, once closed in the Management Team's books (Financial Advisory 1) | Accounting & financial reporting (Management Team) | no | always |
@@ -46,7 +47,7 @@ A planned cost, the cost of the proposed yearly inflation adjustment included, i
 
 ## Preconditions
 
-1. A cost allocation method, or until one is agreed an interim method stated in the output, is the same for every product (domain map, "consistent cost allocation"; Financial Advisory 2). The agreed method is made true by the journey `bss:journey/cost-allocation-method-upkeep`, which is not complete: no method is agreed (journey maps, gap) and who agrees it is Open.
+1. A cost allocation method, or until one is agreed an interim method stated in the output, is the same for every product (domain map, "consistent cost allocation"; Financial Advisory 2). The agreed method is set in Accounting & financial reporting (Management Team) as an accounting policy, which needs the Management Team's consensus when it is material (Finance & Investor Relations 10); Business Support advises on it in the journey `bss:journey/cost-allocation-method-upkeep`. No method is set yet (journey maps, gap).
 2. The costs to be assigned have been received as the books record them for a period that has been closed (specification; context maps, row "team books & actuals"; Financial Advisory 1).
 
 ## Guarantees
@@ -104,7 +105,7 @@ Outside this journey, the Product P&L reporting contract's precondition 3 names 
 For the steward (the answer would change a stage or a specification outcome):
 
 1. *Decided 7 December 2026 (Financial Advisory 1):* the method does not apply to a planned cost; the yearly adjustment is costed in Pricing, budgeting & expense advisory. How the adjustment then reaches each team's budget and P&L stays open (entry, open question 2).
-2. The cost allocation method: not defined, and who agrees it is not decided (entry, open question 3). May move the method's ownership to the Management Team's profit rules. Until it is agreed, the interim method applies (Financial Advisory 2).
+2. The cost allocation method: not defined (entry, open question 3). *Decided 7 December 2026 (Management, Finance & Investor Relations 10):* it is an accounting policy set in Accounting & financial reporting, which Business Support advises on and applies; a material policy needs the Management Team's consensus. Until it is set, the interim method applies (Financial Advisory 2).
 
 Parked:
 

@@ -38,10 +38,10 @@ operations:
       that is not closed.
     inputs:
       - fact: "Cost allocation method, or until it is agreed the interim method"
-        from: "bss:subdomain/product-economics-profit-participation"
+        from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
         required: always
-        note: "Its agreed content is not defined and who agrees it is not decided (contract open question 2); until then the interim method is stated (survey decision, Financial Advisory 2)."
+        note: "The method is an accounting policy set in Accounting & financial reporting, which Business Support advises on and applies (survey decision, Management Finance & Investor Relations 10). Its content is not defined (contract open question 2); until then the interim method is stated (survey decision, Financial Advisory 2)."
       - fact: "The costs to be assigned, as the books record them for a closed period"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
@@ -67,7 +67,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Planned costs and open periods are settled (not allocated) and an interim method may be used (survey decisions, Financial Advisory 1 and 2). Still open: the content of the interim and agreed methods, who agrees the method (contract open question 2), and the new error codes for a planned cost and an open period (proposed bss.declined.planned-cost-not-allocated and bss.not-ready.period-not-closed), which must be defined before they can be listed here."
+    open_note: "Planned costs and open periods are settled (not allocated) and an interim method may be used (survey decisions, Financial Advisory 1 and 2). Still open: the content of the interim and agreed methods (contract open question 2; where the method is set is decided, Management Finance & Investor Relations 10), and the new error codes for a planned cost and an open period (proposed bss.declined.planned-cost-not-allocated and bss.not-ready.period-not-closed), which must be defined before they can be listed here."
 
   - id: "bss:operation/cost-allocation/read-cost-allocation"
     purpose: "Read the costs allocated to each product."
@@ -112,6 +112,6 @@ events: []
 
 open_questions:
   - "No event is written: allocated costs pass inside the Financial Advisory domain. The yearly adjustment's cost does not come here (survey decision, Financial Advisory 1)."
-  - "The interim method can be configured once it is written down; the agreed method waits on its content and on who agrees it (contract open question 2)."
+  - "The interim method can be configured once it is written down; the agreed method waits on its content, set in Accounting & financial reporting (contract open question 2)."
   - "No operation revises the method: the revision is the journey bss:journey/cost-allocation-method-upkeep, where the capability's secondary mode (AI-assisted) applies; it is outside this design."
   - "Other journeys use this capability (period close, payroll run, product P&L explanation, expense advice); those uses are outside this design."

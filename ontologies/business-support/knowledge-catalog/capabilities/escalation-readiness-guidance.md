@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/escalation-readiness-guidance]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/consensus-facilitation, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/consensus-facilitation, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11)]
 ---
 
 # Escalation readiness guidance
@@ -38,6 +38,8 @@ The escalation procedure itself and the "criteria for persistent deadlock" are s
 ## Starts when
 
 A team that cannot reach consensus on a matter asks which resolution steps remain before it escalates (graph description; `bss:journey/consensus-facilitation`, stage 6, "Check of remaining steps when deadlocked"). In that journey it follows a facilitated discussion that ended without consensus.
+
+Any member may ask for the check alone, through the team's own request operation (Facilitation and mediation requests in a Product Team), and the Consensus facilitator may also offer it after a failed facilitation (Product Team steward survey, Management 11). An offer is not a start: the check is given when the team, or a member, takes it up.
 
 When a failed consensus counts as a deadlock is not defined (open question 1). The scenarios take the team's own statement that it cannot reach consensus.
 

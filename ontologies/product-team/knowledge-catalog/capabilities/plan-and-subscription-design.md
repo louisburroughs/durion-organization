@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
 ---
 
 # Plan and subscription design
@@ -24,7 +25,7 @@ Defines the product's plans and subscription tiers and what each includes, inclu
 
 ## Where it sits
 
-Pricing & subscriptions subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Sales & customer contracts sells the plans and keeps the record of the service levels promised to each customer, which plan design reads (graph; context map, section 1: "Sales & customer contracts | Pricing & subscriptions | Service levels promised to each customer").
+Pricing & subscriptions subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Sales & customer contracts sells the plans and keeps the record of the service levels promised to each customer, which plan design reads (graph; context map, section 1: "Sales & customer contracts | Pricing & subscriptions | Service levels promised to each customer"). Financial Advisory's explanations and analyses reach the team as one message, "team P&L explained", landing in Team budget & P&L; Pricing & subscriptions reads it there and has no message of its own from Financial Advisory (steward survey, Financial Advisory 3).
 
 ## Roles
 

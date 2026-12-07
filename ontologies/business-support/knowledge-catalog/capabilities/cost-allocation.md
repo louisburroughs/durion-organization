@@ -16,6 +16,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 ---
 
 # Cost allocation
@@ -31,6 +32,8 @@ Subdomain **Product economics & profit participation**, in the **Financial Advis
 The graph relates the capability to one other place:
 
 - **Business analytics methods & training** (Business Support, Marketing & Analytics Enablement), the "source of the reporting standards". The context map carries the row: "reporting standards", "Teams report the same way, so product economics compares like with like".
+
+The method itself is set elsewhere: it was decided on 7 December 2026 (Management, Finance & Investor Relations 10) that the cost allocation method is an accounting policy in **Accounting & financial reporting** (Management Team), which Business Support advises on and applies; a material policy needs the Management Team's consensus and goes to the outside auditor.
 
 Inside the Financial Advisory domain the two subdomains share a model (context map, "Inside each domain": Product P&L, cost allocation, budget, pricing option).
 
@@ -104,7 +107,7 @@ No outside evidence is in the RAG for this capability, and nothing in this entry
 
 1. *Decided 7 December 2026 (steward survey, Financial Advisory 1):* the method does not apply to a planned cost; a planned pay adjustment is costed in Pricing, budgeting & expense advisory. Stage 2 of `mgmt:journey/yearly-pay-rate-adjustment` should use a capability of that subdomain instead; which one is not named by the decision.
 2. **How the adjustment reaches each team's budget and P&L is not decided** (journey gap, stage 2; Pay and reward decisions entry, open question 4). It no longer passes through this capability (open question 1). Needs agreement from `mgmt-finance-investor-relations`, `mgmt-human-resources` and `pt-finance`.
-3. **The cost allocation method is not defined, and who agrees it is not decided** (`bss:journey/cost-allocation-method-upkeep`, stage 4 gap: "Because the method moves profit participation between teams, it may belong with the Management Team's profit rules"). Until it is agreed, an interim method is used, stated in the output and labelled provisional (Financial Advisory 2); what the interim method is has not been written down.
+3. **The cost allocation method is not defined.** Where it is set is decided (7 December 2026, Management, Finance & Investor Relations 10): an accounting policy in Accounting & financial reporting, which Business Support advises on and applies, with the Management Team's consensus for a material policy. The stage 4 gap of `bss:journey/cost-allocation-method-upkeep` is still in the graph. Until the method is set, an interim method is used, stated in the output and labelled provisional (Financial Advisory 2); what the interim method is has not been written down.
 4. **Which costs are shared and which are direct** is not recorded, nor which employment costs beyond base pay (benefits, employer taxes) follow a pay rate into a team's books (Budget planning advice entry, open question 4).
 5. **Whether the costs handed over show one person's pay.** Needs agreement from `mgmt-finance-investor-relations`, `mgmt-human-resources` and `bss-data-management-security`.
 6. **Who may read an allocation** outside Financial Advisory (the Treasurer in this journey; a team, for its own product) is not recorded.

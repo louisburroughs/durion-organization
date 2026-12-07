@@ -15,6 +15,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
 ---
 
 # New-hire onboarding
@@ -54,6 +55,7 @@ Whether onboarding ends there or only when a development plan and a mentor are i
 Settled by a recorded decision (Technical steward survey, 7 December 2026):
 
 - A person whose placement has been proposed but whom the Technical Team has not admitted by consensus is not onboarded and is not a member (Talent Development 7). Needs agreement from `tech-team-management` and `mgmt-human-resources`.
+- A hire the Technical Team selected itself in its own hiring skips placement and is onboarded on the team's own selection (Management steward survey, Human Resources 8). The same decision says a placed person needs no further team selection; whether admission by consensus is such a selection is left to the steward.
 - Lab access is not granted here: it is granted in Identity & access management on a request made as part of Sandbox provisioning, and the person joins an existing sandbox (Talent Development other 14). Needs agreement from `bss-data-management-security`.
 
 Not settled; each is an open question:

@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17)
 ---
 
 # Lawsuit and claim intake
@@ -50,8 +51,8 @@ The claim is recorded, the legal hold it needs has been requested, Enterprise ri
 Settled by the sources:
 
 - Every claim by or against the company is taken in, whoever the other party is ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), point 3).
-- A card chargeback is taken in only once the third-party billing provider has handed it back to Durion (policy, point 4).
-- Nothing is recorded as a claim, and no legal hold is requested, until a role holder has confirmed it (graph, mode; candidate).
+- A card chargeback is taken in only once the third-party billing provider has handed it back to Durion (policy, point 4). It is then recorded as a claim on the hand-back alone, without the coordinator's confirmation; the coordinator may only send its file back for correction (steward survey, Product Team, Go-to-Market 17).
+- Nothing is recorded as a claim, and no legal hold is requested, until a role holder has confirmed it (graph, mode; candidate), except a handed-back chargeback (above).
 - The legal hold is requested directly; what it covers is set in Records management & retention (policy, point 5; `bss:catalog/contract/legal-hold-handling`, guarantee 1).
 - A notice that opens a government inquiry or audit is not a claim; it goes to Compliance ([policy](../policies/compliance-leads-every-government-inquiry.md)).
 - When a question about what a contract obliges becomes a dispute, Business Support's Contract support passes it whole to Disputes & claims and continues only as dispute case support (steward survey, Business Support, Legal 7). This holds in `mgmt:journey/customer-dispute-claim` and `mgmt:journey/supplier-or-third-party-claim` as in any other.

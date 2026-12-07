@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 18)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
 ---
 
 # Team purchase payment
@@ -44,7 +45,7 @@ Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: t
 
 A team passes on a purchase it has made within its limits, for payment (context map: "Purchases the team has made within its limits, for payment", into the Management Team).
 
-In `bss:journey/operating-budget-cycle`, stage 3 ("Spending within the budget"), it is used when the Business Support Team has made a purchase from its operating budget. The graph and the context-map row name Product Teams only; whether this capability pays the Business Support Team's own purchases is open (Open questions 1).
+In `bss:journey/operating-budget-cycle`, stage 3 ("Spending within the budget"), it is used when the Business Support Team has made a purchase from its operating budget. The Business Support Team places its own orders and confirms them against its operating budget, as a Product Team does, and Payables pays (Business Support decision Team Management 12). The graph and the context-map row still name Product Teams only; the Technical Team's and the Management Team's own purchases stay open (Open questions 1).
 
 ## Ends when
 
@@ -63,7 +64,7 @@ Not settled; each is an open question:
 - The supplier's invoice differs from the purchase the team passed on, or no purchase was passed on for an invoice.
 - Whether anyone confirms that what was bought was received before payment (gap in *Paying a supplier invoice*, stage 3).
 - The payments due do not fit within the cash plan, so the purchase waits.
-- The purchase comes from a team other than a Product Team.
+- The purchase comes from the Technical Team or the Management Team's own budget (the Business Support Team's is settled: Team Management 12).
 
 ## Rules it depends on
 
@@ -96,7 +97,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **Whether this capability pays the purchases of teams other than Product Teams.** The Business Support journey uses it for the Business Support Team's own spending, and the Technical Team's graph uses it too; the description, the graph edge and the only context-map row name Product Teams. Nothing says whether the Business Support Team buys for itself within limits, or whether its buying is "for the corporation" and goes through Procurement. The contract stops on `mgmt.undecided.team-purchase-from-a-team-other-than-a-product-team`.
+1. **Whether this capability pays the purchases of teams other than Product Teams: settled for the Business Support Team.** The Business Support Team places its own orders and confirms its own claims and card spend against its operating budget, as a Product Team does, and Payables pays (Business Support decision Team Management 12). The Technical Team's graph uses this capability too, and nothing says the same for the Technical Team or the Management Team's own budget; the contract stops on `mgmt.undecided.team-purchase-from-a-team-other-than-a-product-team` for those two only. No context-map row yet carries the Business Support Team's purchases to Payables.
 2. What happens to a purchase above the limit, and what the check uses while the limits have no values.
 3. What a team hands over with a purchase (the supplier, the amount, the budget it is charged to), and how the supplier's invoice reaches Payables and is matched to it.
 4. Whether receipt of what was bought is confirmed before payment, and by whom.

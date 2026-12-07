@@ -8,7 +8,11 @@
 #          Workplace technology & support; Suppliers and Procurement),
 #          ontologies/management/domain-models/journey-map.md (Carrying out a collective separation, stage 7;
 #          Buying for the corporation, stage 4),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7, 9, 13 and 15)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7, 9, 13 and 15;
+#          Finance & Investor Relations other 18; Human Resources 4 and 18; Risk & Compliance 14;
+#          Strategy & Governance 8),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The Corporate buyer's approval in these scenarios rests on the capability's candidate mode (AI-led and
 # human-approved; the graph: "committing the corporation's money needs a role holder's approval until buying
@@ -81,3 +85,33 @@ Feature: Corporate purchasing
     When the purchase is put to Procurement as an order for the corporation
     Then no order is placed in Procurement
     And the Product Team places its own order
+
+  Scenario: The Business Support Team's own purchase is not corporate buying
+    Given a purchase is the Business Support Team's own, within its operating budget
+    When the purchase is put to Procurement as an order for the corporation
+    Then no order is placed in Procurement
+    And the Business Support Team places its own order and confirms it against its operating budget
+
+  Scenario: A purchase waits on the vendor checks and carries their clearance to Payables
+    Given an order for the corporation has been prepared
+    And the supplier has not cleared the security, privacy and sanctions checks
+    When the order is to be placed
+    Then no order is placed and nothing is passed to Payables
+    And once the checks are cleared, the purchase for payment carries their clearance to Payables
+
+  Scenario: Outside providers chosen by Human Resources are engaged in advance
+    Given Organizational well-being has chosen a benefits, well-being or outplacement provider
+    When the provider is to be engaged
+    Then it is sourced and contracted in Procurement, which holds the contract
+    And it is engaged in advance, not at the time of a departure
+
+  Scenario: Outside counsel is engaged for Disputes & claims
+    Given Disputes & claims instructs outside counsel for a dispute or an inquiry
+    When the counsel is to be engaged
+    Then the engagement goes through corporate purchasing
+
+  Scenario: The outside auditor Governance chooses is ordered here
+    Given Governance has chosen the outside auditor
+    When the engagement is to be ordered
+    Then the order is placed in corporate purchasing
+    And the choice of auditor is not made in Procurement

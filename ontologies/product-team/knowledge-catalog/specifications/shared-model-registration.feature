@@ -9,9 +9,12 @@
 #          Established); ontologies/product-team/domain-models/journey-map.md (pt:journey/existing-product-ontology-build,
 #          stage 9; pt:journey/shared-model-contribution); ontologies/technical/knowledge-graph/graph.yaml
 #          (tech:journey/shared-model-reuse, tech:journey/shared-model-registration);
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2 and 15)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2 and 15);
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
 # Decided 7 December 2026: contributions to the registry wait for approved meaning (Product Ontology 2); the governing
-#          team authorizes reuse inside Durion, with Intellectual property support advising (Product Ontology 15).
+#          team authorizes reuse inside Durion, with Intellectual property support advising (Product Ontology 15); a
+#          decision not to adopt reaches the registry only if the team chooses to share it, with its reason
+#          (Knowledge Engineering 6).
 # Not specified because undecided: how reusing teams are consulted before a change; what makes a model registrable;
 #          whether generalization changes the model; the versioning convention.
 Feature: Shared model registration
@@ -61,3 +64,9 @@ Feature: Shared model registration
     Then the reuse is authorized or refused by this team as the governing team
     And Business Support's Intellectual property support advises
     And no intellectual property is assigned by the authorization
+
+  Scenario: A decision not to adopt is shared only by the team's choice
+    Given the team has decided not to adopt a registered model
+    When the team has not chosen to share that decision
+    Then nothing about it is sent to the Shared semantic model registry
+    And when the team chooses to share it, it goes to the registry with its reason

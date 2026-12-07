@@ -13,6 +13,7 @@ sources:
   - bss:catalog/capability/legal-constraint-explanation
   - bss:catalog/contract/legal-constraint-explanation
   - bss:catalog/contract/data-protection-impact-checks
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
 ---
 
 # Compliant-path design
@@ -58,10 +59,11 @@ Settled by a recorded source:
 - **The judgement of what is compliant is the outside service's**; a role holder works with it and the team (graph mode reason; policy).
 - **The team's work stays with the team.** Its marketing, analysis and any change to its product or plan are carried out by the team (journey outcome; domain map, Marketing & Analytics Enablement: teams "produce their own marketing and their own analytics").
 - **Privacy is checked in Data Management & Security.** Whether a plan meets the published privacy requirements, and the privacy-side compliant path, come from [Data protection impact checks](data-protection-impact-checks.md), used beside this capability at stage 4 (journey `hands_to`).
+- **Referral from method help** (decided 7 December 2026, Marketing & Analytics Enablement 15). The method steward refers a legal question raised in method help to Legal; the alternatives go to the team subdomain that asked.
+- **No compliant path found** (same decision). The team decides with Legal's advice on record, and legal obligations still bind.
 
 Not settled; each is an open question below:
 
-- No compliant alternative can be found.
 - The constraint is a matter only the Management Team's Compliance can settle.
 - The team keeps to its blocked path.
 - The asker is a team or subdomain no context-map row connects to Regulatory & compliance advisory for this.

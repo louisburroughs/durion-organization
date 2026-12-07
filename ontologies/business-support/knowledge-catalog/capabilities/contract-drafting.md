@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/contract-drafting]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)"]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)"]
 ---
 
 # Contract drafting
@@ -43,6 +43,9 @@ A draft contract, drafted by the third-party expert service and approved by the 
 - **Purchase requirements reach drafting only with the team's contract request** (Legal 5) and are not redefined at drafting; they do not pass directly from Sourcing & purchasing advice.
 - **Templates are a drafting aid** (Legal 4): keeping standard contract templates is part of drafting in Contract support, and no template is a precondition of drafting. A draft may start from a template or without one.
 - **Shared vendors** (Legal other 19): for a vendor every product depends on, Procurement holds and files the one contract and Contract support drafts it; until Procurement publishes its rule for "shared", the requesting team files the contract.
+- **Security and privacy terms** (Data Management & Security 12): the security and privacy checks come before the team's choice of vendor, and their results reach drafting as recommended terms; the team adopts them, and the draft carries the terms it adopted.
+- **The party's screening result** (Risk & Compliance 12, Management Team): drafting requires Compliance's screening result for the counterparty, and waits until it is on record.
+- **Exit and data-return terms** (Procurement Advisory 8): at stage 4 of `bss:journey/vendor-dependency-preparation` they are drafted here beside Renewal and exit advice in Vendor management advice; Data loss recovery support leaves that stage.
 
 ## Exceptions
 

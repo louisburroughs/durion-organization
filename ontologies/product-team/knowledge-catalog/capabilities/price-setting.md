@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
 ---
 
 # Price setting
@@ -26,7 +28,7 @@ Sets and revises the product's prices within the Management Team's pricing limit
 
 ## Where it sits
 
-Pricing & subscriptions subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Advice on pricing comes from Pricing, budgeting & expense advisory (Business Support Team), "with the decision left to the team"; the team pricing limit is set in Governance (Management Team) and published in the service catalog by Service catalog & service levels (Business Support Team); Customer success & accounts decides service credits and refunds under the same limit (graph).
+Pricing & subscriptions subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Advice on pricing comes from Pricing, budgeting & expense advisory (Business Support Team), "with the decision left to the team"; the team pricing limit is set in Governance (Management Team) and published in the service catalog by Service catalog & service levels (Business Support Team); Customer success & accounts decides service credits and refunds under the same limit (graph). Financial Advisory's explanations and analyses reach the team as one message, "team P&L explained", landing in Team budget & P&L; Pricing & subscriptions reads it there (steward survey, Financial Advisory 3).
 
 ## Roles
 
@@ -55,6 +57,7 @@ Settled by a recorded rule ([policy](../policies/prices-and-plans-within-the-tea
 - A price outside the team pricing limit is not set by the team; the team may send it to Governance as a request (steward survey, Go-to-Market 7).
 - While the limit has no value, prices stand and are re-checked once Governance publishes one (Go-to-Market 7).
 - Every new price and every price change is agreed by the team's consensus; the Pricing steward sets none alone (Go-to-Market 6).
+- The team agrees each plan's prices and the discount range a role may grant on them by consensus; a discount inside the range is granted in Customer terms negotiation, anything outside needs consensus (steward survey, Legal 10).
 - A revised price does not change existing customers' terms before renewal; Customer success & accounts tells them and moves them at renewal (Go-to-Market 14).
 - Business Support's pricing advice is advice; the team decides.
 - The team does not set, change or waive the limit.

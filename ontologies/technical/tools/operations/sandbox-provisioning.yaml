@@ -50,8 +50,8 @@ operations:
       - fact: "The rules for data in a sandbox"
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
-        required: open
-        note: "Open: not stated, and no context-map row carries them (contract open question 3)."
+        required: conditional
+        note: "No customer or personal data unless Business Support's policy allows it (steward survey decision, AI & Agent Engineering 12). Open: what that policy allows, and no context-map row carries it (contract open question 3)."
     outputs:
       - fact: "The ready sandbox"
         to: "tech:subdomain/technology-research-experiments"
@@ -78,15 +78,17 @@ operations:
     open_note: "How the need arrives, what a definition holds, where infrastructure comes from and which data may enter a sandbox are open (contract open questions 1, 3, 4 and 5). The ready sandbox goes to the role that stated the need; to a role in another domain no context-map row carries it (contract open question 6)."
 
   - id: "tech:operation/sandbox-provisioning/record-lab-environment-ready"
-    purpose: "Record that a lab environment is ready for a person being onboarded into the Technical Team."
+    purpose: "Make the lab-access request for a person being onboarded into the Technical Team to join an existing tools-development sandbox, and record that the lab environment is ready once Identity & access management has granted the access."
     kind: command
     when_to_use: >-
-      Use it in the onboarding of a person placed in the Technical Team, when a tools-development
-      sandbox is ready for the person, so that onboarding can rely on it.
+      Use it in the onboarding of a person placed in the Technical Team: to request access for the
+      person to an existing tools-development sandbox, and, once the access is granted, to record that
+      the lab environment is ready so that onboarding can rely on it.
     when_not_to_use: >-
-      Do not use it to give the person access: where that sits is not decided. It does not welcome
-      the person or record them as working in the lab environment, which is New-hire onboarding. It
-      holds no fact about the person beyond whom the lab environment is for.
+      Do not use it to grant the person access: that is done in Business Support's Identity & access
+      management. Do not use it to set up a new sandbox for the person: the person joins an existing
+      one. It does not welcome the person or record them as working in the lab environment, which is
+      New-hire onboarding. It holds no fact about the person beyond whom the lab environment is for.
     inputs:
       - fact: "The need for a sandbox"
         from: "tech:role/onboarding-guide"
@@ -96,22 +98,29 @@ operations:
       - fact: "The person the lab environment is for"
         from: "tech:subdomain/onboarding-capability-assessment"
         personal_data: true
-        required: open
-        note: "Open: whether the capability needs to know the person depends on where access sits (contract open question 2)."
-      - fact: "The ready sandbox"
+        required: always
+        note: "Named in the lab-access request (steward survey decision, Talent Development other 14)."
+      - fact: "The existing sandbox the person joins"
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
         required: always
+      - fact: "That lab access was granted"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: false
+        required: always
+        note: "Before the lab environment is recorded as ready (contract precondition 5). Open: no context-map row carries it."
     outputs:
+      - fact: "The lab-access request"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
       - fact: "A lab environment ready for the person"
         to: "tech:subdomain/onboarding-capability-assessment"
         personal_data: false
-    preconditions: [1, 4]
-    guarantees: [2, 3]
+    preconditions: [1, 4, 5]
+    guarantees: [2, 3, 5]
     errors:
       - "tech.not-ready.no-sandbox-need-stated"
       - "tech.not-found.sandbox-not-found"
-      - "tech.undecided.sandbox-access-for-a-person"
     permission: "tech:permission/sandbox-provisioning/record-lab-environment-ready"
     callers:
       roles:
@@ -119,7 +128,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Whether 'ready for the person' means a sandbox of the person's own or an existing one, and where the person's access is granted, are open (contract open question 2). No context-map row carries the hand-over to Onboarding & capability assessment (contract open question 6)."
+    open_note: "Settled (Talent Development other 14): the person joins an existing sandbox and the access is granted in Identity & access management. Still open: no context-map row carries the lab-access request to Identity & access management and the grant back, or the hand-over to Onboarding & capability assessment (contract open questions 2 and 6). The two error codes the decision needs are not yet in errors.md and so are not listed."
 
   - id: "tech:operation/sandbox-provisioning/check-sandbox-ready"
     purpose: "Tell whether a sandbox, or a lab environment for a person being onboarded, is ready, or what its set-up is waiting for."
@@ -164,7 +173,7 @@ events: []
 
 open_questions:
   - "No event is defined: the ready lab environment crosses from Experimentation & Innovation to Talent Development with no context-map row and so no cross-domain contract; it is named as an output fact only."
-  - "No operation gives a person access to a sandbox. Whether that sits here or in Business Support's Access provisioning is not decided; tech.undecided.sandbox-access-for-a-person is raised until it is."
+  - "No operation gives a person access to a sandbox: that is granted in Business Support's Identity & access management on the lab-access request made here (steward survey decision, Talent Development other 14)."
   - "No operation records or changes a sandbox definition: the graph says a role owns the definitions, and no source says whether keeping them is part of this capability (contract open question 5)."
   - "No operation states the need for a sandbox as a command: the journey map records that no capability covers requesting a sandbox, so the need is an input fact (contract open question 1)."
   - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether provisioning runs on a stated need with nobody calling it is not expressible here (contract open question 7)."

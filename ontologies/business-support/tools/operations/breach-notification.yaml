@@ -121,8 +121,11 @@ operations:
       - fact: "The recorded decision"
         to: "bss:role/security-incident-responder"
         personal_data: false
+      - fact: "Summary of the notification decision"
+        to: "bss:subdomain/vendor-management"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 7, 10]
+    guarantees: [2, 3, 7, 10, 11]
     errors:
       - "bss.undecided.notifying-party-under-contract"
       - "bss.undecided.breach-notification-jurisdictions"

@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/screening-criteria-definition]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)]
 ---
 
 # Screening criteria definition
@@ -27,7 +27,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: **AI-assisted**, **in-house**. "Criteria are agreed in conversation with the requesting team and need judgement on job-relatedness and fairness; AI drafts and checks them." What the check consists of is not written (see Open questions).
+Candidate, from the graph: **AI-assisted**, **in-house**. "Criteria are agreed in conversation with the requesting team and need judgement on job-relatedness and fairness; AI drafts and checks them." Before screening starts, the criteria are checked against the published hiring practices and US federal equal-employment rules by the screening role in Candidate screening support, which asks Regulatory & compliance advisory only when unsure (decided 7 December 2026, steward survey Team Management 2). Which publication holds "the published hiring practices" is not named.
 
 ## Starts when
 
@@ -35,14 +35,16 @@ A team with an open role has asked Business Support to screen candidates for it,
 
 ## Ends when
 
-The criteria for the role have been agreed with the requesting team. Screening can then start against them.
+The criteria for the role have been agreed with the requesting team and checked against the published hiring practices and US federal equal-employment rules. Screening can then start against them.
 
 ## Exceptions
 
 - No request from the team: no criteria are drawn up. Screening is a service a team asks for.
 - The criteria are a filter for a preliminary screening. Agreeing them does not select or reject anybody and does not bind the team's hiring decision.
 - No agreed criteria: no screening against them. The team may still run its own hiring; screening is not a gate.
-- Not decided, so not specified: a check of the criteria against equal-employment rules before screening starts; a change of the criteria once screening is under way; a change of framework or law while criteria are in use; correction of criteria after a challenged screening.
+- Criteria not checked: no screening against them. Regulatory & compliance advisory is asked only when the screening role is unsure; otherwise the check does not wait for it (Team Management 2).
+- The check covers US federal equal-employment rules only; state rules are not covered because the states involved are not listed, and Canada is not covered.
+- Not decided, so not specified: a change of the criteria once screening is under way; a change of framework or law while criteria are in use; correction of criteria after a challenged screening.
 
 ## Rules it depends on
 
@@ -81,7 +83,7 @@ Still missing: the US states and Canadian provinces involved; any current EEOC p
 
 ## Open questions
 
-1. Are criteria checked against equal-employment rules before screening starts, by which role, and against which rules? Recorded as a gap in `bss:journey/candidate-screening-request`, stage 2. The evidence above is US federal only; the states involved are not listed; Canada after. The answer would change the specification.
+1. *Decided 7 December 2026 (Team Management 2):* criteria are checked before screening starts against the published hiring practices and US federal equal-employment rules, by the screening role in Candidate screening support (candidate role `bss:role/candidate-screener`), which asks Regulatory & compliance advisory only when unsure. Still open: which publication "the published hiring practices" means; state rules (states not listed); Canada. The gap recorded in `bss:journey/candidate-screening-request`, stage 2, now trails the decision.
 2. `bss:journey/candidate-screening-request` stage 2 also uses the Management Team's Role competency definition. Whether criteria must stay within the competencies published for the role is not stated; needs agreement from `mgmt-human-resources`.
 3. What happens when the team and Business Support do not agree on criteria. The criteria are the team's requirements, but no source says who has the last word on a criterion Business Support considers unfair.
 4. Whether criteria may change once screening is under way, and what then happens to candidates already filtered.

@@ -16,6 +16,8 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 6)
 ---
 
 # Vendor and licence assessment: capability contract
@@ -26,7 +28,7 @@ Promises whoever sources a component on it (Build-or-buy evaluation, Shared vend
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The subject and the need | Which vendor or open-source component is to be assessed, and for what need | Component sourcing (build or buy). Open: how a request from another team arrives (entry, open question 6) | no; yes where the vendor is a sole trader, held in Component sourcing | always |
+| The subject and the need | Which vendor or open-source component is to be assessed, and for what need | Component sourcing (build or buy); from a Product Team or Business Support, by service request (Procurement Advisory 4) | no; yes where the vendor is a sole trader, held in Component sourcing | always |
 | The vendor's material | What the vendor says its component or service does, in Durion's terms | Technology vendors & open-source communities (external party, through an anti-corruption layer; context map, "components, licences") | no; yes where a contact person is named, held in Component sourcing | when a vendor is assessed |
 | The licence | The terms under which the component may be used | Technology vendors & open-source communities (external party, through an anti-corruption layer) | no | when a licence applies |
 | A drafted assessment | The technical fit of the vendor or component for the need, drafted with AI. Open: against what (entry, open question 2) | Component sourcing (build or buy), same subdomain | no | always |
@@ -54,6 +56,8 @@ Promises whoever sources a component on it (Build-or-buy evaluation, Shared vend
 3. A declined draft does not stand, and an earlier approved assessment of the same vendor or component is unchanged ("A declined assessment does not stand").
 4. An assessment states technical fit and gives no legal opinion on a licence; a legal doubt is named in it as referred on ("A legal doubt about a licence is referred on, not decided in the assessment"; graph mode reason).
 5. An assessment says nothing on vendor security requirements, sanctions and export screening or supplier risk, and selects, buys and contracts nothing ("The assessment is of technical fit only"; Technical domain map, scope decision "Security, identity & compliance").
+6. A Product Team or Business Support reaches this capability by service request ("A team reaches vendor and licence assessment by service request"; Business Support steward-survey decisions, Procurement Advisory 4).
+7. An assessment is neither Business Support's licence clearance record nor the Technical Team's component licence record: those are two records, each authoritative for its own and linked by component (Procurement Advisory 6).
 
 It promises nothing about what a licence obliges, about how long an assessment stands, or about where an approved assessment is kept beyond Component sourcing (open questions 1, 4 and 5).
 
@@ -105,6 +109,6 @@ No edge to Vendor security requirements, Sanctions and export screening or Suppl
 2. What technical fit is assessed against (entry, open question 2).
 3. The graph relates the capability to Business Support's Contract support and Vendor management; no context-map row runs to either (entry, open question 3).
 4. How long an assessment stands (entry, open question 4).
-5. Whether the Technical Team's and Business Support's licence-clearance records are one record or two, and so where an approved assessment is kept (entry, open question 5).
-6. What a Product Team or Business Support asks of this capability (entry, open question 6): nothing is promised to them here.
+5. Settled in part: the licence records are two, each authoritative for its own and linked by component (Procurement Advisory 6; guarantee 7). Where an approved assessment is kept is still open (entry, open question 5).
+6. Settled in part: a Product Team or Business Support reaches this capability by service request (Procurement Advisory 4; guarantee 6). No context-map row yet carries the request.
 7. No law is stated. What a licence obliges, and whether export controls or sanctions bear on a vendor or component (US federal first; Canada where it differs), have no source in the RAG for this capability.

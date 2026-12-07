@@ -5,9 +5,10 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (Sales & customer contracts; Pricing & subscriptions;
 #          Decisions from review, customer credit and non-payment), ontologies/product-team/domain-models/context-map.md
 #          (plans & prices), bss:catalog/contract/contract-negotiation-support (guarantees 3 and 5),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2 and 15)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2 and 15),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
-# Not covered, because undecided: a discount or non-standard term against the team pricing limit; a
+# Not covered, because undecided: whether a discount or non-standard term counts against the team pricing limit; a
 # negotiation that ends without agreement or by withdrawal; the order of negotiation and drafting.
 # See Open questions in capabilities/customer-terms-negotiation.md.
 Feature: Customer terms negotiation
@@ -56,3 +57,15 @@ Feature: Customer terms negotiation
     When the terms are negotiated
     Then the expansion and the renewal are negotiated as one request
     And the terms are recorded as agreed only once the setup is agreed with them
+
+  Scenario: A discount inside the agreed range is granted by the Account executive
+    Given the team has agreed by consensus a plan's prices and the discount range that may be granted on it
+    When a customer asks for a discount inside that range
+    Then the Account executive may grant it for the team
+    And no further consensus is needed
+
+  Scenario: A discount outside the agreed range needs the team's consensus
+    Given the team has agreed a discount range for a plan
+    When a customer asks for a discount outside that range, or another term outside the set plans and prices
+    Then the term is recorded as agreed only once the team's consensus on it is recorded
+    And a price beyond the Management Team's pricing limit goes to Governance as a request through Price setting

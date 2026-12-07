@@ -10,11 +10,13 @@
 #          ontologies/product-team/domain-models/context-map.md (Membership & hiring to Responsibilities & TMLUs,
 #          "new members")
 # Not specified because undecided: the procedure for exchanges between teams and how the other team's agreement is
-#          recorded (gap on stage 1 of pt:journey/member-exchange; Product Team domain map, open question 3); whether a
-#          member concerned must agree and what follows when one does not; which teams an exchange may be made with;
-#          whether the order set on 5 December 2026 for a failed hiring consensus holds for an exchange; whether an
-#          exchange changes a member's role, pay or profit-share eligibility; who is told of an agreed exchange outside
-#          the team; whether a move decided by the Management Team in a product transfer is an exchange.
+#          recorded (gap on stage 1 of pt:journey/member-exchange; Product Team domain map, open question 3); which
+#          teams an exchange may be made with; whether the order set on 5 December 2026 for a failed hiring consensus
+#          holds for an exchange; whether an exchange changes profit-share eligibility; whether a move decided by the
+#          Management Team in a product transfer is an exchange.
+# Decided 7 December 2026 (ontologies/management/domain-models/decisions-steward-survey.md, Human Resources 10): the
+#          member must agree and may withdraw before the move takes effect; every agreed move is reported to Advancement
+#          outcome intake, which records the role after the move.
 Feature: Member exchange
   Arranging exchanges of members with other teams.
 
@@ -51,3 +53,18 @@ Feature: Member exchange
     Then the outgoing member's responsibilities are reallocated in Responsibilities & TMLUs
     And the incoming member is brought into the team as a new member through New member onboarding
     And the incoming member's first commitments are negotiated in TMLU negotiation
+
+  # Management steward survey, Human Resources 10 (7 December 2026).
+  Scenario: No member moves without agreeing
+    Given the team has reached consensus on the exchange and the other team has agreed
+    When a member who would move has not agreed, or withdraws before the move takes effect
+    Then no exchange is agreed
+    And nobody moves between the teams
+    And a withdrawal is reported to Advancement outcome intake
+
+  # Management steward survey, Human Resources 10 (7 December 2026).
+  Scenario: An agreed exchange is reported to Advancement outcome intake
+    Given the exchange is agreed and each member who moves has agreed
+    When the Membership coordinator records the agreed exchange
+    Then the agreed exchange is reported to Advancement outcome intake in Talent retention with each member's agreement
+    And the role after the move is recorded there, not in the team

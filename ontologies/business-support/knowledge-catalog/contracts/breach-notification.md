@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
 ---
 
 # Breach notification: capability contract
@@ -49,6 +50,7 @@ Promises Security operations & incident response, and through it the affected te
 | The decision for the affected team | That customers of its product are to be told, and what of the breach they are told | The affected Product Team's Customer success & accounts (`pt:subdomain/customer-success-accounts`), on a new row not yet in the context maps (Data Management & Security 7) | Open |
 | A public message for approval | What Durion says in public about a breach that is part of a declared emergency | Brand & corporate communications (Management Team), for approval (Data Management & Security 7) | no |
 | The facts for an authority's later inquiry | What Privacy & data protection knows of the breach and the notice | Compliance (Management Team), which leads the inquiry (Data Management & Security 7; `mgmt:catalog/policy/compliance-leads-every-government-inquiry`) | Open |
+| Summary of the notification decision | The notification decision, without the incident record (Business Support steward survey, Procurement Advisory 10). No context-map row carries it yet | Vendor management advice (Procurement Advisory), for stages 3 to 6 of `bss:journey/vendor-failure-advice` | no |
 
 ## Preconditions
 
@@ -70,6 +72,7 @@ Promises Security operations & incident response, and through it the affected te
 8. A later inquiry from an authority is led from Compliance, and Privacy & data protection supplies the facts ("A later inquiry from an authority is led from Compliance"; `mgmt:catalog/policy/compliance-leads-every-government-inquiry`).
 9. Where customers of a product are to be told, the decision reaches the Product Team's Customer success & accounts, which tells its customers; Privacy & data protection does not tell a team's customers itself ("The affected team tells its customers").
 10. For a breach at a team's vendor, the facts come from the team that holds the vendor contract ("For a breach at a team's vendor, the team supplies the facts").
+11. For a breach at a team's vendor, a summary of the notification decision passes to Vendor management advice for stages 3 to 6 of vendor failure advice; the incident record does not ("Vendor failure advice receives the notification decision in summary"; Business Support steward survey, Procurement Advisory 10).
 
 ## Error behaviour
 

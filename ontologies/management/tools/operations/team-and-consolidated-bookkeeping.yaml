@@ -30,16 +30,21 @@ operations:
       supplies an item for recording, with the team it belongs to. Most items post by rule;
       one that no rule posts is coded and held for review at the close.
     when_not_to_use: >-
-      Do not use it to register a team's budget: that is not decided, and the call stops.
-      It never approves or refuses a team's spending, never guesses the team an item belongs
-      to, and never changes the actuals of a closed period. Billing data itself stays in the
-      billing service.
+      Do not use it to register a team's budget: record-agreed-budget does that. It never
+      approves or refuses a team's spending, never guesses the team an item belongs to, and
+      never changes the actuals of a closed period. Billing data itself stays in the billing
+      service.
     inputs:
       - fact: "Revenue by team"
         from: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: false
         required: conditional
         note: "When revenue is recorded."
+      - fact: "An issued service credit or refund"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: conditional
+        note: "Recorded as a cost of the team that reduces net subscription profit (Product Team decision Finance 10)."
       - fact: "A payment"
         from: "mgmt:subdomain/payables"
         personal_data: true
@@ -62,11 +67,10 @@ operations:
         to: "mgmt:role/financial-controller"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 7]
     errors:
       - "mgmt.not-ready.team-accounts-not-opened"
       - "mgmt.not-ready.book-entry-team-not-stated"
-      - "mgmt.undecided.team-budget-registration-in-books"
       - "mgmt.undecided.entry-for-closed-period"
       - "mgmt.undecided.cost-attribution-across-teams"
       - "mgmt.undecided.bookkeeping-ai-limits-not-set"
@@ -85,7 +89,49 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, at the close, that entries recorded without a posting rule stand in the right team's accounts."
     open: true
-    open_note: "The limits AI works within, what the review at the close tests, an item for a closed period and a cost shared by several teams are open (contract error behaviour; entry open questions 3, 4, 6 and 7). Registering a team's agreed budget is not decided and has no operation (contract open question 1)."
+    open_note: "The limits AI works within, what the review at the close tests, an item for a closed period and a cost shared by several teams are open (contract error behaviour; entry open questions 3, 4, 6 and 7). Registering a team's agreed budget is decided and has its own operation, record-agreed-budget."
+
+  - id: "mgmt:operation/team-and-consolidated-bookkeeping/record-agreed-budget"
+    purpose: "Register a team's agreed operating budget in its books, as a fact the team owns."
+    kind: command
+    when_to_use: >-
+      Use it when a team's budget subdomain sends the operating budget the team agreed by
+      consensus and recorded, or a revision of it. Spend is then reported against it.
+    when_not_to_use: >-
+      It never changes, approves or refuses the budget: only the team changes it, by consensus.
+      Do not use it for a draft budget, or for profit share, which stays outside the operating
+      budget in its own allocation.
+    inputs:
+      - fact: "A team's agreed operating budget"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: "Or from bss:subdomain/team-budget-profit-share-allocation, tech:subdomain/team-budget-profit-share-allocation or mgmt:subdomain/team-budget for those teams' own budgets (Finance 8; Team Management 11; Talent Development other 16)."
+      - fact: "The team's accounts in the books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agreed budget in the team's books"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [7, 8]
+    errors:
+      - "mgmt.not-ready.team-accounts-not-opened"
+    permission: "mgmt:permission/team-and-consolidated-bookkeeping/record-agreed-budget"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: after_effect
+      what_is_approved: "Afterwards, at the close, that the registered budget is the one the team agreed."
+    open: true
+    open_note: "Decided that the budget is registered (Finance 8; Team Management 11; Talent Development other 16). Open: no context-map row yet carries the budget from the Business Support, Technical and Management Teams' budget subdomains, and no code yet names a budget sent without a recorded consensus decision."
 
   - id: "mgmt:operation/team-and-consolidated-bookkeeping/read-team-books"
     purpose: "Read a team's books and actuals for a period."
@@ -112,8 +158,20 @@ operations:
       - fact: "Financial records"
         to: "mgmt:subdomain/tax-statutory-filings"
         personal_data: false
+      - fact: "The team's actuals, credits and refunds included"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: true
+      - fact: "The team's actuals"
+        to: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+      - fact: "The team's actuals"
+        to: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+      - fact: "The team's actuals"
+        to: "mgmt:subdomain/team-budget"
+        personal_data: true
     preconditions: [3]
-    guarantees: [4, 6]
+    guarantees: [4, 6, 9]
     errors:
       - "mgmt.not-found.team-books-not-found"
       - "mgmt.not-ready.team-accounts-not-opened"
@@ -125,10 +183,14 @@ operations:
         - "mgmt:role/financial-controller"
         - "mgmt:role/treasurer"
         - "bss:role/product-economics-analyst"
+        - "pt:role/team-finance-steward"
+        - "bss:role/bss-budget-steward"
+        - "tech:role/team-budget-steward"
+        - "mgmt:role/management-budget-steward"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether actuals of an open period may be given, whether a team's books can show one person's pay, and who else may read them (the team itself has no context-map row) are open (contract open questions 3 and 5)."
+    open_note: "Each team's actuals go back to it from the books (Finance 8 and 10; Team Management 11), so each team's budget steward reads its own team's actuals. Whether actuals of an open period may be given, whether a team's books can show one person's pay, and who else may read them are open (contract open questions 3 and 5); no context-map row yet carries the actuals to a team."
 
   - id: "mgmt:operation/team-and-consolidated-bookkeeping/check-team-accounts"
     purpose: "Check whether a team has its accounts in the books."
@@ -174,7 +236,6 @@ events:
     counterpart: "bss:subdomain/product-economics-profit-participation"
 
 open_questions:
-  - "No operation registers a team's agreed operating budget in the books: no agreed message carries it (pt:journey/operating-budget-setting, stage 6). mgmt.undecided.team-budget-registration-in-books is listed on record-book-entry, where it can surface."
   - "No operation opens a team's accounts; which capability does is not recorded."
   - "Payroll costs cross from Human Resources; the cross-domain contract for that row is Human Resources' to write, so no event is defined for it here."
-  - "The team itself is not a caller of read-team-books: no context-map row carries the books from Accounting & financial reporting to a Product Team, although pt:journey/product-p-l-review uses this capability."
+  - "Each team's budget steward now reads its own team's actuals (Finance 8), but no context-map row or cross-domain contract carries the actuals or the agreed budget between the books and a team's budget subdomain, so no event is defined for them."

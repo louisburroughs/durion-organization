@@ -19,6 +19,7 @@ sources:
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
 ---
 
 # Shared model registration
@@ -72,6 +73,7 @@ Settled by a recorded decision or by the sources:
 - **A model is to be offered that is not consistent with the team's approved catalog.** It is not offered (the Catalog steward's contribution in the graph: "Consistency of registered models with the approved catalog").
 - **A model is to be offered before its meaning is approved.** It is not offered: contributions to the shared model registry wait for approved meaning (steward survey, Product Ontology 2, decided 7 December 2026). Reuse of others' models may come earlier.
 - **Another product is to reuse a model this team governs.** The governing team authorizes reuse inside Durion, with Business Support's Intellectual property support advising; reuse inside Durion is not an assignment of IP (Product Ontology 15; needs agreement from `bss-legal`).
+- **The team decides not to adopt a registered model.** The decision is recorded in the Shared semantic model registry only when the team chooses to share it, with its reason (steward survey, Knowledge Engineering 6, Technical Team, decided 7 December 2026).
 
 Not settled; each is an open question:
 

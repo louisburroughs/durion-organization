@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/capability/well-being-programmes
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:rag/research-note-employee-records-and-benefits
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
 ---
 
 # Workplace health and safety
@@ -64,7 +65,6 @@ Not settled; each is an open question:
 - "No capability covers workplace accommodation requests (US federal and state disability rules); Well-being and Workplace technology would both be involved" (gap, `mgmt:journey/long-absence`, stage 6).
 - "Workers' compensation is state-specific and no capability names it; it may sit between Well-being and Enterprise risk (insurance)" (gap, `mgmt:journey/health-and-safety-report`, stage 2).
 - "The level of aggregation that keeps individuals unidentifiable in a small company is not decided" (gap, `mgmt:journey/people-risk-reporting`, stage 1).
-- Whether incident facts passed to Compliance may identify a person.
 - How far health and safety reaches into the place where a remote employee works.
 
 ## Rules it depends on
@@ -98,7 +98,7 @@ Still missing: everything on health and safety law itself (US federal and state;
 
 ## Open questions
 
-1. Whether the incident facts passed to Compliance may identify a person. The graph makes Compliance the destination of incident facts and the context-map row says "reporting back"; the same context map says Human Resources sends Risk & Compliance aggregates only. For the steward: it changes what the specification says leaves Human Resources.
+1. **Settled** (Risk & Compliance 7): nothing that identifies a person reaches Risk & Compliance by default. Incident facts go to Compliance without it; named health and safety evidence that law requires is kept and inspected inside Human Resources; a group too small to hide a person is merged or withheld, with the reason given to Enterprise risk. The size below which a group is too small is still open (journey gap above).
 2. Where a request for a workplace accommodation is received and decided (journey gap). This entry decides none. Needs agreement from `mgmt-shared-operations` for the equipment side.
 3. Where a workers' compensation claim sits (journey gap): between Organizational well-being and Enterprise risk (insurance). Needs agreement from `mgmt-risk-compliance`.
 4. What this capability does when a person returns from a long absence. The journey lists it at stage 6 and no source says what the follow-up holds, who tells Organizational well-being of the return, or whether the reason for the absence is ever passed.

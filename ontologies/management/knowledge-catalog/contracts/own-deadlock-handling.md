@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
 ---
 
 # Own-deadlock handling: capability contract
@@ -42,7 +43,7 @@ Promises the Management Team's members, and whoever waits on one of the team's o
 
 ## Preconditions
 
-1. The matter is one of the Management Team's own collective decisions (specification, every scenario; entry, Where it sits). A matter another team escalated is not handled here ("Another team's deadlock is not handled as the Management Team's own").
+1. The matter is one of the Management Team's own collective decisions (specification, every scenario; entry, Where it sits). A matter another team escalated is not handled here ("Another team's deadlock is not handled as the Management Team's own"), except that the Management Team's own consensus on resolving it, when that fails, is handled here ("The Management Team cannot agree on an escalated deadlock"; steward survey decision, Strategy & Governance 6).
 2. The team has sought consensus on the matter and has not reached it ("A deadlock goes first to Business Support for coaching"; `mgmt:journey/mgmt-own-deadlock`, stage 1; made true by `mgmt:capability/consensus-decision-making`).
 3. For a referral to the CEO or the CTO: the matter has been taken to Business Support for coaching and the coaching has not resolved it ("A matter coaching has not resolved goes to the CEO or the CTO to decide"; Management domain map, Decisions from review, "How are the Management Team's own deadlocks resolved?").
 
@@ -54,11 +55,12 @@ Promises the Management Team's members, and whoever waits on one of the team's o
 4. Where coaching has not resolved the matter, it goes to the CEO or the CTO to decide ("A matter coaching has not resolved goes to the CEO or the CTO to decide"; Management domain map). It promises nothing about which subject a matter falls under, or about the weight a matter needs: neither is set (open question 1).
 5. The referral carries the steps already taken and no content of the coaching (same scenario; `mgmt:journey/mgmt-own-deadlock`, stage 3; Business Support domain map, Consensus facilitation & escalation support).
 6. For a hiring decision (to open a vacancy, or to select a new member), what the CEO or the CTO decides is direction to the team, not the team's decision: no vacancy is opened and no candidate is selected until the team itself reaches consensus ("On a hiring decision the CEO's or the CTO's decision is direction to the team"; decision of 5 December 2026; common consensus contract, guarantee 8).
-7. A deadlock another team escalated is never handled as the Management Team's own; it is resolved in Governance ("Another team's deadlock is not handled as the Management Team's own"; Management context map, "escalated deadlocks in").
+7. A deadlock another team escalated is never handled as the Management Team's own; it is resolved in Governance by the Management Team's consensus ("Another team's deadlock is not handled as the Management Team's own"; Management context map, "escalated deadlocks in"; steward survey decision, Strategy & Governance 6). Only when the Management Team cannot agree on it does this route apply, to the Management Team's decision, and the escalating team is told that the matter has stalled ("The Management Team cannot agree on an escalated deadlock"; same decision).
 8. A person does every step; no AI agent recognizes a deadlock, refers a matter or decides it (entry, How it is done; no scenario). Rests on the capability's candidate mode, which is not agreed.
 9. On strategy and product direction the CEO's answer settles the matter, and on technical matters the CTO's answer settles it; the team does not have to reach consensus on it again ("On strategy or technical matters the executive's answer settles the matter"; Decisions from review, 7 December 2026).
 10. On people and hiring, finance and sales the CEO's or the CTO's answer is direction to the team; the matter is settled only when the team itself reaches consensus ("On people and hiring, finance or sales the answer is direction to the team"; same decision; guarantee 6 is its hiring case).
 11. A reserved matter is not settled by the answer of only one of the CEO and the CTO, and no tie-breaker settles it ("A reserved matter needs both the CEO and the CTO"; same decision).
+12. On a deadlock over another team's escalated matter, a CEO or CTO who is party to the matter steps aside for the other ("A CEO or CTO who is party to an escalated matter steps aside"; steward survey decision, Strategy & Governance 6).
 
 It promises nothing about how the outcome is recorded (Team decision recording, open question 1), or about what follows when the CEO and the CTO do not agree on a reserved matter (open question 6).
 
@@ -73,7 +75,7 @@ It promises nothing about how the outcome is recorded (Team decision recording, 
 | A referral would carry content of the coaching | `mgmt.not-permitted.coaching-content-in-referral` | Nothing is referred | Refer with the steps already taken only |
 | The matter is a deadlock another team escalated | `mgmt.not-permitted.deadlock-not-the-teams-own` | Nothing is handled here | Take it to Escalated deadlock resolution, in Governance |
 | A matter is to be referred and it is not set which subject it falls under (so whether the CEO, the CTO or both answer it, and whether the answer settles it), or whether it is weighty enough | `mgmt.undecided.deadlock-decider-not-set` | Open: nothing says who answers or what the answer does | Stops and raises the open question (Management domain map, open question 6) |
-| The CEO or the CTO who would decide is among the members who disagree, or has a personal stake in the matter | `mgmt.undecided.deadlock-decider-party-to-matter` | Open | Stops and raises the open question; a personal stake is Decision conflict handling's |
+| On the team's own matter, the CEO or the CTO who would decide is among the members who disagree, or has a personal stake in the matter | `mgmt.undecided.deadlock-decider-party-to-matter` | Open. On an escalated matter the executive who is party steps aside for the other (guarantee 12) | Stops and raises the open question; a personal stake is Decision conflict handling's |
 | A matter returned as direction (people and hiring, finance or sales) and the team still cannot reach consensus | `mgmt.undecided.no-consensus-after-direction` | The matter is not settled; for a hiring decision no vacancy is opened and no candidate is selected (guarantees 6 and 10) | Stops and raises the open question (common consensus contract, open question 12) |
 | A reserved matter has been answered by only one of the CEO and the CTO, or they do not agree | Open: no code is defined (needed) | The matter is not settled (guarantee 11) | Open (open question 6) |
 | Business Support cannot coach the team (for example no coach is free) | Open: no code is defined in a Business Support contract for the Management Team's deadlocks | Open | Open |
@@ -110,7 +112,7 @@ No edge to Decision conflict handling: it is in stage 5 here and in the same sta
 2. When a failed consensus counts as a deadlock, and who judges that coaching has not resolved it.
 3. *Settled (Decisions from review, 7 December 2026; steward survey Team Management 2):* guarantees 9 to 11.
 4. No cross-domain contract carries the coaching row, the row does not name the steps already taken as a fact that comes back, and no row carries the referral or Governance's operating rules. The tool design has no event.
-5. Whether the Management Team resolves another team's escalated deadlock by its own consensus, so that this route applies when that fails, or the CEO resolves it directly (Escalated deadlock resolution is owned by the CEO role).
-6. A deadlock the decider is party to; a team that still cannot reach consensus after direction; a reserved matter on which the CEO and the CTO do not agree (no error code is defined for it).
+5. *Settled (steward survey decision, Strategy & Governance 6):* the Management Team resolves another team's escalated deadlock by its own consensus, and this route applies when that fails (guarantees 7 and 12). Which role tells the escalating team that the matter has stalled is Governance's.
+6. A deadlock on the team's own matter that the decider is party to (on an escalated matter, guarantee 12); a team that still cannot reach consensus after direction; a reserved matter on which the CEO and the CTO do not agree (no error code is defined for it).
 7. Guarantee 8 rests on a candidate mode.
 8. Whether any law or corporate document bears on a deadlock among those who run the corporation (United States: Delaware; Canada would differ) is not in the RAG.

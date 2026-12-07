@@ -11,6 +11,8 @@ sources:
   - tech:catalog/contract/new-hire-onboarding
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - bss:catalog/policy/access-follows-access-policy
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Sandbox provisioning
@@ -41,7 +43,7 @@ How the need reaches this capability is open: the journey map records "No capabi
 
 ## Ends when
 
-The sandbox is set up from its definition and is ready for use (graph description and mode reason; `tech:journey/sandbox-lifecycle`, stage 3). *Proposed:* this entry calls that fact "the ready sandbox". In the onboarding journey, it ends when a lab environment is ready for the person, which is what New-hire onboarding waits for.
+The sandbox is set up from its definition and is ready for use (graph description and mode reason; `tech:journey/sandbox-lifecycle`, stage 3). *Proposed:* this entry calls that fact "the ready sandbox". In the onboarding journey, it ends when the person has joined an existing sandbox, with access granted in Identity & access management on the request made here, and a lab environment is ready for the person, which is what New-hire onboarding waits for (steward survey decision, Talent Development other 14).
 
 Keeping the sandbox separate from production (Non-production isolation), keeping it usable and current, and retiring it (Sandbox upkeep) are other candidate capabilities of the same subdomain and come afterwards (`tech:journey/sandbox-lifecycle`, stages 4 to 6).
 
@@ -52,17 +54,21 @@ Settled by the domain map:
 - Nothing is set up in production, and nothing set up here is a production system: the Technical Team runs only its own tools-development sandboxes (scope decision "Production operations").
 - No environment is set up here for a Product Team's product development: Product Teams keep their own sandboxes (Decisions from review, "Lab environments").
 
+Settled by the steward survey:
+
+- **A person being onboarded joins an existing sandbox.** Granting a newly placed person access to the lab sits in Business Support's Identity & access management; the person joins an existing tools-development sandbox, and the request is part of Sandbox provisioning (Talent Development other 14; needs agreement from `bss-data-management-security`). No sandbox is set up for the person, and no access is granted here.
+- **No customer or personal data unless Business Support's policy allows it** (AI & Agent Engineering 12). What that policy allows is not stated.
+
 Not settled by any recorded decision; each is an open question:
 
 - No sandbox infrastructure is available. Whether it is bought through the Technical Team's own budget or through the Management Team's workplace technology and procurement is not decided (`tech:journey/sandbox-lifecycle`, stage 2, gap).
-- Data is to be placed in the sandbox when it is set up. The rules for which data may enter a sandbox belong to Business Support's security and privacy policies and are not yet stated (`tech:journey/sandbox-lifecycle`, stage 4, gap).
-- A person needs access to the lab environment. Whether giving a person access to a sandbox is part of this capability or of Business Support's Access provisioning is not recorded (Open questions, 2).
+- Data is to be placed in the sandbox when it is set up, and what Business Support's policy allows is not stated (`tech:journey/sandbox-lifecycle`, stage 4, gap).
 - No definition exists for the kind of sandbox that is needed.
 
 ## Rules it depends on
 
 - [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
-- [Access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md) (Business Support Team, draft): access to Durion systems is granted in Identity & access management, in line with the access policy. How it bears on access to a sandbox is open (Open questions, 2).
+- [Access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md) (Business Support Team, draft): access to Durion systems is granted in Identity & access management, in line with the access policy; a newly placed person's access to a sandbox is granted there too (Talent Development other 14).
 - Business Support's security and privacy policies bind the Technical Team (Technical context map, design principle 2; `CLAUDE.md`, context-map design rules). Recorded, but the policies that would say which data may enter a sandbox are not stated, so there is no entry to link (Open questions, 3).
 
 ## Used by
@@ -83,8 +89,8 @@ Not settled by any recorded decision; each is an open question:
 ## Open questions
 
 1. How a need for a sandbox reaches this capability. The journey map records that no capability covers requesting a sandbox; stage 1 of *Providing a tools-development sandbox* uses Team work planning. Whether stating the need is part of this capability, of work planning, or of each using capability is not decided.
-2. Where giving a person access to a sandbox sits. The graph description covers setting up environments, not granting access. Business Support's Identity & access management holds "granting, reviewing and revoking access across Durion", and the onboarding journey has Access provisioning at stage 2, before the lab environment at stage 3; the only access row between the teams in the context maps is "access requests" at Automation & agent tooling. Nothing says whether a new person's access to the lab environment is granted there, here, or by the Sandbox steward under the access policy. Linked: whether "a lab environment is ready for the person" means a sandbox set up for that person, or an existing sandbox the person is let into.
-3. Which data may enter a sandbox, and in particular whether customer or personal data ever may. Business Support's security and privacy policies decide; they are not stated. Until they are, this capability can promise nothing about the data a sandbox holds beyond its being non-production.
+2. **Settled** (Talent Development other 14): granting a newly placed person access to the lab sits in Identity & access management; the person joins an existing sandbox, and the request is part of Sandbox provisioning. Still open: the only access row between the teams in the context maps is "access requests" at Automation & agent tooling, so no row yet carries the lab-access request from this subdomain and the grant back; which Identity & access management capability grants it is not named.
+3. Which data may enter a sandbox. Decided in part (AI & Agent Engineering 12): no customer or personal data unless Business Support's policy allows it. What that policy allows is not stated, so this capability promises nothing more about the data a sandbox holds.
 4. Where sandbox infrastructure comes from and who pays for it (the Technical Team's own budget, or the Management Team's workplace technology and procurement). Recorded as a gap; not decided.
 5. What a sandbox definition holds, and whether keeping the definitions is part of this capability. The graph's mode reason says "a role owns the definitions"; no source describes them, so the contract takes a definition as an input and promises nothing about its content.
 6. Three hand-overs have no context-map row: the ready lab environment from Tools-development sandboxes to Onboarding & capability assessment (Talent Development); the same to Mentoring & skill growth (`tech:journey/mentoring-and-skill-growth`, stage 2); and sandboxes for the tool development of other domains (Knowledge Engineering, AI & Agent Engineering, Architecture & Standards, Delivery Practices & Tooling), which the journey map shows in many journeys. The only recorded row runs to Technology research & experiments, inside the same domain.

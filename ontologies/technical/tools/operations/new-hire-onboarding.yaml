@@ -32,13 +32,18 @@ operations:
       - fact: "The proposed placement in the Technical Team"
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: true
-        required: always
-        note: "Whether as a new hire or as a developing employee; a developing employee is proposed by themselves or their team, with consent (Talent Development 7)."
+        required: conditional
+        note: "For a person placed by the Management Team; whether as a new hire or as a developing employee; a developing employee is proposed by themselves or their team, with consent (Talent Development 7). A hire the team selected itself skips placement (Human Resources 8)."
+      - fact: "The team's own selection"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: true
+        required: conditional
+        note: "For a hire the Technical Team selected itself in its own hiring, which skips placement (Human Resources 8)."
       - fact: "The team's admission"
         from: "tech:subdomain/membership-hiring"
         personal_data: true
-        required: always
-        note: "Admission by the Technical Team's consensus (Talent Development 7). No context-map row carries it yet."
+        required: conditional
+        note: "For a person placed by the Management Team: admission by the Technical Team's consensus (Talent Development 7). No context-map row carries it yet."
     outputs:
       - fact: "The person, received for onboarding"
         to: "tech:subdomain/onboarding-capability-assessment"

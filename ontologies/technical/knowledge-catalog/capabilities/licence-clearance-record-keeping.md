@@ -15,13 +15,14 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 6)
 ---
 
 # Licence clearance record keeping
 
 Keeps the record of the licence assessment and sourcing decision behind each component the Technical Team recommends, pointing to Business Support's licence clearance record for the licence advice, so the basis for the recommendation can be shown later. It keeps a record; it assesses nothing, gives no legal opinion on a licence and records nothing about what a product ships.
 
-It was decided that there are two records (steward survey, Architecture & Standards 7): Business Support's licence clearance record holds the licence advice and is authoritative on the licence; this record holds the sourcing decision and points to Business Support's record.
+It was decided that there are two records (steward survey, Architecture & Standards 7): Business Support's licence clearance record holds the licence advice and is authoritative on the licence; this record holds the sourcing decision and points to Business Support's record. The two have different purposes, each is authoritative for its own, and they are linked by component (Business Support steward-survey decisions, Procurement Advisory 6): this record is the Technical Team's component licence record.
 
 The graph marks this capability `basis: proposal`: it was proposed by the domain agent and is named in no domain map.
 

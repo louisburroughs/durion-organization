@@ -17,6 +17,8 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
 ---
 
 # Mentor capacity monitoring: capability contract
@@ -48,7 +50,7 @@ Promises the Technical Team that it can tell whether it has enough experienced m
 ## Guarantees
 
 1. The comparison says whether the team has enough experienced mentors for the people it is developing, against the set measure and nothing else ("A mentor shortfall is raised to where the staffing need is worked out"; "Nothing is raised when the team has enough experienced mentors").
-2. A shortfall the comparison shows is raised to the Membership coordinator, in Membership & hiring, and the Talent pathway steward is told ("A mentor shortfall is raised to where the staffing need is worked out").
+2. A shortfall the comparison shows is raised to the Membership coordinator, in Membership & hiring, in one act with no separate approval or confirmation, and the Talent pathway steward is told ("A mentor shortfall is raised to where the staffing need is worked out"; "A shortfall is raised without a separate confirmation"; Management steward survey, Team Management 7).
 3. Where the comparison shows enough, no shortfall is raised ("Nothing is raised when the team has enough experienced mentors").
 4. A raised shortfall is one of the things the staffing need is worked out from and nothing more: it states no staffing need, opens no vacancy and decides no hire, and it leaves the team's own budget check and its consensus to open a vacancy in place ("A raised shortfall feeds the staffing need and decides nothing"; Management domain map, Decisions from review, 5 December 2026).
 5. A shortfall and the result of the comparison name no member ("A mentor shortfall is raised to where the staffing need is worked out"; entry, Personal data).

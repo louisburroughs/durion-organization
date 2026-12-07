@@ -7,7 +7,10 @@
 #          (service-performance-review, stage 4), ontologies/business-support/knowledge-graph/graph.yaml
 #          (description, mode reason and edges of the capability; bss:journey/team-process-improvement;
 #          bss:journey/kaizen-gemba-walk)
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4, Team Management 14)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4, Team Management 14,
+#          Coaching & Advice 9, Coaching & Advice 10)
+# Decided 7 December 2026 (steward survey, Coaching & Advice 9 and 10): a walk is optional; only a change the team
+# offers through cross-team improvement sharing, saying it is in use, reaches a walk.
 # rules: pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/usage-is-not-a-basis-for-charging
 # Decided 7 December 2026 (steward survey, Team Management 4): adopting a process change binds the team and is
 # agreed by its consensus, so an improvement action agreed in a service performance review is a proposal to the team.
@@ -47,6 +50,13 @@ Feature: Team process improvement
     Given the team has carried out a process change it adopted
     When improvements to show at a kaizen and gemba walk are collected
     Then the process change is available for the team to show to the other teams
+
+  # Steward survey, Coaching & Advice 9 and 10 (7 December 2026).
+  Scenario: Only a change the team offers as in use reaches a walk
+    Given the team has carried out a process change it adopted
+    When the team has not offered it through cross-team improvement sharing, saying it is in use
+    Then the change does not reach a kaizen and gemba walk
+    And nothing in the team's process improvement waits on a walk
 
   # Steward survey, Team Management 14 (7 December 2026).
   Scenario: A walk shows only the process

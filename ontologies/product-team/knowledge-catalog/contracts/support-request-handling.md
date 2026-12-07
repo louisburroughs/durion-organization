@@ -25,6 +25,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 ---
 
 # Support request handling: capability contract
@@ -42,8 +45,9 @@ Promises a customer that its support request is triaged and answered, or guided 
 | The published language | The approved catalog, as the product's language | Catalog stewardship & change control ([grounded answers contract](catalog-stewardship-change-control-to-customer-support-grounded-answers.md)) | no | always, to answer |
 | Reusable answers and help content | Answers and help content for common requests | Education content author (graph, contributing role) | no | when there are any |
 | The approved outside message | What Durion says outside about a declared emergency, approved for the team's customers | Brand & corporate communications (Management Team) ([emergency messages contract](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md)) | no | in a declared emergency |
-| The notification decision and any notice for customers | Whether Durion notifies, and what the customers whose data it is are to be told | Privacy & data protection (Business Support), Privacy officer. Open: no context-map row carries it to the Product Team (open question 2) | yes where a notice is addressed to an affected person; held in Privacy & data protection | Open (open questions 1 and 2) |
-| Who notifies under the customer's contract | Whether Durion or the business customer tells the individuals | Open: Contract obligation advice (Business Support, Legal) at stage 3; no standard term is recorded (open question 3) | no | Open |
+| The correction notice | That a catalog entry was corrected, and which answers given from it were wrong | Catalog stewardship & change control, on the row "grounded answers" (steward survey, Product Ontology 13) | no | to tell customers given a wrong answer |
+
+Not an input: the breach notification decision and any notice for customers. They sit in Privacy & data protection (Business Support) and travel on a new row to Customer success & accounts, which tells its customers (steward survey, Data Management & Security 7); they do not reach Customer support for delivery.
 
 ## Outputs
 
@@ -55,6 +59,8 @@ Promises a customer that its support request is triaged and answered, or guided 
 | A case taken by a person | An escalated, disputed or sensitive case, with what is known of it | Support specialist | yes |
 | Questions and complaints | What customers asked and complained of | Customer feedback & discovery (context map, section 1, "questions & complaints"; same domain) | Open (as in `pt:catalog/contract/feedback-collection-and-consolidation`, open question 3) |
 | The approved outside message, delivered | The approved message, as delivered to the team's customers | External party: customers | no |
+| A customer's security report | A customer's report of a possible security incident | In hours: SRE, as a reported incident (context-map row "reported incidents"). Out of hours: Security operations & incident response, Business Support (steward survey, Data Management & Security 5) | yes (the customer contact) |
+| Notice to customers given a wrong answer | That an answer they were given rested on an entry since corrected, and what the corrected answer is | External party: customers (steward survey, Product Ontology 13) | yes (addressed to the customer contact) |
 
 ## Preconditions
 

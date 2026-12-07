@@ -13,6 +13,8 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
 ---
 
 # Cross-team improvement sharing
@@ -42,7 +44,7 @@ Candidate, from the graph: mode **human-only**, secondary **AI-assisted**; provi
 
 ## Starts when
 
-- A kaizen and gemba walk is due, or the team has a carried-out process change to offer (`bss:journey/kaizen-gemba-walk`, trigger and stage 1; `bss:journey/team-process-improvement`, stage 4).
+- The team has a carried-out process change in use to offer; the offer starts a walk (`bss:journey/team-process-improvement`, stage 4; steward survey, Coaching & Advice 9 and 10). Walks have no cadence, so none falls due.
 - A walk is held (`bss:journey/kaizen-gemba-walk`, stage 3).
 
 ## Ends when
@@ -59,10 +61,12 @@ Settled by a source:
 - **No AI agent takes part for the team** (graph mode human-only).
 - **Showing needs no consensus of its own.** Showing a carried-out change at a walk binds nobody, so it is not a consensus decision; the team's consensus is for what binds it, such as adopting a process change (steward survey, Team Management 4, 7 December 2026, where the option to make what is shown at a walk a consensus decision was not chosen).
 - **A walk shows only the process.** No coaching or conflict-coaching content is shown, and nothing that identifies a member unless that member agrees (steward survey, Team Management 14, 7 December 2026).
+- **A walk is optional and starts on an offer or request.** The team's offer of a change starts a walk, the team may decline to take part in one, and walks have no cadence (steward survey, Coaching & Advice 9, 7 December 2026).
+- **Only what the team offers, in use, reaches a walk.** The offer says the change is in use; "in use" is part of the offer, not a separate record (steward survey, Coaching & Advice 10).
 
 Not settled; each is an open question:
 
-- How often walks are held and what form a "walk" takes for a remote workforce (`bss:journey/kaizen-gemba-walk`, stage 1 and stage 2 gaps; Team & individual coaching's question, open question 4).
+- What form a "walk" takes for a remote workforce (`bss:journey/kaizen-gemba-walk`, stage 2 gap; Team & individual coaching's question, open question 4).
 
 ## Rules it depends on
 
@@ -92,6 +96,6 @@ None by design: the capability deals in process changes. Nothing that identifies
 1. **No context-map row** carries the team's improvements from Project management to Team & individual coaching for a walk, or the improvements brought back the other way; both cross a domain boundary inside Business Support. The other teams' context maps link their own Project management with Business Support for the walks; Business Support's map links only Team & individual coaching with them.
 2. Settled; no longer open: showing needs no consensus of its own; the work coordinator offers carried-out changes (steward survey, Team Management 4, 7 December 2026).
 3. Settled; no longer open: only the process is shown, with no coaching content and nothing that identifies a member unless that member agrees (steward survey, Team Management 14, 7 December 2026). Still open: how a member's agreement is asked for and recorded.
-4. **Cadence and form of walks** (`bss:journey/kaizen-gemba-walk` gaps): not decided; they belong to Team & individual coaching, not here.
+4. **Form of walks** (`bss:journey/kaizen-gemba-walk` gaps): not decided; it belongs to Team & individual coaching, not here. Cadence is settled: there is none, and a walk is optional (steward survey, Coaching & Advice 9).
 5. **AI preparing and recording.** The graph's mode reason says AI "can only prepare and record", while the mode is human-only; whether an AI agent may prepare the team's material or record what was brought back is not decided.
 6. **Role question, parked:** who holds the Business Support work coordinator role is a role question for the Management domain map's open questions.

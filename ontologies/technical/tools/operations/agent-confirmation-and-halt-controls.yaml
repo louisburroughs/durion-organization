@@ -48,7 +48,7 @@ operations:
         from: "tech:role/mcp-generator-maintainer"
         personal_data: false
         required: conditional
-        note: "When the controls are linked to the tool catalog; how a confirmation requirement is declared is open (contract open question 2)."
+        note: "When the controls are linked to the tool catalog; a tool's confirmation needs are declared in permissions.yaml (Data Management & Security 3)."
       - fact: "A ready sandbox"
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false

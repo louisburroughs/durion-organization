@@ -6,10 +6,12 @@
 #          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stages 3 to 5),
 #          ontologies/business-support/knowledge-graph/graph.yaml (mode, mode reason and roles of the capability),
 #          bss:catalog/contract/new-member-onboarding (guarantees 1 and 2),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, Coaching & Advice 5)
 # rules: none in a catalog; see capabilities/responsibility-allocation.md
 # Decided 7 December 2026 (steward survey, Team Management 5): a new or transferred member's first responsibilities
 # are allocated by the team's consensus, before the first TMLU is negotiated.
+# Decided 7 December 2026 (steward survey, Coaching & Advice 5): in every journey, a rebuilt team included, the
+# team's needs are identified before responsibilities are allocated.
 # Not covered, because undecided: whether allocations outside onboarding and reallocation need the team's consensus;
 # what happens when the member and the rest of the team do not agree, or no member takes a responsibility; where the
 # list of the team's responsibilities comes from; the return of responsibilities after a long absence.
@@ -28,6 +30,13 @@ Feature: Responsibility allocation
     When the member's first TMLU is to be negotiated
     Then the member's first responsibilities are first allocated by the team's consensus
     And the first TMLU is negotiated only after that allocation
+
+  # Steward survey, Coaching & Advice 5 (7 December 2026).
+  Scenario: The team's needs are identified before responsibilities are allocated
+    Given the Business Support Team has asked TMLU facilitation to support identifying its needs
+    When responsibilities are to be allocated, for a new, transferred or rebuilt team's members
+    Then the team's needs are identified first
+    And the allocation follows them
 
   Scenario: First responsibilities are not allocated without the team's consensus
     Given a new member has agreed to carry some of the team's responsibilities

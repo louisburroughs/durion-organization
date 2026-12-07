@@ -17,11 +17,12 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Non-production isolation: capability contract
 
-Promises the Technical Team roles who build and test tools in a sandbox, among them the Off-boarding automation engineer, that the sandbox reaches no production system and no Product Team's product-development sandbox, and that a sandbox found to reach one is recorded as a breach. It promises nothing about the data a sandbox holds. The names "the isolation rules" and "the isolated sandbox" are *Proposed*.
+Promises the Technical Team roles who build and test tools in a sandbox, among them the Off-boarding automation engineer, that the sandbox reaches no production system and no Product Team's product-development sandbox, that a sandbox found to reach one, or found holding customer or personal data Business Support's policy does not allow, is recorded as a breach, and that the roles testing in a breached sandbox are told their tools must be tested again. The names "the isolation rules" and "the isolated sandbox" are *Proposed*.
 
 ## Inputs
 
@@ -29,15 +30,16 @@ Promises the Technical Team roles who build and test tools in a sandbox, among t
 | --- | --- | --- | --- | --- |
 | The provisioned sandbox, for isolation and upkeep | That a sandbox exists and is to be kept separate | Tools-development sandboxes (Sandbox provisioning), inside the subdomain | no | always |
 | The isolation rules | The access and network rules that keep a sandbox separate. Open: what they hold (entry, open question 2) | Sandbox steward (`tech:role/sandbox-steward`) | no | always |
-| The rules for data in a sandbox | Which data may enter a sandbox | Security policy & risk (Business Support Team). Open: not stated, and no context-map row carries them to this subdomain (entry, open question 1) | no | Open |
-| A finding that a sandbox reaches production | That a sandbox reaches a production system or a Product Team's sandbox. Open: how it is found (entry, open question 5) | Sandbox steward | no | when there is one |
+| The rules for data in a sandbox | Which data may enter a sandbox: no customer or personal data unless Business Support's policy allows it (steward survey decision, AI & Agent Engineering 12) | Security policy & risk (Business Support Team). Open: what that policy allows, and no context-map row carries it to this subdomain (entry, open question 1) | no | when data is to be placed in a sandbox, or a sandbox's data is checked |
+| A finding that a sandbox reaches production | That a sandbox reaches a production system or a Product Team's sandbox, or holds data it may not hold. Open: how it is found (entry, open question 5) | Sandbox steward | no | when there is one |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The isolated sandbox | That a sandbox is kept separate from production and from the Product Teams' sandboxes | The role that stated the need; Technology research & experiments (context-map row "sandboxes for experiments"). In this journey the Off-boarding automation engineer, Automation & agent tooling: open, no context-map row (entry, open question 6) | no |
-| A recorded isolation breach | That a sandbox was found reaching production or a Product Team's sandbox | Sandbox steward; Tools-development sandboxes (Sandbox upkeep, for restoring isolation). To Business Support's security and risk: open, no context-map row (entry, open question 4) | no |
+| A recorded isolation breach | That a sandbox was found reaching production or a Product Team's sandbox, or holding data it may not hold | Sandbox steward; Tools-development sandboxes (Sandbox upkeep, for restoring isolation). To Business Support's security and risk: open, no context-map row (entry, open question 4) | no |
+| Notice that tools tested in the sandbox must be tested again | That tools tested in a breached sandbox are to be retested before they are relied on | The roles that tested tools in the sandbox; in this journey, the Off-boarding automation engineer (Automation & agent tooling). Open: no context-map row (entry, open question 6) | no |
 
 ## Preconditions
 
@@ -52,8 +54,10 @@ Promises the Technical Team roles who build and test tools in a sandbox, among t
 3. In `tech:journey/off-boarding-automation-release`, the off-boarding tools under test reach no production system of any product, and the Technical Team runs nothing in a Product Team's production environment ("Off-boarding tools are tested only in an isolated sandbox"; `tech:catalog/contract/customer-off-boarding-automation-tooling`, guarantee 5).
 4. No sandbox is connected to a production system or to a Product Team's sandbox on request ("A sandbox is not connected to production or to a Product Team's sandbox on request").
 5. A sandbox found reaching production or a Product Team's sandbox is recorded as a breach, and the Sandbox steward knows of it ("A sandbox found reaching production is recorded as a breach").
+6. A sandbox found holding customer or personal data that Business Support's policy does not allow is recorded as a breach in the same way, and no such data is placed in a sandbox on request ("A sandbox found holding data it may not hold is recorded as a breach"; steward survey decision, AI & Agent Engineering 12).
+7. When a breach is recorded, the roles that tested tools in the sandbox are told that those tools must be tested again; the retest itself is done where the tools are built ("Tools tested in a breached sandbox are to be tested again"; same decision).
 
-Not promised, because nothing recorded supports it: anything about the data a sandbox holds beyond its being non-production (entry, open question 1); that work stops while a breach is open (entry, open question 3); that a breach is reported to Business Support, or how (entry, open question 4); how quickly a breach is found or recorded.
+Not promised, because nothing recorded supports it: what Business Support's policy allows into a sandbox (entry, open question 1); that work stops while a breach is open (entry, open question 3); that a breach is reported to Business Support, or how (entry, open question 4); how quickly a breach is found or recorded. Moving records still to be kept before a sandbox is retired is Sandbox upkeep's (`tech:catalog/contract/sandbox-upkeep`, guarantee 7).
 
 ## Error behaviour
 
@@ -64,12 +68,12 @@ Not promised, because nothing recorded supports it: anything about the data a sa
 | Isolation is to be applied, or checked, for a sandbox that is not known | `tech.not-found.sandbox-not-found` | Nothing changes | States which sandbox, or has it provisioned first |
 | No isolation rules exist for the sandbox | `tech.not-found.isolation-rules-not-available` | The sandbox is not recorded as isolated | Asks the Sandbox steward for the rules. Open: how they come to exist (entry, open question 2) |
 | A sandbox is asked to be connected to a production system or to a Product Team's product-development sandbox | `tech.declined.sandbox-connection-to-production` | The connection is not made; guarantees 1, 2 and 4 hold | Tests in the isolated sandbox; a Product Team uses its own sandboxes |
-| Data is to be placed in the sandbox (for example to test the off-boarding tools) and no rule says which data may enter | `tech.undecided.sandbox-data-rules-not-stated` | No data enters on an assumption | Stops and raises the open question (entry, open question 1) |
+| Customer or personal data is to be placed in the sandbox (for example to test the off-boarding tools) and it is not known whether Business Support's policy allows it | `tech.undecided.sandbox-data-rules-not-stated` | No such data enters (guarantee 6) | Tests without it, and raises the open question of what the policy allows (entry, open question 1) |
 | A breach is recorded and is to be reported to Business Support, and no agreed path or rule says how | `tech.undecided.isolation-breach-reporting-path` | The breach stays recorded here; nothing is reported on an assumed path | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
-- `tech:catalog/policy/tools-development-sandboxes-are-non-production`: precondition 3, guarantees 1 to 4, and the error `tech.declined.sandbox-connection-to-production`.
+- `tech:catalog/policy/tools-development-sandboxes-are-non-production`: precondition 3, guarantees 1 to 4, and the error `tech.declined.sandbox-connection-to-production`; point 3 in guarantees 6 and 7.
 
 ## Related capabilities
 
@@ -90,7 +94,7 @@ Edges to other capabilities of `tech:journey/off-boarding-automation-release` on
 
 ## Open questions
 
-1. Which data may enter a sandbox (entry, open question 1): the third input is open, and no guarantee covers data.
+1. Which data may enter a sandbox (entry, open question 1): decided in part (AI & Agent Engineering 12), so guarantee 6 covers customer and personal data; what Business Support's policy allows is not stated.
 2. What the isolation rules hold and where they are kept (entry, open question 2): precondition 2 cannot be traced to a capability.
 3. Whether work stops while a breach is open (entry, open question 3).
 4. How a breach reaches Business Support (entry, open question 4).

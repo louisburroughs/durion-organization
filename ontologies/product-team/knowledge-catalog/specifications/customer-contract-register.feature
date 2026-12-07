@@ -6,7 +6,8 @@
 #          what the team owes a customer after signature; the record of promised service levels; reach of legal
 #          holds and the retention schedule), ontologies/product-team/domain-models/context-map.md (service levels
 #          promised to each customer), ontologies/product-team/knowledge-graph/graph.yaml (mode reason),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 16)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 16; Customer Experience 6),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9; Legal 10)
 # rules: pt:catalog/policy/team-keeps-its-customer-contract-register,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
@@ -35,10 +36,18 @@ Feature: Customer contract register
     Then no entry is made
     And the team is held to nothing by it
 
-  Scenario: SRE and Pricing & subscriptions read the promised service levels from the register
+  Scenario: SRE, Pricing & subscriptions and Customer support read the promised service levels from the register
     Given a confirmed entry states the service levels promised to a customer
-    When the Site reliability engineer or the Pricing steward needs the promised service levels
+    When the Site reliability engineer, the Pricing steward or the Support specialist needs the promised service levels
     Then they are read from the register
+
+  Scenario: A customer non-renewal is recorded and goes to off-boarding
+    Given a customer contract is not to be renewed
+    And the team has reached consensus not to renew it, or Renewal management has returned a renewal not agreed or not signed
+    When the non-renewal is recorded in the register
+    Then the contract is recorded as ending
+    And the non-renewal goes to off-boarding
+    And a written notice is drafted and signed only where the contract requires one
 
   Scenario: A legal hold suspends the disposal of a contract record
     Given a legal hold covers contract records the team holds

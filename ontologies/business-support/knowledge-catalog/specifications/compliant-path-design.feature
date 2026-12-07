@@ -9,11 +9,12 @@
 #          graph node bss:capability/compliant-path-design (description, mode reason, candidate);
 #          bss:role/regulatory-advisor ("without holding a veto");
 #          bss:journey/method-application-help (stage 4, outcome); bss:journey/compliant-path-design
-#          (stages 2, 4 and 5, outcome)
+#          (stages 2, 4 and 5, outcome);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service
-# Not covered, because undecided: what follows when no compliant alternative is found; referral of a
-# reserved matter to the Management Team's Compliance; a team that keeps to its blocked path; which
-# link carries the alternatives to a Marketing or Business analytics requester or the Management Team;
+# Not covered, because undecided: referral of a reserved matter to the Management Team's Compliance;
+# which context-map link carries the alternatives to a Marketing or Business analytics requester or the
+# Management Team;
 # what happens when the outside service cannot deliver. See Open questions in
 # capabilities/compliant-path-design.md.
 Feature: Compliant-path design
@@ -43,3 +44,18 @@ Feature: Compliant-path design
     When the alternative is given to the team
     Then each constraint it meets names its jurisdiction
     And the unknown state is named as an open point and none is chosen for the team
+
+  Scenario: A question referred from method help is answered to the team that asked
+    Given a team applying a shared method has met a legal question
+    And the method steward has referred the question to Legal
+    When compliant alternatives are designed
+    Then they go to the team subdomain that asked
+    And not to the method steward
+
+  Scenario: With no compliant path found, the team decides with Legal's advice on record
+    Given a team's preferred path is blocked by a legal constraint
+    And no compliant alternative is found
+    When the team is told
+    Then Legal's advice is on record
+    And the team decides its path itself
+    And the legal obligations still bind

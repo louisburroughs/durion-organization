@@ -25,8 +25,8 @@ operations:
       ended. Partner-sourced candidates are recorded with the partner they came from.
     when_not_to_use: >-
       It never disposes of anything and never records the result of a background check. It
-      does not cover records a team keeps itself, and it does not pass the selected
-      candidate's details to new-hire intake: nothing carries them yet.
+      does not cover records a team keeps itself. It passes the selected person's applicant
+      record to Human Resources only when the team's hand-over notice has arrived.
     inputs:
       - fact: "Filed applications"
         from: "bss:subdomain/candidate-screening-support"
@@ -43,6 +43,11 @@ operations:
         personal_data: false
         required: conditional
         note: "The requesting team's Membership & hiring. No source says how the team tells Business Support."
+      - fact: "Notice of the hand-over"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: conditional
+        note: "When the team hands its selected person over; it carries no applicant record and triggers the transfer of the selected person's record (Product Team steward survey Management 3)."
       - fact: "Privacy requirements for candidate data"
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
@@ -55,12 +60,14 @@ operations:
       - fact: "Non-hire records"
         to: "bss:subdomain/candidate-screening-support"
         personal_data: true
+      - fact: "The selected person's applicant record"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5, 7]
+    guarantees: [1, 2, 3, 5, 7, 8]
     errors:
       - "bss.not-found.no-applicant-record-held"
       - "bss.undecided.candidate-privacy-requirements"
-      - "bss.undecided.selected-candidate-details-handover"
       - "bss.declined.disposal-not-in-record-keeping"
       - "bss.declined.records-under-legal-hold"
     permission: "bss:permission/applicant-record-keeping/record-screening-step"
@@ -71,7 +78,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What the record contains is open (contract open question 5), the privacy requirements are not written (2), and the hand-over of the selected candidate's details has no carrier (1)."
+    open_note: "What the record contains is open (contract open question 5) and the privacy requirements are not written (2). The selected person's record goes to Human Resources on the team's hand-over notice (guarantee 8); the receiving subdomain (Talent acquisition) is to be confirmed and no cross-domain contract or event carries the notice or the record yet (1)."
 
   - id: "bss:operation/applicant-record-keeping/read-applicant-record"
     purpose: "Show the applicant record of one screened role to the team that asked for the screening, or to the role that keeps it."
@@ -154,7 +161,7 @@ operations:
 events: []
 
 open_questions:
-  - "No operation hands the selected candidate's details to Talent acquisition: no context-map row, capability or cross-domain contract carries them (contract open question 1)."
+  - "record-screening-step hands the selected person's applicant record to Human Resources on the team's hand-over notice (Management 3); no context-map row, cross-domain contract or event carries the notice or the record yet, and the receiving subdomain is to be confirmed (contract open question 1)."
   - "No cross-domain contract carries privacy requirements, access control, the retention schedule or a legal hold into Candidate screening support; no event is defined (contract open question 2)."
   - "End of the hiring is a Proposed requirement in the cross-domain contract with Product Teams, and has no row at all for the Business Support Team's own hiring (contract open question 3)."
   - "Which system holds applicant records is not decided. The holder is Candidate screening support, which carries out Records management & retention's rules on them (steward survey People Enablement 2)."

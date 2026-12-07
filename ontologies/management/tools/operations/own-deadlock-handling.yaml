@@ -30,7 +30,9 @@ operations:
       Use it when the team has tried to decide a matter of its own by consensus and cannot.
     when_not_to_use: >-
       Do not use it for a matter the team has not yet tried to decide, or for a deadlock another team escalated,
-      which is resolved in Governance. It settles nothing and is never a vote or a tie-breaker.
+      which is resolved in Governance by the Management Team's consensus; use it only when the Management Team
+      cannot agree on that matter (steward survey decision, Strategy & Governance 6). It settles nothing and is
+      never a vote or a tie-breaker.
     inputs:
       - fact: "The matter without consensus"
         from: "mgmt:subdomain/consensus-decisions-escalation"
@@ -134,7 +136,8 @@ operations:
       Never before coaching. Never with any content of the coaching.
       The matter goes to the CEO on strategy and product direction, to the CTO on technical matters, and to both on a
       reserved matter; on people and hiring, finance and sales the answer will be direction only. Do not use it while it
-      is not set which subject the matter falls under.
+      is not set which subject the matter falls under. On another team's escalated matter, a CEO or CTO who is party
+      to it steps aside and the matter goes to the other (steward survey decision, Strategy & Governance 6).
     inputs:
       - fact: "The matter without consensus"
         from: "mgmt:subdomain/consensus-decisions-escalation"
@@ -155,7 +158,7 @@ operations:
         to: "open"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [4, 5, 8]
+    guarantees: [4, 5, 8, 12]
     errors:
       - "mgmt.not-ready.deadlock-not-yet-coached"
       - "mgmt.not-ready.coaching-outcome-not-known"

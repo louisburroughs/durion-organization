@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
 ---
 
 # New-hire onboarding: capability contract
@@ -31,8 +32,9 @@ Promises a new hire or developing employee whose placement in the Technical Team
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The employee, handed to the team | That the person is employed by Durion and handed to the Technical Team for onboarding. Open: which further facts are handed over (entry, open question 3) | Talent acquisition (Management Team); held there | yes | always |
-| The proposed placement in the Technical Team | That the person's placement in the Technical Team is proposed, and whether as a new hire or as a developing employee; a developing employee is proposed by themselves or their team, with their consent (Talent Development 7) | Talent acquisition (Management Team); held there | yes | always |
-| The team's admission | That the Technical Team has admitted the person by consensus (Talent Development 7). No context-map row carries it into Onboarding & capability assessment yet | Membership & hiring (Technical Team) | yes | always |
+| The proposed placement in the Technical Team | That the person's placement in the Technical Team is proposed, and whether as a new hire or as a developing employee; a developing employee is proposed by themselves or their team, with their consent (Talent Development 7) | Talent acquisition (Management Team); held there | yes | for a person placed by the Management Team; a hire the Technical Team selected itself skips placement (Human Resources 8) |
+| The team's own selection | That the Technical Team selected the person in its own hiring (`tech:journey/member-hiring`), so the person skips placement (Human Resources 8) | Membership & hiring (Technical Team) | yes | for a hire the team selected itself |
+| The team's admission | That the Technical Team has admitted the person by consensus (Talent Development 7). No context-map row carries it into Onboarding & capability assessment yet | Membership & hiring (Technical Team) | yes | for a person placed by the Management Team |
 | That devices and accounts are provided | A fact about the person's equipment and accounts | Workplace technology support (Management Team) | yes | Open (entry, open question 5) |
 | Lab access for the person | That access to an existing tools-development sandbox has been granted, on a request made as part of Sandbox provisioning (Talent Development other 14) | Identity & access management (Business Support Team) | yes | always |
 | A lab environment for the person | That an existing tools-development sandbox is ready for the person to join; no new sandbox is set up (Talent Development other 14) | Tools-development sandboxes (Technical Team) | no | always |
@@ -49,7 +51,7 @@ Promises a new hire or developing employee whose placement in the Technical Team
 ## Preconditions
 
 1. The person is an employee of Durion and has been handed to the team (`mgmt:capability/new-hire-intake`, its contract's guarantee 6; `mgmt:journey/new-hire-employment`, stage 9). A developing employee is already employed.
-2. The person's placement in the Technical Team has been proposed (`mgmt:capability/technical-team-placement`; context-map row "new hires placed"), and the Technical Team has admitted the person by consensus (specification, "A person placed but not admitted is not onboarded"; Talent Development 7). Placement alone does not make the person a member.
+2. The person's placement in the Technical Team has been proposed (`mgmt:capability/technical-team-placement`; context-map row "new hires placed"), and the Technical Team has admitted the person by consensus (specification, "A person placed but not admitted is not onboarded"; Talent Development 7). Placement alone does not make the person a member. A hire the Technical Team selected itself in its own hiring skips placement: the team's own selection holds in place of a proposed placement and admission (specification, "A hire the Technical Team selected itself is onboarded without a placement"; Human Resources 8).
 3. A lab environment is ready for the person: an existing tools-development sandbox, with access granted in Identity & access management on a request made as part of Sandbox provisioning (`tech:capability/sandbox-provisioning`; specification, "Lab access is granted outside onboarding"; Talent Development other 14).
 
 ## Guarantees
@@ -60,7 +62,7 @@ Promises a new hire or developing employee whose placement in the Technical Team
 4. The lab environment is the team's own non-production tools-development sandboxes, and onboarding never gives the person work in production ("Onboarding gives no work in production").
 5. When the welcome and the introduction to the lab environment are complete, the person passes on to capability assessment ("An onboarded person passes on to capability assessment").
 6. Onboarding never makes, changes or ends the person's employment or placement; both remain as the Management Team set them ("Onboarding leaves the person's employment with the Management Team").
-7. No person is onboarded whom the Technical Team has not admitted by consensus ("A person placed but not admitted is not onboarded"; Talent Development 7).
+7. No person is onboarded whom the Technical Team has not admitted by consensus or selected itself in its own hiring ("A person placed but not admitted is not onboarded"; "A hire the Technical Team selected itself is onboarded without a placement"; Talent Development 7; Human Resources 8).
 8. Onboarding grants no access and sets up no sandbox: the person joins an existing tools-development sandbox, and access is granted in Identity & access management ("Lab access is granted outside onboarding"; Talent Development other 14).
 
 ## Error behaviour
@@ -79,6 +81,7 @@ Promises a new hire or developing employee whose placement in the Technical Team
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 6.
 - "The Technical Team runs nothing in production" (Technical domain map; no catalog entry yet): guarantee 4.
 - Technical steward survey decisions of 7 December 2026: Talent Development 7 (precondition 2, guarantee 7), Talent Development other 14 (precondition 3, guarantee 8).
+- Management steward survey decision of 7 December 2026: Human Resources 8 (a hire the Technical Team selected itself skips placement; precondition 2, guarantee 7).
 
 ## Related capabilities
 
@@ -103,7 +106,7 @@ Outside this journey, and so not reported as edges: Technical Team placement (`m
 
 ## Open questions
 
-1. *Closed (Talent Development 7):* employment, then placement proposed, then the Technical Team admits by consensus, then graduate intake and onboarding. `tech.undecided.placement-or-own-selection` is no longer raised. Still open: which capability in Membership & hiring records the admission, and the context-map row that carries it here. Needs agreement from `tech-team-management` and `mgmt-human-resources`.
+1. *Closed (Talent Development 7):* employment, then placement proposed, then the Technical Team admits by consensus, then graduate intake and onboarding. `tech.undecided.placement-or-own-selection` is no longer raised. Still open: which capability in Membership & hiring records the admission, and the context-map row that carries it here. Needs agreement from `tech-team-management` and `mgmt-human-resources`. A hire the Technical Team selected itself skips placement (Human Resources 8). Human Resources 8 also says that a placed person needs no further team selection; whether the Technical Team's admission by consensus (Talent Development 7) is such a selection is not settled and is left to the steward.
 2. When onboarding ends (entry, open question 2): guarantee 5 follows the capability's description and the Technical journey's stages; the Onboarding guide role's description reaches further.
 3. What is handed over about the person, and what the Technical Team may hold (entry, open questions 3 and 4). `mgmt:catalog/contract/new-hire-intake` names its output "The employee, handed back to the team" for Membership & hiring (Product Team) only; nothing names the Technical Team's receiving subdomain there.
 4. Hand-overs with no context-map row (entry, open question 6): the admission from Membership & hiring, the lab environment, lab access from Identity & access management (Talent Development other 14; needs agreement from `bss-data-management-security`), the onboarding materials and the pass to Responsibilities & TMLUs.

@@ -8,20 +8,21 @@
 #          claims), ontologies/management/domain-models/journey-map.md (Handling a chargeback handed back as a legal
 #          claim, stages 2 and 4), ontologies/product-team/domain-models/journey-map.md (Referring a customer contract
 #          dispute, stage 2), ontologies/management/knowledge-graph/graph.yaml (description, mode reason, relates_to)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# The acceptance in these scenarios rests on the capability's candidate mode (AI-led and human-approved; the graph:
-# "a role holder accepts each takeover as a legal claim").
-# Not covered, because undecided: whether the claim is recorded through Lawsuit and claim intake; what not accepting a
-# takeover means; what the hand-over must hold; links with no context-map row (account history, the books).
+# Recording on the hand-back alone, and the coordinator's power only to send the file back for correction, rest on
+# the steward survey decision (Product Team, Go-to-Market 17); the graph's candidate mode still names an approval.
+# Not covered, because undecided: who corrects a file sent back; what the hand-over must hold; links with no
+# context-map row (account history, the books).
 # See Open questions in capabilities/escalated-chargeback-takeover.md.
 Feature: Escalated chargeback takeover
 
-  Scenario: A chargeback the billing provider hands back is taken over as a legal claim
+  Scenario: A chargeback the billing provider hands back is recorded as a claim on the hand-back alone
     Given the third-party billing provider has handed a chargeback back to Durion
     And Revenue collection & billing operations has handed it to Disputes & claims with the evidence gathered
-    When the evidence and history are assembled into a claim file
-    And the Disputes and claims coordinator accepts the takeover
-    Then the chargeback stands as a legal claim in Disputes & claims with its evidence and history
+    When the hand-back arrives
+    Then the chargeback is recorded as a claim through Lawsuit and claim intake with its evidence and history
+    And no role holder's acceptance is needed
     And it is handled from then on as a claim
 
   Scenario: A chargeback the billing provider has not handed back is not taken over
@@ -31,11 +32,19 @@ Feature: Escalated chargeback takeover
     Then it is not taken over as a claim
     And it stays with Revenue collection & billing operations as routine
 
-  Scenario: Nothing stands as a claim before the coordinator accepts the takeover
-    Given a claim file has been assembled for a handed-back chargeback
-    And the Disputes and claims coordinator has not accepted the takeover
-    When the claim is asked for
-    Then the chargeback does not stand as a claim in Disputes & claims
+  Scenario: The coordinator may only send the file back for correction
+    Given a handed-back chargeback has been recorded as a claim
+    And its claim file needs correcting
+    When the Disputes and claims coordinator reviews the file
+    Then the coordinator may send the file back for correction, with the reason
+    And the claim stays recorded
+    And the coordinator cannot refuse the takeover
+
+  Scenario: The books change at the claim's outcome
+    Given a handed-back chargeback has been recorded as a claim
+    When the chargeback is taken over
+    Then nothing is entered in the books
+    And the reversed revenue and the costs of the claim reach Accounting & financial reporting at the claim's outcome
 
   Scenario: A card chargeback reaches Disputes & claims only by takeover, not by a team's dispute referral
     Given a Product Team is recognising whether a customer disagreement is a dispute to refer

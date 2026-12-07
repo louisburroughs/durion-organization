@@ -25,18 +25,18 @@ operations:
     purpose: "Record a purchase a team has made within its limits and passed on, as a payment due."
     kind: command
     when_to_use: >-
-      Use it when a Product Team passes on a purchase it has made, so that the supplier can be
-      paid in a payment run.
+      Use it when a Product Team, or the Business Support Team for its own budget, passes on a
+      purchase it has made and confirmed, so that the supplier can be paid in a payment run.
     when_not_to_use: >-
       It is not an approval of the purchase and never weighs the team's choice. Do not use it
-      for a purchase placed for the corporation through Procurement. For a purchase by a team
-      other than a Product Team it stops, because that is not decided.
+      for a purchase placed for the corporation through Procurement. For a purchase by the
+      Technical Team or the Management Team's own budget it stops, because that is not decided.
     inputs:
       - fact: "The purchase for payment"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
         required: always
-        note: "Flagged because a supplier may be an individual. An input fact, not a request that is approved."
+        note: "Or from bss:subdomain/team-budget-profit-share-allocation for the Business Support Team's own purchases, which that team confirms against its budget (Business Support decision Team Management 12). Flagged because a supplier may be an individual. An input fact, not a request that is approved."
       - fact: "The team's limit"
         from: "mgmt:subdomain/governance"
         personal_data: false
@@ -64,10 +64,11 @@ operations:
       roles:
         - "mgmt:role/payables-specialist"
         - "pt:role/team-purchasing-coordinator"
+        - "bss:role/bss-budget-steward"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether a team other than a Product Team may pass a purchase on, what follows above the limit and what the purchase carries are open (contract open questions 1 to 3). The Business Support budget steward is not a caller until open question 1 is answered."
+    open_note: "The Business Support Team's own purchases are paid as a Product Team's (Team Management 12), so its budget steward is a caller. Whether the Technical Team or the Management Team's own budget may pass a purchase on, what follows above the limit and what the purchase carries are open (contract open questions 1 to 3)."
 
   - id: "mgmt:operation/team-purchase-payment/check-team-purchase-payment"
     purpose: "Check what has become of a purchase a team passed on: waiting, paid, or stopped on an open question."
@@ -161,5 +162,5 @@ operations:
 
 open_questions:
   - "No event is defined: on the row from Product Teams to Payables the Product Team is the emitting side, and its cross-domain contract is not written; the payment for recording stays inside Finance & Investor Relations."
-  - "No operation takes a purchase from the Business Support Team, the Technical Team or the Management Team's own budget: no context-map row carries one to Payables."
+  - "record-team-purchase-for-payment takes the Business Support Team's own purchases (Team Management 12), but no context-map row carries them to Payables yet. No operation takes a purchase from the Technical Team or the Management Team's own budget."
   - "The personal-data flags are set where a supplier may be an individual; Data Management & Security has not reviewed them."

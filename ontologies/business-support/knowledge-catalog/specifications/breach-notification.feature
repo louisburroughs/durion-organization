@@ -10,7 +10,7 @@
 #          data breach, trigger and outcome), graph node bss:capability/breach-notification
 #          (description, mode, provider and mode reason, relates_to edges, candidate);
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management &
-#          Security 7)
+#          Security 7; Procurement Advisory 10)
 # rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name,
 #        mgmt:catalog/policy/compliance-leads-every-government-inquiry,
 #        bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
@@ -79,3 +79,10 @@ Feature: Breach notification
     Given the breach is at a vendor whose contract a team holds
     When the notification decision is prepared
     Then the team that holds the vendor contract supplies the facts
+
+  # Business Support steward survey, Procurement Advisory 10.
+  Scenario: Vendor failure advice receives the notification decision in summary
+    Given the breach is at a team's vendor
+    When the notification decision is recorded
+    Then a summary of the decision passes to Vendor management advice for stages 3 to 6 of vendor failure advice
+    And the incident record itself is not passed on

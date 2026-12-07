@@ -7,7 +7,8 @@
 #          "new hires placed"), ontologies/technical/domain-models/journey-map.md,
 #          ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 9),
 #          ontologies/management/domain-models/domain-map.md (Human Resources),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7 and other 14)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7 and other 14),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/invariant/only-management-ends-employment
 # The order employment, placement proposed, admission by the team's consensus, then onboarding rests on
 # Talent Development 7; lab access and the existing sandbox rest on Talent Development other 14.
@@ -31,6 +32,13 @@ Feature: New-hire onboarding
     When the Onboarding guide welcomes the developing employee
     Then the developing employee is welcomed into the Technical Team
     And the developing employee works in an existing tools-development sandbox of the Technical Team
+
+  Scenario: A hire the Technical Team selected itself is onboarded without a placement
+    Given the Technical Team selected a person in its own hiring
+    And the Management Team has handed the person to the Technical Team as an employee
+    When the Onboarding guide welcomes the person
+    Then no placement is proposed for the person
+    And the person is welcomed into the Technical Team
 
   Scenario: A person placed but not admitted is not onboarded
     Given a person's placement in the Technical Team has been proposed

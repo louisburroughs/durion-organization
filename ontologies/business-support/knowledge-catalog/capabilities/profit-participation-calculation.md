@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 ---
 
 # Profit participation calculation
@@ -102,7 +103,7 @@ Only the first was examined for this draft.
 ## Open questions
 
 1. *Decided 7 December 2026 (Financial Advisory 10):* no figure until the product has profit; stage 5 leaves `bss:journey/new-product-economics`. From which point a product counts as having profit, and whether the rules need a pre-profit rule, is for Accounting & financial reporting (`mgmt-finance-investor-relations`).
-2. **The rules themselves are not recorded**, nor are the definitions they turn on: distributable profit, cost allocation, the treatment of losses and reserves, payout timing (Management policy, open questions). The calculation cannot be specified beyond "under the rules in force".
+2. **The rules themselves are not recorded**, nor are the definitions they turn on: distributable profit, cost allocation, the treatment of losses and reserves, payout timing (Management policy, open questions). The calculation cannot be specified beyond "under the rules in force". Where the cost allocation method is set is decided (7 December 2026, Management, Finance & Investor Relations 10): an accounting policy in Accounting & financial reporting, which Business Support advises on and applies; its content is still not recorded.
 3. *Decided 7 December 2026 (Financial Advisory 9):* Accounting & financial reporting confirms the calculated figures against the books before they are issued to the team; so the allocation is returned first and the figure is issued after confirmation. Needs agreement from `mgmt-finance-investor-relations`, whose cross-domain contract (its open question 4) and graph need the confirming step.
 4. **The profit participation statement is not defined.** The context map lists it as a message still to define as a catalog entry ("Next steps", 2). What is issued to a team is described here only as "its profit participation".
 5. **When and how often the calculation is made.** Not recorded. It rests on a view for a closed period only (Financial Advisory 1).

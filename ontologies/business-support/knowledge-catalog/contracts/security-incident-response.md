@@ -22,6 +22,8 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
 ---
 
 # Security incident response: capability contract
@@ -37,6 +39,7 @@ Promises the affected team, and the Product Team's SRE in particular, that a sec
 | The product's incident facts | What the Product Team sees in its product: what is affected, what has been done | Product Team, SRE (`pt:role/site-reliability-engineer`) | Open | always, for a product incident |
 | The containment and recovery decision | What the Security incident responder decided to contain and recover | Security incident responder | no | before containment or recovery is recorded |
 | The published security policies | The policies operations enforce | Security policy & risk (context-map row "security policies", same domain). None is written | no | always |
+| The trigger from Incident response in SRE | A confirmed report that SRE carries into triage, which triggers Security incident response (Product Team steward survey, Product Development 2) | Product Team, SRE (Incident response) | Open, as for the report | for a product incident SRE has confirmed |
 
 ## Outputs
 
@@ -48,6 +51,8 @@ Promises the affected team, and the Product Team's SRE in particular, that a sec
 | A request to revoke compromised access | Which access is compromised and is to be revoked | Identity & access management, Access administrator (graph contribution; same domain) | yes where it names a person's access |
 | Triage's confirmation of an incident involving an AI agent | That the halted agent's identity is to be suspended | Identity & access management (Identity lifecycle management; same domain) (Data Management & Security 3) | no |
 | Agreement to restore an AI agent | That the owning team may restore the agent | The owning team; Identity & access management | no |
+| Hardening confirmation | While the incident is open, that a hardening closes the cause before it is released (Product Team steward survey, Product Development 2) | Product Team, Product engineering | no |
+| Summary of the incident's outcome | The incident's outcome, without the incident record itself (Business Support steward survey, Procurement Advisory 10). No context-map row carries it yet | Vendor management advice (Procurement Advisory), for stages 3 to 6 of `bss:journey/vendor-failure-advice` | no |
 
 ## Preconditions
 
@@ -68,6 +73,8 @@ Promises the affected team, and the Product Team's SRE in particular, that a sec
 6. The team's course with its vendor (remedy, claim, replacement or exit) stays the team's; this capability chooses none ("The team's course with its vendor stays the team's"; `bss:catalog/policy/procurement-advice-is-advisory`).
 7. An alert, a customer report or an exploited vulnerability starts triage; incident response starts only once triage confirms. A customer report reaches triage through the team's SRE in working hours and straight through Out-of-hours security response otherwise (the three scenarios on triage and customer reports; Data Management & Security 5).
 8. Once triage confirms an incident involving an AI agent already stopped by its owning team's halt control, Identity & access management is asked to suspend the agent's identity, and the owning team restores the agent only once the Security incident responder agrees; corporate agents are treated the same ("An AI agent involved in a confirmed incident is suspended after its team has halted it"; Data Management & Security 3).
+9. For a product incident, SRE's Incident response carries a confirmed report into triage and triggers this capability; while the incident is open, Security operations confirms to Product engineering that a hardening closes the cause before it is released ("A hardening is confirmed to close the cause before release"; Product Team steward survey, Product Development 2).
+10. A summary of the incident's outcome passes to Vendor management advice for stages 3 to 6 of vendor failure advice; the incident record itself does not ("Vendor failure advice receives a summary, not the incident record"; Business Support steward survey, Procurement Advisory 10).
 
 ## Error behaviour
 

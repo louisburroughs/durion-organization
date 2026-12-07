@@ -20,6 +20,7 @@ sources:
   - guidelines/product-ontology/08-how-to-build.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9)
 ---
 
 # Bundle indexing and competency testing: capability contract
@@ -44,6 +45,7 @@ Promises the team that the bundle's indexes are generated from its entries on ev
 | The check findings | What each format and ontology check found, or that it passed | Catalog steward; Catalog change control (`pt:capability/catalog-change-control`), which gathers them into the one pre-release report for Release planning and the team's release decision (Product Ontology 11) | no |
 | The domain's competency questions | The approved questions for each domain | Domain modeling & context mapping (Domain modeler) | no |
 | The competency test results | A recorded result for each approved question, and the gaps | Catalog steward; Domain modeler, for the domain's open questions | no |
+| Shared quality results and method experience | The check findings, test results and the team's experience with the methods, as the team chooses to share them | Ontology engineering methods, Technical Team (`tech:capability/ontology-practice-assessment`), on the "ontology validation tooling" row; only when the team chooses to share them (Knowledge Engineering 9) | no |
 
 ## Preconditions
 
@@ -62,6 +64,7 @@ Promises the team that the bundle's indexes are generated from its entries on ev
 6. When the tooling cannot be run, no result is given as a pass (guarantee 2; no scenario of its own).
 7. A first build of the bundle does not become the product's working source until it passes its competency tests (scenario "A first build becomes the working source only once its competency tests pass"; Product Ontology 10).
 8. Otherwise, a failed check or an unanswered competency question is a finding for the team's release decision, weighed under its decision rights; it stops a release only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking (scenario "A failed check after the first build is a finding for the release decision"; Product Ontology 10).
+9. The team's quality results and its experience with the methods reach the Technical Team's practice assessment only when the team chooses to share them; nothing is sent by default (scenario "Quality results reach the Technical Team only when the team chooses to share them"; Knowledge Engineering 9).
 
 ## Error behaviour
 
@@ -83,6 +86,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 ## Rules enforced
 
 - `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`: point 3 in precondition 2 and guarantee 3.
+- Knowledge Engineering 9 (Technical Team, steward survey): guarantee 9.
 
 Recorded statements the contract shows, without adding a rule: guide 8, steps 20 and 21, and guidelines rule 22 (*Proposed*), guarantees 1 and 5; guide 6 (*Proposed*), guarantees 2 and 5; the graph's mode reason, guarantee 4.
 
@@ -103,7 +107,7 @@ Only capabilities of `pt:journey/existing-product-ontology-build` are listed.
 - Capability entry: [`../capabilities/bundle-indexing-and-competency-testing.md`](../capabilities/bundle-indexing-and-competency-testing.md)
 - Specification: [`../specifications/bundle-indexing-and-competency-testing.feature`](../specifications/bundle-indexing-and-competency-testing.feature)
 - Rules: [`../../../technical/knowledge-catalog/policies/product-teams-stay-accountable-for-their-ontologies.md`](../../../technical/knowledge-catalog/policies/product-teams-stay-accountable-for-their-ontologies.md)
-- Decisions: steward survey, Product Ontology 10 and 11 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
+- Decisions: steward survey, Product Ontology 10 and 11 (`ontologies/product-team/domain-models/decisions-steward-survey.md`); Knowledge Engineering 9 (`ontologies/technical/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: [`tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling`](../../../technical/knowledge-catalog/contracts/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling.md) (owned by the Technical Team; this capability is on the receiving side).
 
 ## Open questions

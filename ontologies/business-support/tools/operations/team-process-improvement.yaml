@@ -146,12 +146,13 @@ operations:
     purpose: "List the process changes the team adopted and whether each has been carried out."
     kind: query
     when_to_use: >-
-      Use it to collect the team's improvements to show at a kaizen and gemba walk, or to see what the team
-      has taken up from a review.
+      Use it to collect the team's improvements it may offer, as in use, through cross-team improvement
+      sharing, or to see what the team has taken up from a review.
     when_not_to_use: >-
-      It changes nothing. It is not how the state of improvement actions reaches the Management Team; that
-      route is open. For a walk it returns the process only: no coaching content, and nothing that identifies
-      a member unless that member agrees (steward survey, Team Management 14).
+      It changes nothing and offers nothing to a walk: only the team's offer does (steward survey, Coaching &
+      Advice 10). It is not how the state of improvement actions reaches the Management Team; that route is
+      open. For a walk it returns the process only: no coaching content, and nothing that identifies a member
+      unless that member agrees (steward survey, Team Management 14).
     inputs:
       - fact: "The changes the team adopted and whether each has been carried out"
         from: "bss:subdomain/project-management"
@@ -163,7 +164,7 @@ operations:
         to: "bss:role/bss-work-coordinator"
         personal_data: false
     preconditions: []
-    guarantees: [4, 7]
+    guarantees: [4, 7, 8]
     errors:
       - "bss.not-found.own-process-change-not-found"
       - "bss.undecided.own-service-review-handover"

@@ -250,7 +250,7 @@ nodes:
       basis: map
       mode: ai-led-human-approved
       provider: in-house
-      mode_reason: "AI can model the numbers and kinds of roles needed; a role holder approves the plan and any framework changes."
+      mode_reason: "AI can model the numbers and kinds of roles needed; the Management Team agrees the plan by consensus, which is the only approval."
 
   # Capabilities of Talent retention
     sources: ["mgmt:catalog/capability/workforce-planning", "mgmt:catalog/contract/workforce-planning"]
@@ -280,7 +280,7 @@ nodes:
   - id: mgmt:capability/advancement-outcome-intake
     type: Capability
     label: "Advancement outcome intake"
-    description: "Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions."
+    description: "Receives every agreed move between teams (exchanges, rebuilds and moves to the Management Team included) and the Technical Team's advancement and transfer outcomes, records the role after the move and takes it into pay and reward decisions; pay changes only if the role does."
     props:
       status: candidate
       basis: map
@@ -513,7 +513,7 @@ nodes:
   - id: mgmt:capability/complaint-intake
     type: Capability
     label: "Complaint intake"
-    description: "Receives conduct and wage complaints from employees in any team, other than complaints about Management Team members, which go to Governance, and records them for handling."
+    description: "Receives conduct and wage complaints from employees in any team, former employees, applicants and contractors, other than complaints about Management Team members, which go to Governance, and records them for handling."
     props:
       status: candidate
       basis: map
@@ -547,7 +547,7 @@ nodes:
   - id: mgmt:capability/employee-record-keeping
     type: Capability
     label: "Employee record keeping"
-    description: "Keeps each employee's employment record, including where the person works, inside the Human Resources domain."
+    description: "Keeps each employee's employment record, including where the person works, in the HR/payroll system: Payroll & benefits owns its data and Employment & separation records the employment facts."
     props:
       status: candidate
       basis: proposal
@@ -3324,8 +3324,7 @@ nodes:
         - name: "Assessment of the obligation"
           roles: ["mgmt:role/financial-controller", "mgmt:role/compliance-officer"]
         - name: "Registration with the tax authority"
-          roles: ["mgmt:role/financial-controller"]
-          gap: "No capability names tax registration as such."
+          roles: ["mgmt:role/financial-controller", "mgmt:role/payroll-and-benefits-administrator"]
         - name: "Set-up of payroll withholding and sales tax collection"
           roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/billing-operations-specialist"]
   - id: mgmt:journey/tax-assessment-or-audit
@@ -3404,13 +3403,13 @@ nodes:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "The corporate strategy, the product portfolio plan or the funding envelopes change, or the planning cycle comes round"
+      trigger: "The corporate strategy or the product portfolio plan changes, or the planning cycle comes round"
       outcome: "An agreed people strategy and workforce plan, carried into role frameworks, pay, benefits and, where needed, collective measures"
-      hands_from: ["Strategy: setting corporate themes (mgmt-strategy-governance)", "Capital planning: funding envelopes (mgmt-finance-investor-relations)"]
+      hands_from: ["Strategy: setting corporate themes (mgmt-strategy-governance)"]
       hands_to: ["collective-separation (this domain)", "role-and-pay-framework-publication (this domain)"]
       stages:
-        - name: "Intake of corporate themes, portfolio plans and funding envelopes"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/portfolio-steward", "mgmt:role/treasurer"]
+        - name: "Intake of corporate themes and the portfolio's team capacity needs"
+          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/portfolio-steward"]
         - name: "Collection of the teams' own staffing intentions"
           roles: ["mgmt:role/management-membership-steward", "pt:role/membership-coordinator", "bss:role/bss-membership-coordinator", "tech:role/membership-coordinator"]
           gap: "Hiring decisions stay with the teams; how their intentions are gathered without becoming an approval gate is not decided."
@@ -3522,7 +3521,6 @@ nodes:
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/payroll-and-benefits-administrator"]
         - name: "Set-up on payroll, tax withholding and benefits"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
-          gap: "State payroll tax registration where Durion has no employee yet in that state has no capability."
         - name: "Provision of devices and accounts"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Handover to the team for onboarding"
@@ -3544,7 +3542,6 @@ nodes:
           gap: "Who proposes a developing employee for placement, and with whose consent, is not decided."
         - name: "Agreement of the placement with the Technical Team"
           roles: ["mgmt:role/people-and-pay-framework-steward", "tech:role/membership-coordinator"]
-          gap: "Whether the Technical Team decides membership by consensus for placed people as for its own hires is not decided."
         - name: "Update of the employment record and agreement"
           roles: ["mgmt:role/employment-and-separation-officer"]
         - name: "Onboarding and capability assessment in the Technical Team"
@@ -3563,7 +3560,6 @@ nodes:
       stages:
         - name: "Receipt of the agreed move"
           roles: ["tech:role/talent-pathway-steward", "pt:role/membership-coordinator", "tech:role/membership-coordinator"]
-          gap: "No HR capability receives a transfer explicitly; it falls between New-hire intake and Advancement outcome intake."
         - name: "Update of role, pay and agreement"
           roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/employment-and-separation-officer"]
         - name: "Change of profit-share eligibility (corporate to product, or the reverse)"
@@ -3991,8 +3987,7 @@ nodes:
           roles: ["mgmt:role/compliance-officer", "bss:role/regulatory-advisor"]
           gap: "Business Support's Legal advises Product Teams; whether it also advises the Management Team on terminations is not stated."
         - name: "Termination decision"
-          roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/employee-relations-investigator"]
-          gap: "The decision is reserved to the Management Team, but which role or group decides is not named; the termination-decision capability has no accountable role."
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/board-member", "mgmt:role/employment-and-separation-officer"]
         - name: "Execution of the termination"
           roles: ["mgmt:role/employment-and-separation-officer"]
         - name: "Offboarding"
@@ -4019,10 +4014,10 @@ nodes:
         - name: "Settlement of final pay, leave balance and benefits"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
           gap: "How profit share is treated for someone leaving mid-year is not decided."
-        - name: "Recovery of devices and removal of access"
-          roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Exit feedback"
           roles: ["mgmt:role/reward-and-retention-specialist"]
+        - name: "Recovery of devices and removal of access"
+          roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Closing and retention of the employee record"
           roles: ["mgmt:role/employment-and-separation-officer", "bss:role/records-manager"]
   - id: mgmt:journey/death-in-service
@@ -4070,16 +4065,16 @@ nodes:
         - name: "Determination of notice and consultation obligations"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/employment-and-separation-officer"]
           gap: "US federal and state notice rules depend on where people work, which is not listed."
-        - name: "Communication to the people affected and the company"
-          roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/brand-communications-steward"]
+        - name: "Communication to the people affected and the company, and start of well-being support"
+          roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/brand-communications-steward", "mgmt:role/well-being-and-safety-coordinator"]
         - name: "Termination decisions and execution"
           roles: ["mgmt:role/employment-and-separation-officer"]
-        - name: "Settlement of final pay and benefits"
-          roles: ["mgmt:role/payroll-and-benefits-administrator"]
-        - name: "Outplacement and well-being support"
+        - name: "Outplacement support"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/well-being-and-safety-coordinator", "mgmt:role/corporate-buyer"]
         - name: "Offboarding of each person"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/workplace-technology-administrator"]
+        - name: "Settlement of final pay and benefits"
+          roles: ["mgmt:role/payroll-and-benefits-administrator"]
   - id: mgmt:journey/employee-hr-enquiry
     type: Journey
     label: "Answering an employee's HR question"
@@ -18526,9 +18521,6 @@ edges:
     type: relates_to
     props:
       role: "Pay and time records for wage complaints"
-  - from: mgmt:capability/corrective-outcome-decisions
-    to: mgmt:role/employee-relations-investigator
-    type: owned_by
   - from: mgmt:role/payroll-and-benefits-administrator
     to: mgmt:capability/corrective-outcome-decisions
     type: relates_to
@@ -21110,11 +21102,6 @@ edges:
     props:
       stage: 1
   - from: mgmt:journey/people-strategy-and-workforce-planning
-    to: mgmt:capability/capital-allocation
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/people-strategy-and-workforce-planning
     to: mgmt:capability/membership-needs-assessment
     type: uses
     props:
@@ -21436,11 +21423,6 @@ edges:
       home: true
   - from: mgmt:journey/technical-team-placement
     to: mgmt:capability/technical-team-placement
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/technical-team-placement
-    to: tech:capability/graduate-intake
     type: uses
     props:
       stage: 1
@@ -22535,7 +22517,7 @@ edges:
     props:
       stage: 3
   - from: mgmt:journey/voluntary-separation
-    to: mgmt:capability/termination-execution
+    to: mgmt:capability/offboarding
     type: uses
     props:
       stage: 4
@@ -22558,22 +22540,22 @@ edges:
     to: mgmt:capability/joiner-and-leaver-setup
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/voluntary-separation
     to: bss:capability/access-revocation
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/voluntary-separation
     to: mgmt:capability/workplace-asset-register
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/voluntary-separation
     to: mgmt:capability/exit-feedback-collection
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: mgmt:journey/voluntary-separation
     to: mgmt:capability/employee-record-keeping
     type: uses
@@ -22600,7 +22582,7 @@ edges:
     props:
       stage: 2
   - from: mgmt:journey/death-in-service
-    to: mgmt:capability/termination-execution
+    to: mgmt:capability/offboarding
     type: uses
     props:
       stage: 3
@@ -22713,32 +22695,27 @@ edges:
     to: mgmt:capability/payroll-processing
     type: uses
     props:
-      stage: 6
+      stage: 8
   - from: mgmt:journey/collective-separation
     to: mgmt:capability/benefits-administration
     type: uses
     props:
-      stage: 6
+      stage: 8
   - from: mgmt:journey/collective-separation
     to: mgmt:capability/outplacement-support
     type: uses
     props:
-      stage: 7
-  - from: mgmt:journey/collective-separation
-    to: mgmt:capability/well-being-programmes
-    type: uses
-    props:
-      stage: 7
+      stage: 6
   - from: mgmt:journey/collective-separation
     to: mgmt:capability/corporate-purchasing
     type: uses
     props:
-      stage: 7
+      stage: 6
   - from: mgmt:journey/collective-separation
     to: mgmt:capability/offboarding
     type: uses
     props:
-      stage: 8
+      stage: 7
   - from: mgmt:journey/collective-separation
     to: mgmt:domain/human-resources
     type: relates_to
@@ -30075,12 +30052,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (stages 5 and 6)"
       note: "The Management Team's agreement of the plan (stage 5) comes before any collective measure it calls for (stage 6). Mere order."
-  - from: mgmt:capability/workforce-planning
-    to: mgmt:capability/capital-allocation
-    type: requires
-    props:
-      basis: "ontologies/management/knowledge-graph/graph.yaml (workforce-planning relates_to capital-planning; capital-allocation description); contract precondition 2"
-      note: "The plan must fit the funding envelopes, which capital allocation sets."
   - from: mgmt:capability/investment-case-management
     to: mgmt:capability/workforce-planning
     type: precedes
@@ -30868,18 +30839,6 @@ edges:
       basis: "mgmt:catalog/contract/termination-execution precondition 1; mgmt:catalog/invariant/only-management-ends-employment"
       note: "A termination is carried out only on a recorded decision of the Management Team."
   - from: mgmt:capability/termination-execution
-    to: mgmt:capability/payroll-processing
-    type: triggers
-    props:
-      basis: "graph edge termination-execution to mgmt:subdomain/payroll-benefits (settlement of final pay and benefits); mgmt:catalog/contract/termination-execution guarantee 3"
-      note: "Carrying out a termination passes the settlement of final pay to Payroll & benefits (stage 6)."
-  - from: mgmt:capability/termination-execution
-    to: mgmt:capability/benefits-administration
-    type: triggers
-    props:
-      basis: "same graph edge; mgmt:catalog/contract/termination-execution guarantee 3"
-      note: "Carrying out a termination passes the settlement of benefits to Payroll & benefits (stage 6)."
-  - from: mgmt:capability/termination-execution
     to: mgmt:capability/outplacement-support
     type: precedes
     props:
@@ -30909,18 +30868,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
       note: "Order of the journey only (stages 7 and 8)."
-  - from: mgmt:capability/payroll-processing
-    to: mgmt:capability/offboarding
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
-      note: "Order of the journey only (stages 6 and 8). Offboarding's own graph edge has it pass the ending of pay and benefits to Payroll & benefits, which points the other way: see for_steward."
-  - from: mgmt:capability/benefits-administration
-    to: mgmt:capability/offboarding
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
-      note: "Order of the journey only (stages 6 and 8); same caveat."
   - from: mgmt:capability/well-being-programmes
     to: mgmt:capability/collective-separation-measures
     type: requires
@@ -31331,12 +31278,6 @@ edges:
       note: "The remaining balance is stated before final pay is settled."
   - from: mgmt:capability/leave-administration
     to: mgmt:capability/benefits-administration
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/voluntary-separation stage 4"
-      note: "Both are in stage 4 of the journey; no source orders them."
-  - from: mgmt:capability/leave-administration
-    to: mgmt:capability/termination-execution
     type: parallel_with
     props:
       basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/voluntary-separation stage 4"
@@ -36424,3 +36365,88 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9, 10)"
       note: "A team's offer through cross-team improvement sharing starts a walk; a walk is optional and starts on a team's offer or request."
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/termination-decision
+    type: relates_to
+    props:
+      role: "Decision of a termination together with the CTO, by consensus, with no tie-breaker"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1); domain map, Decisions from review, \"Who decides a termination?\""
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/termination-decision
+    type: relates_to
+    props:
+      role: "Decision of a termination together with the CEO, by consensus, with no tie-breaker"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1); domain map, Decisions from review, \"Who decides a termination?\""
+  - from: mgmt:role/board-member
+    to: mgmt:capability/termination-decision
+    type: relates_to
+    props:
+      role: "Decision of a C-level executive's termination"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1); domain map, Decisions from review, \"Who decides a termination?\""
+  - from: mgmt:capability/offboarding
+    to: mgmt:capability/payroll-processing
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)"
+      note: "Offboarding hands final pay to Payroll & benefits for every leaver."
+  - from: mgmt:capability/offboarding
+    to: mgmt:capability/joiner-and-leaver-setup
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)"
+      note: "Offboarding gives the leaver signal that starts joiner-and-leaver setup."
+  - from: mgmt:capability/offboarding
+    to: mgmt:capability/device-provisioning-and-lifecycle
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)"
+      note: "Offboarding starts the recovery of the leaver's devices."
+  - from: mgmt:capability/offboarding
+    to: bss:capability/access-revocation
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)"
+      note: "Offboarding gives the leaver signal that starts access revocation."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: bss:capability/access-revocation
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)"
+      note: "Joiner and leaver setup triggers access revocation for a leaver, a move and a hire that does not go ahead."
+  - from: mgmt:capability/exit-feedback-collection
+    to: bss:capability/access-revocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)"
+      note: "Exit feedback is asked before access is recovered."
+  - from: mgmt:journey/collective-separation
+    to: mgmt:capability/well-being-programmes
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:role/employee-relations-investigator
+    to: mgmt:capability/corrective-outcome-decisions
+    type: relates_to
+    props:
+      role: "Investigation findings behind the outcome; someone other than the investigator decides it"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)"
+  - from: mgmt:journey/tax-obligation-in-new-jurisdiction
+    to: mgmt:capability/payroll-tax-withholding
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/technical-team-placement
+    to: tech:capability/graduate-intake
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/employee-transfer-between-teams
+    to: tech:capability/advancement-and-transfer-reporting
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/employee-transfer-between-teams
+    to: mgmt:capability/advancement-outcome-intake
+    type: uses
+    props:
+      stage: 1
