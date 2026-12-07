@@ -103,35 +103,29 @@ operations:
     open_note: ""
 
   - id: "bss:operation/legal-obligation-tracking/propose-obligation-view-change"
-    purpose: "Put a change to the view of the obligations that bind Durion, drawn from the service's assessment, before the Regulatory advisor."
+    purpose: "Put the change, as the service assessed it and with its jurisdiction, before the Regulatory advisor to be passed to Compliance."
     kind: command
     when_to_use: >-
-      Use it when the service's assessment is recorded and the view is to be brought up to
-      date from it, with the jurisdiction of each obligation. Nothing changes until a
+      Use it when the service's assessment is recorded and the change is to be stated for
+      Compliance, with the jurisdiction of each obligation. Nothing is passed on until a
       person approves it.
     when_not_to_use: >-
       Do not use it to add an obligation the service did not assess, or to choose a US
-      state where the states involved are not recorded.
+      state where the states involved are not recorded. It keeps no view of its own.
     inputs:
       - fact: "The outside service's assessment"
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
         required: always
-      - fact: "The published version of the obligations register"
-        from: "mgmt:subdomain/compliance"
-        personal_data: false
-        required: conditional
-        note: "When a version is published."
     outputs:
       - fact: "The proposed change to the view, awaiting the Regulatory advisor's approval"
         to: "bss:role/regulatory-advisor"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 4]
     errors:
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
       - "bss.undecided.jurisdictions-involved-not-listed"
-      - "mgmt.undecided.register-and-advisory-view-differ"
     permission: "bss:permission/legal-obligation-tracking/propose-obligation-view-change"
     callers:
       roles:
@@ -143,9 +137,9 @@ operations:
       required: true
       approver_role: "bss:role/regulatory-advisor"
       moment: before_effect
-      what_is_approved: "The change to the view, before it stands or is passed on."
-    open: true
-    open_note: "What the view is beside the obligations register, and which is the source when they differ, is open (contract open question 1)."
+      what_is_approved: "The assessed change, before it is passed on."
+    open: false
+    open_note: "Closed by Legal 14 (7 December 2026): Compliance's obligations register is the single source and no view is kept here. The operation and fact ids still say 'view'; a rename is for the generators (survey knock-on notes, bss-legal)."
 
   - id: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
     purpose: "Approve a change to the view so that it stands and is passed to Compliance, and to Privacy & data protection and Contract support where it concerns them."

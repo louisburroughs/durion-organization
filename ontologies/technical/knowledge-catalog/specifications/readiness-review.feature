@@ -7,12 +7,13 @@
 #          ontologies/technical/domain-models/context-map.md (Mentoring & skill growth to Advancement &
 #          transfer pathways, "readiness"),
 #          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
-#          Growing a member's skills through mentoring and experiments)
+#          Growing a member's skills through mentoring and experiments),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1, 3 and 5)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
 # Not covered, because undecided: what the published criteria are and whether transfer has criteria of its
-# own; who besides the Capability assessor takes part in the judgement; who may ask for a review and when;
-# a finding the member disputes; how long a finding stands; readiness to advance (who decides an
-# advancement is not recorded).
+# own; who may ask for a review and when; a finding the member disputes; the length of the period after
+# which a finding lapses (the lapse itself is decided); how a finding for an advancement reaches the team's
+# consensus.
 # See Open questions in capabilities/readiness-review.md.
 Feature: Readiness review
 
@@ -43,3 +44,22 @@ Feature: Readiness review
     When no Product Team and not the Business Support Team has selected the member
     Then the member remains a member of the Technical Team
     And no transfer is decided by the finding
+
+  Scenario: A finding of ready lapses after the set period
+    Given the Capability assessor found a member ready
+    And the set period for a readiness finding has passed
+    When the member's readiness is asked for
+    Then the member is not a ready member on that finding
+    And a new readiness review is needed before the member is made available for selection again
+
+  Scenario: Being found ready to advance decides no advancement
+    Given the Capability assessor has found a member ready to advance
+    When the member's advancement is to be decided
+    Then the Technical Team decides it by consensus
+    And the finding alone advances nobody
+
+  Scenario: A readiness finding stays in the Technical Team
+    Given the Capability assessor has made a readiness finding for a member
+    When the Technical Team reports to the Management Team
+    Then the finding is kept in the Technical Team's own record
+    And the finding is not sent to the Management Team

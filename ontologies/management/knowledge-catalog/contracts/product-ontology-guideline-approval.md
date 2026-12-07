@@ -17,11 +17,13 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - guidelines/product-ontology/README.md
   - CLAUDE.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
 ---
 
 # Product-ontology guideline approval: capability contract
 
-Promises the Technical Team, Governance and every Product Team that a product-ontology guideline becomes a standard every product ontology follows only on a Standards role holder's decision after a review against the existing guidelines and recorded decisions; that a guideline not approved stays Proposed, with the reasons; and that an approval passes to publication.
+Promises the Technical Team, Governance and every Product Team that a product-ontology guideline becomes a standard every product ontology follows only on the Management Team's consensus decision in Standards, with the CTO's agreement, after a review against the existing guidelines and recorded decisions and a check against security policies and obligations (decisions-steward-survey.md, Shared Operations 1 and 2); that a guideline not approved stays Proposed, with the reasons; and that an approval passes to publication.
 
 ## Inputs
 
@@ -30,8 +32,9 @@ Promises the Technical Team, Governance and every Product Team that a product-on
 | The proposed guideline | A new product-ontology guideline, or a change to one, as the Technical Team proposes it | Technical Team, Knowledge Engineering (`tech:capability/product-ontology-guideline-drafting`). Open: whether directly or through Technical standards (open question 3) | no | always |
 | The existing guidelines and recorded decisions | The guidelines with their Established or Proposed tags, and the Decisions from review the proposal must fit | Governance (this repository) | no | always |
 | The result of the consistency checks | Whether the ontology checks pass on the proposal (`tech:capability/ontology-consistency-checking`, journey stage 2) | Technical Team, Knowledge Engineering | no | Open: whether it is required (open question 5) |
-| Technical judgement | The Chief technology officer's judgement on the proposed guideline (graph, contributing role) | `mgmt:role/chief-technology-officer` | no | Open: whether it is required for every guideline (entry, open question 6) |
-| Product Teams' views | What the Product Teams' ontology stewards say about the proposal | Open (journey gap, stage 2) | no | Open (open question 1) |
+| The CTO's agreement | That the CTO agrees with the decision | `mgmt:role/chief-technology-officer` | no | always, for an approval (Shared Operations 1) |
+| The published security policies and obligations | What the proposal is checked against before the decision | Security policy & risk (Business Support) and Compliance; no context-map row yet carries the security policies to Standards | no | always (Shared Operations 2) |
+| Product Teams' views | What the Product Teams' ontology stewards say about the proposal, as the Technical Team's proposal records it | Technical Team, in the proposal (Shared Operations 2) | no | when the proposal records any |
 
 ## Outputs
 

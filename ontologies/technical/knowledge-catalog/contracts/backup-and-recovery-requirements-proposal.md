@@ -115,5 +115,5 @@ Edges to other capabilities of `mgmt:journey/technical-standard-approval`. Repor
 3. Which specialist subdomain drafts (decided that one does, not which; Architecture & Standards 4), and no row from Reliability & observability practices (entry, open question 3): precondition 4.
 4. What the requirements hold (entry, open question 4).
 5. Consultation before submission (entry, open question 5).
-6. Which Management capability decides (entry, open question 6).
-7. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 to 6 on draft domain maps and a draft Management policy.
+6. Which Management node is Standards' one approval capability (decided in principle, Architecture & Standards 4; entry, open question 6).
+7. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 to 6 on draft domain maps and a draft Management policy; guarantee 7 on a Board decision of 7 December 2026.

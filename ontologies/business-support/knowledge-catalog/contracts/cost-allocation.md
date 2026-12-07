@@ -80,14 +80,14 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 
 ## Related capabilities
 
-Edges within `mgmt:journey/yearly-pay-rate-adjustment` only.
+Edges within `mgmt:journey/yearly-pay-rate-adjustment` only. By the decision of 7 December 2026 (Financial Advisory 1) this capability leaves stage 2 of that journey, so all four edges are to be removed from the graph (listed in the survey knock-on notes).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `mgmt:capability/role-and-pay-frameworks` | precedes | `bss:capability/cost-allocation` | Stage 1 comes before stage 2. Not `requires`: no source says what stage 1 hands to this capability (Open question 1) |
-| `bss:capability/cost-allocation` | parallel_with | `mgmt:capability/cash-flow-and-treasury-management` | Same stage 2; neither is named as the other's input |
-| `bss:capability/cost-allocation` | precedes | `mgmt:capability/pay-and-reward-decisions` | Stage 2 comes before stage 3. Not `requires`: no precondition of the pay and reward decisions contract rests on an allocation |
-| `bss:capability/cost-allocation` | precedes | `mgmt:capability/consensus-decision-making` | Stage 2 comes before stage 3; order only |
+| `mgmt:capability/role-and-pay-frameworks` | precedes (to be removed) | `bss:capability/cost-allocation` | Stage 1 comes before stage 2 |
+| `bss:capability/cost-allocation` | parallel_with (to be removed) | `mgmt:capability/cash-flow-and-treasury-management` | Same stage 2 |
+| `bss:capability/cost-allocation` | precedes (to be removed) | `mgmt:capability/pay-and-reward-decisions` | Stage 2 comes before stage 3 |
+| `bss:capability/cost-allocation` | precedes (to be removed) | `mgmt:capability/consensus-decision-making` | Stage 2 comes before stage 3 |
 
 Outside this journey, the Product P&L reporting contract's precondition 3 names this capability; that edge belongs to the journeys both are used in and is not reported here.
 
@@ -103,8 +103,8 @@ Outside this journey, the Product P&L reporting contract's precondition 3 names 
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. Whether the method applies to a planned cost, and how the yearly adjustment reaches each team's budget and P&L (entry, open questions 1 and 2). Stage 2 of the journey uses this capability on a cost that is not in the books, and no context-map row carries the proposed rates or their cost in, or an allocation out. Would change stage 2 and add a scenario.
-2. The cost allocation method: not defined, and who agrees it is not decided (entry, open question 3). Would decide whether precondition 1 can ever hold, and may move the method's ownership to the Management Team's profit rules.
+1. *Decided 7 December 2026 (Financial Advisory 1):* the method does not apply to a planned cost; the yearly adjustment is costed in Pricing, budgeting & expense advisory. How the adjustment then reaches each team's budget and P&L stays open (entry, open question 2).
+2. The cost allocation method: not defined, and who agrees it is not decided (entry, open question 3). May move the method's ownership to the Management Team's profit rules. Until it is agreed, the interim method applies (Financial Advisory 2).
 
 Parked:
 

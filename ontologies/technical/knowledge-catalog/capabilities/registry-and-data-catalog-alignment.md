@@ -49,6 +49,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, with **determinis
 
 - In this journey: a business data asset has an owner, a steward and a classification (stages 2 and 3) and reaches stage 4, "Catalog entry and alignment with the semantic model registry", where the data catalog records it and, where a model was offered for it, the registry records that model (`bss:journey/business-data-asset-onboarding`).
 - In its home journey: "A review point is reached, or either the registry or the data catalog changes" (`tech:journey/registry-data-catalog-alignment`, trigger). The review points are not recorded.
+- A data asset is retired in the data catalog: the retirement triggers a comparison (Knowledge Engineering 5; `bss:journey/business-data-asset-onboarding`, stage 7).
 
 ## Ends when
 
@@ -62,10 +63,10 @@ Settled by a domain map, a context map or a catalog rule:
 - **The model is the governing team's.** Alignment changes the registry's record of a model, never the model's meaning; a difference that would need the model changed goes to its governing team ([policy](../policies/shared-semantic-models-are-governed-by-the-team-that-built-them.md), point 1).
 - **No product ontology moves.** Neither the catalog nor the registry takes over a product ontology ([Business Support policy](../../../business-support/knowledge-catalog/policies/data-catalog-leaves-product-ontologies-with-their-teams.md)).
 - **Approval before effect.** No proposed alignment changes anything until the Semantic registry curator approves it (graph mode, candidate).
+- **Neither side changes the other automatically.** When the registry and the data catalog disagree, neither the Shared semantic model registry nor the data catalog changes the other automatically: a comparison lists the difference, and the model's governing team is told. A data asset's retirement in the data catalog triggers that comparison (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 5).
 
 Not settled; each is an open question:
 
-- **Which side changes when they disagree:** "Which side changes when they disagree is not decided; the context map has no agreed message for this" (gap, `tech:journey/registry-data-catalog-alignment`, stage 3; Open questions 1).
 - The knowledge formats of the registry and of the data catalog (Open questions 2).
 - Whether the Data steward also approves, or only receives, a listed difference (Open questions 3).
 - What is aligned for an asset with no registered model (Open questions 4).

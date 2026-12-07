@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - CLAUDE.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
 ---
 
 # Organization ontology stewardship: capability contract
@@ -29,7 +30,7 @@ Promises every team and every agent that reads the organization ontology that wh
 | A recorded decision | A row in a domain map's "Decisions from review" | The steward's answer; in the limits journey, the Management Team's decision on the limits (stage 4) | no | when the change states something as decided |
 | A drafted change | A draft; never the organization ontology | An agent or a person, for the Governance rules steward (graph, mode reason; candidate) | no | always |
 | The result of the repository's checks | Pass or fail, per check | The repository's own tooling (`CLAUDE.md`, Checks); methods and validation tooling from the Technical Team's Knowledge Engineering (graph). Open: no context-map row | no | before a change is in the repository |
-| The approval, or the return | A role holder's decision on the drafted change | Governance rules steward (candidate). Open: who approves (entry, open question 1) | no | before a change is in the repository |
+| The approval, or the return | For an editorial or generated change, the Governance rules role's decision; for a scope or responsibility change, the Management Team's consensus (Strategy & Governance 3) | Governance rules steward (candidate role); Consensus decisions & escalation (Management Team) | no | before a change is in the repository |
 | Approval of a guideline | That Standards has approved a product-ontology guideline | Standards (context-map row "Approval of standards"; graph) | no | when a guideline is to be marked Established |
 
 ## Outputs
@@ -44,7 +45,7 @@ Promises every team and every agent that reads the organization ontology that wh
 ## Preconditions
 
 1. For a change to state something as decided: the decision is recorded in a "Decisions from review" table ("A proposal is not recorded as a decision"; `CLAUDE.md`, invention rule).
-2. For a change to be in the repository: a role holder has approved it ("A drafted change that is not approved is not in the organization ontology"). Open: who.
+2. For a change to be in the repository: it has been approved, an editorial or generated change by the holder of the Governance rules role and a scope or responsibility change by the Management Team's consensus ("A drafted change that is not approved is not in the organization ontology"; "An editorial or generated change becomes authoritative on the Governance rules role's approval"; "A scope or responsibility change becomes authoritative only on the Management Team's consensus"; Strategy & Governance 3).
 3. For a change to be in the repository: the repository's checks pass on it ("A recorded decision is carried into the organization ontology"; `CLAUDE.md`, Checks).
 4. For a product-ontology guideline to be marked Established: a recorded decision, the guideline having been proposed by the Technical Team and approved in Standards (`CLAUDE.md`, Product ontology guidelines). No scenario.
 

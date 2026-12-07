@@ -14,6 +14,8 @@ sources:
   - mgmt:catalog/contract/member-departure-handover
   - mgmt:catalog/contract/responsibility-deputy-cover
   - mgmt:catalog/contract/budget-spend-tracking
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2, 3, 11)
+  - ontologies/management/domain-models/domain-map.md (Decisions from review, 7 December 2026: when the Management Team cannot reach consensus on its own matter, whether the CEO's or the CTO's answer settles it)
 ---
 
 # Team work planning
@@ -40,7 +42,7 @@ Candidates from the graph; none is agreed.
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft and sequence the plan from decisions and deadlines; members approve priorities before it binds them."
 
-The reason says "members approve"; the mode needs an approving role. *Proposed:* the Management Team work coordinator, as the accountable role, approves for the members. Whether the members approve their plan by consensus, or one role approves for them, is not recorded (open question 2).
+The members approve the team's work plan by consensus (steward survey decision, Team Management 3). The tool design names the work coordinator as the role that records the members' consensus, because the graph has no role for a member as such; the coordinator does not approve for them.
 
 ## Starts when
 

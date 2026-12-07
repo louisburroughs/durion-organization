@@ -18,6 +18,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/domain-map.md
   - guidelines/product-ontology/02-lifecycle.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
 ---
 
 # Shared model registration: capability contract

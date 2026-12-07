@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
 ---
 
 # Capacity planning practice: capability contract
@@ -33,7 +34,7 @@ Promises every Product Team that a capacity planning practice and its tooling of
 | A drafted capacity planning practice | A practice for forecasting a product's load, planning its capacity and cost and comparing actual use with the forecast, with its tooling, drafted with AI | Reliability & observability practices, same subdomain (graph mode reason) | no | always |
 | Load and usage metrics tooling | Tooling that gives a team its load and usage metrics for comparison with the forecast | Observability tooling engineer (`tech:role/observability-tooling-engineer`; graph, contributing role), same subdomain | no | Open: whether offered here or in Monitoring tooling provision (entry, open question 3) |
 | The approval or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
-| That the offered practices are asked for | A Product Team that plans growth, a launch or a cost review looks for the capacity planning practices on offer (journey trigger) | SRE and DevOps, Product Teams. Open: by which row (entry, open question 2) | no | when a team asks |
+| That the offered practices are asked for | A Product Team that plans growth, a launch or a cost review looks for the capacity planning practices on offer (journey trigger) | SRE and DevOps, Product Teams, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1) | no | when a team asks |
 
 ## Outputs
 

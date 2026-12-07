@@ -24,6 +24,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4)
 ---
 
 # Customer account reviews: capability contract
@@ -36,7 +38,8 @@ Promises a customer and the Customer success partner that a review of the value 
 | --- | --- | --- | --- | --- |
 | The account | A customer with Customer success & accounts | Customer success & accounts (handed over as a new account; `pt:catalog/contract/account-health-monitoring`, precondition 1) | Open: yes where the customer is a person or a contact is named | always |
 | That a review is due or requested | An account review has fallen due or been requested | Open: how often reviews fall due and who may request one are not recorded (open question 1) | no | for a review |
-| The at-risk flag | That the account's recorded health shows it at risk | Account health monitoring (same subdomain); Customer success partner | Open, as above | for a diagnosis |
+| The at-risk flag | That the account's recorded health shows it at risk, or that a risk was seen in a review (which counts as a flag; steward survey, Customer Experience 4) | Account health monitoring (same subdomain); Customer success partner | Open, as above | for a diagnosis |
+| The customer's agreement to a support case | That the customer agrees a support case be opened for it | External party: customers (context map, section 3: "renewals, reviews") | yes; the customer's contact | to open a support case for the customer |
 | Account health and usage evidence | The account's health with the signals it rests on, usage insights and customer findings | Account health monitoring (same subdomain); Business analytics, Business analyst (*Customer account review cycle*, stage 1; *Recovering an at-risk account*, stage 1). Open: no context-map row from Business analytics (open question 4) | Open (`pt.undecided.customer-data-use-in-analysis`) | always |
 | What a contract obliges | The obligations in the customer's register entry | Sales & customer contracts (customer contract register; graph: read for account reviews). Open: no context-map row (open question 4) | Open, as above | when the review touches the terms |
 | The account's support history | Support cases bearing on the risk | Customer support; Support specialist (*Recovering an at-risk account*, stage 2; same domain) | Open, as above | for a diagnosis, when there is any |

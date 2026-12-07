@@ -71,17 +71,15 @@ All codes below are new with this contract, except where marked (exists).
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A plan is to be drafted and the team's work items and expected demand are not set out | `bss.not-ready.own-work-items-not-set-out` | No plan is drafted | Have them gathered, then start again. Which capability sets them out is Open (open question 1) |
-| A plan is to take effect and the draft or revision has not been approved | `bss.not-ready.own-work-plan-not-approved` | The current plan stands (guarantee 2) | Put the draft to the Business Support work coordinator |
-| A plan is asked for and the team has no current work plan | `bss.not-found.own-work-plan-not-found` | Nothing changes | Have a plan drafted and approved |
+| A plan is to take effect and the team has not agreed the draft or revision by consensus | `bss.not-ready.own-work-plan-not-approved` | The current plan stands (guarantee 2) | Put the draft to the team's consensus decision |
+| A plan is asked for and the team has no current work plan | `bss.not-found.own-work-plan-not-found` | Nothing changes | Have a plan drafted and agreed by the team |
 | The plan is asked to allocate a responsibility or to change a TMLU commitment | `bss.declined.own-work-plan-changes-no-commitment` | No responsibility is allocated and no commitment changed (guarantee 4) | Take it to Responsibility allocation, or to TMLU review and TMLU negotiation |
 | The team's available capacity is needed for the draft and is not set out | `bss.not-ready.team-capacity-not-set-out` (exists) | No draft relies on an assumed capacity | Have it set out in Project management (Team capacity planning) |
-| It matters to the caller how the team approves its plan | `bss.undecided.own-work-plan-approval-by-team` | Open; nothing takes effect on the caller's assumption | Stop and raise the open question (open question 2) |
-| It matters whether the plan is drafted before or after work is matched to commitments | `bss.undecided.own-planning-and-matching-order` | Open | Stop and raise the open question (open question 4) |
 | A leave or an absence is to be planned around, and no source says how its notice reaches work planning | `bss.undecided.departure-or-absence-notice-to-team` (exists) | Open; no reason for an absence is taken in | Stop and raise the open question |
 
 ## Rules enforced
 
-No policy or invariant in a catalog governs this capability. Guarantee 2 rests on the graph's mode, a candidate. Guarantee 4 rests on the domain map's split between Project management and Responsibilities & TMLUs and on the planning cycle's stage 5.
+No policy or invariant in a catalog governs this capability. Guarantees 1 and 2 rest on the steward survey, Team Management 4; guarantee 6 on Team Management 8; guarantee 7 on Team Management 10. Guarantee 4 rests on the domain map's split between Project management and Responsibilities & TMLUs and on the planning cycle's stage 5.
 
 ## Related capabilities
 
@@ -105,9 +103,9 @@ The edge `bss:capability/responsibility-allocation` precedes `bss:capability/tea
 ## Open questions
 
 1. No context-map row brings work items or demand to Project management from Service Management; the first input rests on a journey only.
-2. How the team approves its plan: by consensus, or through the accountable role. The approving role here is *Proposed*.
+2. Settled; no longer open: the team agrees its plan by consensus and the work coordinator confirms the record (steward survey, Team Management 4).
 3. The planning period and its cadence.
-4. Whether the plan is drafted and approved before or after work is matched to commitments.
+4. Settled; no longer open: work is planned first, then matched (guarantee 6; steward survey, Team Management 8).
 5. What the plan may hold about a member, and whether an AI agent drafting it may read members' commitments.
 6. Whether the hand-overs inside Team Management need an agreed message.
 7. Guarantee 5 has no scenario.

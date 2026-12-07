@@ -19,11 +19,14 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
 ---
 
 # Term sheet negotiation: capability contract
 
-Promises the corporation that a term sheet is agreed with a prospective investor only by a person who may bind the company, with the terms assessed against the capital plan first, and that modelling or comparing terms agrees nothing. It files no offering and receives no capital. The grouping of inputs and outputs is *Proposed*.
+Promises the corporation that a term sheet is agreed with a prospective investor only after the Management Team's consensus and the board's approval, by a person who may bind the company, with the terms assessed against the capital plan first and the documents supported by outside legal counsel and cleared at the compliance gate, and that modelling or comparing terms agrees nothing. It files no offering and receives no capital. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -33,8 +36,10 @@ Promises the corporation that a term sheet is agreed with a prospective investor
 | The capital plan and the funding need | What the terms are assessed against (context map: "Funding needs") | Capital planning (same domain); Treasurer | no | always |
 | The assessment of the terms against the capital plan | The Treasurer's assessment (graph, candidate role edge) | Capital planning (same domain); Treasurer | no | always, before a term sheet is agreed |
 | That the person agreeing may bind the company | The answer to a check of signing authority (yes / no) | Governance (signing authority register). Open: no row carries it to New investor relations, and nothing records who may sign financing documents (entry, open question 1) | yes (it is about a person; held in Governance) | always, before a term sheet is agreed |
-| Legal advice on the terms | Open: no capability covers it (entry, open question 2) | Open | no | Open |
-| Approval of the terms by the board or by consensus | Open: whether one is needed (entry, open question 3) | Open | no | Open |
+| Legal support of the term sheet and financing documents | That outside legal counsel has supported them (Finance & Investor Relations 2) | External party: outside legal counsel. Open: the route by which counsel is instructed | no | always, before a term sheet is agreed |
+| The Management Team's agreement of the terms | That the Management Team agreed them by consensus (Finance & Investor Relations 2) | Consensus decisions & escalation (Team Management) | no | always, before a term sheet is agreed |
+| The board's approval of the terms | That the board approved them, brought back through Board reporting (Finance & Investor Relations 2) | Governance (Board reporting) | no | always, before a term sheet is agreed |
+| That the term sheet has cleared the compliance gate | The gate's result for the document (Finance & Investor Relations 14) | Compliance (Outbound disclosure compliance check) and Governance | no | always, before a term sheet goes to the investor |
 
 ## Outputs
 

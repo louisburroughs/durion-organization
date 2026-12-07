@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/hiring-and-interviewing-training]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5)]
 ---
 
 # Hiring and interviewing training and materials
@@ -29,7 +29,7 @@ Candidate, from the graph: **AI-led and human-approved**, with **AI-assisted** a
 
 ## Starts when
 
-A team asks for hiring or interviewing training or materials, typically ahead of filling a vacancy; or the team picks up the published materials when it interviews (in `pt:journey/member-hiring`, stage 5).
+A team asks for hiring or interviewing training or materials, typically ahead of filling a vacancy; or the team picks up the published materials when it interviews (in `pt:journey/member-hiring`, stage 5). The materials are also revised when an employment obligation they rest on changes: People-practice training & materials reads the Management Team's Compliance published obligations register directly and asks Regulatory & compliance advisory only when it needs an explanation; revision does not wait for one (decided 7 December 2026, steward survey People Enablement 3).
 
 ## Ends when
 
@@ -41,6 +41,8 @@ The team's members have been trained and hold the current materials. The intervi
 - The materials follow the Management Team's role and pay frameworks; where they differ, `bss:capability/role-and-pay-framework-alignment` corrects them.
 - Screening follows the same practices teams are trained in (context map, section 1, "screening guides").
 - Programmes and materials from outside training providers come through an anti-corruption layer (context map, section 3); adapting them is a separate candidate capability.
+- Privacy: the people-practice trainer works from Privacy & data protection's published requirements, asks the Privacy officer when unsure, and checks each release against them at approval. Revision may go ahead while no requirement is published (People Enablement 4).
+- Publication: People-practice training & materials publishes and versions each release itself, marks a release "under revision" when an obligation it rests on changes, and tells teams and screeners what changed. Service catalog publication lists the service only and changes only if the service changes (People Enablement 5).
 
 ## Rules it depends on
 

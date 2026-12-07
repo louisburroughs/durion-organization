@@ -132,10 +132,10 @@ No edge to `tech:capability/consensus-decision-making` (stage 2): whether the te
 3. Whether the review may itself revise a TMLU (graph description "revising it"; `tech:journey/long-absence-cover`, stage 4, has no negotiation and no team agreement), against the TMLU record keeping contract, which records only an agreed TMLU.
 4. Whether the review waits for the pay and reward decision (stage 4).
 5. Who takes part in the review conversation, who may ask for a review, and how its result is reached. For the TMLU procedures, which are not in a catalog.
-6. What follows when the member disagrees with the result, and when a review that shows commitments not met becomes a shortfall (`tech:journey/tmlu-commitment-shortfall`).
-7. The review interval: set by Management's TMLU procedures, not stated, and no context-map row brings it to the team.
+6. What follows when the member disagrees with the result, and when a review that shows commitments not met becomes a shortfall (`tech:journey/tmlu-commitment-shortfall`). A shortfall is raised by a member or the team, not by tracking (Team Management 12).
+7. The review interval: set by Management's TMLU procedures, not stated. Governance tells each team's Responsibilities & TMLUs of the procedures directly (Team Management 10); the context-map row is not yet added.
 8. What an AI agent may read to gather evidence, and who in the team may see the content of a member's TMLU (TMLU record keeping contract, open question 3).
-9. No context-map row carries Business Support's review facilitation to the Technical Team (the Business Support map's row "TMLU negotiation & reviews" is with Product Teams only), the TMLU procedures from Governance, or a recognised advancement from Advancement & transfer pathways.
+9. No context-map row carries Business Support's review facilitation to the Technical Team (the Business Support map's row "TMLU negotiation & reviews" is with Product Teams only), the TMLU procedures from Governance, or a recognised advancement from Advancement & transfer pathways. The first two are decided (Team Management 9 and 10) and wait for pass 2; the third is open.
 10. Guarantees 5 and 6 have no scenario in the specification.
 11. Where the result of a review is recorded and for how long: the TMLU record keeping contract covers the TMLU itself; whether a review's result is part of the TMLU record, and under the same retention, is not stated.
 12. Employment-record law for a record of a review (US federal and the states involved, not listed; Canada by province): none is stated. The RAG holds no source.

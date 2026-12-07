@@ -62,8 +62,10 @@ Nothing leaves the subdomain from this capability. The funds cross to Marketing 
 3. The split is the team's own decision: neither Business Support nor the Management Team decides it, and it changes only by the team's consensus (scenario "The allocation is the team's own decision"; `pt:catalog/policy/team-allocates-its-own-profit-participation`).
 4. The split pays nobody and commits no fund: no bonus is paid on it alone, and bonuses are paid only on bonus allocations sent to Payroll & benefits (scenario "Agreeing the split pays nobody"; `pt:catalog/policy/bonus-structure-within-corporate-rules`, point 5).
 5. The split does not change what was calculated: the team allocates the profit participation Business Support calculated and calculates none itself (scenario "There is nothing to split before the profit participation is calculated"; Management Team's policy on the rules, points 1 and 2).
+6. A stake every member shares in the split is declared and does not stop the decision; only a stake particular to one member counts under Governance's conflict-of-interest rule (scenario "A stake every member shares does not stop the split"; Finance 2).
+7. A correction to bonus allocations sent but not yet paid that would change the split is sent only after the team has agreed the changed split by consensus; until then the agreed split is unchanged (scenario "A correction to sent bonus allocations that changes the split needs the team's consensus"; Finance 4).
 
-It promises nothing about a nil share or a loss, about what is left unallocated, or about changing an agreed split (questions 2, 3 and 5).
+It promises nothing about a nil share or a loss, about what is left unallocated, or about changing an agreed split after payment or after funds are committed (questions 2, 3 and 5).
 
 ## Error behaviour
 
@@ -79,8 +81,9 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A split is looked for and none, proposed or agreed, exists for the period | `pt.not-found.profit-share-split-not-found` (*new*) | Nothing is returned | Check whether the profit participation was calculated |
 | The calculated profit participation is nil or a loss | `pt.undecided.profit-share-split-without-distributable-profit` (*new*) | Open: nothing is allocated on an assumption | Stop and raise the open question (question 2) |
 | A portion is proposed for a use other than marketing, bonuses or R&D, or part of the share is left unallocated | `pt.undecided.profit-share-use-or-remainder-undefined` (*new*) | Open | Stop and raise the open question (question 3) |
-| An agreed split is to be changed after bonus allocations have been sent or funds committed | `pt.undecided.profit-share-split-revision` (*new*) | The agreed split stays as it is | Stop and raise the open question (question 5) |
-| A member's personal stake in the split is raised | `pt.undecided.personal-stake-in-decision` | Open (defined in the contract for Consensus decision-making) | Stop and raise the open question |
+| A correction to sent, unpaid bonus allocations would change the split and the team has not agreed the changed split | `pt.not-ready.profit-share-split-not-agreed` | The agreed split stays as it is; the correction is not sent (guarantee 7) | Bring the changed split to the team's consensus decision |
+| An agreed split is to be changed after bonuses are paid or funds committed | `pt.undecided.profit-share-split-revision` | The agreed split stays as it is | Stop and raise the open question (question 5) |
+| A stake particular to one member in the split is raised | `pt.undecided.personal-stake-in-decision` | Open: how it is handled is the content of Governance's rule. A shared stake raises no error (guarantee 6) | Stop and raise the open question |
 
 Failures of the calculation are defined by Business Support's contract, not here.
 

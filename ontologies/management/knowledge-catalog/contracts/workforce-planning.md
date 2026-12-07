@@ -85,7 +85,7 @@ No input or output is about a named person. The plan is of roles; the people who
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Workforce planning | requires | Capital allocation (`mgmt:capability/capital-allocation`) | The plan must fit the funding envelopes, which capital allocation sets (precondition 2; graph) |
+| Workforce planning | requires | Capital allocation (`mgmt:capability/capital-allocation`) | Was: the plan must fit the funding envelopes. Steward survey Human Resources 15 removes the envelopes as an input, so this edge is to be removed (listed for the graph in the knock-on notes) |
 | Investment case management (`mgmt:capability/investment-case-management`) | precedes | Workforce planning | Journey stage 1 before stage 4. Which Product portfolio management capability supplies the team capacity needs is not stated (open question 2) |
 | Strategic theme setting (`mgmt:capability/strategic-theme-setting`) | precedes | Workforce planning | Journey stage 1 before stage 4 |
 | Membership needs assessment (`mgmt:capability/membership-needs-assessment`) | precedes | Workforce planning | Journey stage 2 before stage 4; how intentions are gathered is open, so no `requires` |
@@ -111,9 +111,9 @@ No input or output is about a named person. The plan is of roles; the people who
 
 ## Open questions
 
-1. Hand-overs with no context-map row: the funding envelopes from Capital planning; the teams' staffing intentions from each team's Membership & hiring; the agreed plan to the Business Support and Technical Teams, to the Management Team's own Membership & hiring and to Workplace technology & support (whose planning journeys use this capability). No cross-domain contract was written and the tool design has no event. The hand-overs to Role and pay frameworks, Hiring procedures and Employment & separation stay inside Human Resources, where subdomains may share a model.
+1. Hand-overs with no context-map row: the gap of a cut plan to Capital planning; the signal of a collective measure from Product portfolio management and Strategy; the teams' staffing intentions from each team's Membership & hiring; the agreed plan to the Business Support and Technical Teams, to the Management Team's own Membership & hiring and to Workplace technology & support (whose planning journeys use this capability). No cross-domain contract was written and the tool design has no event. The hand-overs to Role and pay frameworks, Hiring procedures and Employment & separation stay inside Human Resources, where subdomains may share a model.
 2. Which Product portfolio management capability supplies the team capacity needs: the journey uses Investment case management at stage 1, whose description is the message to capital planning, not to Talent acquisition.
 3. This capability both puts the plan to the Management Team and waits for its agreement before carrying it forward, so the pair is reported as `triggers`, not as a two-way `requires` (entry, open questions 4 and 5).
-4. Guarantee 3 rests on a candidate graph edge only; no decision says the plan must fit the envelopes, or what happens when it cannot (entry, open question 3).
+4. Guarantee 3 rests on steward survey Human Resources 15. What the plan must fit, once envelopes are not its input, is not stated by the decision.
 5. What the plan holds, its horizon and cycle, and who may read it (entry, open questions 6 and 8).
-6. Whether identifying who is affected by collective measures is part of this capability (entry, open question 7). The contract assumes it is not, so no row is personal data; if it is, the Outputs to Employment & separation change.
+6. Settled by steward survey Human Resources 3 (guarantee 8): identifying who is affected sits in Collective separation measures; no row here is personal data.

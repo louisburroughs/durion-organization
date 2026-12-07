@@ -12,6 +12,8 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
   - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
 ---
 
 # Opportunity management

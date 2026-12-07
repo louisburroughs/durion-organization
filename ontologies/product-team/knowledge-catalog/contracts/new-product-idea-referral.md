@@ -40,13 +40,15 @@ Promises whoever works on a new product proposal that a new product idea in New 
 | The new product idea | The innovation, referred as a candidate new product. Open: what the referral must contain (open question 4) | New product & ontology proposals (context map: "new product ideas"); Venture proposer (candidate role: intake of referred ideas) | no |
 | That the innovation is within the existing scope | A finding that the innovation is not a new product idea | Open: no row carries it to Product roadmap & improvement (open question 5) | no |
 | A referral not passed on | That the accountable role declined the drafted referral | Local innovation (stays where the innovation is held) | no |
+| The end of the referral | That the referred idea was taken up, or declined with the Venture proposer's reasons | Local innovation (Innovation liaison) | no |
 
 No input or output is personal data as the sources describe them. That a referral names no person is *Proposed* and has not been reviewed by Data Management & Security.
 
 ## Preconditions
 
 1. An innovation is held in Local innovation (scenario "An innovation the Innovation liaison decides to pass on becomes a new product idea", first Given; domain map, Local innovation: "Innovations discovered in the team"; `pt:capability/innovation-capture`, which no stage of this journey uses).
-2. Before anything is passed on: the Innovation liaison has approved the drafted referral (same scenario, When; rests on the candidate mode).
+2. Before anything is passed on: the Innovation liaison has approved the drafted referral (same scenario, When; rests on the candidate mode). No consensus of the team is needed (Product Evolution 1).
+3. The idea comes from an innovation; an idea from a customer need or a scope review is not referred here (scenario "An idea from a customer need or a scope review goes straight to New product & ontology proposals"; Product Evolution 7).
 
 ## Guarantees
 
@@ -55,7 +57,9 @@ No input or output is personal data as the sources describe them. That a referra
 3. An innovation found to fall within the existing product's scope is not passed on as a new product idea ("An innovation within the existing product's scope is not referred as a new product idea"; domain map, Product roadmap & improvement).
 4. A referral makes no venture proposal and authorizes nothing: it starts no venture and commits no funding or people ("A referral proposes and authorizes nothing"; domain map, "The Management Team decides whether to authorize a new venture").
 
-It promises nothing about whether the Venture proposer takes the idea up (open question 2), nor about whether the idea meets incubation criteria, which are not defined (domain map, open question 5).
+5. The referral ends only when the Venture proposer takes the idea up or declines it with reasons; the reasons come back to Local innovation (scenario "A referral ends when the idea is taken up or declined with reasons"; Product Evolution 7).
+
+It promises nothing about whether the Venture proposer takes the idea up, nor about whether the idea meets incubation criteria, which are not defined (domain map, open question 5).
 
 ## Error behaviour
 

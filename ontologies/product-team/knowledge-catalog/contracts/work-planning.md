@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 17)
 ---
 
 # Work planning: capability contract
@@ -117,9 +119,9 @@ Not reported: edges to the capabilities of stages 4 to 9. No source relates them
 
 ## Open questions
 
-1. Whether work that is not a roadmap item (a retirement's steps, fixes, reliability work, conforming work) is planned by this capability in the same way. The graph's description names roadmap items only; the journeys bring the rest.
+1. Settled; no longer open: work that lands on the team from another journey is planned here before it is matched to commitments, and a declared mandatory change goes through Mandatory change planning (guarantee 7; steward survey, Management 17). Still open: whether the graph's description, which names roadmap items only, is widened to say so.
 2. No context-map row links Project management with Product succession & continuity, and the only row that carries planned work out ends in Product engineering. How the retirement plan arrives, and how planned retirement work reaches the Retirement coordinator and the subdomains where the steps are done, has no agreed message.
-3. How the members approve a plan (consensus, each for the work they would deliver, or through the accountable role), and what follows when a plan is not approved. The approving role here is *Proposed*.
+3. How the members approve a plan (each for the work they would deliver, or through the accountable role), and what follows when a plan is not approved. The approving role here is *Proposed*. Settled in part: approval is not a consensus decision, since a work plan and a member's own planned work need none (guarantee 8; steward survey, Management 6).
 4. What happens to work already planned from the roadmap when a retirement is planned, and whether a retirement closes or changes the roadmap.
 5. What a piece of planned work is, what a plan must hold, and the length of a planning period.
 6. Who checks that a planned retirement step fits a date a contract or a law sets. No legal point is stated; the notice terms are open in Product retirement execution.
