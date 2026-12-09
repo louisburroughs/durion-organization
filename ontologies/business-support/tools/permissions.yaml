@@ -366,6 +366,26 @@ permissions:
   ai_agent: with_person
   description: Lets the Privacy officer, with an AI agent helping, prepare draft notices to authorities and affected people; it sends nothing.
   described: true
+- id: bss:permission/breach-notification/approve-breach-notice
+  capability: bss:capability/breach-notification
+  kind: command
+  operations:
+  - bss:operation/breach-notification/approve-breach-notice
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/breach-notification/notify-breach-decision-to-team
+  capability: bss:capability/breach-notification
+  kind: event
+  operations:
+  - bss:operation/breach-notification/notify-breach-decision-to-team
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/breach-notification/read-notification-decision
   capability: bss:capability/breach-notification
   kind: query
@@ -576,16 +596,16 @@ permissions:
   ai_agent: none
   description: See whether a matter is a decision of the Business Support Team or still undecided, without seeing any member's position.
   described: true
-- id: bss:permission/consensus-facilitation/request-consensus-facilitation
+- id: bss:permission/consensus-facilitation/record-facilitation-request
   capability: bss:capability/consensus-facilitation
   kind: command
   operations:
-  - bss:operation/consensus-facilitation/request-consensus-facilitation
+  - bss:operation/consensus-facilitation/record-facilitation-request
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Lets a team's role ask Business Support to facilitate the team's discussion of a decision it must reach by consensus.
-  described: true
+  description: TODO
+  described: false
 - id: bss:permission/consensus-facilitation/propose-discussion-plan
   capability: bss:capability/consensus-facilitation
   kind: command
@@ -606,6 +626,16 @@ permissions:
   ai_agent: none
   description: Lets the Consensus facilitator record that a facilitated discussion took place for a team, without anything that was said and without the team's decision.
   described: true
+- id: bss:permission/consensus-facilitation/record-help-ended
+  capability: bss:capability/consensus-facilitation
+  kind: command
+  operations:
+  - bss:operation/consensus-facilitation/record-help-ended
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/consensus-facilitation/read-facilitation-status
   capability: bss:capability/consensus-facilitation
   kind: query
@@ -1226,16 +1256,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the approved view of where demand for Business Support's services needs capacity.
   described: true
-- id: bss:permission/disagreement-mediation/request-conflict-coaching
+- id: bss:permission/disagreement-mediation/record-conflict-coaching-request
   capability: bss:capability/disagreement-mediation
   kind: command
   operations:
-  - bss:operation/disagreement-mediation/request-conflict-coaching
+  - bss:operation/disagreement-mediation/record-conflict-coaching-request
   personal_data: true
   approval: false
   ai_agent: none
-  description: Lets a person acting for people in a disagreement within a team ask Business Support for conflict coaching; the request itself shows that named people are in a disagreement. No AI agent may use it.
-  described: true
+  description: TODO
+  described: false
 - id: bss:permission/disagreement-mediation/record-conflict-coaching-given
   capability: bss:capability/disagreement-mediation
   kind: command
@@ -1246,6 +1276,16 @@ permissions:
   ai_agent: none
   description: Lets the Conflict coach record that conflict coaching took place for named people, and nothing of what was said or of any outcome. No AI agent may use it.
   described: true
+- id: bss:permission/disagreement-mediation/record-help-ended
+  capability: bss:capability/disagreement-mediation
+  kind: command
+  operations:
+  - bss:operation/disagreement-mediation/record-help-ended
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/disagreement-mediation/read-conflict-coaching-status
   capability: bss:capability/disagreement-mediation
   kind: query
@@ -1496,16 +1536,6 @@ permissions:
   ai_agent: with_person
   description: Lets the Self-management coach and the Business Support work coordinator see whether a need was handed to an outside provider and whether coaching was given; it shows nothing that was said.
   described: true
-- id: bss:permission/external-training-programme-sourcing/record-training-gap
-  capability: bss:capability/external-training-programme-sourcing
-  kind: command
-  operations:
-  - bss:operation/external-training-programme-sourcing/record-training-gap
-  personal_data: false
-  approval: false
-  ai_agent: with_person
-  description: Record that people-practice training is asked for which in-house material does not cover.
-  described: true
 - id: bss:permission/external-training-programme-sourcing/record-provider-comparison
   capability: bss:capability/external-training-programme-sourcing
   kind: command
@@ -1686,6 +1716,16 @@ permissions:
   ai_agent: unattended
   description: Retire the identity of a person who has left Durion so that no access is granted to it again; it removes no access and closes no account.
   described: true
+- id: bss:permission/identity-lifecycle-management/record-agent-identity-suspension
+  capability: bss:capability/identity-lifecycle-management
+  kind: command
+  operations:
+  - bss:operation/identity-lifecycle-management/record-agent-identity-suspension
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/identity-lifecycle-management/check-identity
   capability: bss:capability/identity-lifecycle-management
   kind: query
@@ -1726,6 +1766,16 @@ permissions:
   ai_agent: none
   description: Record that coaching was given to a named colleague, without anything that was said.
   described: true
+- id: bss:permission/individual-management-coaching/record-help-ended
+  capability: bss:capability/individual-management-coaching
+  kind: command
+  operations:
+  - bss:operation/individual-management-coaching/record-help-ended
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/individual-management-coaching/read-coaching-status
   capability: bss:capability/individual-management-coaching
   kind: query
@@ -1861,7 +1911,7 @@ permissions:
   kind: command
   operations:
   - bss:operation/ip-registration-preparation/hand-over-ip-registration-filing
-  personal_data: false
+  personal_data: true
   approval: true
   ai_agent: with_person
   description: File an application the Management Team has approved with the patent and trademark offices.
@@ -1886,6 +1936,16 @@ permissions:
   ai_agent: with_person
   description: See a registration application the IP recorder has approved, whether it was filed and what the offices decided.
   described: true
+- id: bss:permission/kaizen-and-gemba-walk-organization/request-walk
+  capability: bss:capability/kaizen-and-gemba-walk-organization
+  kind: command
+  operations:
+  - bss:operation/kaizen-and-gemba-walk-organization/request-walk
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/kaizen-and-gemba-walk-organization/propose-walk-plan
   capability: bss:capability/kaizen-and-gemba-walk-organization
   kind: command
@@ -2186,16 +2246,6 @@ permissions:
   ai_agent: none
   description: Lets a person holding the Regulatory advisor role approve a change to the view of Durion's legal obligations, so that it stands and is passed to Compliance, Privacy & data protection and Contract support; never an AI agent.
   described: true
-- id: bss:permission/legal-obligation-tracking/read-obligation-view
-  capability: bss:capability/legal-obligation-tracking
-  kind: query
-  operations:
-  - bss:operation/legal-obligation-tracking/read-obligation-view
-  personal_data: false
-  approval: false
-  ai_agent: with_person
-  description: Lets the holder read the approved view of the legal obligations that bind Durion; it holds no personal data.
-  described: true
 - id: bss:permission/licence-clearance-recording/record-licence-clearance
   capability: bss:capability/licence-clearance-recording
   kind: command
@@ -2425,16 +2475,6 @@ permissions:
   approval: false
   ai_agent: none
   description: Lets the Conflict coach record whether a matter brought to conflict coaching is a disagreement or a conduct or wage complaint; sensitive personal data, and whether it may be kept at all is not decided.
-  described: true
-- id: bss:permission/mediation-suitability-screening/record-coaching-not-applicable
-  capability: bss:capability/mediation-suitability-screening
-  kind: command
-  operations:
-  - bss:operation/mediation-suitability-screening/record-coaching-not-applicable
-  personal_data: true
-  approval: false
-  ai_agent: none
-  description: Would let the holder record, for a later escalation, that conflict coaching was not the applicable step for named people; not to be granted until it is decided whether that record may exist.
   described: true
 - id: bss:permission/mediation-suitability-screening/read-kind-of-matter
   capability: bss:capability/mediation-suitability-screening
@@ -2866,6 +2906,26 @@ permissions:
   ai_agent: with_person
   description: Record at follow-up that a team now meets the policy and close its shortfall.
   described: true
+- id: bss:permission/policy-non-conformance-handling/record-risk-acceptance
+  capability: bss:capability/policy-non-conformance-handling
+  kind: command
+  operations:
+  - bss:operation/policy-non-conformance-handling/record-risk-acceptance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/policy-non-conformance-handling/hand-over-unfollowed-path
+  capability: bss:capability/policy-non-conformance-handling
+  kind: command
+  operations:
+  - bss:operation/policy-non-conformance-handling/hand-over-unfollowed-path
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/policy-non-conformance-handling/read-non-conformance
   capability: bss:capability/policy-non-conformance-handling
   kind: query
@@ -4231,7 +4291,7 @@ permissions:
   kind: command
   operations:
   - bss:operation/service-request-intake/record-service-request
-  personal_data: false
+  personal_data: true
   approval: true
   ai_agent: unattended
   description: Record a team's request for a Business Support service as the team worded it, without approving or refusing it.
@@ -4241,7 +4301,7 @@ permissions:
   kind: command
   operations:
   - bss:operation/service-request-intake/hand-over-service-request
-  personal_data: false
+  personal_data: true
   approval: true
   ai_agent: unattended
   description: Route a recorded service request to the Business Support domain that provides the service, or re-route one that was sent to the wrong domain.
@@ -4251,7 +4311,7 @@ permissions:
   kind: query
   operations:
   - bss:operation/service-request-intake/read-service-request
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: See whether a team's service request has been recorded and to which domain it was routed.
@@ -4261,7 +4321,7 @@ permissions:
   kind: query
   operations:
   - bss:operation/service-request-intake/list-routed-service-requests
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: See the list of which service requests were routed to which domain, in order to review the routing afterwards.
@@ -4536,6 +4596,16 @@ permissions:
   ai_agent: none
   description: Lets the coach record that coaching was given to a team, as a fact only, with nothing of what was said.
   described: true
+- id: bss:permission/team-coaching/record-help-ended
+  capability: bss:capability/team-coaching
+  kind: command
+  operations:
+  - bss:operation/team-coaching/record-help-ended
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/team-coaching/read-coaching-status
   capability: bss:capability/team-coaching
   kind: query
@@ -4856,6 +4926,16 @@ permissions:
   ai_agent: none
   description: Record that a Business Support Team member and the rest of the team have reached negotiated commitments and pass them on to the team's own TMLU records. People only; no AI agent.
   described: true
+- id: bss:permission/tmlu-negotiation/record-first-tmlu-pending
+  capability: bss:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - bss:operation/tmlu-negotiation/record-first-tmlu-pending
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/tmlu-procedure-guidance/check-procedures-received
   capability: bss:capability/tmlu-procedure-guidance
   kind: query
@@ -4942,7 +5022,7 @@ permissions:
   operations:
   - bss:operation/tmlu-record-keeping/record-legal-hold
   personal_data: true
-  approval: true
+  approval: false
   ai_agent: with_person
   description: Record that a legal hold is applied to, or lifted from, TMLU records the Business Support Team keeps.
   described: true

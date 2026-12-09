@@ -406,6 +406,26 @@ permissions:
   ai_agent: none
   description: Approve built trail tooling as complete so that Product Teams may rely on it; held by a person, never an AI agent.
   described: true
+- id: tech:permission/agent-action-trail-tooling/hand-over-trail-tooling-for-monitoring
+  capability: tech:capability/agent-action-trail-tooling
+  kind: command
+  operations:
+  - tech:operation/agent-action-trail-tooling/hand-over-trail-tooling-for-monitoring
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/agent-action-trail-tooling/withdraw-agent-action-trail-tooling-approval
+  capability: tech:capability/agent-action-trail-tooling
+  kind: command
+  operations:
+  - tech:operation/agent-action-trail-tooling/withdraw-agent-action-trail-tooling-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/agent-action-trail-tooling/decline-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command
@@ -526,6 +546,16 @@ permissions:
   ai_agent: none
   description: Approve built evaluation tooling so that Product Teams can rely on it; a person only.
   described: true
+- id: tech:permission/agent-evaluation-tooling/withdraw-agent-evaluation-tooling-approval
+  capability: tech:capability/agent-evaluation-tooling
+  kind: command
+  operations:
+  - tech:operation/agent-evaluation-tooling/withdraw-agent-evaluation-tooling-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/agent-evaluation-tooling/decline-agent-evaluation-tooling
   capability: tech:capability/agent-evaluation-tooling
   kind: command
@@ -566,6 +596,16 @@ permissions:
   ai_agent: none
   description: Record a person's judgement of whether a candidate agent framework or automation tool fits teams, with the reasons; this recommends and buys nothing.
   described: true
+- id: tech:permission/agent-framework-evaluation/record-framework-recommendation
+  capability: tech:capability/agent-framework-evaluation
+  kind: command
+  operations:
+  - tech:operation/agent-framework-evaluation/record-framework-recommendation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/agent-framework-evaluation/read-framework-evaluation
   capability: tech:capability/agent-framework-evaluation
   kind: query
@@ -746,6 +786,16 @@ permissions:
   ai_agent: none
   description: Decline built tooling that departs from its method, so that it does not stand; a person only.
   described: true
+- id: tech:permission/agent-tooling-from-methods/withdraw-method-tooling-approval
+  capability: tech:capability/agent-tooling-from-methods
+  kind: command
+  operations:
+  - tech:operation/agent-tooling-from-methods/withdraw-method-tooling-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/agent-tooling-from-methods/read-method-tooling
   capability: tech:capability/agent-tooling-from-methods
   kind: query
@@ -1492,7 +1542,7 @@ permissions:
   operations:
   - tech:operation/component-inventory-tooling/publish-inventory-tooling
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: with_person
   description: Make a new release of the component inventory tooling available for Product Teams to take into their own pipelines; it runs nothing for a team and holds no product's records.
   described: true
@@ -1766,6 +1816,16 @@ permissions:
   ai_agent: none
   description: Lets a person decline built off-boarding tools so that the build reaches no team; no AI agent may hold it.
   described: true
+- id: tech:permission/customer-off-boarding-automation-tooling/withdraw-off-boarding-tools-approval
+  capability: tech:capability/customer-off-boarding-automation-tooling
+  kind: command
+  operations:
+  - tech:operation/customer-off-boarding-automation-tooling/withdraw-off-boarding-tools-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
   capability: tech:capability/customer-off-boarding-automation-tooling
   kind: query
@@ -1812,7 +1872,7 @@ permissions:
   operations:
   - tech:operation/dependency-watch-tooling/publish-watch-tooling
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: with_person
   description: Make a release of the dependency watch tooling available for Product Teams to run in their own pipelines; it runs nothing for a team and requires nothing of one.
   described: true
@@ -1982,7 +2042,7 @@ permissions:
   operations:
   - tech:operation/documentation-and-permissions-checks/publish-checks
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: with_person
   description: Make a release of the documentation and permissions checks available for Product Teams to take into their own pipelines; it runs nothing for a team and imposes nothing.
   described: true
@@ -2856,6 +2916,26 @@ permissions:
   ai_agent: none
   description: Approve the release of a tested MCP generator version to Product Teams; held by a person, never an AI agent.
   described: true
+- id: tech:permission/mcp-tool-catalog-generation/check-generator-permission-mapping
+  capability: tech:capability/mcp-tool-catalog-generation
+  kind: query
+  operations:
+  - tech:operation/mcp-tool-catalog-generation/check-generator-permission-mapping
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/mcp-tool-catalog-generation/withdraw-generator-approval
+  capability: tech:capability/mcp-tool-catalog-generation
+  kind: command
+  operations:
+  - tech:operation/mcp-tool-catalog-generation/withdraw-generator-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/mcp-tool-catalog-generation/decline-generator-release
   capability: tech:capability/mcp-tool-catalog-generation
   kind: command
@@ -3116,6 +3196,16 @@ permissions:
   ai_agent: none
   description: Approve a drafted model integration so that it is available for release and registration.
   described: true
+- id: tech:permission/model-integration/withdraw-model-integration-approval
+  capability: tech:capability/model-integration
+  kind: command
+  operations:
+  - tech:operation/model-integration/withdraw-model-integration-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/model-integration/decline-model-integration
   capability: tech:capability/model-integration
   kind: command

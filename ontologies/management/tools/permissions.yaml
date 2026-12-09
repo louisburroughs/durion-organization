@@ -116,6 +116,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read an advancement or transfer outcome that Human Resources has received, which is personal data about an employee.
   described: true
+- id: mgmt:permission/advancement-outcome-intake/withdraw-move
+  capability: mgmt:capability/advancement-outcome-intake
+  kind: command
+  operations:
+  - mgmt:operation/advancement-outcome-intake/withdraw-move
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/aggregate-people-risk-reporting/propose-people-risk-report
   capability: mgmt:capability/aggregate-people-risk-reporting
   kind: command
@@ -166,26 +176,6 @@ permissions:
   ai_agent: with_person
   description: Prepare, with AI help, a review of AI agent requirements the Technical Team has proposed, for the Standards steward's decision; it approves nothing.
   described: true
-- id: mgmt:permission/ai-agent-standards-approval/approve-requirements
-  capability: mgmt:capability/ai-agent-standards-approval
-  kind: command
-  operations:
-  - mgmt:operation/ai-agent-standards-approval/approve-requirements
-  personal_data: false
-  approval: false
-  ai_agent: none
-  description: Approve proposed AI agent requirements as a standard every Product Team's agent works within, passing them to publication.
-  described: true
-- id: mgmt:permission/ai-agent-standards-approval/decline-requirements
-  capability: mgmt:capability/ai-agent-standards-approval
-  kind: command
-  operations:
-  - mgmt:operation/ai-agent-standards-approval/decline-requirements
-  personal_data: false
-  approval: false
-  ai_agent: none
-  description: Return proposed AI agent requirements to the Technical Team with reasons, so that nothing of them is published.
-  described: true
 - id: mgmt:permission/ai-agent-standards-approval/check-requirements
   capability: mgmt:capability/ai-agent-standards-approval
   kind: query
@@ -205,26 +195,6 @@ permissions:
   approval: true
   ai_agent: unattended
   description: Have AI draft an assessment of proposed product backup and recovery requirements for completeness and cost, for the Standards steward's approval.
-  described: true
-- id: mgmt:permission/backup-and-recovery-requirements-approval/approve-requirements
-  capability: mgmt:capability/backup-and-recovery-requirements-approval
-  kind: command
-  operations:
-  - mgmt:operation/backup-and-recovery-requirements-approval/approve-requirements
-  personal_data: false
-  approval: true
-  ai_agent: none
-  description: Approve proposed product backup and recovery requirements as a standard every Product Team meets, passing them to publication.
-  described: true
-- id: mgmt:permission/backup-and-recovery-requirements-approval/decline-requirements
-  capability: mgmt:capability/backup-and-recovery-requirements-approval
-  kind: command
-  operations:
-  - mgmt:operation/backup-and-recovery-requirements-approval/decline-requirements
-  personal_data: false
-  approval: true
-  ai_agent: none
-  description: Return proposed backup and recovery requirements to the Technical Team with reasons, so that nothing of them is published.
   described: true
 - id: mgmt:permission/backup-and-recovery-requirements-approval/check-requirements
   capability: mgmt:capability/backup-and-recovery-requirements-approval
@@ -323,7 +293,7 @@ permissions:
   - mgmt:operation/billing-operations/issue-invoice
   personal_data: true
   approval: false
-  ai_agent: with_person
+  ai_agent: unattended
   description: Lets the holder invoice a fee due on a customer's subscription through the standard billing service; an invoice identifies the customer, who may be a person.
   described: true
 - id: mgmt:permission/billing-operations/record-payment-collection
@@ -333,7 +303,7 @@ permissions:
   - mgmt:operation/billing-operations/record-payment-collection
   personal_data: true
   approval: false
-  ai_agent: with_person
+  ai_agent: unattended
   description: Lets the holder collect an invoiced fee from a customer's card on file or prepayment and record whether it was collected or failed.
   described: true
 - id: mgmt:permission/billing-operations/check-billing-readiness
@@ -722,7 +692,7 @@ permissions:
   operations:
   - mgmt:operation/capital-allocation/record-allocation-decision
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: none
   description: Record the decided capital allocation, which sets the funding envelope for each product and team. Held by a person only, never an AI agent.
   described: true
@@ -1972,7 +1942,7 @@ permissions:
   operations:
   - mgmt:operation/credit-facility-management/record-facility
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: none
   description: Record a credit facility as in place, renewed or closed once its agreement is signed under the corporation's signing authority.
   described: true
@@ -3291,7 +3261,7 @@ permissions:
   kind: command
   operations:
   - mgmt:operation/health-and-safety-obligation-tracking/approve-health-and-safety-content
-  personal_data: true
+  personal_data: false
   approval: true
   ai_agent: none
   description: Approve prepared health and safety content or a report so that it is supplied for a filing or released to be made to an authority.
@@ -3846,6 +3816,26 @@ permissions:
   ai_agent: unattended
   description: May record that a new employee has their device, company software and accounts in place.
   described: true
+- id: mgmt:permission/joiner-and-leaver-setup/request-missing-licence
+  capability: mgmt:capability/joiner-and-leaver-setup
+  kind: command
+  operations:
+  - mgmt:operation/joiner-and-leaver-setup/request-missing-licence
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/joiner-and-leaver-setup/request-leaver-access-revocation
+  capability: mgmt:capability/joiner-and-leaver-setup
+  kind: command
+  operations:
+  - mgmt:operation/joiner-and-leaver-setup/request-leaver-access-revocation
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/joiner-and-leaver-setup/check-joiner-setup
   capability: mgmt:capability/joiner-and-leaver-setup
   kind: query
@@ -4306,6 +4296,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder hand a new employee back to the team and pass the new hire on to be kept, once the agreement is in force.
   described: true
+- id: mgmt:permission/new-hire-intake/hand-over-joiner-signal
+  capability: mgmt:capability/new-hire-intake
+  kind: command
+  operations:
+  - mgmt:operation/new-hire-intake/hand-over-joiner-signal
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/new-member-onboarding/read-onboarding-context
   capability: mgmt:capability/new-member-onboarding
   kind: query
@@ -4526,6 +4526,16 @@ permissions:
   ai_agent: none
   description: Lets the holder decline a proposed close-out so that it does not stand; no AI agent may use it.
   described: true
+- id: mgmt:permission/offboarding/issue-departure-notice-to-team
+  capability: mgmt:capability/offboarding
+  kind: command
+  operations:
+  - mgmt:operation/offboarding/issue-departure-notice-to-team
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/offer-of-employment/propose-offer
   capability: mgmt:capability/offer-of-employment
   kind: command
@@ -5136,6 +5146,26 @@ permissions:
   ai_agent: with_person
   description: Set up a new employee's tax withholding under the rules Compliance has published for where the person works. Touches personal data.
   described: true
+- id: mgmt:permission/payroll-tax-withholding/record-payroll-tax-registration
+  capability: mgmt:capability/payroll-tax-withholding
+  kind: command
+  operations:
+  - mgmt:operation/payroll-tax-withholding/record-payroll-tax-registration
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/payroll-tax-withholding/record-new-hire-report
+  capability: mgmt:capability/payroll-tax-withholding
+  kind: command
+  operations:
+  - mgmt:operation/payroll-tax-withholding/record-new-hire-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/payroll-tax-withholding/check-withholding-set-up
   capability: mgmt:capability/payroll-tax-withholding
   kind: query
@@ -7266,6 +7296,16 @@ permissions:
   ai_agent: unattended
   description: Lets the holder, or an AI agent working unattended, record revenue, a payment or payroll costs in the books of the team they belong to; entries no rule posts are reviewed afterwards at the close.
   described: true
+- id: mgmt:permission/team-and-consolidated-bookkeeping/record-agreed-budget
+  capability: mgmt:capability/team-and-consolidated-bookkeeping
+  kind: command
+  operations:
+  - mgmt:operation/team-and-consolidated-bookkeeping/record-agreed-budget
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/team-and-consolidated-bookkeeping/read-team-books
   capability: mgmt:capability/team-and-consolidated-bookkeeping
   kind: query
@@ -7642,7 +7682,7 @@ permissions:
   operations:
   - mgmt:operation/term-sheet-negotiation/record-term-sheet-agreed
   personal_data: true
-  approval: false
+  approval: true
   ai_agent: none
   description: May record that a person who may bind the company agreed a term sheet with a prospective investor. A person only.
   described: true
@@ -7715,16 +7755,6 @@ permissions:
   approval: false
   ai_agent: none
   description: Lets the holder record that a person has told the employee the employment is ended; no AI agent may use it.
-  described: true
-- id: mgmt:permission/termination-execution/hand-over-final-pay-and-benefits
-  capability: mgmt:capability/termination-execution
-  kind: command
-  operations:
-  - mgmt:operation/termination-execution/hand-over-final-pay-and-benefits
-  personal_data: true
-  approval: false
-  ai_agent: with_person
-  description: Lets the holder pass a decided termination to Payroll & benefits so that final pay and benefits are settled there.
   described: true
 - id: mgmt:permission/termination-execution/hand-over-to-offboarding
   capability: mgmt:capability/termination-execution
@@ -8145,16 +8175,6 @@ permissions:
   approval: true
   ai_agent: unattended
   description: Lets the holder draft a workforce plan from the team capacity needs, the funding envelopes and the people strategy. A draft has no effect until the People and pay framework steward approves it.
-  described: true
-- id: mgmt:permission/workforce-planning/approve-workforce-plan
-  capability: mgmt:capability/workforce-planning
-  kind: command
-  operations:
-  - mgmt:operation/workforce-planning/approve-workforce-plan
-  personal_data: false
-  approval: true
-  ai_agent: none
-  description: Lets the holder approve a draft workforce plan and put it to the Management Team for its agreement. A person only; it does not replace the team's agreement and approves no team's hiring.
   described: true
 - id: mgmt:permission/workforce-planning/hand-over-plan-changes
   capability: mgmt:capability/workforce-planning

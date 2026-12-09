@@ -84,6 +84,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Marketing effectiveness analysis](marketing-effectiveness-analysis.md) | Measures which positioning, materials and campaigns work and feeds the insights back to marketing. | draft |
 | [Marketing fund allocation](marketing-fund-allocation.md) | Committing part of the team's profit share to the team's own marketing. | draft |
 | [Marketing goal setting](marketing-goal-setting.md) | Sets the product's marketing goals and the measures they are judged by, per segment and channel, for the team to agree. | draft |
+| [Marketing material compliance check](marketing-material-compliance-check.md) | The team's own check of its marketing material against advertising and marketing-consent rules, using Business Support's marketing compliance guidance, before the material is released or used in a campaign (steward survey, Marketing &... | draft |
 | [Marketing materials production](marketing-materials-production.md) | Produces the team's own marketing content and collateral for the product. | draft |
 | [MCP catalog generation](mcp-catalog-generation.md) | The team can generate its product's MCP tool catalog from its contracts and permissions, using the Technical Team's generators (graph description, meaning unchanged). | draft |
 | [Meaning approval](meaning-approval.md) | The team can approve the terms, policies, invariants, state models and specifications that become its product's authoritative meaning (graph description, meaning unchanged). | draft |

@@ -7,7 +7,7 @@ version: 0.1.0
 capability: "mgmt:capability/pay-and-reward-decisions"
 contract: "mgmt:catalog/contract/pay-and-reward-decisions"
 
-mode: "ai-led-human-approved"
+mode: "deterministic"
 provider: "in-house"
 
 realization: buy

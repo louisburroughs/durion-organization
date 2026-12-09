@@ -16,7 +16,7 @@ version: 0.1.0
 capability: "bss:capability/expense-advice"
 contract: "bss:catalog/contract/expense-advice"
 
-mode: "ai-autonomous"
+mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: buy
@@ -96,7 +96,7 @@ operations:
     approval:
       required: true
       approver_role: "bss:role/pricing-and-budget-advisor"
-      moment: after_effect
+      moment: before_effect
       what_is_approved: "That the advice given on the expense's effect was sound; never the team's expense, budget or decision."
     open: true
     open_note: "Decided (survey decisions, Financial Advisory 4, 5 and 7): two capabilities, review before issue, partial advice without results or forecast, inputs only as the team shares them. Still open in this design: the review must move before the effect (propose and approve operations, as in Budget planning advice), which waits on the graph's mode changing from ai-autonomous to ai-led-human-approved; and the record of the advice (contract open question 7)."
@@ -135,7 +135,7 @@ operations:
     approval:
       required: true
       approver_role: "bss:role/pricing-and-budget-advisor"
-      moment: after_effect
+      moment: before_effect
       what_is_approved: "That what was passed to Sourcing & purchasing advice was the team's budget as the team stated it; never the team's purchase."
     open: true
     open_note: "The whole operation is open: the cross-domain contract's open questions 2 and 3 (what is passed on, when, and whether the team must agree). It is not a stage of this journey; the journey only leads to sourcing advice."

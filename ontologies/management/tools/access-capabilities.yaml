@@ -76,6 +76,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/reward-and-retention-specialist
+- id: mgmt:access/advancement-outcome-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/advancement-outcome-intake/withdraw-move
+  basis: owned_by
+  roles:
+  - mgmt:role/reward-and-retention-specialist
 - id: mgmt:access/advancement-outcome-reporting-in
   label: Report an advancement or transfer outcome to Human Resources
   description: Hand the Management Team an advancement or transfer outcome the Technical Team has reached; no read access to what Human Resources holds.
@@ -100,11 +109,7 @@ access_capabilities:
   described: true
   permissions:
   - mgmt:permission/ai-agent-standards-approval/propose-review
-  - mgmt:permission/ai-agent-standards-approval/approve-requirements
-  - mgmt:permission/ai-agent-standards-approval/decline-requirements
   - mgmt:permission/backup-and-recovery-requirements-approval/propose-assessment
-  - mgmt:permission/backup-and-recovery-requirements-approval/approve-requirements
-  - mgmt:permission/backup-and-recovery-requirements-approval/decline-requirements
   basis: owned_by
   roles:
   - mgmt:role/standards-steward
@@ -2338,6 +2343,16 @@ access_capabilities:
   roles:
   - mgmt:role/chief-technology-officer
   - bss:role/ip-recorder
+- id: mgmt:access/joiner-and-leaver-setup
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/joiner-and-leaver-setup/request-missing-licence
+  - mgmt:permission/joiner-and-leaver-setup/request-leaver-access-revocation
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator
 - id: mgmt:access/keep-the-books
   label: Keep the books
   description: Record items in the per-team and consolidated books, review at the close what was recorded without a rule, and read any team's books.
@@ -2395,7 +2410,6 @@ access_capabilities:
   description: Pass a decided termination, or the ending of a leaving person's pay and benefits, to Payroll & benefits for settlement.
   described: true
   permissions:
-  - mgmt:permission/termination-execution/hand-over-final-pay-and-benefits
   - mgmt:permission/offboarding/hand-over-ending-of-pay-and-benefits
   basis: contributes
   roles:
@@ -2872,6 +2886,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/new-hire-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/new-hire-intake/hand-over-joiner-signal
+  basis: owned_by
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
 - id: mgmt:access/non-payment-stop-and-resumption
   label: Stopping and resuming service for non-payment
   description: Stop and resume customers' service for non-payment, tell the customer and publish the status to the Product Team.
@@ -2908,6 +2931,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/offboarding
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/offboarding/issue-departure-notice-to-team
+  basis: owned_by
+  roles:
+  - mgmt:role/employment-and-separation-officer
 - id: mgmt:access/offering-filing-running
   label: Run an offering filing
   description: Instruct the outside legal service, record and review what comes back, approve or decline, submit, and hand committed investors over.
@@ -3218,6 +3250,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/treasurer
+- id: mgmt:access/payroll-tax-withholding
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/payroll-tax-withholding/record-payroll-tax-registration
+  - mgmt:permission/payroll-tax-withholding/record-new-hire-report
+  basis: owned_by
+  roles:
+  - mgmt:role/payroll-and-benefits-administrator
 - id: mgmt:access/people-risk-report-approval
   label: Approving people-risk reports
   description: Reviewing each compiled people-risk report, confirming that no individual can be identified, and passing it to Enterprise risk or recording that it is not passed on.
@@ -4326,6 +4368,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/team-and-consolidated-bookkeeping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/team-and-consolidated-bookkeeping/record-agreed-budget
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/team-failure-determination-for-a-case
   label: Team failure determination for a case
   description: 'Reads whether a determination is recorded for a team when a case that may end in termination is referred. Open: whether a determination refers a case at all.'
@@ -4521,7 +4572,6 @@ access_capabilities:
   permissions:
   - mgmt:permission/termination-execution/propose-termination-documents
   - mgmt:permission/termination-execution/record-employee-told
-  - mgmt:permission/termination-execution/hand-over-final-pay-and-benefits
   - mgmt:permission/termination-execution/hand-over-to-offboarding
   basis: owned_by
   roles:
@@ -4870,7 +4920,6 @@ access_capabilities:
   permissions:
   - mgmt:permission/workforce-planning/read-workforce-plan
   - mgmt:permission/workforce-planning/propose-workforce-plan
-  - mgmt:permission/workforce-planning/approve-workforce-plan
   - mgmt:permission/workforce-planning/hand-over-plan-changes
   basis: owned_by
   roles:

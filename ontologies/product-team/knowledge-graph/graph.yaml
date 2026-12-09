@@ -30777,3 +30777,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Knowledge Engineering 12)"
       note: "The method and the capability run together."
+  - from: pt:capability/marketing-material-compliance-check
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by

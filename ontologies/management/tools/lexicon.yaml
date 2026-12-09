@@ -4335,6 +4335,7 @@ entries:
   - mgmt:operation/new-hire-intake/approve-hire
   - mgmt:operation/new-hire-intake/decline-hire
   - mgmt:operation/new-hire-intake/hand-over-employee
+  - mgmt:operation/new-hire-intake/hand-over-joiner-signal
   documents:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related: []

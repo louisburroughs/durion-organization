@@ -189,7 +189,7 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 
 ## Pass 2: rows from other domains
 
-Paths are relative to `ontologies/product-team/`. All files stay `status: draft`; modes and providers unchanged. The validators could not be run (no shell); guarantee, precondition and code references were checked by hand. One new operation (`facilitation-and-mediation-requests/close-help-request`) needs `generate_tools.py`.
+Paths are relative to `ontologies/product-team/`. All files stay `status: draft`; modes and providers unchanged. The validators could not be run (no shell); guarantee, precondition and code references were checked by hand. One new operation (`facilitation-and-mediation-requests/record-help-request-closed`) needs `generate_tools.py`.
 
 | From | Decision | File | What changed, or why not |
 | --- | --- | --- | --- |

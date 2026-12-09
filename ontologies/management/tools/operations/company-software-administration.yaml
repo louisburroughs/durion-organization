@@ -10,7 +10,7 @@ version: 0.1.0
 capability: "mgmt:capability/company-software-administration"
 contract: "mgmt:catalog/contract/company-software-administration"
 
-mode: "ai-led-human-approved"
+mode: "deterministic"
 provider: "in-house"
 
 realization: buy

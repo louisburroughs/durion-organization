@@ -27765,3 +27765,9 @@ edges:
     props:
       basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7); ontologies/management/domain-models/reviews/survey-knock-on/bss-legal.md
       note: When a contract-obligation question becomes a dispute it passes whole to Disputes & claims.
+  - from: bss:capability/service-request-intake
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/service-satisfaction-measurement
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by

@@ -24,7 +24,7 @@ realization: build
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
 
 operations:
-  - id: "pt:operation/billing-integration-operation/apply-service-stop-or-resumption"
+  - id: "pt:operation/billing-integration-operation/record-service-stop-or-resumption"
     purpose: "Apply in the product a stop or resumption of a customer's service that Revenue collection & billing operations has set, and report back."
     kind: command
     when_to_use: >-
@@ -52,7 +52,7 @@ operations:
       - "pt.not-ready.billing-integration-not-running"
       - "pt.provider-unavailable.standard-billing-service-not-reachable"
       - "pt.not-permitted.collection-and-service-stop-sit-in-central-billing"
-    permission: "pt:permission/billing-integration-operation/apply-service-stop-or-resumption"
+    permission: "pt:permission/billing-integration-operation/record-service-stop-or-resumption"
     callers:
       roles:
         - "pt:role/delivery-engineer"

@@ -150,7 +150,7 @@ operations:
     open: true
     open_note: "Contract open question 6: withdrawing or changing a request is not recorded on either side."
 
-  - id: "pt:operation/facilitation-and-mediation-requests/close-help-request"
+  - id: "pt:operation/facilitation-and-mediation-requests/record-help-request-closed"
     purpose: "Close the team's record of a request when Business Support reports that the help has ended."
     kind: command
     when_to_use: >-
@@ -178,7 +178,7 @@ operations:
     guarantees: [2, 7, 9]
     errors:
       - "pt.not-found.help-request-not-found"
-    permission: "pt:permission/facilitation-and-mediation-requests/close-help-request"
+    permission: "pt:permission/facilitation-and-mediation-requests/record-help-request-closed"
     callers:
       roles:
         - "pt:role/consensus-facilitator"

@@ -168,7 +168,6 @@ access_capabilities:
   description: Ask Business Support to facilitate the team's discussion and see whether the facilitation has taken place.
   described: true
   permissions:
-  - bss:permission/consensus-facilitation/request-consensus-facilitation
   - bss:permission/consensus-facilitation/read-facilitation-status
   basis: cross-team-caller
   roles:
@@ -202,6 +201,16 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/security-incident-responder
+- id: bss:access/breach-notification
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/breach-notification/approve-breach-notice
+  - bss:permission/breach-notification/notify-breach-decision-to-team
+  basis: owned_by
+  roles:
+  - bss:role/privacy-officer
 - id: bss:access/breach-notification-decision
   label: Decide on breach notification
   description: Have notice duties assessed by outside legal expertise, record whether Durion notifies and why, and prepare draft notices; follow the incident's record.
@@ -311,7 +320,6 @@ access_capabilities:
   permissions:
   - bss:permission/mediation-suitability-screening/record-kind-of-matter
   - bss:permission/mediation-suitability-screening/read-kind-of-matter
-  - bss:permission/mediation-suitability-screening/record-coaching-not-applicable
   basis: owned_by
   roles:
   - bss:role/mediator
@@ -388,16 +396,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/mediator
-- id: bss:access/conflict-coaching-requesting
-  label: Asking for conflict coaching
-  description: Asking Business Support for conflict coaching for people in a disagreement within one's own team.
-  described: true
+- id: bss:access/consensus-facilitation
+  label: TODO
+  description: TODO
+  described: false
   permissions:
-  - bss:permission/disagreement-mediation/request-conflict-coaching
-  basis: cross-team-caller
+  - bss:permission/consensus-facilitation/record-facilitation-request
+  - bss:permission/consensus-facilitation/record-help-ended
+  basis: owned_by
   roles:
-  - pt:role/consensus-facilitator
-  - pt:role/tmlu-steward
+  - bss:role/consensus-facilitator
 - id: bss:access/contract-draft-contribution
   label: Contributing terms to a draft contract
   description: Help prepare a draft for approval by supplying the regulatory terms, the IP ownership clauses or the vendor contract facts it must reflect.
@@ -520,7 +528,6 @@ access_capabilities:
   permissions:
   - bss:permission/legal-obligation-tracking/hand-over-obligation-change
   - bss:permission/legal-obligation-tracking/propose-obligation-view-change
-  - bss:permission/legal-obligation-tracking/read-obligation-view
   basis: contributes
   roles:
   - bss:role/contract-counsel
@@ -827,6 +834,16 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/bss-work-coordinator
+- id: bss:access/disagreement-mediation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/disagreement-mediation/record-conflict-coaching-request
+  - bss:permission/disagreement-mediation/record-help-ended
+  basis: owned_by
+  roles:
+  - bss:role/mediator
 - id: bss:access/disposal-evidence-reading
   label: Reading evidence of disposal
   description: Reading evidence that records, including those holding personal data, were disposed of.
@@ -1024,6 +1041,15 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/records-manager
+- id: bss:access/identity-lifecycle-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/identity-lifecycle-management/record-agent-identity-suspension
+  basis: owned_by
+  roles:
+  - bss:role/access-administrator
 - id: bss:access/improvement-walk-follow-up-view
   label: Following up kaizen and gemba walks with coaching
   description: See which walks were held and which teams took part, to offer follow-up coaching to a team that asks for it.
@@ -1073,6 +1099,15 @@ access_capabilities:
   - bss:permission/individual-management-coaching/propose-session-plan
   - bss:permission/individual-management-coaching/record-coaching-given
   - bss:permission/individual-management-coaching/read-coaching-status
+  basis: owned_by
+  roles:
+  - bss:role/self-management-coach
+- id: bss:access/individual-management-coaching
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/individual-management-coaching/record-help-ended
   basis: owned_by
   roles:
   - bss:role/self-management-coach
@@ -1144,6 +1179,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/ip-recorder
+- id: bss:access/kaizen-and-gemba-walk-organization
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/kaizen-and-gemba-walk-organization/request-walk
+  basis: owned_by
+  roles:
+  - bss:role/improvement-walk-host
 - id: bss:access/legal-awareness-training-approval
   label: Approve legal awareness training
   description: Decide which legal awareness training and notices of a change in the law teams are given, and record their delivery.
@@ -1258,7 +1302,6 @@ access_capabilities:
   - bss:permission/legal-obligation-tracking/record-service-obligation-assessment
   - bss:permission/legal-obligation-tracking/propose-obligation-view-change
   - bss:permission/legal-obligation-tracking/approve-obligation-view-change
-  - bss:permission/legal-obligation-tracking/read-obligation-view
   basis: owned_by
   roles:
   - bss:role/regulatory-advisor
@@ -1534,27 +1577,6 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/records-manager
-- id: bss:access/note-conflict-coaching-not-applicable
-  label: Note that conflict coaching was not the applicable step
-  description: Note, for a later escalation's process history, that conflict coaching did not apply; open until it is decided whether the note may exist.
-  described: true
-  permissions:
-  - bss:permission/mediation-suitability-screening/record-coaching-not-applicable
-  basis: contributes
-  roles:
-  - bss:role/consensus-facilitator
-- id: bss:access/obligation-view-reading
-  label: Reading the view of Durion's legal obligations
-  description: Reading the approved view of the legal obligations that bind Durion in order to set privacy requirements, the retention schedule or security policy, or to compare it with the published obligations register.
-  described: true
-  permissions:
-  - bss:permission/legal-obligation-tracking/read-obligation-view
-  basis: cross-team-caller
-  roles:
-  - bss:role/privacy-officer
-  - bss:role/records-manager
-  - bss:role/security-risk-architect
-  - mgmt:role/compliance-officer
 - id: bss:access/off-boarding-data-rules-drafting-support
   label: Helping draft the data rules for customer off-boarding
   description: Identify the customer data in scope and help draft the data rules, and read the approved rules; the privacy side reads them to see that personal data is covered.
@@ -1704,7 +1726,6 @@ access_capabilities:
   description: State a training gap, compare outside providers and programmes, record the judgment of fit and hand over the adapted programme.
   described: true
   permissions:
-  - bss:permission/external-training-programme-sourcing/record-training-gap
   - bss:permission/external-training-programme-sourcing/record-provider-comparison
   - bss:permission/external-training-programme-sourcing/record-fit-judgment
   - bss:permission/external-training-programme-sourcing/propose-adapted-programme
@@ -2231,6 +2252,16 @@ access_capabilities:
   - bss:permission/policy-non-conformance-handling/record-agreed-path
   - bss:permission/policy-non-conformance-handling/record-policy-met
   - bss:permission/policy-non-conformance-handling/read-non-conformance
+  basis: owned_by
+  roles:
+  - bss:role/security-risk-architect
+- id: bss:access/policy-non-conformance-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/policy-non-conformance-handling/record-risk-acceptance
+  - bss:permission/policy-non-conformance-handling/hand-over-unfollowed-path
   basis: owned_by
   roles:
   - bss:role/security-risk-architect
@@ -3230,6 +3261,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-work-coordinator
+- id: bss:access/team-coaching
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/team-coaching/record-help-ended
+  basis: owned_by
+  roles:
+  - bss:role/self-management-coach
 - id: bss:access/team-decision-log-keeping
   label: Keep the team's decision log
   description: Draft entries for decisions the team reached by consensus, confirm their wording, read the log and dispose of the record under the retention schedule.
@@ -3308,6 +3348,15 @@ access_capabilities:
   roles:
   - pt:role/consensus-facilitator
   - pt:role/tmlu-steward
+- id: bss:access/tmlu-negotiation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/tmlu-negotiation/record-first-tmlu-pending
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/tmlu-negotiation-facilitation
   label: Facilitate a TMLU negotiation
   description: 'The work of facilitating a negotiation of TMLU commitments a team asked to have facilitated: offering wording options, recording that the facilitation has ended and seeing where a facilitation stands.'

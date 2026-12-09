@@ -204,6 +204,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/agent-action-trail-tooling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-action-trail-tooling/hand-over-trail-tooling-for-monitoring
+  - tech:permission/agent-action-trail-tooling/withdraw-agent-action-trail-tooling-approval
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/agent-and-backup-requirements-proposal-viewing
   label: Viewing proposed AI agent and backup and recovery requirements
   description: See the requirements the Technical Team proposed and Standards' decisions on them, to bring them to a decision in Standards.
@@ -240,6 +250,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/mcp-generator-maintainer
+- id: tech:access/agent-evaluation-tooling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-evaluation-tooling/withdraw-agent-evaluation-tooling-approval
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/agent-evaluation-tooling-approval
   label: Approving agent evaluation tooling
   description: Approve or decline built evaluation tooling before any team relies on it.
@@ -261,6 +280,15 @@ access_capabilities:
   roles:
   - tech:role/agent-tooling-engineer
   - tech:role/agent-methods-engineer
+- id: tech:access/agent-framework-evaluation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-framework-evaluation/record-framework-recommendation
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/agent-framework-evaluation-reading
   label: Read framework evaluations
   description: See how candidate agent frameworks were judged, to give the view of their fit with the domain agent methods.
@@ -455,6 +483,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/model-provider-watcher
+- id: tech:access/agent-tooling-from-methods
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-tooling-from-methods/withdraw-method-tooling-approval
+  basis: owned_by
+  roles:
+  - tech:role/agent-methods-engineer
 - id: tech:access/agent-trail-observability-fitting
   label: Fit monitoring to the agent action trail
   description: See the approved trail tooling to fit monitoring tooling to it.
@@ -1130,6 +1167,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/portability-method-steward
+- id: tech:access/customer-off-boarding-automation-tooling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/customer-off-boarding-automation-tooling/withdraw-off-boarding-tools-approval
+  basis: owned_by
+  roles:
+  - tech:role/off-boarding-automation-engineer
 - id: tech:access/decision-and-contract-method-contribution
   label: Contribute the modeling side of decision records and contracts
   description: Contribute the domain decision side of the decision record practice and the context-mapping rules behind contracts between domains, and read what is approved.
@@ -1892,6 +1938,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/mcp-generator-maintainer
+- id: tech:access/mcp-tool-catalog-generation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/mcp-tool-catalog-generation/check-generator-permission-mapping
+  - tech:permission/mcp-tool-catalog-generation/withdraw-generator-approval
+  basis: owned_by
+  roles:
+  - tech:role/mcp-generator-maintainer
 - id: tech:access/member-transfer-hand-over
   label: Hand a selected member's skills and development needs over to the receiving team
   description: Prepare the summary of a selected member's skills and remaining development needs, make the hand-over to the team that selected the member with the member taking part, and read what was handed over. Decides no transfer and changes no membership, role or pay.
@@ -2104,6 +2160,15 @@ access_capabilities:
   - tech:permission/model-provider-watch/list-teams-known-to-depend-on-model
   - tech:permission/model-provider-watch/list-model-change-notices
   basis: contributes
+  roles:
+  - tech:role/agent-tooling-engineer
+- id: tech:access/model-integration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/model-integration/withdraw-model-integration-approval
+  basis: owned_by
   roles:
   - tech:role/agent-tooling-engineer
 - id: tech:access/model-integration-approval

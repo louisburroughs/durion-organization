@@ -19,7 +19,7 @@ version: 0.1.0
 capability: "bss:capability/product-results-explanation"
 contract: "bss:catalog/contract/product-results-explanation"
 
-mode: "ai-autonomous"
+mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
@@ -94,7 +94,7 @@ operations:
     approval:
       required: true
       approver_role: "bss:role/product-economics-analyst"
-      moment: after_effect
+      moment: before_effect
       what_is_approved: "That the explanation given matched the reported figures and the rule or limit as set; never a figure, a rule, a limit or the team's decision."
     open: true
     open_note: "Decided (survey decisions, Financial Advisory 3, 9 and 11): it lands in Team budget & P&L; every affected team is told of a change before the effective date; a dispute's route; and an explanation of figures that feed pay is reviewed before issue. Still open in this design: the review must move before the effect, which waits on the graph's mode changing from ai-autonomous; outputs and events for the Technical, Business Support and Management Teams wait on their context-map rows; and what stage 2 hands over (contract open question 1)."

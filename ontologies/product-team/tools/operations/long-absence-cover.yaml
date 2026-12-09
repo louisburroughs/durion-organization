@@ -228,7 +228,7 @@ operations:
     open: true
     open_note: "Contract open questions 3 and 4: how a partial or contested hand-back is agreed, and whether a TMLU review is a condition of it. That the hand-back sits here was settled by the steward survey, Management 16 (7 December 2026)."
 
-  - id: "pt:operation/long-absence-cover/end-cover-after-non-return"
+  - id: "pt:operation/long-absence-cover/record-cover-ended-after-non-return"
     purpose: "End the cover when the member does not return, once the team has reallocated the responsibilities by consensus."
     kind: command
     when_to_use: >-
@@ -266,7 +266,7 @@ operations:
       - "pt.declined.consensus-not-reached"
       - "pt.not-found.cover-plan-not-found"
       - "pt.not-permitted.leave-administered-outside-the-team"
-    permission: "pt:permission/long-absence-cover/end-cover-after-non-return"
+    permission: "pt:permission/long-absence-cover/record-cover-ended-after-non-return"
     callers:
       roles:
         - "pt:role/tmlu-steward"
@@ -279,5 +279,5 @@ open_questions:
   - "No event is written: no cross-domain contract exists. No context-map row carries a notice of a long absence from Payroll & benefits (Management Team), or the effect on continuity to Product succession & continuity (contract open questions 1 and 6)."
   - "No operation passes the effect on the product's continuity to Product succession & continuity: what is passed is open; the Continuity steward can read the cover plan only."
   - "A colleague's agreement must come from the colleague concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
-  - "A member who does not return: end-cover-after-non-return ends the cover only on the team's consensus decision (steward survey, Management 16). How the team learns of the non-return is still open (contract open question 1)."
+  - "A member who does not return: record-cover-ended-after-non-return ends the cover only on the team's consensus decision (steward survey, Management 16). How the team learns of the non-return is still open (contract open question 1)."
   - "Guarantee 6 (ends no employment, removes nobody, arranges no product cover) has no error code for an attempt to do any of them."

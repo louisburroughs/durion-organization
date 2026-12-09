@@ -486,16 +486,16 @@ permissions:
   ai_agent: unattended
   description: See which backups exist, whether they ran, which a legal hold covers, and the restores drafted or made.
   described: true
-- id: pt:permission/billing-integration-operation/record-subscription-in-billing-service
+- id: pt:permission/billing-integration-operation/record-service-stop-or-resumption
   capability: pt:capability/billing-integration-operation
   kind: command
   operations:
-  - pt:operation/billing-integration-operation/record-subscription-in-billing-service
+  - pt:operation/billing-integration-operation/record-service-stop-or-resumption
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: Lets the holder have an activated customer subscription put in place in the standard billing service through the product's embedded integration; it touches facts about the customer.
-  described: true
+  description: TODO
+  described: false
 - id: pt:permission/billing-integration-operation/check-integration-status
   capability: pt:capability/billing-integration-operation
   kind: query
@@ -1486,6 +1486,16 @@ permissions:
   ai_agent: with_person
   description: See whether a contract record may be disposed of, that is, whether its retention period has passed and no legal hold covers it; disposes of nothing.
   described: true
+- id: pt:permission/customer-contract-register/hand-over-chargeback-evidence
+  capability: pt:capability/customer-contract-register
+  kind: command
+  operations:
+  - pt:operation/customer-contract-register/hand-over-chargeback-evidence
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/customer-data-loss-handling/record-data-loss
   capability: pt:capability/customer-data-loss-handling
   kind: command
@@ -2336,6 +2346,16 @@ permissions:
   ai_agent: none
   description: Withdraw a request for help the team has made of Business Support.
   described: true
+- id: pt:permission/facilitation-and-mediation-requests/record-help-request-closed
+  capability: pt:capability/facilitation-and-mediation-requests
+  kind: command
+  operations:
+  - pt:operation/facilitation-and-mediation-requests/record-help-request-closed
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/feature-implementation/propose-feature-change
   capability: pt:capability/feature-implementation
   kind: command
@@ -3016,6 +3036,16 @@ permissions:
   ai_agent: with_person
   description: Record that a member who has returned from a long absence has the responsibilities back and that the cover has ended.
   described: true
+- id: pt:permission/long-absence-cover/record-cover-ended-after-non-return
+  capability: pt:capability/long-absence-cover
+  kind: command
+  operations:
+  - pt:operation/long-absence-cover/record-cover-ended-after-non-return
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/mandatory-change-planning/propose-plan
   capability: pt:capability/mandatory-change-planning
   kind: command
@@ -3286,6 +3316,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that a member of the Product Team has resigned, as the member told the team; it passes nothing outside the team.
   described: true
+- id: pt:permission/member-departure-handling/record-departure-notice
+  capability: pt:capability/member-departure-handling
+  kind: command
+  operations:
+  - pt:operation/member-departure-handling/record-departure-notice
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/member-departure-handling/hand-over-resignation
   capability: pt:capability/member-departure-handling
   kind: command
@@ -4096,6 +4136,16 @@ permissions:
   ai_agent: with_person
   description: Check a proposed price against the published team pricing limit.
   described: true
+- id: pt:permission/price-setting/request-price-outside-limit
+  capability: pt:capability/price-setting
+  kind: command
+  operations:
+  - pt:operation/price-setting/request-price-outside-limit
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/price-setting/publish-agreed-prices
   capability: pt:capability/price-setting
   kind: command
@@ -4301,7 +4351,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/product-handover/record-receivers-ready
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: none
   description: Lets the holder record a person's confirmation that those who received the product are ready to run it, which confirms the handover. People only.
@@ -4611,7 +4661,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/product-retirement-execution/record-retirement-step
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: Lets the holder record that a part of the retirement is done (data returned or deleted, a contract ended, subscriptions or vendor arrangements ended, the product switched off).
@@ -5191,7 +5241,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/reliability-monitoring/record-detected-degradation
-  personal_data: false
+  personal_data: true
   approval: true
   ai_agent: unattended
   description: Lets the holder, or an AI agent working unattended, record that the product is failing or degraded so that the detection is available for incident handling.
@@ -6126,6 +6176,16 @@ permissions:
   ai_agent: unattended
   description: Activate a customer's subscription from an agreed order, on the plan and price agreed; cannot set a price or a term.
   described: true
+- id: pt:permission/subscription-order-handling/record-subscription-activation
+  capability: pt:capability/subscription-order-handling
+  kind: command
+  operations:
+  - pt:operation/subscription-order-handling/record-subscription-activation
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/subscription-order-handling/record-subscription-change
   capability: pt:capability/subscription-order-handling
   kind: command
@@ -6346,16 +6406,6 @@ permissions:
   ai_agent: unattended
   description: In a declared emergency, deliver to the team's own customers the outside message the Management Team's Brand & corporate communications approved, unchanged.
   described: true
-- id: pt:permission/support-request-handling/issue-breach-notice
-  capability: pt:capability/support-request-handling
-  kind: command
-  operations:
-  - pt:operation/support-request-handling/issue-breach-notice
-  personal_data: true
-  approval: true
-  ai_agent: unattended
-  description: Tell a customer whose data a breach involves what the Privacy officer decided it is to be told; not usable until the route to customers is decided.
-  described: true
 - id: pt:permission/support-request-handling/list-requests
   capability: pt:capability/support-request-handling
   kind: query
@@ -6401,7 +6451,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/team-decision-record/propose-decision-entry
-  personal_data: true
+  personal_data: false
   approval: true
   ai_agent: unattended
   description: Lets the holder, or an AI agent acting for them, draft the entry for a decision the team has reached by consensus; the draft is not the team's record until its wording is confirmed.

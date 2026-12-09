@@ -13,7 +13,7 @@ version: 0.1.0
 capability: "bss:capability/tmlu-procedure-guidance"
 contract: "bss:catalog/contract/tmlu-procedure-guidance"
 
-mode: "ai-autonomous"
+mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: buy
@@ -101,7 +101,7 @@ operations:
     approval:
       required: true
       approver_role: "bss:role/tmlu-facilitator"
-      moment: after_effect
+      moment: before_effect
       what_is_approved: "The AI's explanation, reviewed by a person in the TMLU facilitator role against the TMLU procedures (steward survey, Coaching & Advice 7); never the team's TMLU."
     open: true
     open_note: "The procedures are not recorded (contract open question 1); what is kept of an explanation is open (contract open question 6); the Technical and Management Teams have no context-map row (contract open question 5)."
@@ -140,7 +140,7 @@ operations:
     approval:
       required: true
       approver_role: "bss:role/tmlu-facilitator"
-      moment: after_effect
+      moment: before_effect
       what_is_approved: "That the case was passed on, reviewed when the facilitator takes it up."
     open: false
     open_note: ""
