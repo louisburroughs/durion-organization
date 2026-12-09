@@ -26908,12 +26908,6 @@ edges:
   - from: bss:capability/ip-recording
     to: bss:contract/ip-recording
     type: documented_by
-  - from: bss:capability/ip-recording
-    to: pt:capability/existing-knowledge-inventory
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product)"
-      note: "Stage 4 before stage 5 of pt:journey/existing-product-ontology-build. Order only, and questioned: the inventory gathers the material that is the bundle's origin."
   - from: bss:capability/data-protection-impact-checks
     to: tech:capability/research-method-piloting
     type: precedes

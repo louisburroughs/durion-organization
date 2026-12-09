@@ -19,7 +19,7 @@ The innovation lifecycle from the operating model: discover, share, experiment, 
 | Technology research & experiments | Investigating new technologies, tools and methods through practical experiments, including innovations Product Teams discover |
 | Generalization & validation | Turning a team-specific innovation into something general, and testing that it works beyond its origin |
 | Packaging & dissemination | Packaging validated innovations, documenting them and helping other teams adopt them |
-| Technology portability & migration methods | Ways to transfer applications between technologies without losing their ontology. Also the method for a mandatory change that every team must make by a fixed date. |
+| Technology portability & migration methods | Ways to transfer applications between technologies without losing their ontology. Also the method for a mandatory change that every team must make by a fixed date: the method is offered, and only the change by the fixed date binds a team. |
 | Tools-development sandboxes | The non-production environments where the Technical Team develops and tests tools. Product Teams keep their own sandboxes for product development. |
 
 ## Read before answering
