@@ -79,7 +79,7 @@ operations:
         from: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
         required: conditional
-        note: "When a first TMLU is negotiated."
+        note: "When a first TMLU is negotiated. Allocation comes first; a TMLU or commitment change is then negotiated with the member and affected colleagues and recorded in Responsibilities & TMLUs (Talent Development other 12)."
       - fact: "The new member's agreed development plan"
         from: "tech:subdomain/mentoring-skill-growth"
         personal_data: true

@@ -53,7 +53,6 @@ operations:
     guarantees: [2]
     errors:
       - "tech.undecided.accessibility-rules-and-jurisdictions"
-      - "tech.undecided.accessibility-practice-for-help-content"
       - "tech.undecided.accessibility-practice-involving-users-privacy"
     permission: "tech:permission/accessibility-practice-guidance/propose-accessibility-practice"
     callers:
@@ -67,7 +66,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted accessibility practice, before it is offered to any team."
     open: true
-    open_note: "Contract open questions 1, 2 and 6: help content, the rules drawn on and their jurisdictions, practice involving testing with people."
+    open_note: "Contract open questions 2 and 6: the rules drawn on and their jurisdictions, practice involving testing with people."
 
   - id: "tech:operation/accessibility-practice-guidance/approve-accessibility-practice"
     purpose: "Approve drafted accessibility practice and offer it to every Product Team's Product design & UX."
@@ -200,7 +199,7 @@ operations:
       practice on offer, or when the Technical Team reviews what it offers.
     when_not_to_use: >-
       It never returns a draft as offered practice, checks nothing in a team's design or content and
-      says nothing about whether a team applies the practice. Practice for help content is open.
+      says nothing about whether a team applies the practice. The practice covers help content and training.
     inputs:
       - fact: "That the offered practice is asked for"
         from: "pt:subdomain/product-design-ux"
@@ -210,19 +209,21 @@ operations:
       - fact: "That the offered practice is asked for help content"
         from: "pt:subdomain/customer-onboarding-education"
         personal_data: false
-        required: open
-        note: "No context-map row carries it (contract open question 1)."
+        required: conditional
+        note: "When the Education content author asks; on the new context-map row (Customer Experience 11)."
     outputs:
       - fact: "Offered accessibility practice"
         to: "pt:subdomain/product-design-ux"
         personal_data: false
+      - fact: "Offered accessibility practice, for help content and training"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
     preconditions: [3]
-    guarantees: [1, 2, 4, 6]
+    guarantees: [1, 2, 4, 6, 7]
     errors:
       - "tech.not-found.no-accessibility-practice-offered"
       - "tech.declined.accessibility-checks-are-made-by-the-team"
       - "tech.declined.products-are-designed-by-the-product-team"
-      - "tech.undecided.accessibility-practice-for-help-content"
     permission: "tech:permission/accessibility-practice-guidance/list-accessibility-practice"
     callers:
       roles:
@@ -232,8 +233,8 @@ operations:
         - "pt:role/education-content-author"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether help content is covered and how the Education content author reaches the practice are open (contract open question 1)."
+    open: false
+    open_note: ""
 
 events:
   - id: "tech:event/accessibility-practice-guidance/accessibility-practice-offered"
@@ -246,6 +247,5 @@ events:
 
 open_questions:
   - "The cross-domain contract for 'design methods & systems' exposes design methods only; accessibility practice is not yet in its Exposed table (contract open question 3)."
-  - "No operation offers practice to Customer onboarding & education: no context-map row carries it (contract open question 1)."
   - "No operation demonstrates practice on a team's own work, records an adoption in the one register, or withdraws superseded practice (contract open questions 4, 5 and 7)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practice and handles no user's data."

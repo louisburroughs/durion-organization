@@ -10,8 +10,9 @@
 #          ("design methods & systems"), ontologies/technical/knowledge-graph/graph.yaml (description, mode, roles),
 #          pt:catalog/policy/team-designs-its-own-product
 # rules: pt:catalog/policy/team-designs-its-own-product
-# Not covered, because undecided: whether the practice covers help content and training and how it reaches Customer
-# onboarding & education; which accessibility laws and standards the practice draws on; demonstration on a team's
+# Help content and training: decided in the steward survey, Customer Experience 11
+#          (ontologies/product-team/domain-models/decisions-steward-survey.md).
+# Not covered, because undecided: which accessibility laws and standards the practice draws on; demonstration on a team's
 # own work; recording in the one register; practice involving testing with people; withdrawing superseded practice.
 # See Open questions in capabilities/accessibility-practice-guidance.md.
 Feature: Accessibility practice guidance
@@ -39,6 +40,13 @@ Feature: Accessibility practice guidance
     When the requirement is to become binding
     Then it is proposed as a standard by the Standards proposer for approval in Standards
     And the offered practice does not make it binding meanwhile
+
+  Scenario: Offered practice covers help content and training
+    Given accessibility practice is offered to Product Teams
+    And the Education content author is checking the accessibility of updated help content
+    When the Education content author asks for the accessibility practice on offer
+    Then the practice offered covers help content and training
+    And it reaches Customer onboarding & education by its own context-map row
 
   Scenario: The Technical Team checks and approves nothing in a team's product
     Given a Product Team is checking the accessibility of its own design or content

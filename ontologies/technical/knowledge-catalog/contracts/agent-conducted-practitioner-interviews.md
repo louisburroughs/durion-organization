@@ -26,6 +26,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/04-practitioner-research.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 8)
 ---
 
 # Agent-conducted practitioner interviews: capability contract
@@ -56,6 +57,7 @@ Promises every Product Team that runs practitioner research an agent-conducted i
 2. To draft or complete a version: the practitioner research safeguards have been set (scenario "No version is adapted before the safeguards are set"; `tech:catalog/contract/practitioner-research-safeguards`, guarantees 1 and 2).
 3. To complete a version: a drafted version exists and a person holding the Agent methods engineer role completes it (scenario "A version drafted with AI help is not offered until the Agent methods engineer completes it"; graph mode reason).
 4. For a team to read or choose the method: a version has been published to Product Teams (scenario "A Product Team chooses the method and runs its research itself", second Given).
+5. To offer a new version: it has been piloted inside a willing Product Team's research, judged against success criteria written before the pilot started, and the judgement is recorded in Practitioner research methods (scenario "A new version is piloted before it is offered"; decisions-steward-survey, Knowledge Engineering 8).
 
 ## Guarantees
 
@@ -65,8 +67,9 @@ Promises every Product Team that runs practitioner research an agent-conducted i
 4. The method binds no team: choosing it needs no approval from the Technical Team; the team runs its own sessions, oversees its own agent and holds its research records; the Technical Team runs no session, recruits no practitioner and obtains no consent (scenario "A Product Team chooses the method and runs its research itself"; Technical context map, design principles 1 and 2; guide 4; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, statement 1; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`).
 5. Under the method, the relationship with practitioners stays with the team's Practitioner researcher (same scenario, last Then; `pt:catalog/contract/practitioner-interviews-and-observation`, guarantee 4).
 6. The method holds no personal data and names no AI model or provider (entry, Personal data; Technical context map, section 3, anti-corruption layer).
+7. A new version is not offered to teams until its pilot has been judged against criteria written beforehand and the judgement is recorded in Practitioner research methods; this capability runs no pilot and holds no pilot records (scenario "A new version is piloted before it is offered"; decisions-steward-survey, Knowledge Engineering 8 and 7).
 
-Not promised, because nothing recorded supports it: that an agent may conduct a session with no person present (entry, open question 1); that a version has been piloted before teams may choose it (open question 2); how consent is obtained or recorded (open question 3); that the method meets any law (open question 4).
+Not promised, because nothing recorded supports it: that an agent may conduct a session with no person present (entry, open question 1); how consent is obtained or recorded (open question 3); that the method meets any law (open question 4).
 
 ## Error behaviour
 

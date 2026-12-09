@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/licence-clearance-recording
 graph_nodes: [bss:capability/licence-clearance-recording]
-sources: [bss:catalog/capability/licence-clearance-recording, bss:catalog/specification/licence-clearance-recording, bss:catalog/contract/open-source-licence-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/technical/domain-models/domain-map.md]
+sources: [bss:catalog/capability/licence-clearance-recording, bss:catalog/specification/licence-clearance-recording, bss:catalog/contract/open-source-licence-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/technical/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 6)", "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)", "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)"]
 ---
 
 # Licence clearance recording: capability contract

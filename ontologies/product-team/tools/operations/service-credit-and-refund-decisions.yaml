@@ -113,11 +113,8 @@ operations:
       - fact: "The decision, for the customer"
         to: "external party: customers"
         personal_data: true
-      - fact: "The cost of decided credits and refunds"
-        to: "open"
-        personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 7]
+    guarantees: [1, 2, 3, 4, 7, 8, 9, 10]
     errors:
       - "pt.not-found.credit-or-refund-case-not-found"
       - "pt.undecided.credit-or-refund-against-pricing-limit"
@@ -137,7 +134,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this customer receives the credit or refund the case states, or receives none."
     open: true
-    open_note: "Whether the decision is one role's or the team's by consensus, what the decided credit or refund carries, how the customer is told and how the cost reaches the budget are open (contract open questions 2, 4, 6 and 7); precondition 3 cannot be checked while the limit has no value (open question 1)."
+    open_note: "Whether the decision is one role's or the team's by consensus, what the decided credit or refund carries and how the customer is told are open (contract open questions 2, 6 and 7); precondition 3 cannot be checked while the limit has no value (open question 1). Settled: above the limit the Management Team decides (Finance 11); the cost reaches the team from the books, not from this decision (Finance 10); nothing commits spend the agreed budget does not hold (Finance 7); at a wind-down unused prepayments are refunded by rule, not decided here (Finance & Investor Relations 7). The code for an above-limit item is proposed and not yet in errors.md."
 
   - id: "pt:operation/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation"
     purpose: "Decline a recommended decision that is wrong, so that the case is assessed again."
@@ -228,6 +225,6 @@ open_questions:
   - "The team pricing limit has no value and no stated measure, so no operation can check a credit or refund against it (contract open question 1)."
   - "Whether the decision is the Customer success partner's alone or the team's by consensus; the approver here follows the graph's candidate owner (contract open question 2)."
   - "No operation records what central billing did with a decision: the context-map row is one-way (contract open question 5)."
-  - "No event carries the cost of decided credits and refunds to Team budget & P&L: no context-map row exists (contract open question 4)."
+  - "The cost of an issued credit or refund reaches the team from the books, not from this capability (steward survey, Finance 10); no event carries it from here."
   - "The Team finance steward reads cases on the evidence of the graph edge to Team budget & P&L; the graph gives that role no edge to this capability."
   - "The personal-data flags have not been reviewed by Data Management & Security."

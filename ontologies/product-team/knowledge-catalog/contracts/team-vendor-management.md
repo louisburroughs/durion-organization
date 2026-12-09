@@ -20,6 +20,10 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
 ---
 
 # Team vendor management: capability contract
@@ -35,6 +39,9 @@ Promises a Product Team, and those who ask it about its vendors, that the team v
 | The approval of the entry | That the accountable role approves or declines the drafted entry | Team purchasing coordinator | no | always, before an entry stands |
 | Vendor-management advice | Business Support's advice on a vendor | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | when the team asks for it |
 | Retention and legal-hold rules | How long vendor and purchase records are kept, and any hold that suspends disposal | Records management & retention (Business Support Team). Open: no context-map row carries them | no | when disposal is asked for |
+| The renewal advice-not-ready warning | That renewal advice is not ready and a notice date is near; unapproved advice is not released (Procurement Advisory 3) | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | before a notice date, when the advice is not ready |
+| The summary of an incident's outcome | The outcome of a security incident at a vendor and the notification decision, without the incident record (Procurement Advisory 10; needs agreement from `bss-data-management-security`) | Data Management & Security (Business Support Team), through vendor failure advice, stage 6. Open: no context-map row carries it | Open: the summary only, not the record | when a vendor fails because of an incident |
+| Contract support's help with a single vendor's exit | Help ending one team vendor's contract, and what the contract obliges on the return of data (Legal 11) | Contract support (Business Support Team), through Contract ending and transfer support. Open: no context-map row carries it | Open, as above | when the team asks for help to end a vendor's contract |
 
 ## Outputs
 
@@ -57,6 +64,8 @@ Promises a Product Team, and those who ask it about its vendors, that the team v
 4. Advice about a vendor never approves or refuses anything; the record changes only on the Team purchasing coordinator's approval (scenario "Vendor advice leaves the decision with the team").
 5. Vendor and purchase records under a legal hold are kept (scenario "Vendor records under a legal hold are kept").
 6. It signs nothing and pays nothing: signature is under the delegated authority or the Management Team's, and the Management Team's Payables pays (domain map, Finance; entry, Exceptions). No scenario of its own.
+7. A renewal, a renegotiation or an exit of a team vendor is decided in this subdomain; the team is always warned before a notice date when renewal advice is not ready, and unapproved advice is not released (scenario "The team is warned before a notice date when renewal advice is not ready"; Legal 10; Procurement Advisory 3).
+8. A single team vendor's exit is helped by Contract support, and what the vendor's contract obliges on the return of data passes to the capability that recovers the data; Contract support's help ends nothing for the team (scenario "A single team vendor's exit is helped by Contract support"; Legal 11).
 
 It promises nothing about a vendor's performance, about when a review is due, or about who decides a renewal (questions 1 and 4).
 
@@ -108,7 +117,7 @@ Not reported: edges to `pt:capability/customer-contract-register` and `mgmt:capa
 
 For the steward:
 
-1. **Who decides a renewal, a renegotiation or an exit**: the accountable role or the team by consensus. The answer would add scenarios and an approval or a consensus precondition.
+1. **Who decides a renewal, a renegotiation or an exit**: settled in part (Legal 10): such decisions are taken in Purchasing & outside services. Whether the accountable role or the team by consensus takes them is still open; the answer would add an approval or a consensus precondition.
 
 Parked:
 

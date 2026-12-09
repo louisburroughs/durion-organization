@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
 ---
 
 # Shipped component inventory: capability contract
@@ -38,7 +39,7 @@ Promises the Product Team, and whoever needs to know what a product ships, that 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The shipped component inventory | The third-party and open-source components and versions the product ships, as of its last build | Product engineering; the team | no |
-| Whether the product ships a component | That the product ships a named component or version, or does not | The team. Security operations & incident response and the Technical Team's register: Open, no row (open question 2) | no |
+| Whether the product ships a component | That the product ships a named component or version, or does not | The team. Security operations & incident response, to find the adopters of a shared component for its single vulnerability notice (Data Management & Security 6; its context-map row is still to be added). The Technical Team's register: Open, no row (open question 2) | no |
 
 ## Preconditions
 

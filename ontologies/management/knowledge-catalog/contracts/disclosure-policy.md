@@ -14,6 +14,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
 ---
 
 # Disclosure policy: capability contract
@@ -25,7 +26,8 @@ Promises every subdomain that prepares material for an outside audience one disc
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A proposed disclosure policy, or a change to it | A draft; never the policy | Governance (Governance rules steward; candidate) | no | when the policy is set or changed |
-| The decision on the policy | That people have decided the policy. Open: who decides (entry, open question 3) | Open | no | before a policy is in force |
+| The decision on the policy | That people have decided the policy: by Management Team consensus (Strategy & Governance 1) | Management Team | no | before a policy is in force |
+| Compliance's check against obligations | The outcome of Compliance's half, as an input to the one decision (Strategy & Governance 10) | Compliance (`mgmt:capability/outbound-disclosure-compliance-check`) | no | when material is checked |
 | The material for an outside audience | What is to leave the company, and for which audience | The subdomain that prepared it: Brand & corporate communications (corporate communications), Existing investor relations (investor reporting), others. Open: which material must come (entry, open question 4) | Open: depends on the material | when material is checked |
 
 ## Outputs
@@ -33,7 +35,7 @@ Promises every subdomain that prepares material for an outside audience one disc
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The disclosure policy in force | What information may leave the company and to whom | Existing investor relations (context-map row); every subdomain that prepares material for an outside audience (Open: no row beyond that one) | no |
-| The outcome of the check against the policy | Cleared under the policy, or held back with the reason. Governance's half of the gate only | The subdomain that brought the material; Compliance (the other half of the gate). Open: how the two halves combine | no |
+| The outcome of the check against the policy | One decision, cleared or held back with the reason, taking Compliance's check as an input | The subdomain that brought the material (the submitter), which is told | no |
 
 ## Preconditions
 
@@ -55,13 +57,12 @@ Promises every subdomain that prepares material for an outside audience one disc
 
 ## Error behaviour
 
-Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); all below are new with this contract unless marked.
+Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); all below are new with this contract unless marked. Strategy & Governance 10 settled how the two halves combine, and Strategy & Governance 1 settled who decides (Management Team consensus, since the policy is not in the board's reserved set), so `mgmt.undecided.disclosure-gate-two-halves` and `mgmt.undecided.disclosure-policy-decision-authority` are no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The policy is asked for, or material is brought to the gate, and no policy is in force | `mgmt.not-found.disclosure-policy-not-in-force` | Nothing is cleared (guarantee 3) | Stops; what may leave meanwhile is open (entry, open question 1) |
 | A draft is to be published as the policy and no person has decided it | `mgmt.not-ready.disclosure-policy-not-decided` | The policy in force stands (guarantee 2) | Takes the draft to the decision |
-| No rule says who decides the disclosure policy | `mgmt.undecided.disclosure-policy-decision-authority` | No draft comes into force | Stops and raises the open question (entry, open question 3) |
 | The material is not cleared under the policy | `mgmt.declined.material-not-cleared-under-disclosure-policy` | The material is held back with the reason and does not pass the gate | Changes the material and brings it again, or does not release it |
 | The material exposes an internal plan or the portfolio model directly | `mgmt.declined.internal-plan-or-portfolio-model-not-for-release` | The material is held back (guarantee 4) | Changes the material |
 | It cannot be told whether this kind of material must pass the gate | `mgmt.undecided.disclosure-gate-scope` | Nothing is assumed | Stops and raises the open question (entry, open question 4). For a board pack the existing `mgmt.undecided.board-pack-disclosure-gate` names the same gap |
@@ -95,4 +96,4 @@ Edges inside `mgmt:journey/product-sale-or-spin-off`.
 1. No context-map row carries material to the gate, or the outcome back, for any subdomain; the only row is the policy to Existing investor relations. Governance and Brand & corporate communications share one domain, so none is needed between them. No row links Governance and Compliance for the shared gate (section 1 has none), though the two are in different domains.
 2. Whether defining the policy and checking against it are one capability or two (entry, open question 2); the operations follow the journeys and keep both.
 3. Guarantee 6 has no scenario; guarantee 2 rests on a candidate mode.
-4. Who decides the policy, its content, the gate's scope and how the halves combine (entry, open questions 1, 3, 4 and 5).
+4. The policy's content and the gate's scope beyond deal material and a person's own briefing (entry, open questions 1 and 4). Who decides the policy and how the halves combine are settled (Strategy & Governance 1 and 10).

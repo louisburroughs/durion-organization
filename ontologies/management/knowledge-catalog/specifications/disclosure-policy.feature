@@ -6,8 +6,10 @@
 #          ontologies/management/domain-models/context-map.md (sections 1, 2 and 3),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate)
 # rules: mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-# Not covered, because undecided: the content of the policy; which material must pass the gate; how the two
-# halves of the gate combine; who decides the policy; material that left without passing the gate.
+# Decided in Strategy & Governance 10 (ontologies/management/domain-models/decisions-steward-survey.md): one gate, one
+# decision with Compliance's check as an input; deal material passes before it leaves; a person's briefing needs nothing more.
+# Not covered, because undecided: the content of the policy; which other material must pass the gate;
+# material that left without passing the gate.
 # See Open questions in capabilities/disclosure-policy.md.
 Feature: Disclosure policy
 
@@ -33,6 +35,23 @@ Feature: Disclosure policy
     Given a disclosure policy is in force
     When Existing investor relations prepares a report to investors
     Then the report says only what the disclosure policy allows to be said to investors
+
+  Scenario: One disclosure gate gives one decision and tells the submitter
+    Given material for an outside audience has been brought to the disclosure gate
+    And Compliance has checked the material against obligations
+    When the disclosure gate decides
+    Then Disclosure policy gives one decision, with Compliance's check as an input
+    And the one who brought the material is told the decision
+
+  Scenario: Deal material passes the gate before it leaves
+    Given material about a deal is to leave the company
+    When it has not passed the disclosure gate
+    Then the material does not leave the company
+
+  Scenario: A briefing or media answer a person gives needs nothing more
+    Given a person gives a briefing or answers the media in their own words
+    When no written material is released
+    Then no further clearance from Disclosure policy is needed
 
   Scenario: A draft is not the disclosure policy
     Given a change to the disclosure policy has been drafted

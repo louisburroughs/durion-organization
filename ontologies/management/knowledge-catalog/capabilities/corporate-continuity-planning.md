@@ -7,6 +7,7 @@ graph_nodes: [mgmt:capability/corporate-continuity-planning]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Decisions from review, "Who owns business continuity?", "Which Management subdomain declares and coordinates an emergency?", "Who holds emergency (break-glass) access to critical accounts held by one person or one team?", "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?", "Who holds the company-wide view of key-person dependency?")
   - ontologies/management/domain-models/context-map.md (section 1, Capital planning to Enterprise risk; section 2, All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor, stage 2; Keeping the corporate continuity plan ready, stages 1 and 3; Declaring and coordinating an emergency, stage 3)
@@ -69,7 +70,7 @@ Following from the capability's candidate mode (not a decision):
 
 Following from a recorded gap (not a decision):
 
-- The plan is not the decision to exit a vendor: who decides to exit a shared vendor is not set (gap, *Exiting or replacing a critical vendor*, stage 4).
+- The plan is not the decision to exit a vendor: the Management Team decides the exit of a vendor every product depends on by consensus, after Enterprise risk has checked the continuity plan for its loss (steward survey Shared Operations 5).
 
 Not settled; each is an open question:
 

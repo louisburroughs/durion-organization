@@ -10,6 +10,7 @@ graph_nodes: [mgmt:capability/corporate-continuity-planning]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
   - mgmt:catalog/capability/corporate-continuity-planning
   - mgmt:catalog/specification/corporate-continuity-planning
   - mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
@@ -63,6 +64,7 @@ Promises the corporation that its own continuity plan for loss of people, fundin
 6. Preparing or approving the plan declares no emergency; declaring sits in emergency declaration and coordination (graph: separate capability; entry, Where it sits). No scenario: an ordering fact, not a behaviour.
 7. Nothing is invented where the plan's content, its review interval or its approver is not recorded: the work stops on the open question (entry, open questions 1 and 2).
 8. Continuity input names responsibilities only, never a person; a team's continuity input and its residual key-person dependency reach the plan only in that team's approved risk report for the cycle, through the enterprise risk register (steward survey Risk & Compliance 5 and 7). No scenario yet.
+9. Before the Management Team decides by consensus to exit a vendor every product depends on, Enterprise risk has checked the continuity plan for the loss of that vendor; the check informs the decision and makes none (steward survey Shared Operations 5; guarantee 3). No scenario: the decision is Consensus decision-making's.
 
 ## Error behaviour
 
