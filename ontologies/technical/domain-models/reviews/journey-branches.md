@@ -13,6 +13,8 @@ sources:
 
 # Showing a branch in a journey
 
+**Outcome (9 December 2026).** The Board adopted option B as a Technical Team proposal and had it applied to `mgmt:journey/suspected-financial-fraud` only (open register confirmations, follow-up to point 12). The shape is in `ontologies/_schemas/README.md` ("Branches") and is checked by `scripts/validate_graphs.py`; the journey map generator shows it. It is not an approved standard, and no rule was added to the product-ontology guidelines. The other journeys in section 6 were not changed. Open question 1 stays open: the fraud journey's stage 5 still uses `financial-fraud-investigation` on every route, and the stage's gap says so.
+
 **Proposal.** Everything below is a Technical Team (Knowledge Engineering) proposal in answer to The Board's request (open register, point 12 of `CONFIRMATIONS.md`, from `mgmt-065`). It is not a standard and nothing in a graph has been changed. Adopting it needs agreement from `mgmt-strategy-governance` (it governs this repository's graphs) and Standards if it is to become a rule for product ontologies; the Management domain agents that own the journeys listed at the end would apply it.
 
 ## 1. The problem

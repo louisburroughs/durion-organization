@@ -31199,3 +31199,18 @@ edges:
     props:
       basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-075)"
       note: "A lesson from a release or roll-back incident, the same route as Delivery Practices & Tooling 3; arrives on the DevOps row pipeline tooling, CI checks."
+  - from: pt:capability/go-live-readiness-check
+    to: pt:role/site-reliability-engineer
+    type: owned_by
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 3, pt-044)"
+  - from: pt:capability/vendor-data-recovery
+    to: pt:role/delivery-engineer
+    type: owned_by
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 3, pt-047)"
+  - from: pt:capability/marketing-material-compliance-check
+    to: pt:role/product-marketer
+    type: owned_by
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 3, pt-049)"

@@ -301,7 +301,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
      - pt-119: Domain map open question 4: profit definitions (distributable profit, cost allocation, losses and reserves, funding for products not yet profitable)
      - pt-120: Domain map open question 5: incubation and failure criteria for new products and failing teams
      - pt-121: Domain map open question 6: the team constitution (the proposed document formalizing each team's authority)
-   - **R: role questions (36), parked until roles are agreed**
+   - **R: role questions (36), parked until roles are agreed** (four answered on 9 December 2026: bss-028, pt-044, pt-047, pt-049; `open-register/CONFIRMATIONS.md`, point 3)
      - mgmt-111: Which role instructs financing counsel for Capital planning and Existing investor relations.
      - mgmt-112: "Disputes and claims lead" role (relabel or add).
      - mgmt-113: Outside-counsel role id.
@@ -316,7 +316,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
      - mgmt-123: Who carries out a legal hold on records a team holds.
      - mgmt-124: Who feeds adoptions into the Technical Team's register.
      - bss-014: Which role holds the 'Contract support role on Governance's list' who signs within the limit (candidate `bss:role/delegated-contract-signatory`)
-     - bss-028: Accountable owner role of `mgmt:capability/calculated-allocation-confirmation`
+     - bss-028: Accountable owner role of `mgmt:capability/calculated-allocation-confirmation`. **Answered:** the Financial controller.
      - bss-036: Accountable owner role of the Management TMLU record-keeping capability
      - bss-042: Which role holds Self-management coach, Regulatory advisor and Work coordinator in a service shortfall
      - bss-043: Accountable role for service level performance reporting
@@ -329,9 +329,9 @@ How the Management Team runs itself. The same TMLU framework applies to every te
      - tech-097: AAE 9, AAE 12: who judges that a licence allows evaluation use
      - tech-098: TM 1 to TM 14: approver roles in the tool designs remain the candidate recording roles; which role records a match (Management open question 7)
      - pt-036: Which Product Team role records the team's consensus and sends the team risk report (`pt:role/work-coordinator` is used only as a candidate approver)
-     - pt-044: Accountable role (owner) of `pt:capability/go-live-readiness-check`
-     - pt-047: Accountable role (owner) of `pt:capability/vendor-data-recovery`
-     - pt-049: Accountable role of `pt:capability/marketing-material-compliance-check`
+     - pt-044: Accountable role (owner) of `pt:capability/go-live-readiness-check`. **Answered:** the Site reliability engineer.
+     - pt-047: Accountable role (owner) of `pt:capability/vendor-data-recovery`. **Answered:** the Delivery engineer.
+     - pt-049: Accountable role of `pt:capability/marketing-material-compliance-check`. **Answered:** the Product marketer.
      - pt-058: Which role supplies contract evidence for a chargeback
      - pt-060: Which role confirms that the receivers are ready in a product hand-over
      - pt-086: Who decides renewals and exits inside Purchasing & outside services (role or consensus)

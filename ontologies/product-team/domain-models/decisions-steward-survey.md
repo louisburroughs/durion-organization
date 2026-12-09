@@ -259,3 +259,4 @@ The Board answered the open register's points to confirm on 9 December 2026 (`on
 | 18 | `pt:capability/sales-readiness-confirmation`: mode ai-assisted, provider in-house, accountable role `pt:role/account-executive`. | Confirmed (A); realization left to Component sourcing. |
 | 19 | `pt:capability/plan-service-level-confirmation`: mode ai-led-human-approved with deterministic, provider in-house, accountable role `pt:role/site-reliability-engineer`. | Confirmed (A); realization left to Component sourcing. |
 | 20 | `pt:capability/imposed-change-assessment`. | No decision needed: `pt-053` fixes mode, provider and owner. |
+| 3 (roles) | Accountable roles of `pt:capability/go-live-readiness-check` (pt-044), `pt:capability/vendor-data-recovery` (pt-047) and `pt:capability/marketing-material-compliance-check` (pt-049). | `pt:role/site-reliability-engineer`, `pt:role/delivery-engineer` and `pt:role/product-marketer` (A); the roles stay candidates. |

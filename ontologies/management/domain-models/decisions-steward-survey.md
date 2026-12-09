@@ -266,3 +266,5 @@ The Board answered the open register's points to confirm on 9 December 2026 (`on
 | 25 | `mgmt:capability/corporate-bonus-rule-setting`: accountable role `mgmt:role/governance-rules-steward`. | Confirmed (A); realization buy unconfirmed. |
 | 26 | `mgmt:capability/member-tmlu-record-keeping`: accountable role `mgmt:role/management-responsibilities-steward`. | Confirmed (A); realization build unconfirmed. |
 | 29 | `mgmt:capability/calculated-allocation-confirmation`: no accountable role. | Covered by point 3. |
+| 3 (roles) | Accountable role of `mgmt:capability/calculated-allocation-confirmation` (bss-028). | `mgmt:role/financial-controller` (A); the role stays a candidate. |
+| 12 (follow-up) | How to show a branch in a journey. | A: the Technical Team's option B adopted as a proposal, not an approved standard; applied to `mgmt:journey/suspected-financial-fraud` only. |

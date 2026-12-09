@@ -404,7 +404,7 @@ access_capabilities:
   - mgmt:permission/calculated-allocation-confirmation/check-allocation-against-books
   - mgmt:permission/calculated-allocation-confirmation/approve-calculated-allocation
   - mgmt:permission/calculated-allocation-confirmation/decline-calculated-allocation
-  basis: callers
+  basis: owned_by
   roles:
   - mgmt:role/financial-controller
 - id: mgmt:access/capability-assessment-approval

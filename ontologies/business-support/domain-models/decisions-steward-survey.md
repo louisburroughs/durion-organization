@@ -284,3 +284,4 @@ The Board answered the open register's points to confirm on 9 December 2026 (`on
 | 9 | `pt:capability/tmlu-negotiation precedes` re-pointed to `bss:capability/disagreement-mediation` (`bss-085`). | Confirmed (A). |
 | 15 | The owning agents' readings for `pt-079`, `pt-077`, `pt-111`, `bss-103`, `bss-102`, `bss-049`, `bss-035`. | Confirmed for all seven (A). |
 | 27 | `bss:capability/delegated-contract-signing`: `bss:role/delegated-contract-signatory` as owner. | A: stands in until `bss-014` is answered; realization buy unconfirmed. |
+| 3 (roles) | Accountable role of `mgmt:capability/calculated-allocation-confirmation` (bss-028, raised here). | `mgmt:role/financial-controller` (A); the role stays a candidate. |

@@ -3370,6 +3370,13 @@ nodes:
       trigger: "A fraud control flags an anomaly, or someone reports suspected financial fraud"
       outcome: "The facts and loss are established, those who must act have the findings, and the controls are corrected"
       hands_to: ["Employee complaint investigation and outcome (mgmt-human-resources)", "Claim by the company (mgmt-risk-compliance)"]
+      branches:
+        - key: controller-implicated
+          when: "the suspected person is the Financial controller"
+          from_stage: 4
+          to_stage: 6
+          rejoins: false
+          decision: "Management decisions-steward-survey.md, open register mgmt-065 (9 December 2026); branch shape adopted 9 December 2026 (open register confirmations, point 12)"
       stages:
         - name: "Detection or report of suspected fraud"
           roles: ["mgmt:role/financial-controller", "mgmt:role/payables-specialist", "mgmt:role/billing-operations-specialist"]
@@ -3380,13 +3387,21 @@ nodes:
           gap: "Accounting & financial reporting is not named among those who may request a legal hold; it would go through Compliance or Disputes & claims."
         - name: "Investigation of the facts and loss"
           roles: ["mgmt:role/financial-controller"]
-          gap: "Where an investigation involves an employee, how it joins HR's employee relations investigation is not stated. Where the suspected person is the Financial controller, mgmt:capability/controller-fraud-outside-investigation replaces financial-fraud-investigation here and mgmt:role/compliance-officer takes the stage's roles in place of mgmt:role/financial-controller (open register mgmt-065)."
+          variants:
+            - branch: controller-implicated
+              roles: ["mgmt:role/compliance-officer"]
+          gap: "Where an investigation involves an employee, how it joins HR's employee relations investigation is not stated."
         - name: "Reporting of findings and follow-on action"
           roles: ["mgmt:role/financial-controller", "mgmt:role/employment-and-separation-officer", "mgmt:role/disputes-and-claims-coordinator", "mgmt:role/enterprise-risk-officer"]
-          gap: "Where the suspected person is the Financial controller, the roles are mgmt:role/compliance-officer, mgmt:role/employment-and-separation-officer, mgmt:role/disputes-and-claims-coordinator and mgmt:role/enterprise-risk-officer (open register mgmt-065)."
+          variants:
+            - branch: controller-implicated
+              roles: ["mgmt:role/compliance-officer", "mgmt:role/employment-and-separation-officer", "mgmt:role/disputes-and-claims-coordinator", "mgmt:role/enterprise-risk-officer"]
+          gap: "On the controller-implicated branch, whether mgmt:capability/financial-fraud-investigation is still used here or replaced by the outside investigation is not decided."
         - name: "Correction of controls and booking of the loss"
           roles: ["mgmt:role/financial-controller", "mgmt:role/compliance-officer"]
-          gap: "Where the suspected person is the Financial controller, mgmt:role/compliance-officer alone takes the stage's roles (open register mgmt-065)."
+          variants:
+            - branch: controller-implicated
+              roles: ["mgmt:role/compliance-officer"]
   - id: mgmt:journey/finance-system-change
     type: Journey
     label: "Changing the finance system's configuration"
@@ -37000,7 +37015,8 @@ edges:
     props:
       basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)"
       stage: 4
-      branch: "the suspected person is the Financial controller"
+      branch: controller-implicated
+      replaces: mgmt:capability/financial-fraud-investigation
   - from: mgmt:capability/financing-counsel-instruction
     to: mgmt:subdomain/capital-planning
     type: part_of
@@ -37234,3 +37250,8 @@ edges:
   - from: mgmt:capability/member-tmlu-record-keeping
     to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
     type: governed_by
+  - from: mgmt:capability/calculated-allocation-confirmation
+    to: mgmt:role/financial-controller
+    type: owned_by
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 3, bss-028)"

@@ -1669,9 +1669,8 @@ access_capabilities:
   - pt:permission/go-live-readiness-check/approve-go-live
   - pt:permission/go-live-readiness-check/decline-go-live
   - pt:permission/go-live-readiness-check/read-go-live-check
-  basis: callers
+  basis: owned_by
   roles:
-  - pt:role/delivery-engineer
   - pt:role/site-reliability-engineer
 - id: pt:access/help-content-authoring
   label: Writing and approving help content
@@ -2242,7 +2241,7 @@ access_capabilities:
   - pt:permission/marketing-material-compliance-check/approve-compliance-check-result
   - pt:permission/marketing-material-compliance-check/decline-compliance-check-result
   - pt:permission/marketing-material-compliance-check/read-compliance-check-result
-  basis: callers
+  basis: owned_by
   roles:
   - pt:role/product-marketer
 - id: pt:access/marketing-reading
@@ -4739,7 +4738,7 @@ access_capabilities:
   - pt:permission/vendor-data-recovery/approve-vendor-data-recovery
   - pt:permission/vendor-data-recovery/decline-vendor-data-recovery
   - pt:permission/vendor-data-recovery/read-vendor-data-recovery
-  basis: callers
+  basis: owned_by
   roles:
   - pt:role/delivery-engineer
 - id: pt:access/vendor-exit-plan-costing

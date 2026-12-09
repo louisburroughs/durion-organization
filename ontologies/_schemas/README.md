@@ -61,6 +61,14 @@ A capability is `owned_by` the one role of its team that is accountable for it, 
 - Whatever a concrete journey does beyond filling slots is listed in `props.deviations`. Each item has a `kind` (`add-capability`, `omit-capability`, `add-stage`, `omit-stage`, `move-stage` or `slot-unfilled`), the abstract `stage` key it concerns (for `add-stage`, the stage it follows, with the added stage's `name`), the `capability` where one is concerned, a `reason`, and a `decision` (the domain map and date of the "Decisions from review" row; empty while the difference is only proposed). `slot-unfilled` records a gap and needs no decision.
 - `scripts/validate_graphs.py` compares each concrete journey with its shape. A difference that is listed is the team's individuality; a listed difference with no decision is a warning; a difference that is not listed, or a listed one that no longer matches, is an error.
 
+**Branches** (*Proposed* by the Technical Team's Knowledge Engineering domain, `ontologies/technical/domain-models/reviews/journey-branches.md`, option B; adopted for this repository by The Board on 9 December 2026 and applied to `mgmt:journey/suspected-financial-fraud` only; not yet an approved standard) show a case in which one journey goes differently. They add property names only.
+
+- The journey lists its branches in `props.branches`. Each has a `key` (a slug, unique in the journey), `when` (the condition, in words), `from_stage` and `to_stage` (the stages that differ; `to_stage` defaults to the last), `rejoins` (`false`, or the stage number after `to_stage` from which the journey goes on unbranched), an optional `omits` (capabilities the branch drops with nothing in their place) and a `decision` (empty while proposed). A branch has no stages of its own, and branches do not nest.
+- A `uses` edge with `props.branch: <key>` belongs to that branch only, and carries exactly one of `replaces: <capability id>` (the unbranched `uses` edge at the same stage it displaces) or `adds: true`. An edge without `branch` belongs to every route.
+- A stage whose roles change on a branch carries `variants`, each with the `branch` key and the whole list of `roles` on that route.
+- A branch that sends the work into another journey with its own trigger and outcome is a `hands_to`, not a branch.
+- `scripts/validate_graphs.py` checks the keys, stage ranges, `rejoins`, `replaces` targets, `omits`, variant roles and that every branch is used; branched edges are left out of the comparison with a journey's shape. A branch with no decision is a warning. The generated journey map shows a branch's capabilities and roles in the stages it changes.
+
 **Catalog concepts** (*Proposed* by the Technical Team, first used for the journey *Hiring a team member*; not yet approved as a standard) use the existing types. Each carries `props.status` and names its catalog entry in `sources`.
 
 | Catalog concept | Node | Id | Edges |

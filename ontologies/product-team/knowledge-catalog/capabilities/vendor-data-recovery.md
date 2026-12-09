@@ -31,7 +31,7 @@ The Legal 11 context-map row runs from **Contract ending and transfer support** 
 
 ## Roles
 
-All roles are candidates. None is agreed. The accountable role is a role question (open register, pt-047), parked in the Management domain map's open questions. *Proposal:* the Delivery engineer (`pt:role/delivery-engineer`) approves the result, as for Backup and restore operation; this is not decided.
+All roles are candidates. None is agreed. The accountable role is the Delivery engineer (`pt:role/delivery-engineer`) (The Board, 9 December 2026: open register confirmations, point 3). *Proposal:* the Delivery engineer (`pt:role/delivery-engineer`) approves the result, as for Backup and restore operation; this is not decided.
 
 ## How it is done
 
@@ -61,7 +61,7 @@ Settled by a recorded decision:
 Not settled; each is an open question:
 
 - Whether the data recovered includes personal data and what law on its handling applies: the states involved are not listed (US) and Canada's rules are not recorded.
-- The accountable role (open register, pt-047, parked).
+- The approver role (the accountable role was answered on 9 December 2026: the Delivery engineer).
 
 ## Rules it depends on
 
@@ -82,6 +82,6 @@ No journey stage uses it in the graph yet. It is the receiving end of the Legal 
 ## Open questions
 
 1. **Stage 4 of `pt:journey/team-vendor-exit`** uses `customer-environment-and-data-migration` and `bss:capability/contract-ending-and-transfer-support`; whether it also uses this capability is not decided in the open register. Needs agreement from `pt-finance` (journey owner).
-2. **Accountable role** (open register, pt-047): parked.
+2. **Accountable role** (open register, pt-047): answered on 9 December 2026, the Delivery engineer.
 3. **Personal data in the recovered data.** The flags are not reviewed by Data Management & Security.
 4. **Realization** is for Component sourcing to propose.

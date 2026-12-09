@@ -247,3 +247,4 @@ The Board answered the open register's points to confirm on 9 December 2026 (`on
 | 12 | `mgmt-065`: the branch of `mgmt:journey/suspected-financial-fraud` held as `props.branch` on an edge and in the stage gaps of stages 4 to 6. | A: kept; the Technical Team (Knowledge Engineering) is asked to propose a way to show a branch in a journey. |
 | 14 | Stages inserted with no roles (`mgmt-032`, `tech-071`, `tech-072 (b)`). | A: kept with no roles; their roles are added to the parked role questions (Management domain map open question 13). |
 | 28 | `tech:capability/ambiguity-criteria-writing`. | A: kept as `tech-040` set it (role and mode marked as Proposals); realization build unconfirmed. |
+| 12 (follow-up) | How to show a branch in a journey (`reviews/journey-branches.md`). | A: option B adopted as a Technical Team proposal, not an approved standard; applied to `mgmt:journey/suspected-financial-fraud` only; the other candidate journeys are unchanged. |
