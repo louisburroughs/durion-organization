@@ -15,6 +15,7 @@ sources:
   - tech:catalog/contract/non-production-isolation
   - bss:catalog/contract/retention-schedule-management
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)
 ---
 
 # Sandbox upkeep

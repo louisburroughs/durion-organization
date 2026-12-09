@@ -18,6 +18,8 @@ sources:
   - pt:catalog/contract/revenue-and-cost-forecasting
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-032)
 ---
 
 # Financial risk reporting
@@ -30,11 +32,11 @@ This is a candidate capability (`props.status: candidate`, `basis: proposal` in 
 
 Subdomain **Team budget & P&L**, in the Product Team's **Finance** domain (`pt:subdomain/team-budget-pl`). The domain map gives the subdomain "The team's operating budget and its product P&L, with Business Support's advice. The Management Team keeps the books."
 
-The graph relates the capability to three other subdomains:
+The graph relates the capability to two other subdomains (the `relates_to` edge to Enterprise risk, and the `precedes` edge to `mgmt:capability/enterprise-risk-register`, are removed: pt-032, 9 December 2026; the Enterprise risk link belongs to the team's risk report, and this capability's one outgoing edge is `precedes` `pt:capability/team-risk-reporting`):
 
-- **Enterprise risk** (Management Team): the enterprise risk register that the team's one risk report reaches. Decided 9 December 2026 (L3): the financial risk no longer goes to Enterprise risk on its own. It is an input to `pt:capability/team-risk-reporting` (Project management, Product Team Management domain), which assembles the team's one risk report per cycle ("no risk" when none), approved by the team's consensus, and sends it to `mgmt:capability/enterprise-risk-register`. Event-driven reports (customer data loss, emergency referral) keep their own routes to Enterprise risk; only the periodic financial risk moves into the team report. This capability does not assemble the report: delivery, key-person and continuity content is not Finance's. Cycle and content are Enterprise risk's policy content.
+- **Enterprise risk** (Management Team; no edge of this capability's own since pt-032): the enterprise risk register that the team's one risk report reaches. Decided 9 December 2026 (L3): the financial risk no longer goes to Enterprise risk on its own. It is an input to `pt:capability/team-risk-reporting` (Project management, Product Team Management domain), which assembles the team's one risk report per cycle ("no risk" when none), approved by the team's consensus, and sends it to `mgmt:capability/enterprise-risk-register`. Event-driven reports (customer data loss, emergency referral) keep their own routes to Enterprise risk; only the periodic financial risk moves into the team report. This capability does not assemble the report: delivery, key-person and continuity content is not Finance's. Cycle and content are Enterprise risk's policy content.
 - **Pricing, budgeting & expense advisory** (Business Support Team): advice on the budget and forecast the risks are read from. Row "Team budget & P&L | pricing, expense, budget and funding advice | Two-way".
-- **Consensus decisions & escalation** (Product Team, Management domain): the team's agreement on what it reports and how it responds.
+- **Consensus decisions & escalation** (Product Team, Management domain): the team's agreement. Decided 9 December 2026 (pt-028): the team's consensus approves the whole risk report in Team risk reporting; it is not a separate input to this capability.
 
 ## Roles
 

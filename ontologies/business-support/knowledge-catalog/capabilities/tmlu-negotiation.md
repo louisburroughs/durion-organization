@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 6)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
 ---
 
 # TMLU negotiation
@@ -83,12 +84,13 @@ Settled by the steward survey (7 December 2026):
 - **A first TMLU is agreed by the team's consensus before it is recorded,** after the first responsibilities have been allocated by consensus, for a transferred member too (Team Management 5).
 - **A transferred member's first TMLU the member and the team cannot agree does not undo the transfer.** The transfer stands; the TMLU goes to mediation by a Coaching & Advice member who steps outside the debate, then to Governance (Management Team) for a new perspective, and returns to the team, which must then agree it itself; the transfer is reported with the TMLU marked pending (Team Management 6).
 - **Renegotiation follows a held review.** A commitment missed by its agreed date is renegotiated only after a TMLU review of it has been held (Team Management 7).
+- **A renegotiation after a held review needs the consensus of the member and the team,** as the first TMLU does, and is recorded in Responsibilities & TMLUs. If they cannot agree, the route is the Team Management 6 route: mediation by a Coaching & Advice member who steps outside the debate, then Governance for a new perspective, then back to the team, which must agree it itself (open register, bss-118, confirmed by The Board 9 December 2026).
 - **Business Support may facilitate its own team's negotiation,** by a Coaching & Advice member not party to the matter, when the team asks; facilitation is still never a condition (Team Management 16).
 
 Not settled; each is an open question:
 
 - What becomes of a transferred member's earlier TMLU with the Technical Team, and whether anything of it comes with the member.
-- A new hire's first TMLU, or a renegotiated TMLU, that the member and the team cannot agree.
+- A new hire's first TMLU that the member and the team cannot agree. (A renegotiated TMLU that cannot be agreed follows the Team Management 6 route: bss-118.)
 
 ## Rules it depends on
 

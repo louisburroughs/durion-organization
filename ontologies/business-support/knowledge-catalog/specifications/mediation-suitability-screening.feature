@@ -9,7 +9,8 @@
 # Support must do when the person does not report: both are open questions in the capability
 # entry. What is kept of a check (team, date, result, no person or content; shown on
 # escalation only) follows ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md
-# (conflict 3, answer A), which replaces the reading of Coaching & Advice 2.
+# (conflict 3, answer A), which replaces the reading of Coaching & Advice 2. The wording of
+# the result for a complaint follows ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-006).
 # No scenario states any law.
 Feature: Conflict coaching suitability check
   Before and during conflict coaching the Conflict coach checks whether the matter is
@@ -53,6 +54,13 @@ Feature: Conflict coaching suitability check
     And the result may be that conflict coaching was not the applicable step
     And no person, no content and no reasons are kept
     And the team and the Management Team keep nothing of it
+
+  Scenario: The result for a complaint names no kind of complaint
+    Given the Conflict coach has judged the matter to be a conduct or wage complaint
+    When Coaching & Advice keeps the check for the process history
+    Then the result reads only "not the applicable step: referred to the complaint route"
+    And it gives the team and the date
+    And it does not mention the complaint's kind, person, content or reasons
 
   Scenario: The fact of a check is shown on escalation only
     Given Coaching & Advice has kept the fact of a check

@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/mediation-suitability-screening
 graph_nodes: [bss:capability/mediation-suitability-screening]
-sources: [bss:catalog/capability/mediation-suitability-screening, bss:catalog/specification/mediation-suitability-screening, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/disagreement-mediation, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3)]
+sources: [bss:catalog/capability/mediation-suitability-screening, bss:catalog/specification/mediation-suitability-screening, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/disagreement-mediation, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-006)]
 ---
 
 # Conflict coaching suitability check: capability contract
@@ -28,7 +28,7 @@ Promises people who ask for conflict coaching that the Conflict coach checks, be
 | --- | --- | --- | --- |
 | The kind of matter | Whether the matter is a disagreement coaching and advice can help with, or a conduct or wage complaint | `bss:role/mediator`, and the people who asked; it stays in the engagement | yes: about a named person, and sensitive where it is a complaint |
 | That the person is to be told the complaint route | That complaint route signposting applies | Team & individual coaching (`bss:capability/complaint-route-signposting`, a candidate with no contract yet) | yes |
-| That a check was made | That a check was made, on which team and date, and its result (including that conflict coaching was not the applicable step); no person, content or reasons | `bss:role/mediator`; kept in Conflict coaching & advice only; shown on escalation only, in the list of steps (`bss:capability/escalation-process-history`) (OUTCOME.md, conflict 3, answer A) | yes: it is about a named team |
+| That a check was made | That a check was made, on which team and date, and its result (including that conflict coaching was not the applicable step; for a conduct or wage complaint the result reads only "not the applicable step: referred to the complaint route", with no mention of the complaint's kind); no person, content or reasons | `bss:role/mediator`; kept in Conflict coaching & advice only; shown on escalation only, in the list of steps (`bss:capability/escalation-process-history`) (OUTCOME.md, conflict 3, answer A) | yes: it is about a named team |
 
 A complaint is **not** an output: nothing is reported to Human Resources or to Governance by this capability. The person reports, or does not.
 
@@ -91,5 +91,5 @@ No edge to `bss:capability/escalation-process-history` (stage 4) is written here
 4. No context-map row links Conflict coaching & advice with Employment & separation, Organizational well-being or Governance (entry, open question 4).
 5. The other journeys that use this capability are not covered where they differ (entry, open question 5).
 6. Whether the capability is kept or is part of conflict coaching (entry, open question 6).
-7. Closed (OUTCOME.md, conflict 3): what is kept of a check is the team, date and result. How the result is worded where the matter was a complaint is not stated (entry, open question 7).
+7. Closed (OUTCOME.md, conflict 3; FINAL-SET.md, bss-006): what is kept of a check is the team, date and result. Where the matter was a conduct or wage complaint the result reads only "not the applicable step: referred to the complaint route", with no mention of the complaint's kind, person, content or reasons (entry, open question 7).
 8. Guarantee 7 has no scenario.

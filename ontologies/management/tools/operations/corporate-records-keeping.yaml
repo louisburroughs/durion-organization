@@ -171,15 +171,11 @@ operations:
     callers:
       roles:
         - "mgmt:role/corporate-secretary"
-      ai_agent: with_person
+      ai_agent: unattended
       on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "mgmt:role/corporate-secretary"
-      moment: before_effect
-      what_is_approved: "That the item is recorded as received and passed to the named subdomain."
+    mode_applied: deterministic
     open: true
-    open_note: "Decided: receipt and routing follow rules with no approval (Strategy & Governance 8). The approval above stays only because the capability's primary mode (AI-led and human-approved) requires one on every command; giving this operation the secondary mode (deterministic) needs a change to the tool-design rule or the graph's mode. No context-map row carries the item to Compliance or Disputes & claims (contract open question 3)."
+    open_note: "Decided: receipt and routing follow rules with no approval (Strategy & Governance 8). Settled by open register item mgmt-083: this operation is the deterministic part (the capability's secondary mode) and has no approval block; officer approval stays on the operations that change the register of directors and officers, board minutes and resolutions, and the registered-agent record. No context-map row carries the item to Compliance or Disputes & claims (contract open question 3)."
 
   - id: "mgmt:operation/corporate-records-keeping/read-corporate-record"
     purpose: "Read a minute, a resolution or the register of directors and officers as it stands in the corporate records."

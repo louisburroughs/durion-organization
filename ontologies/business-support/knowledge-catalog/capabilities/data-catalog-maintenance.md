@@ -15,6 +15,7 @@ sources:
   - bss:catalog/capability/records-production
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-078)
 ---
 
 # Data catalog maintenance
