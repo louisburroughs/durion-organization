@@ -47,7 +47,7 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 | SO1 | Management | Add `mgmt:capability/ai-agent-standards-approval` precedes `mgmt:capability/technical-standards-approval` |
 | SO1 | Management | Add `mgmt:capability/backup-and-recovery-requirements-approval` precedes `mgmt:capability/technical-standards-approval` |
 | SO1 | Management | Relabel `mgmt:capability/ai-agent-standards-approval` and `mgmt:capability/backup-and-recovery-requirements-approval` as review steps (label only; ids stay) |
-| SO1 | Technical | `tech:journey/ai-agent-requirements-proposal` stage 3 and `tech:journey/agent-requirements-proposal` stage 6: use `mgmt:capability/technical-standards-approval` for the decision |
+| SO1 | Technical | `tech:journey/ai-agent-requirements-proposal` stage 3 and `tech:journey/agent-requirements-proposal` stage 6: use `mgmt:capability/technical-standards-approval` for the decision (applied) |
 | SO1 | Product Team | `pt:journey/backup-and-recovery-assurance` stage 2: use `mgmt:capability/technical-standards-approval` for the decision |
 | SO2 | Management | `mgmt:journey/technical-standard-approval`: add a check stage at stage 3, before the decision |
 | SO3 | Management | Remove `mgmt:capability/certification-and-external-audits` precedes `mgmt:capability/standards-exception-and-non-conformance-handling` |

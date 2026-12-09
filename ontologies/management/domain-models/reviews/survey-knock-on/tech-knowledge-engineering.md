@@ -67,14 +67,14 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 | --- | --- | --- |
 | KE12 | Product Team | Add `uses` pt:journey/existing-product-ontology-build → tech:capability/domain-modeling-and-context-mapping-method at stage 8 |
 | KE12 | Product Team | Add `parallel_with` tech:capability/domain-modeling-and-context-mapping-method ↔ pt:capability/bounded-context-mapping |
-| KE12 | Technical | Add `uses` tech:journey/product-technology-transfer-support → tech:capability/ontology-coverage-measurement at stage 5; stage 5 to state that it follows the transfer's release |
-| KE12 | Technical | Add `parallel_with` tech:capability/ontology-consistency-checking ↔ tech:capability/ontology-coverage-measurement |
-| KE4 | Technical | Remove gap at tech:journey/ontology-quality-tool-release, stage 6 |
-| KE5 | Technical | Remove gap at tech:journey/registry-data-catalog-alignment, stage 3 |
-| KE9 | Technical | Remove gap at tech:journey/ontology-practice-assessment, stage 1; add `relates_to` tech:capability/ontology-practice-assessment → pt:subdomain/catalog-stewardship-change-control |
-| KE11 | Technical | Remove gap at tech:journey/ontology-method-development, stage 4 ("Alignment with domain agent methods") |
-| KE10 | Technical | Remove gap at tech:journey/architecture-decision-recording, stage 1; add `relates_to` tech:capability/adr-and-ddr-practice ↔ tech:capability/adr-method-and-templates; consider relabelling tech:capability/adr-and-ddr-practice to "DDR practice" (id unchanged) |
-| KE7 | Technical | Add pt:role/practitioner-researcher to stage 4 of tech:journey/practitioner-research-method-release |
+| KE12 | Technical | Add `uses` tech:journey/product-technology-transfer-support → tech:capability/ontology-coverage-measurement at stage 5; stage 5 to state that it follows the transfer's release (applied in part: the use is added; not applied: the stage 5 wording "follows the transfer's release" (stage 5 is already named "Check of the product ontology after the transfer"; no new text given)) |
+| KE12 | Technical | Add `parallel_with` tech:capability/ontology-consistency-checking ↔ tech:capability/ontology-coverage-measurement (applied) |
+| KE4 | Technical | Remove gap at tech:journey/ontology-quality-tool-release, stage 6 (applied) |
+| KE5 | Technical | Remove gap at tech:journey/registry-data-catalog-alignment, stage 3 (applied) |
+| KE9 | Technical | Remove gap at tech:journey/ontology-practice-assessment, stage 1; add `relates_to` tech:capability/ontology-practice-assessment → pt:subdomain/catalog-stewardship-change-control (applied) |
+| KE11 | Technical | Remove gap at tech:journey/ontology-method-development, stage 4 ("Alignment with domain agent methods") (applied) |
+| KE10 | Technical | Remove gap at tech:journey/architecture-decision-recording, stage 1; add `relates_to` tech:capability/adr-and-ddr-practice ↔ tech:capability/adr-method-and-templates; consider relabelling tech:capability/adr-and-ddr-practice to "DDR practice" (id unchanged) (applied in part: gap removed and `relates_to` added; not applied: relabelling to "DDR practice" (the row says "consider" and gives no decision)) |
+| KE7 | Technical | Add pt:role/practitioner-researcher to stage 4 of tech:journey/practitioner-research-method-release (applied) |
 | KE5 | Business Support | Add `uses` bss:journey/business-data-asset-onboarding → tech:capability/registry-and-data-catalog-alignment at stage 7 |
 
 ## Error codes needed
@@ -99,8 +99,8 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| KE10 | Technical | Specification & contract methods description says "ADR and DDR practice"; ADR practice now sits in Architecture decision practice (ADRs) |
-| KE4, KE5, KE9, KE10, KE11 | Technical | Journey gaps listed in Graph changes needed are closed |
+| KE10 | Technical | Specification & contract methods description says "ADR and DDR practice"; ADR practice now sits in Architecture decision practice (ADRs) (applied: the Specification & contract methods description now reads "DDR practice" with ADR practice in Architecture decision practice (ADRs)) |
+| KE4, KE5, KE9, KE10, KE11 | Technical | Journey gaps listed in Graph changes needed are closed (applied: the gaps are closed in the graph; the domain map names none) |
 
 ## Other domains' files
 

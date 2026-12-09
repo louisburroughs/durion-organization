@@ -2867,29 +2867,43 @@ nodes:
           roles: ["bss:role/access-administrator"]
   - id: bss:journey/retention-and-disposal-cycle
     type: Journey
-    label: "Keeping and disposing of records under the retention schedule"
-    description: "Keeps the retention schedule current and makes sure every holder of Durion's records keeps and disposes of them as the schedule says, with evidence."
+    label: Keeping and disposing of records under the retention schedule
+    description: Keeps the retention schedule current and makes sure every holder of Durion's records keeps and disposes of them as the schedule says, with evidence.
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "The schedule falls due for review, a law or record kind changes, or records reach the end of their retention period"
-      outcome: "The schedule is current, and records past their period are disposed of by their holders with evidence, except those under hold"
+      trigger: The schedule falls due for review, a law or record kind changes, or records reach the end of their retention period
+      outcome: The schedule is current, and records past their period are disposed of by their holders with evidence, except those under hold
       stages:
-        - name: "Review and update of the retention schedule"
-          roles: ["bss:role/records-manager", "bss:role/privacy-officer", "bss:role/regulatory-advisor"]
-        - name: "Publication of the schedule to every holder"
-          roles: ["bss:role/records-manager"]
-        - name: "Identification of records due for disposal"
-          roles: ["bss:role/records-manager", "bss:role/data-steward"]
-        - name: "Check against legal holds"
-          roles: ["bss:role/records-manager"]
-        - name: "Disposal by each holder"
-          roles: ["bss:role/records-manager", "bss:role/candidate-screener", "mgmt:role/corporate-secretary", "mgmt:role/workplace-technology-administrator", "pt:role/site-reliability-engineer"]
-          gap: "Workplace mail and chat disposal runs in Workplace technology & support; no capability there names it explicitly. Automated disposal tooling for AI agent logs is not named in the Technical Team graph."
-        - name: "Evidence of disposal"
-          roles: ["bss:role/records-manager"]
-          gap: "What evidence holders return, and whether it is checked, is not described."
+        - name: Review and update of the retention schedule
+          roles:
+            - bss:role/records-manager
+            - bss:role/privacy-officer
+            - bss:role/regulatory-advisor
+        - name: Publication of the schedule to every holder
+          roles:
+            - bss:role/records-manager
+        - name: Identification of records due for disposal
+          roles:
+            - bss:role/records-manager
+            - bss:role/data-steward
+        - name: Check against legal holds
+          roles:
+            - bss:role/records-manager
+        - name: Disposal by each holder
+          roles:
+            - bss:role/records-manager
+            - bss:role/candidate-screener
+            - mgmt:role/corporate-secretary
+            - mgmt:role/workplace-technology-administrator
+            - pt:role/site-reliability-engineer
+            - pt:role/product-engineer
+          gap: Workplace mail and chat disposal runs in Workplace technology & support; no capability there names it explicitly. Automated disposal tooling for AI agent logs is not named in the Technical Team graph.
+        - name: Evidence of disposal
+          roles:
+            - bss:role/records-manager
+          gap: What evidence holders return, and whether it is checked, is not described.
   - id: bss:journey/subscription-end-data-disposition
     type: Journey
     label: "Settling a customer's data when a subscription ends or a product is retired"
@@ -18060,11 +18074,6 @@ edges:
     props:
       stage: 1
   - from: bss:journey/open-source-licence-clearance
-    to: tech:capability/component-intake
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/open-source-licence-clearance
     to: tech:capability/build-or-buy-evaluation
     type: uses
     props:
@@ -19298,7 +19307,7 @@ edges:
     to: pt:capability/team-vendor-management
     type: uses
     props:
-      stage: 4
+      stage: 6
   - from: bss:journey/recruiting-partner-engagement
     to: bss:capability/vendor-selection-guidance
     type: uses
@@ -24458,12 +24467,6 @@ edges:
     props:
       basis: "bss:journey/contract-ending-on-product-retirement-or-sale stages 3 and 4"
       note: "Stage 3 before stage 4."
-  - from: bss:capability/contract-ending-and-transfer-support
-    to: pt:capability/product-retirement-execution
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md"
-      note: "Stages 3 and 4 before stage 6; documents are prepared for the Product Team to carry out. No source says every contract needs one, so not requires."
   - from: bss:capability/signature-routing
     to: pt:capability/product-retirement-execution
     type: precedes
@@ -27706,3 +27709,33 @@ edges:
     type: relates_to
     props:
       role: the agreed operating budget goes to the books as a fact the team owns
+  - from: bss:capability/contract-drafting
+    to: mgmt:capability/sanctions-and-export-screening
+    type: requires
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Risk & Compliance 12); ontologies/management/domain-models/reviews/survey-knock-on/mgmt-risk-compliance.md
+      note: Sanctions and export screening result is needed before the contract is drafted.
+  - from: bss:capability/ip-registration-preparation
+    to: mgmt:capability/ip-ownership-and-assignment-approval
+    type: requires
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Strategy & Governance 13); ontologies/management/domain-models/reviews/survey-knock-on/mgmt-strategy-governance.md
+      note: A filing waits for the Management Team approval.
+  - from: bss:capability/signature-routing
+    to: pt:capability/contract-signature-routing
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Go-to-market 1); ontologies/management/domain-models/reviews/survey-knock-on/pt-go-to-market.md
+      note: 'Replaces the parallel_with edge: the signature check comes first.'
+  - from: bss:capability/delegated-limits-publication
+    to: pt:capability/price-setting
+    type: triggers
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Go-to-market 7); ontologies/management/domain-models/reviews/survey-knock-on/pt-go-to-market.md
+      note: 'Replaces Price setting requires it: publishing a limit starts Price setting.'
+  - from: bss:capability/licence-clearance-recording
+    to: tech:capability/licence-clearance-record-keeping
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Architecture & Standards 7, 8); ontologies/management/domain-models/reviews/survey-knock-on/tech-architecture-standards.md
+      note: The recording is made on receipt.

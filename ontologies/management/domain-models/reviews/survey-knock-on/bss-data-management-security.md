@@ -107,7 +107,7 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 | DMS 8, 9 | Business Support | Add `bss:capability/access-review` `triggers` `bss:capability/access-revocation` |
 | DMS 8 | Business Support | Change the `relates_to` text of `bss:capability/access-revocation` to Employment & separation ("source of leaver signals"): the signal now comes from `mgmt:subdomain/workplace-technology-support` |
 | DMS 9 | Business Support | Remove or reword `bss:capability/privileged-access-register` `relates_to` `mgmt:subdomain/enterprise-risk` ("destination of single-holder dependencies"): flags go to the holding team |
-| DMS 6 | Technical, Business Support | Add `tech:capability/dependency-watch-tooling` `triggers` `bss:capability/vulnerability-tracking` |
+| DMS 6 | Technical, Business Support | Add `tech:capability/dependency-watch-tooling` `triggers` `bss:capability/vulnerability-tracking` (applied: technical graph: `parallel_with` changed to `triggers`; the edge starts at a Technical node) |
 | DMS 6 | Business Support | Add `bss:capability/vulnerability-tracking` `requires` `pt:capability/shipped-component-inventory` |
 | DMS 11 | Business Support | Replace `bss:capability/vulnerability-tracking` `parallel_with` `bss:capability/security-risk-assessment` with `precedes` |
 | DMS 11 | Business Support | Add `bss:capability/policy-non-conformance-handling` `triggers` `bss:capability/consensus-facilitation` |

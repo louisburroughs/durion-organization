@@ -57,16 +57,16 @@ Pass 1 notes for the decisions in `ontologies/technical/domain-models/decisions-
 | Decision | Team graph | Change |
 | --- | --- | --- |
 | DPT 2 | Product Team | `pt:journey/on-call-arrangement` stage 2: replace `uses` incident-practice-guidance with `uses` `tech:capability/reliability-practice-guidance` |
-| DPT 3 | Technical | `tech:journey/incident-practice-learning` stage 3: remove `uses` product-team-innovation-intake and the stage-3 gap |
-| DPT 3 | Technical | `tech:journey/agent-incident-learning` stage 2: replace product-team-innovation-intake with incident-practice-guidance (needs agreement from `tech-ai-agent-engineering`) |
+| DPT 3 | Technical | `tech:journey/incident-practice-learning` stage 3: remove `uses` product-team-innovation-intake and the stage-3 gap (applied) |
+| DPT 3 | Technical | `tech:journey/agent-incident-learning` stage 2: replace product-team-innovation-intake with incident-practice-guidance (needs agreement from `tech-ai-agent-engineering`) (applied: `tech-ai-agent-engineering` agrees: its notes list the same change) |
 | DPT 1 | Product Team | `pt:journey/production-environment-establishment`: add `uses` backup-and-recovery-practice (stage 4) and incident-practice-guidance (stage 6) |
-| DPT 2, 3 | Technical | Typed edges: remove product-team-innovation-intake `precedes` reliability-practice-guidance and reliability-practice-guidance `parallel_with` incident-practice-guidance; add incident-practice-guidance `precedes` reliability-practice-guidance |
-| DPT 3 | Product Team / Technical | Add `pt:capability/post-incident-review` `triggers` `tech:capability/incident-practice-guidance` |
-| DPT 4 | Technical | `tech:journey/pipeline-tooling-development`: remove `uses` cross-context-validation (stage 4) and innovation-packaging (stage 5) and the stage-5 gap; release sits in stage 3; replace pipeline-tooling-provision `precedes` cross-context-validation with `precedes` recommendation-and-adoption-register |
+| DPT 2, 3 | Technical | Typed edges: remove product-team-innovation-intake `precedes` reliability-practice-guidance and reliability-practice-guidance `parallel_with` incident-practice-guidance; add incident-practice-guidance `precedes` reliability-practice-guidance (applied) |
+| DPT 3 | Product Team / Technical | Add `pt:capability/post-incident-review` `triggers` `tech:capability/incident-practice-guidance` (applied: technical: nothing to change in the Technical graph; the edge starts at a Product Team node, so it belongs to the Product Team graph) |
+| DPT 4 | Technical | `tech:journey/pipeline-tooling-development`: remove `uses` cross-context-validation (stage 4) and innovation-packaging (stage 5) and the stage-5 gap; release sits in stage 3; replace pipeline-tooling-provision `precedes` cross-context-validation with `precedes` recommendation-and-adoption-register (applied) |
 | DPT 5 | Product Team | `pt:journey/contract-change-implementation`: insert a stage after 4 using `tech:capability/documentation-and-permissions-checks` (release-deployment becomes stage 6); edges api-documentation `precedes` documentation-and-permissions-checks `precedes` release-deployment |
-| DPT 6 | Technical | `tech:journey/mandatory-change-tooling-supply`: remove the stage-3 gap; reword mandatory-change-tooling mode reason (use is optional) |
-| DPT 7 | Technical | agent-action-observability: reword description; remove gap at `tech:journey/agent-action-observability-provision` stage 2; replace agent-action-trail-tooling `precedes` agent-action-observability with agent-action-observability `requires` agent-action-trail-tooling |
-| other 8 | Technical | component-inventory-tooling: reword its relation to DevOps (still says "keeping of component record") |
+| DPT 6 | Technical | `tech:journey/mandatory-change-tooling-supply`: remove the stage-3 gap; reword mandatory-change-tooling mode reason (use is optional) (applied: mode reason: "before every team must use it" now reads "before it is offered to teams") |
+| DPT 7 | Technical | agent-action-observability: reword description; remove gap at `tech:journey/agent-action-observability-provision` stage 2; replace agent-action-trail-tooling `precedes` agent-action-observability with agent-action-observability `requires` agent-action-trail-tooling (applied: the edge was replaced under AAE6) |
+| other 8 | Technical | component-inventory-tooling: reword its relation to DevOps (still says "keeping of component record") (applied) |
 
 ## Error codes needed
 
@@ -91,7 +91,7 @@ Pass 1 notes for the decisions in `ontologies/technical/domain-models/decisions-
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| DPT 1 to 7, other 8 | Technical | Check the Technical domain map for open questions on: the route to SRE, runbook line, incident lessons, pipeline tooling release, mandatory-change evidence and binding, trail and observability split, shipped component inventory; and for text naming the row "observability practices & tooling" |
+| DPT 1 to 7, other 8 | Technical | Check the Technical domain map for open questions on: the route to SRE, runbook line, incident lessons, pipeline tooling release, mandatory-change evidence and binding, trail and observability split, shipped component inventory; and for text naming the row "observability practices & tooling" (applied: checked; the domain map has no open question on these points and no text naming "observability practices & tooling", so nothing changed) |
 
 ## Other domains' files
 

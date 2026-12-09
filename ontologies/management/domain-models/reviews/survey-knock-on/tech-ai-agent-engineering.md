@@ -140,9 +140,9 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 
 | Decision | Team | Open question closed, or old position |
 | --- | --- | --- |
-| AAE1 | Technical | Old position (Decisions from review, "How many registers ..."; Reusable frameworks & components description): the one register covers "components and packaged innovations". It now also holds every released MCP generator, agent framework, automation tool and model integration version |
-| AAE7 | Technical | New position, no row yet: Procurement holds the shared AI model provider contract, each team (the Technical Team for its sandboxes) has an account under it, and the Technical Team keeps selecting the provider |
-| AAE8 | Technical | New position: Component maintenance and release handles only shared components products embed; other AI & Agent Engineering releases are approved by the owning capability |
+| AAE1 | Technical | Old position (Decisions from review, "How many registers ..."; Reusable frameworks & components description): the one register covers "components and packaged innovations". It now also holds every released MCP generator, agent framework, automation tool and model integration version (applied: the domain map's Reusable frameworks & components row and the register decision row now include every released version of the generators, frameworks, tools and model integrations) |
+| AAE7 | Technical | New position, no row yet: Procurement holds the shared AI model provider contract, each team (the Technical Team for its sandboxes) has an account under it, and the Technical Team keeps selecting the provider (applied: new Decisions from review row) |
+| AAE8 | Technical | New position: Component maintenance and release handles only shared components products embed; other AI & Agent Engineering releases are approved by the owning capability (applied: new Decisions from review row) |
 
 ## Other domains' files
 

@@ -75,19 +75,19 @@ Decisions: the Talent Development rows of `ontologies/technical/domain-models/de
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| TD1 | Technical | `tech:journey/advancement-criteria-setting`: remove the selecting teams' capabilities from stage 2 (views are invited inside Advancement criteria definition) and the stage 4 gap on Management approval. |
-| TD2 | Technical | Add `tech:capability/advancement-criteria-definition` requires `mgmt:capability/role-and-pay-frameworks`. |
-| TD1 | Technical | Add `tech:capability/readiness-review` precedes `tech:capability/consensus-decision-making`; remove the stage 2 gap on who decides advancement in `tech:journey/member-advancement`. |
-| TD3 | Technical | `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`: remove the readiness-review stage, since the journeys start at the finding. |
-| TD6 | Technical | Replace `tech:capability/mentor-capacity-monitoring` precedes `tech:capability/advancement-and-transfer-reporting` with `triggers`. |
-| TD6 | Technical | Remove `tech:capability/advancement-and-transfer-reporting` parallel_with `tech:capability/escalation-to-management` (escalation only follows failed consensus). |
-| TD4 | Technical | Add `tech:capability/tmlu-record-keeping` precedes `tech:capability/advancement-and-transfer-reporting`. |
-| TD8 | Technical | Remove `tech:capability/mentor-matching` requires `tech:capability/development-planning`; add `mentor-matching` requires `capability-assessment` and `development-planning` requires `mentor-matching`. |
-| TD8 | Technical | `tech:journey/new-hire-onboarding-and-assessment`: swap stages 5 (plan) and 6 (match). |
-| TD9 | Technical | Replace `mentor-matching` precedes `tmlu-negotiation` with `tech:capability/tmlu-negotiation` requires `mentor-matching`; add `tmlu-negotiation` requires `development-planning`; remove the stage 7 gap on the plan and the first TMLU. |
-| TD8 | Technical | Add `tech:capability/external-training-and-certification` requires `tech:capability/budget-tracking`; remove the stage 5 gap on where a certification is recorded in `tech:journey/external-training-and-certification`. |
-| TD7 | Technical | `tech:journey/new-hire-onboarding-and-assessment` and `tech:journey/graduate-intake`: add an admission stage before onboarding and intake, and an edge from New-hire onboarding and Graduate intake requiring the admission capability (for `tech-team-management` to name, for example `tech:capability/member-selection`); remove the stage 1 placement-or-selection gaps. |
-| E&I11, TD11 | Technical | `tech:journey/graduate-intake`, stage 4: Research partnership coordination stays only where a recorded research partnership exists; replace the feedback gap with the TD11 rule. |
+| TD1 | Technical | `tech:journey/advancement-criteria-setting`: remove the selecting teams' capabilities from stage 2 (views are invited inside Advancement criteria definition) and the stage 4 gap on Management approval. (applied: the stage 2 gap on consultation was left as it is: the row does not name it) |
+| TD2 | Technical | Add `tech:capability/advancement-criteria-definition` requires `mgmt:capability/role-and-pay-frameworks`. (applied) |
+| TD1 | Technical | Add `tech:capability/readiness-review` precedes `tech:capability/consensus-decision-making`; remove the stage 2 gap on who decides advancement in `tech:journey/member-advancement`. (applied) |
+| TD3 | Technical | `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`: remove the readiness-review stage, since the journeys start at the finding. (applied) |
+| TD6 | Technical | Replace `tech:capability/mentor-capacity-monitoring` precedes `tech:capability/advancement-and-transfer-reporting` with `triggers`. (applied) |
+| TD6 | Technical | Remove `tech:capability/advancement-and-transfer-reporting` parallel_with `tech:capability/escalation-to-management` (escalation only follows failed consensus). (applied) |
+| TD4 | Technical | Add `tech:capability/tmlu-record-keeping` precedes `tech:capability/advancement-and-transfer-reporting`. (applied) |
+| TD8 | Technical | Remove `tech:capability/mentor-matching` requires `tech:capability/development-planning`; add `mentor-matching` requires `capability-assessment` and `development-planning` requires `mentor-matching`. (applied) |
+| TD8 | Technical | `tech:journey/new-hire-onboarding-and-assessment`: swap stages 5 (plan) and 6 (match). (applied) |
+| TD9 | Technical | Replace `mentor-matching` precedes `tmlu-negotiation` with `tech:capability/tmlu-negotiation` requires `mentor-matching`; add `tmlu-negotiation` requires `development-planning`; remove the stage 7 gap on the plan and the first TMLU. (applied: the stage 7 gap on the plan and the first TMLU removed in `tech:journey/new-hire-onboarding-and-assessment`) |
+| TD8 | Technical | Add `tech:capability/external-training-and-certification` requires `tech:capability/budget-tracking`; remove the stage 5 gap on where a certification is recorded in `tech:journey/external-training-and-certification`. (applied) |
+| TD7 | Technical | `tech:journey/new-hire-onboarding-and-assessment` and `tech:journey/graduate-intake`: add an admission stage before onboarding and intake, and an edge from New-hire onboarding and Graduate intake requiring the admission capability (for `tech-team-management` to name, for example `tech:capability/member-selection`); remove the stage 1 placement-or-selection gaps. (not applied: no exact id (the admission capability is "for `tech-team-management` to name" and is still not named in the graph), and it conflicts with Human Resources 8 as carried in `mgmt:journey/technical-team-placement` ("a placed person needs no further team selection")) |
+| E&I11, TD11 | Technical | `tech:journey/graduate-intake`, stage 4: Research partnership coordination stays only where a recorded research partnership exists; replace the feedback gap with the TD11 rule. (not applied: conflicts with the Experimentation & Innovation row (E&I 11), which removes the same use; graph unchanged until the two teams agree) |
 | TD5 | Management | `mgmt:journey/employee-transfer-between-teams`: add `tech:capability/advancement-and-transfer-reporting` to stage 1. |
 | TD7 | Management | `mgmt:journey/technical-team-placement`: remove `tech:capability/graduate-intake` from stage 1; remove the stage 2 placement-or-selection gap. |
 | TD1 | Management | `mgmt:journey/pay-change-after-advancement`: whether `tech:capability/readiness-review` stays in stage 1, since the trigger is now the team's consensus on advancement. |
@@ -143,8 +143,8 @@ Decisions: the Talent Development rows of `ontologies/technical/domain-models/de
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| TD7 | Technical | Decisions from review, "Is placement in the team part of hiring a Technical Team member?": still true, but reads as if placement alone brings a person in; TD7 adds the team's admission by consensus between placement and onboarding. |
-| TD1 to TD11 | Technical | No open question in the domain map is closed: it records none left from review. The Talent Development section's text states no old position. |
+| TD7 | Technical | Decisions from review, "Is placement in the team part of hiring a Technical Team member?": still true, but reads as if placement alone brings a person in; TD7 adds the team's admission by consensus between placement and onboarding. (not applied: the added admission step conflicts with Human Resources 8 as carried in the Management graph ("a placed person needs no further team selection"); left for the steward) |
+| TD1 to TD11 | Technical | No open question in the domain map is closed: it records none left from review. The Talent Development section's text states no old position. (applied: nothing to change in the domain map) |
 
 ## Other domains' files
 

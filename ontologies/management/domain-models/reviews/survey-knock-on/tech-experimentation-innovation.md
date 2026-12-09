@@ -30,19 +30,19 @@ Decisions carried through: Experimentation & Innovation 1 to 15 in `ontologies/t
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| E&I 3 | Technical | Remove `tech:journey/delivery-tooling-fault-response` `uses` `tech:capability/adopter-fault-notification` (stage 3): a fault in delivery tooling goes to the subdomain that supplied it |
-| E&I 3 | Technical | Remove `tech:journey/ontology-quality-tool-fault` `uses` `tech:capability/adopter-fault-notification` (stage 3), for the same reason |
-| E&I 8 | Technical | Remove `tech:capability/technology-transfer-experiments` `parallel_with` `tech:capability/cross-team-migration-method`; add `tech:capability/cross-team-migration-method` `requires` `tech:capability/technology-transfer-experiments` |
-| E&I 8 | Technical | `tech:capability/cross-team-migration-method`: the mode reason states that teams must follow the method; reword to "the method is offered; only the change by the fixed date binds" (mode unchanged) |
-| E&I 8 | Technical | `tech:journey/shared-vendor-reselection`: add `uses` `tech:capability/technology-transfer-experiments` at a stage before stage 5 (where `tech:capability/cross-team-migration-method` is used) |
+| E&I 3 | Technical | Remove `tech:journey/delivery-tooling-fault-response` `uses` `tech:capability/adopter-fault-notification` (stage 3): a fault in delivery tooling goes to the subdomain that supplied it (applied) |
+| E&I 3 | Technical | Remove `tech:journey/ontology-quality-tool-fault` `uses` `tech:capability/adopter-fault-notification` (stage 3), for the same reason (applied) |
+| E&I 8 | Technical | Remove `tech:capability/technology-transfer-experiments` `parallel_with` `tech:capability/cross-team-migration-method`; add `tech:capability/cross-team-migration-method` `requires` `tech:capability/technology-transfer-experiments` (applied) |
+| E&I 8 | Technical | `tech:capability/cross-team-migration-method`: the mode reason states that teams must follow the method; reword to "the method is offered; only the change by the fixed date binds" (mode unchanged) (applied) |
+| E&I 8 | Technical | `tech:journey/shared-vendor-reselection`: add `uses` `tech:capability/technology-transfer-experiments` at a stage before stage 5 (where `tech:capability/cross-team-migration-method` is used) (not applied: the row says only "a stage before stage 5" and names no stage) |
 | E&I 8 | Management | `mgmt:journey/mandatory-cross-team-change`: add `uses` `tech:capability/technology-transfer-experiments` at a stage before the stage that uses `tech:capability/cross-team-migration-method` |
-| E&I 7 | Technical | `tech:journey/innovation-packaging-and-release` (stage 7): add `tech:capability/pattern-catalog-curation` `precedes` `tech:capability/standards-proposal-drafting`; replace `tech:capability/adoption-support` `precedes` `tech:capability/standards-proposal-drafting` with `tech:capability/adoption-support` `precedes` `tech:capability/pattern-catalog-curation` |
-| E&I 10 | Technical | Add `tech:capability/portability-pattern-capture` `requires` `tech:capability/innovation-generalization` |
-| E&I 11 | Technical | Remove `tech:journey/graduate-intake` `uses` `tech:capability/research-partnership-coordination` (stage 4); the stage's feedback is Talent Development's |
-| E&I 13 | Technical | Remove `tech:journey/technology-scouting-to-experiment` `uses` `tech:capability/mcp-specification-tracking` (stage 1); `tech:journey/mcp-specification-change-uptake` keeps it |
-| E&I 12 | Technical | `tech:journey/research-agenda-cycle` stage 4: add `uses` `bss:capability/consensus-facilitation` and `uses` `mgmt:capability/escalated-deadlock-resolution` (after `tech:capability/consensus-decision-making`, when consensus fails) |
-| E&I 5 | Technical | `tech:capability/adopter-fault-notification`: add `relates_to` `bss:subdomain/security-operations-incident-response` ("destination of security-relevant findings, once, to Vulnerability tracking") |
-| E&I 2 | Technical | `tech:capability/innovation-adoption-register`: add `relates_to` `pt:subdomain/local-innovation` ("destination of the adoption report to the origin team"), if not already present |
+| E&I 7 | Technical | `tech:journey/innovation-packaging-and-release` (stage 7): add `tech:capability/pattern-catalog-curation` `precedes` `tech:capability/standards-proposal-drafting`; replace `tech:capability/adoption-support` `precedes` `tech:capability/standards-proposal-drafting` with `tech:capability/adoption-support` `precedes` `tech:capability/pattern-catalog-curation` (applied: `pattern-catalog-curation` `precedes` `standards-proposal-drafting` was already in the graph) |
+| E&I 10 | Technical | Add `tech:capability/portability-pattern-capture` `requires` `tech:capability/innovation-generalization` (applied) |
+| E&I 11 | Technical | Remove `tech:journey/graduate-intake` `uses` `tech:capability/research-partnership-coordination` (stage 4); the stage's feedback is Talent Development's (not applied: conflicts with the Talent Development row (E&I11, TD11) on the same use: this row removes it, that row keeps it where a recorded research partnership exists; the graph is unchanged until the two teams agree) |
+| E&I 13 | Technical | Remove `tech:journey/technology-scouting-to-experiment` `uses` `tech:capability/mcp-specification-tracking` (stage 1); `tech:journey/mcp-specification-change-uptake` keeps it (applied) |
+| E&I 12 | Technical | `tech:journey/research-agenda-cycle` stage 4: add `uses` `bss:capability/consensus-facilitation` and `uses` `mgmt:capability/escalated-deadlock-resolution` (after `tech:capability/consensus-decision-making`, when consensus fails) (applied: both uses marked optional: they apply only when consensus fails) |
+| E&I 5 | Technical | `tech:capability/adopter-fault-notification`: add `relates_to` `bss:subdomain/security-operations-incident-response` ("destination of security-relevant findings, once, to Vulnerability tracking") (applied) |
+| E&I 2 | Technical | `tech:capability/innovation-adoption-register`: add `relates_to` `pt:subdomain/local-innovation` ("destination of the adoption report to the origin team"), if not already present (applied) |
 
 ## Error codes needed
 
@@ -80,10 +80,10 @@ Decisions carried through: Experimentation & Innovation 1 to 15 in `ontologies/t
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| E&I 8 | Technical | Any text saying every team must follow the method for a mandatory change: the method is offered; only the change by the fixed date binds |
-| E&I 11 | Technical | Universities as an external party: a university graduates are hired from is a separate kind of party from a research partner, handled in Talent Development (the "graduate hires" external row stays; it is not a research partnership) |
-| E&I 12 | Technical | Consensus decisions & escalation: facilitation and escalation apply to a failed research-agenda consensus, not only to hiring |
-| E&I 13 | Technical | None in the domain map; the change is in the graph and catalog only |
+| E&I 8 | Technical | Any text saying every team must follow the method for a mandatory change: the method is offered; only the change by the fixed date binds (applied: the subdomain description now says the method is offered and only the change by the fixed date binds) |
+| E&I 11 | Technical | Universities as an external party: a university graduates are hired from is a separate kind of party from a research partner, handled in Talent Development (the "graduate hires" external row stays; it is not a research partnership) (not applied: no domain-map text states the old position (the external party row is in the context map); nothing to change) |
+| E&I 12 | Technical | Consensus decisions & escalation: facilitation and escalation apply to a failed research-agenda consensus, not only to hiring (applied: the Consensus decisions & escalation row and the hiring-route decision row now cover a failed research-agenda consensus) |
+| E&I 13 | Technical | None in the domain map; the change is in the graph and catalog only (applied: nothing to change in the domain map) |
 
 ## Other domains' files
 

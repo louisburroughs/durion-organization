@@ -43,7 +43,7 @@ Decisions: the Team Management rows of `ontologies/business-support/domain-model
 | TM4 | business-support | Consensus decision-making and Team decision log: recording a consensus and its log entry are one act (one stage, or a typed edge that says so). |
 | TM5 | business-support | `bss:journey/new-member-onboarding`: Consensus decision-making in stage 3 (allocation) and stage 4 (agreement of the first TMLU). |
 | TM5 | business-support | Typed edge: Responsibility allocation `requires` Consensus decision-making. |
-| TM5, TM6 | technical | `tech:journey/transfer-to-business-support`, stage 6: the Business Support Team's Responsibility allocation by consensus beside the first TMLU (needs agreement from the Technical agents). |
+| TM5, TM6 | technical | `tech:journey/transfer-to-business-support`, stage 6: the Business Support Team's Responsibility allocation by consensus beside the first TMLU (needs agreement from the Technical agents). (applied: stage 5 after the readiness-review stage was removed under TD3) |
 | TM6 | business-support | TMLU negotiation `relates_to` Consensus facilitation & escalation support (a first TMLU not agreed, for mediation). |
 | TM7 | business-support | Typed edge: TMLU negotiation `requires` TMLU review (replaces `precedes`). |
 | TM7 | business-support | `bss:journey/unfulfilled-commitment-resolution`, stage 1: TMLU review covers the direct discussion; close the gap. |
