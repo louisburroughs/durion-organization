@@ -214,6 +214,58 @@ operations:
     open: true
     open_note: "Contract open questions 2 and 3: no retention period for backups, and how a customer's deletion reaches them."
 
+  - id: "pt:operation/backup-and-restore-operation/dispose-product-held-records"
+    purpose: "Dispose of product records held in production whose published period has passed, after a fresh check that no legal hold covers them."
+    kind: command
+    when_to_use: >-
+      Use it when the retention schedule publishes a period for a kind of
+      record the product holds in production and the period has passed. Make
+      the check for legal holds at the time of disposal, not earlier. Nothing
+      is disposed of until the Delivery engineer approves (Proposal: an
+      irreversible effect is shown as the secondary mode, with an approval
+      before the effect).
+    when_not_to_use: >-
+      Never on an assumed period and never while a hold applies. It disposes of
+      no closed customer's data (Customer environment closure), sets no period
+      and places or lifts no hold. Backups are disposed of by dispose-backup.
+    inputs:
+      - fact: "The retention schedule and legal holds"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "A fresh check for legal holds at the time of disposal (open register, bss-039). No context-map row carries it to DevOps yet; the hold-notice routing carries a list of holders per team (bss-059)."
+      - fact: "The approved disposal method"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: open
+        note: "Whether a holder must use it is not recorded."
+    outputs:
+      - fact: "Product records disposed of"
+        to: "pt:subdomain/devops"
+        personal_data: false
+      - fact: "Evidence of disposal"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [6]
+    errors:
+      - "pt.not-ready.product-records-retention-period-not-passed"
+      - "pt.declined.product-records-under-legal-hold"
+      - "pt.undecided.product-records-retention-period"
+    permission: "pt:permission/backup-and-restore-operation/dispose-product-held-records"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the records named by kind are disposed of."
+    open: true
+    open_note: "Contract open question 7: evidence of disposal, the approved disposal method, how the schedule and holds reach DevOps; no period is published. The approver role is a Proposal."
+
   - id: "pt:operation/backup-and-restore-operation/read-backups"
     purpose: "Read which backups exist, whether each ran, which a hold covers, and the restores drafted or made."
     kind: query
