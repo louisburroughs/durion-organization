@@ -21,6 +21,18 @@ Feature: Team failure determination
     Then a determination is recorded that the team is failing or that it is not
     And the determination rests on the product results and the risk signals
 
+  Scenario: The response to a failing team is chosen by the Management Team's consensus
+    Given a determination is recorded that a Product Team is failing
+    When the response is chosen
+    Then the Management Team chooses it by consensus
+    And the determination alone chooses no response
+
+  Scenario: A team's health and financial risk reach the portfolio review in its results report
+    Given a Product Team sends its results report
+    When the portfolio review is prepared
+    Then the team's health and financial risk come inside that report
+    And Enterprise risk's register summary arrives as a separate input
+
   Scenario: A Product Team does not declare a team failing
     Given a Product Team holds that a team is failing
     When the team sets out to declare the team failing

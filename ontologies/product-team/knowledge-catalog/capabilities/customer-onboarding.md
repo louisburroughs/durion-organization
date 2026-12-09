@@ -18,6 +18,8 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 10)
 ---
 
 # Customer onboarding
@@ -49,7 +51,7 @@ Candidate, from the graph. Mode: AI-assisted. Provider: in-house. Reason: "Custo
 A customer has agreed terms that call for customer-specific setup:
 
 - a won customer and its agreed terms are handed over from sales (`pt:journey/customer-onboarding`, trigger and stage 1); or
-- an existing customer's subscription has been changed on expanded terms (`pt:journey/account-expansion`, stage 4, Subscription order handling) and the expansion calls for additional setup (stage 5). Only an expansion that needs new configuration, data migration or integration goes through setup: Customer success & accounts asks for it, and the scope is confirmed here, in Customer onboarding & education (Decisions from review, steward survey, Customer Experience 2).
+- an existing customer's expansion calls for additional setup (`pt:journey/account-expansion`, stage 5 in the graph, after Subscription order handling at stage 4; the setup is agreed before the subscription changes, steward survey, Go-to-Market 15). Only an expansion that needs new configuration, data migration or integration goes through setup: Customer success & accounts asks for it, and the scope is confirmed here, in Customer onboarding & education (Decisions from review, steward survey, Customer Experience 2).
 
 ## Ends when
 

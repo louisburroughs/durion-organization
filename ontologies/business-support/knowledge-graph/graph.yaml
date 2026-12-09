@@ -4120,107 +4120,160 @@ nodes:
           roles: ["pt:role/membership-coordinator"]
   - id: bss:journey/people-practice-materials-upkeep
     type: Journey
-    label: "Keeping people-practice materials current"
-    description: "Hiring, interviewing, onboarding, feedback and screening materials are reviewed and republished so every team works from current versions."
+    label: Keeping people-practice materials current
+    description: Hiring, interviewing, onboarding, feedback and screening materials are reviewed and republished so every team works from current versions.
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "A scheduled review of the people-practice materials falls due"
-      outcome: "A current, consistent set of people-practice materials and screening guides is published to teams"
-      hands_to: ["Every team's Membership & hiring: use of the current materials"]
+      trigger: A scheduled review of the people-practice materials falls due
+      outcome: A current, consistent set of people-practice materials and screening guides is published to teams
+      hands_to:
+        - 'Every team''s Membership & hiring: use of the current materials'
       stages:
-        - name: "Collection of feedback from teams and screeners"
-          roles: ["bss:role/people-practice-trainer", "bss:role/candidate-screener", "bss:role/service-demand-analyst"]
-        - name: "Review against hiring procedures and role and pay frameworks"
-          roles: ["bss:role/people-practice-trainer", "mgmt:role/people-and-pay-framework-steward"]
-        - name: "Legal and privacy check of the revised materials"
-          roles: ["bss:role/regulatory-advisor", "bss:role/privacy-officer"]
-          gap: "Which US states' employment rules the materials must cover is open, because the states where people work are not listed."
-        - name: "Revision of training, materials and screening guides"
-          roles: ["bss:role/people-practice-trainer", "bss:role/candidate-screener"]
-        - name: "Publication of the revised set to teams"
-          roles: ["bss:role/people-practice-trainer", "bss:role/service-catalog-owner"]
-          gap: "No capability covers publishing and versioning people-practice materials; the service catalog only lists the service."
+        - name: Collection of feedback from teams and screeners
+          roles:
+            - bss:role/people-practice-trainer
+            - bss:role/candidate-screener
+        - name: Review against hiring procedures and role and pay frameworks
+          roles:
+            - bss:role/people-practice-trainer
+            - mgmt:role/people-and-pay-framework-steward
+        - name: Reading of published obligations and privacy requirements, with advice on request
+          roles:
+            - bss:role/regulatory-advisor
+            - bss:role/privacy-officer
+            - bss:role/people-practice-trainer
+          gap: Which US states' employment rules the materials must cover is open, because the states where people work are not listed.
+        - name: Revision of training, materials and screening guides
+          roles:
+            - bss:role/people-practice-trainer
+            - bss:role/candidate-screener
+        - name: Publication of the revised set to teams
+          roles:
+            - bss:role/people-practice-trainer
   - id: bss:journey/framework-or-law-change-realignment
     type: Journey
-    label: "Realigning people-practice materials after an outside change"
-    description: "When the Management Team changes its hiring procedures or role and pay frameworks, or employment law changes, training, materials and screening guides are brought back into line."
+    label: Realigning people-practice materials after an outside change
+    description: When the Management Team changes its hiring procedures or role and pay frameworks, or employment law changes, training, materials and screening guides are brought back into line.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "The Management Team publishes a change to hiring procedures or role and pay frameworks, or Compliance reports a changed employment obligation"
-      outcome: "Training, materials and screening guides reflect the change, and teams and screeners have been told what changed"
-      hands_from: ["Human Resources: change to hiring procedures or role and pay frameworks (mgmt-human-resources)", "Risk & Compliance: changed employment obligation"]
-      hands_to: ["People Enablement: people-practice-materials-upkeep"]
+      trigger: The Management Team publishes a change to hiring procedures or role and pay frameworks, or Compliance reports a changed employment obligation
+      outcome: Training, materials and screening guides reflect the change, and teams and screeners have been told what changed
+      hands_from:
+        - 'Human Resources: change to hiring procedures or role and pay frameworks (mgmt-human-resources)'
+        - 'Risk & Compliance: changed employment obligation'
+      hands_to:
+        - 'People Enablement: people-practice-materials-upkeep'
       stages:
-        - name: "Receipt of the change"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/compliance-officer", "bss:role/people-practice-trainer"]
-          gap: "No agreed message tells People Enablement when a framework or obligation changes."
-        - name: "Assessment of the materials and screening steps affected"
-          roles: ["bss:role/people-practice-trainer", "bss:role/regulatory-advisor", "bss:role/candidate-screener"]
-        - name: "Update of training, materials and screening guides"
-          roles: ["bss:role/people-practice-trainer", "bss:role/candidate-screener"]
-        - name: "Adjustment of screenings already in progress"
-          roles: ["bss:role/candidate-screener", "pt:role/membership-coordinator"]
-          gap: "How a change applies to a screening already under way is not decided."
-        - name: "Notice of the change to teams"
-          roles: ["bss:role/people-practice-trainer"]
-          gap: "No capability covers notifying teams of changed people-practice materials."
+        - name: Receipt of the change
+          roles:
+            - mgmt:role/people-and-pay-framework-steward
+            - mgmt:role/compliance-officer
+            - bss:role/people-practice-trainer
+          gap: No agreed message tells People Enablement when a framework or hiring procedure changes.
+        - name: Assessment of the materials and screening steps affected
+          roles:
+            - bss:role/people-practice-trainer
+            - bss:role/regulatory-advisor
+            - bss:role/candidate-screener
+        - name: Update of training, materials and screening guides
+          roles:
+            - bss:role/people-practice-trainer
+            - bss:role/candidate-screener
+        - name: Adjustment of screenings already in progress
+          roles:
+            - bss:role/candidate-screener
+            - pt:role/membership-coordinator
+          gap: How a change applies to a screening already under way is not decided.
+        - name: Notice of the change to teams
+          roles:
+            - bss:role/people-practice-trainer
   - id: bss:journey/external-training-programme-adoption
     type: Journey
-    label: "Bringing in an outside people-practice training programme"
-    description: "An outside training provider's programme or materials are found, engaged and adapted to Durion's practices for teams to use."
+    label: Bringing in an outside people-practice training programme
+    description: An outside training provider's programme or materials are found, engaged and adapted to Durion's practices for teams to use.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Demand for people-practice training exceeds what in-house material covers, or a gap is found"
-      outcome: "An outside programme is in use, adapted to Durion's practices, or a decision not to adopt it is recorded"
-      hands_to: ["Payables: payment of the provider (mgmt-finance)"]
+      trigger: Demand for people-practice training exceeds what in-house material covers, or a gap is found
+      outcome: An outside programme is in use, adapted to Durion's practices, or a decision not to adopt it is recorded
+      hands_to:
+        - 'Payables: payment of the provider (mgmt-finance)'
       stages:
-        - name: "Identification of the training gap"
-          roles: ["bss:role/people-practice-trainer", "bss:role/service-demand-analyst"]
-        - name: "Search and comparison of training providers"
-          roles: ["bss:role/people-practice-trainer", "bss:role/sourcing-advisor"]
-        - name: "Vendor security and privacy check of the provider"
-          roles: ["bss:role/vendor-security-liaison"]
-        - name: "Contracting and purchase of the programme"
-          roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory", "bss:role/bss-budget-steward"]
-          gap: "Whether Business Support buys for its own service through its Team budget or through the Management Team's corporate purchasing is not decided."
-        - name: "Adaptation to Durion's practices and frameworks"
-          roles: ["bss:role/people-practice-trainer", "bss:role/marketing-analytics-trainer"]
-        - name: "Review of the provider's results and renewal or exit"
-          roles: ["bss:role/people-practice-trainer", "bss:role/vendor-relationship-advisor"]
+        - name: Identification of the training gap
+          roles:
+            - bss:role/people-practice-trainer
+            - bss:role/service-demand-analyst
+        - name: Search and comparison of training providers
+          roles:
+            - bss:role/people-practice-trainer
+            - bss:role/sourcing-advisor
+        - name: Vendor security and privacy check of the provider
+          roles:
+            - bss:role/vendor-security-liaison
+        - name: Contracting and purchase of the programme
+          roles:
+            - bss:role/contract-counsel
+            - bss:role/delegated-contract-signatory
+            - bss:role/bss-budget-steward
+            - bss:role/people-practice-trainer
+        - name: Adaptation to Durion's practices and frameworks
+          roles:
+            - bss:role/people-practice-trainer
+            - bss:role/marketing-analytics-trainer
+        - name: Review of the provider's results and renewal or exit
+          roles:
+            - bss:role/people-practice-trainer
+            - bss:role/vendor-relationship-advisor
   - id: bss:journey/candidate-screening-request
     type: Journey
-    label: "Preliminary screening of candidates for a team"
-    description: "At a team's request, candidates for its open role are filtered against criteria the team agrees and handed back as a shortlist for the team to decide."
+    label: Preliminary screening of candidates for a team
+    description: At a team's request, candidates for its open role are filtered against criteria the team agrees and handed back as a shortlist for the team to decide.
     props:
       status: candidate
       basis: proposal
       kind: request
-      trigger: "A team with an open role asks Business Support to screen candidates"
-      outcome: "The requesting team holds a screened shortlist with reasons, and makes its own hiring decision"
-      hands_from: ["Product Team Management: staffing need and vacancy (pt-management); equivalents in bss-, mgmt- and tech-team-management", "People Enablement: recruiting-partner-engagement"]
-      hands_to: ["Product Team Management: member selection and hiring", "Human Resources: new-hire intake of the selected person (mgmt-human-resources)", "People Enablement: applicant-record-lifecycle"]
+      trigger: A team with an open role asks Business Support to screen candidates
+      outcome: The requesting team holds a screened shortlist with reasons, and makes its own hiring decision
+      hands_from:
+        - 'Product Team Management: staffing need and vacancy (pt-management); equivalents in bss-, mgmt- and tech-team-management'
+        - 'People Enablement: recruiting-partner-engagement'
+      hands_to:
+        - 'Product Team Management: member selection and hiring'
+        - 'Human Resources: new-hire intake of the selected person (mgmt-human-resources)'
+        - 'People Enablement: applicant-record-lifecycle'
       stages:
-        - name: "Intake of the screening request"
-          roles: ["bss:role/service-request-coordinator", "pt:role/membership-coordinator"]
-        - name: "Agreement of screening criteria with the team"
-          roles: ["bss:role/candidate-screener", "bss:role/people-practice-trainer", "pt:role/membership-coordinator"]
-          gap: "Whether criteria need any check against equal-employment rules before screening starts is not decided."
-        - name: "Intake of applications and partner shortlists"
-          roles: ["bss:role/candidate-screener", "bss:role/recruiting-partner-liaison"]
-          gap: "Where job adverts are published and who runs them is not placed in any domain map."
-        - name: "Preliminary filtering of candidates"
-          roles: ["bss:role/candidate-screener", "bss:role/recruiting-partner-liaison"]
-          gap: "Whether any reference check is part of preliminary screening is not decided. A background check is not: it sits in the Management Team's Human Resources domain, after selection."
-        - name: "Handover of the screened shortlist with reasons"
-          roles: ["bss:role/candidate-screener", "pt:role/membership-coordinator"]
-        - name: "Hiring decision by the team"
-          roles: ["pt:role/membership-coordinator"]
+        - name: Intake of the screening request
+          roles:
+            - pt:role/membership-coordinator
+            - bss:role/candidate-screener
+        - name: Agreement of screening criteria with the team
+          roles:
+            - bss:role/candidate-screener
+            - bss:role/people-practice-trainer
+            - pt:role/membership-coordinator
+          gap: Whether criteria need any check against equal-employment rules before screening starts is not decided.
+        - name: Intake of applications and partner shortlists
+          roles:
+            - bss:role/candidate-screener
+            - bss:role/recruiting-partner-liaison
+          gap: Where job adverts are published and who runs them is not placed in any domain map.
+        - name: Preliminary filtering of candidates
+          roles:
+            - bss:role/candidate-screener
+            - bss:role/recruiting-partner-liaison
+          gap: 'Whether any reference check is part of preliminary screening is not decided. A background check is not: it sits in the Management Team''s Human Resources domain, after selection.'
+        - name: Handover of the screened shortlist with reasons
+          roles:
+            - bss:role/candidate-screener
+            - pt:role/membership-coordinator
+        - name: Hiring decision by the team
+          roles:
+            - pt:role/membership-coordinator
   - id: bss:journey/applicant-record-lifecycle
     type: Journey
     label: "Keeping and disposing of applicant records"
@@ -4359,29 +4412,34 @@ nodes:
           roles: ["bss:role/recruiting-partner-liaison"]
   - id: bss:journey/new-team-hiring-readiness
     type: Journey
-    label: "Equipping a new or rebuilding team to hire"
-    description: "A team being established or rebuilt is equipped with hiring practice, screening support and recruiting partners so it can assemble its own members."
+    label: Equipping a new or rebuilding team to hire
+    description: A team being established or rebuilt is equipped with hiring practice, screening support and recruiting partners so it can assemble its own members.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "The Management Team authorizes a new venture or the rebuilding of a Product Team"
-      outcome: "The new or rebuilding team is trained, has screening support and, if it wants, a recruiting partner, and makes its own hiring decisions"
-      hands_from: ["Portfolio: new venture authorization or Product Team rebuilding (mgmt)"]
-      hands_to: ["People Enablement: candidate-screening-request and recruiting-partner-engagement", "Human Resources: new-hire intake"]
+      trigger: A new or rebuilding team asks People Enablement for help to hire
+      outcome: The new or rebuilding team is trained, has screening support and, if it wants, a recruiting partner, and makes its own hiring decisions
+      hands_to:
+        - 'People Enablement: candidate-screening-request and recruiting-partner-engagement'
+        - 'Human Resources: new-hire intake'
       stages:
-        - name: "Notice of the new or rebuilding team"
-          roles: ["mgmt:role/portfolio-steward", "pt:role/membership-coordinator"]
-          gap: "No agreed message tells Business Support that a team is being established or rebuilt."
-        - name: "Hiring and interviewing training for the founding members"
-          roles: ["bss:role/people-practice-trainer"]
-        - name: "Screening support for the team's open roles"
-          roles: ["bss:role/candidate-screener"]
-        - name: "Recruiting partner sourcing, if the team wants it"
-          roles: ["bss:role/recruiting-partner-liaison"]
-        - name: "Hiring decisions by the team"
-          roles: ["pt:role/membership-coordinator"]
-          gap: "Who makes hiring decisions before a new team has enough members to reach consensus is not decided."
+        - name: Request from the new or rebuilding team
+          roles:
+            - pt:role/membership-coordinator
+        - name: Hiring and interviewing training for the founding members
+          roles:
+            - bss:role/people-practice-trainer
+        - name: Screening support for the team's open roles
+          roles:
+            - bss:role/candidate-screener
+        - name: Recruiting partner sourcing, if the team wants it
+          roles:
+            - bss:role/recruiting-partner-liaison
+        - name: Hiring decisions by the team
+          roles:
+            - pt:role/membership-coordinator
+          gap: Who makes hiring decisions before a new team has enough members to reach consensus is not decided.
   - id: bss:journey/purchase-advice
     type: Journey
     label: "Advising a team on a purchase"
@@ -10883,6 +10941,25 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:capability/people-practice-materials-feedback
+    type: Capability
+    label: People-practice materials feedback
+    description: Collecting feedback on the people-practice materials from teams and screeners, and identifying the training gaps it shows
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:capability/training-provider-review
+    type: Capability
+    label: Training provider review
+    description: Tracking how outside training providers perform against set measures, so that adoption, renewal and exit rest on results
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-autonomous
+      mode_secondary:
+        - deterministic
+      provider: in-house
+      mode_reason: Mode and provider mirror Recruiting partner performance review (steward survey People Enablement 8).
 
 edges:
   - from: bss:domain/service-management
@@ -18740,16 +18817,6 @@ edges:
     props:
       home: true
   - from: bss:journey/people-practice-materials-upkeep
-    to: bss:capability/service-satisfaction-measurement
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/people-practice-materials-upkeep
-    to: bss:capability/recruiting-partner-performance-review
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/people-practice-materials-upkeep
     to: bss:capability/role-and-pay-framework-alignment
     type: uses
     props:
@@ -18789,11 +18856,6 @@ edges:
     type: uses
     props:
       stage: 4
-  - from: bss:journey/people-practice-materials-upkeep
-    to: bss:capability/service-catalog-publication
-    type: uses
-    props:
-      stage: 5
   - from: bss:journey/people-practice-materials-upkeep
     to: bss:domain/people-enablement
     type: relates_to
@@ -18851,11 +18913,6 @@ edges:
       home: true
   - from: bss:journey/external-training-programme-adoption
     to: bss:capability/demand-and-capacity-planning
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/external-training-programme-adoption
-    to: bss:capability/external-training-programme-sourcing
     type: uses
     props:
       stage: 1
@@ -18925,11 +18982,6 @@ edges:
     props:
       home: true
   - from: bss:journey/candidate-screening-request
-    to: bss:capability/service-request-intake
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/candidate-screening-request
     to: bss:capability/screening-criteria-definition
     type: uses
     props:
@@ -18981,11 +19033,6 @@ edges:
       stage: 1
   - from: bss:journey/applicant-record-lifecycle
     to: bss:capability/access-provisioning
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/applicant-record-lifecycle
-    to: bss:capability/restricted-repository-management
     type: uses
     props:
       stage: 1
@@ -19269,16 +19316,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: bss:journey/new-team-hiring-readiness
-    to: mgmt:capability/venture-establishment
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/new-team-hiring-readiness
-    to: mgmt:capability/product-team-rebuilding
-    type: uses
-    props:
-      stage: 1
   - from: bss:journey/new-team-hiring-readiness
     to: pt:capability/team-rebuild-cooperation
     type: uses
@@ -22462,24 +22499,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md"
       note: "Journey stage 2 before stage 4; how intentions are gathered is open."
-  - from: bss:capability/legal-constraint-explanation
-    to: bss:capability/hiring-and-interviewing-training
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md, same journey"
-      note: "Stage 2 (assessment) comes before stage 3 (update)."
-  - from: bss:capability/legal-constraint-explanation
-    to: bss:capability/onboarding-and-feedback-materials
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md, same journey"
-      note: "Stage 2 (assessment) comes before stage 3 (update)."
-  - from: bss:capability/legal-constraint-explanation
-    to: bss:capability/screening-criteria-definition
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md, same journey"
-      note: "Stage 2 (assessment) comes before stage 3 (update)."
   - from: bss:capability/onboarding-and-feedback-materials
     to: mgmt:capability/role-and-pay-frameworks
     type: requires
@@ -22591,78 +22610,12 @@ edges:
   - from: bss:capability/service-satisfaction-measurement
     to: bss:contract/service-satisfaction-measurement
     type: documented_by
-  - from: bss:capability/role-and-pay-framework-alignment
-    to: bss:capability/privacy-requirements-publication
-    type: precedes
-    props:
-      basis: "bss:journey/people-practice-materials-upkeep stage order (graph); bss:catalog/contract/privacy-requirements-publication"
-      note: "Stage 2 (review against procedures and frameworks) before stage 3 (legal and privacy check)"
   - from: bss:capability/privacy-requirements-publication
     to: bss:capability/legal-constraint-explanation
     type: parallel_with
     props:
       basis: "bss:journey/people-practice-materials-upkeep stage 3 (graph)"
       note: "Both at stage 3, 'Legal and privacy check of the revised materials'; no source orders them"
-  - from: bss:capability/privacy-requirements-publication
-    to: bss:capability/hiring-and-interviewing-training
-    type: precedes
-    props:
-      basis: "bss:journey/people-practice-materials-upkeep stage order (graph)"
-      note: "Stage 3 before stage 4 (revision). Not requires: no context-map row carries the requirements to People-practice training & materials"
-  - from: bss:capability/privacy-requirements-publication
-    to: bss:capability/onboarding-and-feedback-materials
-    type: precedes
-    props:
-      basis: "bss:journey/people-practice-materials-upkeep stage order (graph)"
-      note: "Stage 3 before stage 4"
-  - from: bss:capability/privacy-requirements-publication
-    to: bss:capability/screening-criteria-definition
-    type: precedes
-    props:
-      basis: "bss:journey/people-practice-materials-upkeep stage order (graph)"
-      note: "Stage 3 before stage 4"
-  - from: bss:capability/recruiting-partner-performance-review
-    to: bss:capability/service-satisfaction-measurement
-    type: parallel_with
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md"
-      note: "Both at stage 1 of bss:journey/people-practice-materials-upkeep; neither needs the other's output."
-  - from: bss:capability/recruiting-partner-performance-review
-    to: bss:capability/role-and-pay-framework-alignment
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md"
-      note: "Stage 1 comes before stage 2; mere order, no source says the alignment needs partner results."
-  - from: bss:capability/service-catalog-publication
-    to: bss:capability/hiring-and-interviewing-training
-    type: requires
-    props:
-      basis: "ontologies/business-support/knowledge-catalog/contracts/service-catalog-publication.md; journey map stages 4 and 5; bss:catalog/contract/hiring-and-interviewing-training guarantee 3"
-      note: "The listing is brought up to date for a revised release only once that release has been approved there (contract precondition 2)."
-  - from: bss:capability/service-catalog-publication
-    to: bss:capability/onboarding-and-feedback-materials
-    type: requires
-    props:
-      basis: "ontologies/business-support/knowledge-catalog/contracts/service-catalog-publication.md; journey map stages 4 and 5; Business Support glossary, 'Release (of people-practice materials)'"
-      note: "The listing is brought up to date for a revised release only once that release has been approved there (contract precondition 2)."
-  - from: bss:capability/screening-criteria-definition
-    to: bss:capability/service-catalog-publication
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Keeping people-practice materials current)"
-      note: "Stage 4 comes before stage 5; no precondition of the publication rests on it."
-  - from: bss:capability/service-satisfaction-measurement
-    to: bss:capability/recruiting-partner-performance-review
-    type: parallel_with
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Keeping people-practice materials current, stage 1)"
-      note: "Both are used in stage 1, Collection of feedback from teams and screeners; neither needs the other's result."
-  - from: bss:capability/service-satisfaction-measurement
-    to: bss:capability/role-and-pay-framework-alignment
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Keeping people-practice materials current)"
-      note: "Stage 1 comes before stage 2; no precondition of the alignment rests on a satisfaction result."
   - from: bss:contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
     to: bss:term/privacy-requirements
     type: relates_to
@@ -22693,12 +22646,6 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
-  - from: bss:capability/service-request-intake
-    to: bss:capability/screening-criteria-definition
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Preliminary screening of candidates for a team, stages 1 and 2); bss:catalog/contract/screening-criteria-definition precondition 2"
-      note: "Stage 1 (intake of the screening request) comes before stage 2 (agreement of screening criteria). Not reported as requires: the criteria contract takes the screening request from the requesting team directly, and whether it holds only because intake recorded it is open."
   - from: bss:capability/team-usage-reporting
     to: bss:capability/demand-and-capacity-planning
     type: parallel_with
@@ -24451,12 +24398,6 @@ edges:
     props:
       role: "shared-meaning"
   - from: bss:capability/data-protection-impact-checks
-    to: bss:capability/recruiting-partner-search
-    type: requires
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (stages 2 and 3)"
-      note: "The partners whose handling of candidate data is checked are the ones the search found (contract precondition 3)."
-  - from: bss:capability/data-protection-impact-checks
     to: bss:capability/vendor-security-requirements-guidance
     type: parallel_with
     props:
@@ -24943,12 +24884,6 @@ edges:
       basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/financial-advice-is-advisory"
       note: "Stage 3 comes before stage 4; the team may plan its budget without the explanation."
   - from: bss:capability/restricted-repository-management
-    to: bss:capability/applicant-record-keeping
-    type: parallel_with
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md, Keeping and disposing of applicant records, stage 1"
-      note: "Both are used at stage 1 (opening of the applicant record with restricted access); no source orders them."
-  - from: bss:capability/restricted-repository-management
     to: bss:capability/access-provisioning
     type: parallel_with
     props:
@@ -25381,18 +25316,6 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
-  - from: bss:capability/external-training-programme-sourcing
-    to: bss:capability/demand-and-capacity-planning
-    type: parallel_with
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md"
-      note: "Both at stage 1; no source orders them and no context-map row carries the demand view to this subdomain."
-  - from: bss:capability/external-training-programme-sourcing
-    to: bss:capability/sourcing-options-advice
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md"
-      note: "The gap is stated at stage 1 before the advice at stage 2. Not requires: no context-map row carries the need."
   - from: bss:capability/external-training-programme-sourcing
     to: bss:capability/quote-comparison
     type: parallel_with
@@ -27439,3 +27362,93 @@ edges:
     type: relates_to
     props:
       role: "use of the methods for the Management Team's corporate market intelligence"
+  - from: bss:journey/candidate-screening-request
+    to: bss:capability/service-usage-recording
+    type: uses
+    props:
+      stage: 5
+  - from: bss:capability/preliminary-candidate-screening
+    to: bss:capability/service-usage-recording
+    type: triggers
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1); ontologies/management/domain-models/reviews/survey-knock-on/bss-people-enablement.md
+      note: Screening requests are counted in usage records.
+  - from: mgmt:capability/obligations-register-publication
+    to: bss:capability/hiring-and-interviewing-training
+    type: triggers
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3); ontologies/management/domain-models/reviews/survey-knock-on/bss-people-enablement.md
+      note: People-practice training and materials read the published obligations register directly.
+  - from: mgmt:capability/obligations-register-publication
+    to: bss:capability/onboarding-and-feedback-materials
+    type: triggers
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3); ontologies/management/domain-models/reviews/survey-knock-on/bss-people-enablement.md
+      note: People-practice training and materials read the published obligations register directly.
+  - from: bss:capability/people-practice-materials-feedback
+    to: bss:subdomain/people-practice-training-materials
+    type: part_of
+  - from: bss:capability/people-practice-materials-feedback
+    to: bss:role/people-practice-trainer
+    type: owned_by
+  - from: bss:role/candidate-screener
+    to: bss:capability/people-practice-materials-feedback
+    type: relates_to
+    props:
+      role: Feedback on the people-practice materials from screeners
+  - from: bss:journey/people-practice-materials-upkeep
+    to: bss:capability/people-practice-materials-feedback
+    type: uses
+    props:
+      stage: 1
+  - from: bss:capability/people-practice-materials-feedback
+    to: bss:capability/role-and-pay-framework-alignment
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6); ontologies/management/domain-models/reviews/survey-knock-on/bss-people-enablement.md
+      note: Feedback on the materials comes before their alignment with the frameworks.
+  - from: bss:journey/external-training-programme-adoption
+    to: bss:capability/people-practice-materials-feedback
+    type: uses
+    props:
+      stage: 1
+  - from: bss:capability/people-practice-materials-feedback
+    to: bss:capability/external-training-programme-sourcing
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 7); ontologies/management/domain-models/reviews/survey-knock-on/bss-people-enablement.md
+      note: The training gap the feedback shows comes before the search for an outside programme.
+  - from: bss:capability/external-training-programme-sourcing
+    to: bss:capability/sourcing-options-advice
+    type: parallel_with
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 7); ontologies/management/domain-models/reviews/survey-knock-on/bss-people-enablement.md
+      note: Both belong to stage 2 of external training programme adoption.
+  - from: bss:capability/training-provider-review
+    to: bss:subdomain/people-practice-training-materials
+    type: part_of
+  - from: bss:capability/training-provider-review
+    to: bss:role/people-practice-trainer
+    type: owned_by
+  - from: bss:capability/training-provider-review
+    to: bss:subdomain/vendor-management
+    type: relates_to
+    props:
+      role: advice on request on provider performance and renewals
+  - from: bss:journey/external-training-programme-adoption
+    to: bss:capability/training-provider-review
+    type: uses
+    props:
+      stage: 6
+  - from: bss:capability/external-training-programme-sourcing
+    to: bss:capability/training-provider-review
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8); ontologies/management/domain-models/reviews/survey-knock-on/bss-people-enablement.md
+      note: The programme is found and engaged before its provider is reviewed.
+  - from: bss:capability/recruiting-partner-engagement-support
+    to: bss:capability/data-protection-impact-checks
+    type: requires
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-people-enablement.md
+      note: The check is a condition of engaging a recruiting partner.

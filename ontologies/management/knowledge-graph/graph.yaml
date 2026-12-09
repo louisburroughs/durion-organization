@@ -36657,3 +36657,9 @@ edges:
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)"
       note: "The signal goes to workforce planning, which sizes the measure in aggregate; the measure then names the people."
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:capability/corporate-capital-spending-planning
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)"
+      note: "The recorded capital decision goes to Procurement and is what Corporate purchasing waits for."

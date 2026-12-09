@@ -14,6 +14,8 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
 ---
 
 # Architecture and framework selection
@@ -63,7 +65,7 @@ Drawn from the triggers of the journeys that use the capability (candidates):
 
 ## Ends when
 
-- The choice is recorded and the team builds to it (outcome of `pt:journey/architecture-decision`). The operating model asks that technical architecture decisions be kept "in ADRs, with links to the business decisions they implement" (`mgmt:rag/organizational-operating-model`, section on the knowledge catalog); it is evidence, not policy. Where the record is kept is open (open question 4).
+- The choice is recorded and the team builds to it (outcome of `pt:journey/architecture-decision`). The operating model asks that technical architecture decisions be kept "in ADRs, with links to the business decisions they implement" (`mgmt:rag/organizational-operating-model`, section on the knowledge catalog); it is evidence, not policy. Architecture decision records stay in Product engineering's own ADR set and link both ways to Domain Decision Records (Product Ontology 3); sharing them with the Technical Team is voluntary and feeds Decision input to standards (Architecture & Standards 2). Where the team's consensus records are kept is open (open question 4).
 - Or a request for an exception has gone to Standards, and Standards' decision has been applied: "The exception is granted and recorded, or refused and the product built to the standard" (outcome of `pt:journey/standards-exception`, candidate).
 
 ## Exceptions

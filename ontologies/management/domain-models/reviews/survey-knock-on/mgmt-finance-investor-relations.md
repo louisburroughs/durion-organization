@@ -176,3 +176,43 @@ Where a new error code is needed, a contract says "Code to be added (see the kno
 | 15 | Whether the stage 7 capital receipt also uses cash flow and treasury management, and what follows a shortfall that is never made good. |
 | other 18 | How check clearance reaches Payables for a team's own purchase (not through Procurement) is not recorded. |
 | other 16 | One authoritative record: no file in this domain kept a second copy that needed removing. |
+
+## Pass 2: rows from other domains
+
+Files are under `ontologies/management/knowledge-catalog/` (capabilities, specifications, contracts) and `ontologies/management/tools/operations/`, named by slug. The rows are not marked "(applied)" in the other agents' notes files, because this run edits only this domain's files and this file. `validate_catalog.py` and `validate_tools.py` were not run (no shell).
+
+| From | Decision | File | What changed, or why not |
+| --- | --- | --- | --- |
+| bss-coaching-advice | CA 15 | contracts/non-payment-service-stop | Applied: Coaching & Advice 15 added to the sources. The text already carries it through Finance & Investor Relations 5 and 6 (a bought service; the stop is set here and applied by the product's billing integration). Subscriptions are activated in Pricing & subscriptions (contract open question 1). |
+| bss-financial-advisory | FA 7 | team-spend-reporting (contract, tool design) | Not applied: it conflicts with the recorded decision Finance & Investor Relations 1 and other 17 (the spend report goes to the team and to Financial Advisory), which pass 1 carried. Listed in the open points. |
+| bss-financial-advisory | FA 9 | contracts/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules | Already present: its sources, the "Required" table, the permitted interactions, the error row (code still to be added) and open question 4 carry confirmation against the books and the dispute route. The confirming capability `mgmt:capability/calculated-allocation-confirmation` has no graph node yet, so it has no entry, specification or contract. |
+| bss-financial-advisory | FA 10 | profit-participation-rule-setting; funding-envelope-accounting | Not applied: no exact change. The decision says no profit participation figure is given until there is profit, but not what counts as profit, so `mgmt.undecided.profit-definitions-not-set` and the open questions stand. |
+| bss-financial-advisory | FA 1 | contracts/cash-flow-and-treasury-management | Not applied: no cash-flow file states the cost allocation of stage 2 of the yearly pay adjustment; it sits in the journey's stages (graph). |
+| bss-team-management | TM11, TM12 | team-and-consolidated-bookkeeping; team-purchase-payment; employee-expense-reimbursement; company-card-administration; team-spend-reporting | Already present: the agreed budget as a fact the team owns (guarantee 8), all actuals (guarantee 9), and Payables paying what the Business Support Team confirms. |
+| bss-team-management | TM17 to TM20 | "their own files" | Not applied: names no file or exact change. |
+| mgmt-human-resources | HR 7 | statutory-financial-filing (entry, specification, contract) | Applied: only payroll tax registration is done in Payroll & benefits and every other tax registration stays here. Source added in all three files, 1 scenario, a sentence added to guarantee 8 and to the entry's open question 5. |
+| mgmt-human-resources | HR 14 | payment-run-planning; treasury-controls-administration; profit-participation-rule-setting | Already present: payroll funding approved in Capital planning, released in Treasury controls administration, paid by Payables; the time-split rule for a year with a move. |
+| mgmt-risk-compliance | RC 10 | tax-assessment-handling | Already present: a routine question on a filed return stays in Tax & statutory filings (guarantee 8, scenario). |
+| mgmt-risk-compliance | RC 15 | financial-fraud-investigation | Already present: the straight row to Disputes & claims for a fraud loss, and the named hand-over when Accounting & financial reporting is implicated (Finance & Investor Relations 9). |
+| mgmt-risk-compliance | RC 4 (Finance other 4) | payment-run-planning | Already present: a settlement, judgment, tax or penalty is a payment due through Payables (Risk & Compliance other 16). |
+| mgmt-shared-operations | SO8 | billing-provider-management; supplier-payment; team-purchase-payment | Already present: billing provider performance matters pass to Procurement; payment records go to the spend overview. |
+| mgmt-shared-operations | SO9 | contracts/procurement-to-payables-purchases-for-payment | Applied: source added, a note in "Required", the error row now says the requester confirms receipt and the open question narrowed. Supplier payment already carried it (precondition 6, guarantee 8). The contract's owner is Procurement, so Shared Operations may also touch it. |
+| mgmt-shared-operations | SO12 | finance-system-configuration | Not applied: the capability covers only the configuration change for funding envelopes, not the system's life (sourcing, access, disposal), and the row names no exact change. |
+| mgmt-shared-operations | SO15 | unattended AI operations | Not applied: names no operation. It may conflict with Go-to-Market 4 (a self-service first fee by card runs with no person present) for card collection; listed in the open points. |
+| mgmt-team-management | TM 17 | Team spend reporting; capital allocation | Not applied: the change is to Product Team journey stages in the graph; no file here states the old position. |
+| pt-finance | Finance 8, 10 | team-and-consolidated-bookkeeping | Already present: the agreed budget is received, and actuals return with credits and refunds as a cost. |
+| pt-finance | Finance 9 | capital-allocation (specification, contract) | Applied: 1 scenario, guarantee 8 and a source: a team's separate request for further funding is decided by Product portfolio management together with Capital planning. |
+| pt-go-to-market | Go-to-Market 4, 5 | billing-service-configuration (entry, specification, contract, tool design); billing-operations (contract, tool design) | Applied: prices and plans are handed over and configured without re-checking the price (guarantee 6 reworded, 1 scenario, two undecided errors no longer raised, open questions 1 and 2 settled). Invoicing and collection callers are unattended for a self-service first fee. |
+| pt-go-to-market | Go-to-Market 16, 17 | payment-dispute-handling (entry, specification, contract, tool design) | Applied: chargeback evidence is asked of Sales & customer contracts, drawn from the contract register (1 scenario, guarantee 7, input and output rows, operation targets); a handed-back chargeback is recorded through Lawsuit and claim intake on the hand-back alone (scenario, guarantee 2, open question 1 settled). |
+| tech-talent-development | other 16 | team-and-consolidated-bookkeeping | Already present: each team's agreed budget is written to the books. |
+
+Counts: 20 rows; 5 applied now (CA 15, HR 7, SO9, Finance 9, Go-to-Market 4, 5, 16, 17); 8 already present; 7 not applied.
+
+Further open points from this section:
+
+| Decision | Why it could not be carried through |
+| --- | --- |
+| FA 7 against Finance & Investor Relations 1 and other 17 | Two recorded decisions disagree on whether Financial Advisory receives the spend report; needs the steward. |
+| SO15 against Go-to-Market 4 | Whether a card charge for a self-service first fee counts as an outward effect a person must confirm. |
+| Go-to-Market 16 | No context-map row carries the evidence request between Sales & customer contracts and Revenue collection & billing operations, and the evidence-supply step has no capability id yet. |
+| Go-to-Market 17 | The journeys and the graph still name Escalated chargeback takeover as the receiver; Risk & Compliance's to align. |

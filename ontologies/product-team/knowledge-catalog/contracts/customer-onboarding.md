@@ -25,6 +25,9 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 10)
 ---
 
 # Customer onboarding: capability contract
@@ -35,10 +38,10 @@ Promises a customer with agreed terms that the customer-specific setup those ter
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The agreed terms the setup is for | For a new customer, the new account and its agreed terms; for an expansion, that the subscription was changed on expanded terms and what the expansion calls for | Customer success & accounts (shared kernel; the new account reaches it over "Sales & customer contracts \| Customer success & accounts \| new accounts"); Customer success partner for an expansion. Open: no context-map row from Sales & customer contracts or Pricing & subscriptions to this subdomain (entry, open question 4) | Open: yes where the customer is a person or a contact person is named; held in Sales & customer contracts (customer contract register) | always |
+| The agreed terms the setup is for | For a new customer, the new account and its agreed terms; for an expansion, the expanded terms and what the expansion calls for (the setup is agreed before the subscription changes; steward survey, Go-to-Market 15) | Customer success & accounts (shared kernel; the new account reaches it over "Sales & customer contracts \| Customer success & accounts \| new accounts"); Customer success partner for an expansion. Open: no context-map row from Sales & customer contracts or Pricing & subscriptions to this subdomain (entry, open question 4) | Open: yes where the customer is a person or a contact person is named; held in Sales & customer contracts (customer contract register) | always |
 | What the customer needs set up | The configuration, the environment and data to migrate, and the integrations the customer needs | External party: customers. Open: no context-map row from customers to this subdomain (entry, open question 9) | Open, as above | always |
 | The migration result | The customer's environment with its data migrated, approved by the Delivery engineer | DevOps ([cross-domain contract](customer-onboarding-education-to-devops-data-migration-and-environment.md); `pt:catalog/contract/customer-environment-and-data-migration`, guarantee 1) | Open, as the customer's data; held in DevOps | when the setup calls for it |
-| The integrations built | That the integrations asked for are in place | Product engineering ([cross-domain contract](customer-onboarding-education-to-product-engineering-integration-work.md)). Open: whether approved before hand-back (entry, open question 7) | no | when the setup calls for them |
+| The integrations built | That the integrations asked for are in place | Product engineering ([cross-domain contract](customer-onboarding-education-to-product-engineering-integration-work.md)), handed back only after the Product engineer role has approved them and DevOps has deployed them through Release deployment (steward survey, Product Development 9) | no | when the setup calls for them |
 | Onboarding guides and training material | What the customer's users learn the setup from | Education content author (same subdomain; graph role edge) | no | Open |
 | The acceptance criteria | What the setup must meet for the customer to sign it off, agreed with the customer when setup starts | External party: customers, with the Onboarding specialist. Open: on no recorded link (entry, open question 9) | Open, as the agreed terms | always |
 | The request for setup on an expansion | That an expansion needs new configuration, data migration or integration, asked for by Customer success & accounts | Customer success & accounts, Customer success partner (same domain; steward survey, Customer Experience 2) | Open, as the agreed terms | for an expansion |

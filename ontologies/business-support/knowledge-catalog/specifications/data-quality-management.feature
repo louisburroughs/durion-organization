@@ -7,7 +7,8 @@
 #          ontologies/business-support/domain-models/journey-map.md (Resolving a business data quality
 #          problem, stages 1, 3 and 5), graph node bss:capability/data-quality-management (description,
 #          mode and mode reason, candidate), bss:catalog/contract/business-data-ownership-assignment,
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 # rules: bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
 # Scope: approving quality expectations for business data, assessing a reported quality problem and
 # putting it to the data's owner, and following up once the owner has fixed it at source
@@ -29,6 +30,12 @@ Feature: Data quality management
     When the Data steward approves the assessment of the problem's impact and cause
     Then the problem is put to the data's owner to fix at source
     And the data itself is not changed in Data governance & stewardship
+
+  Scenario: An approved assessment of a wrong catalog entry is the input of the product's catalog correction
+    Given a quality problem is a wrong entry in a product's catalog
+    When the Data steward approves the assessment of the problem's impact and cause
+    Then the approved assessment reaches the Product Team's Catalog stewardship and change control as the input of the correction
+    And the correction stays with the Product Team
 
   Scenario: No owner is guessed when none is recorded
     Given a quality problem in a business data asset has been assessed
