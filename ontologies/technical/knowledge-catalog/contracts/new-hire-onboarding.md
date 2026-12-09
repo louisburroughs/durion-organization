@@ -19,13 +19,14 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
 ---
 
 # New-hire onboarding: capability contract
 
-Promises a new hire or developing employee whose placement in the Technical Team was proposed and whom the team has admitted by consensus, and the Management Team that employs them, that the person is welcomed, works in an existing tools-development sandbox of the team's non-production lab environment and passes on to capability assessment, and that onboarding changes nothing about the person's employment.
+Promises a new hire or developing employee whose placement in the Technical Team the role holder decided and whom the team has admitted by consensus, with no comparison, and the Management Team that employs them, that the person is welcomed, works in an existing tools-development sandbox of the team's non-production lab environment and passes on to capability assessment, and that onboarding changes nothing about the person's employment.
 
 ## Inputs
 
@@ -70,7 +71,7 @@ Promises a new hire or developing employee whose placement in the Technical Team
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Onboarding is asked for a person who has not been handed to the team as an employee | `tech.not-ready.person-not-handed-over` | Onboarding does not start | Waits for the hand-over from Talent acquisition (`mgmt:catalog/contract/new-hire-intake`, guarantee 6) |
-| The person's placement has been proposed and the Technical Team has not admitted the person by consensus | `tech.not-ready.person-not-admitted-by-team` | Onboarding does not start (guarantee 7) | Leaves the admission to the team's consensus in Membership & hiring |
+| The person's placement has been decided and the Technical Team has not admitted the person by consensus | `tech.not-ready.person-not-admitted-by-team` | Onboarding does not start (guarantee 7) | Leaves the admission to the team's consensus in Membership & hiring |
 | No lab environment is ready for the person, or access has not been granted | `tech.not-ready.lab-environment-not-available` | The person is not recorded as working in the lab environment | Asks, as part of Sandbox provisioning (`tech:capability/sandbox-provisioning`), for the person to join an existing sandbox; access is granted in Identity & access management; tries again |
 | The person is handed over before devices and accounts are provided | `tech.undecided.devices-or-access-not-provided` | Open: whether onboarding waits | Stops and raises the open question (entry, open question 5) |
 | The person leaves, or the placement ends, before onboarding ends | `tech.withdrawn.person-left-during-onboarding` | Open; guarantee 6 still holds: onboarding does not end the employment | Open (entry, Exceptions) |

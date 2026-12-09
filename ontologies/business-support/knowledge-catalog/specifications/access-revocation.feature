@@ -13,7 +13,8 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management &
 #          Security 8, 9), ontologies/product-team/domain-models/decisions-steward-survey.md
 #          (Product Evolution 15), ontologies/management/domain-models/decisions-steward-survey.md
-#          (Human Resources 2; Shared Operations 14)
+#          (Human Resources 2; Shared Operations 14),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 1, 2)
 # rules: bss:catalog/policy/access-follows-access-policy, bss:catalog/policy/emergency-access-not-held-in-identity-access-management
 # Scope: an employee who moves from one team to another (mgmt:journey/employee-transfer-between-teams,
 # stage 5), and the triggers and order decided on 7 December 2026 for a leaver, a move, a hire that does

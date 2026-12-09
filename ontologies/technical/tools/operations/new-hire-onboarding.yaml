@@ -15,7 +15,7 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/new-hire-onboarding/record-handover-received"
-    purpose: "Record that a person whose placement was proposed and whom the Technical Team admitted by consensus has been handed to the team for onboarding."
+    purpose: "Record that a person whose placement the role holder decided and whom the Technical Team admitted by consensus (no comparison) has been handed to the team for onboarding."
     kind: command
     when_to_use: >-
       Use it when the Management Team has handed an employee to the Technical Team, the placement has

@@ -45,13 +45,13 @@ Promises each team that the supplier, expense and company-card spend that belong
 | --- | --- | --- | --- |
 | The spend report | The team's supplier, expense and company-card spend for the period covered, set against its budget, in one report | Team budget & P&L (Product Team); Team budget & profit-share allocation (Business Support Team; Technical Team) (context-map rows) | Aggregates or the minimum needed (Finance & Investor Relations other 17); flagged yes until reviewed (entry, open question 5) |
 | The Management Team's own spend report | The same, for the Management Team | Team budget & profit-share allocation (Management Team; graph). Open: no context-map row carries it (entry, open question 6) | As above |
-| The same spend report, to Financial Advisory | The report the team receives (Finance & Investor Relations 1) | Business Support's Financial Advisory (Pricing, budgeting & expense advisory, to be confirmed). No context-map row carries it yet (entry, open question 4) | As above |
+| (none to Financial Advisory) | Removed by conflict 5: no standing copy goes to Financial Advisory. The team shares the report with it when it requests advice; that act is the team's, not an output of this capability | None; no context-map row is drawn | n/a |
 
 ## Preconditions
 
 1. The team has its accounts in the books (domain map, Accounting & financial reporting; made true by `mgmt:capability/team-and-consolidated-bookkeeping`; specification, "A team's expense and company-card spend is reported back to it against its budget", first Given).
 2. The spend that belongs to the team is recorded in its books (context map, Payables to Accounting & financial reporting: "Every payment is recorded"; graph descriptions of `mgmt:capability/employee-expense-reimbursement` and `mgmt:capability/company-card-administration`; same scenario, second Given).
-3. The team's budget is available to set the spend against (same scenario, third Given). Made true by the team's agreed budget registered in its books (`mgmt:capability/team-and-consolidated-bookkeeping`, guarantee 8; Finance 8).
+3. The team's budget is available to set the spend against (same scenario, third Given). Made true by the team's agreed budget registered once in its books (`mgmt:capability/team-and-consolidated-bookkeeping`, guarantee 8; Finance 8; conflict 6); the report reads it there and Payables holds no register.
 4. For reading: a spend report has been issued for the team and the period asked for (specification, "A team drafting its budget has its recorded spend to hand", first Given).
 
 ## Guarantees
@@ -62,8 +62,8 @@ Promises each team that the supplier, expense and company-card spend that belong
 4. The report is information. It never approves or refuses a team's spending, and what to do about the spend remains the team's decision ("The spend report is information and decides nothing for the team"; policy, point 4).
 5. Issuing or reading a report never changes the books or a team's budget ("The spend report agrees with the team's books"; "The spend report is information and decides nothing for the team").
 6. A team that drafts or revises its operating budget has the spend report issued to it to hand, and the decision on the budget remains the team's ("A team drafting its budget has its recorded spend to hand").
-7. Business Support's Financial Advisory receives the same report as the team ("The same spend report goes to Financial Advisory"; policy, point 6).
-8. The report carries only aggregates or the minimum personal data needed ("The spend report passes on only aggregates or the minimum needed"; policy, point 7).
+7. The report goes to the team only. Financial Advisory sees it when the team shares it with its request for advice; no standing copy goes to Financial Advisory ("The spend report goes to the team, which shares it with Financial Advisory"; policy, point 6).
+8. The report carries only aggregates or the minimum personal data needed, including when the team passes it on ("The spend report passes on only aggregates or the minimum needed"; policy, point 7).
 
 ## Error behaviour
 
@@ -75,7 +75,7 @@ Codes are defined in [`errors.md`](errors.md). No scenario covers any of these; 
 | No agreed budget of the team is registered in its books yet | `mgmt.undecided.team-budget-not-available-for-spend-report` | Nothing is shown as a budget that the team has not set (guarantees 2 and 5). Open: whether spend is then reported without a comparison | Stops and raises the open question (open question 2) |
 | A report is to be issued or read for a period no rule defines, or for a period that is not closed | `mgmt.undecided.spend-reporting-period` | Open | Stops and raises the open question (entry, open question 3) |
 | A team asks for its spend report and none has been issued for that period | `mgmt.not-found.spend-report-not-issued` | Nothing is returned as a report; the books are unchanged | Asks again once the report has been issued |
-| A team's spend report is asked for by someone other than that team or Business Support's Financial Advisory | `mgmt.undecided.spend-report-readers` | The team's own report stays available to it and to Financial Advisory; nothing is given on an unrecorded link | Stops and raises the open question (entry, open question 4) |
+| A team's spend report is asked for by someone other than that team | `mgmt.undecided.spend-report-readers` | The team's own report stays available to it; Financial Advisory sees it only when the team shares it; nothing is given on an unrecorded link | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 

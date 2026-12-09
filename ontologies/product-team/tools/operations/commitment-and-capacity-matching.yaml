@@ -160,12 +160,12 @@ operations:
       ai_agent: none
       on_behalf_of: required
     approval:
-      required: true
+      required: false
       approver_role: "pt:role/work-coordinator"
       moment: before_effect
-      what_is_approved: "That the planned work is matched to the member's commitment as the member accepted it."
+      what_is_approved: "Optional recording only (conflict 9, OUTCOME.md): the match already stands on the member's agreement; the Work coordinator's recording approves nothing and overrides no member."
     open: true
-    open_note: "Contract open question 4: whether the member's acceptance is itself the approval, or the Work coordinator also approves, is not recorded."
+    open_note: "Settled by conflict 9 (ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md): the member's agreement is the approval. Which role records a match is still open (contract open question 7)."
 
 open_questions:
   - "No event is written: who does what comes from Responsibilities & TMLUs and the matches stay in Project management, both inside the Management domain; no cross-domain contract is involved."

@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 9)
 ---
 
 # Commitment matching: capability contract
@@ -51,7 +52,7 @@ Promises the Technical Team's members that planned work is matched to a member's
 
 ## Guarantees
 
-1. Planned work is matched to a member's commitment only once the member has agreed to the match; the member's agreement is the approval and no role holder approves it as well; the match is recorded in the team's own record ("Planned work is matched to a commitment the member agrees to"; Team Management 4).
+1. Planned work is matched to a member's commitment only once the member has agreed to the match; the member's agreement is the approval and no role holder approves it as well; the match is recorded in the team's own record ("Planned work is matched to a commitment the member agrees to"; Team Management 4). A role holder's recording is optional and approves nothing; a disagreement goes to the team; the Product Team's Finance 7 applies only where a match changes spending (conflict 9).
 2. The matches are available for planning and tracking the team's work (same scenario).
 3. A proposed match the member has not agreed to does not stand, and the matches already agreed stand ("A proposed match does not stand until the member has confirmed it"); a member's disagreement goes to the team ("A member's disagreement with a proposed match goes to the team").
 4. Planned work that no member's recorded commitment covers is shown as unmatched, no commitment is matched to it, and it is returned to Team work planning; if replanning does not cover it, it goes to the team, then to Staffing needs planning ("Planned work that no commitment covers returns to Team work planning"; "Unmatched work that replanning does not cover goes to the team, then to Staffing needs planning").

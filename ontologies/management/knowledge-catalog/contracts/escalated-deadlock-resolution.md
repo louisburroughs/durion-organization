@@ -26,6 +26,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 17)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4)
 ---
 
 # Escalated deadlock resolution: capability contract
@@ -37,8 +39,8 @@ Promises a team that a decision it escalated because it could not reach consensu
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The escalated decision | That a team could not reach consensus on a decision, and what the decision is. Open: what else it may hold (entry, open question 5) | Consensus decisions & escalation of the Product Team, the Business Support Team or the Technical Team | depends on the matter; held in the team's own records | always |
-| The steps already taken | Which earlier steps have been taken (direct discussion, renegotiation, conflict coaching), never the content of coaching; Business Support reports the steps it took part in, with the content-free fact of its suitability check, and the team supplies the steps Business Support never saw (Strategy & Governance 7, other 17) | Consensus facilitation & escalation support (Business Support Team), asked by this capability; the escalating team | no | always |
-| That direct discussion and consensus facilitation have been tried | That direct discussion and Business Support's consensus facilitation were tried and consensus is still not reached (conflict coaching only where it applies) | The escalating team; Consensus facilitation & escalation support (Business Support Team) | no | always (Strategy & Governance 7) |
+| The steps already taken | Which earlier steps have been taken (direct discussion, renegotiation, conflict coaching), never the content of coaching; Business Support reports the steps it took part in, with the content-free fact of its suitability check (team, date and result, which may be "not the applicable step"; no person, content or reasons; kept only by Coaching & Advice and shown on escalation only, conflict 3), and the team supplies the steps Business Support never saw (Strategy & Governance 7, other 17) | Consensus facilitation & escalation support (Business Support Team), asked by this capability; the escalating team | no | always |
+| That consensus facilitation has been tried | That Business Support's consensus facilitation was tried and consensus is still not reached; the only step Business Support requires or reports as required (conflict 4). Governance asks the team about direct discussion and records the answer as information; Business Support does not verify it | Consensus facilitation & escalation support (Business Support Team); the escalating team (direct discussion) | no | facilitation always (Strategy & Governance 7); direct discussion never required |
 | The outcome of the check for conflicts of interest | That the Management Team applied the conflict-of-interest check, and whether a CEO or CTO is party and steps aside. Open: what the rule requires of anyone else with a stake (entry, open question 4) | Consensus decisions & escalation (Management Team; `mgmt:capability/decision-conflict-handling`) | yes; held in Consensus decisions & escalation (Management Team) | always (Strategy & Governance 3) |
 
 ## Outputs

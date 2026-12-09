@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
 ---
 
 # New-hire intake: capability contract

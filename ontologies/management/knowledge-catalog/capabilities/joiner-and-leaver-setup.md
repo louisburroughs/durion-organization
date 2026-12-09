@@ -20,6 +20,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
 ---
 
 # Joiner and leaver setup
@@ -62,7 +65,8 @@ Settled by a recorded decision:
 
 - No per-joiner approval is asked for the company software: a standard bundle is installed. Only payroll, finance or billing access needs an approval, granted in Business Support's Identity & access management (decisions-steward-survey.md, Shared Operations 13).
 - A licence the bundle needs is missing: a corporate purchase is started and the set-up waits for it (Shared Operations 13).
-- A person leaves: access is revoked at once; no account is closed, licence released or device wiped until the legal hold check clears; and an account only the leaver held goes into break-glass custody in Workplace technology & support first (Shared Operations 14).
+- A person leaves: access is revoked when the departure takes effect (Shared Operations 14; conflict 2); no account is closed, licence released or device wiped until the legal hold check clears, and each of those disposals checks holds again when it takes effect (conflict 25); and an account only the leaver held goes into break-glass custody in Workplace technology & support first (Shared Operations 14). Neither the team's handover nor the hold check delays revocation. The handover is planned within the notice period, before the departure; if it is unfinished at the departure, revocation still runs and the team continues from preserved records and break-glass custody (conflict 2). Order: revocation first and it does not move; then preservation, then the hold check, then each disposal (conflict 25).
+- The one signal to Identity & access management: Human Resources publishes the leaver fact to this capability, and this capability sends the one signal to Identity & access management. No direct Human Resources to Identity & access management edge or row is drawn, and there is no second sender of the same request. The identity-before-accounts order is kept (conflict 1).
 - A routine confirmation of a fact, such as equipment received or returned, stands on the role holder's confirmation alone (Shared Operations other 18).
 - No account is created before the person's identity exists. The identity (the one durable record of who or what acts) is created and retired in Business Support's Identity & access management; the accounts made here are linked to it, at or before the new-hire account stage (Business Support decisions, Data Management & Security 2).
 - A leaver, a move between teams, or a hire that does not go ahead after the setup has started: this capability triggers access revocation in Identity & access management (`bss:capability/access-revocation`) (Data Management & Security 8). For a leaver, the team's handover comes first, then revocation.

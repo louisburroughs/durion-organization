@@ -25,6 +25,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 ---
 
 # Outside service contracting: capability contract

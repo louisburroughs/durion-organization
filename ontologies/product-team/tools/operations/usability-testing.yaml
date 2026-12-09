@@ -3,6 +3,7 @@
 # Written from pt:catalog/contract/usability-testing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
+# Sources (added): ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 24)
 # Kept visible: a person observes every session; AI helps plan, transcribe and
 # summarise. Session material is personal data and stays in Product design & UX.
 # No operation recruits participants or records their agreement: the safeguards
@@ -92,7 +93,7 @@ operations:
         from: "external party: the product's users"
         personal_data: true
         required: always
-        note: "With the participant's consent; kept in the product research repository with restricted access and its own retention, never in a sandbox (Product Development 15). Open: no external-party row (contract open question 3)."
+        note: "With the participant's consent; kept in the product research repository held by Product design & UX, with restricted access and retention under Records management & retention's schedule, only aggregates leaving it, never in a sandbox or a shared, central or Technical Team store (Product Development 15; conflict 24, OUTCOME.md). Open: no external-party row (contract open question 3)."
       - fact: "The privacy safeguards for sessions"
         from: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false

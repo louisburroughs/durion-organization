@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 ---
 
 # Outside service contracting
@@ -125,7 +126,7 @@ Other teams' journeys:
 1. **The delegated signature limit has no value**, and neither has the outside-buying limit. Until they are set, no contract can be tested against them.
 2. **No context-map row carries a vendor contract between Contract support and Purchasing & outside services.** The Product Team map has "contract drafts for deals" to Sales & customer contracts only, and "service catalog, service levels" (two-way) to this subdomain, which may carry the request but names no draft. Nor does a row carry the build-or-buy position from the Technical Team to this subdomain. Needs agreement from `bss-legal` and `tech-architecture-standards`.
 3. **Which subdomain routes a vendor contract for signature.** The context map puts "limits, contract signature, escalations" in Consensus decisions & escalation; the graph gives the routing of a vendor contract to this capability; the Business Support journey uses its own Signature routing and, for customer contracts, the Product Team's Contract signature routing in Sales & customer contracts. Needs agreement from `pt-management`, `pt-go-to-market` and `bss-legal`.
-4. **Who signs within the delegated limits** (Contract support or the Product Team) is not stated (gap at stage 7 of `bss:journey/contract-request-to-signature`; a role question parked in the Management domain map).
+4. Settled (conflict 10, The Board, 9 December 2026): within the delegated limits a Contract support role on Governance's list of delegated signatories signs. This capability `requires` `bss:capability/signature-routing` for the one limit check and has no check of its own; signature routing routes and never approves. Which role is on the list is a role question, parked.
 5. Settled in part (Finance 13): Procurement publishes which vendors are shared and holds their contracts; a team considers them first but is not bound to them. Whether a team may also hold a separate contract of its own with a shared vendor is not stated.
 6. **Whether the decision to engage a provider, or to accept the agreed terms, is a collective decision** made by consensus or one the Team purchasing coordinator makes within delegated authority, and what follows when the commitment does not fit the budget.
 7. **Personal data.** Where the provider, its signatory or its contact is a person, the deal facts and the contract identify that person. Which facts are held, and where, is not recorded.

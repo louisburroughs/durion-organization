@@ -112,8 +112,10 @@ operations:
       Use it when a departure is recorded and the person's devices are to be recovered and accounts closed.
     when_not_to_use: >-
       Do not use it to revoke access or recover a device directly: neither sits here. It carries
-      nothing about why the person is leaving. Access is revoked at once on the signal; accounts,
-      licences and devices wait for the legal hold check (Shared Operations 14).
+      nothing about why the person is leaving. The signal goes to joiner-and-leaver setup, which
+      sends the one signal to Identity & access management; nothing goes to it directly. Access is
+      revoked when the departure takes effect, whatever the state of the handover or the hold check;
+      accounts, licences and devices wait for the legal hold check (Shared Operations 14; conflicts 1 and 2).
     inputs:
       - fact: "The departure, recorded"
         from: "mgmt:subdomain/employment-separation"
@@ -143,7 +145,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the leaver signal is given for this person, and when."
     open: true
-    open_note: "Offboarding gives the leaver signal, after exit feedback has been asked, and it triggers joiner-and-leaver setup, device recovery and access revocation (steward survey Human Resources 2 and 4); access is revoked at once and closures wait for the legal hold check (Shared Operations 14); Governance receives it to remove signing authority at once (Strategy & Governance 8). No context-map row carries it, and its content is open, including whether it is given before a terminated person is told (contract open question 2)."
+    open_note: "Offboarding gives the leaver signal, after exit feedback has been asked, and it goes to joiner-and-leaver setup, which sends the one signal to Identity & access management (steward survey Human Resources 2 and 4; conflict 1); access is revoked when the departure takes effect (conflict 2) and closures wait for the legal hold check (Shared Operations 14); Governance receives it to remove signing authority at once (Strategy & Governance 8). No context-map row carries it, and its content is open, including whether it is given before a terminated person is told (contract open question 2)."
 
   - id: "mgmt:operation/offboarding/propose-close-out"
     purpose: "Prepare the close-out of a leaving person's employment for approval."

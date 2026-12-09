@@ -70,11 +70,13 @@ operations:
     purpose: "Remove access on Joiner and leaver setup's signal for a leaver, a move or a hire that does not go ahead, or directly on a review finding or a system retirement, and change the shared secrets the team named."
     kind: command
     when_to_use: >-
-      Use it when Joiner and leaver setup signals a leaver, a move or a hire that does not go
-      ahead, once the team's handover is done; or directly on a review finding or a system
-      retirement. It follows the rule and waits for no approval.
+      Use it when Joiner and leaver setup, the one sender, signals a leaver, a move or a hire
+      that does not go ahead, once the team's handover is done (a departure already in effect
+      does not wait for it); or directly on a review finding or a system retirement. It follows
+      the rule and waits for no approval and for no hold check.
     when_not_to_use: >-
-      Never use it before the team's handover, to remove access the policy sets for the new
+      Never use it, for a move or a departure not yet in effect, before the team's handover,
+      to remove access the policy sets for the new
       team, to close an account (accounts sit in Workplace technology & support) or to change
       emergency (break-glass) access, which is held there too. It reallocates no
       responsibility and records no membership change.

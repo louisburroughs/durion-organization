@@ -20,7 +20,7 @@ Feature: New-hire onboarding
 
   Scenario: A new hire admitted by the Technical Team is welcomed and works in its lab environment
     Given the Management Team has handed a new hire to the Technical Team as an employee
-    And the new hire's placement in the Technical Team has been proposed
+    And the new hire's placement in the Technical Team has been decided by the role holder
     And the Technical Team has admitted the new hire by consensus
     When the Onboarding guide welcomes the new hire
     Then the new hire is welcomed into the Technical Team
@@ -41,7 +41,7 @@ Feature: New-hire onboarding
     And the person is welcomed into the Technical Team
 
   Scenario: A person placed but not admitted is not onboarded
-    Given a person's placement in the Technical Team has been proposed
+    Given a person's placement in the Technical Team has been decided by the role holder
     And the Technical Team has not admitted the person by consensus
     When onboarding is asked for the person
     Then onboarding does not start
