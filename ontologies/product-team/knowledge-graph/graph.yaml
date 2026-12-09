@@ -19238,11 +19238,6 @@ edges:
     props:
       stage: 2
   - from: pt:journey/new-member-integration
-    to: tech:capability/mentor-matching
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/new-member-integration
     to: pt:capability/tmlu-negotiation
     type: uses
     props:

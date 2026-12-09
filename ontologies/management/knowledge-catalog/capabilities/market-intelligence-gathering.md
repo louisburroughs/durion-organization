@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/market-intelligence-gathering]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 12)
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Strategy; open question 3)
   - ontologies/management/domain-models/context-map.md (section 3, External parties: Large clients & key accounts, Industry analysts & associations; Business Support Team and Strategy; design rules on external parties and the disclosure gate)
   - ontologies/management/domain-models/journey-map.md
@@ -76,9 +78,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Which Management subdomain uses Business Support's analytics methods (Management domain map, open question 3); placed in Strategy until decided. If it moves, this capability's link to the methods moves with it.
+1. Settled (Marketing & Analytics Enablement 12): Strategy uses Business Support's research methods in gathering.
 2. Which sources, how often, and what makes a change "material" enough to call the strategy into question; nothing is recorded.
-3. How key-account input reaches Strategy when the customer relationship sits with a Product Team (Sales & customer contracts, Customer success): the context map has the key accounts connect to Strategy directly, and no row carries anything about a customer from a Product Team to Strategy. Needs agreement from `pt-go-to-market` and `pt-customer-experience`.
+3. Settled (Strategy & Governance 2): key-account input reaches Strategy through the Product Team that holds the customer relationship; no context-map row carries it yet. Needs agreement from `pt-go-to-market` and `pt-customer-experience`.
 4. Whether strategic account input can name a customer or a person at a customer, and where such a record is held.
 5. A Product Team journey (`pt:journey/product-positioning`, stage 1) uses this capability, but no context-map row carries market intelligence from Strategy to a Product Team.
 6. Where this capability ends and the candidate capabilities Industry and analyst relations (keeping the relationships) and Company benchmarking (comparison with other companies) begin.

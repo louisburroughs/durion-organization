@@ -32,6 +32,11 @@ Feature: Market intelligence gathering
     Then a person holds the conversation with the key account
     And the input is recorded in Strategy as strategic account input
 
+  Scenario: Key-account input reaches Strategy through the Product Team that holds the relationship
+    Given a key account's relationship is held by a Product Team
+    When the key account's input is gathered
+    Then it reaches Strategy through that Product Team
+
   Scenario: Gathering gives nothing out that has not passed the disclosure gate
     Given market intelligence is being gathered from an outside party
     When something about Durion would be given to the outside party in return

@@ -3390,36 +3390,62 @@ nodes:
           roles: ["pt:role/pricing-steward", "pt:role/team-finance-steward"]
   - id: bss:journey/contract-request-to-signature
     type: Journey
-    label: "Contract from request to signature"
-    description: "Takes a team's need for a customer, partner or vendor contract to a legally sound contract signed by whoever holds the authority to sign it."
+    label: Contract from request to signature
+    description: Takes a team's need for a customer, partner or vendor contract to a legally sound contract signed by whoever holds the authority to sign it.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A Product Team, or the Management Team's Procurement, asks for a contract for a deal, partnership or purchase"
-      outcome: "The contract is signed by the authorised signer and the signed copy is in the register that holds it"
-      hands_from: ["Go-to-Market: a customer opportunity reaching the contract stage", "Finance (Product Team): a purchase of outside services", "Procurement (Management Team): a contract with a vendor every product depends on", "Strategy & Governance: a strategic partnership"]
-      hands_to: ["Go-to-Market: customer onboarding after signature", "Finance (Product Team): vendor management of the signed vendor", "Shared operations: corporate vendor management"]
+      trigger: A Product Team, or the Management Team's Procurement, asks for a contract for a deal, partnership or purchase
+      outcome: The contract is signed by the authorised signer and the signed copy is in the register that holds it
+      hands_from:
+        - 'Go-to-Market: a customer opportunity reaching the contract stage'
+        - 'Finance (Product Team): a purchase of outside services'
+        - 'Procurement (Management Team): a contract with a vendor every product depends on'
+        - 'Strategy & Governance: a strategic partnership'
+      hands_to:
+        - 'Go-to-Market: customer onboarding after signature'
+        - 'Finance (Product Team): vendor management of the signed vendor'
+        - 'Shared operations: corporate vendor management'
       stages:
-        - name: "Intake of the contract request"
-          roles: ["bss:role/service-request-coordinator", "pt:role/account-executive", "pt:role/team-purchasing-coordinator"]
-        - name: "Choice of a starting template"
-          roles: ["bss:role/contract-counsel"]
-        - name: "Identification of the regulatory, trade and privacy terms the contract must carry"
-          roles: ["bss:role/regulatory-advisor", "bss:role/privacy-officer", "bss:role/vendor-security-liaison"]
-        - name: "Drafting of the contract"
-          roles: ["bss:role/contract-counsel", "bss:role/vendor-relationship-advisor", "bss:role/ip-recorder"]
-        - name: "Negotiation of terms with the counterparty"
-          roles: ["bss:role/contract-counsel", "pt:role/account-executive", "pt:role/team-purchasing-coordinator"]
-        - name: "Check against the delegated signature limits"
-          roles: ["bss:role/delegated-contract-signatory", "bss:role/contract-counsel"]
-          gap: "The delegated signature limits are not yet defined (CLAUDE.md, Known gaps)."
-        - name: "Signature within the limits or by the Management Team above them"
-          roles: ["bss:role/delegated-contract-signatory"]
-          gap: "The domain map names the signer above the limits only as 'the Management Team'; which role signs is an open role question. Which subdomain holds the delegated authority within the limits (Contract support or the Product Team's Sales & customer contracts) is not stated in the domain map."
-        - name: "Filing of the signed contract"
-          roles: ["pt:role/account-executive", "pt:role/team-purchasing-coordinator", "mgmt:role/corporate-buyer"]
-          gap: "No register is named for signed partner contracts."
+        - name: Intake of the contract request
+          roles:
+            - bss:role/service-request-coordinator
+            - pt:role/account-executive
+            - pt:role/team-purchasing-coordinator
+        - name: Choice of a starting template
+          roles:
+            - bss:role/contract-counsel
+        - name: Identification of the regulatory, trade and privacy terms the contract must carry
+          roles:
+            - bss:role/regulatory-advisor
+            - bss:role/privacy-officer
+            - bss:role/vendor-security-liaison
+        - name: Drafting of the contract
+          roles:
+            - bss:role/contract-counsel
+            - bss:role/vendor-relationship-advisor
+            - bss:role/ip-recorder
+        - name: Negotiation of terms with the counterparty
+          roles:
+            - bss:role/contract-counsel
+            - pt:role/account-executive
+            - pt:role/team-purchasing-coordinator
+        - name: Check against the delegated signature limits
+          roles:
+            - bss:role/delegated-contract-signatory
+            - bss:role/contract-counsel
+          gap: The delegated signature limits are not yet defined (CLAUDE.md, Known gaps).
+        - name: Signature within the limits or by the Management Team above them
+          roles:
+            - bss:role/delegated-contract-signatory
+          gap: The domain map names the signer above the limits only as 'the Management Team'; which role signs is an open role question.
+        - name: Filing of the signed contract
+          roles:
+            - pt:role/account-executive
+            - pt:role/team-purchasing-coordinator
+            - mgmt:role/corporate-buyer
+          gap: No register is named for signed partner contracts.
   - id: bss:journey/contract-obligation-question
     type: Journey
     label: "Answering what a signed contract obliges"

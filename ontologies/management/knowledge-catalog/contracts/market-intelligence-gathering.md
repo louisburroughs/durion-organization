@@ -97,5 +97,5 @@ Not reported: an edge to Business Support's Analytics method library or Market a
 
 1. No precondition could be written; see entry, open question 2.
 2. `pt:journey/product-positioning` uses this capability, and no context-map row carries market intelligence from Strategy to a Product Team. Reported as a hand-over with no row.
-3. The route of key-account input when a Product Team holds the customer relationship (entry, open question 3). It changes the third scenario.
+3. Settled (Strategy & Governance 2): key-account input reaches Strategy through the Product Team that holds the relationship; no context-map row is written for it yet.
 4. The hand-over of the gathered intelligence to Strategic theme setting stays inside Strategy; no cross-domain contract is needed.
