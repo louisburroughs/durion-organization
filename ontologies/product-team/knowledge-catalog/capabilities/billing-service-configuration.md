@@ -89,7 +89,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Settled (steward survey, Go-to-Market 5): the team hands over its agreed prices and plans; Revenue collection & billing operations configures them as a service without re-checking the price. The graph's label, description and mode reason still describe the team configuring the billing service; a label such as "Agreed price and plan handover" would match the decision (the id stays).
+1. Settled (steward survey, Go-to-Market 5): the team hands over its agreed prices and plans; Revenue collection & billing operations configures them as a service without re-checking the price. Open register pt-071 fixes the label "Agreed price and plan handover" (id unchanged), keeps the description and gives the mode reason above; the graph carries them once the steward applies them.
 2. Settled (steward survey, Go-to-Market 5): central billing configures what is handed over and does not re-check the price. How the Management Team approves and confirms its own configuration change, sales tax included, stays with `mgmt-finance-investor-relations`.
 3. Settled (steward survey, Go-to-Market 14): existing subscribers keep their terms until renewal.
 4. What is done when a configuration is found wrong after customers were billed: credits and refunds are decided in Customer success & accounts and issued by central billing; nothing links a configuration error to them.

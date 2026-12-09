@@ -124,7 +124,7 @@ Not reported: edges to the capabilities of stages 4 to 9. No source relates them
 
 ## Open questions
 
-1. Settled; no longer open: work that lands on the team from another journey is planned here before it is matched to commitments, and a declared mandatory change goes through Mandatory change planning (guarantee 7; steward survey, Management 17). Still open: whether the graph's description, which names roadmap items only, is widened to say so.
+1. Settled; no longer open: work that lands on the team from another journey is planned here before it is matched to commitments, and a declared mandatory change goes through Mandatory change planning (guarantee 7; steward survey, Management 17). The graph's description is widened to say so (open register, pt-064).
 2. No context-map row links Project management with Product succession & continuity, and the only row that carries planned work out ends in Product engineering. How the retirement plan arrives, and how planned retirement work reaches the Retirement coordinator and the subdomains where the steps are done, has no agreed message.
 3. How the members approve a plan (each for the work they would deliver, or through the accountable role), and what follows when a plan is not approved. The approving role here is *Proposed*. Settled in part: approval is not a consensus decision, since a work plan and a member's own planned work need none (guarantee 8; steward survey, Management 6).
 4. What happens to work already planned from the roadmap when a retirement is planned, and whether a retirement closes or changes the roadmap.

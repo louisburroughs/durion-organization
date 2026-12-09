@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/capability/corporate-continuity-planning
   - tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-042)
 ---
 
 # Backup and recovery requirements proposal

@@ -16,6 +16,7 @@ sources:
   - pt:catalog/contract/reliability-monitoring
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-077)
 ---
 
 # Observability pattern adoption
@@ -60,7 +61,7 @@ Settled by a recorded decision or a catalog rule:
 - **Provided, not run.** The Technical Team runs nothing in production; Product Teams build, deploy and run their own products (Technical domain map, purpose and scope decisions "DevOps, CI/CD & reliability" and "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). "The Technical Team runs nothing for the team" (Product Team context map, section 4). So it installs, operates and monitors nothing in a product, sets no product's reliability targets and handles no incident.
 - **Offered, not required.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; Decisions from review, "Who approves technical standards?"). An offered practice binds no team.
 - **A drafted practice is not an offered one.** Each result is checked by a role before it is offered (graph mode reason; candidate).
-- **Consulted on patterns before publication.** A reference architecture is published only with an approved observability pattern and a confirmed demonstration; the Observability tooling engineer role is consulted on the pattern, and the Reference architect role approves it (decision, Architecture & Standards 11). The consultation is this domain's part; the approval is Reference architectures & patterns'.
+- **Consulted on patterns before publication.** A reference architecture is published only with an approved observability pattern and a confirmed demonstration; the Observability tooling engineer role is consulted on the pattern, and the Reference architect role approves it (decision, Architecture & Standards 11). The consultation is this domain's part; the approval is Reference architectures & patterns'. The consultation runs on the row "observability patterns", which is two-way (open register, tech-077): "consultation on a pattern by the Observability tooling engineer role, before it is approved" is its return flow.
 - **Told when a pattern is revised or withdrawn.** When a reference architecture is retired, Reference architecture publication withdraws it, tells adopters from the register, and revises or withdraws its observability pattern; Reliability & observability practices is told (decision, Architecture & Standards 12). What this capability then does with a practice built on that pattern is not recorded (open question 6).
 
 Not settled; each is an open question:

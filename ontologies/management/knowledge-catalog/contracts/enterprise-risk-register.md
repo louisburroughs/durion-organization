@@ -23,6 +23,11 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-061)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-038)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
 ---
 
 # Enterprise risk register: capability contract

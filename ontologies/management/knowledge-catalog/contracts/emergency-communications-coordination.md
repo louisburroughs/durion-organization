@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-048)
 ---
 
 # Emergency communications coordination: capability contract
@@ -63,7 +64,7 @@ Promises every outside audience, and the corporation, that during a declared eme
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-ready.emergency-not-declared`, `mgmt.not-ready.communication-not-approved`, `mgmt.not-ready.communication-not-cleared-at-disclosure-gate`, `mgmt.declined.communication-withheld`, `mgmt.undecided.communication-approver-by-kind`, `mgmt.undecided.communication-correction-or-withdrawal` and `mgmt.undecided.emergency-message-adaptation` exist; the others are new with this contract. Data Management & Security 7 settled where breach notices are approved, so the codes `bss.undecided.breach-notice-approval-and-delivery`, `bss.not-ready.notification-decision-not-recorded` and `mgmt.undecided.authority-notice-in-emergency` are no longer used here.
+Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-ready.emergency-not-declared`, `mgmt.not-ready.communication-not-approved`, `mgmt.not-ready.communication-not-cleared-at-disclosure-gate`, `mgmt.declined.communication-withheld`, `mgmt.undecided.communication-approver-by-kind`, `mgmt.undecided.communication-correction-or-withdrawal` and `mgmt.undecided.emergency-message-adaptation` exist; the others are new with this contract. Data Management & Security 7 settled where breach notices are approved (Privacy & data protection), so the undecided codes about breach-notice approval and delivery, the notification decision and the authority notice in an emergency are not used here and are not cited (open register mgmt-048; retiring them is for the owning team's vocabulary under the rule of mgmt-099).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

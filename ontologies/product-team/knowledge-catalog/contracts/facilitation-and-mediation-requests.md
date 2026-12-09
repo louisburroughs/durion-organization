@@ -114,7 +114,7 @@ No edge to `bss:capability/service-request-intake` (same stage): whether the req
 
 ## Open questions
 
-1. Settled; no longer open: any member may ask alone; the team's agreement is not needed (guarantee 8; steward survey, Management 11). The graph description's "the team's agreed request" now states an old position (listed for the graph).
+1. Settled; no longer open: any member may ask alone; the team's agreement is not needed (guarantee 8; steward survey, Management 11). The graph description's "the team's agreed request" now states an old position (reworded wording is in the notes file for the graph; open register, pt-065).
 2. By which link a request for consensus facilitation crosses to Business Support. Decided for Business Support's side (steward survey, Coaching & Advice 4): requests reach Coaching & Advice through Service request intake as a catalog service, with a context-map row in both teams' maps; until that row exists the error row for `pt.undecided.facilitation-request-route-not-agreed` stays.
 3. What a request may say of the matter and of named members, and what Business Support may record of it.
 4. Settled for a disagreement: every request for help in a disagreement goes through this capability (steward survey, Management 11). Still open: whether requests for individual and team coaching outside a disagreement sit here; the context map carries "coaching" to Responsibilities & TMLUs.

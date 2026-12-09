@@ -38,7 +38,7 @@ The graph relates the capability to two Business Support subdomains: Consensus f
 Candidates from the graph; none is agreed.
 
 - **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`).
-- **Contributing:** Team governance liaison (`pt:role/team-governance-liaison`): "Submission of the team's agreed request to Business Support".
+- **Contributing:** Team governance liaison (`pt:role/team-governance-liaison`): submission of a request to Business Support; "the team's agreed request" in the graph states the old position, since any member may ask alone (steward survey, Management 11; open register, pt-065).
 - **On the Business Support side, in the journey:** Service request coordinator (`bss:role/service-request-coordinator`) and Business Support's Consensus facilitator (`bss:role/consensus-facilitator`).
 
 ## How it is done
@@ -99,7 +99,7 @@ That a named team, or named members, asked for help with a disagreement is perso
 
 ## Open questions
 
-1. **Who may ask.** Settled: any member may ask alone (steward survey, Management 11). The graph's "the team's agreed request" (Team governance liaison) states the old position and is listed for the graph.
+1. **Who may ask.** Settled: any member may ask alone (steward survey, Management 11). The graph's "the team's agreed request" (Team governance liaison) states the old position; reworded wording is in the notes file for the graph (open register, pt-065).
 2. **The route.** The Product Team context map carries "conflict coaching" between Consensus decisions & escalation and Business Support; no row carries consensus facilitation to a Product Team, though the decisions of 5 December 2026 name it as the Product Team's route (`bss:catalog/contract/consensus-facilitation`, open question 1). Whether a request passes through Business Support's service request intake (the journey's stage 1 lists it; the Business Support context map routes "coaching and conflict coaching services" through the service catalog, not facilitation by name) or goes straight to the providing subdomain is not recorded.
 3. **What the request says.** Which facts about the matter and the members a request carries, and what Business Support may record of it.
 4. **Coaching for one member, and team coaching.** Business Support's journeys for individual and team coaching use this capability at stage 1, while the context map carries "coaching" to Responsibilities & TMLUs, not to Consensus decisions & escalation. Settled for a disagreement: every request for help in one sits here (steward survey, Management 11). Whether requests for coaching outside a disagreement sit here is not recorded.

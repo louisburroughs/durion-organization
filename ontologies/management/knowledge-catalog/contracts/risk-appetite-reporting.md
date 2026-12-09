@@ -86,7 +86,6 @@ Only edges to capabilities of `mgmt:journey/cash-and-payment-run-cycle`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Cash flow and treasury management (`mgmt:capability/cash-flow-and-treasury-management`) | triggers | Risk appetite reporting | A shortfall above appetite triggers the immediate report (guarantee 6; steward survey Finance & Investor Relations 4). Replaces the earlier `precedes`. Not `requires`: the period's report does not depend on a shortfall |
-
 | Risk appetite reporting | requires | Risk appetite setting (`mgmt:capability/risk-appetite-setting`) | The report is measured against an appetite the board has approved; the reporting stays a report only (guarantee 5; open register, mgmt-066) |
 
 The appetite crossing to Procurement (context-map row 102) is the one Governance has set and the board has approved, applied in Enterprise risk's assessment; Enterprise risk does not originate it (open register, mgmt-071).

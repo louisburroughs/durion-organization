@@ -22,9 +22,12 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-071)
 ---
 
 # Billing service configuration (Product Team): capability contract
+
+Label: "Agreed price and plan handover" (open register pt-071; the id is unchanged).
 
 Promises customers and the team that what the billing service is configured with is what the team agreed: the team hands over its agreed prices and plans, a person approves the hand-over before it goes, and Revenue collection & billing operations (Management Team) configures them as a service without re-checking the price (steward survey, Go-to-Market 5). It states no law. The grouping of inputs and outputs is *Proposed*.
 

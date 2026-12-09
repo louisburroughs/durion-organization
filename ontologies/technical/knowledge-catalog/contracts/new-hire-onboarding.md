@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-021)
 ---
 
 # New-hire onboarding: capability contract
@@ -107,7 +108,7 @@ Outside this journey, and so not reported as edges: Technical Team placement (`m
 
 ## Open questions
 
-1. *Closed (Talent Development 7):* employment, then placement proposed, then the Technical Team admits by consensus, then graduate intake and onboarding. `tech.undecided.placement-or-own-selection` is no longer raised. Still open: which capability in Membership & hiring records the admission, and the context-map row that carries it here. Needs agreement from `tech-team-management` and `mgmt-human-resources`. A hire the Technical Team selected itself skips placement (Human Resources 8). Human Resources 8 also says that a placed person needs no further team selection; whether the Technical Team's admission by consensus (Talent Development 7) is such a selection is not settled and is left to the steward.
+1. *Closed (Talent Development 7):* employment, then placement proposed, then the Technical Team admits by consensus, then graduate intake and onboarding. The code for an undecided choice between placement and own selection is retired (tech-021). Still open: which capability in Membership & hiring records the admission, and the context-map row that carries it here. Needs agreement from `tech-team-management` and `mgmt-human-resources`. A hire the Technical Team selected itself skips placement (Human Resources 8). Human Resources 8 also says that a placed person needs no further team selection; whether the Technical Team's admission by consensus (Talent Development 7) is such a selection is not settled and is left to the steward.
 2. When onboarding ends (entry, open question 2): guarantee 5 follows the capability's description and the Technical journey's stages; the Onboarding guide role's description reaches further.
 3. What is handed over about the person, and what the Technical Team may hold (entry, open questions 3 and 4). `mgmt:catalog/contract/new-hire-intake` names its output "The employee, handed back to the team" for Membership & hiring (Product Team) only; nothing names the Technical Team's receiving subdomain there.
 4. Hand-overs with no context-map row (entry, open question 6): the admission from Membership & hiring, the lab environment, lab access from Identity & access management (Talent Development other 14; needs agreement from `bss-data-management-security`), the onboarding materials and the pass to Responsibilities & TMLUs.

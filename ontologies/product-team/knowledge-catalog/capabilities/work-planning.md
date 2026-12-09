@@ -22,7 +22,7 @@ sources:
 
 # Work planning
 
-Turning roadmap items into planned work for the team. The team does this for itself: "The team manages its own projects; there is no project manager role above it" (domain map, Project management).
+Turning roadmap items, and work that lands on the team from other journeys (or, for a declared mandatory change, through Mandatory change planning), into planned work for the team, before it is matched to commitments (steward survey, Management 6 and 17; open register, pt-064). The team does this for itself: "The team manages its own projects; there is no project manager role above it" (domain map, Project management).
 
 In the journey *Retiring a product* (`pt:journey/product-retirement`, stage 2, "Planning of the retirement") it is where the steps of a retirement the Management Team has decided are planned into the team's work. The graph's description names roadmap items only; that a retirement's steps are planned here rests on the journey map alone (Open questions, 1).
 
@@ -110,7 +110,7 @@ The approval before effect is the graph's candidate mode, not a rule.
 
 ## Open questions
 
-1. Settled; no longer open: **whether work that is not a roadmap item is planned here.** Work that lands on the team from another journey enters through Work planning, or through Mandatory change planning for a declared change, before Commitment and capacity matching (steward survey, Management 17, 7 December 2026). The graph's description, which speaks of roadmap items only, now states an old position; the change is listed for the graph.
+1. Settled; no longer open: **whether work that is not a roadmap item is planned here.** Work that lands on the team from another journey enters through Work planning, or through Mandatory change planning for a declared change, before Commitment and capacity matching (steward survey, Management 17, 7 December 2026). The graph's description is widened to say so (open register, pt-064).
 2. **No context-map row links Project management with Product succession & continuity**, so nothing carries the retirement plan in or the planned retirement work back; and the only row that carries planned work out ends in Product engineering, though a retirement's steps are done in Customer success & accounts, Sales & customer contracts, DevOps, Purchasing & outside services and elsewhere.
 3. **How the members approve a plan**: each for the work they would deliver, or through the accountable role; and what follows when a plan is not approved. Settled in part: not by a consensus decision, since a work plan and a member's own planned work need none (steward survey, Management 6).
 4. **What happens to work already planned from the roadmap when a retirement is planned**, and whether the roadmap itself is closed or changed by a retirement (a collective decision, or a consequence of the Management Team's decision).

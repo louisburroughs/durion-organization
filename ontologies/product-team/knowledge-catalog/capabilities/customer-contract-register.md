@@ -18,6 +18,7 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
   - mgmt:catalog/contract/above-limit-contract-signature
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-057)
 ---
 
 # Customer contract register
