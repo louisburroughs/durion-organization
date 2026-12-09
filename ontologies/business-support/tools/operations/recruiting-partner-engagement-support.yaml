@@ -150,10 +150,10 @@ operations:
         required: conditional
         note: "When the partner will handle personal data; a condition of engaging (steward survey People Enablement 10)."
       - fact: "Vendor security check result"
-        from: "open"
+        from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: conditional
-        note: "When the partner will handle personal data; a condition of engaging (People Enablement 10). Which capability holds the check is for Data Management & Security."
+        note: "When the partner will handle personal data; a condition of engaging (People Enablement 10). Held by bss:capability/vendor-security-requirements (open register bss-041)."
       - fact: "Risk acceptance or exception"
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
@@ -169,6 +169,7 @@ operations:
       - "bss.undecided.delegated-limit-values"
       - "bss.not-found.no-privacy-check-recorded"
       - "bss.not-found.no-vendor-check-result"
+      - "bss.declined.recruiting-partner-failed-checks"
     permission: "bss:permission/recruiting-partner-engagement-support/record-signed-contract"
     callers:
       roles:
@@ -215,6 +216,48 @@ operations:
     open: true
     open_note: "The limits have no values, so which contracts go this way cannot be told (contract open question 2)."
 
+  - id: "bss:operation/recruiting-partner-engagement-support/request-partner-recheck"
+    purpose: "Ask for the privacy impact check and the vendor security check to be repeated for an engaged partner who handles personal data, after a requirement has changed."
+    kind: command
+    when_to_use: >-
+      Use it when Privacy & data protection or Security policy & risk has changed a requirement
+      that an engaged recruiting partner who handles personal data was checked against
+      (contract guarantee 7; steward survey People Enablement 10).
+    when_not_to_use: >-
+      Do not use it for a partner who handles no personal data. It does not end the engagement:
+      the team decides what follows a failed re-check, with the risk acceptance or exception
+      route of precondition 3.
+    inputs:
+      - fact: "Privacy impact check result"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "The changed privacy requirement."
+      - fact: "Vendor security check result"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "The changed vendor security requirement."
+    outputs:
+      - fact: "Request for a re-check of an engaged partner"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+      - fact: "Request for a re-check of an engaged partner"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [7]
+    errors:
+      - "bss.declined.recruiting-partner-failed-checks"
+    permission: "bss:permission/recruiting-partner-engagement-support/request-partner-recheck"
+    callers:
+      roles:
+        - "bss:role/recruiting-partner-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
 open_questions:
   - "No context-map row links Recruiting partner sourcing to the Product Teams, so no cross-domain contract exists and no event is defined for the request in or the terms and contract out (contract open question 1)."
   - "No cross-domain contract carries the drafting request to Contract support, the draft back, or a contract above the limits on to Governance; no event is defined for them."
@@ -222,4 +265,4 @@ open_questions:
   - "The values of the outside-buying and delegated-signature limits are not defined (contract open question 2)."
   - "Who is the contracting party on Durion's side, and whether one partner contract can serve several teams (contract open question 3)."
   - "What a partner contract must say about candidates' personal data is not written (contract open question 4)."
-  - "The privacy impact and vendor security checks are conditions of engaging a partner who handles personal data (People Enablement 10). No error code exists yet for a failed check without a risk acceptance or exception, and no operation starts the re-check when a requirement changes (contract guarantee 7); both are listed in the survey knock-on notes."
+  - "The privacy impact and vendor security checks are conditions of engaging a partner who handles personal data (People Enablement 10). The code for a failed check is defined (bss.declined.recruiting-partner-failed-checks) and request-partner-recheck starts the re-check when a requirement changes (contract guarantee 7); its permission waits for generate_tools.py (open register bss-074, bss-090)."

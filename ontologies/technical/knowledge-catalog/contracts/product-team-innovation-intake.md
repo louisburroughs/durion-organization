@@ -38,6 +38,7 @@ Promises a Product Team that an innovation it shares is recorded as received wit
 | Reusable knowledge that is not an innovation | The reusable knowledge of a retirement's harvest (the ontology, lessons); the Technical Team receives the harvest through this intake or the Shared semantic model registry (steward survey decision, Product Evolution 10). Open: which route takes which kind (entry, open question 3) | Local innovation (`pt:subdomain/local-innovation`) | no | when the origin team is retiring its product |
 | Whether the innovation is recorded as Durion intellectual property | Open: when a local innovation needs recording is not decided (entry, open question 10) | Open: Intellectual property support (Business Support Team); no context-map row carries it to the Technical Team | no | Open |
 | An early view of how far the innovation could be generalized | A person's first judgement of how general the innovation could become | Innovation generalizer (`tech:role/innovation-generalizer`), contributing role in the graph | no | when the Innovation generalizer gives one |
+| The outcome of generalization and validation | That the innovation was generalized and validated, or not, with the result | Innovation generalization (`tech:capability/innovation-generalization`), Generalization & validation | no | for the reply to the origin team |
 
 ## Outputs
 
@@ -46,8 +47,8 @@ Promises a Product Team that an innovation it shares is recorded as received wit
 | The received innovation | That an innovation is recorded as received, with its origin team and in that team's own terms | Technology researcher (`tech:role/technology-researcher`); held in Technology research & experiments | no |
 | A candidate topic for the research agenda | That a received innovation is available to be chosen for investigation | Research agenda setting, same subdomain (`tech:journey/research-agenda-cycle`, stage 1) | no |
 | The early view of generalization | How far the received innovation could be generalized, as first judged | Generalization & validation (`tech:subdomain/generalization-validation`), same domain | no |
+| The outcome and credit back | The outcome of generalization and validation of the innovation, and the credit back to Local innovation | Local innovation (`pt:subdomain/local-innovation`), the origin team's side; row from Generalization & validation to Local innovation (open register, tech-079 and pt-075) | no |
 | Promising results | What the investigation showed, where it holds up | Generalization & validation (context-map link "promising results", same domain). Open: whether intake or Practical experimentation records them (entry, open question 1) | no |
-| A reply to the origin team | Open: no capability covers reporting the findings back, and the context-map row runs one way (entry, open question 2) | Open | no |
 
 ## Preconditions
 
@@ -65,7 +66,9 @@ Promises a Product Team that an innovation it shares is recorded as received wit
 6. An innovation is received whether or not the Product Team trialled it; when a trial was run, its result is recorded with the received innovation as the shared write-up carries it. Intake runs no local trial, and a local trial is the Product Team's, in its own sandbox ("An untrialled innovation is received; a trial's result is kept with it"; steward survey decision, Experimentation & Innovation 14).
 7. A post-incident finding is not received as an innovation: it is not recorded here and goes to Incident practice guidance ("A post-incident finding is not received through intake"; steward survey decision, Delivery Practices & Tooling 3).
 
-Not promised, because nothing recorded supports it: a reply to the origin team (entry, open question 2); that a received innovation is investigated, or when (ranking on the research agenda is undecided; entry, open question 12); that reusable knowledge other than an innovation is taken in (entry, open question 3); any assignment or recording of intellectual property (entry, Exceptions and open question 10).
+8. The origin team is sent the outcome of generalization and validation and the credit back to Local innovation, by this capability and by no other ("The origin team is told the outcome and given credit"; open register, tech-079 and pt-075). The reply is a report: it asks the team for no approval and changes nothing in its product.
+
+Not promised, because nothing recorded supports it: a reply with the findings of an experiment (entry, open question 2); that a received innovation is investigated, or when (ranking on the research agenda is undecided; entry, open question 12); that reusable knowledge other than an innovation is taken in (entry, open question 3); any assignment or recording of intellectual property (entry, Exceptions and open question 10).
 
 ## Error behaviour
 
@@ -81,7 +84,7 @@ Every code is new and is reported in the run notes for `errors.md`.
 | What a retiring team hands over at the harvest is reusable knowledge that is not an innovation | `tech.undecided.harvest-of-knowledge-other-than-innovations` | Nothing of it is recorded as a received innovation | Stops and raises the open question (entry, open question 3) |
 | What is shared holds customer data or personal data, or an experiment would need data from the product | `tech.undecided.innovation-material-data-rules-not-stated` | Nothing of that data is taken in | Stops and raises the open question (entry, open question 6) |
 | The investigation needs the origin team and the team no longer exists after its product's retirement | `tech.undecided.origin-team-after-retirement-not-defined` | The record of the received innovation stands; guarantees 3 to 5 still hold | Stops and raises the open question (entry, open question 5) |
-| Findings are to be told to the origin team | `tech.undecided.findings-reply-to-origin-team-not-defined` | Nothing is sent by intake | Stops and raises the open question (entry, open question 2) |
+| The outcome is to be reported to the origin team and generalization and validation has reported none | `tech.not-ready.innovation-outcome-not-reported` (new) | Nothing is sent to the origin team (guarantee 8) | Waits for Innovation generalization to report the outcome |
 | The origin team withdraws what it shared | `tech.withdrawn.innovation-withdrawn-by-origin-team` | Open; guarantees 3 to 5 still hold | Open (entry, open question 7) |
 
 ## Rules enforced
@@ -112,7 +115,7 @@ No edge is reported to the capabilities of stages 6, 7 and 9. The journey puts t
 ## Open questions
 
 1. No cross-domain contract carries the row "innovations discovered locally". Until one exists, the shared innovation is named here as an input fact, and this capability's tool design defines no event.
-2. A reply to the origin team (entry, open question 2): the fifth output is open and no context-map row runs from Technology research & experiments back to Local innovation.
+2. Settled (open register, tech-079 and pt-075): the reply and credit back are sent by this capability, used at stage 5 of `tech:journey/innovation-generalization-and-validation`; the row from Generalization & validation to Local innovation is drawn. The code `tech.undecided.findings-reply-to-origin-team-not-defined` is no longer used here. Open: the findings of an experiment (entry, open question 2).
 3. Decided in part (Product Evolution 10): in a retirement the harvest comes before records are disposed of and the product is switched off, covers innovations and reusable knowledge, and is received through this intake or the Shared semantic model registry. The journey's stage order in the graph is not yet changed (survey knock-on notes). Which route takes which kind, and with whom the conversation is held once the team is gone, are open (entry, open questions 3, 5 and 6).
 4. Where intake ends and Practical experimentation begins (entry, open question 1): the fourth output is open, and guarantee 4 is promised for the investigation whichever capability runs it.
 5. Guarantee 2 rests on the graph's candidate mode and mode reason; preconditions 1 and 3 and guarantees 1 and 5 on candidate journeys and the draft context maps, not on a recorded decision.

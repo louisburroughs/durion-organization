@@ -32,7 +32,7 @@ Promises the Product Team and the Management Team that, for any contract ending 
 | The instruction to the outside service | The affected contracts and what is to happen to each | External party: the third-party expert service | Open (entry, open question 6) |
 | The prepared notices, terminations and assignments | One prepared document for each affected contract, not signed and not carried out | Product succession & continuity (Product Team) or the Management Team, whichever carries it out; terminations and assignments first to signature routing (`bss:capability/signature-routing`). Open: no row for the hand-over to either team | Open, as above |
 | The need for an IP assignment | That the sale or spin-off needs the product's intellectual property to pass | Intellectual property support (inside Legal) | no |
-| What a vendor contract obliges on data return | What the ending vendor contract requires the vendor to return or give up of Durion's data | The capability that recovers the data (Legal 11). Open: which capability, and no row | Open |
+| What a vendor contract obliges on data return | What the ending vendor contract requires the vendor to return or give up of Durion's data | `pt:capability/vendor-data-recovery` in Product Team DevOps (Legal 11; open register, bss-037). The row from Contract ending and transfer support to Product Team DevOps carries it | Open |
 | The record of the Contract counsel's approval | That the Contract counsel approved each document before it was handed over | Contract support | no |
 
 ## Preconditions
@@ -104,7 +104,7 @@ No edge is reported to `bss:capability/ip-assignment-preparation` (the two journ
 
 1. Three hand-overs cross a team boundary with no context-map row: the portfolio decision in, the lists of affected contracts in, and the prepared documents out. Reported, not invented.
 2. Whether, for a sale, documents are prepared before the transaction is approved and signed (entry, open question 2); precondition 1 says only that a decision exists.
-3. *Closed by Legal 11:* the capability covers any contract ending a team or the Management Team asks support for; the graph description is to be widened. Which capability recovers a vendor's data, and the row that carries the data-return terms to it, are open.
+3. *Closed by Legal 11:* the capability covers any contract ending a team or the Management Team asks support for; the graph description is to be widened. *Closed by bss-037 (9 December 2026):* the capability that recovers a vendor's data is `pt:capability/vendor-data-recovery` in Product Team DevOps, and the row that carries the data-return terms to it runs from Contract ending and transfer support (Business Support, Legal) to Product Team DevOps.
 4. Who gives a notice or signs a termination or an assignment, and whether the delegated limits apply (entry, open question 4).
 5. Personal data in customer contracts and what may go to the outside service (entry, open question 6).
 6. What follows an abandoned sale, a contract that cannot be assigned, or a contract found after the list was made.

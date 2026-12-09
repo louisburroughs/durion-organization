@@ -16,6 +16,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-022)
 ---
 
 # Vendor security requirements guidance
@@ -31,7 +32,7 @@ Subdomain **Vendor management advice**, in the **Procurement Advisory** domain o
 The graph relates the capability to two other places:
 
 - **Security policy & risk** (Business Support, Data Management & Security), "setting of the vendor security requirements". The context map carries the row "Security policy & risk | Vendor management advice | vendor security requirements | Vendors must meet security requirements"; its cross-domain contract exists. The requirements are set there and only explained here.
-- **Purchasing & outside services** (Product Team, Finance), "application of the requirements to its vendors". No context-map row runs from Vendor management advice to a Product Team; the row "sourcing and vendor advice" names Sourcing & purchasing advice (Open questions, 3).
+- **Purchasing & outside services** (Product Team, Finance), "application of the requirements to its vendors". The row "Vendor management advice" (supplier-risk guidance and checklist, on request, for a team's own vendor contract, out to the team) carries the security part of that guidance together with Vendor dependency advice (open register bss-022); the row "sourcing and vendor advice" names Sourcing & purchasing advice and is left as it is. A request, the vendor's evidence or a result in the other direction is still open (Open questions, 3).
 
 A second capability is described as assessing vendors: Vendor security requirements (`bss:capability/vendor-security-requirements`, Security policy & risk) "helps assess vendors against them", with the Security risk architect approving each result. Which of the two holds the check is not recorded (Open questions, 1; Cross-team conflict in the run's notes).
 

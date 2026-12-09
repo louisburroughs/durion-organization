@@ -9,6 +9,7 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 12)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
@@ -60,7 +61,7 @@ Feature: Contract ending and transfer support
     And no product is retired, sold or spun off
     When the team asks for support with the ending
     Then a notice or termination is prepared for the team to carry out
-    And what the vendor contract obliges on the return of Durion's data is passed to the capability that recovers the data
+    And what the vendor contract obliges on the return of Durion's data is passed to Product Team DevOps, to the capability that recovers the data
 
   Scenario: A customer non-renewal needs a prepared notice only where the contract requires one
     Given a Product Team has decided by consensus not to renew a customer contract

@@ -71,26 +71,20 @@ operations:
         required: conditional
         note: "Financial Advisory reads no spend report directly (survey decision, Financial Advisory 7)."
     outputs:
-      - fact: "Advice on the effect on product economics"
-        to: "pt:subdomain/team-budget-pl"
+      - fact: "Proposed advice on the effect on product economics and on the budget, including that the expense does not fit when it does not, or partial advice on the budget effect alone naming the missing inputs, awaiting approval"
+        to: "bss:role/pricing-and-budget-advisor"
         personal_data: false
-      - fact: "Advice on the effect on the budget, including that the expense does not fit when it does not"
-        to: "pt:subdomain/team-budget-pl"
-        personal_data: false
-      - fact: "Offer of alternatives: that funding, phasing or cost alternatives are offered, when the expense does not fit"
-        to: "pt:subdomain/team-budget-pl"
-        personal_data: false
-      - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided)"
-        to: "open"
+      - fact: "Proposed offer of alternatives: that funding, phasing or cost alternatives are to be offered, when the expense does not fit"
+        to: "bss:role/pricing-and-budget-advisor"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 4, 5, 7, 8]
     errors:
       - "bss.not-ready.expense-not-stated"
       - "bss.not-ready.draft-budget-missing"
       - "bss.undecided.delegated-limit-values"
       - "bss.undecided.advice-for-other-teams"
-    permission: "bss:permission/expense-advice/issue-expense-advice"
+    permission: "bss:permission/expense-advice/propose-expense-advice"
     callers:
       roles:
         - "bss:role/pricing-and-budget-advisor"
@@ -100,9 +94,57 @@ operations:
       required: true
       approver_role: "bss:role/pricing-and-budget-advisor"
       moment: before_effect
-      what_is_approved: "That the advice given on the expense's effect was sound; never the team's expense, budget or decision."
+      what_is_approved: "The proposed advice on the expense's effect and its assumptions, before any of it is given to the team; never the team's expense, budget or decision."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/expense-advice/approve-expense-advice"
+    purpose: "A person in Business Support accepts the proposed advice, and with that it is issued to the team as advice."
+    kind: command
+    when_to_use: >-
+      Use it once proposed advice exists and a person holding the approving role has reviewed
+      it and its assumptions. It gives the team the advice on the expense's effect and, when
+      the expense does not fit, the offer of alternatives. Not accepting it leaves nothing
+      given to the team and the advice is prepared again.
+    when_not_to_use: >-
+      It is never an approval or a refusal of the team's expense or budget: the decision stays
+      with the team, by consensus, whatever the advice says. An AI agent may not call it.
+    inputs:
+      - fact: "Proposed advice on the expense's effect, and the proposed offer of alternatives when the expense does not fit"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Advice on the effect on product economics"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+      - fact: "Advice on the effect on the budget, including that the expense does not fit when it does not, or partial advice naming the missing inputs"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+      - fact: "Offer of alternatives: that funding, phasing or cost alternatives are offered, when the expense does not fit"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+      - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided)"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    errors:
+      - "bss.declined.expense-advice-not-accepted"
+    permission: "bss:permission/expense-advice/approve-expense-advice"
+    callers:
+      roles:
+        - "bss:role/pricing-and-budget-advisor"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/pricing-and-budget-advisor"
+      moment: before_effect
+      what_is_approved: "That the proposed advice on the expense's effect, and the offer of alternatives when the expense does not fit, may be given to the team."
     open: true
-    open_note: "Decided (survey decisions, Financial Advisory 4, 5 and 7): two capabilities, review before issue, partial advice without results or forecast, inputs only as the team shares them. Still open in this design: the review must move before the effect (propose and approve operations, as in Budget planning advice), which waits on the graph's mode changing from ai-autonomous to ai-led-human-approved; and the record of the advice (contract open question 7)."
+    open_note: "Decided (survey decisions, Financial Advisory 4, 5 and 7; open register bss-080): two operations, propose and approve, review before issue, partial advice without results or forecast. Only the record of the advice is open (contract open question 7)."
 
   - id: "bss:operation/expense-advice/hand-over-team-budget"
     purpose: "Pass a team's budget to Sourcing & purchasing advice, so that sourcing advice works within it."
@@ -184,7 +226,7 @@ events:
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
     counterpart: "pt:subdomain/team-budget-pl"
-    operation: "bss:operation/expense-advice/issue-expense-advice"
+    operation: "bss:operation/expense-advice/approve-expense-advice"
   - id: "bss:event/expense-advice/team-budget-for-sourcing"
     direction: emits
     fact: "The team's budget, for sourcing advice"
@@ -195,7 +237,7 @@ events:
 
 open_questions:
   - "No operation for the team to make the request: the request, the expense and the budget arrive as input facts over the row 'pricing, expense, budget and funding advice'. The cross-domain contract for that row still marks its expense rows Open (contract open question 8)."
-  - "It was decided that expense advice is reviewed before the team receives it, as Budget planning advice is (survey decision, Financial Advisory 4). The operations here still follow the graph's ai-autonomous mode (review after the effect); they are to be redesigned as propose and approve operations once the graph's mode changes."
+  - "Expense advice is reviewed before the team receives it, as Budget planning advice is (survey decision, Financial Advisory 4): `propose-expense-advice` prepares it, `approve-expense-advice` (approval before the effect) issues it (open register bss-080). The request still arrives as an input fact, not as an operation, so it does not read as a gate."
   - "Hand-over to Funding and phasing options when the expense does not fit: both are in the same subdomain and asking for alternatives is the team's choice, so no hand-over operation or event is designed."
   - "No operation corrects advice that the review finds wrong: no source says what follows (contract open question 2)."
   - "Recorded spend, product results and the forecast arrive with the team's request; no operation reads them directly and no row from Payables is added (survey decision, Financial Advisory 7)."

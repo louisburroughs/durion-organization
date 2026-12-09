@@ -8,12 +8,13 @@
 #          ontologies/product-team/domain-models/domain-map.md ("What the team decides, and what is reserved");
 #          pt:catalog/invariant/consensus-not-voting; guidelines/product-ontology/README.md (rules 2, 3, 4 and 5)
 # Roles are candidates from the Product Team graph. The mode (AI-assisted) is a candidate.
-# Not specified because undecided: where a scope change becomes a replacement of the product mandate; which capability
-#          models a proposed ontology; what happens to a reworked model when a reserved change is declined; whether
+# Decided 9 December 2026 (open register pt-078, Product Evolution 2): this capability is for changes to an existing
+#          product; a proposed ontology is drafted in Strategic domain modeling.
+# Not specified because undecided: where a scope change becomes a replacement of the product mandate; what happens to a reworked model when a reserved change is declined; whether
 #          the reworked model is traced before the team agrees it.
 # See Open questions in capabilities/scope-change-modeling.md.
 Feature: Scope change modeling
-  Reworking the product's domain model first, when the roadmap changes the product's scope or a new ontology is proposed.
+  Reworking the product's domain model first, when the roadmap changes the scope of an existing product.
 
   # Basis: graph description and mode reason; context map, "scope changes" and "agreed model";
   #        pt:journey/product-scope-change stages 1, 2 and 5
@@ -26,9 +27,8 @@ Feature: Scope change modeling
     And it is available to Catalog stewardship & change control to be recorded in the catalog
 
   # Basis: graph description ("Rework the model first"); context map, "A change of scope starts with the model"
-  Scenario: Nothing is reworked without a confirmed scope change or an approved proposed ontology
+  Scenario: Nothing is reworked without a confirmed scope change
     Given no scope change has been confirmed in Scope change initiation
-    And no proposed ontology approved by the Venture proposer is available
     When a rework of the model is asked for
     Then no reworked model is drafted
 

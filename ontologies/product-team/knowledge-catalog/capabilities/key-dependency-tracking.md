@@ -14,6 +14,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - mgmt:catalog/contract/product-team-rebuilding
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-030)
 ---
 
 # Key dependency tracking
@@ -29,6 +30,8 @@ Subdomain **Product succession & continuity**, in the Product Team's **Product E
 The graph relates the capability to four other subdomains: Responsibilities & TMLUs (Product Team; "source of who holds which responsibility; reallocation to spread it"), DevOps (Product Team; "source of which production accounts and provider access exist"), Workplace technology & support (Management Team; "break-glass access to the critical accounts identified") and Enterprise risk (Management Team; "destination of the product's continuity risk").
 
 No context-map row carries anything between Product succession & continuity and those four subdomains, or to Product portfolio management for a rebuild. See Open questions, 1.
+
+Settled (open register, pt-030): the residual key-person dependency, as an aggregate with no personal data and no member named, is an input to the team's risk report. The capability `precedes` `pt:capability/team-risk-reporting`, and a row from Product succession & continuity to Project management carries it (drawn by the cartographer).
 
 ## Roles
 

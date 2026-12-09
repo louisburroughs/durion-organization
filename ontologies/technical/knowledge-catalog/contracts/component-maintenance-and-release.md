@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
 ---
 
 # Component maintenance and release: capability contract
@@ -63,7 +64,8 @@ Data of a product's customers is neither an input nor an output: the Technical T
 6. Components are provided, not run: the Technical Team embeds, deploys and runs nothing in a product ("Shared components are provided to Product Teams and run by them"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 7. A release changes no product by itself: a product changes only by its own team's embedding of the release (same scenario).
 8. A release requires nothing of a team: where no approved standard requires the component, a team that does not embed it is asked for nothing, and the release stays available ("A release binds no team"; Technical domain map, "Demonstrate, don't police").
-9. The standard billing integration is released here, and the Component maintainer approves it once, not a second time at release ("The standard billing integration is released here with one approval"; steward survey, Architecture & Standards 10). Which approval operation carries the one approval is open (open question 1).
+9. The standard billing integration is released here, and the Component maintainer approves it once, not a second time at release ("The standard billing integration is released here with one approval"; steward survey, Architecture & Standards 10). The one approval is the release approval given here; Standard billing integration has no approval of its own (tech-048, 9 December 2026).
+13. The design system is released here too; Design system maintenance prepares it and checks design quality before the release approval given here ("The design system is released here after its design quality is checked"; tech-048, 9 December 2026).
 10. Tooling products do not embed is not released here: the domain that builds it releases it, its owning capability approving the build and the release ("Tooling that products do not embed is released by the domain that builds it"; Architecture & Standards 10, amended in review).
 11. An AI & Agent Engineering item the team has agreed is a shared component products embed, taken into the maintained set, is released here ("An AI & Agent Engineering item agreed to be a shared component is released here"; same decision).
 12. Every released version is entered in the one register ("Every released version is entered in the one register"; same decision, citing AI & Agent Engineering 1).
@@ -86,7 +88,7 @@ All codes are new and are proposed in this run's notes. No scenario covers the `
 | A release is to be approved and it is needed what must be checked first (approved standards, security and privacy policy, licence clearance, testing) | `tech.undecided.component-release-checks` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 2) |
 | It is needed what a version means, what may change between versions, or how long an earlier release stays available | `tech.undecided.component-versioning-scheme` | Releases keep the versions they carry; nothing is promised between versions | Stops and raises the open question (entry, open question 3) |
 | It is needed how adopting teams are told of a release, or whether or by when a team must take one | `tech.undecided.component-release-notice-and-uptake` | The release stays available; no product is changed (guarantee 7) | Stops and raises the open question (entry, open question 4) |
-| It is needed whether an item the decision does not name is released here (for example the design system), or which approval operation carries the one approval of the billing integration. The billing integration and tooling products do not embed are settled (guarantees 9 and 10) | `tech.undecided.component-release-scope` | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 1 and 5) |
+| It is needed whether an item the decision does not name is released here. The billing integration, the design system and tooling products do not embed are settled (guarantees 9, 10 and 13) | `tech.undecided.component-release-scope` | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 1 and 5) |
 
 ## Rules enforced
 
@@ -117,11 +119,11 @@ No edge to Shared vendor contract ownership, Contract drafting or Billing provid
 
 ## Open questions
 
-1. Which approval operation carries the one approval of the billing integration: Standard billing integration's change approval, or the release approval here (entry, open question 1; Architecture & Standards 10 decides only that there is one).
+1. Decided (tech-048, 9 December 2026): the one approval of the billing integration is the release approval here (guarantee 9; entry, open question 1).
 2. What is checked before a release is approved (entry, open question 2).
 3. What a version means and how long an earlier release stays available (entry, open question 3).
 4. How adopting teams are told of a release, and whether a team must ever take one (entry, open question 4).
-5. Decided for tooling (guarantees 10 and 11); whether the design system and other assets the decision does not name are released here is open (entry, open question 5). A declined code for tooling asked to be released here is not yet defined.
+5. Decided for tooling (guarantees 10 and 11); the design system is released here (tech-048; guarantee 13); whether other assets the decisions do not name are released here is open (entry, open question 5). A declined code for tooling asked to be released here is not yet defined.
 6. Planned retirement of a healthy component has no capability (entry, open question 6).
 7. The cross-domain contract for the row "frameworks, standard billing integration" states nothing yet for frameworks; it is not rewritten here.
 8. No law is stated. Licence terms that attach to a component released for others to embed (US: federal copyright law and the contract law of the states involved, not listed; Canada differs federally and by province) have no source in the RAG.

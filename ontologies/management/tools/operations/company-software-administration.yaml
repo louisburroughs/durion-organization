@@ -69,13 +69,8 @@ operations:
         - "mgmt:role/workplace-support-agent"
       ai_agent: unattended
       on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "mgmt:role/workplace-technology-administrator"
-      moment: before_effect
-      what_is_approved: "The set-up: which company software is set up for the new employee."
     open: true
-    open_note: "A new employee gets the standard bundle and set-up waits for a missing licence (Shared Operations 13); what the bundle holds is open (contract open question 2). The approval block is kept only because the graph's candidate mode requires it (contract open question 1)."
+    open_note: "A new employee gets the standard bundle with no per-joiner approval and set-up waits for a missing licence (Shared Operations 13; mgmt-081 confirmed the mode pair on 9 December 2026); what the bundle holds is open (contract open question 2). Approval stays only on changes to payroll, finance or billing access, which Business Support's Identity & access management approves, not here."
 
   - id: "mgmt:operation/company-software-administration/approve-software-setup"
     purpose: "Approve a proposed set-up, so that the company software may be set up for the new employee."
@@ -185,11 +180,6 @@ operations:
         - "mgmt:role/workplace-technology-administrator"
       ai_agent: unattended
       on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "mgmt:role/workplace-technology-administrator"
-      moment: before_effect
-      what_is_approved: "The set-up approved in approve-software-setup; nothing is set up without it."
     open: true
     open_note: "Who is told that the software is set up, whether the use of a licence is reported directly or read from the asset register, and what follows when the hire does not go ahead are open (contract open question 6; tracking entry open question 1)."
 

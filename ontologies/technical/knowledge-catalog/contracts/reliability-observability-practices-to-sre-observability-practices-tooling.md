@@ -11,7 +11,7 @@ context_map_link:
   carries: "reliability and observability practices & tooling"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/reliability-observability-practices, pt:subdomain/sre]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/product-team/domain-models/domain-map.md, tech:catalog/capability/observability-pattern-adoption, tech:catalog/specification/observability-pattern-adoption, tech:catalog/contract/observability-pattern-adoption, tech:catalog/policy/tools-development-sandboxes-are-non-production, pt:catalog/contract/reliability-monitoring, tech:catalog/contract/reliability-practice-guidance, tech:catalog/contract/incident-practice-guidance, tech:catalog/contract/backup-and-recovery-practice, tech:catalog/contract/capacity-planning-practice, "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)"]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/product-team/domain-models/domain-map.md, tech:catalog/capability/observability-pattern-adoption, tech:catalog/specification/observability-pattern-adoption, tech:catalog/contract/observability-pattern-adoption, tech:catalog/policy/tools-development-sandboxes-are-non-production, pt:catalog/contract/reliability-monitoring, tech:catalog/contract/reliability-practice-guidance, tech:catalog/contract/incident-practice-guidance, tech:catalog/contract/backup-and-recovery-practice, tech:catalog/contract/capacity-planning-practice, "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)"]
 ---
 
 # Reliability & observability practices to SRE, reliability and observability practices and tooling: cross-domain contract
@@ -23,7 +23,7 @@ Promises every Product Team's SRE and DevOps that a reliability or observability
 - Technical Team context map, section 4, Product Teams: "Reliability & observability practices | observability practices & tooling | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
 - Product Team context map, Technical Team: "SRE | observability practices & tooling | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
 
-Both rows are to be renamed "reliability and observability practices & tooling", and the decision names DevOps as a receiving subdomain beside SRE (decision, Delivery Practices & Tooling 1); the two maps still carry the old wording until they are updated.
+Both rows are to be renamed "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1; the two maps may still carry the old wording until the cartographer applies it). The ends are decided (open register, tech-074, Option B, 9 December 2026): the Technical end is `tech:subdomain/reliability-observability-practices`; the Product Team end is `pt:subdomain/sre` only, and the row is made two-way. DevOps has no end of this row and uses the "pipeline tooling, CI checks" row. The route by which DevOps capacity planning reaches the practices is through this row (SRE, where `tech:capability/capacity-planning-practice` is carried) and through the "pipeline tooling, CI checks" row (`tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`, Required table).
 
 ## Owner
 
@@ -53,7 +53,7 @@ Kind of interface: a **service** the Technical Team publishes once for every Pro
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Reliability & observability practices | Offer a practice once it is approved; say which practices are offered | Install, operate or monitor anything in a product; set a product's reliability targets; handle an incident (capability contract, guarantee 4); require a team to use a practice (guarantee 5); set backup and recovery requirements on this row, which travel the standards path (decision, Delivery Practices & Tooling 1) |
-| SRE and DevOps, Product Teams | Take an offered practice and use it in its own product by its own choice; ask which practices are offered | Open: whether it may change a practice it takes, and whether anything it reports comes back on this row (open question 3) |
+| SRE, Product Teams (DevOps reads the practices through SRE and the "pipeline tooling, CI checks" row) | Take an offered practice and use it in its own product by its own choice; ask which practices are offered; send lessons from post-incident reviews back (this row is two-way, decision Delivery Practices & Tooling 3; open register, tech-074) | Open: whether it may change a practice it takes, and whether anything else it reports comes back on this row (open question 3) |
 
 ## Shared meaning
 

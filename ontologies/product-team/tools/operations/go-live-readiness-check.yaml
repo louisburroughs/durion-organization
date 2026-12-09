@@ -1,0 +1,200 @@
+# Tool design for the capability "Go-live readiness check". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/go-live-readiness-check, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation rehearses recovery, sets a requirement or target,
+# or changes monitoring. The checks run without an approval; only the go-live
+# itself is approved, before the product serves its first customers.
+# The approver role is a Proposal (the accountable and approving roles are role
+# questions, parked).
+
+id: "pt:tools/operations/go-live-readiness-check"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/go-live-readiness-check"
+contract: "pt:catalog/contract/go-live-readiness-check"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Component sourcing gives the proposal (open register, pt-043); none made yet."
+
+operations:
+  - id: "pt:operation/go-live-readiness-check/propose-go-live"
+    purpose: "Run the checks that a recovery rehearsal has been recorded as met and that monitoring works, and draft the go-live for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a product is about to serve its first customers, after the
+      first recovery rehearsal and the setting up of monitoring. The checks run
+      with no approval beforehand; the drafted go-live takes no effect until it
+      is approved.
+    when_not_to_use: >-
+      Do not use it to rehearse recovery, set up monitoring or set a
+      requirement. It is not used after the first customers are served.
+    inputs:
+      - fact: "A recorded recovery result"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "From Recovery exercising."
+      - fact: "Whether monitoring is working"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "From Reliability monitoring."
+      - fact: "The approved backup and recovery requirements"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "When approved; none is written yet."
+      - fact: "The team's own recorded targets"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "Until requirements are approved. Where they are recorded is open."
+    outputs:
+      - fact: "The result of the check, drafted go-live awaiting approval"
+        to: "pt:role/site-reliability-engineer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "pt.not-ready.go-live-recovery-rehearsal-not-passed"
+      - "pt.not-ready.go-live-monitoring-not-working"
+      - "pt.not-ready.go-live-targets-not-recorded"
+    permission: "pt:permission/go-live-readiness-check/propose-go-live"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted go-live, before the product serves its first customers."
+    open: true
+    open_note: "The approver role is a Proposal (open register, pt-044, parked). Running the checks is not gated; only the go-live is."
+
+  - id: "pt:operation/go-live-readiness-check/approve-go-live"
+    purpose: "Approve a drafted go-live so that the product may serve its first customers."
+    kind: command
+    when_to_use: >-
+      Use it when the approving role has read the result of both checks and
+      accepts that the product is ready.
+    when_not_to_use: >-
+      Never called by an AI agent. It cannot approve a go-live whose checks have
+      not passed.
+    inputs:
+      - fact: "The go-live approval"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A go-live, approved"
+        to: "pt:subdomain/devops"
+        personal_data: false
+      - fact: "A go-live, approved"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.go-live-not-approved"
+      - "pt.not-ready.go-live-recovery-rehearsal-not-passed"
+      - "pt.not-ready.go-live-monitoring-not-working"
+      - "pt.not-found.go-live-check-not-found"
+    permission: "pt:permission/go-live-readiness-check/approve-go-live"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted go-live."
+    open: true
+    open_note: "Approver role is a Proposal (open register, pt-044, parked)."
+
+  - id: "pt:operation/go-live-readiness-check/decline-go-live"
+    purpose: "Decline a drafted go-live so that the product does not serve its first customers."
+    kind: command
+    when_to_use: >-
+      Use it when the approving role does not accept the drafted go-live.
+    when_not_to_use: >-
+      Never called by an AI agent. Declining does not turn a failed check into a
+      passed one.
+    inputs:
+      - fact: "The go-live approval"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: "Here, a decline."
+    outputs:
+      - fact: "That the drafted go-live does not stand"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "pt.declined.go-live-not-accepted"
+      - "pt.not-found.go-live-check-not-found"
+    permission: "pt:permission/go-live-readiness-check/decline-go-live"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted go-live is declined."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/go-live-readiness-check/read-go-live-check"
+    purpose: "Read the result of the go-live check and whether the go-live is approved."
+    kind: query
+    when_to_use: >-
+      Use it before switching the product on to its first customers, or to see
+      why a go-live is held.
+    when_not_to_use: >-
+      It changes nothing and approves nothing.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The result of the check"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.go-live-check-not-found"
+    permission: "pt:permission/go-live-readiness-check/read-go-live-check"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "The accountable and approving roles are role questions (open register, pt-044), parked."
+  - "The approved backup and recovery requirements are not written; until they are, the check runs against the team's own recorded targets, whose place is open."
+  - "Realization is for Component sourcing to propose."

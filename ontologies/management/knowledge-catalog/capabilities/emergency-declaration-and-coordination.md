@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-041)
 ---
 
 # Emergency declaration and coordination
@@ -44,7 +46,7 @@ Candidates from the graph; none is agreed.
 - Accountable: Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`).
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), "risk picture and insurer notification during the emergency".
 - Named on journey stages without a graph edge to the capability: Chief executive officer (`mgmt:role/chief-executive-officer`; *Declaring and coordinating an emergency*, stage 2).
-- Decided on 7 December 2026 (steward survey Risk & Compliance 1; Management domain map, Decisions from review): Enterprise risk declares, coordinates and closes the emergency; the binding decisions are taken by the CEO (`mgmt:role/chief-executive-officer`) or the CTO (`mgmt:role/chief-technology-officer`), by the emergency's domain, and if one is unavailable the other acts. Which candidate role in Enterprise risk declares and closes is a role question (domain map, open question 7). Who decides when an emergency touches both domains is not decided.
+- Decided on 7 December 2026 (steward survey Risk & Compliance 1; Management domain map, Decisions from review): Enterprise risk declares, coordinates and closes the emergency; the binding decisions are taken by the CEO (`mgmt:role/chief-executive-officer`) or the CTO (`mgmt:role/chief-technology-officer`), by the emergency's domain, and if one is unavailable the other acts. Which candidate role in Enterprise risk declares and closes is a role question (domain map, open question 7). *Decided 9 December 2026 (open register, mgmt-087):* when an emergency touches both domains, the CEO and the CTO each decide the part in their own domain and decide the shared part together by consensus, for the emergency's duration only, reviewed afterwards as for any emergency decision; if they cannot agree in the time the emergency allows, the shared part goes to the board, which is the tie-breaker for the founder-level pair (the C-suite may have tie-breakers; teams may not). Governance tells the board at once through `mgmt:capability/board-reporting`. If one executive is unavailable the other acts, as recorded.
 
 ## How it is done
 
@@ -81,7 +83,6 @@ Following from the capability's candidate mode (not a decision):
 Not settled; each is an open question:
 
 - The criteria for declaring (parked as policy content in the steward survey).
-- Who takes the binding decisions when an emergency touches both the CEO's and the CTO's domain.
 - What the binding decisions may cover, beyond their duration and the Technical Team's production limit.
 - Where the review of the binding decisions afterwards sits.
 

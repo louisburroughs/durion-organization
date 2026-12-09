@@ -13,6 +13,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management, open point 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-070)
+  - ontologies/management/domain-models/reviews/open-register/register-technical.md (tech-019)
 ---
 
 # Placed person admission
@@ -87,7 +89,7 @@ That a person was placed with the team, was admitted or was declined, and the te
 
 1. How long decline records are kept (retention, personal data); needs `mgmt-human-resources` and Data Management & Security.
 2. Any limit or waiting period before a further ask: the team's policy content, not set.
-3. Where the record is kept: no source names it. A tool design elsewhere proposes a team register Durion builds, not decided.
-4. Whether the decline crossing needs a cross-domain contract: the context-map row exists (Technical map, Membership & hiring, "A declined placement"), no contract is written.
+3. Where the record is kept: no source names it. The realization is `build`, in the team register Durion builds, in the same application as the other Membership & hiring capabilities (open register tech-070, confirmed 9 December 2026).
+4. *Closed (open register tech-019):* the decline crossing has a cross-domain contract, [`membership-hiring-to-talent-acquisition-declined-placement`](../contracts/membership-hiring-to-talent-acquisition-declined-placement.md).
 5. Law on keeping a decline record: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.
 6. Role question, parked: who holds the Membership coordinator role is a question for the Management domain map's open questions.

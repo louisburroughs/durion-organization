@@ -19,7 +19,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: build
-realization_note: "Not proposed by Component sourcing; follows membership-change-handling (a team register Durion builds). Not decided."
+realization_note: "Build, in the team register Durion builds, in the same application as the other Membership & hiring capabilities (open register tech-070, confirmed 9 December 2026; Component sourcing and Team Management agree). A proposal until the realization is decided."
 
 operations:
   - id: "tech:operation/placed-person-admission/record-admission"

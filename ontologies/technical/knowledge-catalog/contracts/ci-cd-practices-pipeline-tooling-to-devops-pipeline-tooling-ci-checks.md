@@ -31,6 +31,8 @@ sources:
   - "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)"
   - "ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)"
   - "ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 3)"
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-075)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
 ---
 
 # Pipeline tooling and CI checks: cross-domain contract
@@ -64,6 +66,8 @@ Every check or step on this row is an optional input: a team that adopts it fits
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | Nothing from DevOps to make the tooling available | The team takes it into its own pipeline by its own choice | no | Never required: adopting is optional; only a Management-approved standard binds (decision, Product Development 3) |
+| Lessons from release incidents (the row is two-way, "lessons from release incidents back") | What a team's release or roll-back incident showed, going directly into `tech:capability/release-and-roll-back-practice` as an input, with no Product Team innovation intake (open register, tech-075; needs agreement from `pt-product-development`) | no | When the team chooses to share one; never required |
+| DevOps capacity planning, by way of two rows | The route by which DevOps capacity planning reaches the practices: through the SRE row ("reliability and observability practices & tooling", where `tech:capability/capacity-planning-practice` is carried) and through this row for the tooling (open register, tech-074) | no | When the practice or tooling is offered |
 
 The tooling, once run, needs the team's own shipped component inventory (capability contract, precondition 2); that stays inside the Product Team and does not cross this link.
 

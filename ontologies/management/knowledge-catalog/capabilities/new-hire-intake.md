@@ -62,7 +62,7 @@ None of these is settled by a recorded decision; each is an open question.
 Settled by a recorded decision:
 
 - A published condition of employment is not met: the hire is declined on that condition. Intake never declines a hire on any other ground ([hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md)). What then happens to the vacancy is open.
-- A check that the law may require (identity, employment eligibility) cannot be completed. What then happens is open (`mgmt:journey/new-hire-employment`, stage 5).
+- Eligibility is not verified (open register mgmt-095): intake declines the hire on that published condition and on no other ground; the conditional offer lapses by its own condition; no agreement is prepared and nothing is handed to the team; the hiring journey returns to selection, then sourcing. Another identity check the law may require that cannot be completed stays open.
 
 Settled by steward survey Human Resources 6 and 8 (7 December 2026):
 

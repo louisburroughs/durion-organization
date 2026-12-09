@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-057)
 ---
 
 # Term sheet negotiation

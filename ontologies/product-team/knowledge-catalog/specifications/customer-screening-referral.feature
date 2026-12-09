@@ -6,13 +6,14 @@
 #          ontologies/management/domain-models/journey-map.md (referral of the party; action on the result),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
-# Not covered, because undecided: what the prospect is told on a blocked result; a result that changes for
-# an existing customer. See Open questions in capabilities/customer-screening-referral.md.
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
+# Not covered, because undecided: the wording of the message to a blocked prospect (Compliance approves it; legal
+# evidence needed); a result that changes for an existing customer. See Open questions in capabilities/customer-screening-referral.md.
 Feature: Customer screening referral
 
   Scenario: A prospective customer is referred to Compliance for trade screening
     Given a prospective customer is known to Sales & customer contracts
-    And terms have not been agreed with it
+    And no contract is signed and no subscription activated for it
     When the prospect is referred
     Then the prospect's details are passed to Compliance for trade screening
 
@@ -41,6 +42,14 @@ Feature: Customer screening referral
     Then the result binds the team
     And the opportunity is closed
     And no contract is signed and no subscription is activated for the prospect
+
+  Scenario: A blocked prospect is told one fixed message
+    Given Compliance has returned a blocked result for a prospect
+    When Sales & customer contracts tells the prospect
+    Then the prospect is told one fixed message: Durion cannot go ahead with the sale
+    And the message gives no reason, no screening detail and no result
+    And any question from the prospect is referred to Compliance and not answered by Sales
+    And the opportunity is closed
 
   Scenario: A self-service sign-up is not billed until its result is clear
     Given a customer has signed up by self-service

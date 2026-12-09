@@ -35,7 +35,7 @@ operations:
         from: "pt:subdomain/membership-hiring"
         personal_data: true
         required: conditional
-        note: "For a member a Product Team hired directly (Talent Development 10). No context-map row carries it yet."
+        note: "For a member a Product Team hired directly (Talent Development 10). Carries the member's role and responsibilities, what mentoring is asked for, the team's availability and the member's agreement; no TMLU content, no assessment (tech-060). No context-map row carries it yet."
       - fact: "Mentors' skills and availability"
         from: "tech:subdomain/mentoring-skill-growth"
         personal_data: true

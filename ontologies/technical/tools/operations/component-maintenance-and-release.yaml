@@ -73,7 +73,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted release, before it is available to any team."
     open: true
-    open_note: "The billing integration is released here and tooling products do not embed is released by the domain that builds it (Architecture & Standards 10). Which approval carries the one billing approval, items the decision does not name, and what a version means are open (contract open questions 1, 3 and 5)."
+    open_note: "The billing integration is released here and tooling products do not embed is released by the domain that builds it (Architecture & Standards 10). The one billing approval is the release approval given at approve-component-release (tech-048, 9 December 2026), and the design system is released here too; items the decisions do not name and what a version means are open (contract open questions 3 and 5)."
 
   - id: "tech:operation/component-maintenance-and-release/approve-component-release"
     purpose: "Approve a drafted release, so that it may be made available to Product Teams."

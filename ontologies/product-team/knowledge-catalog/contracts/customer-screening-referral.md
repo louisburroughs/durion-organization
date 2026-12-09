@@ -67,7 +67,7 @@ Promises Compliance (Management Team) that a prospective customer is referred to
 | The result is asked for and Compliance has returned none | `pt.not-ready.screening-result-not-received` | No result is given or assumed | Waits for Compliance |
 | The Product Team is asked to screen a prospect, or to give or change a result | `pt.not-permitted.screening-sits-in-compliance` | Nothing is screened or decided here (guarantee 2) | Takes it to Compliance (Management Team) |
 | A contract is to be signed, a subscription activated or a self-service sign-up billed, and the result is pending or has not come back | `pt.not-ready.screening-not-cleared` | Nothing is signed, activated or billed (guarantees 4 and 6) | Waits for Compliance's result; negotiation may go on |
-| Compliance has returned a blocked result and the sale is to go on | `pt.declined.prospect-blocked-by-screening` | The opportunity is closed; nothing is signed or activated (guarantee 5) | Closes the opportunity |
+| Compliance has returned a blocked result and the sale is to go on | `pt.declined.prospect-blocked-by-screening` | The opportunity is closed; nothing is signed or activated (guarantee 5); the prospect gets only the fixed message (guarantee 7) | Closes the opportunity; refers any question from the prospect to Compliance |
 | The referral or the result is to cross between Sales & customer contracts and Compliance and no context-map row carries it | `pt.undecided.screening-referral-handover-not-agreed` | No detail that names a person leaves the team on an unrecorded link | Stops and raises the open question (entry, open question 3) |
 | It must be known which details of a prospect may be passed or kept | `pt.undecided.prospect-data-safeguards` | Nothing is assumed | Stops and raises the open question |
 
@@ -84,7 +84,7 @@ Edges to capabilities of `pt:journey/lead-to-signed-contract`.
 | --- | --- | --- | --- |
 | Customer screening referral | triggers | Sanctions and export screening (`mgmt:capability/sanctions-and-export-screening`) | The referral starts the screening (Management journey map, stages 1 and 2) |
 | Opportunity management (`pt:capability/opportunity-management`) | precedes | Customer screening referral | Stage 1 comes before stage 2; a referral needs a known prospect |
-| Customer screening referral | precedes | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | The referral comes before terms are agreed; negotiation may go on while a match is pending, so the edge is order only (steward survey, Go-to-Market 2) |
+| Customer screening referral | precedes | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | The referral comes before the contract is signed; negotiation may go on while a match is pending, so the edge is order only (steward survey, Go-to-Market 2) |
 | Contract signature routing (`pt:capability/contract-signature-routing`) | requires | Customer screening referral | No contract is signed until the result is clear (guarantee 4) |
 | Subscription order handling (`pt:capability/subscription-order-handling`) | requires | Customer screening referral | No subscription is activated, and no self-service sign-up billed, until the result is clear (guarantees 4 and 6) |
 
@@ -102,7 +102,7 @@ No edge is reported to Trade compliance advice (`bss:capability/trade-compliance
 
 1. By decision Sales & customer contracts receives the result, but the Product Team map still lands "Trade-compliance programme and screening" in Product engineering (entry, open question 3).
 2. Settled (steward survey, Go-to-Market 2): a result is a condition of signing and activating, not of agreeing terms.
-3. Settled in part (steward survey, Go-to-Market 2): a blocked result closes the opportunity. What the prospect is told is open.
+3. Settled (steward survey, Go-to-Market 2; open register pt-023): a blocked result closes the opportunity and the prospect is told one fixed message (guarantee 7). Still open, for Compliance and Business Support's Legal: the wording of the message and what may lawfully be disclosed to a blocked party (E, US federal and state first, then Canada; no source in the RAG).
 4. Settled in part (steward survey, Go-to-Market 2): self-service sign-ups wait for a clear result before billing. Existing customers whose result changes are open.
 5. Which results Compliance returns besides cleared and adverse (for example a result that needs more facts) is for Compliance's contract.
 6. Personal data and the law on screening; no law is stated (entry, open questions 5 and 6).

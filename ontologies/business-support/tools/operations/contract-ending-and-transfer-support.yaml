@@ -183,7 +183,7 @@ operations:
         to: "pt:subdomain/product-succession-continuity"
         personal_data: true
       - fact: "What a vendor contract obliges on data return"
-        to: "open"
+        to: "pt:subdomain/devops"
         personal_data: false
       - fact: "The record of the Contract counsel's approval"
         to: "bss:subdomain/contract-support"
@@ -209,7 +209,7 @@ operations:
       moment: before_effect
       what_is_approved: "The prepared notices, terminations and assignments, before they are handed over."
     open: true
-    open_note: "No context-map row carries the prepared documents to the Product Team or the Management Team; the receiving subdomain is the one the graph names for a retirement, and for a team vendor's exit (Legal 11) it is open. A sale's terminations and assignments go straight to Management Team signature (Legal 1); who signs in other endings and whether the limits apply are open (contract open questions 1 and 4). The capability that recovers a vendor's data is not named."
+    open_note: "No context-map row carries the prepared documents to the Product Team or the Management Team; the receiving subdomain is the one the graph names for a retirement, and for a team vendor's exit (Legal 11) it is open. A sale's terminations and assignments go straight to Management Team signature (Legal 1); who signs in other endings and whether the limits apply are open (contract open questions 1 and 4). What a vendor contract obliges on data return goes to Product Team DevOps, to `pt:capability/vendor-data-recovery` (bss-037, 9 December 2026); the cross-domain contract for that row is not written."
 
   - id: "bss:operation/contract-ending-and-transfer-support/read-contract-ending-documents"
     purpose: "Read the approved notices, terminations and assignments for a product's affected contracts."

@@ -15,11 +15,13 @@ sources:
   - pt:catalog/contract/customer-terms-negotiation
   - bss:catalog/contract/trade-compliance-advice
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-066)
 ---
 
 # Customer screening referral
 
-Passes a prospective customer's details to Compliance for trade screening before terms are agreed, and acts on the result. (Graph description; candidate capability, `props.basis: proposal`.) By decision, the result is a condition of signing and of activation, not of negotiation: terms may be negotiated while a match is pending, a blocked result binds and closes the opportunity, and Sales & customer contracts receives the result; a self-service sign-up waits for a clear result before it is billed (steward survey, Go-to-Market 2).
+Passes a prospective customer's details to Compliance for trade screening before the contract is signed or the subscription activated, and acts on the result. (Graph description, reworded under open register pt-066; candidate capability, `props.basis: proposal`.) By decision, the result is a condition of signing and of activation, not of negotiation: terms may be negotiated while a match is pending, a blocked result binds and closes the opportunity, and Sales & customer contracts receives the result; a self-service sign-up waits for a clear result before it is billed (steward survey, Go-to-Market 2).
 
 ## Where it sits
 
@@ -34,7 +36,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: deterministic, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: sending prospect details to Compliance and blocking terms until cleared is rule-driven; acting on an adverse result needs a person. By decision what waits for a clear result is signature and activation, not the agreeing of terms (steward survey, Go-to-Market 2); the graph's mode reason still says terms.
+Candidate. Mode: deterministic, with AI-assisted as a secondary mode. Provider: in-house. Reason (reworded to Go-to-Market 2, open register pt-066): sending prospect details to Compliance and holding signature and activation until the result is clear is rule-driven; acting on an adverse result needs a person. What waits for a clear result is signature, activation and the first billing of a self-service sign-up, not the agreeing of terms (steward survey, Go-to-Market 2).
 
 ## Starts when
 

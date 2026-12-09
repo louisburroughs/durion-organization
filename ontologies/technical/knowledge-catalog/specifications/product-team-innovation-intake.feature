@@ -12,12 +12,13 @@
 #          ontologies/product-team/domain-models/journey-map.md (Retiring a product, stage 8),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079, pt-075)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # The first scenario covers a Product Team retiring its product (pt:journey/product-retirement, stage 8)
 # as it covers any other Product Team: nothing recorded makes the harvest a different outcome.
 # Not covered, because undecided: reusable knowledge in a harvest that is not an innovation; a reply to
-# the origin team with the findings; with whom the
+# the origin team with the findings of an experiment; with whom the
 # conversation is held once a retired product's team no longer exists; data in what is shared and
 # receiving after records are disposed of and the product is switched off; withdrawal by the origin
 # team; innovations from a team that is not a Product Team and post-incident findings; where intake

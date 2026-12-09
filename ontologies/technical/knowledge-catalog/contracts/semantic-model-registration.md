@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-076)
 ---
 
 # Semantic model registration: capability contract
@@ -93,6 +94,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `bss:journey/bus
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `tech:capability/semantic-model-registration` | requires | `pt:capability/shared-model-registration` | Preconditions 1 and 2 hold only because Shared model registration produced the approved offer naming its governing team (stage 1, before stage 4; `pt:catalog/contract/shared-model-registration`, output "A model offered for registration") |
+| `pt:capability/innovation-sharing` | triggers | `tech:capability/semantic-model-registration` | In `pt:journey/product-retirement` at its harvest stage, read as an offer and not an obligation: registration starts only if the team that built the model offers it (decided 9 December 2026, `FINAL-SET.md` pt-076; no new stage) |
 
 The edge `tech:capability/registry-and-data-catalog-alignment` requires this capability is reported in the [Registry and data catalog alignment contract](registry-and-data-catalog-alignment.md). No edge with Data catalog maintenance is reported: registration neither needs nor changes a catalog entry (guarantee 6).
 

@@ -11,8 +11,8 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-standard-billing-service-for-every-product
-# Not covered, because undecided: which approval operation carries the one approval of the billing
-# integration; what is checked before a release is approved; what a version means and how long an earlier
+# Sources also: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
+# Not covered, because undecided: what is checked before a release is approved; what a version means and how long an earlier
 # release stays available; how adopting teams are told of a release and whether a team must ever take one;
 # planned retirement. See Open questions in
 # capabilities/component-maintenance-and-release.md.
@@ -51,10 +51,18 @@ Feature: Component maintenance and release
     And the release stays available
 
   Scenario: The standard billing integration is released here with one approval
-    Given a change to the standard billing integration has been approved by the Component maintainer
+    Given a change to the standard billing integration has been built in Standard billing integration
     When the release containing it is made
     Then it is released through Component maintenance and release
+    And the Component maintainer gives the one approval here, as the release approval
+    And Standard billing integration gives no approval of its own
     And the Component maintainer is not asked to approve it a second time
+
+  Scenario: The design system is released here after its design quality is checked
+    Given Design system maintenance has prepared a release of the design system and checked its design quality
+    When the release is to be made
+    Then the Component maintainer gives the release approval here
+    And the design system is released through Component maintenance and release
 
   Scenario: Tooling that products do not embed is released by the domain that builds it
     Given a tool that products do not embed has been built in another Technical Team domain
