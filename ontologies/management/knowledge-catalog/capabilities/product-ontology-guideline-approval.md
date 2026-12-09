@@ -55,7 +55,7 @@ Decided (decisions-steward-survey.md, Shared Operations 1 and 2): a guideline, l
 
 ## Starts when
 
-The Technical Team proposes a new or changed product-ontology guideline (journey trigger, `mgmt:journey/product-ontology-guideline-approval`). In `tech:journey/product-ontology-guideline-revision` (stage 4, "Submission for approval as a standard") the proposal is submitted to Standards; whether it arrives from Knowledge Engineering directly or through Technical standards is not stated (gap in that journey; open question 3).
+The Technical Team proposes a new or changed product-ontology guideline (journey trigger, `mgmt:journey/product-ontology-guideline-approval`). In `tech:journey/product-ontology-guideline-revision` (stage 4, "Submission for approval as a standard") the proposal is submitted to Standards. Decided: Knowledge Engineering drafts it and Technical standards submits it (Technical decisions, Architecture & Standards 4), after the Product Teams' stewards have been heard (Product Team decisions, Product Ontology 18).
 
 ## Ends when
 
@@ -69,7 +69,8 @@ Settled by the repository's own rules (repository guidance, not catalog rules):
 - A guideline Standards has approved is not marked Established until the decision is recorded (`CLAUDE.md`, Product ontology guidelines).
 - Without the Management Team's consensus and the CTO's agreement, no guideline is approved (Shared Operations 1).
 - No guideline is decided before the check against Business Support's security policies and Compliance's obligations (Shared Operations 2).
-- The Product Teams' ontology stewards are heard through the comments the Technical Team's proposal records; Standards does not hold a hearing of its own (Shared Operations 2).
+- The Product Teams' ontology stewards are heard through the comments the Technical Team's proposal records, before the change goes to Standards; Standards does not hold a hearing of its own (Shared Operations 2; Product Ontology 18).
+- A guideline proposal reaches Standards only through Technical standards (Architecture & Standards 4).
 
 Not settled; each is an open question:
 
@@ -101,7 +102,7 @@ No catalog policy or invariant states these rules yet; they are in the domain ma
 
 1. **How the Product Teams' ontology stewards are heard.** Decided (Shared Operations 2): through the Technical Team's proposal, which records their comments; no separate consultation.
 2. How a guideline decision in Standards reaches a "Decisions from review" table, and which table (journey gap, stage 3; `mgmt:catalog/capability/organization-ontology-stewardship`, open question 6). The only internal row between the two domains is "Governance | Standards | Approval of standards", which runs from Governance to Standards.
-3. How a proposed guideline reaches Standards: from Knowledge Engineering directly, or through Technical standards on the row "proposed ⇄ approved standards" (Technical context map). The Management context map has no row carrying proposals into Standards from either (gap, `tech:journey/product-ontology-guideline-revision`, stage 4).
+3. Decided (Architecture & Standards 4): through Technical standards on the row "proposed ⇄ approved standards" (Technical context map). The decision also says Standards decides such proposals "in its one approval capability" (Technical standards approval); whether this capability then becomes a review step, as AI agent and backup and recovery approvals did, is a graph change (mode and edges) for the steward.
 4. Whether the rules already tagged Established (1 to 10 and 15) count as approved by Standards; no approval of them is recorded. The survey option confirmed as Shared Operations 1 says that under it Established guideline rules bind only after one Standards decision; that decision has not been taken.
 5. Whether a guideline proposed from a repository decision rather than by the Technical Team (rules 16 to 24) needs a Technical Team proposal before Standards decides.
 6. **Who decides.** Decided (Shared Operations 1): Management Team consensus with the CTO's agreement. Which role records a consensus decision is a role question (park in the Management domain map's open questions).

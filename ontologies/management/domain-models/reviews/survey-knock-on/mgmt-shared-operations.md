@@ -170,7 +170,7 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 | SO15 | mgmt-finance-investor-relations, bss-coaching-advice | Their unattended AI operations | A person confirms irreversible or outward effects; needs agreement |
 | SO18 | pt agents (Product Team) | Product Team confirmations | Routine confirmations of a fact stand on the role holder alone |
 | SO19 | pt-customer-experience | Customer onboarding & education | Help content written once and published to both channels (no Shared Operations file) |
-| SO20 | pt-product-ontology, tech-knowledge-engineering | `pt:journey/catalog-error-correction` | Rule correctness review method, then ontology rule correction method (applied: tech-knowledge-engineering) |
+| SO20 | pt-product-ontology, tech-knowledge-engineering | `pt:journey/catalog-error-correction` | Rule correctness review method, then ontology rule correction method (applied: tech-knowledge-engineering) (not applied: pt-product-ontology; journey stages are in graph.yaml, and the row conflicts with Product Ontology 12, which makes the rule correction method optional coaching) |
 
 ## Open points
 

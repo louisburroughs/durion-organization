@@ -24,10 +24,10 @@ operations:
       It changes nothing and approves nothing. Its findings are not a decision and bind no product ontology.
     inputs:
       - fact: "The proposed guideline"
-        from: "tech:subdomain/ontology-engineering-methods"
+        from: "tech:subdomain/technical-standards"
         personal_data: false
         required: always
-        note: "Whether the proposal arrives directly or through Technical standards is open."
+        note: "Drafted in Knowledge Engineering and submitted by Technical standards, after the Product Teams' stewards are heard (Architecture & Standards 4; Product Ontology 18)."
       - fact: "The existing guidelines and recorded decisions"
         from: "mgmt:subdomain/governance"
         personal_data: false
@@ -42,7 +42,7 @@ operations:
         to: "mgmt:role/standards-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 8]
     errors:
       - "mgmt.not-found.guideline-proposal-not-found"
       - "mgmt.undecided.guideline-proposal-route"
@@ -53,8 +53,8 @@ operations:
         - "mgmt:role/chief-technology-officer"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "The route of a proposal into Standards is open (contract open question 3)."
+    open: false
+    open_note: "Settled by Architecture & Standards 4: the proposal comes through Technical standards. The listed route code is to be reworded or retired."
 
   - id: "mgmt:operation/product-ontology-guideline-approval/propose-guideline-decision"
     purpose: "Draft a recommended decision on a reviewed guideline, with the reasons, for the Standards steward."
@@ -66,7 +66,7 @@ operations:
       Product Teams have been heard if a rule comes to require it.
     inputs:
       - fact: "The proposed guideline"
-        from: "tech:subdomain/ontology-engineering-methods"
+        from: "tech:subdomain/technical-standards"
         personal_data: false
         required: always
       - fact: "The review findings"
@@ -79,10 +79,10 @@ operations:
         required: always
         note: "With Compliance's obligations; the check is required before the decision (Shared Operations 2)."
       - fact: "Product Teams' views"
-        from: "tech:subdomain/ontology-engineering-methods"
+        from: "tech:subdomain/technical-standards"
         personal_data: false
         required: conditional
-        note: "As the Technical Team's proposal records them; no separate consultation (Shared Operations 2)."
+        note: "As the Technical Team's proposal records them, the stewards heard before it goes to Standards; no separate consultation (Shared Operations 2; Product Ontology 18)."
     outputs:
       - fact: "The guideline decision"
         to: "mgmt:role/standards-steward"
@@ -167,7 +167,7 @@ operations:
         required: always
     outputs:
       - fact: "The guideline decision"
-        to: "tech:subdomain/ontology-engineering-methods"
+        to: "tech:subdomain/technical-standards"
         personal_data: false
     preconditions: [1, 2, 3]
     guarantees: [3, 5, 6]

@@ -2,11 +2,13 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/outside-service-contracting
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team; mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance; bss:catalog/contract/contract-drafting; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team; mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance; bss:catalog/contract/contract-drafting; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16); ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1); ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
 # Roles are candidates from the graphs. No amount or limit value is stated because none is recorded.
 # Decided 7 December 2026 (steward survey, Finance 11 to 13): one limit check against the service catalog; the signature
 #          result comes back here; a provider is a team vendor only once signed; shared vendors are considered first.
-# Not specified because undecided: who signs within the delegated limits; whether engaging a provider or accepting
+# Decided 7 December 2026 (Legal 1, Service Management 7): the one check sits in Contract support's signature routing;
+#          within the limit a Contract support role on Governance's list of signatories signs.
+# Not specified because undecided: whether engaging a provider or accepting
 #          terms needs the team's consensus; what follows when a commitment does not fit the budget; whether a team
 #          may hold a separate contract of its own with a shared vendor; renewals, terminations and notices.
 Feature: Outside service contracting
@@ -64,12 +66,19 @@ Feature: Outside service contracting
     And the team considers a shared vendor that covers the need first
     And the team may choose another provider
 
-  # Decision: Finance 11. The limits are not yet defined.
+  # Decisions: Finance 11; Legal 1 and Service Management 7 (Business Support). The limits are not yet defined.
   Scenario: A contract is tested by the one check of the limit
     Given the Team purchasing coordinator has agreed terms with the outside service provider
-    When the contract is tested against the delegated signature limit
-    Then the one check of that limit against the value published in the service catalog is used
+    When the contract is passed on for signature
+    Then it goes to Contract support's signature routing, which checks it once against the limit published in the service catalog
     And no second check of the same limit is made here
+    And within the limit a Contract support role on Governance's list of signatories signs it
+
+  # Decision: Product Development 16.
+  Scenario: Hosting or a provider chosen in Product engineering is bought here
+    Given Product engineering has chosen hosting or a provider as an architecture choice
+    When the choice needs a contract with the provider
+    Then the Team purchasing coordinator asks for the contract here with the chosen provider
 
   # Rule: bss contract contract-drafting, guarantee 6; bss policies/procurement-advice-is-advisory
   Scenario: Contract support leaves the deal with the team

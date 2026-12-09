@@ -8,7 +8,8 @@
 #          ontologies/management/domain-models/journey-map.md (Investigating suspected financial fraud, stages 5
 #          and 6; Setting and revising the fraud-prevention strategy, trigger, outcome and stages 1 and 4),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason, edge to Enterprise risk),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15;
+#          Finance & Investor Relations 9)
 # rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
 # The Compliance officer as the one who sets the strategy rests on the candidate role graph (owned_by) and the
 # candidate mode (AI-assisted). Neither is agreed.

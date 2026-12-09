@@ -61,12 +61,12 @@ Promises every team that the corporate business model in force is changed only b
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.undecided.business-model-change-authority` exists; the others are new with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-ready.business-model-revision-awaits-profit-rule-change` is new with the decisions of 7 December 2026; `mgmt.undecided.business-model-change-authority` is no longer used (Strategy & Governance 1 and 2).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A drafted revision is to be put in force and it has not been approved | `mgmt.not-ready.business-model-revision-not-approved` | The model in force stands (guarantee 2) | Takes the draft to the decision |
-| No rule says who may change the business model, or whether the board must approve | `mgmt.undecided.business-model-change-authority` | No revision comes into force on an assumed right | Stops and raises the open question (entry, open questions 2 and 3) |
+| A revision that needs a profit participation rule changed is to be put in force before the rule change is ready | `mgmt.not-ready.business-model-revision-awaits-profit-rule-change` | The model in force stands (guarantee 6) | Waits for the rule change in Accounting & financial reporting |
 | The corporate business model is asked for and none is recorded as such | `mgmt.not-found.business-model-not-recorded` | No draft is given in its place | Stops and raises the open question (entry, open question 1) |
 | A revision would change a profit participation rule | `mgmt.not-permitted.profit-participation-rule-change-in-business-model` | The rule is unchanged (guarantee 3) | Takes the change to Accounting & financial reporting, where the rules are set |
 | A revision is to be drafted and there is no evidence on how the model works | `mgmt.not-ready.business-model-evidence-missing` | Nothing is drafted as a revision | Gathers the evidence first |
@@ -101,8 +101,8 @@ Edges inside `mgmt:journey/business-model-revision`.
 
 ## Open questions
 
-1. Who may change the business model and whether the board must approve (entry, open questions 2 and 3). Precondition 2 cannot be met until then.
+1. *Settled* (Strategy & Governance 1 and 2): the Management Team's consensus; no board approval of the model itself.
 2. What the business model holds (entry, open question 1). Until it is recorded there is no model in force to give.
 3. Three inputs and one output have no context-map row (entry, open questions 4 to 6).
-4. Whether the capability sits in Strategy (entry, open question 7).
+4. *Settled* (Strategy & Governance 2): the business model sits in Strategy.
 5. Guarantees 4 and 5 have no scenario.

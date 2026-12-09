@@ -52,6 +52,8 @@ Promises that the security requirements a vendor must meet are published only af
 6. It drafts, changes and signs no contract: the contract is drafted in Contract support (same scenario).
 7. The requirements named for a vendor or a contract are those the data classification calls for (scenario "The data classification sets which vendor security requirements apply"; Data Management & Security 12).
 8. The approved result reaches the team before it chooses the vendor, and reaches contract drafting as recommended terms; the team decides which it adopts, and chooses and buys itself (scenario "The vendor check comes before the team's choice and its results reach contract drafting as recommended terms"; Data Management & Security 12).
+9. Security policy & risk signs off the result, not the purchase. A result of "not met" is a risk the owning team handles by an exception recorded in Security policy & risk, a compensating control, or not buying; nobody accepts it above appetite. The security check binds the vendor choice ("A result of not met is handled by exception, compensating control or not buying"; Business Support steward survey, Legal 3; Product Team steward survey, Go-to-Market 18).
+10. For a recruiting partner who will handle personal data, the vendor security check is held here and, with the privacy impact check, is a condition of engaging the partner; a partner who fails is not engaged unless the owning team accepts the risk in writing, time-limited and within appetite where the policy allows, or an exception is recorded in Security policy & risk; a changed requirement starts a re-check ("A recruiting partner is engaged only once the vendor checks are met or the risk is handled"; Business Support steward survey, People Enablement 10, as amended).
 
 ## Error behaviour
 
@@ -66,7 +68,7 @@ Every code below is new and proposed in this run.
 | The Security risk architect declines a proposed assessment result | `bss.declined.vendor-assessment-result-not-accepted` | No result is passed on. Open: what happens beyond a new assessment | Has the evidence assessed again |
 | A vendor is to be assessed, or a contract's requirements identified, and no published requirement covers the matter | `bss.not-found.no-vendor-security-requirement-published` | No requirement is stated that has not been published as one (guarantees 2 and 5) | Raises the need with the Security risk architect |
 | It cannot be told whether the vendor's evidence is of a kind that may be relied on | `bss.undecided.vendor-evidence-acceptable` | Open | Stops and raises the open question (entry, open question 4) |
-| A vendor does not meet a requirement and the team asks what it must do | `bss.undecided.vendor-non-conformance-handling` | The result stands as approved (guarantee 3); no vendor is chosen or refused (guarantee 4). Open: what follows | Stops and raises the open question (entry, open question 3) |
+| A vendor does not meet a requirement and the risk is to be accepted above appetite, or not in writing, or without a time limit | `bss.declined.security-risk-acceptance-outside-appetite` | The result stands as approved (guarantee 3); the risk is not accepted (guarantee 9) | The owning team asks for an exception in Security policy & risk, puts a compensating control in place, or does not buy |
 | The requirements are asked for a customer or partner contract, where the counterparty is not a vendor | `bss.undecided.vendor-security-requirements-for-non-vendor-contract` | Open | Stops and raises the open question (entry, open question 1) |
 | The requirements, a request or a result are to pass to or from a subdomain or team that no context-map row links to Security policy & risk for it | `bss.undecided.vendor-security-requirements-handover-message` | Open | Stops and raises the open question (open question 2) |
 
@@ -104,7 +106,7 @@ Only edges to capabilities of `bss:journey/contract-request-to-signature`.
 
 1. Whether the capability applies to a customer or partner contract, where the counterparty is not a vendor (entry, open question 1). Precondition 4 and guarantee 5 are written for a vendor contract only.
 2. No context-map row carries the requirements, a request for an assessment or a result between Security policy & risk and Contract support, the Management Team's Procurement, the Technical Team or a Product Team (entry, open question 2). No cross-domain contract was written for those.
-3. What follows when a vendor does not meet a requirement (entry, open question 3).
+3. Decided (Legal 3): what follows when a vendor does not meet a requirement (guarantee 9). Still open for a recruiting partner: no operation starts the re-check when a requirement changes, and no error code is defined for a failed check as a condition of engaging.
 4. Which evidence is acceptable, and whether it holds personal data (entry, open questions 4 and 9).
 5. Decided (Data Management & Security 12): the check comes before the team's choice, and the data classification sets which requirements apply. The contract journey's stages are to be brought in line (entry, open question 5).
 6. Which of this capability and Vendor security requirements guidance holds the assessment, and which role approves its result (entry, open question 6).

@@ -5407,7 +5407,6 @@ nodes:
           roles: ["mgmt:role/treasurer"]
         - name: "Due diligence"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/investor-relations-officer", "bss:role/contract-counsel"]
-          gap: "No capability covers diligence Durion performs on a target (as acquirer), only support for diligence on Durion."
         - name: "Board approval"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer", "mgmt:role/board-member"]
           gap: "Which company-level transactions need board approval depends on Delaware law and the corporate documents, which are not yet in the RAG."
@@ -26183,11 +26182,6 @@ edges:
     props:
       stage: 1
   - from: mgmt:journey/outside-audit-cycle
-    to: mgmt:capability/vendor-sourcing-and-selection
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/outside-audit-cycle
     to: mgmt:capability/corporate-purchasing
     type: uses
     props:
@@ -30859,18 +30853,6 @@ edges:
     props:
       basis: "mgmt:journey/collective-separation stages 1 and 4"
       note: "The change is signalled in stage 1 and communicated to the company in stage 4. Order only."
-  - from: mgmt:capability/product-sale-and-spin-off
-    to: mgmt:capability/internal-corporate-announcements
-    type: precedes
-    props:
-      basis: "mgmt:journey/collective-separation stages 1 and 4"
-      note: "The change is signalled in stage 1 and communicated to the company in stage 4. Order only."
-  - from: mgmt:capability/corporate-restructuring-and-transactions
-    to: mgmt:capability/internal-corporate-announcements
-    type: precedes
-    props:
-      basis: "mgmt:journey/collective-separation stages 1 and 4"
-      note: "The change is signalled in stage 1 and communicated to the company in stage 4. Order only."
   - from: mgmt:contract/procurement-to-payables-purchases-for-payment
     to: mgmt:term/purchase-for-payment
     type: relates_to
@@ -31782,36 +31764,18 @@ edges:
     props:
       basis: "mgmt:catalog/contract/product-sale-and-spin-off precondition 5"
       note: "The closing is recorded only when the transaction contracts are signed by someone who may bind the company."
-  - from: mgmt:capability/product-sale-and-spin-off
-    to: mgmt:capability/ip-ownership-and-assignment-approval
-    type: requires
-    props:
-      basis: "mgmt:catalog/contract/product-sale-and-spin-off precondition 5 and Related capabilities note"
-      note: "The closing is recorded only when the IP assignment is approved; that contract left the edge to this journey's run."
   - from: mgmt:capability/above-limit-contract-signature
     to: pt:capability/product-handover
     type: precedes
     props:
       basis: "mgmt:journey/product-sale-or-spin-off stages 4 and 5"
       note: "Signature is stage 4, transfer of the product stage 5; mere order."
-  - from: mgmt:capability/above-limit-contract-signature
-    to: mgmt:capability/corporate-communications
-    type: precedes
-    props:
-      basis: "mgmt:journey/product-sale-or-spin-off stages 4 and 7"
-      note: "Signature is stage 4, the announcement stage 7; whether a sale may be announced earlier is open."
   - from: mgmt:capability/corporate-communications
     to: mgmt:capability/disclosure-policy
     type: requires
     props:
       basis: "mgmt:catalog/contract/corporate-communications precondition 3; graph edge 'the disclosure policy communications must pass'"
       note: "A communication is released only when it has passed the disclosure gate, whose Governance half is the check against the disclosure policy."
-  - from: mgmt:capability/product-sale-and-spin-off
-    to: mgmt:capability/corporate-communications
-    type: precedes
-    props:
-      basis: "mgmt:journey/product-sale-or-spin-off stages 1 and 7"
-      note: "The sale is decided from stage 1 and announced in stage 7; what the announcement rests on is open."
   - from: mgmt:contract/governance-to-existing-investor-relations-disclosure-policy
     to: mgmt:term/disclosure-gate
     type: relates_to
@@ -33664,12 +33628,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md (self-service-subscription)"
       note: "Order only: stage 3 before stage 4."
-  - from: mgmt:capability/decision-conflict-handling
-    to: mgmt:capability/escalated-deadlock-resolution
-    type: precedes
-    props:
-      basis: "Management journey map, mgmt:journey/escalated-deadlock-resolution"
-      note: "Stage 5 before stage 6; mere order, whether the check is a condition is open."
   - from: mgmt:capability/escalated-deadlock-resolution
     to: mgmt:capability/team-decision-recording
     type: precedes
@@ -34193,12 +34151,6 @@ edges:
     props:
       basis: "ontologies/management/knowledge-catalog/contracts/control-testing.md precondition 4"
       note: "Its precondition 4 (for the outside auditor's testing, Governance has arranged the outside auditor) holds only because of this capability."
-  - from: mgmt:capability/outside-auditor-arrangement
-    to: mgmt:capability/board-reporting
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Arranging the outside audit); ontologies/management/knowledge-catalog/contracts/board-reporting.md"
-      note: "Order of the journey (stage 1, then stage 3); board reporting takes the auditor's findings as an input when the auditor has reported, not as a numbered precondition."
   - from: mgmt:capability/budget-spend-tracking
     to: bss:capability/credit-and-refund-advice
     type: precedes
@@ -36620,3 +36572,93 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)"
       note: "Supplier risk and exit planning feeds findings into the watch."
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: bss:capability/escalation-process-history
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7, other 17)"
+      note: "Escalated deadlock resolution asks Business Support for the steps already taken."
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: mgmt:capability/decision-conflict-handling
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)"
+      note: "The conflict-of-interest check is applied before an escalated deadlock is resolved."
+  - from: mgmt:capability/above-limit-contract-signature
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "A company-level transaction or product sale is signed only on the board's resolution."
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "A company-level transaction or product sale is signed only on the board's resolution."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "A company-level transaction or product sale is signed only on the board's resolution."
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:capability/due-diligence-support
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "Counterparty diligence is led from Strategy with Due diligence support."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:capability/corporate-restructuring-and-transactions
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "Nothing is announced before signature."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:capability/product-sale-and-spin-off
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "Nothing is announced before signature."
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:capability/product-sale-and-spin-off
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "Nothing is announced before signature."
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:capability/above-limit-contract-signature
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "Notices are sent after signing; nothing is announced before signature."
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:capability/corporate-purchasing
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)"
+      note: "The outside auditor is ordered through Procurement."
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)"
+      note: "The outside auditor reports to the board."
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:capability/control-remediation-follow-up
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)"
+      note: "Governance passes the outside auditor's findings to Compliance."
+  - from: mgmt:role/board-member
+    to: mgmt:capability/signing-authority-register
+    type: relates_to
+    props:
+      role: "Approval of changes to the list of who may bind the corporation"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)"
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: mgmt:capability/product-sale-and-spin-off
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)"
+      note: "A sale's assignments wait for the decision to sell and the draft IP clauses."

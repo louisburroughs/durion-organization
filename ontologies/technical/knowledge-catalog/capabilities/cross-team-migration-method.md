@@ -14,6 +14,8 @@ sources:
   - mgmt:catalog/contract/mandatory-cross-team-change-coordination
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)
 ---
 
 # Cross-team migration method
@@ -63,7 +65,9 @@ Settled by a recorded decision or a catalog rule:
 - **The method is not the tooling and does not choose the vendor.** Tooling comes from CI/CD practices & pipeline tooling (decision); the replacement vendor is selected in Component sourcing and its contract held in Procurement ([policy](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)).
 - **The method sets no date.** The fixed date is stated with the declaration in Shared services management (Management contract, precondition 2).
 - **A person leads.** The method is decided by a person holding the Portability method steward role; a draft prepared with AI help is not supplied (graph mode reason; candidate).
-- **The method is offered; only the change binds.** Only the change by the fixed date binds a Product Team; the method from Technology portability & migration methods is offered, and a team may make the change its own way (steward survey decision, Experimentation & Innovation 8).
+- **The method is offered; only the change binds.** Only the change by the fixed date binds a Product Team; the method from Technology portability & migration methods is offered, and a team may make the change its own way (steward survey decision, Experimentation & Innovation 8). Method and tooling bind only if approved as a standard (Architecture & Standards 14).
+- **The declaration triggers the method.** A change is declared mandatory in Shared services management by Management Team consensus, only on a recorded decision (an approved standard that forces change, or a decision to exit a vendor), and the declaration triggers the method (steward survey decision, Shared Operations 4; needs agreement from this domain, given here).
+- **A late method is reported; the evidence is the team's.** If the method cannot be ready by the fixed date, Shared services management is told; the evidence that a team made the change is the team's own record, sent to Shared services management, and nothing here collects or judges it (steward survey decision, Architecture & Standards 14).
 - **Tried before it is supplied.** The method is supplied only after a trial in Technology transfer experiments; a method whose trial is declined is revised, not supplied (same decision).
 
 Not settled; each is an open question:

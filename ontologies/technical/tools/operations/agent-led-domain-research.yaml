@@ -201,7 +201,7 @@ events:
     operation: "tech:operation/agent-led-domain-research/approve-domain-research-method"
 
 open_questions:
-  - "No operation receives a revised ontology engineering method: no hand-off step is defined (contract open question 1)."
+  - "No operation of its own receives a revised ontology engineering method: the \"method revised\" message on the row \"knowledge-engineering method\" is an input of the propose operation (Knowledge Engineering 11)."
   - "No operation tests a version, and nothing records on whose domain it may be tried (contract open questions 2 and 4)."
   - "The cross-domain contract lists the research method as open in its Exposed table; the event references it on the row it already realizes."
   - "No review of the personal-data flags by Data Management & Security has been done."

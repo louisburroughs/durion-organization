@@ -46,6 +46,11 @@ operations:
         personal_data: false
         required: conditional
         note: "Where they help (policy point 3)."
+      - fact: "Accessibility practice guidance"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: conditional
+        note: "Accessibility practice guidance joins stage 3 of feature delivery (Architecture & Standards 6); advice when the team asks, not an approval."
       - fact: "The discovery findings"
         from: "pt:subdomain/customer-feedback-discovery"
         personal_data: false

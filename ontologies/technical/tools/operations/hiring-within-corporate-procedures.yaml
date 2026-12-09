@@ -60,7 +60,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (contract open question 2)."
+    open_note: "Corporate personnel and budget procedures are not defined; they bind at intake only once published as conditions (Management 2; contract open question 2)."
 
   # The operation record-budget-confirmation was removed with the decision of 5 December 2026
   # (Management domain map, Decisions from review): there is no budget confirmation. The budget check

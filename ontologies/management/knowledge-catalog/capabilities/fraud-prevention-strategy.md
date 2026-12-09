@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/capability/financial-fraud-controls
   - mgmt:catalog/contract/financial-fraud-controls
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
 ---
 
 # Fraud-prevention strategy
@@ -57,6 +58,7 @@ Settled by a recorded decision:
 
 - A control is to be operated or changed. That is done in Accounting & financial reporting, which operates the controls; setting the strategy operates none ([policy](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md), points 1 and 2). Who may change a control is still open (`mgmt.undecided.fraud-control-change-authority`, financial fraud controls contract).
 - Expenses and company cards: the strategy covers them, and their fraud controls still sit in Accounting & financial reporting (policy, point 4).
+- Findings reach Compliance without names. A finding that implicates someone in Accounting & financial reporting passes to Compliance by named hand-over, and Compliance has it investigated by an outside investigator (steward survey Finance & Investor Relations 9; Risk & Compliance 15).
 
 Following from the graph descriptions (not a decision):
 

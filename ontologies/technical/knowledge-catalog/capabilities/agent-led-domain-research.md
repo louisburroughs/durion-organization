@@ -19,6 +19,7 @@ sources:
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/capability/rule-proposal-for-stewards
   - tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 11)
 ---
 
 # Agent-led domain research

@@ -18,6 +18,10 @@ sources:
   - bss:catalog/policy/security-policies-published-once-for-every-team
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 18)
 ---
 
 # Standards proposal drafting
@@ -50,13 +54,13 @@ Candidate, from the graph: mode **AI-led and human-approved** (secondary: AI-ass
 
 ## Starts when
 
-- In `tech:journey/innovation-packaging-and-release`, stage 7, "Offering as a candidate pattern or standard": a packaged innovation has been released and recorded (stages 1 to 6). *When* a packaged innovation should go forward as a standard proposal is a recorded gap of that stage (Open questions 1).
-- A request or candidate pattern for a technical standard has been taken in (`tech:journey/technical-standard-proposal`, stage 1 before stage 2), or an approved standard has been reviewed against current practice (`tech:journey/technical-standard-revision`, stage 1 before stage 2). How a team's request reaches Technical standards is a recorded gap (Open questions 2).
+- In `tech:journey/innovation-packaging-and-release`, stage 7, "Offering as a candidate pattern or standard": a packaged innovation reaches this capability only through the pattern catalog, once proven in use, as a proven pattern (Technical steward-survey decisions, Experimentation & Innovation 7; Open questions 1).
+- A request or candidate pattern for a technical standard has been taken in (`tech:journey/technical-standard-proposal`, stage 1 before stage 2), or an approved standard has been reviewed against current practice (`tech:journey/technical-standard-revision`, stage 1 before stage 2). Teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7); which capability holds it is not named (Open questions 2).
 - A team asks for a standard to be retired, or the Technical Team finds it obsolete (`mgmt:journey/standard-retirement`, trigger and stage 3); any team may ask (domain maps, Decisions from review).
 
 ## Ends when
 
-A proposed standard, revision or retirement, approved by the Standards proposer, has been submitted to Standards; or the Standards proposer has declined the draft, and nothing is submitted. Standards' decision on it is made in Standards (`mgmt:capability/technical-standards-approval`); the Management journey's outcome is that the standard is approved, versioned and published, "or it is returned to the Technical Team with reasons" (Management journey map, *Approving a technical standard*).
+A proposed standard, revision or retirement, approved by the Standards proposer and recording the comments of the teams it would bind, has been submitted to Standards; or the Standards proposer has declined the draft, and nothing is submitted. Standards' decision on it is made in Standards (`mgmt:capability/technical-standards-approval`), by Management Team consensus with the CTO's agreement, and recorded there with its reasons (Management steward-survey decisions, Shared Operations 1); the Management journey's outcome is that the standard is approved, versioned and published, "or it is returned to the Technical Team with reasons" (Management journey map, *Approving a technical standard*).
 
 ## Exceptions
 
@@ -67,12 +71,13 @@ Settled by a recorded decision, a domain or context map, a contract or a catalog
 - **A person owns each proposal.** A draft prepared with AI is not submitted until the Standards proposer has approved it (graph mode reason; candidate).
 - **Security and privacy policies are taken as given.** Business Support's security and privacy policies are among the constraints a team accepts as they are, and the Technical Team applies them in its standards (`bss:catalog/policy/security-policies-published-once-for-every-team`, points 2 and 4; Technical scope decision "Security, identity & compliance"). Building them in sits in Security policy incorporation (`tech:capability/security-policy-incorporation`), not here.
 - **A revision or retirement concerns a published standard.** A change or retirement can be published only for a standard already published (`mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
+- **The teams a proposal would bind are heard first.** They comment on the draft without approving it, and their comments are recorded in the proposal; Standards holds no separate consultation (Management steward-survey decisions, Shared Operations 2; Technical, Experimentation & Innovation 7). For a product ontology guideline change, Product Teams' stewards are heard before it goes to Standards (Product Team steward-survey decisions, Product Ontology 18).
+- **A packaged innovation comes only as a proven pattern.** It reaches a standard proposal only through the pattern catalog, once proven in use (Experimentation & Innovation 7).
+- **Standards decides by consensus with the CTO's agreement.** Every standard, AI agent and backup and recovery requirements included, is decided in Standards by Management Team consensus with the CTO's agreement (Shared Operations 1).
 
 Not settled; each is an open question:
 
-- When a packaged innovation goes forward as a standard proposal (Open questions 1).
-- How a team's request for a standard or a retirement reaches Technical standards (Open questions 2).
-- Whether the teams a standard would bind are consulted before submission (Open questions 3).
+- Which capability holds the one intake for teams' requests, and on which row a request travels (Open questions 2).
 - What a proposal holds, including whether a retirement names a successor (Open questions 4).
 - What happens after Standards declines a proposal (Open questions 5).
 
@@ -103,9 +108,9 @@ None. A proposal names a standard, what it requires and what it draws on; it nam
 
 ## Open questions
 
-1. **A packaged innovation as a standard proposal.** "When a packaged innovation should go forward as a standard proposal is not decided; only Standards-approved standards bind" (gap, `tech:journey/innovation-packaging-and-release`, stage 7). No context-map row carries a packaged innovation from Packaging & dissemination to Technical standards; the only recorded route for something proven to become a proposed standard is through the pattern catalog ("proven patterns"). Until decided, no scenario drafts a proposal from a packaged innovation. For the steward: it decides whether stage 7 can end with a proposed standard.
-2. **How a request arrives.** "No capability for receiving and triaging standards requests from any team; the domain map says any team may ask but not how a request arrives" (gap, `tech:journey/technical-standard-proposal`, stage 1); also "No intake capability for retirement requests from other teams" (gap, `mgmt:journey/standard-retirement`, stage 1). No context-map row carries a request from a Product Team or Business Support into Technical standards.
-3. **Consultation before submission.** "No capability covers consulting Product Teams on a draft before submission; whether consultation is required is not decided" (gap, `tech:journey/technical-standard-proposal`, stage 4). Any consultation could not become a routine approval gate (`CLAUDE.md`, context-map design rules).
+1. **A packaged innovation as a standard proposal.** Settled: a packaged innovation reaches a standard proposal only through the pattern catalog, once proven in use (Experimentation & Innovation 7). The gap at `tech:journey/innovation-packaging-and-release`, stage 7, can be closed (graph change reported by `tech-experimentation-innovation`).
+2. **How a request arrives.** Settled in part: teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7). Which capability holds the intake is not named (gaps in `tech:journey/technical-standard-proposal`, stage 1, and `mgmt:journey/standard-retirement`, stage 1), and no context-map row carries a request from a Product Team or Business Support into Technical standards.
+3. **Consultation before submission.** Settled: the teams a proposal would bind comment on the draft without approving it, and the proposal records their comments; Standards holds no separate consultation (Shared Operations 2; Experimentation & Innovation 7); for a product ontology guideline, Product Teams' stewards are heard (Product Ontology 18). No capability yet gathers the comments (gap, `tech:journey/technical-standard-proposal`, stage 4), and no context-map row carries them.
 4. **What a proposal holds.** No content is recorded for a proposed standard, a revision or a retirement proposal. The Management side publishes a retirement "with its successor named if any" (`mgmt:journey/standard-retirement`, outcome; `mgmt:catalog/contract/standards-publication-and-versioning`, guarantee 4); whether the proposal names the successor is not recorded (`tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice`, open question 3).
 5. **After a decline.** A proposal may be "returned to the Technical Team with reasons" (Management journey outcome); whether it may be redrafted and submitted again, and how the reasons are kept, is not recorded.
 6. **Who drafts a working standard from a regulatory requirement.** "Whether Standards drafts the translated standard itself or asks the Technical Team to propose it is not set" (gap, `mgmt:journey/regulatory-requirement-to-standard`, stage 3; `mgmt.undecided.working-standard-drafting-route`).
