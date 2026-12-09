@@ -117,4 +117,4 @@ Benefits programme design (`mgmt:capability/benefits-programme-design`) is in th
 3. Who chooses a benefits provider, and how the Corporate buyer's approval here relates to the approval of the benefits programme in Organizational well-being (entry, open question 1). Needs agreement from `mgmt-human-resources`.
 4. Guarantees 1 and 2 rest on a candidate mode, not on a recorded decision; whether the approval of the choice and of the order are one approval or two is open (entry, open question 6).
 5. What follows when no supplier answers, or the need is withdrawn after a choice was approved: no rule is recorded.
-6. Shared Operations 7 brings anything more than one team uses into Procurement and makes build-or-buy a recommendation, while the earlier decision behind guarantee 5 has the Technical Team selecting a vendor every product depends on. How the two fit is for the steward.
+6. Answered (conflict 22): the Technical Team recommends the vendor and Procurement selects among those it has evaluated (guarantee 5). Still open: the verb on Procurement's step; whether supplier risk covers team vendors, and who produces the result (conflict 12).

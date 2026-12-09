@@ -30,8 +30,10 @@ Candidate, from the graph: **AI-autonomous**, with a secondary mode **AI-assiste
 
 The route is decided for every matter: a matter a team cannot settle by consensus goes first to consensus facilitation (Consensus facilitation & escalation support), then to escalation to Governance (steward survey, Coaching & Advice 1, which extends the hiring route of 5 December 2026 to every matter). Other earlier steps are information only:
 
-- direct discussion, renegotiation and conflict coaching (domain map, Consensus facilitation & escalation support; Decisions from review, "What is shared on escalation?"); information only;
-- consensus facilitation before escalation, for every matter (steward survey, Coaching & Advice 1).
+- direct discussion, renegotiation and conflict coaching (domain map, Consensus facilitation & escalation support; Decisions from review, "What is shared on escalation?"); information only. The guidance says: "Governance expects direct discussion; Business Support does not verify it." (OUTCOME.md, conflict 4);
+- consensus facilitation before escalation, for every matter; it is the only step Business Support requires or reports as required (steward survey, Coaching & Advice 1; OUTCOME.md, conflict 4).
+
+Any member may escalate once facilitation has failed, and reserved matters are referred; no escalation is blocked for want of direct discussion (OUTCOME.md, conflict 4).
 
 The escalation procedure itself and the "criteria for persistent deadlock" are still "To define" in the operating model (open question 1).
 

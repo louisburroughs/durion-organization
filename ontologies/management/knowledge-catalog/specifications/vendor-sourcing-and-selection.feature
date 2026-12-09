@@ -9,7 +9,8 @@
 #          Procurement; Human Resources, "Personal data stays inside this domain"),
 #          ontologies/management/domain-models/journey-map.md (Choosing and renewing the benefits programme,
 #          stage 3; Buying for the corporation, stage 2),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6, 7 and other 17)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6, 7 and other 17),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 12 and 22)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The approval in these scenarios rests on the capability's candidate mode (AI-led and human-approved; the
 # graph: "a role holder makes each choice because it commits the corporation"). It is not a recorded decision.
@@ -40,11 +41,34 @@ Feature: Vendor sourcing and selection
     Then the quotes and proposals are asked for without any fact about a person
     And the comparison is put to the Corporate buyer
 
-  Scenario: A vendor every product depends on is not selected in Procurement
+  Scenario: A vendor every product depends on is selected only among those the Technical Team has evaluated
     Given a vendor is needed that every product will depend on
-    When the need is put to Procurement for a supplier to be chosen
-    Then no supplier is chosen in Procurement
-    And the vendor is selected in the Technical Team's Component sourcing
+    And the Technical Team has recommended a vendor on build or buy and technical fit
+    When Procurement selects the vendor
+    Then Procurement selects only among vendors the Technical Team has evaluated
+    And Procurement holds the contract and signs it
+    And the supplier risk assessment and exit plan are still conditions of signing
+
+  Scenario: A vendor every product depends on that the Technical Team has not evaluated is not selected
+    Given a vendor is needed that every product will depend on
+    And the Technical Team has not evaluated the vendor Procurement wants
+    When Procurement is to select it
+    Then no supplier is chosen
+    And the matter goes back to the Technical Team
+
+  Scenario: A shared vendor that fails the vendor checks returns to the Technical Team
+    Given Procurement has a vendor every product depends on from the Technical Team's recommendation
+    And its supplier risk assessment or exit plan fails
+    When the contract is to be signed
+    Then it is not signed
+    And the vendor returns to the Technical Team
+
+  Scenario: Supplier risk is a result on record for signature routing
+    Given a vendor contract is to be signed
+    And Procurement has recorded the supplier risk result with the other vendor checks
+    When signature routing checks the results
+    Then it checks only that the results are on record
+    And Legal does not judge the supplier risk
 
   Scenario: The vendor checks run during the assessment and record only their result
     Given a supplier is being assessed for a need of the corporation

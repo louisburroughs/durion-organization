@@ -11,6 +11,7 @@
 # No scenario covers when a failed consensus is a persistent deadlock, what is kept of a check,
 # or the Business Support, Technical and Management Teams as the team guided: all are open
 # questions in the capability entry.
+# The wording on direct discussion follows ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4).
 Feature: Escalation readiness guidance
   A team that cannot reach consensus is helped, at its request,
   to check which resolution steps remain before it escalates to the Management Team.
@@ -48,6 +49,14 @@ Feature: Escalation readiness guidance
     When the team asks which resolution steps remain
     Then the guidance uses only the steps the team says it has taken
     And nothing Coaching & Advice holds about the engagement is told to the team
+
+  Scenario: Governance expects direct discussion and Business Support does not verify it
+    Given a team cannot reach consensus on a matter
+    And the team asks which resolution steps remain
+    When the guidance names direct discussion
+    Then it says that Governance expects direct discussion and that Business Support does not verify it
+    And no escalation is blocked for want of direct discussion
+    And consensus facilitation is the only step named as required
 
   Scenario: Guidance is never a condition of an escalation
     Given a team that cannot reach consensus on a matter has not asked for guidance
