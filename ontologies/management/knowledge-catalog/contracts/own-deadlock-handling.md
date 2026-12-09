@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
 ---
 
 # Own-deadlock handling: capability contract
@@ -94,7 +95,7 @@ Edges to capabilities of `mgmt:journey/escalated-deadlock-resolution` only.
 | --- | --- | --- | --- |
 | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | precedes | Own-deadlock handling | Precondition 2: the team has sought consensus and not reached it. Only when consensus fails, so `precedes` and not `requires` or `triggers` (as the common consensus contract treats Consensus facilitation for the other teams) |
 | Escalated deadlock resolution (`mgmt:capability/escalated-deadlock-resolution`) | precedes | Own-deadlock handling | Same stage 6; `mgmt:journey/mgmt-own-deadlock` "comes from" escalated-deadlock-resolution when the Management Team's own consensus fails. Mere order, and only then. Rests on open question 5 |
-| Own-deadlock handling | precedes | Team decision recording (`mgmt:capability/team-decision-recording`) | Stage 6 before stage 7; in `mgmt:journey/mgmt-own-deadlock`, stage 4 before stage 5. Mere order: how a CEO or CTO outcome is recorded is open there. Team decision recording is to fold into Consensus decision-making (steward survey decision, Team Management 1); the edge would then go to that capability |
+| Own-deadlock handling | precedes | Team decision recording (`mgmt:capability/team-decision-recording`) | Stage 6 before stage 7; in `mgmt:journey/mgmt-own-deadlock`, stage 4 before stage 5. Mere order: how a CEO or CTO outcome is recorded is open there. Team decision recording is kept and narrowed to the record, not folded (conflict 8, A), so the edge stays |
 
 No edge to Decision conflict handling: it is in stage 5 here and in the same stage 4 of `mgmt:journey/mgmt-own-deadlock`, and no source orders the two.
 
