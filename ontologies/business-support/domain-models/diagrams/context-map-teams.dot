@@ -128,6 +128,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   SR -> MT [label="security risk ⇄ risk insight", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   PV -> MT [label="privacy obligations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   RA -> MT [label="legal advice and case support on disputes", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  RA -> MT [label="legal advice on financing documents, on request", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   CS -> MT [label="contract drafting for shared vendors", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   SO -> MT [label="emergency referrals (incl. unanswered\nalerts), declaration and coordination", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   TMC -> MT [label="code of conduct, conflict-of-interest rule", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];

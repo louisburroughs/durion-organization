@@ -106,6 +106,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   SU -> MT [label="a customer's dispute of a stop", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   SC -> MT [label="final invoices of ended vendors, and the cards that pay them", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PU -> MT [label="requests to screen a vendor at selection", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  PU -> MT [label="a team vendor's risk, in the team's own risk report", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   MB -> MT [label="places offered to people affected by a collective measure", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   MB -> MT [label="exit feedback in aggregate", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   MB -> MT [label="agreed moves between teams, member's agreement, withdrawal", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];

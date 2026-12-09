@@ -221,6 +221,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Customer support | A customer's dispute of a stop for non-payment | Out to the Management Team |
 | Product succession & continuity | Final invoices of ended vendors, and the cards that pay them | Out to the Management Team |
 | Purchasing & outside services | Requests to screen a vendor at selection | Out to the Management Team |
+| Purchasing & outside services | A team vendor's risk, carried in the team's own risk report (decided 9 December 2026, open point 2) | Out to the Management Team |
 | Membership & hiring | Places offered to people affected by a collective measure | Out to the Management Team |
 | Membership & hiring | Exit feedback in aggregate | Into the Product Team |
 | Membership & hiring | An agreed move between teams, the member's agreement, or its withdrawal | Out to the Management Team |
@@ -273,7 +274,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Knowledge acquisition & practitioner research | Privacy referral of research or assessment work | Out to the Business Support Team |
 | Team budget & P&L | Dispute of a figure that feeds pay | Out to the Business Support Team |
 | Sales & customer contracts | Contracts for the signature-limit check; signature within the limit, or routing above it to the Management Team | Two-way |
-| Purchasing & outside services | Vendor contracts for the signature-limit check; signature within the limit, and the signature result back | Two-way |
+| Purchasing & outside services | Vendor contracts for the signature-limit check, which confirms only that the results that apply to the route are on record, without judging them; a team's own vendor contract within its limits needs no Procurement supplier risk result (decided 9 December 2026, open point 2); signature within the limit, and the signature result back | Two-way |
 | Purchasing & outside services | Requests for support with a single team vendor's exit | Out to the Business Support Team |
 | DevOps | Legal holds to preserve before a product's switch-off | Into the Product Team |
 | Product succession & continuity | Signed contract-ending notices | Into the Product Team |

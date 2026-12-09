@@ -40,6 +40,6 @@ Notes read: `tech-architecture-standards.md`, `tech-talent-development.md`, `tec
 ## Check results for the Technical files
 
 - `python3 scripts/validate_graphs.py`: 4 graph files, 0 errors, 0 warnings.
-- `python3 scripts/validate_catalog.py`: 0 errors in the Technical files (one error line is reported overall; see below).
+- `python3 scripts/validate_catalog.py`: 0 errors.
 - `python3 scripts/validate_tools.py`: 2 errors, both Management's: `mgmt:permission/technical-team-placement/record-placement-decline` is missing from Management's `permissions.yaml` and `access-capabilities.yaml` (needs `generate_tools.py`, not run here). Technical files: none.
 - Left for the generators (not run): `capability-map.md` line 220 and the `index.md` files.

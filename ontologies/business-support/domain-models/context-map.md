@@ -160,7 +160,7 @@ Click the diagram to open it full size.
 
 ## 4. Other Durion teams
 
-<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Business Support interfaces with other Durion teams: 48 with the Product Teams, 21 with the Technical Team and 63 with the Management Team" width="100%"></a>
+<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Business Support interfaces with other Durion teams: 48 with the Product Teams, 21 with the Technical Team and 64 with the Management Team" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -211,7 +211,7 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Data governance & stewardship | The approved assessment of a wrong catalog entry, to Catalog stewardship & change control | Out to the team |
 | Security policy & risk | Requests from Product engineering for an exception to a security policy (among them data other than synthetic or masked data in a sandbox); the decision back | Two-way |
 | Product economics & profit participation | Dispute of a figure that feeds pay, from Team budget & P&L | Into Business Support |
-| Contract support | Sales and vendor contracts for the signature-limit check and signature within the limit; above the limit, routed to Management Team signature; the signature result back | Two-way |
+| Contract support | Sales and vendor contracts for the signature-limit check and signature within the limit; above the limit, routed to Management Team signature; the signature result back. The check confirms only that the results that apply to the route are on record, without judging them; a Product Team's own vendor contract within its limits needs no Procurement supplier risk result (decided 9 December 2026, open point 2) | Two-way |
 | Contract support | Support with a single team vendor's exit, requested by Purchasing & outside services | Two-way |
 | Contract support | Signed contract-ending notices, to Product succession & continuity | Out to the team |
 | Intellectual property support | The approved inventory from Catalog stewardship & change control, for recording the bundle as Durion IP by notice | Two-way |
@@ -269,6 +269,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Security policy & risk | security risk; risk insight back | Two-way |
 | Privacy & data protection | privacy obligations | Two-way |
 | Regulatory & compliance advisory | Legal advice and case support on disputes and litigation | Out to the team |
+| Regulatory & compliance advisory | Legal advice on financing documents, on request, to Finance & Investor Relations (New investor relations, Capital planning or Existing investor relations, whichever is named as instructing); Legal does not instruct financing counsel (decided 9 December 2026, open point 5) | Out to the team |
 | Contract support | Contract drafting for vendors every product depends on | Out to the team |
 | Security operations & incident response | Emergency referrals to the Management Team, including an unanswered alert escalated by the emergency route to Enterprise risk; its emergency declaration and coordination back | Two-way |
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support |
