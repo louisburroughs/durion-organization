@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
 ---
 
 # Mandatory change tooling
@@ -74,7 +75,8 @@ Following from the capability's candidate mode (not a decision):
 Not settled; each is an open question:
 
 - What help a team that is stuck receives from this capability (gap, same journey, stage 6).
-- The tooling cannot be ready in time for the fixed date (existing code `tech.undecided.fixed-date-cannot-be-met`).
+
+Settled by the open register (tech-078, 9 December 2026): when the tooling cannot be ready by the fixed date, Shared services management is told on the same row as for a late method (code `tech.not-ready.mandatory-change-tooling-late`, to be defined); the tooling still binds only if approved as a standard.
 
 ## Rules it depends on
 
@@ -106,4 +108,4 @@ Not settled; each is an open question:
 5. *Closed* (Delivery Practices & Tooling 4): as pipeline tooling, a release reaches the Product Teams directly on the row "pipeline tooling, CI checks"; the row to Shared services management still carries the tooling there for tracking.
 6. Whether the tooling is supplied to every Product Team only, or to every team (the context-map rows say "every team"; the Management decision says "every Product Team").
 7. What help a team that is stuck receives from this capability, short of doing the work (gap, *Supplying tooling for a mandatory cross-team change*, stage 6).
-8. What follows when the tooling cannot be ready in time for the fixed date (`tech.undecided.fixed-date-cannot-be-met`; no rule). Architecture & Standards 14 says Shared services management is told of a late *method*; it does not say the same of late tooling, so this stays open.
+8. *Closed* (open register, tech-078): Shared services management is told when the tooling cannot be ready by the fixed date, on the same row as for a late method; the tooling still binds only if approved as a standard. Earlier text: Architecture & Standards 14 says Shared services management is told of a late *method*; it did not say the same of late tooling (`tech.undecided.fixed-date-cannot-be-met`, no longer used by this capability).

@@ -77,6 +77,18 @@ Feature: Enterprise risk register
     And no separate vendor risk report or periodic financial risk report from the team is recorded
     And Enterprise risk produces no per-vendor result
 
+  Scenario: A Product Team's delivery risk and AI-agent risk join its periodic report, and an event keeps its own route
+    Given a Product Team has a delivery risk and an AI-agent risk to report in the cycle
+    When the team approves its one risk report for the cycle
+    Then both risks are in that report as periodic inputs
+    And an AI-agent incident, a customer data loss or an emergency is not held back for the report but reaches Enterprise risk over its own route
+
+  Scenario: The Technical Team agrees its risk report by consensus before it is sent
+    Given the Technical Team has a risk report for the cycle
+    When the team has not yet agreed it by consensus
+    Then the report is not sent to Enterprise risk
+    And the report sent says so where there is no risk
+
   Scenario: A group too small to hide a person is recorded only as merged or withheld with its reason
     Given a contributing subdomain reports a trend about people in aggregate
     When a group in the trend is too small to hide a person

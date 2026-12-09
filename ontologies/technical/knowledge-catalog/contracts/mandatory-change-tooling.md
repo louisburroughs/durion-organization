@@ -21,6 +21,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-031)
 ---
 
 # Mandatory change tooling: capability contract

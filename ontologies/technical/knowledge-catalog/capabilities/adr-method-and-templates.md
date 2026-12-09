@@ -15,6 +15,7 @@ sources:
   - tech:catalog/capability/adr-and-ddr-practice
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-057)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
 ---
 
@@ -65,7 +66,6 @@ Settled by the guidelines, a domain map, a context map or a catalog rule:
 
 Not settled; each is an open question:
 
-- What the agreed link with DDR practice carries (open question 1).
 - How the method reaches Product Teams (open question 2).
 - How teams learn that the method changed (open question 3).
 
@@ -96,7 +96,7 @@ No legal point arises: the method is internal practice. Whether architecture dec
 
 ## Open questions
 
-1. **Where ADR practice sits.** Settled: ADR practice sits in Architecture decision practice (ADRs) and DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10). What the link carries is not defined, and the Specification & contract methods row in the Technical domain map still says "ADR and DDR practice".
+1. **Where ADR practice sits.** Settled: ADR practice sits in Architecture decision practice (ADRs) and DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10). Decided 9 December 2026 (tech-057): the ADR-DDR link carries identifiers only, in both directions (the id and status of the ADR or DDR, and for a DDR the ADR it should be read with), and no text; the ADR's link to its business decision stays in `business-decision-traceability`; neither practice changes or approves the other's records. The Technical domain map's wording "ADR and DDR practice" for Specification & contract methods is for the steward to correct.
 2. **How the method reaches Product Teams.** The graph relates the capability to the Product Team's Product engineering, but no context-map row in either team carries the ADR method to a Product Team; `tech.undecided.adr-method-route-to-teams-not-agreed`.
 3. **Notice of a changed method.** No capability tells teams that the ADR method changed; `tech.undecided.adr-method-change-notice-not-defined`.
 4. **Which Product Team capability records ADRs.** "pt:capability/model-decision-record may concern model (DDR) decisions rather than architecture decisions; no Product Team capability explicitly records ADRs" (gap, `tech:journey/architecture-decision-recording`, stage 2). Needs agreement from `pt-product-development`. What the ADR links to is settled: the team's consensus record (Product Development 16).

@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-083)
 ---
 
 # Sourcing strategy and spend overview: capability contract
@@ -101,7 +102,7 @@ None reported. Vendor sourcing and selection (`mgmt:capability/vendor-sourcing-a
 ## Open questions
 
 1. The three hand-overs this capability rests on (from Payables, from Product Teams, to Business Support's Sourcing & purchasing) have no context-map row (entry, open questions 1 to 3).
-2. Decided (Shared Operations 8): the teams' own purchases are shown from Payables' records, with no new duty on teams, and a team vendor's risk goes to Enterprise risk. Needs agreement from `pt-finance`. The rows from Payables and to Enterprise risk are still missing.
+2. Decided (Shared Operations 8): the teams' own purchases are shown from Payables' records, with no new duty on teams, and a team vendor's risk goes to Enterprise risk. Agreement from `pt-finance` given on 9 December 2026 (pt-083): the overview is built from Payables' records of team purchases, adds no reporting duty to the team, and guarantee 10 of the Product Team's `product-purchasing` stands. The rows from Payables and to Enterprise risk are still missing.
 3. Guarantees 2 and 3 rest on a candidate mode; who approves a category approach is open (entry, open question 9).
 4. Whether a later declined draft leaves an earlier approved approach standing: not recorded.
 5. Whether the overview carries personal data (entry, open question 8).
