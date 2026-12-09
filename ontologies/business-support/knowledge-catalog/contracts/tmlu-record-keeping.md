@@ -54,7 +54,7 @@ Promises the Business Support Team and each of its members that a negotiated TML
 
 ## Preconditions
 
-1. For recording a TMLU: the person is a member of the Business Support Team, and the member and the rest of the team have negotiated the commitments, agreed the TMLU by consensus and passed it on to be recorded ("A new member's negotiated first TMLU is recorded in the team's own TMLU records", Given; "A TMLU the team has not agreed by consensus is not recorded"; made true by `bss:capability/tmlu-negotiation`, guarantee 1 of its contract; steward survey, Team Management 5).
+1. For recording a TMLU: the person is a member of the Business Support Team, and the member and the rest of the team have negotiated the commitments, those affected (the member and the colleagues the TMLU affects) have agreed the TMLU and it is passed on to be recorded ("A new member's negotiated first TMLU is recorded in the team's own TMLU records", Given; "A TMLU those affected have not agreed is not recorded"; conflict 20; made true by `bss:capability/tmlu-negotiation`, guarantee 1 of its contract; steward survey, Team Management 5).
 2. For closing a record: the member has left, or is leaving, the team (`bss:journey/member-resignation`, stage 4; `bss:journey/member-departure-other-separation`, stage 3). No scenario: what closing does is Open (open question 6).
 3. For disposal: the period the retention schedule sets for the record has passed, and no legal hold covers it ("A TMLU record is not disposed of before the retention schedule allows it"; "A legal hold suspends the disposal of TMLU records"; the rules are set in Records management & retention).
 
