@@ -10,8 +10,8 @@
 #          ontologies/business-support/domain-models/journey-map.md ("Handling a member's resignation", stages 3 to 5;
 #          "Covering a member's long absence", stages 1 and 2; "Granting, changing and removing a person's access", stage 6);
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
-# Decided 7 December 2026 (steward survey, Data Management & Security 8): the team's handover comes first, then
-#          access revocation; the team reallocates a departing member's responsibilities by consensus and records
+# Decided 7 December 2026 (steward survey, Data Management & Security 8; conflict 2, 9 December 2026): the team's handover is planned first, then
+#          access revocation when the departure takes effect; the team reallocates a departing member's responsibilities by consensus and records
 #          membership changes in Membership & hiring.
 # Not specified because undecided: what the team hands over at the "handover of shared secrets"; how the team
 #          learns of a departure it did not start or of a long absence; a responsibility no remaining member takes;
@@ -37,10 +37,12 @@ Feature: Member departure handover
     And it is shown as open
 
   # Steward survey, Data Management & Security 8 (7 December 2026).
-  Scenario: The handover comes before access revocation
+  Scenario: The handover is planned first and revocation does not wait for it
     Given a member of the Business Support Team is leaving or moving to another team
     When the member's responsibilities, commitments and work in progress are handed over
-    Then the member's access is revoked in Identity & access management only after the handover
+    Then the handover is planned to finish before the departure takes effect
+    And the member's access is revoked in Identity & access management when the departure takes effect
+    And a handover not finished by then continues from preserved records and break-glass custody
     And the membership change is recorded in Membership & hiring, not by the handover
 
   Scenario: Nothing is reallocated until a remaining member has agreed to take it

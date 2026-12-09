@@ -149,5 +149,6 @@ control status", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   AC -> CO [label="fraud findings", color="#2b4c78", fontcolor="#1c2e48"];
   NIR -> CO [label="compliance gate ⇄ result;\nregulator inquiries", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   EIR -> CO [label="compliance gate ⇄ result;\nregulator inquiries", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  CO -> SSM [label="change declared mandatory\non a legal obligation, with its date", color="#2b4c78", fontcolor="#1c2e48"];
   GV -> CO [label="outside auditor's findings", color="#2b4c78", fontcolor="#1c2e48"];
 }

@@ -232,6 +232,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Project management | Notice that a method or tooling for a mandatory change cannot be ready by the fixed date | Out to the team |
 | Automation & agent tooling | An account under the shared contract with an AI model provider; the provider selection | Two-way |
 | Component sourcing (build or buy) | Supplier-risk findings for the watch | Into the Technical Team |
+| Component sourcing (build or buy) | A vendor that fails the supplier risk assessment or exit plan, or a different vendor Procurement wants, returned for a new recommendation | Into the Technical Team |
 
 ## Editing the diagrams
 

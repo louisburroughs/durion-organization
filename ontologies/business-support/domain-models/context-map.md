@@ -160,7 +160,7 @@ Click the diagram to open it full size.
 
 ## 4. Other Durion teams
 
-<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Business Support interfaces with other Durion teams: 48 with the Product Teams, 21 with the Technical Team and 64 with the Management Team" width="100%"></a>
+<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Business Support interfaces with other Durion teams: 48 with the Product Teams, 21 with the Technical Team and 63 with the Management Team" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -256,7 +256,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Service catalog & service levels | service agreements | Two-way |
 | Product economics & profit participation | team books & actuals | Into Business Support |
 | Product economics & profit participation | profit rules ⇄ allocations; calculated figures for confirmation against the books and the confirmation back; disputes on the rules passed on | Two-way |
-| Consensus facilitation & escalation support | escalation: steps already taken, also on Governance's request | Two-way |
+| Consensus facilitation & escalation support | escalation: steps already taken, also on Governance's request, with consensus facilitation required and direct discussion not verified by Business Support | Two-way |
 | Consensus facilitation & escalation support | Coaching through the Management Team's own deadlocks | Two-way |
 | Service catalog & service levels | limits: outside buying, signature, pricing | Into Business Support |
 | Contract support | contracts above delegated limits | Out to the team |
@@ -293,12 +293,11 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Security policy & risk | Security and access policies, to Workplace technology & support | Out to the team |
 | Product economics & profit participation | The effect of a profit-rule or pricing-limit change, explained before the effective date, to Team budget | Out to the team |
 | Product economics & profit participation | Advice on the cost allocation method in, the method as set out back, with Accounting & financial reporting | Two-way |
-| Pricing, budgeting & expense advisory | The team's spend report (supplier, expense and card spend), from Payables | Into Business Support |
 | Contract support | The list of signatories within the delegated limits, from Governance | Into Business Support |
 | Contract support | A sale's terminations and assignments, sent straight to Management Team signature in Governance | Out to the team |
 | Contract support | An obligation question that became a dispute, passed whole to Disputes & claims | Out to the team |
 | Regulatory & compliance advisory | The party's screening result, from Compliance | Into Business Support |
-| Intellectual property support | Durion's IP record, kept for Product portfolio management | Out to the team |
+| Intellectual property support | Durion's one IP record, kept for Product portfolio management (no second register) | Out to the team |
 | Marketing methods & training | Market and competitor research methods, for Strategy | Out to the team |
 | Business analytics methods & training | Reporting standards needed for company-wide reporting, for Standards' approval | Out to the team |
 | People-practice training & materials | The published obligations register (employment obligations), read directly from Compliance | Into Business Support |

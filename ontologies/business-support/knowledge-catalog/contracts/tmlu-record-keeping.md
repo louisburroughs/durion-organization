@@ -23,6 +23,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
 ---
 
 # TMLU record keeping: capability contract
@@ -34,7 +35,7 @@ Promises the Business Support Team and each of its members that a negotiated TML
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The negotiated commitments | What the member and the rest of the team have negotiated as the member's commitments | Responsibilities & TMLUs (`bss:capability/tmlu-negotiation`, its first output) | yes; held in the team's own TMLU records | when a first or revised TMLU is recorded |
-| That the team has agreed the TMLU | That the member and the team agreed the TMLU by consensus (steward survey, Team Management 5) | Consensus decisions & escalation, same domain | yes | when a first or revised TMLU is recorded |
+| That the team has agreed the TMLU | That the member and the colleagues the TMLU affects agreed the TMLU; whole-team consensus only for a dispute (steward survey, Team Management 5; conflict 20) | Consensus decisions & escalation, same domain | yes | when a first or revised TMLU is recorded |
 | Evidence of delivered work | Which matched work a member delivered, for the member's TMLU review | Project management (`bss:capability/work-to-commitment-matching`, `bss:capability/progress-tracking`; steward survey, Team Management 8) | yes | when a TMLU review asks |
 | That the member has left the team | That the person is no longer, or will no longer be, a member of the Business Support Team; never the reason | Membership & hiring (Business Support membership coordinator), same domain; for a departure the team did not start, Open | yes | when a record is to be closed |
 | The retention schedule | How long a TMLU record is kept and when it is disposed of | Records management & retention, Data Management & Security (graph relation). No context-map row (open question 1); no period is recorded (open question 2) | no | when disposal is asked for |
@@ -77,7 +78,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | --- | --- | --- | --- |
 | A TMLU is to be recorded for a person who is not a member of the Business Support Team | `bss.not-ready.own-tmlu-record-person-not-a-team-member` | Nothing is recorded | Wait until the person has been handed to the team as its member |
 | A TMLU is to be recorded and no negotiated commitments have been passed on from TMLU negotiation | `bss.not-ready.own-tmlu-commitments-not-passed-on` | Nothing is recorded as the member's TMLU; a current TMLU stands | Have the commitments negotiated (TMLU negotiation), then start again |
-| A TMLU is to be recorded and the team has not agreed it by consensus | `bss.declined.own-consensus-not-reached` (exists) | Nothing is recorded as the member's TMLU; a current TMLU stands (precondition 1) | Reach consensus in Consensus decisions & escalation; for a first TMLU the team cannot agree, see TMLU negotiation (mediation, then Governance) |
+| A TMLU is to be recorded and those affected have not agreed it | `bss.declined.own-consensus-not-reached` (exists) | Nothing is recorded as the member's TMLU; a current TMLU stands (precondition 1) | Reach consensus in Consensus decisions & escalation; for a first TMLU the team cannot agree, see TMLU negotiation (mediation, then Governance) |
 | A record is asked for, closed, held or disposed of, and the team keeps no TMLU record for that member | `bss.not-found.own-tmlu-record-not-found` | Nothing changes | Check which member is meant; a member with no recorded TMLU has no record |
 | The content of a member's TMLU is asked for outside the team's own TMLU records | `bss.not-permitted.own-tmlu-content-stays-in-team-records` (exists) | No content is given; a fact about the record may be read (guarantee 2) | Read the fact only; originals for termination cases are Governance's |
 | The content of a member's TMLU is asked for by another member of the team, and no rule says who in the team may see it | `bss.undecided.own-tmlu-record-access-within-the-team` | Open | Stop and raise the open question (open question 3) |
@@ -123,7 +124,7 @@ The edge `bss:capability/work-to-commitment-matching` requires `bss:capability/t
 2. How long a TMLU record is kept, from when the period runs, and whether earlier versions follow it. Precondition 3 cannot be checked until the schedule sets a period.
 3. Who in the team may see the content of a member's TMLU, and whether an AI agent may read TMLU records at all.
 4. What the TMLU procedures require of a record.
-5. Settled; no longer open: the team agrees a TMLU by consensus before it is recorded (steward survey, Team Management 5, 7 December 2026).
+5. Settled; no longer open: those affected (the member and the colleagues the TMLU affects) agree a TMLU before it is recorded; whole-team consensus only for a dispute (steward survey, Team Management 5, 7 December 2026; conflict 20).
 6. What closing a record does, and what becomes of the record of a member who transfers.
 7. When and how custody of an original passes to Governance in a termination case, and what stays with the team.
 8. Settled; no longer open: Project management reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8, 7 December 2026). Which facts beyond capacity and availability count is not listed.

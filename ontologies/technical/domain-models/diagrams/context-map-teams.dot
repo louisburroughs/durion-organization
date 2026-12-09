@@ -155,6 +155,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TMP -> MT [label="mandatory-change method or tooling not ready by the date", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   AU -> MT [label="AI model provider account ⇄ provider selection", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   CO -> MT [label="supplier-risk findings for the watch", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  CO -> MT [label="a failing vendor returned for a new recommendation", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   { rank=same; TR GV PK PO LB OM SM PR SC OQ DA MG AU }
   { rank=same; RA AD TS RF CO CI OB AC OA MS AP DX TMC TMM TMR TMP TMB }
   { rank=max; PTM BST MT }

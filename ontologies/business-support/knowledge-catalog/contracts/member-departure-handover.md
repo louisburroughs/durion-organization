@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
 ---
 
 # Member departure handover: capability contract
@@ -61,7 +62,7 @@ Promises the Business Support Team that, when one of its members leaves or start
 6. The capability ends no employment and settles nothing of the employment side ("The handover does not end the employment or change the member's access"; `mgmt:catalog/invariant/only-management-ends-employment`).
 7. The capability removes, grants and moves no access: the member's access is removed in Identity & access management, under the access policy (same scenario; `bss:catalog/policy/access-follows-access-policy`).
 8. What is still open, and what was reallocated to whom, can be read afterwards in Responsibilities & TMLUs (Outputs; *Proposed* shape, no scenario covers it).
-9. For a member who leaves or moves, the team's handover comes first and access revocation in Identity & access management after it ("The handover comes before access revocation"; steward survey, Data Management & Security 8).
+9. For a member who leaves or moves, the team plans its handover to finish before the departure takes effect, and access revocation in Identity & access management follows; revocation is not held back by an unfinished handover, which continues from preserved records and break-glass custody (steward survey, Data Management & Security 8; conflict 2).
 10. A departing member's responsibilities are recorded as reallocated only on the team's consensus; the team, not Identity & access management, keeps its responsibilities, and the membership change is recorded in Membership & hiring, not here ("A departing member's responsibilities are reallocated by the team's consensus"; steward survey, Data Management & Security 8).
 
 ## Error behaviour
@@ -119,7 +120,7 @@ Not reported, because the sources do not show it:
 1. No context-map row carries anything between Responsibilities & TMLUs and Identity & access management, Employment & separation or Payroll & benefits; the graph's relations are candidates (entry, open question 1).
 2. How the team learns of a departure it did not start or of a long absence, and what it is told. Precondition 2 cannot be checked for those cases until it is decided (entry, open question 2).
 3. What the "handover of shared secrets" asks of the team, and whether a taking member is given the access a reallocated responsibility needs through this capability or by a request of their own (entry, open question 3).
-4. Settled; no longer open: the handover comes before access revocation (guarantee 9; steward survey, Data Management & Security 8, 7 December 2026).
+4. Settled; no longer open: the handover is planned first and revocation takes effect with the departure (guarantee 9; steward survey, Data Management & Security 8, 7 December 2026; conflict 2).
 5. The line between this capability, Responsibility allocation and Responsibility cover planning; and how a reallocated commitment reaches the taking member's TMLU (entry, open questions 5 and 6). Settled for a member who leaves or moves: the reallocation is a consensus decision of the team (guarantee 10; steward survey, Data Management & Security 8); still open for cover in a long absence (entry, open question 7). The hand-overs to them stay inside Team Management, where a model may be shared.
 6. No remaining member takes a responsibility, and whether that states a staffing need (entry, open question 8).
 7. The member cannot take part in the handover (entry, open question 9).

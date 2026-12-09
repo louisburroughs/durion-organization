@@ -115,7 +115,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   SC -> MT [label="service agreements", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   PE -> MT [label="team books & actuals", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   PE -> MT [label="profit rules ⇄ allocations;\nfigures confirmed against the books", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
-  CF -> MT [label="escalation: steps already taken,\nalso on Governance's request", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  CF -> MT [label="escalation: steps already taken,\nalso on Governance's request;\nfacilitation required,\ndirect discussion not verified", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   CF -> MT [label="coaching through the Management\nTeam's own deadlocks", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   SC -> MT [label="limits: outside buying, signature, pricing", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   CS -> MT [label="contracts above delegated limits", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
@@ -187,12 +187,11 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   SR -> MT [label="security and access policies", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PE -> MT [label="effect of a profit-rule or\npricing-limit change", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PE -> MT [label="cost allocation method advice", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
-  FA -> MT [label="team spend report", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   CS -> MT [label="signatories within delegated limits", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   CS -> MT [label="a sale's terminations and assignments", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   CS -> MT [label="obligation question become a dispute", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   RA -> MT [label="party's screening result", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
-  IP -> MT [label="Durion's IP record", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  IP -> MT [label="Durion's one IP record", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   MM -> MT [label="market and competitor research methods", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   AN -> MT [label="reporting standards for approval", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PT -> MT [label="obligations register (employment)", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];

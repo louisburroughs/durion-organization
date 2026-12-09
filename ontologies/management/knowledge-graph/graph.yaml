@@ -2173,7 +2173,7 @@ nodes:
   - id: mgmt:capability/team-decision-recording
     type: Capability
     label: "Team decision recording"
-    description: "Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them."
+    description: "Keeping the Management Team's decision record: the store of its decisions and the reasoning behind them, so members and later work can rely on them."
     props:
       status: candidate
       basis: proposal
@@ -36133,12 +36133,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)"
       note: "Offboarding starts the recovery of the leaver's devices."
-  - from: mgmt:capability/offboarding
-    to: bss:capability/access-revocation
-    type: triggers
-    props:
-      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)"
-      note: "Offboarding gives the leaver signal that starts access revocation."
   - from: mgmt:capability/joiner-and-leaver-setup
     to: bss:capability/access-revocation
     type: triggers
@@ -36726,3 +36720,21 @@ edges:
     type: uses
     props:
       stage: 4
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)"
+      note: "Compliance declares a change whose basis is a legal obligation; Shared services management then publishes and tracks it."
+  - from: mgmt:capability/consensus-decision-making
+    to: mgmt:capability/team-decision-recording
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)"
+      note: "The team's consensus outcome is itself the entry in the decision record; the existing requires edge from team-decision-recording stays."
+  - from: mgmt:capability/signing-authority-register
+    to: bss:role/delegated-contract-signatory
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)"
+      role: "Governance's list names the Contract support role that signs within the limit"

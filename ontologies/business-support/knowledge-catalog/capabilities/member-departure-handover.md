@@ -14,6 +14,7 @@ sources:
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/contract/access-revocation
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
 ---
 
 # Member departure handover
@@ -72,7 +73,7 @@ Settled by the sources:
 - **The handover does not remove, grant or move access.** Identity & access management "grants, reviews and revokes access under the access policy" (domain map, Decisions from review, 4 December 2026; [Access follows the access policy](../policies/access-follows-access-policy.md)). The graph's relation says only that access is revoked or transferred there.
 - **A person agrees to take each responsibility.** AI may list the open work and commitments; it reallocates nothing (graph mode and mode reason, candidates).
 - **The cover is the team's own to arrange.** "Each team manages its own" key-person dependency, "including the Management, Business Support and Technical Teams" (domain map, Decisions from review).
-- **The handover comes before access revocation.** For a member who leaves or moves, the team's handover comes first, then revocation in Identity & access management (steward survey, Data Management & Security 8, 7 December 2026).
+- **The handover is planned to finish before access revocation, and revocation does not wait for it.** For a member who leaves or moves, the team plans its handover first, then revocation follows in Identity & access management; access is revoked when the departure takes effect, and a handover not finished by then continues from preserved records and break-glass custody (steward survey, Data Management & Security 8, 7 December 2026; conflict 2, The Board, 9 December 2026).
 - **The team keeps its responsibilities and its membership.** A departing member's responsibilities are reallocated by the team's consensus, and the membership change is recorded in Membership & hiring (same decision).
 
 Not settled; each is an open question:
@@ -114,7 +115,7 @@ That a member is leaving or is on long absence, which responsibilities and commi
 1. **No context-map row carries anything between Responsibilities & TMLUs and Identity & access management, Employment & separation or Payroll & benefits.** The only row from Team Management to the Management Team for a departure is "Membership & hiring | A team member's resignation, passed on for the employment side". The graph's relations are candidates.
 2. **How the team learns of a departure it did not start, or of a long absence, and what it is told.** Gaps in `bss:journey/member-departure-other-separation` (stage 1), `bss:journey/long-absence-cover` (stage 1) and `mgmt:journey/death-in-service` (stage 1).
 3. **What "handover of shared secrets" asks of the team.** The stage in `bss:journey/person-access-lifecycle` uses this capability, but no source says what a shared secret is, what the team hands over, to which role, or whether "transfer of the member's access" means that a remaining member is given the access a reallocated responsibility needs.
-4. Settled; no longer open: the handover comes before access revocation (steward survey, Data Management & Security 8, 7 December 2026). `bss:journey/person-access-lifecycle` still puts revocation at stage 5 and this handover at stage 6; the reordering is listed for the graph.
+4. Settled; no longer open: the handover is planned first, and access is revoked when the departure takes effect even if the handover is unfinished (steward survey, Data Management & Security 8, 7 December 2026; conflict 2). `bss:journey/person-access-lifecycle` still puts revocation at stage 5 and this handover at stage 6; the reordering is listed for the graph.
 5. **Where this capability ends and Responsibility allocation and Responsibility cover planning begin.** The three are used together in one stage of three journeys; the graph gives no line between "reallocating" here and "deciding which member carries which of the team's responsibilities" there.
 6. **How a reallocated commitment reaches the taking member's TMLU.** `bss:journey/responsibility-reallocation` renegotiates affected TMLUs; the departure journeys have no such stage.
 7. Settled for a member who leaves or moves: the team reallocates the responsibilities by consensus (steward survey, Data Management & Security 8, 7 December 2026). Still open: whether cover for a long absence is a consensus decision, or an agreement between the members concerned.

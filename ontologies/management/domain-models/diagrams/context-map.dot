@@ -144,7 +144,7 @@ decisions ⇄ proposals", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, di
   TA -> PT [label="hiring procedures & conditions ⇄ hires", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   RV -> TT [label="billing requirements ⇄
 standard billing service", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  GV -> BST [label="delegated limits & signatories, TMLU procedures, steps-taken\nrequests ⇄ contracts above limits, sale terminations\n& assignments, escalation steps", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  GV -> BST [label="delegated limits & signatories, TMLU procedures, steps-taken\nrequests ⇄ contracts above limits, sale terminations\n& assignments, escalation steps (facilitation required,\ndirect discussion not verified)", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   TA -> BST [label="role & pay frameworks ⇄
 screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   CO -> BST [label="legal & privacy obligations;\nobligations register ⇄ changes in the law", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
@@ -156,7 +156,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   AC -> BST [label="profit rules, confirmation ⇄\nallocations, disputes on the rules", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   BC -> BST [label="marketing methods,\ntemplates, training", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   ST -> BST [label="analytics methods, training", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
-  PM -> BST [label="IP decisions, IP record kept ⇄\nIP assignments & registrations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  PM -> BST [label="IP decisions, one IP record kept ⇄\nIP assignments & registrations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   ER -> BST [label="security risk ⇄\nrisk insight", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   TA -> TT [label="new hires placed", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   TR -> TT [label="advancement & transfer outcomes,\nmentor shortfall, role-changing outcomes", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
@@ -228,7 +228,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   ST -> BST [label="market & competitor\nresearch methods", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SD -> BST [label="reporting standards; security\npolicies for the check", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   CO -> BST [label="employment obligations, screening\nresults ⇄ privacy review in inquiries", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  PY -> BST [label="spend reports for advice ⇄ confirmed\norders & card spend, training bought", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  PY -> BST [label="spend reported against the team's budget ⇄ confirmed\norders & card spend, training bought", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> BST [label="service agreement & first-TMLU\nescalations ⇄ perspective, outcome", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   TA -> BST [label="selected hires, applicant record,\nrequests for an unpublished role", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   TR -> BST [label="exit feedback in aggregate ⇄\nagreed moves between teams", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
@@ -242,6 +242,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   ES -> TT [label="places offered in a\ncollective measure", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PB -> TT [label="fact of a long absence ⇄\nbonus allocations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   ER -> TT [label="risk report per cycle,\ninsurable losses ⇄ risk insight", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  PRC -> TT [label="a failing vendor returned for a\nnew recommendation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   PRC -> TT [label="provider accounts, supplier-risk findings\n⇄ AI model provider selection", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> TT [label="TMLU procedures ⇄ original\nTMLU for a termination case", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   SSM -> TT [label="service reviews ⇄ adoption or decline;\nnotice a method or tooling will be late", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];

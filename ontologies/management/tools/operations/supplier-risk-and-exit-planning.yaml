@@ -115,7 +115,7 @@ operations:
     errors:
       - "mgmt.not-ready.supplier-risk-assessment-not-accepted"
       - "mgmt.not-permitted.product-team-own-vendor"
-      - "mgmt.not-permitted.shared-vendor-selected-in-technical-team"
+      - "mgmt.not-permitted.shared-vendor-not-evaluated-by-technical-team"
       - "mgmt.undecided.supplier-risk-criteria-not-defined"
       - "mgmt.undecided.replacement-vendor-request-not-agreed"
       - "mgmt.undecided.vendor-exit-data-return"

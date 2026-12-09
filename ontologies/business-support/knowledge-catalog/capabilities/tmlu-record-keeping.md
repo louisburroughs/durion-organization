@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
 ---
 
 # TMLU record keeping
@@ -74,7 +75,7 @@ Settled by a source:
 - **The team sets no retention rule and no hold.** Records management & retention sets the rules and whoever holds the record carries them out ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)). Legal, Disputes & claims and Compliance may each request a hold from Records management & retention (domain map, Decisions from review).
 - **A legal hold needs no approval in the team.** Records management & retention sets hold rules and the team, as holder, carries them out; no role in the team approves or can withhold a hold (steward survey, Coaching & Advice 12, 7 December 2026). The graph's mode reason, which asks for a role holder's approval, states the old position.
 - **The original for a termination case is the Management Team's to hold** (domain map, Decisions from review).
-- **A TMLU is agreed by consensus before it is recorded.** First responsibilities are allocated by consensus, then the first TMLU is negotiated and agreed by consensus, then recorded (steward survey, Team Management 5, 7 December 2026).
+- **A TMLU is agreed by those affected before it is recorded.** First responsibilities are allocated by consensus, then the first TMLU is negotiated and agreed by those affected (the member and the colleagues the TMLU affects; whole-team consensus only for a dispute), then recorded (steward survey, Team Management 5, 7 December 2026; conflict 20, The Board, 9 December 2026).
 - **Matching receives commitment facts only.** Work-to-commitment matching, in Project management, receives capacity and availability, never the content of a TMLU; evidence of delivered work comes to the Business Support TMLU record keeper (steward survey, Team Management 8).
 
 Not settled; each is an open question:
@@ -117,7 +118,7 @@ A member's TMLU and everything in it are personal to the member and confidential
 2. **How long a TMLU record is kept**, from when the period runs, and whether earlier versions follow it. No period is recorded.
 3. **Who in the team may see the content** of a member's TMLU, and whether an AI agent may read TMLU records at all.
 4. **What the TMLU procedures require of a record.** Not in a catalog.
-5. Settled; no longer open: the team agrees a TMLU by consensus before it is recorded (steward survey, Team Management 5, 7 December 2026).
+5. Settled; no longer open: those affected agree a TMLU before it is recorded; whole-team consensus only for a dispute (steward survey, Team Management 5, 7 December 2026; conflict 20).
 6. **What closing a record does**, and what becomes of the record of a member who transfers to another team.
 7. **Custody of the original in a termination case**: when and how it passes, and what stays with the team (`bss:journey/unfulfilled-commitment-resolution`, stage 5, gap).
 8. Settled; no longer open: a legal hold needs no approval in the team and cannot be withheld (steward survey, Coaching & Advice 12, 7 December 2026).

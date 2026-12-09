@@ -52,7 +52,7 @@ operations:
     errors:
       - "mgmt.not-ready.purchase-need-not-stated"
       - "mgmt.not-permitted.product-team-own-purchase"
-      - "mgmt.not-permitted.shared-vendor-selected-in-technical-team"
+      - "mgmt.not-permitted.shared-vendor-not-evaluated-by-technical-team"
       - "mgmt.undecided.purchase-need-handover-not-agreed"
       - "mgmt.undecided.outside-provider-choice-owner"
       - "mgmt.undecided.purchase-without-confirmed-budget"

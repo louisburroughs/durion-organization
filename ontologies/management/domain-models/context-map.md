@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 98 links between the 28 subdomains across six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 99 links between the 28 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -118,6 +118,7 @@ Click the diagram to open it full size.
 | New investor relations | Compliance (both ways) | Material for the compliance gate, and the result back; regulator inquiries handed over | Decided 7 December 2026 (Finance & Investor Relations 14) |
 | Existing investor relations | Compliance (both ways) | Material for the compliance gate, and the result back; regulator inquiries handed over | Decided 7 December 2026 (Finance & Investor Relations 14) |
 | Governance | Compliance | The outside auditor's findings | Decided 7 December 2026 (Strategy & Governance 8) |
+| Compliance | Shared services management | A change declared mandatory on a legal obligation, with its date, for publication and tracking | Decided 9 December 2026 (conflict 13) |
 
 ## 2. Domain integration: tight coupling or anti-corruption layer
 
@@ -157,7 +158,7 @@ Click the diagram to open it full size.
 
 ## 3. External parties and other Durion teams
 
-<a href="diagrams/context-map.svg"><img src="diagrams/context-map.svg" alt="Management Team context map: 25 external parties on the left with 42 interfaces, Management Team domains and subdomains in the centre, and on the right the other Durion teams with 139 interfaces (45 with the Product Teams, 61 with the Business Support Team, 33 with the Technical Team)" width="100%"></a>
+<a href="diagrams/context-map.svg"><img src="diagrams/context-map.svg" alt="Management Team context map: 25 external parties on the left with 42 interfaces, Management Team domains and subdomains in the centre, and on the right the other Durion teams with 139 interfaces (45 with the Product Teams, 60 with the Business Support Team, 34 with the Technical Team)" width="100%"></a>
 
 Click the diagram to open it full size. Blue arrows are external interfaces, and teal arrows are interfaces with the other Durion teams. Links between Management Team subdomains are in section 1.
 
@@ -267,8 +268,8 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Governance | Delegated limits for outside buying, contract signature and team pricing, and the list of signatories within them | Out to the team |
 | Business Support Team | Governance | TMLU procedures | Out to the team |
 | Business Support Team | Governance | Contracts above delegated limits, and a sale's terminations and assignments, for signature | Into the Management Team |
-| Business Support Team | Governance | A request for the steps already taken in facilitation; on escalation, the steps already taken (never the content of coaching) | Two-way |
-| Business Support Team | Product portfolio management | IP assignments and registrations for approval, and the decision back; Durion's IP record, kept for it | Two-way |
+| Business Support Team | Governance | A request for the steps already taken in facilitation; on escalation, the steps already taken, with consensus facilitation required and direct discussion not verified by Business Support (never the content of coaching) | Two-way |
+| Business Support Team | Product portfolio management | IP assignments and registrations for approval, and the decision back; Durion's one IP record, kept for it (no second register) | Two-way |
 | Business Support Team | Brand & corporate communications | Marketing methods, templates and training | Into the Management Team |
 | Business Support Team | Strategy | Analytics methods and training | Into the Management Team |
 | Business Support Team | Enterprise risk | Security risk; risk insight back | Two-way |
@@ -305,7 +306,6 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Compliance | The party's screening result, for contract drafting | Out to the team |
 | Business Support Team | Payables | An outside training programme bought, for payment | Into the Management Team |
 | Business Support Team | Payables | Orders, claims and card spend the team has confirmed against its budget, for payment | Into the Management Team |
-| Business Support Team | Payables | A team's spend report (supplier, expense and card spend), for pricing, budgeting and expense advice | Out to the team |
 | Business Support Team | Governance | A service agreement change or withdrawal the agreement owner does not accept, escalated; Governance's perspective back to both sides | Two-way |
 | Business Support Team | Governance | A first TMLU still not agreed after mediation, escalated; the outcome returns to the team | Two-way |
 | Business Support Team | Talent acquisition | The team's selected hire, handed over by the team only (the Product Team's route) | Into the Management Team |
@@ -351,6 +351,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Technical Team | Enterprise risk | One approved risk report per cycle from the team's Team Management ("no risk" when none), with key-person dependency and continuity input; risk insight back | Two-way |
 | Technical Team | Procurement | AI model provider selection in; the provider account under the shared contract out | Two-way |
 | Technical Team | Procurement | Supplier-risk findings, for the watch in Component sourcing | Out to the team |
+| Technical Team | Procurement | A vendor that fails the supplier risk assessment or exit plan, or a different vendor Procurement wants, returned for a new recommendation | Out to the team |
 | Technical Team | Governance | TMLU procedures and their changes | Out to the team |
 | Technical Team | Governance | The original TMLU when a termination case opens (the team keeps a copy) | Into the Management Team |
 | Technical Team | Shared services management | Service review reports and proposed improvements out; adoption or decline back | Two-way |
