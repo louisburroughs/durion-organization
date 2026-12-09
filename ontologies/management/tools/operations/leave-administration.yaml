@@ -227,7 +227,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The team is told the fact only at the start and at return, an accommodation goes to Organizational well-being, and a non-return is recorded in Employment & separation (steward survey Human Resources 16). The notice goes to one of four teams' Responsibilities & TMLUs, which no context-map row names, so its destination stays open; what makes an absence long is open (entry open question 7). The graph's secondary mode has a person handle each long absence."
+    open_note: "The team is told the fact only at the start, at return and on a non-return (mgmt-079: this capability sends the non-return notice), an accommodation goes to Organizational well-being, and a non-return is recorded in Employment & separation (steward survey Human Resources 16). The notice goes to one of four teams' Responsibilities & TMLUs, which no context-map row names, so its destination stays open; what makes an absence long is open (entry open question 7). The graph's secondary mode has a person handle each long absence."
 
 open_questions:
   - "Everything that leaves this capability inside the journey stays in Human Resources (one domain, shared model); no event is defined."

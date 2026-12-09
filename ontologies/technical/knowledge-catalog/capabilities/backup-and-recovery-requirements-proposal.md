@@ -64,12 +64,13 @@ Settled by a recorded decision, a domain or context map, or a catalog rule:
 - **Not the corporate continuity plan.** Product requirements are not set in the corporate plan, and this capability sets or changes nothing in that plan, which sits in Enterprise risk (same policy, points 1 and 2).
 - **A person owns each proposal.** Nothing reaches Standards before the Standards proposer approves it (graph mode reason; candidate).
 - **Security and privacy policies are taken as given** ([`bss:catalog/policy/security-policies-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md)).
+- **Reliability & observability practices drafts; this capability only submits (tech-042, 9 December 2026).** Records management & retention and Security policy & risk (Business Support) review the draft before it goes to Standards.
 - **One path to Standards.** A specialist subdomain drafts; Technical standards submits; Standards decides in its one approval capability. Backup and recovery requirements reach Standards by no other route (steward survey, Architecture & Standards 4).
 
 Not settled; each is an open question:
 
 - What "a form each Product Team can test against" requires (Open questions 1).
-- How the corporate continuity plan and reliability practice reach the draft (Open questions 2 and 3).
+- How the corporate continuity plan reaches the draft (Open questions 2).
 - What the requirements hold, and consultation before submission (Open questions 4 and 5).
 
 ## Rules it depends on
@@ -100,7 +101,7 @@ None. Requirements describe how products are backed up and recovered; they name 
 
 1. **Testable form.** The graph description says "in a form each Product Team can test against"; what that requires (for example whether recovery objectives are stated as figures) is not recorded. No figure is invented.
 2. **The corporate continuity plan.** The Product Team journey drafts the requirements "beside the corporate continuity plan", but no context-map row carries the plan from Enterprise risk to Technical standards (`mgmt.undecided.continuity-input-link-not-agreed` covers the other direction). Needs agreement from `mgmt-risk-compliance`.
-3. **Which specialist subdomain drafts, and reliability practice.** It was decided that a specialist subdomain drafts backup and recovery proposals (steward survey, Architecture & Standards 4), but the decision does not name it; Reliability & observability practices (whose Backup and recovery practice is in the graph) is the graph's nearest source, not a recorded choice. No row joins it to Technical standards. Needs agreement from `tech-delivery-practices-tooling`.
+3. **Which specialist subdomain drafts, and reliability practice.** Decided (tech-042, 9 December 2026): Reliability & observability practices drafts the backup and recovery requirements, through `tech:capability/backup-and-recovery-practice`; this capability only submits them. A Technical-internal context-map row from Reliability & observability practices to Technical standards carries the draft. Business Support's Records management & retention and Security policy & risk review the draft before it goes to Standards.
 4. **What the requirements hold.** Nothing is recorded ("Approved backup and recovery requirements", Product Team glossary: "Their content is not written").
 5. **Consultation before submission** of the Product Teams is not decided.
 6. **Which Management capability decides.** Decided in principle: Standards decides every kind in its one approval capability (steward survey, Architecture & Standards 4). The graph still has Backup and recovery requirements approval at stage 2 and Technical standards approval at stage 4 of `mgmt:journey/technical-standard-approval`; which node remains is for `mgmt-shared-operations`.

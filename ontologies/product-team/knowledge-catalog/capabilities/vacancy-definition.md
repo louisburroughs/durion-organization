@@ -20,7 +20,7 @@ sources:
 
 # Vacancy definition
 
-Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. It is the Product Team's step between agreeing to open a vacancy and looking for candidates.
+Describing the role the team needs to fill; the role description is agreed inside the team's consensus to open the vacancy, which the team opens within the published corporate hiring procedures once the hire fits its existing budget (steward survey, Management 1 and 3; decisions of 5 December 2026; open register, pt-063). Nothing is asked of Talent acquisition. It is the Product Team's step between agreeing to open a vacancy and looking for candidates.
 
 This is a **binding entry**. The capability fills a slot of the common shape *Hiring a team member* (`mgmt:journey/common-member-hiring`); the slot's files govern, and this entry adds only what is the Product Team's own. Nothing here is agreed until its steward approves it.
 

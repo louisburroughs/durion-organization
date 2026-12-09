@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
 ---
 
 # Conflict-of-interest rule setting: capability contract
@@ -56,6 +57,7 @@ Promises every team one conflict-of-interest rule in force, changed only by a de
 4. Setting the rule handles nobody's personal stake and takes in no fact about a member or a stake ("Setting the rule handles nobody's personal stake").
 5. The rule in force states that a member with a personal stake declares it and stands aside; that a decision every decider shares in goes ahead with every stake declared; that anyone may raise a stake and the handling is recorded only if disputed; where a disputed stake goes; and that the deciding team applies the check before a deadlock decision or an investigation ("The rule says declare and stand aside, and a shared stake goes ahead"; policy, points 4 to 8).
 6. A check of a particular person or decision against the rule is made by the deciding team, not here ("Applying the rule to a case is the deciding team's"; Strategy & Governance 3).
+7. The rule in force states that a candidate stands aside from the decision on their own selection, that a member whose removal is decided declares the stake, stands aside and is heard first, and that a member's own TMLU is not a stake to stand aside from because the member takes part as a party to it (the last stays a Proposal; open register pt-099). No scenario.
 
 ## Error behaviour
 

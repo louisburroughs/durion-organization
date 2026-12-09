@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)
 ---
 
 # Capability assessment: capability contract
@@ -76,7 +77,7 @@ Promises a person placed in the Technical Team, and development planning that wo
 - `mgmt:catalog/policy/published-roles-and-base-pay`: point 1 (guarantee 5).
 - No policy or invariant on assessment itself exists (entry, Rules it depends on). Guarantee 3 rests on the candidate mode only.
 - Technical steward survey decisions of 7 December 2026: Talent Development 8 (guarantee 4), Talent Development 5 (guarantee 6).
-- Business Support steward survey decision of 7 December 2026: Data Management & Security 18 (precondition 3, guarantee 7). Where the restricted store sits needs agreement from `bss-data-management-security`.
+- Business Support steward survey decision of 7 December 2026: Data Management & Security 18 (precondition 3, guarantee 7). Where the restricted store sits is decided (bss-061, Option C for the Technical Team): assessments in Onboarding & capability assessment, development plans in Mentoring & skill growth, readiness findings in Advancement & transfer pathways, with one context-map row for the privacy referral from Onboarding & capability assessment; every restricted store has a named holder under the retention schedule.
 
 ## Related capabilities
 

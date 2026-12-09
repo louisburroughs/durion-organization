@@ -46,7 +46,7 @@ Promises Governance that what it receives as the risk appetite reporting is the 
 
 ## Preconditions
 
-1. Governance has set a risk appetite, and it is known in Enterprise risk (scenario "Governance receives the risk position measured against the risk appetite"; entry, open question 1). No capability names the setting today, so the capability stops on `mgmt.undecided.risk-appetite-not-set`.
+1. Governance has set a risk appetite, and it is known in Enterprise risk (scenario "Governance receives the risk position measured against the risk appetite"; entry, open question 1). The setting is `mgmt:capability/risk-appetite-setting` (open register, mgmt-066); until the board has approved an appetite and it has reached Enterprise risk, the capability stops on `mgmt.undecided.risk-appetite-not-set`.
 2. The enterprise risk register holds the risks the domains and teams have reported (`mgmt:capability/enterprise-risk-register`; same scenario).
 3. Before the report reaches Governance: the Enterprise risk officer has approved it (scenario "A report that is not approved does not reach Governance").
 
@@ -87,6 +87,10 @@ Only edges to capabilities of `mgmt:journey/cash-and-payment-run-cycle`.
 | --- | --- | --- | --- |
 | Cash flow and treasury management (`mgmt:capability/cash-flow-and-treasury-management`) | triggers | Risk appetite reporting | A shortfall above appetite triggers the immediate report (guarantee 6; steward survey Finance & Investor Relations 4). Replaces the earlier `precedes`. Not `requires`: the period's report does not depend on a shortfall |
 
+| Risk appetite reporting | requires | Risk appetite setting (`mgmt:capability/risk-appetite-setting`) | The report is measured against an appetite the board has approved; the reporting stays a report only (guarantee 5; open register, mgmt-066) |
+
+The appetite crossing to Procurement (context-map row 102) is the one Governance has set and the board has approved, applied in Enterprise risk's assessment; Enterprise risk does not originate it (open register, mgmt-071).
+
 No edge is reported to `mgmt:capability/credit-facility-management` (same stage): no source says whether the two run together or in an order.
 
 ## Links
@@ -99,7 +103,7 @@ No edge is reported to `mgmt:capability/credit-facility-management` (same stage)
 
 ## Open questions
 
-1. How the risk appetite is set and reaches Enterprise risk (entry, open question 1); until then precondition 1 cannot hold.
+1. *Decided in part (open register, mgmt-066):* the appetite is set by `risk-appetite-setting` and approved by the board. How it is stated and reaches Enterprise risk is open (entry, open question 1); until then precondition 1 cannot hold.
 2. What follows a position above the appetite (entry, open question 2).
 3. The reporting period (entry, open question 3). *Decided (steward survey Finance & Investor Relations 4):* a shortfall above appetite triggers the immediate report (guarantee 6), so Cash flow and treasury management `triggers` this capability; `mgmt.undecided.forecast-shortfall-escalation` is no longer raised here.
 4. Reporting with a domain's report missing (entry, open question 4).

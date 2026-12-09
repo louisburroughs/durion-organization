@@ -59,3 +59,11 @@ Feature: Incident practice guidance
     Given an incident practice is offered
     When a product incident involves security
     Then the incident is still handled jointly with Business Support's Security operations & incident response
+
+  # Open register tech-076: a published constraint and a practice; no run-time forwarding by Technical tooling.
+  Scenario: An offered practice names where a security cause passes to Security operations
+    Given an incident practice is offered
+    When a cause found in a product incident may be a security matter
+    Then the practice names where it passes to Security operations & incident response, in the security-event format Business Support publishes
+    And the Technical Team does not decide whether the cause is a security incident
+    And Technical tooling forwards no security event at run time

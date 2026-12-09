@@ -58,7 +58,7 @@ operations:
         to: "tech:capability/reliability-practice-guidance"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 7]
+    guarantees: [2, 7, 9]
     errors:
       - "pt.undecided.incident-classification"
       - "tech.undecided.incident-practice-security-and-data-loss-scope"

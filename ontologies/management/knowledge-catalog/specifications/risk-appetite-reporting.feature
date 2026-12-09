@@ -5,7 +5,8 @@
 # sources: ontologies/management/domain-models/domain-map.md (Enterprise risk; Organizational well-being),
 #          ontologies/management/domain-models/context-map.md (Enterprise risk to Governance, Risk appetite
 #          reporting; All domains to Risk & Compliance), ontologies/management/knowledge-graph/graph.yaml,
-#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066, mgmt-071)
 # rules: none in the catalog; the context-map rows above
 # Not covered, because undecided: a position above the risk appetite; reporting when no appetite is set;
 # reporting when a domain's report is missing; what the approval tests.
@@ -47,3 +48,10 @@ Feature: Risk appetite reporting
     When the report reaches Governance
     Then the risk appetite is unchanged
     And setting and checking the risk appetite remain in Governance
+
+  Scenario: The appetite reported against is the one the board has approved
+    Given Governance has drafted the risk appetite from Enterprise risk's input
+    And the board has approved it
+    When the aggregate risk position is reported
+    Then it is measured against the approved appetite
+    And Enterprise risk does not originate the appetite it applies, in the report or in its assessment for Procurement

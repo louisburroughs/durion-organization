@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)
 ---
 
 # Readiness review
@@ -66,7 +67,7 @@ Settled by a recorded decision or a catalog rule:
 - **No finding without the Capability assessor's judgement.** Evidence assembled by an AI agent or a member is not a finding (graph mode reason; candidate).
 - **Readiness is judged against the published criteria and nothing else** (graph description). Where no criteria are published, no finding is given.
 - **A finding lapses.** A finding stands for a set period; once it has lapsed the member is no longer a ready member on it, and a new review is needed (Technical steward survey, Talent Development 3).
-- **A finding stays in the Technical Team.** It is kept in the Technical Team's own record and is not reported to the Management Team; only an advancement or transfer outcome is reported, by name (Talent Development 5).
+- **A finding stays in the Technical Team.** It is kept in the Technical Team's own record and is not reported to the Management Team; only an advancement or transfer outcome is reported, by name (Talent Development 5). Its restricted store sits in Advancement & transfer pathways, with a named holder under the retention schedule (bss-061, Option C).
 
 Not settled; each is an open question:
 

@@ -74,7 +74,7 @@ Settled by a recorded decision or a catalog rule:
 - **A drafted practice is not an offered one.** A person decides whether what AI drafts is offered (graph mode and reason; candidate).
 - **Security incidents.** Where security is involved, a product incident is handled jointly with Business Support's Security operations & incident response ([policy](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md), point 1). An incident practice offered here does not change that. A practice names where a security cause passes to Security operations & incident response; it does not decide whether a cause is a security incident (open register, tech-076).
 - **Runbooks** sit in Reliability practice guidance; this capability points to them (decision, Delivery Practices & Tooling 2).
-- **Route to the Product Teams.** Incident practice reaches SRE and DevOps on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1).
+- **Route to the Product Teams.** Incident practice reaches SRE on the row "reliability and observability practices & tooling"; DevOps reads it through SRE (decision, Delivery Practices & Tooling 1; open register, tech-074).
 - **Lessons from incidents** come in here directly as an input, not through Product Team innovation intake (decision, Delivery Practices & Tooling 3).
 
 Not settled; each is an open question:

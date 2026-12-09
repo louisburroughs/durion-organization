@@ -5,7 +5,8 @@
 # sources: ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance, stages 1 to 6, trigger and outcome),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason),
 #          mgmt:catalog/contract/service-agreement-management, bss:catalog/contract/service-level-performance-reporting,
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10 and 11)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10 and 11),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-075)
 # Limited to mgmt:journey/service-performance-review, stages 3 and 6.
 # Not covered, because undecided: what makes a shortfall lasting; which simple measures a Technical Team service is
 # reviewed on; publication to Product Teams; a review with no satisfaction result; when a review falls due.
@@ -49,6 +50,13 @@ Feature: Service performance review
     When the providing team considers the improvement
     Then the improvement binds the providing team only if it adopts it by its own consensus
     And a decline is recorded and followed up at the next review
+
+  Scenario: Improvements go to the providing subdomain of the providing team
+    Given an approved review result proposes an improvement to a service
+    When Shared services management sends the improvement
+    Then it goes as a proposal to Business Support's Service catalog & service levels for a Business Support service
+    And it goes as a proposal to the Technical subdomain that provides the reviewed service for a Technical Team service
+    And the providing team's adoption or decline comes back and is recorded for follow-up
 
   Scenario: A lasting shortfall feeds a change to the agreement
     Given review results show that a service has fallen short of its agreement and the shortfall lasts

@@ -45,9 +45,10 @@ Feature: Standards proposal drafting
     And an approved standard it would revise or retire still applies
 
   Scenario: A product ontology guideline proposal drafted in Knowledge Engineering is submitted through Technical standards
-    Given Knowledge Engineering has drafted a proposed product ontology guideline
+    Given Knowledge Engineering has drafted a proposed product ontology guideline and Product ontology guideline drafting has handed the draft to Standards proposal drafting
     When the Standards proposer approves it as the Technical Team's proposal
-    Then it is submitted to Standards by Technical standards
+    Then it is submitted to Standards by Standards proposal drafting
+    And the submitting capability is Standards proposal drafting, not another Technical standards capability
     And Standards decides it in its one approval capability
     And it is not submitted to Standards by any other route
 

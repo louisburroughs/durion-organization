@@ -84,7 +84,7 @@ Only edges to capabilities of `pt:journey/existing-product-ontology-build`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/existing-knowledge-inventory` | precedes | `bss:capability/ip-recording` | A bundle is recorded by notice after the inventory (Product Ontology 15; precondition 5). This reverses the order the journey gave (stage 4 before stage 5); the change is listed for the graph in the survey knock-on notes for `bss-legal` |
+| `pt:capability/existing-knowledge-inventory` | precedes | `bss:capability/ip-recording` | A bundle is recorded by notice after the inventory (Product Ontology 15; precondition 5). This reversed the order the journey gave (stage 4 before stage 5); decided by pt-080 (9 December 2026): the `uses` edge moves to stage 6, "Marking of historical and superseded material", after the inventory at stage 5, adding no stage; the graph change is listed in the open register notes for `bss-legal` |
 
 No edge is reported to `pt:capability/ontology-bundle-setup`, `pt:capability/responsibility-allocation` or `pt:capability/consensus-decision-making`: all are in stage 4 with this capability and no source gives their order. That the bundle must exist before it is recorded is the plain reading, but no source says so.
 

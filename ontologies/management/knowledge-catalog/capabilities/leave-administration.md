@@ -20,6 +20,7 @@ sources:
   - mgmt:rag/research-note-employee-records-and-benefits
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-079)
 ---
 
 # Leave administration
@@ -64,7 +65,7 @@ Settled by recorded decisions:
 
 - A long absence is split: administering the leave sits in Payroll & benefits; reallocating the absent member's responsibilities and planning cover sit in the member's own team, in Responsibilities & TMLUs (Management domain map, Decisions from review, "Where does a team member's long absence sit?"; the same row is in the other three teams' domain maps).
 - Where a person works is read from the work-location record in Employment & separation; South Carolina is the pay benchmark and does not say where people work (Decisions from review).
-- Payroll & benefits tells the member's team, as a fact only and never the reason, at the start of a long absence and at the return (steward survey Human Resources 16).
+- Payroll & benefits tells the member's team, as a fact only and never the reason, at the start of a long absence, at the return and when the member does not return (steward survey Human Resources 16; open register mgmt-079, which sends the non-return notice from here and leaves Employment & separation to record the non-return only).
 - An enquiry about health or leave goes to a person first, not to an automated answer (steward survey Human Resources 16).
 - Facts about an incident that go to Compliance are de-identified (steward survey Human Resources 16).
 - A workplace accommodation on return sits in Organizational well-being, not here (steward survey Human Resources 16).
@@ -120,7 +121,7 @@ Still missing: any US state or Canadian provincial leave law, and anything on un
 3. Which leave Durion offers: the graph has Organizational well-being as the source of "the design of the leave benefits that are administered", and no leave benefit is recorded. Whether leave is part of [Benefits programme design](benefits-programme-design.md) is not stated.
 4. No leave rules are published for any place where a person works; the US states where people work are not listed. Whether the context-map row "Payroll tax and employment rules" (Compliance to Payroll & benefits) is the row that carries leave rules is not stated.
 5. Whether anyone agrees the timing of leave (journey gap), and what happens to a request outside the entitlement.
-6. Partly closed (steward survey Human Resources 16): Payroll & benefits tells the team, fact only, at the start of a long absence and at return. What the team is told of ordinary leave, and by which message, is open. Four hand-overs to the teams' Responsibilities & TMLUs, and the notice for planning in `mgmt:journey/leave-request`, stage 3, have no context-map row. Needs agreement from `pt-management`, `bss-team-management`, `tech-team-management` and `mgmt-team-management`.
+6. Partly closed (steward survey Human Resources 16; open register mgmt-079): Payroll & benefits tells the team, fact only, at the start of a long absence, at return and when the member does not return; Employment & separation only records the non-return. What the team is told of ordinary leave, and by which message, is open. Four hand-overs to the teams' Responsibilities & TMLUs, and the notice for planning in `mgmt:journey/leave-request`, stage 3, have no context-map row. Needs agreement from `pt-management`, `bss-team-management`, `tech-team-management` and `mgmt-team-management`.
 7. What counts as a long absence: no source gives a length (the same gap as in the Technical Team's glossary).
 8. Whether time recording and leave administration share one record, and how leave reaches payroll processing: the entries for [Payroll processing](payroll-processing.md) cover only the set-up of a new employee, not the pay run or final pay.
 9. Whether leave records hold medical facts, and where those are kept apart. Needs agreement from `bss-data-management-security`.

@@ -19,11 +19,14 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-071)
 ---
 
 # Billing service configuration (Product Team)
 
-Keeps plans and prices correctly set up in the standard billing service embedded in the product. (Graph description; candidate capability, `props.basis: proposal`.) By decision, the team's part is the hand-over of its agreed prices and plans: the team agrees and publishes them in Pricing & subscriptions and hands them over, and Revenue collection & billing operations (Management Team) configures them in the billing service as a service, without re-checking the price (steward survey, Go-to-Market 5). The configuration itself is the Management Team's capability of the same name (`mgmt:capability/billing-service-configuration`). The graph's label and description still state the old position.
+Label (decided, open register pt-071; the id `pt:capability/billing-service-configuration` is unchanged): "Agreed price and plan handover".
+
+Hands over the team's agreed and published prices and plans to Revenue collection & billing operations, which configures them in the billing service without re-checking the price. (Graph description, kept as it is; candidate capability, `props.basis: proposal`.) By decision, the team's part is the hand-over of its agreed prices and plans: the team agrees and publishes them in Pricing & subscriptions and hands them over, and Revenue collection & billing operations (Management Team) configures them in the billing service as a service, without re-checking the price (steward survey, Go-to-Market 5). The configuration itself is the Management Team's capability of the same name (`mgmt:capability/billing-service-configuration`).
 
 ## Where it sits
 
@@ -39,7 +42,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: AI can translate agreed plans and prices into billing setup; a role approves each change because errors misbill customers. Read with the decision: an AI agent assembles the hand-over of the agreed prices and plans, and the Pricing steward approves that it states what the team agreed before it goes to Revenue collection & billing operations.
+Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Mode reason (**Proposal**, open register pt-071, replacing the graph's older wording): "AI assembles the agreed prices and plans into the handover; a role approves each handover because a wrong handover misbills customers, and the receiving side does not re-check the price." Read with the decision: an AI agent assembles the hand-over of the agreed prices and plans, and the Pricing steward approves that it states what the team agreed before it goes to Revenue collection & billing operations.
 
 ## Starts when
 

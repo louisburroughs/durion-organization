@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)
 ---
 
 # Development planning
@@ -61,7 +62,7 @@ Settled by a recorded decision (Technical steward survey, 7 December 2026):
 - A drafted plan or revision not agreed by the person and the matched mentor does not stand as the person's development plan, and mentoring does not work from it; no other role approves it (Talent Development 8).
 - No plan is drafted before a mentor is matched (Talent Development 8).
 - The plan sets no TMLU commitment itself; the member and affected colleagues weigh its goals in Responsibilities & TMLUs (Talent Development 9). Needs agreement from `tech-team-management`.
-- The plan stays in the Technical Team's own record and is not reported to the Management Team (Talent Development 5).
+- The plan stays in the Technical Team's own record and is not reported to the Management Team (Talent Development 5). Its restricted store sits in Mentoring & skill growth, with a named holder under the retention schedule (bss-061, Option C).
 
 Settled by the catalog:
 

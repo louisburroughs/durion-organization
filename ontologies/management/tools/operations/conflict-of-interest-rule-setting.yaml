@@ -89,7 +89,7 @@ operations:
         to: "mgmt:subdomain/governance"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 7]
     errors:
       - "mgmt.not-ready.conflict-of-interest-rule-change-not-decided"
       - "mgmt.undecided.conflict-of-interest-rule-changed-mid-decision"
