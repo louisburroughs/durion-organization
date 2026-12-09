@@ -26,10 +26,11 @@ Promises people who ask for conflict coaching that the Conflict coach checks, be
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The kind of matter | Whether the matter is a disagreement coaching and advice can help with, or a conduct or wage complaint | `bss:role/mediator`, and the people who asked; it stays in the engagement. What is kept of it is open (open question 7) | yes: about a named person, and sensitive where it is a complaint |
+| The kind of matter | Whether the matter is a disagreement coaching and advice can help with, or a conduct or wage complaint | `bss:role/mediator`, and the people who asked; it stays in the engagement | yes: about a named person, and sensitive where it is a complaint |
 | That the person is to be told the complaint route | That complaint route signposting applies | Team & individual coaching (`bss:capability/complaint-route-signposting`, a candidate with no contract yet) | yes |
+| That a check was made | That a check was made, on which team and date, and its result (including that conflict coaching was not the applicable step); no person, content or reasons | `bss:role/mediator`; kept in Conflict coaching & advice only; shown on escalation only, in the list of steps (`bss:capability/escalation-process-history`) (OUTCOME.md, conflict 3, answer A) | yes: it is about a named team |
 
-That conflict coaching was not the applicable step is **not** an output: the process history the Management Team learns on escalation lists the steps taken and nothing of their content or result (steward survey, Coaching & Advice 2). A complaint is **not** an output: nothing is reported to Human Resources or to Governance by this capability. The person reports, or does not.
+A complaint is **not** an output: nothing is reported to Human Resources or to Governance by this capability. The person reports, or does not.
 
 ## Preconditions
 
@@ -44,6 +45,7 @@ That conflict coaching was not the applicable step is **not** an output: the pro
 5. Nothing that was said, and not whether a complaint was raised, is passed on outside the engagement (scenario "Nobody outside the engagement learns what the check found").
 6. The check is made before conflict coaching starts and again whenever something raised during it may be a complaint (scenario "A complaint that comes up during conflict coaching is checked in the same way"; graph description).
 7. The judgement is a person's: no AI agent takes part, and nothing said passes through AI (graph mode, a candidate). No scenario.
+8. Coaching & Advice alone keeps, for the process history, that a check was made, on which team and date, and its result, with no person, content or reasons; the team and the Management Team keep nothing, and the fact is shown on escalation only (scenarios "Only the fact of the check is kept, with no person or content" and "The fact of a check is shown on escalation only"; OUTCOME.md, conflict 3, answer A).
 
 ## Error behaviour
 
@@ -54,8 +56,7 @@ That conflict coaching was not the applicable step is **not** an output: the pro
 | Somebody outside the engagement asks what was said or whether a complaint was raised | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing is passed on | Nothing; a complaint, if made, is followed where it was made |
 | The person told the route does not report, and it must be known whether Business Support must do anything more | `bss.undecided.complaint-heard-in-conflict-coaching` | Nothing said is passed on by this capability | Raises the open question (open question 2) |
 | The matter holds both a disagreement and a complaint | `bss.undecided.matter-both-disagreement-and-complaint` | Open: no source says conflict coaching stops; none says it goes on | Raises the open question (open question 3) |
-| It is to be recorded, for the process history, that conflict coaching was not the applicable step | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing is recorded for the process history (steward survey, Coaching & Advice 2) | Nothing; the process history lists only the steps taken |
-| Something about a check is to be kept | `bss.undecided.suitability-check-record` | Nothing said, and no result, is recorded | Raises the open question (open question 7) |
+| More than the fact of a check is to be kept: a person, content, reasons, or whether the people settled | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Only the team, date and result are kept (OUTCOME.md, conflict 3) | Nothing; the fact is shown on escalation only |
 
 ## Rules enforced
 
@@ -71,7 +72,7 @@ Edges to capabilities of `mgmt:journey/escalated-deadlock-resolution` only.
 | --- | --- | --- | --- |
 | `bss:capability/disagreement-mediation` | requires | `bss:capability/mediation-suitability-screening` | Precondition 2 of the conflict coaching contract ("the matter is a disagreement between people"; it names this capability) holds because of guarantee 1 here. Both are in stage 2; the check also runs during the coaching. If the steward folds the check into conflict coaching (open question 6), the edge falls away |
 
-No edge to `bss:capability/escalation-process-history` (stage 4): the record that conflict coaching was not the applicable step is not kept for it (steward survey, Coaching & Advice 2). No edge to the capabilities of stage 1 or stage 3: only the order of the stages links them.
+No edge to `bss:capability/escalation-process-history` (stage 4) is written here, because this table lists edges to stage 2 only; the fact of a check is one of the steps that capability shows on escalation (OUTCOME.md, conflict 3), so a `precedes` edge from this capability to it is proposed in the apply notes. No edge to the capabilities of stage 1 or stage 3: only the order of the stages links them.
 
 ## Links
 
@@ -84,11 +85,11 @@ No edge to `bss:capability/escalation-process-history` (stage 4): the record tha
 
 ## Open questions
 
-1. Closed: "conflict coaching was not the applicable step" is not recorded for the process history (steward survey, Coaching & Advice 2; entry, open question 1).
+1. Closed (OUTCOME.md, conflict 3, answer A): "conflict coaching was not the applicable step" is a result kept with the team and date, no person or content, and shown on escalation only (entry, open question 1).
 2. What law bears on a complaint heard in conflict coaching, and what Business Support must do when the person does not report (entry, open question 2). None is stated.
 3. A matter that holds both a disagreement and a complaint (entry, open question 3).
 4. No context-map row links Conflict coaching & advice with Employment & separation, Organizational well-being or Governance (entry, open question 4).
 5. The other journeys that use this capability are not covered where they differ (entry, open question 5).
 6. Whether the capability is kept or is part of conflict coaching (entry, open question 6).
-7. What is kept of a check (entry, open question 7).
+7. Closed (OUTCOME.md, conflict 3): what is kept of a check is the team, date and result. How the result is worded where the matter was a complaint is not stated (entry, open question 7).
 8. Guarantee 7 has no scenario.

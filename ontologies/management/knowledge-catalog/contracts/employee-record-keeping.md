@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 23)
 ---
 
 # Employee record keeping: capability contract
@@ -48,7 +49,7 @@ Promises Payroll & benefits, and the rest of Human Resources, that a new employe
 2. Where the person works is recorded as a fact of its own; the pay benchmark is never used as the work location ("Where a person works is recorded as a fact of its own, not taken from the pay benchmark").
 3. Payroll & benefits takes where the person works from this record when it pays, taxes and enrols the person ("The record is what Payroll & benefits uses to pay, tax and enrol the new employee").
 4. The record is held in the HR/payroll system, whose data Payroll & benefits owns; Employment & separation records the employment facts in it ("The employee record is held in the HR/payroll system"; steward survey Human Resources 9).
-5. Of the Technical Team's work with a person, only an outcome that changes the person's role is recorded by name; its assessments, plans and findings are not asked for or held here ("Only role-changing Technical Team outcomes are recorded by name"; steward survey Human Resources 9).
+5. The record holds employment facts and role-changing outcomes by name; no assessment content is copied into it. Of the Technical Team's work with a person, only an outcome that changes the person's role is recorded; its assessments, plans and findings are not asked for or held here. Candidate screening results stay in the applicant record and move only if the team or Human Resources asks after a hire (conflict 23; "Only role-changing Technical Team outcomes are recorded by name"; steward survey Human Resources 9).
 
 ## Error behaviour
 

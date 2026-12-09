@@ -7,7 +7,8 @@
 #          ontologies/management/domain-models/journey-map.md (Equipping a new joiner, stage 4; Renewing or
 #          ending a subscription or licence, stage 3),
 #          ontologies/management/knowledge-graph/graph.yaml (the capability's mode and relates_to edges),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13 and 14)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13 and 14),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Scope: the licence side for a new employee (journey mgmt:journey/workplace-joiner-equipping, stage 4), and
 # the hold on a leaver's licence (Shared Operations 14).
@@ -49,3 +50,9 @@ Feature: Renewal and licence tracking
     And the legal hold check has not cleared
     When the licence is to be shown as released
     Then the licence stays shown as in use
+
+  Scenario: A licence release checks holds again when it takes effect
+    Given a person who held a licence has left and the legal hold check has cleared
+    When the release of the licence takes effect
+    Then holds are checked again
+    And a hold found then stops the release

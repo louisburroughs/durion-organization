@@ -47,7 +47,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the decision back to Intellectual property support (contract open question 1). The IP register is kept in Product portfolio management (Strategy & Governance 13); the IP recorder stays a caller until bss-legal agrees what becomes of Business Support's own IP record."
+    open_note: "No context-map row carries the decision back to Intellectual property support (contract open question 1). There is one IP record, kept in Intellectual property support for Product portfolio management, which owns the IP and approves (conflict 11: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md)."
 
   - id: "mgmt:operation/ip-ownership-and-assignment-approval/propose-ip-assignment-check"
     purpose: "Check a prepared IP assignment and put the result to the approver."

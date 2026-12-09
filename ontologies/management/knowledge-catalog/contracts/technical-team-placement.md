@@ -58,7 +58,7 @@ Promises the Technical Team, and the person placed, that a new hire or a develop
 5. A recorded placement is passed to Employment & separation for the employment record, which stays inside the Human Resources domain ("A placement is passed on for the employment record to be updated").
 6. The placement decides no pay: the person's base pay is the published rate for the published role the person holds, and any pay and reward decision is made in Talent retention ("A placement decides no pay").
 7. A placed person is not put through the Technical Team's own selection: no vacancy, applicant record, screening or comparison. The role holder decides the placement; the Technical Team then admits the person by consensus ("admission to the team"), which is not a selection (conflict 7). How a declined placement returns is open (entry, open question 10). A hire the Technical Team selected itself is taken on by the Product Team's route and no placement is made for that person ("A placed person needs no further selection by the Technical Team"; "A hire the Technical Team selected itself skips placement"; steward survey Human Resources 8).
-8. Only an outcome that changes the person's role reaches Human Resources by name; nothing else about the person's assessment is asked of the Technical Team ("Only role-changing outcomes come back by name"; steward survey Human Resources 9).
+8. Only an outcome that changes the person's role reaches Human Resources by name (the record also holds employment facts; no assessment content is copied, conflict 23); nothing else about the person's assessment is asked of the Technical Team ("Only role-changing outcomes come back by name"; steward survey Human Resources 9).
 
 ## Error behaviour
 

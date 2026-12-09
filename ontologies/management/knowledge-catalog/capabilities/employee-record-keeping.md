@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/policy/published-roles-and-base-pay
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 23)
 ---
 
 # Employee record keeping
@@ -48,7 +49,7 @@ In this journey: the record is open, states where the person works, and can be u
 Settled by recorded decisions:
 
 - The employee record is held in the HR/payroll system: Payroll & benefits owns the system's data, and Employment & separation records the employment facts in it (steward survey Human Resources 9).
-- The Technical Team's assessments, plans and findings about a person stay with that team; only outcomes that change the person's role reach the record by name (steward survey Human Resources 9).
+- The Technical Team's assessments, plans and findings about a person stay with that team; the record holds employment facts and role-changing outcomes by name, and no assessment content is copied into it. Candidate screening results stay in the applicant record and move only if the team or Human Resources asks after a hire (steward survey Human Resources 9; conflict 23, B).
 - Headcount is read from the employee records here, for the sizing of a collective measure (steward survey Human Resources 3).
 
 Not settled; each is an open question:

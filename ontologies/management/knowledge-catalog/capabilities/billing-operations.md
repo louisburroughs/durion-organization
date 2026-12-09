@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/contract/central-revenue-collection
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
 ---
 
 # Billing operations

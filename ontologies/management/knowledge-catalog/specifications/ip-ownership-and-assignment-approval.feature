@@ -8,7 +8,8 @@
 #          ontologies/management/domain-models/context-map.md (section 3, Business Support Team and Product
 #          portfolio management), ontologies/business-support/domain-models/domain-map.md (Intellectual
 #          property support), mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team,
-#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)
 # The approval scenarios rest on the capability's candidate mode (AI-led and human-approved).
 # Not covered, because undecided: which listed signatory signs an assignment; whether the proposing team's
 # own work needs an assignment; an assignment out of Durion beyond a sale; the approver's personal stake;
@@ -20,7 +21,8 @@ Feature: IP ownership and assignment approval
     Given Intellectual property support has prepared an IP assignment and handed it over for approval
     When the Portfolio steward approves the assignment
     Then the assignment stands as approved by the Management Team
-    And the approval is on record in Product portfolio management
+    And the approval is on record in the one IP record kept in Intellectual property support for Product portfolio management
+    And no second register is kept
 
   Scenario: An assignment that is not approved does not stand
     Given Intellectual property support has prepared an IP assignment
@@ -34,7 +36,7 @@ Feature: IP ownership and assignment approval
     Given Intellectual property support has prepared an IP assignment and handed it over for approval
     When the Portfolio steward declines the assignment
     Then the assignment does not stand
-    And the decline is recorded in the IP register
+    And the decline is recorded in the one IP record
     And preparing it again stays with Intellectual property support
 
   Scenario: Approval ends at approved and a listed signatory signs
@@ -47,7 +49,7 @@ Feature: IP ownership and assignment approval
     Given Intellectual property support has advised on what to register and prepared a registration
     When the Portfolio steward approves the registration
     Then the registration stands as approved
-    And the IP register in Product portfolio management shows it
+    And the one IP record shows it
 
   Scenario: A filing waits for an executed assignment
     Given a registration has been approved

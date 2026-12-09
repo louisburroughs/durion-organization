@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
 ---
 
 # Renewal and licence tracking
@@ -52,7 +53,7 @@ In this journey: the licence the new employee uses is counted as in use, or the 
 None of these is settled by a recorded decision; each is an open question.
 
 - No licence is available for software a new employee is to have. The need is shown for purchase, a corporate purchase is started and the set-up waits for it (decisions-steward-survey.md, Shared Operations 13); what happens by the first day is not recorded.
-- A leaver's licence is not released until the legal hold check clears (Shared Operations 14).
+- A leaver's licence is not released until the legal hold check clears (Shared Operations 14), and holds are checked again when the release takes effect (conflict 25).
 - A use or a need is reported for software or a subscription the tracking does not hold.
 - The use reported and the asset register disagree.
 

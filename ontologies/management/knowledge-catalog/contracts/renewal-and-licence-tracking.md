@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
 ---
 
 # Renewal and licence tracking: capability contract
@@ -55,7 +56,7 @@ Promises whoever sets up company software for a new employee that the tracking t
 4. The tracking places no order ("The tracking places no order and decides no renewal").
 5. The tracking renews, renegotiates and ends nothing: the decision is made elsewhere (same scenario; *Renewing or ending a subscription or licence*, stage 3).
 6. A missing licence starts a corporate purchase, and the joiner's set-up waits for it (Shared Operations 13; "A missing licence holds the set-up until it is bought").
-7. A leaver's licence is not shown as released until the legal hold check has cleared (Shared Operations 14; "A leaver's licence is not released before the legal hold check clears").
+7. A leaver's licence is not shown as released until the legal hold check has cleared (Shared Operations 14; "A leaver's licence is not released before the legal hold check clears"), and holds are checked again when the release takes effect; a hold found then stops it (conflict 25; "A licence release checks holds again when it takes effect").
 
 ## Error behaviour
 
