@@ -211,7 +211,6 @@ operations:
     guarantees: [3]
     errors:
       - "tech.not-found.no-shared-vendor-selected"
-      - "tech.undecided.selected-vendor-fails-later-check"
       - "tech.declined.selection-holds-no-contract-and-runs-no-change"
     permission: "tech:permission/shared-vendor-selection/withdraw-vendor-selection"
     callers:
@@ -220,7 +219,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What follows when a selected vendor fails a later check or cannot be contracted, and how Procurement is told, are open (contract open question 3)."
+    open_note: "Decided (L4, 9 December 2026): a vendor that fails a check is returned, not withdrawn, and Procurement is told on the existing selection row. Still open: a vendor that passes the checks but will not sign on acceptable terms, parked in the Management domain map (contract open question 3)."
 
 events:
   - id: "tech:event/shared-vendor-selection/shared-vendor-selected"
