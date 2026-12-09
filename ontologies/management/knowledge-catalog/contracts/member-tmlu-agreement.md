@@ -108,7 +108,7 @@ Not reported: an edge to a record-keeping capability at stage 4. The journey rec
 ## Open questions
 
 1. *Settled (open register bss-035, 9 December 2026):* a new capability, [Member TMLU record keeping](member-tmlu-record-keeping.md), keeps the record; output 1 goes to it. `mgmt.undecided.management-tmlu-record-keeping-not-modelled` is retired by the mgmt-099 rule once no contract or tool design uses it (this contract and its tool design still cite it).
-2. No context-map row links Business Support's TMLU facilitation with the Management Team's Responsibilities & TMLUs, although the graph and the Business Support journey show the use (entry, open question 3).
+2. *Settled (open register bss-065, 9 December 2026):* the row from Business Support's TMLU facilitation to the Management Team's Responsibilities & TMLUs is to be drawn, carrying advice only and no approval; until the cartographer has drawn it, no context-map row exists and the three "No context-map row" notes above still describe the map (entry, open question 3).
 3. No context-map row brings the TMLU procedures from Governance to this subdomain, and their content is not recorded (entry, open question 4).
 4. Whether a TMLU is a consensus decision of the team before it stands (entry, open question 5). Guarantee 2 follows the journeys, which have a negotiation and an agreement and name no consensus decision.
 5. What happens when no agreement is reached (entry, open question 6).

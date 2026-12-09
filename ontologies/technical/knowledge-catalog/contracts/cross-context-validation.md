@@ -88,7 +88,7 @@ Not promised, because nothing recorded supports it: how many teams count as beyo
 | A result is to show agent tooling working beyond its origin and the tooling is not in use beyond its origin team in at least one product | Code to be defined (proposed in the survey knock-on notes) | The tooling is not shown to work beyond its origin (precondition 6) | Waits for use beyond the origin team, or approves a result that shows it not working there, and the tooling is returned |
 | The built tooling is to come to this subdomain from Automation & agent tooling, and no agreed link carries it | `tech.undecided.agent-tooling-to-validation-route` | Nothing is taken in on an unrecorded link | Stops and raises the open question (entry, open question 1) |
 | A validation run needs customer, personal or practitioner data and it is not known whether Business Support's policy allows it | `tech.undecided.sandbox-data-rules-not-stated` | No such data is used (guarantee 9) | Stops and raises the open question (entry, open question 5) |
-| A validation result for agent tooling is to be approved and it does not state whether the tooling leaves meaning to human stewards in other teams' contexts | Code to be defined (proposed in the survey knock-on notes) | Nothing is approved (guarantee 6) | Runs the check and states its result, then proposes the result again |
+| A validation result for agent tooling is to be approved and it does not state whether the tooling leaves meaning to human stewards in other teams' contexts | `tech.not-ready.steward-meaning-check-missing` | Nothing is approved (guarantee 6) | Runs the check and states its result, then proposes the result again |
 
 ## Rules enforced
 

@@ -23,6 +23,9 @@ sources:
   - bss:catalog/specification/budget-planning-advice
   - bss:catalog/policy/financial-advice-is-advisory
   - pt:catalog/capability/operating-budget-planning
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-010)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-053)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-055)
 ---
 
 # Financial advice to a Product Team's budget: cross-domain contract
@@ -40,6 +43,8 @@ The two ends are joined by the identical text and by the graph, which relates `b
 
 Not this link: the separate row "Advice on the financial effect of a service credit or refund" runs to Customer success & accounts and needs its own contract.
 
+**A team's request on this link** (decided 9 December 2026, open register bss-010): a team's request for advice, with the spend report the team itself shares, is carried by this two-way row. No team-triggered service from Financial Advisory is drawn as a link in any map, and no new row is added. No link is drawn between a team pricing limit and the operating budget or profit share (bss-055): only the notice of a change to the limit is drawn, as the row to Team budget & profit-share allocation.
+
 ## Owner
 
 **Pricing, budgeting & expense advisory**, Financial Advisory domain, Business Support Team, owns the meaning of the advice and so governs this contract. **Team budget & P&L** (Product Team, Finance) is its customer and owns the budget and every decision on it.
@@ -52,7 +57,7 @@ Not this link: the separate row "Advice on the financial effect of a service cre
 | Offer of alternatives | That funding, phasing or cost alternatives are offered when the plan does not fit | no | With advice that the plan does not fit (scenario "A hire that does not fit leads to options, not a refusal") |
 | Pricing advice | Open (domain map: "advice on pricing within limits"; no catalog entry in this slice) | Open | Open |
 | Expense advice | Open | Open | Open |
-| Funding advice (the alternatives themselves) | Open (`bss:capability/funding-and-phasing-options` has no catalog entry) | Open | Open |
+| Funding advice (the alternatives themselves) | Funding, phasing or lower-cost alternatives for a plan that does not fit, as advice; without product results or a forecast, partial advice on the budget effect alone naming the missing inputs (capability contract `funding-and-phasing-options`; open register bss-053) | no | When the team asks. Service level: Open |
 
 ## Required
 
@@ -92,7 +97,7 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The team asks without a draft operating budget | `bss.not-ready.draft-budget-missing` | Drafts the budget (Operating budget planning), then asks again |
-| There are no actual product results to review against | `bss.undecided.no-product-results-baseline` | Open; the team's decision stays its own meanwhile |
+| There are no actual product results or forecast to review against | None: not an error. Partial advice on the effect on the budget alone goes out, naming the missing inputs (Financial Advisory 5; funding and phasing options too, open register bss-053). It replaces `bss.undecided.no-product-results-baseline` on this link | The team reads the partial advice; its decision stays its own |
 | The team asks about fit with the corporate personnel and budget procedures | `bss.undecided.corporate-budget-procedures-not-defined` | Open; advice covers the team's own budget only |
 | Pricing, expense or funding advice cannot be given | Open | Open |
 

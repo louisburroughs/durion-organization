@@ -1,0 +1,105 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/corporate-bonus-rule-setting (open register item pt-050).
+id: "mgmt:tools/operations/corporate-bonus-rule-setting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/corporate-bonus-rule-setting"
+contract: "mgmt:catalog/contract/corporate-bonus-rule-setting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposal, not decided: use of the publishing application proposed for operating rules; not sourced by the Technical Team."
+
+operations:
+  - id: "mgmt:operation/corporate-bonus-rule-setting/propose-bonus-rules"
+    purpose: "Draft the corporate bonus rules, or a change to them, with the modelled effect on teams, for people to decide."
+    kind: command
+    when_to_use: >-
+      Use it when rules are first needed, are due for review, or a bonus structure shows a rule that
+      no longer fits.
+    when_not_to_use: >-
+      Never brings rules into force. The content is policy and is not supplied by the tool.
+    inputs:
+      - fact: "A ground for setting or revising the rules"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted bonus rules, awaiting the decision"
+        to: "mgmt:role/governance-rules-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors: []
+    permission: "mgmt:permission/corporate-bonus-rule-setting/propose-bonus-rules"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The content of the rules is policy (pt-051)."
+
+  - id: "mgmt:operation/corporate-bonus-rule-setting/record-decided-bonus-rules"
+    purpose: "Record the bonus rules as decided, so that they are the rules in force."
+    kind: command
+    when_to_use: >-
+      Use it when people have decided the drafted rules.
+    when_not_to_use: >-
+      Never called by an AI agent, and never for a draft nobody has decided.
+    inputs:
+      - fact: "The drafted bonus rules, awaiting the decision"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The corporate bonus rules in force"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.corporate-bonus-rules-not-decided"
+    permission: "mgmt:permission/corporate-bonus-rule-setting/record-decided-bonus-rules"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides the rules is not recorded (contract open question 1)."
+
+  - id: "mgmt:operation/corporate-bonus-rule-setting/read-bonus-rules"
+    purpose: "Read the corporate bonus rules in force."
+    kind: query
+    when_to_use: >-
+      Use it to learn the rules a bonus is checked against.
+    when_not_to_use: >-
+      Do not read a draft as the rules.
+    inputs: []
+    outputs:
+      - fact: "The corporate bonus rules in force"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.corporate-bonus-rules-not-set"
+    permission: "mgmt:permission/corporate-bonus-rule-setting/read-bonus-rules"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No rules exist yet."
+
+events: []
+
+open_questions:
+  - "Permissions, access capabilities and lexicon need assembling (generate_tools.py)."

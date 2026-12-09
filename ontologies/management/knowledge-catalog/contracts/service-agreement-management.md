@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-076)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-081)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6)
 ---
@@ -104,7 +106,7 @@ Only capabilities of `bss:journey/service-change-or-retirement`, and only what t
 - Specification: [`../specifications/service-agreement-management.feature`](../specifications/service-agreement-management.feature)
 - Rules: none in the catalog yet.
 - Decisions: none specific to this capability.
-- Cross-domain contracts it relies on: [`shared-services-management-to-service-catalog-service-levels-service-agreements`](shared-services-management-to-service-catalog-service-levels-service-agreements.md) (draft). The Technical Team row has none yet.
+- Cross-domain contracts it relies on: [`shared-services-management-to-service-catalog-service-levels-service-agreements`](shared-services-management-to-service-catalog-service-levels-service-agreements.md) (draft); and, for the Technical Team row, [`shared-services-management-to-packaging-dissemination-service-agreements`](shared-services-management-to-packaging-dissemination-service-agreements.md) (draft; the Technical party is Packaging & dissemination through `tech:capability/technical-service-offering`).
 
 ## Open questions
 
@@ -112,4 +114,4 @@ Only capabilities of `bss:journey/service-change-or-retirement`, and only what t
 2. Decided (Service Management 6): on disagreement the current agreement stays in force and the matter goes to escalation (guarantee 9). No context-map row carries the escalation from Shared services management to Governance.
 3. Decided for a new service (Service Management 5, guarantee 11). Whether a changed agreement is checked against service standards is still open (entry, open question 3).
 4. Open requests (entry, open question 4), what an agreement contains (open question 6), first agreements and renewals (open question 7).
-5. The Technical Team's services (Shared Operations 10): which Technical Team subdomain is the party, and the cross-domain contract for the Technical Team's "Service agreements" row, are not written. The capability is still limited here to `bss:journey/service-change-or-retirement`; no Technical Team journey uses it yet.
+5. The Technical Team's services (Shared Operations 10): decided 9 December 2026 (mgmt-076, tech-081): the party is Packaging & dissemination through `tech:capability/technical-service-offering`, the agreement names the subdomain that provides each service, and the cross-domain contract is written (see Links). The capability is still limited here to `bss:journey/service-change-or-retirement`; no Technical Team journey uses it yet.

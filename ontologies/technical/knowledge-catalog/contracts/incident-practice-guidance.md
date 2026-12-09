@@ -70,6 +70,8 @@ Promises every Product Team that an incident handling or post-incident review pr
 7. A lesson a Product Team shares from its post-incident review is taken in here directly as an input, not through Product Team innovation intake; a lesson about a reliability practice or runbooks is passed to Reliability practice guidance (scenario "A lesson from a team's post-incident review comes in directly"; decision, Delivery Practices & Tooling 3).
 8. No runbook practice is offered here; the offered incident practices point to the runbook practice in Reliability practice guidance (scenario "Runbook practice is pointed to, not offered here"; decision, Delivery Practices & Tooling 2).
 
+9. An offered practice names where a security cause passes to Security operations & incident response, using the security-event format Business Support publishes as a constraint; whether a cause is a security incident is decided only in Security operations & incident response on triage, never by the Technical Team; Technical tooling forwards no security event at run time, and each holder's own observability forwards them (open register, tech-076, reworded Option A; Data Management & Security 1; needs agreement from `bss-data-management-security`).
+
 It promises nothing about help during one team's live incident, about how incidents are classified, about what is checked before acceptance, or about practices for customer data loss (open questions 1, 2, 5 and 7).
 
 ## Error behaviour
@@ -120,7 +122,7 @@ Not reported: an edge with Release planning and rollback (stage 4) or Post-incid
 1. What this capability does during one team's live incident (entry, open question 1; for the steward).
 2. Whether incident classification is offered here as a practice (entry, open question 2; for the steward).
 3. *Closed* (Delivery Practices & Tooling 1): the row renamed "reliability and observability practices & tooling". Still needs agreement from `pt-product-development`.
-4. *Closed* (Delivery Practices & Tooling 3): lessons come in here directly. The context-map row for the message is still to be added.
+4. *Closed* (Delivery Practices & Tooling 3; row fixed by open register tech-074): lessons come in here directly, on the existing row, made two-way.
 5. How far practices reach into security incidents and customer data loss (entry, open question 5). Needs agreement from `bss-data-management-security`.
 6. *Closed* (Delivery Practices & Tooling 2): runbook practice sits in Reliability practice guidance.
 7. What is checked before acceptance, and the Observability tooling engineer's part (entry, open question 7).

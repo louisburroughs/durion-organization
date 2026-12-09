@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-077)
 ---
 
 # Profit participation rule-setting
@@ -93,5 +94,5 @@ Not settled; each is an open question:
 5. **What this capability does in a single move.** The graph description is about defining and maintaining rules; the journey uses the capability at the moment one employee's eligibility changes. This entry reads that use as "the rule in force that applies to the move is made known", with no fact about the employee crossing into Finance & Investor Relations. Whether the journey instead means a rule decision per move is not stated.
 6. **How the rule reaches Payroll & benefits.** No context-map row carries profit participation rules or eligibility between Accounting & financial reporting and Payroll & benefits (the only row is "Payroll costs", the other way). Both are in the Management Team but in different domains, so only an agreed message may cross.
 7. **Receiving a change need and settling a disagreement.** No capability receives a request to change the rules (gap in `mgmt:journey/profit-participation-rule-change`, stage 1). *Settled:* a team's dispute goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules (Business Support decision Financial Advisory 9).
-8. **Confirmation of calculated allocations: settled.** Figures that feed pay are reviewed by a Business Support role and confirmed against the books by Accounting & financial reporting before issue (Financial Advisory 9; Finance & Investor Relations agrees). Which capability confirms is open: Financial Advisory's notes propose `mgmt:capability/calculated-allocation-confirmation` in this subdomain.
+8. **Confirmation of calculated allocations: settled.** Figures that feed pay are reviewed by a Business Support role and confirmed against the books by Accounting & financial reporting before issue (Financial Advisory 9; Finance & Investor Relations agrees). The capability that confirms is [`mgmt:capability/calculated-allocation-confirmation`](calculated-allocation-confirmation.md) in this subdomain (open register items mgmt-077 and bss-027, confirmed 9 December 2026).
 9. **Legal and tax treatment.** How a profit share paid to an employee is treated for wages, tax and benefit plans (US federal and the states involved, which are not listed; then Canada) is not stated here: no source for it was gathered for this capability (see [Bonus payout](bonus-payout.md) for what is held on paying a bonus).

@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/contract/offboarding
   - bss:catalog/contract/access-revocation
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-074)
 ---
 
 # Member departure handling

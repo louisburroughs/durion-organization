@@ -256,6 +256,40 @@ operations:
     open: false
     open_note: ""
 
+  - id: "pt:operation/catalog-error-correction/hand-over-scope-change"
+    purpose: "Hand a wrong rule that cannot be put right without remodeling to Product roadmap & improvement, as a scope change."
+    kind: command
+    when_to_use: >-
+      Use it when a rule found wrong needs remodeling rather than correction (Product Ontology 13).
+    when_not_to_use: >-
+      It remodels nothing and corrects nothing here. The scope change is confirmed and prioritized in Product roadmap & improvement.
+    inputs:
+      - fact: "The entry found wrong, needing remodeling"
+        from: "pt:role/catalog-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A rule needing remodeling, as a scope change"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: []
+    guarantees: [7]
+    errors:
+      - "pt.not-found.entry-correction-not-found"
+    permission: "pt:permission/catalog-error-correction/hand-over-scope-change"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the rule goes in as a scope change through Product roadmap & improvement."
+    open: false
+    open_note: "Added 9 December 2026 (open register pt-102; Product Ontology 13)."
+
 events: []
 
 open_questions:

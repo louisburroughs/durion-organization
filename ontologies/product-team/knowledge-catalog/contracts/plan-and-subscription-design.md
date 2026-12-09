@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-052)
 ---
 
 # Plan and subscription design: capability contract
@@ -33,7 +34,7 @@ Promises the team, and Sales & customer contracts which sells the plans, that ea
 | What calls for new or revised plans | A new product, a market or cost change, findings or a launch | Pricing steward | no | always |
 | Findings behind the tiers | Usage and customer analysis | Business analytics (Business analyst) | no; findings are about the customer base, not a named person | when available |
 | The service levels promised to each customer | The promised levels in confirmed register entries | Sales & customer contracts (Customer contract register; context map row) | Open: no where the customer is an organization | when customers hold promised levels |
-| SRE's confirmation | That the service levels a drafted plan offers can be kept | SRE (Product Development; steward survey, Go-to-Market 6). Open: which SRE capability, and no context-map row | no | before the team agrees the plan |
+| SRE's confirmation | That the service levels a drafted plan offers can be kept; it rests on the team's recorded targets where there are no measurements | SRE (Product Development; steward survey, Go-to-Market 6), given by `pt:capability/plan-service-level-confirmation` (open register pt-052). No SRE to Pricing & subscriptions row is drawn | no | before the team agrees the plan |
 | The team's agreement | That the team has agreed the plans by consensus | Consensus decisions & escalation (team decision record) | no | for plans to stand |
 
 ## Outputs
@@ -85,12 +86,13 @@ Edges to capabilities of `pt:journey/price-and-plan-change`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
+| Plan and subscription design | requires | Plan service level confirmation (`pt:capability/plan-service-level-confirmation`, SRE; candidate, added by open register pt-052) | Precondition 3: SRE confirms that a drafted plan's service levels can be kept before the team agrees it. `reliability-monitoring` stays as it is |
 | Plan and subscription design | parallel_with | Customer contract register (`pt:capability/customer-contract-register`) | Both are stage 2: plan design reads the promised service levels while it designs; the reading is needed only where customers hold promised levels |
 | Customer analysis (`pt:capability/customer-analysis`) | precedes | Plan and subscription design | Evidence is gathered (stage 1) before plans are designed (stage 2); no rule makes findings a condition |
 | Usage analysis (`pt:capability/usage-analysis`) | precedes | Plan and subscription design | As above |
 | Plan and subscription design | precedes | Consensus decision-making (`pt:capability/consensus-decision-making`) | The draft comes before the team's agreement (stages 2 and 5) |
 
-The edge from Price setting (`requires`) is in that capability's contract. SRE's confirmation before the team agrees a plan (precondition 3) needs a `requires` edge to an SRE capability; none is named (open question 2).
+The edge from Price setting (`requires`) is in that capability's contract. SRE's confirmation before the team agrees a plan (precondition 3) is given by `pt:capability/plan-service-level-confirmation` in SRE (open register pt-052); the `requires` edge is listed above and is for the Product Team graph.
 
 ## Links
 
@@ -103,7 +105,7 @@ The edge from Price setting (`requires`) is in that capability's contract. SRE's
 ## Open questions
 
 1. What a plan definition, a service level and a guarantee hold (entry, open question 1).
-2. Settled in part (steward survey, Go-to-Market 6): SRE confirms. Which SRE capability, what the confirmation holds and the context-map row from SRE to Pricing & subscriptions are open. Needs agreement from `pt-product-development`.
+2. Settled (steward survey, Go-to-Market 6; open register pt-052, Board choice A): SRE confirms, through the new candidate `pt:capability/plan-service-level-confirmation`, and this capability `requires` it; the confirmation rests on the team's recorded targets where there are no measurements; no SRE to Pricing & subscriptions row is drawn. What the confirmation holds in detail is for `pt-product-development`.
 3. Settled (steward survey, Go-to-Market 6): every plan needs the team's consensus.
 4. Settled (steward survey, Go-to-Market 14): existing subscribers keep their terms until renewal.
 5. Law on what a plan's terms must state; no law is stated (entry, open question 7).

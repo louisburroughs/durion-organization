@@ -17,6 +17,7 @@ sources:
   - tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
 ---
 
 # Advancement outcome intake
@@ -64,6 +65,7 @@ Settled by recorded statements:
 
 Not settled; each is an open question:
 
+- Stage 1 of `mgmt:journey/pay-change-after-advancement` keeps this capability and the Technical report; `tech:capability/readiness-review` leaves that stage. The Technical report also tells the Management Team of agreed advancement criteria (no member names) and is also sent to Talent acquisition's role and pay frameworks (open register tech-063, condition of Human Resources).
 - The outcome arrives only as an aggregate report (`tech:journey/advancement-and-transfer-reporting`, stage 2), which names no employee and changes no one's role.
 
 ## Rules it depends on

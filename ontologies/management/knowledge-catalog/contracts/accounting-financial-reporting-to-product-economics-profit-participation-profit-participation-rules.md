@@ -21,6 +21,9 @@ sources:
   - ontologies/business-support/domain-models/context-map.md (Management Team; Product economics & profit participation, "profit rules ⇄ allocations")
   - ontologies/management/domain-models/domain-map.md (Decisions from review, "Who owns the profit participation rules?")
   - mgmt:catalog/capability/profit-participation-rule-setting
+  - mgmt:catalog/capability/calculated-allocation-confirmation
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-077)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-027)
   - mgmt:catalog/specification/profit-participation-rule-setting
   - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
@@ -104,5 +107,5 @@ A team's dispute goes first to Product economics & profit participation, then to
 1. The two context maps word the row differently; neither wording is chosen here.
 2. Who governs the returning half. This contract is written by the side that owns the rules; the meaning of a calculated allocation is produced in Business Support, and whether it needs a contract of its own there is open.
 3. Whether a calculated allocation is always per team, or can name a member (which would make it personal data). The maps say "each team's share".
-4. *Settled* (Business Support decision Financial Advisory 9): a Business Support role reviews the figures that feed pay and Accounting & financial reporting confirms them against the books before issue; a dispute goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules. Still open: which capability does the confirming. Financial Advisory's notes propose a new capability `mgmt:capability/calculated-allocation-confirmation` in Accounting & financial reporting; Finance & Investor Relations agrees to it sitting there, and the graph node, entry, specification and contract follow when the steward adds the node.
+4. *Settled* (Business Support decision Financial Advisory 9): a Business Support role reviews the figures that feed pay and Accounting & financial reporting confirms them against the books before issue; a dispute goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules. *Settled* (open register items mgmt-077 and bss-027, confirmed 9 December 2026): the confirming capability is `mgmt:capability/calculated-allocation-confirmation`, `part_of` Accounting & financial reporting, mode ai-led-human-approved (secondary deterministic), provider in-house; its entry, specification, contract and tool design are written ([contract](calculated-allocation-confirmation.md)).
 5. How the rules are made known to the teams themselves. The graph relates the capability to the Product Team's Profit participation allocation ("allocation of the team's resulting share"), but no context-map row carries the rules from Accounting & financial reporting to a team; the teams' maps show profit participation coming from Business Support.

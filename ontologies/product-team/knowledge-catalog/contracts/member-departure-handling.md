@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-074)
 ---
 
 # Member departure handling: capability contract

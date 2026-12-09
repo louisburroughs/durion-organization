@@ -210,7 +210,7 @@ events:
 
 open_questions:
   - "In the year of a move profit share is split by time (Human Resources 14), but the rule is not yet published; until it is, check-rule-for-move returns mgmt.undecided.profit-share-apportionment-in-year-of-move for that period. No operation publishes the time-split rule apart from record-rule-in-force and publish-rules-in-force."
-  - "Calculated figures are confirmed against the books in Accounting & financial reporting before issue (Business Support Financial Advisory 9). No operation here confirms them: the confirming capability (proposed mgmt:capability/calculated-allocation-confirmation) has no graph node yet."
+  - "Calculated figures are confirmed against the books in Accounting & financial reporting before issue (Business Support Financial Advisory 9). No operation here confirms them: the confirming capability is mgmt:capability/calculated-allocation-confirmation (open register items mgmt-077 and bss-027), with its own tool design."
   - "No context-map row carries the kind of move in, or the rule out to Payroll & benefits; check-rule-for-move has open ends on both sides and no event."
   - "The board's approval is an input fact with no context-map row; no approve operation is designed for the board, and none for the other teams' rules while the approver is not stated."
   - "The configuration of the finance system to apply the rules is another capability of the same subdomain (Finance system configuration); no operation or event is defined for it."

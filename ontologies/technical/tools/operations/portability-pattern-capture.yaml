@@ -114,6 +114,7 @@ operations:
     guarantees: [1, 2, 3, 4, 5]
     errors:
       - "tech.not-ready.portability-pattern-not-approved"
+      - "tech.not-ready.portability-pattern-not-generalized"
       - "tech.not-ready.ontology-check-missing"
     permission: "tech:permission/portability-pattern-capture/approve-portability-pattern"
     callers:

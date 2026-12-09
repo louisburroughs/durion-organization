@@ -96,6 +96,7 @@ operations:
       - "tech.not-ready.innovation-not-validated"
       - "tech.undecided.package-contents-not-defined"
       - "tech.undecided.what-counts-as-a-recommendation"
+      - "tech.declined.packaging-drafts-no-standard-proposal"
     permission: "tech:permission/innovation-packaging/approve-package"
     callers:
       roles:

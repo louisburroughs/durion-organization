@@ -6,7 +6,8 @@
 #          experiments, stages 4 and 5 and outcome), tech:catalog/contract/development-planning (guarantee 2),
 #          tech:catalog/contract/experiment-based-learning (guarantee 5),
 #          graph mode, secondary mode, mode reason and role edges of tech:capability/learning-effectiveness-review (candidate),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)
 # rules: bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall,
 #        mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: what counts as showing the planned growth and
@@ -40,6 +41,13 @@ Feature: Learning effectiveness review
     When the finding is used
     Then the development plan stands as agreed until it is revised in development planning
     And the member's employment, placement, published role and base pay remain as the Management Team set them
+
+  Scenario: Member feedback is collected here
+    Given the Technical Team reviews its talent practices
+    When its own members' feedback on those practices is to be collected
+    Then Learning effectiveness review collects it
+    And no capability of Business Support collects it for the team
+    And collecting it records no progress finding and changes no plan
 
   Scenario: What a member says in Business Support coaching is not used in the review
     Given a member has had coaching from Business Support

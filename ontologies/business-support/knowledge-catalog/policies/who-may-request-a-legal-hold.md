@@ -6,7 +6,7 @@ version: 0.1.0
 supersedes:
 graph_nodes: [bss:subdomain/records-management-retention, bss:capability/legal-hold-handling]
 rule_kind: application-policy
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-097)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-048)"]
 ---
 
 # Who may request a legal hold
@@ -20,7 +20,7 @@ Two things follow from the recorded sources:
 1. **Three direct requesters.** Legal, Disputes & claims and Compliance may each request a hold directly; none needs another's agreement to ask.
 2. **Tax goes through Compliance.** A need for a hold that arises in Tax & statutory filings reaches Records management & retention as a request from Compliance.
 
-This entry states who may ask. It does not state what a request must hold, who may ask for a hold to be lifted, or what the law requires to be preserved (see Open questions).
+This entry states who may ask. It does not state what a request must hold or what the law requires to be preserved (see Open questions).
 
 ## Where the rule is recorded
 
@@ -40,7 +40,7 @@ It is a recorded decision about which subdomains may make a request. A later dec
 
 ## Open questions
 
-1. Who may ask for a hold to be lifted. The graph records "direct requests for a hold and for its lifting" for the Legal domain only; for Disputes & claims and Compliance it records requests for a hold. Whether only the requester of a hold may ask for its lifting is not recorded.
+1. **Closed** (Data Management & Security 13, decided 7 December 2026; carried through by open register bss-097 and bss-048 on 9 December 2026): only the requester that placed a hold may ask for it to be lifted. The Legal domain asks, through Legal hold requests, only for the lifting of its own holds; Disputes & claims and Compliance ask through their own Management capabilities, which go straight to Legal hold handling with no Business Support edge. The one existing edge Legal hold requests `triggers` Legal hold handling covers placing and lifting.
 2. The decision names the Legal domain; the context-map row names Regulatory & compliance advisory. Whether Contract support or Intellectual property support may also ask directly is not recorded.
 3. What a hold request must hold (the matter, the kinds of record, the people or teams concerned) is not recorded.
 4. What happens to a need for a hold that arises anywhere else (a Product Team, the Technical Team, another Management subdomain) is not recorded.

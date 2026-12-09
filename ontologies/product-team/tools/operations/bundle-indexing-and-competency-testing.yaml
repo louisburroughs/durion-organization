@@ -262,7 +262,41 @@ operations:
     open: true
     open_note: "Decided 7 December 2026 (Product Ontology 10): a first build must pass its competency tests before the bundle becomes the working source; otherwise results are findings. Still open: the missing row from DevOps, and whether a partly answered question is a gap (contract open questions 3 and 6); the code for a first build that has not passed, `pt.not-ready.first-build-competency-tests-not-passed`, is defined in errors.md."
 
+  - id: "pt:operation/bundle-indexing-and-competency-testing/hand-over-quality-results"
+    purpose: "Share the team's quality results and its experience with the methods with the Technical Team's ontology validation tooling, when the team chooses to."
+    kind: command
+    when_to_use: >-
+      Use it only when the team chooses to share its quality results or method experience (Knowledge Engineering 9).
+    when_not_to_use: >-
+      Nothing is sent by default, and it is never an obligation of the team.
+    inputs:
+      - fact: "The competency test results"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The team's quality results and method experience"
+        to: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+    preconditions: []
+    guarantees: [9]
+    errors:
+      - "pt.not-found.competency-question-not-found"
+    permission: "pt:permission/bundle-indexing-and-competency-testing/hand-over-quality-results"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the team chooses to share these results."
+    open: false
+    open_note: "Added 9 December 2026 (open register pt-102; Knowledge Engineering 9)."
+
 open_questions:
   - "Decided 7 December 2026 (Product Ontology 10 and 11): a failed check or an unanswered competency question is a finding gathered into the pre-release report, blocking only under an approved standard or an adopted check; a first build must pass its competency tests."
   - "No event is declared: findings and results stay inside the Product Ontology domain, and no cross-domain contract exists on which this capability emits."
-  - "Decided 7 December 2026 (Knowledge Engineering 9): results and method experience go to the Technical Team's practice assessment only when the team chooses to share them (contract guarantee 9). No operation shares them yet; adding one needs permissions.yaml and access-capabilities.yaml reassembled."
+  - "Decided 7 December 2026 (Knowledge Engineering 9): results and method experience go to the Technical Team's practice assessment only when the team chooses to share them (contract guarantee 9). The operation hand-over-quality-results shares them (added 9 December 2026, open register pt-102); permissions are to be reassembled."

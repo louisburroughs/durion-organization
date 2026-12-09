@@ -68,6 +68,7 @@ Promises a member in development, the Mentor and development planning that a mem
 4. A progress finding does not change the development plan or the pairing: the plan stands as agreed until it is revised in Development planning, and a new pairing is made only in Mentor matching ("A progress finding changes neither the plan nor the member's employment by itself"; `tech:catalog/contract/development-planning`, guarantee 2; `tech:catalog/contract/mentor-matching`, guarantee 2).
 5. Nothing said in Business Support coaching is asked for or used ("What a member says in Business Support coaching is not used in the review"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
 6. A finding or an adjustment never makes, changes or ends the member's employment or placement, sets no published role and no base pay, and is not a readiness finding (fourth scenario).
+7. The Technical Team's own member feedback on its talent practices is collected here and not in a capability of Business Support; collecting it judges no member, changes no plan and is not a progress finding ("Member feedback is collected here"; bss-038).
 
 ## Error behaviour
 

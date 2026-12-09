@@ -243,10 +243,39 @@ operations:
     open: false
     open_note: ""
 
+  - id: "pt:operation/shared-asset-dependency-tracking/record-dependency-risk"
+    purpose: "Record the risk when the team stays, for now, on a faulty or withdrawn shared asset."
+    kind: command
+    when_to_use: >-
+      Use it when the team decides to stay on a faulty or withdrawn shared model for now (Product Ontology 16).
+    when_not_to_use: >-
+      It does not decide when to act: the team decides. The asset stays findable with a warning.
+    inputs:
+      - fact: "The team's decision to stay on the asset, with the risk"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The dependency risk recorded"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+    preconditions: []
+    guarantees: [8]
+    errors:
+      - "pt.not-found.shared-asset-dependency-not-found"
+    permission: "pt:permission/shared-asset-dependency-tracking/record-dependency-risk"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: "Added 9 December 2026 (open register pt-102; Product Ontology 16)."
+
 events: []
 
 open_questions:
   - "No event: no cross-domain contract exists for the rows 'shared model registry; originating team governs' or 'MCP generators', and no row carries code-side effects to Product engineering (contract, Links)."
   - "What the dependency record owes a handover of the ontology is open (contract open question 7)."
-  - "No operation yet records the risk when the team stays on a faulty or withdrawn asset (guarantee 8, Product Ontology 16); to be added when the permissions are reassembled."
+  - "record-dependency-risk records the risk when the team stays on a faulty or withdrawn asset (guarantee 8, Product Ontology 16); added 9 December 2026 (open register pt-102); permissions are to be reassembled."
   - "The personal-data flags (none) assume shared assets and notices name no person; not reviewed by Data Management & Security."
