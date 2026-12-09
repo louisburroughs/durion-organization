@@ -54,7 +54,7 @@ Promises the roles that use them that findings on the customer base are produced
 
 ## Error behaviour
 
-The first five codes are new with this contract; the first, third and fourth are shared with the Usage analysis contract. `pt.not-ready.analysis-method-not-recorded` and `pt.not-ready.analysis-not-approved-for-decision` are new with the steward-survey decisions and are to be added to `errors.md`.
+The first five codes are new with this contract; the first, third and fourth are shared with the Usage analysis contract. `pt.not-ready.analysis-method-not-recorded` and `pt.not-ready.analysis-not-approved-for-decision` are new with the steward-survey decisions and are defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

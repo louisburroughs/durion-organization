@@ -89,36 +89,36 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| AAE4 | Technical | `tech.declined.left-out-operation-is-not-a-generator-fault` | An operation left out for lacking documentation or a permissions.yaml entry is reported as a generator fault; it is a reported omission, not a fault |
-| AAE3 | Technical | `tech.not-ready.permission-mapping-standard-not-approved` | A generator version is to be tested or released and no approved standard sets the permission-mapping rules |
-| AAE3 | Technical | `tech.declined.permission-mapping-test-failed` | A generator version failed the permission-mapping test; release waits |
-| AAE3 | Technical | `tech.declined.permission-mapping-grants-beyond-permissions-file` | A generated mapping grants more than permissions.yaml allows; release waits and the case is referred to BSS Data Management & Security |
-| AAE8 | Technical | `tech.withdrawn.generator-approval-withdrawn` | A failed validation or packaging withdrew a generator version's approval |
-| AAE4 | Technical | `tech.not-ready.other-language-generator-not-yet-validated` | An other-language MCP generator is relied on after an MCP specification change, before it is validated again |
-| AAE5 | Technical | `tech.declined.draft-requirements-not-evaluation-criteria` | A draft of AI agent requirements is offered as evaluation criteria; criteria come from the Product Team's catalog and approved standards |
-| AAE8 | Technical | `tech.withdrawn.agent-tooling-approval-withdrawn` | A failed validation or packaging withdrew the approval of agent or automation tooling (evaluation tooling, method tooling, off-boarding tools) |
-| AAE6 | Technical | `tech.not-ready.trail-tooling-not-demonstrated-and-released` | Trail tooling is to be fitted by Reliability & observability before it was demonstrated in a sandbox and released |
-| AAE9 | Technical | `tech.not-ready.trial-awaits-licence-clearance` | An early trial is asked for and the licence does not allow evaluation use without someone signing for Durion |
-| AAE9 | Technical | `tech.declined.customer-data-in-early-trial` | Customer data is to be used in an early trial |
-| AAE9 | Technical | `tech.not-ready.recommendation-awaits-stage-two-checks` | A recommendation is to be decided before the vendor, licence and security checks are done |
-| AAE11 | Technical | `tech.not-ready.method-not-used-beyond-origin` | A method is to be selected for tooling and is used only by the team it came from |
-| AAE12 | Technical | `tech.not-ready.retest-after-sandbox-breach` | Tools were tested in a sandbox found to hold forbidden data and have not been tested again |
-| AAE10 | Technical | `tech.not-ready.ambiguity-criteria-not-written` | A method version is to be designed before the Ontology methodologist has written the ambiguity criteria |
-| AAE10 | Technical | `tech.not-ready.method-version-not-trialled-and-tested` | A method version is to be approved before it passed a trial and a missed-ambiguity test |
-| AAE2 | Technical | `tech.undecided.generator-warning-and-release-order` | Retire: no longer used in this domain's files (check other uses first) |
-| AAE8 | Technical | `tech.undecided.generator-release-route-not-decided` | Retire: as above |
-| AAE3 | Technical | `tech.undecided.generator-security-check-not-defined` | Retire: as above |
-| AAE4 | Technical | `tech.undecided.missing-permission-entry-handling-not-defined` | Retire: as above |
-| AAE4 | Technical | `tech.undecided.equivalence-after-specification-change-not-defined` | Retire: as above |
-| AAE5 | Technical | `tech.undecided.agent-requirements-drafting-and-proposal-split` | Retire: as above |
-| AAE9 | Technical | `tech.undecided.trial-before-stage-two-checks` | Retire: as above |
-| AAE6 | Technical | `tech.undecided.trail-and-observability-split` | Retire: as above |
-| AAE7 | Technical | `tech.undecided.model-provider-account-holder-not-decided` | Retire: as above |
-| AAE5 | Technical | `tech.undecided.proposed-requirements-as-evaluation-criteria` | Retire: as above |
-| AAE2 | Technical | `tech.undecided.what-counts-as-a-recommendation` | No longer used in this domain's contracts; retire only if no other domain uses it |
-| AAE10 | Technical | `tech.undecided.ambiguity-criteria-not-defined` | Retire: replaced by `tech.not-ready.ambiguity-criteria-not-written` |
-| AAE12 | Technical | `tech.undecided.sandbox-data-rules-not-stated` | Update meaning: no customer or personal data unless Business Support's policy allows; only what that policy allows is undecided |
-| AAE3 | Technical | `tech.undecided.generator-fault-security-referral` | Update meaning: an over-granting mapping is referred to BSS Data Management & Security; only when it is a security incident stays open |
+| AAE4 | Technical | `tech.declined.left-out-operation-is-not-a-generator-fault` | An operation left out for lacking documentation or a permissions.yaml entry is reported as a generator fault; it is a reported omission, not a fault (applied) |
+| AAE3 | Technical | `tech.not-ready.permission-mapping-standard-not-approved` | A generator version is to be tested or released and no approved standard sets the permission-mapping rules (applied) |
+| AAE3 | Technical | `tech.declined.permission-mapping-test-failed` | A generator version failed the permission-mapping test; release waits (applied) |
+| AAE3 | Technical | `tech.declined.permission-mapping-grants-beyond-permissions-file` | A generated mapping grants more than permissions.yaml allows; release waits and the case is referred to BSS Data Management & Security (applied) |
+| AAE8 | Technical | `tech.withdrawn.generator-approval-withdrawn` | A failed validation or packaging withdrew a generator version's approval (applied) |
+| AAE4 | Technical | `tech.not-ready.other-language-generator-not-yet-validated` | An other-language MCP generator is relied on after an MCP specification change, before it is validated again (applied) |
+| AAE5 | Technical | `tech.declined.draft-requirements-not-evaluation-criteria` | A draft of AI agent requirements is offered as evaluation criteria; criteria come from the Product Team's catalog and approved standards (applied) |
+| AAE8 | Technical | `tech.withdrawn.agent-tooling-approval-withdrawn` | A failed validation or packaging withdrew the approval of agent or automation tooling (evaluation tooling, method tooling, off-boarding tools) (applied) |
+| AAE6 | Technical | `tech.not-ready.trail-tooling-not-demonstrated-and-released` | Trail tooling is to be fitted by Reliability & observability before it was demonstrated in a sandbox and released (applied) |
+| AAE9 | Technical | `tech.not-ready.trial-awaits-licence-clearance` | An early trial is asked for and the licence does not allow evaluation use without someone signing for Durion (applied) |
+| AAE9 | Technical | `tech.declined.customer-data-in-early-trial` | Customer data is to be used in an early trial (applied) |
+| AAE9 | Technical | `tech.not-ready.recommendation-awaits-stage-two-checks` | A recommendation is to be decided before the vendor, licence and security checks are done (applied) |
+| AAE11 | Technical | `tech.not-ready.method-not-used-beyond-origin` | A method is to be selected for tooling and is used only by the team it came from (applied) |
+| AAE12 | Technical | `tech.not-ready.retest-after-sandbox-breach` | Tools were tested in a sandbox found to hold forbidden data and have not been tested again (applied) |
+| AAE10 | Technical | `tech.not-ready.ambiguity-criteria-not-written` | A method version is to be designed before the Ontology methodologist has written the ambiguity criteria (applied) |
+| AAE10 | Technical | `tech.not-ready.method-version-not-trialled-and-tested` | A method version is to be approved before it passed a trial and a missed-ambiguity test (applied) |
+| AAE2 | Technical | `tech.undecided.generator-warning-and-release-order` | Retire: no longer used in this domain's files (check other uses first) (not applied: tech.undecided.generator-warning-and-release-order is still used in competency-questions.md) |
+| AAE8 | Technical | `tech.undecided.generator-release-route-not-decided` | Retire: as above (not applied: tech.undecided.generator-release-route-not-decided is still used in mcp-specification-change-uptake.md, competency-questions.md) |
+| AAE3 | Technical | `tech.undecided.generator-security-check-not-defined` | Retire: as above (not applied: tech.undecided.generator-security-check-not-defined is still used in graph.yaml, competency-questions.md, security-policy-incorporation.md and 1 more) |
+| AAE4 | Technical | `tech.undecided.missing-permission-entry-handling-not-defined` | Retire: as above (not applied: tech.undecided.missing-permission-entry-handling-not-defined is still used in competency-questions.md, mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators.md, tool-catalog-refresh-in-pipelines.md and 1 more) |
+| AAE4 | Technical | `tech.undecided.equivalence-after-specification-change-not-defined` | Retire: as above (not applied: tech.undecided.equivalence-after-specification-change-not-defined is still used in competency-questions.md) |
+| AAE5 | Technical | `tech.undecided.agent-requirements-drafting-and-proposal-split` | Retire: as above (not applied: tech.undecided.agent-requirements-drafting-and-proposal-split is still used in competency-questions.md) |
+| AAE9 | Technical | `tech.undecided.trial-before-stage-two-checks` | Retire: as above (not applied: tech.undecided.trial-before-stage-two-checks is still used in agent-framework-recommendation.md, competency-questions.md) |
+| AAE6 | Technical | `tech.undecided.trail-and-observability-split` | Retire: as above (not applied: tech.undecided.trail-and-observability-split is still used in agent-and-service-identity-lifecycle.md, agent-action-trail-tooling-release.md, competency-questions.md) |
+| AAE7 | Technical | `tech.undecided.model-provider-account-holder-not-decided` | Retire: as above (not applied: tech.undecided.model-provider-account-holder-not-decided is still used in competency-questions.md) |
+| AAE5 | Technical | `tech.undecided.proposed-requirements-as-evaluation-criteria` | Retire: as above (not applied: tech.undecided.proposed-requirements-as-evaluation-criteria is still used in competency-questions.md) |
+| AAE2 | Technical | `tech.undecided.what-counts-as-a-recommendation` | No longer used in this domain's contracts; retire only if no other domain uses it (not applied: tech.undecided.what-counts-as-a-recommendation is still used in corporate-brand-change.md, graph.yaml, domain-agent-tooling-release.md and 17 more) |
+| AAE10 | Technical | `tech.undecided.ambiguity-criteria-not-defined` | Retire: replaced by `tech.not-ready.ambiguity-criteria-not-written` (not applied: tech.undecided.ambiguity-criteria-not-defined is still used in competency-questions.md, ambiguity-detection.md) |
+| AAE12 | Technical | `tech.undecided.sandbox-data-rules-not-stated` | Update meaning: no customer or personal data unless Business Support's policy allows; only what that policy allows is undecided (applied) |
+| AAE3 | Technical | `tech.undecided.generator-fault-security-referral` | Update meaning: an over-granting mapping is referred to BSS Data Management & Security; only when it is a security incident stays open (applied) |
 
 ## Context-map links implied
 
@@ -193,4 +193,4 @@ Rows addressed to `tech-ai-agent-engineering` in the other agents' "Other domain
 | tech-knowledge-engineering | KE11 | knowledge-catalog/capabilities, contracts and tools/operations of agent-led-domain-research | "Method revised" message on the row "knowledge-engineering method" replaces the hand-off code; already in input, precondition 4 and open question 1, with the source. No change (applied, already carried) |
 | tech-knowledge-engineering | KE8 | knowledge-catalog/capabilities, contracts and specifications, and tools/operations, of agent-conducted-practitioner-interviews | Pilot before offer, judged against criteria written beforehand, judgement recorded in Practitioner research methods: source added; entry Exceptions and open question 2; contract precondition 5, guarantee 7, the undecided pilot row replaced by `tech.not-ready.agent-interview-method-not-piloted` (new, proposed, plain text), "Not promised" and open question 2; scenario "A new version is piloted before it is offered"; the publish operation takes precondition 5, guarantee 7 and the new code, its undecided code removed. Still open: what counts as a new version, and the journey's stage 2 names no pilot (applied) |
 
-New error code needed: `tech.not-ready.agent-interview-method-not-piloted` (Technical): a new version of the agent-conducted interview method is to be offered before its pilot was judged against criteria written beforehand and the judgement recorded. Retire `tech.undecided.agent-interview-method-pilot-before-offer-not-decided` once no other file uses it.
+New error code needed: `tech.not-ready.agent-interview-method-not-piloted` (Technical): a new version of the agent-conducted interview method is to be offered before its pilot was judged against criteria written beforehand and the judgement recorded. Retire `tech.undecided.agent-interview-method-pilot-before-offer-not-decided` once no other file uses it. (applied, in part; not applied: tech.undecided.agent-interview-method-pilot-before-offer-not-decided is still used in steward-survey-sources.md, practitioner-research-method-release.md, competency-questions.md)

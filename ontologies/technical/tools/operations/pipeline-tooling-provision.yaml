@@ -119,7 +119,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted release may be made available to the Product Teams; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4)."
     open: false
-    open_note: "The error code for an approval by the builder is proposed and not yet in errors.md (tech.declined.pipeline-tooling-release-approved-by-builder)."
+    open_note: "The error code for an approval by the builder is in errors.md (`tech.declined.pipeline-tooling-release-approved-by-builder`)."
 
   - id: "tech:operation/pipeline-tooling-provision/decline-release"
     purpose: "Decline a drafted release, so that no team receives it."
@@ -204,7 +204,7 @@ operations:
       moment: before_effect
       what_is_approved: "The release being made available, before any team receives it, by a Pipeline tooling engineer other than its builder."
     open: false
-    open_note: "Released directly on the row 'pipeline tooling, CI checks', with Semantic Versioning (decision, Delivery Practices & Tooling 4). The error code for a release without a version number is proposed and not yet in errors.md (tech.not-ready.pipeline-tooling-release-not-versioned)."
+    open_note: "Released directly on the row 'pipeline tooling, CI checks', with Semantic Versioning (decision, Delivery Practices & Tooling 4). The error code for a release without a version number is in errors.md (`tech.not-ready.pipeline-tooling-release-not-versioned`)."
 
   - id: "tech:operation/pipeline-tooling-provision/read-release"
     purpose: "Read an available release of pipeline tooling and the practice it carries out."

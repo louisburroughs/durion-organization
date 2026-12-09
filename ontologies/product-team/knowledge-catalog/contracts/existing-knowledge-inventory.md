@@ -77,7 +77,7 @@ All codes are *new*, reported in the run's notes for the team's `errors.md`.
 | The inventory is to be used or handed on and has not been approved | `pt.not-ready.inventory-not-approved` | Nothing is handed on (guarantee 6) | Take it to the Practitioner researcher |
 | The Practitioner researcher declines the inventory | `pt.declined.inventory-not-accepted` | Nothing is handed on | Complete or correct it and propose it again |
 | The inventory is asked to approve an artifact's meaning into the catalog | `pt.not-permitted.inventory-approves-no-meaning` | Nothing is approved (guarantee 5) | Take the meaning to the catalog (Evidence handoff, then Meaning approval) |
-| A Technical Team draft is to be taken in before the team has reviewed it | pt.not-ready.technical-draft-not-reviewed (*to be defined*, survey knock-on) | It stays a proposal (guarantee 8) | Review it in the team |
+| A Technical Team draft is to be taken in before the team has reviewed it | `pt.not-ready.technical-draft-not-reviewed` | It stays a proposal (guarantee 8) | Review it in the team |
 | The existing artifacts are to be received from Product engineering and no context-map row carries them | `pt.undecided.existing-artifacts-source-link` | Nothing is assumed about what is handed over | Stop and raise the open question (open question 1) |
 
 ## Rules enforced

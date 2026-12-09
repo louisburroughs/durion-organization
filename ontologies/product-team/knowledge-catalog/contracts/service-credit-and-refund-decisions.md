@@ -74,7 +74,7 @@ No output carries the cost of decided credits and refunds: an issued credit or r
 
 ## Error behaviour
 
-`pt.not-found.customer-contract-not-in-register` and `pt.not-permitted.matter-reserved-outside-team` exist; the other codes are new with this contract and are proposed in the notes. pt.not-ready.above-limit-item-not-decided is proposed by `pt-finance` (steward survey, Finance 11) and is not yet in errors.md. No code is defined for a decision that would commit spend the agreed budget does not hold (guarantee 9; open question 11). No scenario covers the `undecided` and `not-found` rows; the `undecided` ones stop and raise the open question.
+`pt.not-found.customer-contract-not-in-register` and `pt.not-permitted.matter-reserved-outside-team` exist; the other codes are new with this contract and are proposed in the notes. `pt.not-ready.above-limit-item-not-decided` is proposed by `pt-finance` (steward survey, Finance 11) and is defined in errors.md. No code is defined for a decision that would commit spend the agreed budget does not hold (guarantee 9; open question 11). No scenario covers the `undecided` and `not-found` rows; the `undecided` ones stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -83,7 +83,7 @@ No output carries the cost of decided credits and refunds: an issued credit or r
 | A credit or refund is to be passed on and the Customer success partner has not approved the decision | `pt.not-ready.credit-or-refund-decision-not-approved` | Nothing is passed to central billing (guarantee 2) | Has the Customer success partner approve or decline it |
 | The Customer success partner declines the recommended decision | `pt.declined.credit-or-refund-recommendation-not-accepted` | The recommendation does not stand; nothing is passed on | Has the case assessed again |
 | It must be said whether a credit or refund is within the team pricing limit and the limit has no value or measure | `pt.undecided.credit-or-refund-against-pricing-limit` | Nothing is treated as within or above the limit by assumption (guarantee 7) | Stops and raises the open question (open question 1) |
-| A planned credit or refund is above the team pricing limit and the Management Team has not decided it | pt.not-ready.above-limit-item-not-decided (proposed; not yet in errors.md) | Nothing is passed to central billing on the team's decision (guarantee 8) | Sends it to the Management Team to decide |
+| A planned credit or refund is above the team pricing limit and the Management Team has not decided it | `pt.not-ready.above-limit-item-not-decided` | Nothing is passed to central billing on the team's decision (guarantee 8) | Sends it to the Management Team to decide |
 | A refund of unused prepayments at a product's wind-down is asked to be decided here | `pt.not-permitted.matter-reserved-outside-team` | Nothing is decided here; the refund follows the rule under the retirement decision (guarantee 10) | Leaves it to the retirement decision's rule |
 | A separate limit for credits and refunds is asked for | `pt.declined.no-separate-limit-for-credits-and-refunds` | None is applied (guarantee 6) | Uses the team pricing limit |
 | The capability is asked to set, change or waive the team pricing limit | `pt.not-permitted.matter-reserved-outside-team` | The limit is unchanged (guarantee 7) | Takes it to Governance (Management Team) |

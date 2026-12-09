@@ -87,6 +87,7 @@ operations:
       - "pt.not-ready.no-walk-organized"
       - "pt.undecided.walk-material-confidentiality"
       - "pt.declined.outside-cross-team-improvement-sharing"
+      - "pt.declined.coaching-content-not-shown-at-walk"
     permission: "pt:permission/cross-team-improvement-sharing/propose-improvement-to-show"
     callers:
       roles:
@@ -94,7 +95,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: what may be shown when real work touches customer or personal data. Settled by the steward survey (7 December 2026): no further consensus is needed to offer an agreed change (Management 6); coaching content is declined (Management 13), whose error code pt.declined.coaching-content-not-shown-at-walk is to be added to errors.md and then to this operation's errors."
+    open_note: "Contract open question 2: what may be shown when real work touches customer or personal data. Settled by the steward survey (7 December 2026): no further consensus is needed to offer an agreed change (Management 6); coaching content is declined (Management 13), whose error code `pt.declined.coaching-content-not-shown-at-walk` is defined in errors.md and listed in this operation's errors."
 
   - id: "pt:operation/cross-team-improvement-sharing/record-walk-lesson"
     purpose: "Capture what the team saw of another team's improvement at a walk; an AI agent may help capture it."

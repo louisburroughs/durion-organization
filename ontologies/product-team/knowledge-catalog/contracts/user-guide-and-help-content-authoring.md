@@ -74,7 +74,7 @@ It promises nothing about which accessibility standard binds in law, about the d
 
 ## Error behaviour
 
-Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist. The code marked "proposed; not yet in errors.md" carries the steward survey decisions (Customer Experience 11; Go-to-Market 11). `pt.undecided.help-content-channel-to-customers` is no longer used here: the channel is settled (Shared Operations other 19).
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist. The code `pt.not-ready.help-content-accessibility-not-checked` carries the steward survey decisions (Customer Experience 11; Go-to-Market 11). `pt.undecided.help-content-channel-to-customers` is no longer used here: the channel is settled (Shared Operations other 19).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A term or rule the content would use is not in the published language | `pt.not-found.published-language-entry-not-found` | The product is not described with it (guarantee 5) | Check whether the entry is approved |
 | The content would rest on an entry not yet approved | `pt.not-ready.entry-not-approved-for-publishing` | The entry is treated as evidence or a proposal (guarantee 5) | Wait for approval, or write the content without it |
 | Catalog content itself would be published outside the team in the content | `pt.undecided.publication-outside-the-team` | Nothing is published on a guess | Stop and raise the open question (open question 5) |
-| Content is to be approved and has not passed the accessibility check | pt.not-ready.help-content-accessibility-not-checked (proposed; not yet in errors.md) | It is not approved (guarantee 8) | Check it against Accessibility design and the Technical Team's accessibility practice guidance |
+| Content is to be approved and has not passed the accessibility check | `pt.not-ready.help-content-accessibility-not-checked` | It is not approved (guarantee 8) | Check it against Accessibility design and the Technical Team's accessibility practice guidance |
 | It must be known which accessibility standard binds help content in law | `pt.undecided.help-content-accessibility-check` (*new*) | No content is presented as meeting a legal standard | Stop and raise the open question (open question 1) |
 | The state of the content is to be passed to Product launch coordination, or a request received from it, and no context-map row carries it | `pt.undecided.launch-readiness-handover-not-agreed` (*new*) | Nothing crosses on an unrecorded link | Stop and raise the open question (open question 2) |
 | Notice of what a release changes is to reach Customer onboarding & education from DevOps and no context-map row carries it | `pt.undecided.release-notice-to-education-not-agreed` (*new*) | Open | Stop and raise the open question (open question 3) |

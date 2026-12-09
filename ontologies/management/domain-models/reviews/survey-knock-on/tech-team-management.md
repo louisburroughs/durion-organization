@@ -98,16 +98,16 @@ Decisions: the Team Management rows of `ontologies/technical/domain-models/decis
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| TM6 | Technical | tech.not-ready.transfer-handover-not-made | A membership change is recorded before the transfer hand-over from Talent Development is made. |
-| TM1 | Technical | tech.not-ready.work-plan-not-agreed-by-team | The cycle's work plan is recorded without the team's consensus. |
-| TM6 | Technical | tech.not-ready.responsibilities-not-reallocated | A replanning is made before the responsibilities are reallocated. |
-| TM7 | Technical | tech.declined.too-few-members-to-select | Too few members remain to select once those with a personal stake stand aside. |
-| TM4, TM5 | Technical | tech.undecided.commitment-match-before-first-tmlu | No longer used by this domain's files; candidate for removal. |
-| TM4 | Technical | tech.not-ready.commitment-match-not-approved | No longer used; candidate for removal. |
-| TM5 | Technical | tech.undecided.unmatched-work-not-defined | No longer used; candidate for removal. |
-| TM4 | Technical | tech.not-ready.cover-not-approved | No longer used; candidate for removal. |
-| TM3 | Technical | tech.undecided.escalation-outcome-for-other-matters | No longer used; candidate for removal. |
-| TM3 | Technical | tech.undecided.escalation-procedure-not-defined | No longer used by Profit-share allocation; still used by Escalation to Management. |
+| TM6 | Technical | tech.not-ready.transfer-handover-not-made | A membership change is recorded before the transfer hand-over from Talent Development is made. (applied) |
+| TM1 | Technical | tech.not-ready.work-plan-not-agreed-by-team | The cycle's work plan is recorded without the team's consensus. (applied) |
+| TM6 | Technical | tech.not-ready.responsibilities-not-reallocated | A replanning is made before the responsibilities are reallocated. (applied) |
+| TM7 | Technical | tech.declined.too-few-members-to-select | Too few members remain to select once those with a personal stake stand aside. (applied) |
+| TM4, TM5 | Technical | tech.undecided.commitment-match-before-first-tmlu | No longer used by this domain's files; candidate for removal. (not applied: tech.undecided.commitment-match-before-first-tmlu is still used in competency-questions.md, commitment-matching.md) |
+| TM4 | Technical | tech.not-ready.commitment-match-not-approved | No longer used; candidate for removal. (not applied: tech.not-ready.commitment-match-not-approved is still used in commitment-matching.md) |
+| TM5 | Technical | tech.undecided.unmatched-work-not-defined | No longer used; candidate for removal. (not applied: tech.undecided.unmatched-work-not-defined is still used in competency-questions.md, commitment-matching.md) |
+| TM4 | Technical | tech.not-ready.cover-not-approved | No longer used; candidate for removal. (not applied: tech.not-ready.cover-not-approved is still used in responsibility-cover-planning.md) |
+| TM3 | Technical | tech.undecided.escalation-outcome-for-other-matters | No longer used; candidate for removal. (not applied: tech.undecided.escalation-outcome-for-other-matters is still used in competency-questions.md) |
+| TM3 | Technical | tech.undecided.escalation-procedure-not-defined | No longer used by Profit-share allocation; still used by Escalation to Management. (applied) |
 
 ## Context-map links implied
 
@@ -179,4 +179,4 @@ Paths under `ontologies/technical/`. `validate_catalog.py` and `validate_tools.p
 | mgmt-team-management | Team Management 7 (conflict-of-interest standing aside) | conduct-and-conflict-of-interest-application, member-selection | Already there from pass 1 (standing aside in a selection, failed-hiring route). |
 | bss-coaching-advice, mgmt-team-management, pt-management, others | rows from this domain's own notes (CA TM9, TM11; Mgmt TM2; pt-management TM4) | n/a | No action: they are other domains' applications of this file's rows. |
 
-Open points from pass 2: the code `tech.undecided.interest-identified-not-declared` is now unused in this domain's files (candidate for removal in `errors.md`); `tech.not-found.no-team-risk-to-report` is no longer raised for a cycle's report (its `errors.md` text still says whether a report is given is open); the capability that records admission to membership is still unnamed (Talent Development 7); whether the team agrees its risk report by consensus first stays open (Risk & Compliance 5 says only "the team's own rules").
+Open points from pass 2: the code `tech.undecided.interest-identified-not-declared` is now unused in this domain's files (candidate for removal in `errors.md`); `tech.not-found.no-team-risk-to-report` is no longer raised for a cycle's report (its `errors.md` text still says whether a report is given is open); the capability that records admission to membership is still unnamed (Talent Development 7); whether the team agrees its risk report by consensus first stays open (Risk & Compliance 5 says only "the team's own rules"). (not applied: tech.undecided.interest-identified-not-declared is still used in conduct-and-conflict-of-interest-application.md; the row names no exact new wording for the errors.md text (contract and tool design still raise it))

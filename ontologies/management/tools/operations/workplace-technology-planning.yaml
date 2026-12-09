@@ -131,7 +131,7 @@ operations:
       moment: before_effect
       what_is_approved: "That these system requirements stand for the internal system."
     open: true
-    open_note: "The owning function's acceptance and the security and data check are conditions of sourcing (Shared Operations 12); whether the planner's approval stays beside them is open (contract open question 1). The new codes mgmt.not-ready.owning-function-acceptance-not-given, mgmt.not-ready.security-and-data-check-not-made and mgmt.withdrawn.plan-changed-sourcing-stopped are to be defined in errors.md before they are listed here."
+    open_note: "The owning function's acceptance and the security and data check are conditions of sourcing (Shared Operations 12); whether the planner's approval stays beside them is open (contract open question 1). The new codes `mgmt.not-ready.owning-function-acceptance-not-given`, `mgmt.not-ready.security-and-data-check-not-made` and `mgmt.withdrawn.plan-changed-sourcing-stopped` are to be defined in errors.md before they are listed here."
 
   - id: "mgmt:operation/workplace-technology-planning/decline-system-requirements"
     purpose: "Decline drafted system requirements, so that they do not stand."

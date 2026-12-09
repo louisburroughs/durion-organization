@@ -126,7 +126,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The researcher agrees to host (Talent Development 8); whether the member's own agreement is needed is open (contract open question 1). The code for a researcher who has not agreed (tech.not-ready.researcher-has-not-agreed-to-host) is still to be added to the error vocabulary."
+    open_note: "The researcher agrees to host (Talent Development 8); whether the member's own agreement is needed is open (contract open question 1). The code for a researcher who has not agreed (`tech.not-ready.researcher-has-not-agreed-to-host`) is in the error vocabulary."
 
   - id: "tech:operation/experiment-based-learning/record-evidence-of-growth"
     purpose: "Record the Mentor's evidence of the member's growth from the work on a learning experiment, for the check of progress against the plan."

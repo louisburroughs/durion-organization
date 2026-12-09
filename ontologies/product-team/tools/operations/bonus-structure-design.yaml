@@ -110,7 +110,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 5: the content of the corporate rules and what a structure may be based on are not recorded. Settled (Finance 2; Management other 18): a shared stake does not stop the decision; a member with a particular stake declares it and stands aside (code pt.not-permitted.member-with-stake-stands-aside to be added to errors.md before it is listed here)."
+    open_note: "Contract open questions 1 and 5: the content of the corporate rules and what a structure may be based on are not recorded. Settled (Finance 2; Management other 18): a shared stake does not stop the decision; a member with a particular stake declares it and stands aside (code `pt.not-permitted.member-with-stake-stands-aside` defined in errors.md; not yet listed here)."
 
   - id: "pt:operation/bonus-structure-design/record-bonus-structure"
     purpose: "Records as the team's standing bonus structure the draft the team reached consensus on, and makes it available to Responsibilities & TMLUs."

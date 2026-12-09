@@ -111,7 +111,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was resolved without a person stayed within the limits set for AI and the security and access policies."
     open: true
-    open_note: "The limits come from the approved support offering and a person confirms each irreversible or outward effect before it takes effect (Shared Operations 15). The AI-autonomous mode's rule allows only review after effect here, so the before-effect confirmation cannot yet be expressed in this operation; a secondary mode or a separate confirming operation is reported in the knock-on notes. The new code mgmt.not-ready.person-confirmation-needed is to be defined in errors.md. Whether a request closes without the person's confirmation is open (contract open question 5)."
+    open_note: "The limits come from the approved support offering and a person confirms each irreversible or outward effect before it takes effect (Shared Operations 15). The AI-autonomous mode's rule allows only review after effect here, so the before-effect confirmation cannot yet be expressed in this operation; a secondary mode or a separate confirming operation is reported in the knock-on notes. The new code `mgmt.not-ready.person-confirmation-needed` is to be defined in errors.md. Whether a request closes without the person's confirmation is open (contract open question 5)."
 
   - id: "mgmt:operation/workplace-user-support/hand-over-support-request"
     purpose: "Pass a request on: to the Workplace technology administrator when it needs administrative access, or to a person holding the Workplace support agent role when it lies outside the limits set for AI."

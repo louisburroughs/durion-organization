@@ -87,9 +87,9 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 | It is needed who signs a contract Procurement holds, or whether the delegated limits apply | `mgmt.undecided.purchase-contract-and-signature` | Open | Stops and raises the open question |
 | It is needed what of the contract the Product Teams receive | `mgmt.undecided.shared-vendor-contract-content-for-teams` | Open | Stops and raises the open question (entry, open question 5) |
 | The vendor fails to perform, or a matter may have become a claim, and no rule says when it is handed to Disputes & claims or how | `mgmt.undecided.vendor-issue-to-claim-handover` | Open | Stops and raises the open question (gap, *Resolving a vendor performance issue*, stage 4) |
-| The vendor is to be exited and the Management Team has not decided the exit | mgmt.not-ready.vendor-exit-not-decided (new, to be defined in errors.md) | The contract stays held (guarantee 8) | Takes the exit to the Management Team's consensus, after Enterprise risk checks the continuity plan |
+| The vendor is to be exited and the Management Team has not decided the exit | `mgmt.not-ready.vendor-exit-not-decided` | The contract stays held (guarantee 8) | Takes the exit to the Management Team's consensus, after Enterprise risk checks the continuity plan |
 | The vendor is to be exited and it is needed how Durion's data comes back | `mgmt.undecided.vendor-exit-data-return` (existing) | The contract stays held | Stops and raises the open question |
-| A contract is to be held for a vendor whose checks failed or were not made | mgmt.not-ready.vendor-checks-not-passed (new, to be defined in errors.md) | Nothing is held as contracted (guarantee 7) | Returns the matter to selection |
+| A contract is to be held for a vendor whose checks failed or were not made | `mgmt.not-ready.vendor-checks-not-passed` | Nothing is held as contracted (guarantee 7) | Returns the matter to selection |
 
 ## Rules enforced
 

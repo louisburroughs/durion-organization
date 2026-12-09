@@ -73,7 +73,7 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | The capability is asked to change a shared asset, the registry, the tooling or the MCP catalog | `pt.not-permitted.dependency-tracking-changes-no-shared-asset` (new) | Nothing is changed (guarantees 5 and 6) | Take a change to the asset to its governing team or the Technical Team; regeneration to Contracts & MCP tool catalog |
 | A notice's status (faulty, superseded, withdrawn) is to be acted on and no status is defined | `pt.undecided.shared-asset-status-not-defined` (new) | The record is unchanged | Stop and raise the open question (open question 1) |
 | A version must be recorded or compared and no convention exists | `pt.undecided.shared-model-versioning-convention` (new, shared with Shared model registration) | No version is recorded on an assumption | Stop and raise the open question (open question 2) |
-| The team stays on a faulty or withdrawn asset and no risk is recorded | pt.not-ready.dependency-risk-not-recorded (*to be defined*, survey knock-on) | The decision to stay is not recorded as taken (guarantee 8) | Record the risk and when the team will act |
+| The team stays on a faulty or withdrawn asset and no risk is recorded | `pt.not-ready.dependency-risk-not-recorded` | The decision to stay is not recorded as taken (guarantee 8) | Record the risk and when the team will act |
 | Code-side effects are to be passed to Product engineering | `pt.undecided.code-side-effects-handover` (new) | Nothing crosses on an unrecorded link | Stop and raise the open question (open question 5) |
 
 ## Rules enforced

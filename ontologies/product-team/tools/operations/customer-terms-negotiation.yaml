@@ -110,7 +110,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled (steward survey, Legal 10): the Account executive grants a discount inside the range the team agreed by consensus; anything outside needs consensus; a price beyond the pricing limit goes to Governance through Price setting. The code for a term outside the range without consensus is still to be added to errors.md. Still open: whether a negotiated discount counts against the team pricing limit (contract open question 2). Also settled: screening need not come first; a pending match does not stop negotiation, a blocked result ends it (steward survey, Go-to-Market 2); a negotiated expansion is one request with any renewal, with its setup agreed (Go-to-Market 15)."
+    open_note: "Settled (steward survey, Legal 10): the Account executive grants a discount inside the range the team agreed by consensus; anything outside needs consensus; a price beyond the pricing limit goes to Governance through Price setting. The code for a term outside the range without consensus, `pt.not-ready.term-outside-agreed-range-not-agreed`, is defined in errors.md. Still open: whether a negotiated discount counts against the team pricing limit (contract open question 2). Also settled: screening need not come first; a pending match does not stop negotiation, a blocked result ends it (steward survey, Go-to-Market 2); a negotiated expansion is one request with any renewal, with its setup agreed (Go-to-Market 15)."
 
   - id: "pt:operation/customer-terms-negotiation/record-negotiation-ended-without-agreement"
     purpose: "Record that a negotiation ended without agreed terms."

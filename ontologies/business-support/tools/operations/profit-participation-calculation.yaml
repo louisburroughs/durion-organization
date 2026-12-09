@@ -89,7 +89,7 @@ operations:
       moment: before_effect
       what_is_approved: "The calculated result for the team and that it follows the rules in force, before it is issued or returned; never a rule, and never the team's use of its share."
     open: true
-    open_note: "A product with no profit gets no figure and the period is the view's closed period (survey decisions, Financial Advisory 1 and 10); the new codes for both (proposed bss.not-ready.product-has-no-profit and bss.not-ready.period-not-closed) must be defined before they are listed here. Still open: whether allocated costs are checked apart from the view, and how service credits and refunds enter the amount (contract open question 8)."
+    open_note: "A product with no profit gets no figure and the period is the view's closed period (survey decisions, Financial Advisory 1 and 10); the new codes for both (`bss.not-ready.product-has-no-profit` and `bss.not-ready.period-not-closed`) must be defined before they are listed here. Still open: whether allocated costs are checked apart from the view, and how service credits and refunds enter the amount (contract open question 8)."
 
   - id: "bss:operation/profit-participation-calculation/approve-profit-participation"
     purpose: "A person confirms the calculated result, and with that the team is issued its profit participation and the calculated allocation is returned to Accounting & financial reporting."

@@ -199,7 +199,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the member's listing ends."
     open: true
-    open_note: "A lapsed readiness finding ends a listing (Talent Development 3; its code is still to be added); the other cases, and which role ends a listing, are open (contract open question 5)."
+    open_note: "A lapsed readiness finding ends a listing (Talent Development 3; its code is `tech.not-ready.readiness-finding-lapsed`); the other cases, and which role ends a listing, are open (contract open question 5)."
 
 events:
   - id: "tech:event/transfer-candidate-availability/members-available-for-selection"

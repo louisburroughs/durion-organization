@@ -86,33 +86,33 @@ The "Retire" rows list codes that no Management catalog or tool file uses any mo
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| HR 3 | Management | `mgmt.not-ready.redeployment-offers-not-open` | People affected by a collective measure are to be named before teams may offer places |
-| HR 6 | Management | `mgmt.not-ready.eligibility-not-verified-before-hand-over` | A hire is to be handed to the team before employment eligibility is verified |
-| HR 10 | Management | `mgmt.not-ready.member-has-not-agreed-to-move` | A move between teams is put to intake without the member's agreement |
-| HR 10 | Management | `mgmt.withdrawn.move-withdrawn-before-effect` | A received move is withdrawn before it takes effect |
-| HR 11 | Management | `mgmt.not-ready.loaded-rate-not-in-effect` | A changed rate is to be paid before it has been tested and taken effect. Pay and reward decisions reuses `mgmt.not-ready.published-rates-not-available` meanwhile |
-| HR 12 | Management | `mgmt.not-ready.yearly-adjustment-not-costed` | The yearly adjustment is put for agreement before it is costed |
-| HR 12 | Management | `mgmt.declined.skills-framework-does-not-fit-competencies` | The Technical Team's skills framework does not fit the published competencies |
-| HR 13 | Management | `mgmt.not-ready.bonus-allocation-decision-not-recorded` | An allocation arrives whose consensus decision is not recorded, or whose consensus failed |
-| HR 13 | Management | `mgmt.not-ready.profit-rules-not-board-approved` | The Management Team's allocation is to be paid without board-approved profit rules |
-| HR 18 | Management | `mgmt.not-ready.plan-document-or-fiduciaries-missing` | A plan is to be offered without a plan document or named fiduciaries |
-| HR 1 | Management | `mgmt.undecided.termination-decider-not-named` | Retire: no longer used |
-| HR 2 | Management | `mgmt.undecided.settlement-without-termination-decision` | Retire: no longer used |
-| HR 15 | Management | `mgmt.undecided.workforce-needs-exceed-funding-envelopes` | Retire: no longer used |
-| HR 15 | Management | `mgmt.declined.workforce-plan-not-accepted` | Retire: no longer used |
-| HR 4 | Management | `mgmt.undecided.exit-feedback-timing` | Retire: no longer used |
-| HR 4 | Management | `mgmt.undecided.exit-feedback-to-a-team` | Retire: no longer used |
-| HR 5 | Management | `mgmt.undecided.complaint-from-non-employee` | Retire: no longer used |
-| HR 5 | Management | `mgmt.undecided.report-about-governance-member-route` | Retire: no longer used |
-| HR 7 | Management | `mgmt.undecided.payroll-tax-registration-in-new-state` | Retire: no longer used |
-| HR 11 | Management | `mgmt.undecided.loaded-rate-and-current-employees-pay` | Retire: no longer used |
-| HR 13 | Management | `mgmt.undecided.bonus-allocation-checks-not-defined` | Retire: no longer used in the catalog; the tool `bonus-payout.yaml` no longer lists it |
-| HR 17 | Management | `mgmt.undecided.response-to-long-unselected-member` | Retire: no longer used |
-| HR 17 | Management | `mgmt.undecided.engagement-signals-shared-within-human-resources` | Retire: no longer used in the Management catalog or tools; cited only in a Technical review note |
-| HR 17 | Management | `mgmt.undecided.workforce-facts-for-benefits-design` | Retire: no longer used |
-| HR 11 | Management | `mgmt.declined.pay-and-reward-decision-not-approved`, `mgmt.not-ready.pay-and-reward-decision-not-approved` | Retire once the graph's mode for Pay and reward decisions changes; only the tool's approve and decline operations still use them |
-| Finance 3 (Product Team; pass 2) | Management | `mgmt.declined.bonus-allocation-item-failed-check` | A bonus allocation fails a fact check (person not a member of the allocating team, or the total over the team's bonus portion); the item is returned with its reasons and the rest is paid. Placeholder "Code to be added" in `bonus-payout.md` |
-| Finance 3 (Product Team; pass 2) | Management | `mgmt.undecided.bonus-corporate-rules-not-defined`, `mgmt.undecided.bonus-allocation-exceeds-bonus-portion` | Retire: no longer used in the Management catalog or tools (a Product Team review note and competency questions still cite them) |
+| HR 3 | Management | `mgmt.not-ready.redeployment-offers-not-open` | People affected by a collective measure are to be named before teams may offer places (applied) |
+| HR 6 | Management | `mgmt.not-ready.eligibility-not-verified-before-hand-over` | A hire is to be handed to the team before employment eligibility is verified (applied) |
+| HR 10 | Management | `mgmt.not-ready.member-has-not-agreed-to-move` | A move between teams is put to intake without the member's agreement (applied) |
+| HR 10 | Management | `mgmt.withdrawn.move-withdrawn-before-effect` | A received move is withdrawn before it takes effect (applied) |
+| HR 11 | Management | `mgmt.not-ready.loaded-rate-not-in-effect` | A changed rate is to be paid before it has been tested and taken effect. Pay and reward decisions reuses `mgmt.not-ready.published-rates-not-available` meanwhile (applied) |
+| HR 12 | Management | `mgmt.not-ready.yearly-adjustment-not-costed` | The yearly adjustment is put for agreement before it is costed (applied) |
+| HR 12 | Management | `mgmt.declined.skills-framework-does-not-fit-competencies` | The Technical Team's skills framework does not fit the published competencies (applied) |
+| HR 13 | Management | `mgmt.not-ready.bonus-allocation-decision-not-recorded` | An allocation arrives whose consensus decision is not recorded, or whose consensus failed (applied) |
+| HR 13 | Management | `mgmt.not-ready.profit-rules-not-board-approved` | The Management Team's allocation is to be paid without board-approved profit rules (applied) |
+| HR 18 | Management | `mgmt.not-ready.plan-document-or-fiduciaries-missing` | A plan is to be offered without a plan document or named fiduciaries (applied) |
+| HR 1 | Management | `mgmt.undecided.termination-decider-not-named` | Retire: no longer used (not applied: still used outside errors.md, so kept: undecided.termination-decider-not-named) |
+| HR 2 | Management | `mgmt.undecided.settlement-without-termination-decision` | Retire: no longer used (applied) |
+| HR 15 | Management | `mgmt.undecided.workforce-needs-exceed-funding-envelopes` | Retire: no longer used (not applied: still used outside errors.md, so kept: undecided.workforce-needs-exceed-funding-envelopes) |
+| HR 15 | Management | `mgmt.declined.workforce-plan-not-accepted` | Retire: no longer used (applied) |
+| HR 4 | Management | `mgmt.undecided.exit-feedback-timing` | Retire: no longer used (applied) |
+| HR 4 | Management | `mgmt.undecided.exit-feedback-to-a-team` | Retire: no longer used (not applied: still used outside errors.md, so kept: undecided.exit-feedback-to-a-team) |
+| HR 5 | Management | `mgmt.undecided.complaint-from-non-employee` | Retire: no longer used (applied) |
+| HR 5 | Management | `mgmt.undecided.report-about-governance-member-route` | Retire: no longer used (applied) |
+| HR 7 | Management | `mgmt.undecided.payroll-tax-registration-in-new-state` | Retire: no longer used (not applied: still used outside errors.md, so kept: undecided.payroll-tax-registration-in-new-state) |
+| HR 11 | Management | `mgmt.undecided.loaded-rate-and-current-employees-pay` | Retire: no longer used (not applied: still used outside errors.md, so kept: undecided.loaded-rate-and-current-employees-pay) |
+| HR 13 | Management | `mgmt.undecided.bonus-allocation-checks-not-defined` | Retire: no longer used in the catalog; the tool `bonus-payout.yaml` no longer lists it (not applied: still used outside errors.md, so kept: undecided.bonus-allocation-checks-not-defined) |
+| HR 17 | Management | `mgmt.undecided.response-to-long-unselected-member` | Retire: no longer used (not applied: still used outside errors.md, so kept: undecided.response-to-long-unselected-member) |
+| HR 17 | Management | `mgmt.undecided.engagement-signals-shared-within-human-resources` | Retire: no longer used in the Management catalog or tools; cited only in a Technical review note (not applied: still used outside errors.md, so kept: undecided.engagement-signals-shared-within-human-resources) |
+| HR 17 | Management | `mgmt.undecided.workforce-facts-for-benefits-design` | Retire: no longer used (not applied: still used outside errors.md, so kept: undecided.workforce-facts-for-benefits-design) |
+| HR 11 | Management | `mgmt.declined.pay-and-reward-decision-not-approved`, `mgmt.not-ready.pay-and-reward-decision-not-approved` | Retire once the graph's mode for Pay and reward decisions changes; only the tool's approve and decline operations still use them (not applied: still used outside errors.md, so kept: declined.pay-and-reward-decision-not-approved, not-ready.pay-and-reward-decision-not-approved) |
+| Finance 3 (Product Team; pass 2) | Management | `mgmt.declined.bonus-allocation-item-failed-check` | A bonus allocation fails a fact check (person not a member of the allocating team, or the total over the team's bonus portion); the item is returned with its reasons and the rest is paid. Placeholder "Code to be added" in `bonus-payout.md` (applied) |
+| Finance 3 (Product Team; pass 2) | Management | `mgmt.undecided.bonus-corporate-rules-not-defined`, `mgmt.undecided.bonus-allocation-exceeds-bonus-portion` | Retire: no longer used in the Management catalog or tools (a Product Team review note and competency questions still cite them) (not applied: still used outside errors.md, so kept: undecided.bonus-corporate-rules-not-defined, undecided.bonus-allocation-exceeds-bonus-portion) |
 
 ## Context-map links implied
 

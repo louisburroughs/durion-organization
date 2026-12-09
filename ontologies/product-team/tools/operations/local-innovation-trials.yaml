@@ -52,7 +52,7 @@ operations:
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
         required: conditional
-        note: "When a trial would use customer data; it uses only what the rules allow (Experimentation & Innovation 14). The proposed code for a trial outside the sandbox is not yet in errors.md."
+        note: "When a trial would use customer data; it uses only what the rules allow (Experimentation & Innovation 14). The code for a trial outside the sandbox, `pt.not-permitted.local-innovation-trial-outside-sandbox`, is defined in errors.md."
       - fact: "Funding for the trial"
         from: "pt:subdomain/profit-participation-allocation"
         personal_data: false
@@ -75,7 +75,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: who chooses what is tried. Who pays is settled (Product Evolution 6) and where a trial runs (Experimentation & Innovation 14); the error codes for an unfunded trial and for one outside the sandbox are not yet in errors.md."
+    open_note: "Contract open question 4: who chooses what is tried. Who pays is settled (Product Evolution 6) and where a trial runs (Experimentation & Innovation 14); the error codes for an unfunded trial (`pt.not-ready.innovation-trial-not-funded`) and for one outside the sandbox are defined in errors.md."
 
   - id: "pt:operation/local-innovation-trials/record-trial-result"
     purpose: "Record the Innovation liaison's judgement of whether a trial showed the innovation has value, with the innovation."

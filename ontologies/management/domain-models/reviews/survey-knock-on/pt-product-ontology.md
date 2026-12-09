@@ -68,45 +68,45 @@ All in `ontologies/product-team/knowledge-graph/graph.yaml` except where named. 
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| PO 1 | Product Team | pt.not-ready.decision-rights-not-agreed | Meaning is to be approved and the team has not agreed its decision rights in Ontology bundle setup |
-| PO 1 | Product Team | pt.not-ready.first-model-not-agreed-by-team | The first model is to be approved and the team has not reached consensus on it |
-| PO 9 | Product Team | pt.declined.provisional-exposure-outside-security-policies | A provisional exposure does not pass the check against Business Support's security and privacy policies |
-| PO 4 | Product Team | pt.not-permitted.practitioner-named-in-provenance | Provenance would name a practitioner; only the pseudonymous research record may appear |
-| PO 17 | Product Team | pt.not-ready.technical-draft-not-reviewed | A Technical Team draft from a running product's code or stories is used before the team has reviewed it |
-| PO 3 | Product Team | pt.not-permitted.adr-recorded-outside-adr-set | An architecture decision is to be recorded in Model decision record; it belongs in Product engineering's ADR set, linked |
-| PO 5 | Product Team | pt.not-ready.practitioner-consent-not-recorded | A research session or method choice is to go ahead and the practitioner's consent is not recorded |
-| PO 6 | Product Team | pt.not-permitted.ai-session-without-person | An AI-run research session is to run with no person present |
-| PO 6 | Product Team | pt.not-ready.research-method-version-not-piloted | A research method version is offered before it is piloted |
-| PO 8 | Product Team | pt.not-ready.generation-input-stale | A generation or documentation input is out of step with the capability contract or the OpenAPI document; reported as a finding |
-| PO 7 | Product Team | pt.not-ready.access-capability-permission-not-recorded | An access capability names a permission that `permissions.yaml` does not hold |
-| PO 10 | Product Team | pt.declined.blocking-check-failed | A check made blocking by an approved standard, or adopted by the team into its own pipeline, has failed |
-| PO 13 | Product Team | pt.not-ready.data-governance-assessment-not-approved | A correction is asked for and Data governance's approved assessment is not to hand |
-| PO 16 | Product Team | pt.not-ready.dependency-risk-not-recorded | The team stays on a faulty or withdrawn shared asset and the risk is not recorded |
-| PO 10 | Product Team | pt.not-ready.first-build-competency-tests-not-passed | A first build is to become the working source and its competency tests have not passed |
-| PO 7 | Product Team | `pt.undecided.access-capabilities-placement` | Retire: decided, no longer used |
-| PO 1 | Product Team | `pt.undecided.context-map-agreement` | Retire: decided, no longer used |
-| PO 4 | Product Team | `pt.undecided.existing-artifact-with-personal-data` | Retire: decided, no longer used |
-| PO 1 | Product Team | `pt.undecided.exposure-decision-holder` | Retire: decided, no longer used |
-| PO 1 | Product Team | `pt.undecided.model-agreement-before-meaning-approval` | Retire: decided, no longer used |
-| PO 3 | Product Team | `pt.undecided.model-decision-record-scope` | Retire: decided, no longer used |
-| PO 3 | Product Team | `pt.undecided.rule-decision-record-scope` | Retire: decided, no longer used |
-| PO 4 | Product Team | `pt.undecided.practitioner-attribution-in-provenance` | Retire: decided, no longer used |
-| PO 15 | Product Team | `pt.undecided.shared-model-contribution-ip-step` | Retire: decided, no longer used |
-| PO 7 | Product Team | `pt.undecided.tool-exposure-in-generation` | Retire: decided, no longer used |
-| PO 2 | Product Team | `pt.undecided.unapproved-entries-in-graph` | Retire: decided, no longer used |
-| PO 8, 10 | Product Team | `pt.undecided.ci-rejection-of-stale-documentation` | Retire: decided, no longer used |
-| PO 10 | Product Team | `pt.undecided.validation-fault-handling` | Retire: decided, no longer used |
-| PO 12 | Product Team | `pt.undecided.rule-correctness-method-for-correction-not-defined` | Retire: decided, no longer used |
-| PO 16 | Product Team | `pt.undecided.ordinary-version-notice-not-defined` | Retire: decided, no longer used |
-| PO 16 | Product Team | `pt.undecided.withdrawn-asset-use-not-defined` | Retire: decided, no longer used |
-| PO 9 | Product Team | `pt.undecided.ai-agent-standards-for-ontology-agents` | Retire: decided, no longer used |
-| PO 1 | Product Team | `pt.undecided.approver-of-meaning-not-defined` | Narrow, do not retire: still used by Catalog version history for whether a role, the team or a person is recorded as approver |
-| PO 12 | Product Team | `pt.undecided.rule-review-selection-not-defined` | Do not retire yet: no longer used by Product Team files, still used by the Technical Team's rule correctness review method (contract and tool design) |
-| KE 1 (pass 2) | Product Team | `pt.undecided.technical-research-safeguards-binding` | Retire: decided (Knowledge Engineering 1), no longer used by catalog or tool files (still named in the Technical Team's competency-questions.md) |
-| PE 3 (pass 2) | Product Team | `pt.undecided.imposed-change-without-change-of-meaning` | Retire: decided (Product Evolution 3), no longer used by catalog or tool files (still named in the Product Team's competency-questions.md) |
-| PE 16 (pass 2) | Product Team | `pt.undecided.tracing-before-approval` | Retire: decided (Product Evolution 16), no longer used by catalog or tool files (still named in the Product Team's competency-questions.md) |
-| PE 16 (pass 2) | Product Team | `pt.undecided.version-in-force-not-defined` | Do not retire yet: no longer used by Product Team files, still used by the Technical Team's ontology rule correction method (entry, contract and tool design) |
-| PE 15 (pass 2) | Product Team | `pt.undecided.catalog-history-in-product-transfer` | Narrow, do not retire: now only who holds the history after a transfer and carries out retention and legal holds |
+| PO 1 | Product Team | pt.not-ready.decision-rights-not-agreed | Meaning is to be approved and the team has not agreed its decision rights in Ontology bundle setup (applied) |
+| PO 1 | Product Team | pt.not-ready.first-model-not-agreed-by-team | The first model is to be approved and the team has not reached consensus on it (applied) |
+| PO 9 | Product Team | pt.declined.provisional-exposure-outside-security-policies | A provisional exposure does not pass the check against Business Support's security and privacy policies (applied) |
+| PO 4 | Product Team | pt.not-permitted.practitioner-named-in-provenance | Provenance would name a practitioner; only the pseudonymous research record may appear (applied) |
+| PO 17 | Product Team | pt.not-ready.technical-draft-not-reviewed | A Technical Team draft from a running product's code or stories is used before the team has reviewed it (applied) |
+| PO 3 | Product Team | pt.not-permitted.adr-recorded-outside-adr-set | An architecture decision is to be recorded in Model decision record; it belongs in Product engineering's ADR set, linked (applied) |
+| PO 5 | Product Team | pt.not-ready.practitioner-consent-not-recorded | A research session or method choice is to go ahead and the practitioner's consent is not recorded (applied) |
+| PO 6 | Product Team | pt.not-permitted.ai-session-without-person | An AI-run research session is to run with no person present (applied) |
+| PO 6 | Product Team | pt.not-ready.research-method-version-not-piloted | A research method version is offered before it is piloted (applied) |
+| PO 8 | Product Team | pt.not-ready.generation-input-stale | A generation or documentation input is out of step with the capability contract or the OpenAPI document; reported as a finding (applied) |
+| PO 7 | Product Team | pt.not-ready.access-capability-permission-not-recorded | An access capability names a permission that `permissions.yaml` does not hold (applied) |
+| PO 10 | Product Team | pt.declined.blocking-check-failed | A check made blocking by an approved standard, or adopted by the team into its own pipeline, has failed (applied) |
+| PO 13 | Product Team | pt.not-ready.data-governance-assessment-not-approved | A correction is asked for and Data governance's approved assessment is not to hand (applied) |
+| PO 16 | Product Team | pt.not-ready.dependency-risk-not-recorded | The team stays on a faulty or withdrawn shared asset and the risk is not recorded (applied) |
+| PO 10 | Product Team | pt.not-ready.first-build-competency-tests-not-passed | A first build is to become the working source and its competency tests have not passed (applied) |
+| PO 7 | Product Team | `pt.undecided.access-capabilities-placement` | Retire: decided, no longer used (applied) |
+| PO 1 | Product Team | `pt.undecided.context-map-agreement` | Retire: decided, no longer used (applied) |
+| PO 4 | Product Team | `pt.undecided.existing-artifact-with-personal-data` | Retire: decided, no longer used (applied) |
+| PO 1 | Product Team | `pt.undecided.exposure-decision-holder` | Retire: decided, no longer used (applied) |
+| PO 1 | Product Team | `pt.undecided.model-agreement-before-meaning-approval` | Retire: decided, no longer used (applied) |
+| PO 3 | Product Team | `pt.undecided.model-decision-record-scope` | Retire: decided, no longer used (applied) |
+| PO 3 | Product Team | `pt.undecided.rule-decision-record-scope` | Retire: decided, no longer used (applied) |
+| PO 4 | Product Team | `pt.undecided.practitioner-attribution-in-provenance` | Retire: decided, no longer used (applied) |
+| PO 15 | Product Team | `pt.undecided.shared-model-contribution-ip-step` | Retire: decided, no longer used (applied) |
+| PO 7 | Product Team | `pt.undecided.tool-exposure-in-generation` | Retire: decided, no longer used (applied) |
+| PO 2 | Product Team | `pt.undecided.unapproved-entries-in-graph` | Retire: decided, no longer used (applied) |
+| PO 8, 10 | Product Team | `pt.undecided.ci-rejection-of-stale-documentation` | Retire: decided, no longer used (not applied: the Technical capability entry documentation-and-permissions-checks still cites `pt.undecided.ci-rejection-of-stale-documentation` as its open question 2) |
+| PO 10 | Product Team | `pt.undecided.validation-fault-handling` | Retire: decided, no longer used (applied) |
+| PO 12 | Product Team | `pt.undecided.rule-correctness-method-for-correction-not-defined` | Retire: decided, no longer used (applied) |
+| PO 16 | Product Team | `pt.undecided.ordinary-version-notice-not-defined` | Retire: decided, no longer used (applied) |
+| PO 16 | Product Team | `pt.undecided.withdrawn-asset-use-not-defined` | Retire: decided, no longer used (applied) |
+| PO 9 | Product Team | `pt.undecided.ai-agent-standards-for-ontology-agents` | Retire: decided, no longer used (applied) |
+| PO 1 | Product Team | `pt.undecided.approver-of-meaning-not-defined` | Narrow, do not retire: still used by Catalog version history for whether a role, the team or a person is recorded as approver (applied) |
+| PO 12 | Product Team | `pt.undecided.rule-review-selection-not-defined` | Do not retire yet: no longer used by Product Team files, still used by the Technical Team's rule correctness review method (contract and tool design) (applied) |
+| KE 1 (pass 2) | Product Team | `pt.undecided.technical-research-safeguards-binding` | Retire: decided (Knowledge Engineering 1), no longer used by catalog or tool files (still named in the Technical Team's competency-questions.md) (applied) |
+| PE 3 (pass 2) | Product Team | `pt.undecided.imposed-change-without-change-of-meaning` | Retire: decided (Product Evolution 3), no longer used by catalog or tool files (still named in the Product Team's competency-questions.md) (applied) |
+| PE 16 (pass 2) | Product Team | `pt.undecided.tracing-before-approval` | Retire: decided (Product Evolution 16), no longer used by catalog or tool files (still named in the Product Team's competency-questions.md) (applied) |
+| PE 16 (pass 2) | Product Team | `pt.undecided.version-in-force-not-defined` | Do not retire yet: no longer used by Product Team files, still used by the Technical Team's ontology rule correction method (entry, contract and tool design) (applied) |
+| PE 15 (pass 2) | Product Team | `pt.undecided.catalog-history-in-product-transfer` | Narrow, do not retire: now only who holds the history after a transfer and carries out retention and legal holds (applied) |
 
 ## Context-map links implied
 

@@ -79,7 +79,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | A competency question is asked for and none exists for the domain | `pt.not-found.competency-question-not-found` (*new*) | Nothing is tested | Has questions drafted for the domain |
 | A drafted competency question is to be tested and has not been approved | `pt.not-ready.competency-question-not-approved` (*new*) | It is not tested as one (guarantee 4) | Takes it to the Catalog steward |
 | The Catalog steward declined a drafted competency question | `pt.declined.competency-question-not-accepted` (*new*) | It does not stand (guarantee 4) | Changes it and puts it again |
-| A first build is to become the working source and its competency tests have not passed | pt.not-ready.first-build-competency-tests-not-passed (*to be defined*, survey knock-on) | The bundle does not become the working source (guarantee 7) | Close the gaps and test again |
+| A first build is to become the working source and its competency tests have not passed | `pt.not-ready.first-build-competency-tests-not-passed` | The bundle does not become the working source (guarantee 7) | Close the gaps and test again |
 | A scheduled check is to be run and no schedule is set | `pt.undecided.scheduled-check-period-not-set` (*new*) | Checks still run on every change; nothing is assumed about a schedule | Stops and raises the open question (open question 2) |
 | An unanswered support question carrying a customer's details is to become a competency question | `pt.undecided.customer-details-in-competency-questions` (*new*) | It is not added on an assumption | Stops and raises the open question with Data Management & Security (open question 4) |
 

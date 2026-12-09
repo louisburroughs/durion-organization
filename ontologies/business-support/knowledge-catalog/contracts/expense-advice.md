@@ -80,7 +80,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | No draft operating budget is handed over (precondition 3) | `bss.not-ready.draft-budget-missing` (existing) | No advice on the effect on the budget is given | Drafts the budget in Operating budget planning, then asks again |
 | The effect depends on a limit for outside buying | `bss.undecided.delegated-limit-values` (existing) | The expense is not presented as within the limits | Open: the limits have no values yet |
 | The request comes from a team that is not a Product Team, or concerns one employee's expense | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 6 |
-| The reviewing role does not accept the prepared advice (guarantee 9) | New code needed, proposed bss.declined.expense-advice-not-accepted (survey knock-on notes; replaces `bss.undecided.expense-advice-found-wrong-at-review` once the review comes before issue, Financial Advisory 4) | Nothing is given to the team | The advice is prepared again |
+| The reviewing role does not accept the prepared advice (guarantee 9) | `bss.declined.expense-advice-not-accepted` (survey knock-on notes; replaces `bss.undecided.expense-advice-found-wrong-at-review` once the review comes before issue, Financial Advisory 4) | Nothing is given to the team | The advice is prepared again |
 | The team's budget is to be passed to Sourcing & purchasing advice | `bss.undecided.team-budget-handover-to-sourcing` | Nothing is passed on by an unrecorded rule | Open: cross-domain contract, open questions 2 and 3 |
 | Advice is looked for and none has been given | `bss.not-found.no-expense-advice-given` | Nothing is returned as advice | Asks for the advice |
 

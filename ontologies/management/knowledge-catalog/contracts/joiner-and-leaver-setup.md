@@ -83,9 +83,9 @@ Promises that, on the signal that a selected person has been taken on, the new e
 | The device is not issued yet | `mgmt.not-ready.no-device-available`, or another code of the device contract, passed on | The setup is not complete | See the [device contract](device-provisioning-and-lifecycle.md) |
 | The access asked for is not granted yet | `mgmt.not-ready.access-not-granted` | The setup is not complete. Open: what follows when access is refused | Waits for Identity & access management; see Business Support's access provisioning contract for its own codes |
 | The new employee is not equipped by the first day | `mgmt.undecided.not-equipped-by-first-day` | Open | Stops and raises the open question (entry, open question 7) |
-| A licence the standard bundle needs is missing | mgmt.not-ready.licence-not-bought (new, to be defined in errors.md) | The set-up waits; a corporate purchase has been started (guarantee 5) | Waits for corporate purchasing |
+| A licence the standard bundle needs is missing | `mgmt.not-ready.licence-not-bought` | The set-up waits; a corporate purchase has been started (guarantee 5) | Waits for corporate purchasing |
 | Leaver steps are asked for a person for whom no leaver signal has been given | `mgmt.not-ready.no-leaver-signal` (existing) | Nothing is revoked or taken into custody | Waits for the leaver signal |
-| An account is to be closed, a licence released or a device wiped for a leaver and the legal hold check has not cleared | mgmt.not-ready.legal-hold-check-not-cleared (new, to be defined in errors.md) | Nothing is closed, released or wiped; access stays revoked (guarantee 6) | Waits for the legal hold check |
+| An account is to be closed, a licence released or a device wiped for a leaver and the legal hold check has not cleared | `mgmt.not-ready.legal-hold-check-not-cleared` | Nothing is closed, released or wiped; access stays revoked (guarantee 6) | Waits for the legal hold check |
 | The hire does not go ahead after the setup has started | `mgmt.withdrawn.selected-person-withdrew` (existing), or `mgmt.undecided.eligibility-unverified-after-agreement` (existing), passed on | Access revocation is triggered in Identity & access management (guarantee 7). Open: what happens to the device and the accounts already created | Open (entry, open question 7) |
 
 ## Rules enforced

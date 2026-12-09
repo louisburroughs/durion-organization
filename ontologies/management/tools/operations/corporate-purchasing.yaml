@@ -82,7 +82,7 @@ operations:
       moment: before_effect
       what_is_approved: "The order: what is bought for the corporation, and from which supplier."
     open: true
-    open_note: "A recorded capital decision is required (Shared Operations 9), but the line between routine and larger spending is parked (#659). Whether a contract in force and a limit for outside buying are conditions of an order is open (contract open questions 1, 2 and 5). The new code mgmt.not-ready.capital-decision-not-recorded is to be defined in errors.md before it is listed here."
+    open_note: "A recorded capital decision is required (Shared Operations 9), but the line between routine and larger spending is parked (#659). Whether a contract in force and a limit for outside buying are conditions of an order is open (contract open questions 1, 2 and 5). The new code `mgmt.not-ready.capital-decision-not-recorded` is to be defined in errors.md before it is listed here."
 
   - id: "mgmt:operation/corporate-purchasing/approve-purchase-order"
     purpose: "Approve a proposed order, so that it may be placed and the corporation's money committed."
@@ -246,7 +246,7 @@ events:
 open_questions:
   - "The need for a purchase is an input fact, not a command: a subdomain that asks Procurement to buy is not approved or declined as a requester. From another domain (Employment & separation for outplacement) no context-map row or cross-domain contract carries it, so no event is defined for it."
   - "The mode's rule puts an approval block on issue-purchase-order; it repeats the approval given in approve-purchase-order and is not a second approval. It is also the person's confirmation of an outward effect that Shared Operations 15 requires when the agent works unattended."
-  - "The requester's confirmation of receipt (Shared Operations 9) is not an operation here: it is given by the subdomain that has the need and reaches Payables; whether it travels with the purchase for payment is to be agreed with mgmt-finance-investor-relations. The new code mgmt.not-ready.receipt-not-confirmed is to be defined in errors.md."
+  - "The requester's confirmation of receipt (Shared Operations 9) is not an operation here: it is given by the subdomain that has the need and reaches Payables; whether it travels with the purchase for payment is to be agreed with mgmt-finance-investor-relations. The new code `mgmt.not-ready.receipt-not-confirmed` is to be defined in errors.md."
   - "Telling Workplace technology & support that an order is placed stays inside Shared Operations, which may share a model; no cross-domain contract is needed or referenced."
   - "The order to the supplier crosses to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so no event is defined."
   - "The graph's secondary mode (deterministic) is not designed: no source says which orders could be placed by rule."

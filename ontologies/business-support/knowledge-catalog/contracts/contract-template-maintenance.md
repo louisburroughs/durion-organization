@@ -65,7 +65,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | The Contract counsel does not accept a drafted change | `bss.declined.template-change-not-accepted` (*new*) | The change does not stand; the wording as last approved stands. Open: what happens next | The Contract counsel has it drafted again or goes back to the service |
 | The outside service does not deliver the drafted wording | `bss.provider-unavailable.legal-expert-service-not-delivered` | No change takes effect, and no wording is written in its place (guarantee 4). Open: what happens next | Open |
 | A template is to be treated as a signed contract, or this capability is asked to sign | `bss.not-permitted.signing-outside-signature-authority` | Nobody is bound (guarantee 2) | Takes the final contract to the check against the delegated signature limits |
-| A change to a template carrying regulatory terms is to take effect before the law change behind it is assessed | Code needed: see the survey knock-on notes for `bss-legal` (proposed *not-ready* class) | The wording as last approved stands (guarantee 8) | Waits for the assessment from Regulatory & compliance advisory |
+| A change to a template carrying regulatory terms is to take effect before the law change behind it is assessed | `bss.not-ready.regulatory-template-awaiting-law-assessment` | The wording as last approved stands (guarantee 8) | Waits for the assessment from Regulatory & compliance advisory |
 | A template is to be published, or used by a team with no contract drafting, and no source says where or whether | `bss.undecided.standard-template-publication` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open questions 3 to 5) |
 
 ## Rules enforced

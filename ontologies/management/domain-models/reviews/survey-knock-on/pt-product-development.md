@@ -64,20 +64,20 @@ Not carried, because the row only confirms what the files already say or belongs
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| Product Development 2 | pt | `pt.not-ready.hardening-not-confirmed-by-security-operations` | A hardening is to be released while the security incident is open, and Security operations has not confirmed that it closes the cause. |
-| Product Development 5 | pt | `pt.not-ready.agent-correction-not-released` | A halted AI agent is to return to full service before its corrected rule and tools are released. |
-| Product Development 15, 7 | pt | `pt.not-permitted.production-data-in-development-store` | Customer or production personal data, or usability session material, is to enter a sandbox or a development or test store without an exception from Security policy & risk. |
-| Product Development 14 | pt | `pt.not-ready.design-held-for-accessibility-barrier` | A design with a known accessibility barrier, and no recorded exception, is to be built. |
-| Product Development 14 | pt | `pt.not-permitted.accessibility-exception-under-legal-obligation` | An exception is asked for a barrier that a legal accessibility obligation covers. |
-| Product Development 14 | pt | `pt.not-ready.workflow-change-not-usability-tested` | A design that changes a user workflow is to be built and has not been usability-tested. |
-| Product Development 9 | pt | `pt.not-ready.customer-integration-not-deployed` | A customer integration is to be handed back before it is deployed through Release deployment. |
-| Product Development 10 | pt | `pt.not-permitted.customer-contact-led-in-onboarding` | Product engineering would arrange contact with a new customer's people, which Customer onboarding & education leads. |
-| Product Development 9 | pt | `pt.not-ready.change-not-deployed` | A change bound for production is to count as done, or be tracked as delivered, before it is deployed. |
-| Product Development 6 | pt | `pt.not-ready.go-live-recovery-rehearsal-not-passed` | The product is to serve its first customers without a passed recovery rehearsal. |
-| Product Development 6 | pt | `pt.not-ready.go-live-monitoring-not-working` | The product is to serve its first customers without working monitoring. |
-| Product Development 12 | pt | `pt.not-ready.switch-off-before-closures-settled` | The product is to be switched off before every customer environment closure is confirmed or recorded as an exception, or before data under legal hold is preserved. |
-| Product Development 13 | pt | `pt.not-ready.design-system-change-checks-not-done` | An approved design-system change is to reach Product engineering before its accessibility review, usability testing or alignment is done. |
-| Product Development 13 | pt | `pt.not-ready.design-system-change-not-approved` (existing; meaning to change) | Not approved by the Product designer with the Product engineer. Today's meaning names the Product designer only. |
+| Product Development 2 | pt | `pt.not-ready.hardening-not-confirmed-by-security-operations` | A hardening is to be released while the security incident is open, and Security operations has not confirmed that it closes the cause. (applied) |
+| Product Development 5 | pt | `pt.not-ready.agent-correction-not-released` | A halted AI agent is to return to full service before its corrected rule and tools are released. (applied) |
+| Product Development 15, 7 | pt | `pt.not-permitted.production-data-in-development-store` | Customer or production personal data, or usability session material, is to enter a sandbox or a development or test store without an exception from Security policy & risk. (applied) |
+| Product Development 14 | pt | `pt.not-ready.design-held-for-accessibility-barrier` | A design with a known accessibility barrier, and no recorded exception, is to be built. (applied) |
+| Product Development 14 | pt | `pt.not-permitted.accessibility-exception-under-legal-obligation` | An exception is asked for a barrier that a legal accessibility obligation covers. (applied) |
+| Product Development 14 | pt | `pt.not-ready.workflow-change-not-usability-tested` | A design that changes a user workflow is to be built and has not been usability-tested. (applied) |
+| Product Development 9 | pt | `pt.not-ready.customer-integration-not-deployed` | A customer integration is to be handed back before it is deployed through Release deployment. (applied) |
+| Product Development 10 | pt | `pt.not-permitted.customer-contact-led-in-onboarding` | Product engineering would arrange contact with a new customer's people, which Customer onboarding & education leads. (applied) |
+| Product Development 9 | pt | `pt.not-ready.change-not-deployed` | A change bound for production is to count as done, or be tracked as delivered, before it is deployed. (applied) |
+| Product Development 6 | pt | `pt.not-ready.go-live-recovery-rehearsal-not-passed` | The product is to serve its first customers without a passed recovery rehearsal. (applied) |
+| Product Development 6 | pt | `pt.not-ready.go-live-monitoring-not-working` | The product is to serve its first customers without working monitoring. (applied) |
+| Product Development 12 | pt | `pt.not-ready.switch-off-before-closures-settled` | The product is to be switched off before every customer environment closure is confirmed or recorded as an exception, or before data under legal hold is preserved. (applied) |
+| Product Development 13 | pt | `pt.not-ready.design-system-change-checks-not-done` | An approved design-system change is to reach Product engineering before its accessibility review, usability testing or alignment is done. (applied) |
+| Product Development 13 | pt | `pt.not-ready.design-system-change-not-approved` (existing; meaning to change) | Not approved by the Product designer with the Product engineer. Today's meaning names the Product designer only. (applied) |
 
 These codes are no longer used by any contract or tool design and may be retired from `knowledge-catalog/contracts/errors.md`; `domain-models/competency-questions.md` still cites them:
 - `pt.undecided.usability-test-before-build`

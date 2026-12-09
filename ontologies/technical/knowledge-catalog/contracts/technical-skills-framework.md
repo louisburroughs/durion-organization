@@ -73,7 +73,7 @@ No precondition is recorded for drafting a revision: the upkeep journey's trigge
 | A revision is to be approved and none has been drafted | `tech.not-ready.skills-framework-revision-not-drafted` | Nothing is approved; the framework stays as last approved | Drafts the revision first |
 | The drafted revision is declined at approval | `tech.declined.skills-framework-revision-not-accepted` | The draft does not stand; the framework stays as last approved | Changes the draft and proposes it again |
 | A revision is to stand and no rule says whether the accountable role's approval is enough or the team's consensus is needed first | `tech.undecided.skills-framework-agreement-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
-| A revision is to be approved and it does not fit the published role competencies | code to add: tech.not-ready.skills-framework-does-not-fit-competencies | Nothing is approved; the framework stays as last approved and the competencies are unchanged (guarantee 6) | Revises the draft to fit the published competencies and proposes it again |
+| A revision is to be approved and it does not fit the published role competencies | `tech.not-ready.skills-framework-does-not-fit-competencies` | Nothing is approved; the framework stays as last approved and the competencies are unchanged (guarantee 6) | Revises the draft to fit the published competencies and proposes it again |
 
 ## Rules enforced
 

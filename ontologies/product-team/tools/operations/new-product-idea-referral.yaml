@@ -64,7 +64,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the innovation is passed on as a new product idea, before anything reaches New product & ontology proposals."
     open: true
-    open_note: "Contract open questions 3 and 4: where the scope line falls and what a referral must contain. Other origins are settled (Product Evolution 7); the code refusing a non-innovation idea is not yet in errors.md."
+    open_note: "Contract open questions 3 and 4: where the scope line falls and what a referral must contain. Other origins are settled (Product Evolution 7); the code refusing a non-innovation idea, `pt.not-permitted.new-product-idea-not-from-innovation`, is defined in errors.md."
 
   - id: "pt:operation/new-product-idea-referral/approve-new-product-idea-referral"
     purpose: "Decide to pass the drafted referral on, so that the new product idea is with New product & ontology proposals."
@@ -149,6 +149,6 @@ events: []
 
 open_questions:
   - "No event is written: the idea passes inside the Product Evolution domain (context map, 'new product ideas'), where the model is shared."
-  - "No operation yet records the Venture proposer taking a referred idea up or declining it with reasons, which ends the referral (Product Evolution 7): its error code is not yet in errors.md, and the step may sit with New product & ontology proposals' own capabilities."
+  - "No operation yet records the Venture proposer taking a referred idea up or declining it with reasons, which ends the referral (Product Evolution 7): its error code, `pt.declined.new-product-idea-declined-with-reasons`, is defined in errors.md, and the step may sit with New product & ontology proposals' own capabilities."
   - "No operation passes an innovation found to be within the existing scope to Product roadmap & improvement: no row carries it (contract open question 5)."
   - "The personal-data flags assume a referral names no person; this is a proposal and has not been reviewed by Data Management & Security."

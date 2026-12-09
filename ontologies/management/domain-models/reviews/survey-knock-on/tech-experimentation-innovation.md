@@ -48,23 +48,23 @@ Decisions carried through: Experimentation & Innovation 1 to 15 in `ontologies/t
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| E&I 1 | Technical | `tech.undecided.sandbox-upkeep-limits-not-set` (reword) | The limits are decided to be agreed by the team's consensus; what is undecided is only their content until agreed |
-| E&I 1 | Technical | `tech.undecided.sandbox-records-on-retirement` (reword) | Records move to a Technical Team record store; undecided is only which subdomain keeps the store |
-| E&I 3, 4 | Technical | `tech.undecided.adopter-fault-security-referral` (retire) | Settled by E&I 5: a security-relevant finding goes once to Vulnerability tracking |
-| E&I 3 | Technical | `tech.undecided.adopter-fault-warning-and-component-advisory-overlap` (retire) | Settled by E&I 3: one owner per item |
-| E&I 6 | Technical | `tech.not-ready.demonstration-not-confirmed-honest` (new, proposed) | A demonstration is to be given or recorded and Packaging & dissemination has not confirmed it honestly shows the value |
-| E&I 6 | Technical | `tech.declined.architecture-demonstrated-elsewhere` (new, proposed) | Adoption support is asked to demonstrate a reference architecture; that is demonstrated in Architecture & Standards |
-| E&I 7 | Technical | `tech.declined.packaging-drafts-no-standard-proposal` (new, proposed) | Packaging is asked to propose a packaged innovation as a standard directly; it goes only through the pattern catalog once proven in use |
-| E&I 8 | Technical | `tech.undecided.migration-method-binding-on-teams` (retire) | Settled: the method is offered; only the change by the date binds |
-| E&I 8 | Technical | `tech.declined.migration-method-trial-declined` (new, proposed) | The method's trial was declined; the method is revised, not supplied |
-| E&I 8 | Technical | `tech.declined.migration-method-offered-not-required` (new, proposed) | The method is asked to be made binding on a team; it is offered only |
-| E&I 9 | Technical | `tech.undecided.ontology-preservation-measure-not-defined` (reword) | The measure is decided (a product's catalog and graph before the transfer); undecided is how it applies to a trial or pattern on a sample application with no product catalog |
-| E&I 10 | Technical | `tech.undecided.pattern-generalization-before-approval` (retire) | Settled by E&I 10 |
-| E&I 10 | Technical | `tech.not-ready.portability-pattern-not-generalized` (new, proposed) | A pattern is to be offered for the pattern catalog and has not been generalized beyond one team or used in a product |
-| E&I 11 | Technical | `tech.undecided.graduate-source-exchange-not-defined` (narrow "Raised by") | No longer raised by Research partnership coordination; whether it stays for Graduate intake is Talent Development's |
-| E&I 12 | Technical | `tech.undecided.topic-selection-outside-agreed-agenda` (reword) | A scouted topic may go on alone within the reserved share; undecided is only the size of the share (policy content) |
-| E&I 12 | Technical | `tech.not-ready.scouted-work-share-used-up` (new, proposed) | A scouted topic is to go on alone and the reserved share is used up, or the topic is not scouted work |
-| E&I 15 | Technical | `tech.not-ready.steward-meaning-check-missing` (new, proposed) | A validation result for agent tooling does not state whether the tooling leaves meaning to human stewards in other teams' contexts |
+| E&I 1 | Technical | `tech.undecided.sandbox-upkeep-limits-not-set` (reword) | The limits are decided to be agreed by the team's consensus; what is undecided is only their content until agreed (applied) |
+| E&I 1 | Technical | `tech.undecided.sandbox-records-on-retirement` (reword) | Records move to a Technical Team record store; undecided is only which subdomain keeps the store (applied) |
+| E&I 3, 4 | Technical | `tech.undecided.adopter-fault-security-referral` (retire) | Settled by E&I 5: a security-relevant finding goes once to Vulnerability tracking (not applied: tech.undecided.adopter-fault-security-referral is still used in competency-questions.md) |
+| E&I 3 | Technical | `tech.undecided.adopter-fault-warning-and-component-advisory-overlap` (retire) | Settled by E&I 3: one owner per item (not applied: tech.undecided.adopter-fault-warning-and-component-advisory-overlap is still used in competency-questions.md) |
+| E&I 6 | Technical | `tech.not-ready.demonstration-not-confirmed-honest` (new, proposed) | A demonstration is to be given or recorded and Packaging & dissemination has not confirmed it honestly shows the value (applied) |
+| E&I 6 | Technical | `tech.declined.architecture-demonstrated-elsewhere` (new, proposed) | Adoption support is asked to demonstrate a reference architecture; that is demonstrated in Architecture & Standards (applied) |
+| E&I 7 | Technical | `tech.declined.packaging-drafts-no-standard-proposal` (new, proposed) | Packaging is asked to propose a packaged innovation as a standard directly; it goes only through the pattern catalog once proven in use (applied) |
+| E&I 8 | Technical | `tech.undecided.migration-method-binding-on-teams` (retire) | Settled: the method is offered; only the change by the date binds (not applied: tech.undecided.migration-method-binding-on-teams is still used in competency-questions.md, technology-portability-migration-methods-to-product-engineering-technology-transfer-support.md, technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change.md) |
+| E&I 8 | Technical | `tech.declined.migration-method-trial-declined` (new, proposed) | The method's trial was declined; the method is revised, not supplied (applied) |
+| E&I 8 | Technical | `tech.declined.migration-method-offered-not-required` (new, proposed) | The method is asked to be made binding on a team; it is offered only (applied) |
+| E&I 9 | Technical | `tech.undecided.ontology-preservation-measure-not-defined` (reword) | The measure is decided (a product's catalog and graph before the transfer); undecided is how it applies to a trial or pattern on a sample application with no product catalog (applied) |
+| E&I 10 | Technical | `tech.undecided.pattern-generalization-before-approval` (retire) | Settled by E&I 10 (not applied: tech.undecided.pattern-generalization-before-approval is still used in competency-questions.md) |
+| E&I 10 | Technical | `tech.not-ready.portability-pattern-not-generalized` (new, proposed) | A pattern is to be offered for the pattern catalog and has not been generalized beyond one team or used in a product (applied) |
+| E&I 11 | Technical | `tech.undecided.graduate-source-exchange-not-defined` (narrow "Raised by") | No longer raised by Research partnership coordination; whether it stays for Graduate intake is Talent Development's (applied) |
+| E&I 12 | Technical | `tech.undecided.topic-selection-outside-agreed-agenda` (reword) | A scouted topic may go on alone within the reserved share; undecided is only the size of the share (policy content) (applied) |
+| E&I 12 | Technical | `tech.not-ready.scouted-work-share-used-up` (new, proposed) | A scouted topic is to go on alone and the reserved share is used up, or the topic is not scouted work (applied) |
+| E&I 15 | Technical | `tech.not-ready.steward-meaning-check-missing` (new, proposed) | A validation result for agent tooling does not state whether the tooling leaves meaning to human stewards in other teams' contexts (applied) |
 
 ## Context-map links implied
 

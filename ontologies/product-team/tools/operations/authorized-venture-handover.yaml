@@ -102,7 +102,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: conditional
-        note: "When the venture needs IP from outside Durion; the hand-over waits for it (Strategy & Governance 13). The proposed code for a missing assignment is not yet in errors.md."
+        note: "When the venture needs IP from outside Durion; the hand-over waits for it (Strategy & Governance 13). The code for a missing assignment, `pt.not-ready.venture-ip-assignment-not-executed`, is defined in errors.md."
     outputs:
       - fact: "The proposal, the drafted ontology and what the proposing team learned"
         to: "open"

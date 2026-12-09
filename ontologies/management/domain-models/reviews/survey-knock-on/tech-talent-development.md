@@ -97,29 +97,29 @@ Decisions: the Talent Development rows of `ontologies/technical/domain-models/de
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| TD1 | Technical | tech.not-ready.selecting-team-views-not-invited | Criteria are to be agreed before Product Teams' and Business Support's views have been invited; nothing is agreed. |
-| TD2 | Technical | tech.not-ready.role-and-pay-framework-not-published | Criteria are to be published before the Management Team's role and pay framework is published; nothing is published. |
-| TD3 | Technical | tech.not-ready.readiness-finding-lapsed | A readiness finding is used, or a listing rests on one, after its set period has passed; a new review is needed. |
-| TD4 | Technical | tech.not-ready.tmlu-not-closed-before-transfer-report | A transfer is to be reported before the member's Technical Team TMLU is closed; nothing is reported. |
-| TD10 | Technical | tech.declined.mentoring-not-requested-by-product-team | A mentor or a learning experiment is sought for a member a Product Team hired directly and that team has not asked; no pairing is proposed. |
-| TD8 | Technical | tech.not-ready.researcher-has-not-agreed-to-host | The Technology researcher who owns an experiment has not agreed to host the member; the member is not shown as learning on it. |
-| TD8 | Technical | tech.not-ready.training-outside-agreed-budget-line | A paid training arrangement falls outside every line of the team's agreed budget; nothing is committed until the team agrees a budget change. |
-| TD7 | Technical | tech.not-ready.person-not-admitted-by-team | Onboarding or graduate intake is asked for a person the Technical Team has not admitted by consensus; nothing starts. |
-| TD11 | Technical | tech.not-ready.research-partnership-not-agreed | Feedback on graduates is to go to a research partner without Management agreement and a research agreement; nothing is told. |
-| TD1 | Technical | tech.undecided.advancement-criteria-approval-not-defined | Retire: no longer raised. |
-| TD1 | Technical | tech.undecided.advancement-decision-not-defined | Retire: no longer raised in this domain (the team decides by consensus). |
-| TD5 | Technical | tech.undecided.outcome-report-individual-or-aggregate | Retire: named for advancement and transfer, counts otherwise. |
-| TD6 | Technical | tech.undecided.mentor-shortfall-report-not-defined | Retire: carried by Advancement and transfer reporting. |
-| TD5 | Technical | tech.undecided.move-notice-to-management-not-defined | Retire once the Management side stops citing it. |
-| TD10 | Technical | tech.undecided.mentoring-for-directly-hired-members | Retire: replaced by tech.declined.mentoring-not-requested-by-product-team. |
-| TD8 | Technical | tech.undecided.development-plan-agreement-not-defined | Retire once Team Management's files stop citing it. |
-| TD7 | Technical | tech.undecided.placement-or-own-selection | Retire once Team Management's and Management's files stop citing it; replaced by tech.not-ready.person-not-admitted-by-team. |
-| TD5 | Technical | tech.undecided.certification-record-holder-not-defined | Retire: records stay in the team's own record. |
-| TD2 | Technical | tech.undecided.advancement-criteria-pay-check-not-defined | Update meaning: what follows when the criteria do not match the published role and pay framework. |
-| TD6 | Technical | tech.undecided.mentor-sufficiency-not-defined | Update meaning: the team sets the measure, persistence included, and has not set it. |
-| TD8 | Technical | tech.undecided.member-joining-experiment-agreement-not-defined | Update meaning: only whether the member's own agreement is needed. |
-| TD8 | Technical | tech.undecided.training-purchase-route-not-defined | Update meaning: only the purchase route and limit. |
-| TD11 | Technical | tech.undecided.graduate-source-exchange-not-defined | Update meaning: only what may be shared about a named graduate. |
+| TD1 | Technical | tech.not-ready.selecting-team-views-not-invited | Criteria are to be agreed before Product Teams' and Business Support's views have been invited; nothing is agreed. (applied) |
+| TD2 | Technical | tech.not-ready.role-and-pay-framework-not-published | Criteria are to be published before the Management Team's role and pay framework is published; nothing is published. (applied) |
+| TD3 | Technical | tech.not-ready.readiness-finding-lapsed | A readiness finding is used, or a listing rests on one, after its set period has passed; a new review is needed. (applied) |
+| TD4 | Technical | tech.not-ready.tmlu-not-closed-before-transfer-report | A transfer is to be reported before the member's Technical Team TMLU is closed; nothing is reported. (applied) |
+| TD10 | Technical | tech.declined.mentoring-not-requested-by-product-team | A mentor or a learning experiment is sought for a member a Product Team hired directly and that team has not asked; no pairing is proposed. (applied) |
+| TD8 | Technical | tech.not-ready.researcher-has-not-agreed-to-host | The Technology researcher who owns an experiment has not agreed to host the member; the member is not shown as learning on it. (applied) |
+| TD8 | Technical | tech.not-ready.training-outside-agreed-budget-line | A paid training arrangement falls outside every line of the team's agreed budget; nothing is committed until the team agrees a budget change. (applied) |
+| TD7 | Technical | tech.not-ready.person-not-admitted-by-team | Onboarding or graduate intake is asked for a person the Technical Team has not admitted by consensus; nothing starts. (applied) |
+| TD11 | Technical | tech.not-ready.research-partnership-not-agreed | Feedback on graduates is to go to a research partner without Management agreement and a research agreement; nothing is told. (applied) |
+| TD1 | Technical | tech.undecided.advancement-criteria-approval-not-defined | Retire: no longer raised. (applied) |
+| TD1 | Technical | tech.undecided.advancement-decision-not-defined | Retire: no longer raised in this domain (the team decides by consensus). (not applied: tech.undecided.advancement-decision-not-defined is still used in member-advancement.md, competency-questions.md, tmlu-review.md and 1 more) |
+| TD5 | Technical | tech.undecided.outcome-report-individual-or-aggregate | Retire: named for advancement and transfer, counts otherwise. (not applied: tech.undecided.outcome-report-individual-or-aggregate is still used in competency-questions.md) |
+| TD6 | Technical | tech.undecided.mentor-shortfall-report-not-defined | Retire: carried by Advancement and transfer reporting. (not applied: tech.undecided.mentor-shortfall-report-not-defined is still used in steward-survey-sources.md, mentor-capacity.md, competency-questions.md) |
+| TD5 | Technical | tech.undecided.move-notice-to-management-not-defined | Retire once the Management side stops citing it. (not applied: tech.undecided.move-notice-to-management-not-defined is still used in mentor-capacity.md, competency-questions.md, member-transfer-handover.md) |
+| TD10 | Technical | tech.undecided.mentoring-for-directly-hired-members | Retire: replaced by tech.declined.mentoring-not-requested-by-product-team. (applied) |
+| TD8 | Technical | tech.undecided.development-plan-agreement-not-defined | Retire once Team Management's files stop citing it. (not applied: tech.undecided.development-plan-agreement-not-defined is still used in competency-questions.md) |
+| TD7 | Technical | tech.undecided.placement-or-own-selection | Retire once Team Management's and Management's files stop citing it; replaced by tech.not-ready.person-not-admitted-by-team. (not applied: tech.undecided.placement-or-own-selection is still used in new-hire-employment.md, technical-team-placement.md, steward-survey-sources.md and 8 more) |
+| TD5 | Technical | tech.undecided.certification-record-holder-not-defined | Retire: records stay in the team's own record. (not applied: tech.undecided.certification-record-holder-not-defined is still used in external-training-and-certification.md) |
+| TD2 | Technical | tech.undecided.advancement-criteria-pay-check-not-defined | Update meaning: what follows when the criteria do not match the published role and pay framework. (applied) |
+| TD6 | Technical | tech.undecided.mentor-sufficiency-not-defined | Update meaning: the team sets the measure, persistence included, and has not set it. (applied) |
+| TD8 | Technical | tech.undecided.member-joining-experiment-agreement-not-defined | Update meaning: only whether the member's own agreement is needed. (applied) |
+| TD8 | Technical | tech.undecided.training-purchase-route-not-defined | Update meaning: only the purchase route and limit. (applied) |
+| TD11 | Technical | tech.undecided.graduate-source-exchange-not-defined | Update meaning: only what may be shared about a named graduate. (applied) |
 
 ## Context-map links implied
 
@@ -210,4 +210,4 @@ Applied in this domain's files only (paths under `ontologies/technical/`). The `
 | `tech-team-management` | Tech Team Management 6 | knowledge-catalog/contracts/mentor-capacity-monitoring.md, capabilities/mentor-capacity-monitoring.md | Use in stage 5 of `tech:journey/membership-adjustment-after-transfer` recorded (Rules enforced, open question 6, Used by). (applied) |
 | `tech-team-management` | Tech Team Management 12 | development-planning contract | The edge is cited as Team Management 6, which the decision text names ("a new development plan requires the TMLU review's result"); Team Management 12 changes nothing in this domain's files. (applied, as Team Management 6) |
 
-New error codes for the Technical `contracts/errors.md` (stage B): `tech.not-ready.assessment-consent-not-recorded` (an assessment is to be recorded and the person's consent has not been recorded; nothing is recorded) and `tech.not-ready.skills-framework-does-not-fit-competencies` (a revision is to be approved and does not fit the published role competencies; nothing is approved). `mgmt.undecided.competencies-and-technical-skills-framework` is no longer used in Technical files.
+New error codes for the Technical `contracts/errors.md` (stage B): `tech.not-ready.assessment-consent-not-recorded` (an assessment is to be recorded and the person's consent has not been recorded; nothing is recorded) and `tech.not-ready.skills-framework-does-not-fit-competencies` (a revision is to be approved and does not fit the published role competencies; nothing is approved). `mgmt.undecided.competencies-and-technical-skills-framework` is no longer used in Technical files. (applied)

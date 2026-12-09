@@ -114,25 +114,25 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| Management 13 | Product Team | pt.declined.coaching-content-not-shown-at-walk | Add: the team declines coaching content offered for a walk; then backtick it in the contract and list it on propose-improvement-to-show |
-| Management 15 | Product Team | pt.not-ready.departure-not-notified | Add: a departure other than a resignation is to be handled and Employment & separation has not told the team; then list it on receive-departure-notice |
-| Management other 18 | Product Team | pt.not-permitted.member-with-stake-stands-aside | Add: a member who declared a personal stake is to take part in deciding; then list it on record-rule-applied |
-| Management 1–4 | Product Team | pt.undecided.hire-outside-corporate-procedures | Withdraw (and the BSS and Technical mirrors) |
-| Management 6, 13 | Product Team | pt.undecided.what-team-shows-at-walk | Withdraw |
-| Management 7 | Product Team | pt.undecided.tracked-status-found-wrong-at-review | Withdraw (check other uses) |
-| Management 7 | Product Team | pt.undecided.decision-revisiting | Withdraw only after pt-go-to-market, pt-finance and pt-product-evolution files stop using it |
-| Management 8 | Product Team | pt.undecided.tmlu-acceptance-procedure | Withdraw |
-| Management 8 | Product Team | pt.undecided.tmlu-negotiation-without-agreement | Withdraw |
-| Management 8 | Product Team | pt.undecided.tmlu-revision-route-not-defined | Withdraw |
-| Management 10 | Product Team | pt.undecided.resolution-before-removal | Withdraw |
-| Management 11 | Product Team | pt.undecided.who-may-ask-for-help | Withdraw (competency-questions.md still cites it) |
-| Management 15 | Product Team | pt.undecided.departure-route-not-defined | Withdraw (competency-questions.md and a BSS review note cite it) |
-| Management 15 | Product Team | pt.undecided.team-leaver-signal-not-defined | Withdraw (same) |
-| Management other 18 | Product Team | pt.undecided.stake-shared-by-the-deciders | Withdraw |
-| Management other 18 | Product Team | pt.undecided.personal-stake-in-decision | Keep; narrow the meaning to a candidate's stake and the member whose own matter it is |
-| Human Resources 10 (pass 2) | Product Team | pt.not-ready.member-agreement-to-move-not-given | Add: an agreed exchange is to be recorded and a member who would move has not agreed, or withdrew before the move took effect; nobody moves. Then backtick it in `contracts/member-exchange.md` and list it on record-exchange-outcome |
-| Finance 4 (pass 2) | Product Team | pt.not-permitted.member-allocation-not-in-decision-record | Add: an entry would state a named member's bonus allocation; the allocation stays in Profit participation allocation's own record. Then backtick it in `contracts/team-decision-record.md` and list it on propose-decision-entry |
-| Finance 4 (pass 2) | Product Team | pt.undecided.named-member-allocation-in-decision-entry | Withdraw (`competency-questions.md` still cites it) |
+| Management 13 | Product Team | pt.declined.coaching-content-not-shown-at-walk | Add: the team declines coaching content offered for a walk; then backtick it in the contract and list it on propose-improvement-to-show (applied) |
+| Management 15 | Product Team | pt.not-ready.departure-not-notified | Add: a departure other than a resignation is to be handled and Employment & separation has not told the team; then list it on receive-departure-notice (applied) |
+| Management other 18 | Product Team | pt.not-permitted.member-with-stake-stands-aside | Add: a member who declared a personal stake is to take part in deciding; then list it on record-rule-applied (applied) |
+| Management 1–4 | Product Team | pt.undecided.hire-outside-corporate-procedures | Withdraw (and the BSS and Technical mirrors) (applied) |
+| Management 6, 13 | Product Team | pt.undecided.what-team-shows-at-walk | Withdraw (applied) |
+| Management 7 | Product Team | pt.undecided.tracked-status-found-wrong-at-review | Withdraw (check other uses) (applied) |
+| Management 7 | Product Team | pt.undecided.decision-revisiting | Withdraw only after pt-go-to-market, pt-finance and pt-product-evolution files stop using it (applied) |
+| Management 8 | Product Team | pt.undecided.tmlu-acceptance-procedure | Withdraw (not applied: the Business Support contract tmlu-procedure-guidance still names `pt.undecided.tmlu-acceptance-procedure` in a rule row) |
+| Management 8 | Product Team | pt.undecided.tmlu-negotiation-without-agreement | Withdraw (applied) |
+| Management 8 | Product Team | pt.undecided.tmlu-revision-route-not-defined | Withdraw (applied) |
+| Management 10 | Product Team | pt.undecided.resolution-before-removal | Withdraw (not applied: the Business Support contract and tool design of disagreement-mediation still list `pt.undecided.resolution-before-removal`) |
+| Management 11 | Product Team | pt.undecided.who-may-ask-for-help | Withdraw (competency-questions.md still cites it) (applied) |
+| Management 15 | Product Team | pt.undecided.departure-route-not-defined | Withdraw (competency-questions.md and a BSS review note cite it) (applied) |
+| Management 15 | Product Team | pt.undecided.team-leaver-signal-not-defined | Withdraw (same) (applied) |
+| Management other 18 | Product Team | pt.undecided.stake-shared-by-the-deciders | Withdraw (applied) |
+| Management other 18 | Product Team | pt.undecided.personal-stake-in-decision | Keep; narrow the meaning to a candidate's stake and the member whose own matter it is (applied) |
+| Human Resources 10 (pass 2) | Product Team | pt.not-ready.member-agreement-to-move-not-given | Add: an agreed exchange is to be recorded and a member who would move has not agreed, or withdrew before the move took effect; nobody moves. Then backtick it in `contracts/member-exchange.md` and list it on record-exchange-outcome (applied) |
+| Finance 4 (pass 2) | Product Team | pt.not-permitted.member-allocation-not-in-decision-record | Add: an entry would state a named member's bonus allocation; the allocation stays in Profit participation allocation's own record. Then backtick it in `contracts/team-decision-record.md` and list it on propose-decision-entry (applied) |
+| Finance 4 (pass 2) | Product Team | pt.undecided.named-member-allocation-in-decision-entry | Withdraw (`competency-questions.md` still cites it) (applied) |
 
 ## Context-map links implied
 

@@ -71,7 +71,7 @@ Promises the Product Team, and those who read from it, that the register holds t
 
 ## Error behaviour
 
-`pt.declined.records-under-legal-hold` exists; the other codes are new with this contract. `pt.undecided.chargeback-evidence-handover-not-agreed` is new with the steward-survey decisions and is to be added to `errors.md`.
+`pt.declined.records-under-legal-hold` exists; the other codes are new with this contract. `pt.undecided.chargeback-evidence-handover-not-agreed` is new with the steward-survey decisions and is defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Promises the Product Team, and those who read from it, that the register holds t
 | A self-service customer's accepted standard terms are to be entered with no signed contract | `pt.undecided.self-service-terms-in-register` | No entry is made on an assumption | Stops and raises the open question (entry, open question 3) |
 | A signed contract that is not a customer contract (a partner contract) is to be entered | `pt.undecided.register-for-partner-contracts` | No entry is made on an assumption | Stops and raises the open question (entry, open question 4) |
 | Chargeback evidence is to be sent to Revenue collection & billing operations and no context-map row carries it | `pt.undecided.chargeback-evidence-handover-not-agreed` | The evidence is prepared from confirmed entries; nothing that names a person leaves the team on an unrecorded link | Stops and raises the open question (open question 7) |
-| A customer non-renewal is to be recorded with neither the team's recorded consensus nor a non-renewal returned from Renewal management | Code needed: pt.not-ready.customer-non-renewal-not-agreed (to be added to `errors.md`) | Nothing is recorded as the contract's ending; nothing goes to off-boarding (guarantee 8) | Takes the non-renewal to the team's consensus (Consensus decision-making) |
+| A customer non-renewal is to be recorded with neither the team's recorded consensus nor a non-renewal returned from Renewal management | `pt.not-ready.customer-non-renewal-not-agreed` | Nothing is recorded as the contract's ending; nothing goes to off-boarding (guarantee 8) | Takes the non-renewal to the team's consensus (Consensus decision-making) |
 | The register is asked for by a subdomain no context-map row links to it for that | `pt.undecided.register-reading-not-agreed` | Nothing that names a person leaves the team on an unrecorded link | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced

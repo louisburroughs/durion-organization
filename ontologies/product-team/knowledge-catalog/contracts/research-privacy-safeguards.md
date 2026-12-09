@@ -85,7 +85,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; B
 | Disposal of research records is asked for and no period is set for their kind | `pt.undecided.research-records-retention-period` (*new*) | Nothing is disposed of on an assumed period | Stop and raise the open question with Records management & retention (open question 3) |
 | Disposal is asked for before the period set has passed | `pt.not-ready.research-records-retention-period-not-passed` (*new*) | The records are kept (guarantee 4) | Wait until the period has passed |
 | A practitioner is to be recorded and the form in which consent is obtained is not defined | `pt.undecided.practitioner-consent-recording` | Nothing is recorded on an assumed consent | Stop and raise the open question (open question 1); where consent is recorded is decided (guarantee 8) |
-| A practitioner is to be recorded and no consent has been recorded | pt.not-ready.practitioner-consent-not-recorded (*to be defined*, survey knock-on) | The practitioner is not recorded (guarantee 8) | Record the consent first |
+| A practitioner is to be recorded and no consent has been recorded | `pt.not-ready.practitioner-consent-not-recorded` | The practitioner is not recorded (guarantee 8) | Record the consent first |
 
 ## Rules enforced
 

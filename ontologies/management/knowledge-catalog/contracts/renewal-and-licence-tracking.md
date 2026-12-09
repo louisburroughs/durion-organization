@@ -65,7 +65,7 @@ Promises whoever sets up company software for a new employee that the tracking t
 | No licence that is not in use is held for the software | `mgmt.not-ready.no-licence-available` | No licence is shown as in use; once the need is reported it is shown for purchase (guarantee 3) | Reports the need; a corporate purchase is started and the set-up waits for it (guarantee 6) |
 | A use of a licence is to be shown and no use has been reported | `mgmt.not-ready.licence-use-not-reported` | The licence stays shown as not in use | Has the use reported from Workplace technology & support |
 | The use reported and the asset register disagree, or it is needed whether the use is reported directly or read from the register, and no rule states it | `mgmt.undecided.licence-use-source-not-defined` | Open | Stops and raises the open question (entry, open question 1) |
-| A leaver's licence is to be shown as released and the legal hold check has not cleared | mgmt.not-ready.legal-hold-check-not-cleared (new, to be defined in errors.md) | The licence stays shown as in use (guarantee 7) | Waits for the legal hold check |
+| A leaver's licence is to be shown as released and the legal hold check has not cleared | `mgmt.not-ready.legal-hold-check-not-cleared` | The licence stays shown as in use (guarantee 7) | Waits for the legal hold check |
 | The tracking is asked to place an order or to renew, renegotiate or end a subscription, licence or contract | `mgmt.not-permitted.tracking-places-no-order` | Nothing is ordered, renewed or ended (guarantees 4 and 5) | Takes the need to Corporate purchasing, or the renewal to the decision where it sits |
 
 ## Rules enforced

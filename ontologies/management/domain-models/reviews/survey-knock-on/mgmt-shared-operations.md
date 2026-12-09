@@ -70,43 +70,43 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| SO2 | Management | `mgmt.not-ready.standard-check-not-made` | A standard or guideline is to be decided before the check against Business Support's security policies and Compliance's obligations |
-| SO1 | Management | `mgmt.not-ready.cto-agreement-not-given` | A standard, guideline, working standard or a shared vendor's risk assessment or exit plan is to stand without the CTO's agreement |
-| SO3 | Management | `mgmt.not-permitted.security-policy-exception-outside-standards` | An exception to a Business Support security policy is asked of Standards; it goes to Security policy & risk |
-| SO3 | Management | `mgmt.not-permitted.legal-obligation-not-excepted` | An exception to a legal obligation is asked; it cannot be excepted |
-| SO3 | Management | `mgmt.not-permitted.certification-finding-handled-in-compliance` | A certification finding is brought to Standards; it goes to Compliance |
-| SO4 | Management | `mgmt.not-ready.mandatory-change-basis-not-recorded` | A change is to be declared mandatory with no recorded approved standard or vendor-exit decision |
-| SO5 | Management | `mgmt.not-ready.vendor-exit-not-decided` | An exit is acted on before the Management Team has decided it by consensus after the continuity check |
-| SO5 | Management | `mgmt.declined.supplier-risk-above-appetite` | A supplier risk is above the risk appetite and is not accepted |
-| SO6 | Management | `mgmt.not-ready.vendor-checks-not-passed` | A vendor is to be contracted or integrated and a security, privacy, supplier-risk or sanctions check is missing or failed |
-| SO9 | Management | `mgmt.not-ready.capital-decision-not-recorded` | An order is to be prepared with no recorded capital decision covering it |
-| SO9 | Management | `mgmt.not-ready.receipt-not-confirmed` | A purchase is to be paid and the requester has not confirmed receipt |
-| SO11 | Management | `mgmt.not-permitted.review-improvement-binds-providing-team` | An improvement from a service review is treated as binding before the providing team adopts it |
-| SO12 | Management | `mgmt.not-ready.owning-function-acceptance-not-given` | System requirements are to pass to sourcing before the owning function accepted them |
-| SO12 | Management | `mgmt.not-ready.security-and-data-check-not-made` | System requirements are to pass to sourcing before the security and data check |
-| SO12 | Management | `mgmt.withdrawn.plan-changed-sourcing-stopped` | The plan changed or no longer calls for the system; sourcing stops |
-| SO13 | Management | `mgmt.not-ready.licence-not-bought` | A licence the standard bundle needs is missing; set-up waits for the purchase |
-| SO14 | Management | `mgmt.not-ready.legal-hold-check-not-cleared` | An account is to be closed, a licence released or a device wiped before the legal hold check cleared |
-| SO15 | Management | `mgmt.not-ready.person-confirmation-needed` | An AI agent working unattended would make an irreversible or outward effect no person has confirmed |
-| SO1 | Management | `mgmt.undecided.standard-approval-authority` | Retire: decided |
-| SO2 | Management | `mgmt.undecided.standard-review-consultation` | Retire: decided |
-| SO1 | Management | `mgmt.undecided.requirements-approval-boundary-with-technical-standards` | Retire: decided |
-| SO2 | Management | `mgmt.undecided.standards-proposal-review-route` | Retire: decided |
-| SO2 | Management | `mgmt.undecided.security-and-obligations-check-in-approval` | Retire: decided |
-| SO1 | Management | `mgmt.undecided.standards-approval-authority` | Retire: decided |
-| SO2 | Management | `mgmt.undecided.guideline-product-team-hearing` | Retire: decided |
-| SO3 | Management | `mgmt.undecided.uncorrected-shortfall-handling` | Retire: decided |
-| SO4 | Management | `mgmt.undecided.mandatory-change-declaration-authority` | Retire: decided |
-| SO5, SO6 | Management | `mgmt.undecided.supplier-risk-before-contract` | Retire: decided |
-| SO5 | Management | `mgmt.undecided.shared-vendor-exit-decision` | Retire: decided (no Shared Operations file uses it now) |
-| SO6 | Management | `mgmt.undecided.supplier-checks-before-choice` | Retire: decided |
-| SO8 | Management | `mgmt.undecided.team-purchases-in-spend-overview` | Retire: decided |
-| SO11 | Management | `mgmt.undecided.poor-service-review-consequence` | Retire: decided (still cited in both competency-question files) |
-| SO12 | Management | `mgmt.undecided.plan-changed-after-system-requirements` | Retire: decided |
-| SO3 | Management | `mgmt.undecided.exception-to-policy-or-obligation-route` | Reword or retire once the Technical Team's standards-exception-advice no longer uses it |
-| SO9 | Management | `mgmt.undecided.purchase-without-confirmed-budget` | Reword: only the line between routine and larger spending is undecided (#659) |
-| SO10 | Management | `mgmt.undecided.technical-service-performance-measure` | Reword: which simple measures, not whether Technical Team services are reviewed |
-| SO14 | Management | `mgmt.undecided.emergency-access-for-a-departing-holder` | Reword: only use before the departure is undecided |
+| SO2 | Management | `mgmt.not-ready.standard-check-not-made` | A standard or guideline is to be decided before the check against Business Support's security policies and Compliance's obligations (applied) |
+| SO1 | Management | `mgmt.not-ready.cto-agreement-not-given` | A standard, guideline, working standard or a shared vendor's risk assessment or exit plan is to stand without the CTO's agreement (applied) |
+| SO3 | Management | `mgmt.not-permitted.security-policy-exception-outside-standards` | An exception to a Business Support security policy is asked of Standards; it goes to Security policy & risk (applied) |
+| SO3 | Management | `mgmt.not-permitted.legal-obligation-not-excepted` | An exception to a legal obligation is asked; it cannot be excepted (applied) |
+| SO3 | Management | `mgmt.not-permitted.certification-finding-handled-in-compliance` | A certification finding is brought to Standards; it goes to Compliance (applied) |
+| SO4 | Management | `mgmt.not-ready.mandatory-change-basis-not-recorded` | A change is to be declared mandatory with no recorded approved standard or vendor-exit decision (applied) |
+| SO5 | Management | `mgmt.not-ready.vendor-exit-not-decided` | An exit is acted on before the Management Team has decided it by consensus after the continuity check (applied) |
+| SO5 | Management | `mgmt.declined.supplier-risk-above-appetite` | A supplier risk is above the risk appetite and is not accepted (applied) |
+| SO6 | Management | `mgmt.not-ready.vendor-checks-not-passed` | A vendor is to be contracted or integrated and a security, privacy, supplier-risk or sanctions check is missing or failed (applied) |
+| SO9 | Management | `mgmt.not-ready.capital-decision-not-recorded` | An order is to be prepared with no recorded capital decision covering it (applied) |
+| SO9 | Management | `mgmt.not-ready.receipt-not-confirmed` | A purchase is to be paid and the requester has not confirmed receipt (applied) |
+| SO11 | Management | `mgmt.not-permitted.review-improvement-binds-providing-team` | An improvement from a service review is treated as binding before the providing team adopts it (applied) |
+| SO12 | Management | `mgmt.not-ready.owning-function-acceptance-not-given` | System requirements are to pass to sourcing before the owning function accepted them (applied) |
+| SO12 | Management | `mgmt.not-ready.security-and-data-check-not-made` | System requirements are to pass to sourcing before the security and data check (applied) |
+| SO12 | Management | `mgmt.withdrawn.plan-changed-sourcing-stopped` | The plan changed or no longer calls for the system; sourcing stops (applied) |
+| SO13 | Management | `mgmt.not-ready.licence-not-bought` | A licence the standard bundle needs is missing; set-up waits for the purchase (applied) |
+| SO14 | Management | `mgmt.not-ready.legal-hold-check-not-cleared` | An account is to be closed, a licence released or a device wiped before the legal hold check cleared (applied) |
+| SO15 | Management | `mgmt.not-ready.person-confirmation-needed` | An AI agent working unattended would make an irreversible or outward effect no person has confirmed (applied) |
+| SO1 | Management | `mgmt.undecided.standard-approval-authority` | Retire: decided (not applied: still used outside errors.md, so kept: undecided.standard-approval-authority) |
+| SO2 | Management | `mgmt.undecided.standard-review-consultation` | Retire: decided (applied) |
+| SO1 | Management | `mgmt.undecided.requirements-approval-boundary-with-technical-standards` | Retire: decided (not applied: still used outside errors.md, so kept: undecided.requirements-approval-boundary-with-technical-standards) |
+| SO2 | Management | `mgmt.undecided.standards-proposal-review-route` | Retire: decided (applied) |
+| SO2 | Management | `mgmt.undecided.security-and-obligations-check-in-approval` | Retire: decided (not applied: still used outside errors.md, so kept: undecided.security-and-obligations-check-in-approval) |
+| SO1 | Management | `mgmt.undecided.standards-approval-authority` | Retire: decided (not applied: still used outside errors.md, so kept: undecided.standards-approval-authority) |
+| SO2 | Management | `mgmt.undecided.guideline-product-team-hearing` | Retire: decided (not applied: still used outside errors.md, so kept: undecided.guideline-product-team-hearing) |
+| SO3 | Management | `mgmt.undecided.uncorrected-shortfall-handling` | Retire: decided (not applied: still used outside errors.md, so kept: undecided.uncorrected-shortfall-handling) |
+| SO4 | Management | `mgmt.undecided.mandatory-change-declaration-authority` | Retire: decided (applied) |
+| SO5, SO6 | Management | `mgmt.undecided.supplier-risk-before-contract` | Retire: decided (not applied: still used outside errors.md, so kept: undecided.supplier-risk-before-contract) |
+| SO5 | Management | `mgmt.undecided.shared-vendor-exit-decision` | Retire: decided (no Shared Operations file uses it now) (not applied: still used outside errors.md, so kept: undecided.shared-vendor-exit-decision) |
+| SO6 | Management | `mgmt.undecided.supplier-checks-before-choice` | Retire: decided (not applied: still used outside errors.md, so kept: undecided.supplier-checks-before-choice) |
+| SO8 | Management | `mgmt.undecided.team-purchases-in-spend-overview` | Retire: decided (not applied: still used outside errors.md, so kept: undecided.team-purchases-in-spend-overview) |
+| SO11 | Management | `mgmt.undecided.poor-service-review-consequence` | Retire: decided (still cited in both competency-question files) (not applied: still used outside errors.md, so kept: undecided.poor-service-review-consequence) |
+| SO12 | Management | `mgmt.undecided.plan-changed-after-system-requirements` | Retire: decided (not applied: still used outside errors.md, so kept: undecided.plan-changed-after-system-requirements) |
+| SO3 | Management | `mgmt.undecided.exception-to-policy-or-obligation-route` | Reword or retire once the Technical Team's standards-exception-advice no longer uses it (applied) |
+| SO9 | Management | `mgmt.undecided.purchase-without-confirmed-budget` | Reword: only the line between routine and larger spending is undecided (#659) (applied) |
+| SO10 | Management | `mgmt.undecided.technical-service-performance-measure` | Reword: which simple measures, not whether Technical Team services are reviewed (applied) |
+| SO14 | Management | `mgmt.undecided.emergency-access-for-a-departing-holder` | Reword: only use before the departure is undecided (applied) |
 
 ## Context-map links implied
 

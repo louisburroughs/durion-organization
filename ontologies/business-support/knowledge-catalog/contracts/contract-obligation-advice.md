@@ -66,7 +66,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | No advice is given, and none is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 5) |
 | The question, the contract or the advice is to cross to or from a subdomain no context-map row links to Contract support for that purpose | `bss.undecided.contract-support-handover-message` | Open | Stops and raises the open question (open question 1) |
 | The question or the contract would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 4) |
-| The question has turned into a dispute | Code needed: see the survey knock-on notes for `bss-legal` (proposed *declined* class, replacing `bss.undecided.obligation-question-turned-dispute`) | No further advice is given here (guarantee 7) | Takes the matter to the Management Team's Disputes & claims |
+| The question has turned into a dispute | `bss.declined.obligation-question-turned-dispute` (replaces `bss.undecided.obligation-question-turned-dispute`) | No further advice is given here (guarantee 7) | Takes the matter to the Management Team's Disputes & claims |
 
 ## Rules enforced
 

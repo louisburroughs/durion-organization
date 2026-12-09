@@ -79,7 +79,7 @@ Codes marked (existing) are in the Management `contracts/errors.md`; the others 
 | --- | --- | --- | --- |
 | A change is to be published and no fixed date is stated | `mgmt.not-ready.mandatory-change-fixed-date-not-set` | Nothing is published; no team is bound (guarantee 1) | States the fixed date, then asks again |
 | A change is to be published, or progress recorded or read, and the Management Team has not declared it mandatory | `mgmt.not-ready.mandatory-change-not-declared` | No team is bound (guarantee 1) | Takes the prepared change to the Management Team's consensus |
-| A change is to be declared and no approved standard forces it and no decision to exit a vendor is recorded | mgmt.not-ready.mandatory-change-basis-not-recorded (new, to be defined in errors.md) | Nothing is declared; no team is bound (guarantee 1) | Takes the forcing change through Standards, or the exit to the Management Team's decision |
+| A change is to be declared and no approved standard forces it and no decision to exit a vendor is recorded | `mgmt.not-ready.mandatory-change-basis-not-recorded` | Nothing is declared; no team is bound (guarantee 1) | Takes the forcing change through Standards, or the exit to the Management Team's decision |
 | Progress is reported or asked for a change that is not recorded | `mgmt.not-found.mandatory-change-not-found` | Nothing is recorded or returned | Checks which change is meant |
 | The work of the change in a product is asked of Shared services management | `mgmt.not-permitted.product-work-outside-product-team` | Nothing is done in the product here (guarantee 3) | The Product Team does the work in its own product |
 | A team's plan for the change is put to Shared services management for approval | `mgmt.not-permitted.team-plan-approval-for-mandatory-change` | The plan is neither approved nor declined; the team's progress is recorded if reported (guarantee 4) | The team plans in its own Project management and reports progress |
@@ -88,7 +88,7 @@ Codes marked (existing) are in the Management `contracts/errors.md`; the others 
 | It is needed whether Business Support or the Technical Team is bound by the change | `mgmt.undecided.mandatory-change-team-scope` | Only the Product Teams receive the change | Stops and raises the open question (entry, open question 3) |
 | The method or the tooling is to be passed on to the Product Teams, or the change to the Technical Team, and no agreed link carries it | `mgmt.undecided.mandatory-change-method-and-tooling-route` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open questions 4 and 5) |
 | A fixed date is to be chosen, or moved once published | `mgmt.undecided.fixed-date-choice-and-change` | A published date stands as published | Stops and raises the open question (entry, open question 7) |
-| The change follows a vendor's exit and the Management Team has not decided the exit | mgmt.not-ready.mandatory-change-basis-not-recorded (new, to be defined in errors.md) | Nothing is declared on an exit plan alone (precondition 1) | Takes the exit to the Management Team's consensus decision, after Enterprise risk checks the continuity plan (Shared Operations 5) |
+| The change follows a vendor's exit and the Management Team has not decided the exit | `mgmt.not-ready.mandatory-change-basis-not-recorded` | Nothing is declared on an exit plan alone (precondition 1) | Takes the exit to the Management Team's consensus decision, after Enterprise risk checks the continuity plan (Shared Operations 5) |
 
 ## Rules enforced
 

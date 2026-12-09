@@ -48,13 +48,13 @@ Decisions are the rows "Strategy & Governance <n>" in `ontologies/management/dom
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| SG3 | mgmt | `mgmt.not-ready.escalation-conflict-of-interest-check-not-applied` | An escalated deadlock is to be resolved before the conflict-of-interest check has been applied. |
-| SG5 | mgmt | `mgmt.not-ready.delegated-limit-risk-appetite-not-approved` | Limits are to be drafted before the board has approved the risk appetite. |
-| SG5 | mgmt | `mgmt.declined.delegated-limit-not-one-of-three` | A limit other than outside buying, delegated contract signature or team pricing is put forward. |
-| SG9 | mgmt | `mgmt.not-ready.transaction-not-signed-before-announcement` | A notice about a transaction or product sale is to be sent before signature. |
-| SG13 | mgmt | `mgmt.not-ready.ip-assignment-not-executed` | A filing or a venture's hand-over is to go ahead before the assignment it waits for has been executed. |
-| SG13 | mgmt | `mgmt.not-ready.sale-decision-or-ip-clauses-missing` | A sale's IP assignment is put to approval before the decision to sell, or without the draft IP clauses. |
-| SG1, SG3 to SG9, SG13 | mgmt | (undecided codes no longer used) | Update the "used by" entries in errors.md, or retire these codes: escalation codes 2; ontology-change-approver; tmlu-procedure-change-authority; records codes 3; signing-authority-change-approval; authority-removal-timing; auditor codes 3; corporate-transaction-approval; acquirer-due-diligence; product-sale-decision-authority; board-approval-before-signature; ip-record-holder; ip-registration-approval. |
+| SG3 | mgmt | `mgmt.not-ready.escalation-conflict-of-interest-check-not-applied` | An escalated deadlock is to be resolved before the conflict-of-interest check has been applied. (applied) |
+| SG5 | mgmt | `mgmt.not-ready.delegated-limit-risk-appetite-not-approved` | Limits are to be drafted before the board has approved the risk appetite. (applied) |
+| SG5 | mgmt | `mgmt.declined.delegated-limit-not-one-of-three` | A limit other than outside buying, delegated contract signature or team pricing is put forward. (applied) |
+| SG9 | mgmt | `mgmt.not-ready.transaction-not-signed-before-announcement` | A notice about a transaction or product sale is to be sent before signature. (applied) |
+| SG13 | mgmt | `mgmt.not-ready.ip-assignment-not-executed` | A filing or a venture's hand-over is to go ahead before the assignment it waits for has been executed. (applied) |
+| SG13 | mgmt | `mgmt.not-ready.sale-decision-or-ip-clauses-missing` | A sale's IP assignment is put to approval before the decision to sell, or without the draft IP clauses. (applied) |
+| SG1, SG3 to SG9, SG13 | mgmt | (undecided codes no longer used) | Update the "used by" entries in errors.md, or retire these codes: escalation codes 2; ontology-change-approver; tmlu-procedure-change-authority; records codes 3; signing-authority-change-approval; authority-removal-timing; auditor codes 3; corporate-transaction-approval; acquirer-due-diligence; product-sale-decision-authority; board-approval-before-signature; ip-record-holder; ip-registration-approval. (applied) |
 
 ## Context-map links implied
 

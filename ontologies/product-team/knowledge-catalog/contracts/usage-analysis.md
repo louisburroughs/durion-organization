@@ -54,7 +54,7 @@ Promises Product roadmap & improvement, and the other roles that use them, that 
 
 ## Error behaviour
 
-`pt.not-ready.analytics-data-not-prepared`, `pt.undecided.customer-data-use-in-analysis`, `pt.undecided.analysis-findings-handover-not-agreed` and `pt.declined.analysis-findings-are-not-a-decision` are defined with the Customer analysis contract; `pt.not-found.usage-insights-not-found` is new with this contract. `pt.not-ready.analysis-method-not-recorded` and `pt.not-ready.analysis-not-approved-for-decision` are new with the steward-survey decisions and are to be added to `errors.md`.
+`pt.not-ready.analytics-data-not-prepared`, `pt.undecided.customer-data-use-in-analysis`, `pt.undecided.analysis-findings-handover-not-agreed` and `pt.declined.analysis-findings-are-not-a-decision` are defined with the Customer analysis contract; `pt.not-found.usage-insights-not-found` is new with this contract. `pt.not-ready.analysis-method-not-recorded` and `pt.not-ready.analysis-not-approved-for-decision` are new with the steward-survey decisions and are defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

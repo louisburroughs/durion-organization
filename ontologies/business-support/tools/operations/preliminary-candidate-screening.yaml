@@ -67,6 +67,7 @@ operations:
       - "bss.not-ready.screening-not-requested"
       - "bss.declined.selection-stays-with-team"
       - "bss.declined.background-check-not-in-screening"
+      - "bss.declined.reference-check-not-in-screening"
       - "bss.undecided.screening-criteria"
       - "bss.undecided.no-candidate-passed-filter"
     permission: "bss:permission/preliminary-candidate-screening/propose-screening-result"
@@ -81,7 +82,7 @@ operations:
       moment: before_effect
       what_is_approved: "The screening result and the reasons each candidate passed, before the requesting team sees them."
     open: true
-    open_note: "The source of the screening criteria is open (contract open question 2; their check before screening is decided, guarantee 11), what the reasons must contain is open (6), as is a screening where no candidate passed (7). A reference check is not part of screening (guarantee 10); its decline code is not yet in errors.md, so it is not listed here."
+    open_note: "The source of the screening criteria is open (contract open question 2; their check before screening is decided, guarantee 11), what the reasons must contain is open (6), as is a screening where no candidate passed (7). A reference check is not part of screening (guarantee 10); its decline code is listed here."
 
   - id: "bss:operation/preliminary-candidate-screening/approve-screening-result"
     purpose: "Approve a proposed screening result and its reasons so that it is handed back to the requesting team."
@@ -190,7 +191,7 @@ open_questions:
   - "No cross-domain contract or event carries 'screening delivered' to Service usage recording (People Enablement 1); the context-map row is to be added."
   - "No operation covers a team challenging a result or its reasons, or asking about candidates who did not pass: no rule exists for either (bss.undecided.screening-result-challenge, bss.undecided.candidates-not-passed)."
   - "Screening criteria: the source is open (contract open question 2); the check against the published hiring practices and US federal equal-employment rules before screening is decided (Team Management 2)."
-  - "A reference check is not part of screening (Product Team steward survey Management 4); the decline code (proposed bss.declined.reference-check-not-in-screening) is to be added to errors.md and then listed on propose-screening-result."
+  - "A reference check is not part of screening (Product Team steward survey Management 4); the decline code (`bss.declined.reference-check-not-in-screening`) is defined in errors.md and listed on propose-screening-result."
   - "Whether the law requires human review of each result is open; US states not listed, Canada after (contract open question 3)."
   - "Privacy requirements for candidate data are not written (contract open question 4); the personal-data flags here follow the contract's tables only."
   - "No cross-domain contract carries a partner's candidate shortlist into Candidate screening support; no event is defined for it."

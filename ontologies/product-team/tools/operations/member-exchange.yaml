@@ -102,6 +102,7 @@ operations:
       - "pt.not-ready.other-team-agreement-not-received"
       - "pt.not-permitted.tmlu-content-not-held-here"
       - "pt.undecided.member-exchange-procedure"
+      - "pt.not-ready.member-agreement-to-move-not-given"
     permission: "pt:permission/member-exchange/record-exchange-outcome"
     callers:
       roles:

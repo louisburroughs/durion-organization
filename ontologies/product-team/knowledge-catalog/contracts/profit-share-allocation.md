@@ -88,7 +88,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A portion is proposed for a use other than marketing, bonuses or R&D, or part of the share is left unallocated | `pt.undecided.profit-share-use-or-remainder-undefined` (*new*) | Open | Stop and raise the open question (question 3) |
 | A correction to sent, unpaid bonus allocations would change the split and the team has not agreed the changed split | `pt.not-ready.profit-share-split-not-agreed` | The agreed split stays as it is; the correction is not sent (guarantee 7) | Bring the changed split to the team's consensus decision |
 | An agreed split is to be changed after bonuses are paid or funds committed | `pt.undecided.profit-share-split-revision` | The agreed split stays as it is | Stop and raise the open question (question 5) |
-| A member who declared a stake particular to them is to take part in deciding the split | pt.not-permitted.member-with-stake-stands-aside (*new*, proposed by `pt-management`) | The member declares the stake and stands aside; the rest of the team decides. A shared stake raises no error (guarantee 6) | Decide without that member (Management other 18) |
+| A member who declared a stake particular to them is to take part in deciding the split | `pt.not-permitted.member-with-stake-stands-aside` (*new*, proposed by `pt-management`) | The member declares the stake and stands aside; the rest of the team decides. A shared stake raises no error (guarantee 6) | Decide without that member (Management other 18) |
 
 Failures of the calculation are defined by Business Support's contract, not here.
 

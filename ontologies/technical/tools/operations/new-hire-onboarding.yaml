@@ -59,7 +59,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What the Management Team hands over and what the Technical Team may hold about the person are open (contract open question 3). The code for a person not admitted (tech.not-ready.person-not-admitted-by-team) is still to be added to the error vocabulary; which capability records the admission is for tech-team-management to name."
+    open_note: "What the Management Team hands over and what the Technical Team may hold about the person are open (contract open question 3). The code for a person not admitted (`tech.not-ready.person-not-admitted-by-team`) is in the error vocabulary; which capability records the admission is for tech-team-management to name."
 
   - id: "tech:operation/new-hire-onboarding/check-readiness"
     purpose: "Check whether an existing tools-development sandbox, lab access, and devices and accounts are ready for a person to be onboarded."

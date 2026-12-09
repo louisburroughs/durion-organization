@@ -70,6 +70,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team has provided no quotes (precondition 2) | `bss.not-ready.quotes-not-provided` | Nothing is compared; nothing is decided for the team | Provides its quotes, then asks again |
+| The team has stated no purchase requirements (precondition 3) | `bss.not-ready.purchase-requirements-not-stated` | Nothing is compared | Settles its requirements, itself or with Purchase requirements definition, then asks again |
 | The capability is asked to choose the vendor or the quote, or to approve or refuse the team's choice | `bss.declined.vendor-choice-stays-with-team` (existing) | No vendor is chosen, approved or refused (guarantees 2 and 3) | The team chooses its own vendor, within its limits |
 | The capability is asked to obtain a quote from a vendor, or to place the order | `bss.declined.vendor-request-stays-with-team` (existing) | No request is sent and no order placed (guarantees 3 and 5) | The team sends its own request and buys within its limits |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 5 |
@@ -77,7 +78,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The compared quotes are to pass to Vendor management advice | `bss.undecided.vendors-under-consideration-handover` (existing) | Nothing is passed on by an unrecorded rule | The team provides the comparison when it asks for selection guidance; the open question stays raised (Open question 7) |
 | A comparison is looked for and none has been given | `bss.not-found.no-quote-comparison-given` | Nothing is returned as a comparison | Asks for the comparison |
 
-The team has stated no purchase requirements (precondition 3): nothing is compared and the team settles its requirements, itself or with Purchase requirements definition, then asks again. Its code is not yet in `errors.md`; it is listed for adding there.
+The team has stated no purchase requirements (precondition 3): nothing is compared and the team settles its requirements, itself or with Purchase requirements definition, then asks again. Its code is `bss.not-ready.purchase-requirements-not-stated`.
 
 No longer errors (decisions-steward-survey.md, Procurement Advisory 1 to 3): no published template (the comparison is issued; guarantee 6), a quote that does not fit (shown with gaps flagged; guarantee 7), budget and limits (not in the comparison; guarantee 8), and a comparison found wrong (corrected and the team notified; guarantee 9). The codes `bss.not-found.no-quote-comparison-template-published`, `bss.undecided.quote-not-comparable`, `bss.undecided.quote-comparison-against-budget-and-limits` and `bss.undecided.quote-comparison-found-wrong-at-review` are no longer used here.
 

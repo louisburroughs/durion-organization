@@ -73,7 +73,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; c
 | An operation has no entry in `permissions.yaml` | `pt.not-ready.permission-entry-missing` | The operation is left out and named; the catalog is marked incomplete (guarantee 3) | Have the entry added through Permissions catalog maintenance and generate again |
 | The MCP generators cannot be run | `pt.provider-unavailable.mcp-generators-unavailable` | No catalog is generated; the earlier catalog is not given as current | Restore the generators and generate again |
 | The MCP tool catalog is looked for and none has been generated | `pt.not-found.mcp-tool-catalog-not-found` | Nothing is changed | Generate it |
-| An input is out of step with its capability contract or the OpenAPI document | pt.not-ready.generation-input-stale (*to be defined*, survey knock-on) | Reported as a finding; generation is not stopped unless a blocking check applies (guarantee 7) | Bring the input into step, or weigh the finding at the release decision |
+| An input is out of step with its capability contract or the OpenAPI document | `pt.not-ready.generation-input-stale` | Reported as a finding; generation is not stopped unless a blocking check applies (guarantee 7) | Bring the input into step, or weigh the finding at the release decision |
 | The regeneration is to be triggered from the delivery pipeline with no context-map row | `pt.undecided.pipeline-regeneration-handover-not-agreed` | Nothing crosses on an unrecorded link; the catalog is regenerated only when asked within this subdomain | Stop and raise the open question (open question 4) |
 
 ## Rules enforced

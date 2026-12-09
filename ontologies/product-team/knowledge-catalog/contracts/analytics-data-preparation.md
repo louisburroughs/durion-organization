@@ -65,7 +65,7 @@ Promises the team's analysis capabilities that every analysis starts from a ques
 
 ## Error behaviour
 
-`pt.not-ready.analytics-data-not-prepared`, `pt.undecided.customer-data-use-in-analysis` and `pt.undecided.billing-and-revenue-data-source-undefined` exist; the other codes are new with this contract. `pt.not-ready.analysis-method-not-recorded` is new with the steward-survey decisions and is to be added to `errors.md`.
+`pt.not-ready.analytics-data-not-prepared`, `pt.undecided.customer-data-use-in-analysis` and `pt.undecided.billing-and-revenue-data-source-undefined` exist; the other codes are new with this contract. `pt.not-ready.analysis-method-not-recorded` is new with the steward-survey decisions and is defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

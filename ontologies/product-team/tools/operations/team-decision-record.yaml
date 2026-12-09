@@ -52,6 +52,7 @@ operations:
     guarantees: [2, 3, 5, 7]
     errors:
       - "pt.not-ready.no-consensus-decision-to-record"
+      - "pt.not-permitted.member-allocation-not-in-decision-record"
     permission: "pt:permission/team-decision-record/propose-decision-entry"
     callers:
       roles:

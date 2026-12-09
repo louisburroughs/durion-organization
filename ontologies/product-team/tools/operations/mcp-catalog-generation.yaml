@@ -80,7 +80,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What the catalog holds, its inputs and missing inputs are decided (Product Ontology 7 and 8). Still open: the pipeline trigger (contract open question 4). An error code for a stale input is still to be defined."
+    open_note: "What the catalog holds, its inputs and missing inputs are decided (Product Ontology 7 and 8). Still open: the pipeline trigger (contract open question 4). The error code for a stale input is `pt.not-ready.generation-input-stale`, defined in errors.md."
 
   - id: "pt:operation/mcp-catalog-generation/check-mcp-catalog-inputs"
     purpose: "Check that every operation has complete API documentation and a permissions.yaml entry before or after generation."

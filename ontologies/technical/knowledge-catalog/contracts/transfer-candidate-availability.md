@@ -64,7 +64,7 @@ Promises a Product Team and the Business Support Team that the members shown as 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A member is put forward whom no readiness review has found ready to transfer | `tech.not-ready.member-not-found-ready` | The member is not listed (guarantee 1) | Leaves readiness to the readiness review |
-| A member is put forward, or stays listed, on a readiness finding that has lapsed | code to add: tech.not-ready.readiness-finding-lapsed | The member is not listed, or the listing ends (guarantee 6) | Asks for a new readiness review |
+| A member is put forward, or stays listed, on a readiness finding that has lapsed | `tech.not-ready.readiness-finding-lapsed` | The member is not listed, or the listing ends (guarantee 6) | Asks for a new readiness review |
 | The member concerned has not confirmed the profile | `tech.not-ready.profile-not-confirmed-by-member` | The member is not listed and no team sees the profile (guarantees 1 and 5). Open: what follows when the member will not confirm (entry, open question 4) | Puts the profile to the member |
 | The Talent pathway steward has not approved the listing | `tech.not-ready.listing-not-approved` | The member is not listed (guarantee 1) | Puts the listing to the Talent pathway steward |
 | The capability is asked to assign, place or move a member, or to decide a transfer | `tech.declined.transfer-decided-by-receiving-team` | Nothing changes (guarantee 3) | The receiving team selects the member itself |
@@ -101,6 +101,6 @@ No edge to New-hire intake, Workforce planning or Member selection and hiring (P
 2. What a profile holds, who may see it and for how long (entry, open question 3). No law is stated; evidence is needed for the US (federal and the states involved, not listed) and Canada.
 3. The Business Support side: the Technical context map has the row, the Business Support context map does not, so no cross-domain contract was written for it (entry, open question 6).
 4. Whether a member may decline to be put forward, and what follows (entry, open question 4).
-5. When a listing ends and which role ends it (entry, open question 5); `tech.withdrawn.member-no-longer-available` is named with no rule behind it. A lapsed finding ends a listing (guarantee 6; Talent Development 3); its code is still to be added to the error vocabulary.
+5. When a listing ends and which role ends it (entry, open question 5); `tech.withdrawn.member-no-longer-available` is named with no rule behind it. A lapsed finding ends a listing (guarantee 6; Talent Development 3); its code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary.
 6. Whether preconditions 2 and 3 are one confirmation or two, and in which order; the graph says only "the member and a role confirm it".
 7. Whether the transfer criteria are published, which Readiness review depends on (Advancement criteria definition), is outside this contract; none are published yet.

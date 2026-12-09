@@ -73,37 +73,37 @@ Decisions 11, 17, 18 and 20 touch no Go-to-Market file: they are carried only in
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| 1, 2, 3 | Product Team | `pt.not-ready.screening-not-cleared` | A contract is to be signed, or a subscription activated, and the trade-screening result is not clear |
-| 2 | Product Team | `pt.declined.prospect-blocked-by-screening` | Compliance has returned a blocked result; the opportunity is closed and nothing proceeds |
-| 15 | Product Team | `pt.not-ready.expansion-setup-not-agreed` | An expansion is to change a subscription, or its terms be recorded, before its setup is agreed |
-| 14 | Product Team | `pt.not-ready.change-before-renewal` | An existing customer's terms are to change before renewal because of a price, plan or channel change |
-| 7 | Product Team | `pt.undecided.price-request-to-governance-handover-not-agreed` | A price outside the limit is to be requested from Governance and no context-map row carries the request |
-| 6 | Product Team | `pt.not-ready.plan-service-levels-not-confirmed` | A plan's service levels are to stand without SRE's confirmation |
-| 8 | Product Team | `pt.not-ready.analysis-method-not-recorded` | An analytic output is to be recorded without its method and version |
-| 9 | Product Team | `pt.not-ready.analysis-not-approved-for-decision` | An analytic output is to inform a decision and the Business analyst role has not approved it |
-| 10 | Product Team | `pt.not-ready.launch-decision-not-agreed` | A launch is to go, or to go without an area, without the team's recorded consensus |
-| 13 | Product Team | `pt.not-ready.campaign-funding-not-available` | Campaign spend is to be approved with neither a committed marketing fund nor, before a profit share, an agreed operating budget |
-| 13 | Product Team | `pt.declined.campaign-spend-beyond-marketing-fund` | A purchase from the marketing fund would exceed what remains of it |
-| 15 | Product Team | `pt.not-ready.capacity-commitment-not-agreed` | An expansion that commits capacity is to be pursued without the team's consensus |
-| 16 | Product Team | `pt.undecided.chargeback-evidence-handover-not-agreed` | Chargeback evidence is to go to Revenue collection & billing operations and no context-map row carries it |
-| BSS other 18 | Product Team | `pt.not-permitted.sales-targets-sent-to-budget-directly` | Agreed sales targets are to be sent to Team budget & P&L other than as the revenue expectation |
-| 2 | Product Team | `pt.undecided.terms-before-screening-result` | Retire: settled; no catalog or tool file uses it now |
-| 2 | Product Team | `pt.undecided.adverse-screening-result-action` | Retire: settled; no longer used |
-| 2, 4 | Product Team | `pt.undecided.self-service-sign-up-screening` | Retire: settled; no longer used |
-| 3 | Product Team | `pt.undecided.handover-before-subscription-active` | Retire: settled; no longer used |
-| 5 | Product Team | `pt.undecided.billing-configuration-split-with-central-billing` | Retire: settled; no longer used |
-| 14 | Product Team | `pt.undecided.subscriber-notice-and-migration` | Retire: settled; no longer used |
-| 14 | Product Team | `pt.undecided.revised-price-for-existing-subscribers` | Retire: settled; no longer used |
-| 6 | Product Team | `pt.undecided.plan-service-level-deliverability` | Retire: settled; no longer used |
-| 14 | Product Team | `pt.undecided.plan-change-with-existing-subscribers` | Retire: settled; no longer used |
-| 8 | Product Team | `pt.undecided.channel-baselines-without-agreed-measures` | Retire: settled; no longer used |
-| 10 | Product Team | `pt.undecided.launch-decision-holder` | Retire: settled; no longer used |
-| 10 | Product Team | `pt.undecided.launch-readiness-criteria` | Retire: settled; no longer used |
-| 8 | Product Team | `pt.undecided.channel-selection-without-findings` | Retire: settled; no longer used |
-| 14 | Product Team | `pt.undecided.dropped-channel-effect-on-customers` | Retire: settled; no longer used |
-| BSS other 18 | Product Team | `pt.undecided.sales-targets-handover-to-budget-not-agreed` | Retire: settled; no longer used |
-| 1 | Product Team | `pt.undecided.delegated-signatory-not-named` | Keep for now: Go-to-Market no longer uses it, but Finance's Outside service contracting still does |
-| 13 | Product Team | `pt.undecided.campaign-funding-without-profit-share` | Keep for now: Go-to-Market no longer uses it, but Finance's Marketing fund allocation and its cross-domain contract still do |
+| 1, 2, 3 | Product Team | `pt.not-ready.screening-not-cleared` | A contract is to be signed, or a subscription activated, and the trade-screening result is not clear (applied) |
+| 2 | Product Team | `pt.declined.prospect-blocked-by-screening` | Compliance has returned a blocked result; the opportunity is closed and nothing proceeds (applied) |
+| 15 | Product Team | `pt.not-ready.expansion-setup-not-agreed` | An expansion is to change a subscription, or its terms be recorded, before its setup is agreed (applied) |
+| 14 | Product Team | `pt.not-ready.change-before-renewal` | An existing customer's terms are to change before renewal because of a price, plan or channel change (applied) |
+| 7 | Product Team | `pt.undecided.price-request-to-governance-handover-not-agreed` | A price outside the limit is to be requested from Governance and no context-map row carries the request (applied) |
+| 6 | Product Team | `pt.not-ready.plan-service-levels-not-confirmed` | A plan's service levels are to stand without SRE's confirmation (applied) |
+| 8 | Product Team | `pt.not-ready.analysis-method-not-recorded` | An analytic output is to be recorded without its method and version (applied) |
+| 9 | Product Team | `pt.not-ready.analysis-not-approved-for-decision` | An analytic output is to inform a decision and the Business analyst role has not approved it (applied) |
+| 10 | Product Team | `pt.not-ready.launch-decision-not-agreed` | A launch is to go, or to go without an area, without the team's recorded consensus (applied) |
+| 13 | Product Team | `pt.not-ready.campaign-funding-not-available` | Campaign spend is to be approved with neither a committed marketing fund nor, before a profit share, an agreed operating budget (applied) |
+| 13 | Product Team | `pt.declined.campaign-spend-beyond-marketing-fund` | A purchase from the marketing fund would exceed what remains of it (applied) |
+| 15 | Product Team | `pt.not-ready.capacity-commitment-not-agreed` | An expansion that commits capacity is to be pursued without the team's consensus (applied) |
+| 16 | Product Team | `pt.undecided.chargeback-evidence-handover-not-agreed` | Chargeback evidence is to go to Revenue collection & billing operations and no context-map row carries it (applied) |
+| BSS other 18 | Product Team | `pt.not-permitted.sales-targets-sent-to-budget-directly` | Agreed sales targets are to be sent to Team budget & P&L other than as the revenue expectation (applied) |
+| 2 | Product Team | `pt.undecided.terms-before-screening-result` | Retire: settled; no catalog or tool file uses it now (applied) |
+| 2 | Product Team | `pt.undecided.adverse-screening-result-action` | Retire: settled; no longer used (applied) |
+| 2, 4 | Product Team | `pt.undecided.self-service-sign-up-screening` | Retire: settled; no longer used (applied) |
+| 3 | Product Team | `pt.undecided.handover-before-subscription-active` | Retire: settled; no longer used (applied) |
+| 5 | Product Team | `pt.undecided.billing-configuration-split-with-central-billing` | Retire: settled; no longer used (applied) |
+| 14 | Product Team | `pt.undecided.subscriber-notice-and-migration` | Retire: settled; no longer used (applied) |
+| 14 | Product Team | `pt.undecided.revised-price-for-existing-subscribers` | Retire: settled; no longer used (applied) |
+| 6 | Product Team | `pt.undecided.plan-service-level-deliverability` | Retire: settled; no longer used (applied) |
+| 14 | Product Team | `pt.undecided.plan-change-with-existing-subscribers` | Retire: settled; no longer used (applied) |
+| 8 | Product Team | `pt.undecided.channel-baselines-without-agreed-measures` | Retire: settled; no longer used (applied) |
+| 10 | Product Team | `pt.undecided.launch-decision-holder` | Retire: settled; no longer used (applied) |
+| 10 | Product Team | `pt.undecided.launch-readiness-criteria` | Retire: settled; no longer used (applied) |
+| 8 | Product Team | `pt.undecided.channel-selection-without-findings` | Retire: settled; no longer used (applied) |
+| 14 | Product Team | `pt.undecided.dropped-channel-effect-on-customers` | Retire: settled; no longer used (applied) |
+| BSS other 18 | Product Team | `pt.undecided.sales-targets-handover-to-budget-not-agreed` | Retire: settled; no longer used (applied) |
+| 1 | Product Team | `pt.undecided.delegated-signatory-not-named` | Keep for now: Go-to-Market no longer uses it, but Finance's Outside service contracting still does (applied) |
+| 13 | Product Team | `pt.undecided.campaign-funding-without-profit-share` | Keep for now: Go-to-Market no longer uses it, but Finance's Marketing fund allocation and its cross-domain contract still do (applied) |
 
 ## Context-map links implied
 

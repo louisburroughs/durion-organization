@@ -65,7 +65,7 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: conditional
-        note: "Required when the order is for an imposed change (Product Evolution 3); its error code is not yet in errors.md and no context-map row carries it."
+        note: "Required when the order is for an imposed change (Product Evolution 3); its error code, `pt.not-ready.imposed-change-not-assessed`, is defined in errors.md and no context-map row carries it."
     outputs:
       - fact: "The prioritization proposal: a proposed order of improvements, with what informed it"
         to: "pt:subdomain/product-roadmap-improvement"

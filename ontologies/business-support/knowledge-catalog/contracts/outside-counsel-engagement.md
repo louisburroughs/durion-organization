@@ -66,7 +66,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | Outside a capacity shortfall, it must be known who buys the firm's services, from which budget, and who signs the engagement | `bss.undecided.outside-counsel-buying-and-budget` (*new*) | No firm is engaged on an assumption. In a capacity shortfall this is decided (precondition 5) | Stops and raises the open question (entry, open question 2) |
 | The fee cannot be tested against the outside-buying limit because the limit has no value | `bss.undecided.delegated-limit-values` | Nothing is assumed about the limit | Stops and raises the open question |
 | The brief would carry a person's identity to the firm | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
-| Outside help is asked for to stand in for the Legal domain's own roles in a capacity shortfall | Code needed: see the survey knock-on notes for `bss-legal` (proposed *declined* class, replacing `bss.undecided.outside-counsel-as-capacity-remedy`) | No instruction or approval moves to the firm (guarantee 7) | Keeps instruction and approval with a Business Support role; finds cover in Team capacity planning |
+| Outside help is asked for to stand in for the Legal domain's own roles in a capacity shortfall | `bss.declined.outside-counsel-as-capacity-stand-in` (replaces `bss.undecided.outside-counsel-as-capacity-remedy`) | No instruction or approval moves to the firm (guarantee 7) | Keeps instruction and approval with a Business Support role; finds cover in Team capacity planning |
 
 ## Rules enforced
 

@@ -80,16 +80,16 @@ Carried by `pt-customer-experience`. All files under `ontologies/product-team/`.
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| CE 1 | pt | pt.not-ready.acceptance-criteria-not-agreed | Acceptance recorded with no criteria agreed when setup started |
-| CE 1 | pt | pt.declined.setup-not-accepted | First non-acceptance; setup returned with a defect list |
-| CE 1 | pt | pt.declined.setup-refused-twice | Second refusal; goes to Customer success & accounts for a remedy |
-| CE 1, CE 2 | pt | pt.not-ready.setup-not-accepted | Training or the end of onboarding asked for before acceptance |
-| CE 2 | pt | pt.not-ready.expansion-setup-not-requested | Setup on an expansion not asked for by Customer success & accounts, or scope not confirmed |
-| CE 4 | pt | pt.not-ready.customer-agreement-to-support-case-missing | Support case opened for a customer without its agreement |
-| CE 9 | pt | pt.not-permitted.retirement-closures-approved-as-a-set | One approval offered for several customers' closures |
-| CE 11, GTM 11 | pt | pt.not-ready.help-content-accessibility-not-checked | Content approved without the accessibility check |
-| CE 4, CE 6 | pt | pt.not-ready.support-service-design-not-agreed (existing) | Meaning to name Support request handling too |
-| CE 1-6, CE 11, Shared Ops other 19 | pt | Retire if no other user: customer-acceptance-criteria, customer-onboarding-end-not-defined, expansion-setup-need-not-defined, at-risk-recovery-plan, complaint-not-distinguished-from-request, support-case-limits-for-ai, help-content-channel-to-customers (pt.undecided.*) | No longer used in this domain |
+| CE 1 | pt | pt.not-ready.acceptance-criteria-not-agreed | Acceptance recorded with no criteria agreed when setup started (applied) |
+| CE 1 | pt | pt.declined.setup-not-accepted | First non-acceptance; setup returned with a defect list (applied) |
+| CE 1 | pt | pt.declined.setup-refused-twice | Second refusal; goes to Customer success & accounts for a remedy (applied) |
+| CE 1, CE 2 | pt | pt.not-ready.setup-not-accepted | Training or the end of onboarding asked for before acceptance (applied) |
+| CE 2 | pt | pt.not-ready.expansion-setup-not-requested | Setup on an expansion not asked for by Customer success & accounts, or scope not confirmed (applied) |
+| CE 4 | pt | pt.not-ready.customer-agreement-to-support-case-missing | Support case opened for a customer without its agreement (applied) |
+| CE 9 | pt | pt.not-permitted.retirement-closures-approved-as-a-set | One approval offered for several customers' closures (applied) |
+| CE 11, GTM 11 | pt | pt.not-ready.help-content-accessibility-not-checked | Content approved without the accessibility check (applied) |
+| CE 4, CE 6 | pt | pt.not-ready.support-service-design-not-agreed (existing) | Meaning to name Support request handling too (applied) |
+| CE 1-6, CE 11, Shared Ops other 19 | pt | Retire if no other user: customer-acceptance-criteria, customer-onboarding-end-not-defined, expansion-setup-need-not-defined, at-risk-recovery-plan, complaint-not-distinguished-from-request, support-case-limits-for-ai, help-content-channel-to-customers (pt.undecided.*) | No longer used in this domain (applied) |
 
 ## Context-map links implied
 

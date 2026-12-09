@@ -66,7 +66,7 @@ Promises a person placed in the Technical Team, and development planning that wo
 | An initial assessment is asked for a person who has not been onboarded and passed on | `tech.not-ready.person-not-onboarded` | No assessment is recorded | Waits for onboarding to pass the person on (`tech:catalog/contract/new-hire-onboarding`, guarantee 5) |
 | No technical skills framework has been approved | `tech.not-found.technical-skills-framework-not-approved-yet` | No assessment is recorded and no draft is used in the framework's place (guarantee 2) | Asks for the framework to be drafted and approved |
 | Prepared evidence is to stand as the assessment and the Capability assessor has made no judgement | `tech.not-ready.assessment-not-judged-by-assessor` | Nothing is given as the assessment (guarantee 3) | Puts the prepared evidence to the Capability assessor |
-| An assessment is to be recorded and the person's consent has not been recorded | code to add: tech.not-ready.assessment-consent-not-recorded | No assessment is recorded (precondition 3) | Records the person's consent first |
+| An assessment is to be recorded and the person's consent has not been recorded | `tech.not-ready.assessment-consent-not-recorded` | No assessment is recorded (precondition 3) | Records the person's consent first |
 | The person disagrees with the assessment | `tech.undecided.assessment-disputed-by-person` | Open | Stops and raises the open question (entry, open question 3) |
 | The person leaves, or the placement ends, before the assessment is made | `tech.withdrawn.person-left-during-development` | Open; guarantee 5 still holds | Open (entry, Exceptions) |
 

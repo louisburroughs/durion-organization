@@ -82,7 +82,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "When the view is built is decided (each closed period) and the view may run on a stated interim method (survey decisions, Financial Advisory 1 and 2). Still open: the content of the interim and agreed methods, and the error for a period that is not closed, which needs a new code (proposed bss.not-ready.period-not-closed) before it can be listed here."
+    open_note: "When the view is built is decided (each closed period) and the view may run on a stated interim method (survey decisions, Financial Advisory 1 and 2). Still open: the content of the interim and agreed methods, and the error for a period that is not closed, which needs a new code (`bss.not-ready.period-not-closed`) before it can be listed here."
 
   - id: "bss:operation/product-p-l-reporting/read-product-p-l-view"
     purpose: "Read a team's product-level P&L view as the product results that advice is grounded in."

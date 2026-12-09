@@ -59,7 +59,7 @@ Promises a team that has chosen a recruiting partner help to engage it, through 
 | It cannot be told whether the contract is within or above the delegated limits, because the limits have no values | `bss.undecided.delegated-limit-values` | No contract is signed on an assumed limit | Raises the open question (known gap in `CLAUDE.md`) |
 | No approved privacy impact check result is recorded for a partner who will handle personal data | `bss.not-found.no-privacy-check-recorded` | The partner is not engaged | Asks Privacy & data protection for the check, then goes on |
 | No vendor security check result exists for a partner who will handle personal data | `bss.not-found.no-vendor-check-result` | The partner is not engaged | Asks for the check, then goes on |
-| The partner failed a check and no risk acceptance or recorded exception covers it | To be defined (listed in the survey knock-on notes) | The partner is not engaged | Seeks another partner, or the owning team accepts the risk where the policy allows it |
+| The partner failed a check and no risk acceptance or recorded exception covers it | `bss.declined.recruiting-partner-failed-checks` | The partner is not engaged | Seeks another partner, or the owning team accepts the risk where the policy allows it |
 | The partner stops before terms are agreed | Open | Open: no source covers it | Open |
 | Contract support's third-party expert service cannot deliver the draft | Open: a code for Legal to define | Open | Open |
 

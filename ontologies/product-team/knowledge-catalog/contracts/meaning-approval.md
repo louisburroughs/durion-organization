@@ -71,8 +71,8 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 | An external constraint does not record its jurisdiction | `pt.not-ready.external-constraint-jurisdiction-not-recorded` (*new*) | It is not approved (guarantee 3) | Record the jurisdiction, then put it again |
 | An AI agent would give the approval | `pt.not-permitted.meaning-approved-by-ai` (*new*) | Nothing is approved (guarantee 2) | Put it to a person |
 | Evidence is to be used as approved meaning without approval | `pt.not-permitted.rag-source-is-not-a-rule` (existing) | Nothing is treated as a rule | Put the meaning for approval |
-| An ordinary entry is put for approval and the team has not agreed its decision rights | pt.not-ready.decision-rights-not-agreed (*to be defined*, survey knock-on) | Nothing is approved on an assumed authority (precondition 3) | Agree the decision rights in Ontology bundle setup |
-| The first model is put for approval without the team's consensus on it | pt.not-ready.first-model-not-agreed-by-team (*to be defined*, survey knock-on) | It is not approved (precondition 3, guarantee 6) | Take the model to the team's consensus decision |
+| An ordinary entry is put for approval and the team has not agreed its decision rights | `pt.not-ready.decision-rights-not-agreed` | Nothing is approved on an assumed authority (precondition 3) | Agree the decision rights in Ontology bundle setup |
+| The first model is put for approval without the team's consensus on it | `pt.not-ready.first-model-not-agreed-by-team` | It is not approved (precondition 3, guarantee 6) | Take the model to the team's consensus decision |
 | The consistency checks cannot be prepared | `pt.provider-unavailable.consistency-checks-unavailable` (*new*) | The entry is not put for approval as checked | Restore the tooling and check again |
 
 ## Rules enforced

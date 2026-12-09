@@ -142,6 +142,7 @@ operations:
       - "pt.not-found.declared-interest-not-found"
       - "pt.not-ready.interest-not-declared-by-member"
       - "pt.not-permitted.conflict-of-interest-rule-set-in-governance"
+      - "pt.not-permitted.member-with-stake-stands-aside"
     permission: "pt:permission/conflict-of-interest-handling/record-rule-applied"
     callers:
       roles:

@@ -64,7 +64,7 @@ It promises nothing about how recent a study is, about which sources were used, 
 | --- | --- | --- | --- |
 | A study is asked for and no market question has been put | `pt.not-ready.market-question-not-stated` | Nothing is studied | State what is to be studied and for what use |
 | The study is asked for to inform positioning or pricing and has not been approved | `pt.not-ready.market-study-not-approved` | It informs nothing (guarantee 2) | Take the prepared study to the accountable role's check |
-| A study is to be recorded with no method and version stated | `pt.not-ready.analysis-method-not-recorded` | Nothing is recorded as a study (guarantee 5) | State the method and version used; new with the steward-survey decisions, to be added to `errors.md` |
+| A study is to be recorded with no method and version stated | `pt.not-ready.analysis-method-not-recorded` | Nothing is recorded as a study (guarantee 5) | State the method and version used; new with the steward-survey decisions, defined in `errors.md` |
 | The prepared study is declined at the check | `pt.declined.market-study-not-accepted` | The draft does not stand | Change the study and propose it again |
 | A study is looked for and none exists for the question | `pt.not-found.market-study-not-found` | Nothing is returned as a market study | Put the market question and have a study prepared |
 | The caller asks what a study must contain, or whether it must follow a published method | `pt.undecided.market-study-content-undefined` | Open: no rule exists | Stops and raises the open question (open question 3) |

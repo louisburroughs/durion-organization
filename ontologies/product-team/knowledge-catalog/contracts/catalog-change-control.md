@@ -77,7 +77,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 | The Catalog steward declines an update | `pt.declined.catalog-update-not-accepted` (*new*) | The update does not stand | Change it and put it again |
 | A prepared update is looked for and none exists | `pt.not-found.catalog-update-not-found` (*new*) | Nothing is changed | Check which update is meant |
 | The validation tooling cannot be run | `pt.provider-unavailable.validation-tooling-unavailable` (*new*) | No result of checks is given; the update is not put for approval as checked | Restore the tooling and check again |
-| The checks find a fault in the update and a blocking check applies | pt.declined.blocking-check-failed (*to be defined*, survey knock-on) | The update does not stand (guarantee 7) | Correct the fault and check again |
+| The checks find a fault in the update and a blocking check applies | `pt.declined.blocking-check-failed` | The update does not stand (guarantee 7) | Correct the fault and check again |
 | Planned work needs behaviour the approved catalog and contracts do not describe | `pt.not-ready.behaviour-not-in-approved-catalog` (existing) | Not confirmed ready; the behaviour is not built (guarantee 4) | Take the change through Meaning approval and this capability |
 | Whether a change is a change of meaning or an ordinary fix is disputed | `pt.undecided.change-of-meaning-or-fix` (*new*) | Nothing is held or released on an assumption | Stop and raise the open question (open question 3) |
 

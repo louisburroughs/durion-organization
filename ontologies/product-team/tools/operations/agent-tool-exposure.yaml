@@ -140,7 +140,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who decides (the team by consensus, Product Ontology 1) and what to check against before a standard exists (Product Ontology 9) are decided. Still open, contract open questions 3 and 5: which actions need confirmation, and the cross-domain contract does not yet list the decision. An error code for a provisional exposure outside the security policies is still to be defined."
+    open_note: "Who decides (the team by consensus, Product Ontology 1) and what to check against before a standard exists (Product Ontology 9) are decided. Still open, contract open questions 3 and 5: which actions need confirmation, and the cross-domain contract does not yet list the decision. The error code for a provisional exposure outside the security policies is `pt.declined.provisional-exposure-outside-security-policies`, defined in errors.md."
 
   - id: "pt:operation/agent-tool-exposure/decline-exposure-request"
     purpose: "Records that a request for a tool is declined, with its reasons."

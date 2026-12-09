@@ -77,7 +77,7 @@ Promises a customer that an order taken on a signed contract becomes an active s
 
 ## Error behaviour
 
-`pt.not-ready.payment-method-not-given`, `pt.provider-unavailable.billing-service-not-reachable`, `pt.undecided.self-service-terms-in-register`, `pt.not-found.customer-contract-not-in-register` and `pt.not-ready.register-entry-not-confirmed` exist or are defined with other contracts; `pt.not-ready.screening-not-cleared`, `pt.declined.prospect-blocked-by-screening`, `pt.not-ready.expansion-setup-not-agreed` and `pt.not-ready.change-before-renewal` are new with the steward-survey decisions and are to be added to `errors.md`; the other codes are new with this contract.
+`pt.not-ready.payment-method-not-given`, `pt.provider-unavailable.billing-service-not-reachable`, `pt.undecided.self-service-terms-in-register`, `pt.not-found.customer-contract-not-in-register` and `pt.not-ready.register-entry-not-confirmed` exist or are defined with other contracts; `pt.not-ready.screening-not-cleared`, `pt.declined.prospect-blocked-by-screening`, `pt.not-ready.expansion-setup-not-agreed` and `pt.not-ready.change-before-renewal` are new with the steward-survey decisions and are defined in `errors.md`; the other codes are new with this contract.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

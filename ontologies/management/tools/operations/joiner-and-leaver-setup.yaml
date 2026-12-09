@@ -163,7 +163,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Shared Operations 13. The new code mgmt.not-ready.licence-not-bought is to be defined in errors.md before it is listed here; the need names the licence, never the joiner."
+    open_note: "Shared Operations 13. The new code `mgmt.not-ready.licence-not-bought` is to be defined in errors.md before it is listed here; the need names the licence, never the joiner."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/request-leaver-access-revocation"
     purpose: "On a departure, a move between teams or a hire that does not go ahead, ask for the person's access to be revoked (for a leaver, at once), put any account only the leaver held into break-glass custody, and hold closing, releasing and wiping until the legal hold check clears."
@@ -213,7 +213,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Only the order of steps from Shared Operations 14 and the triggers from Human Resources 2 and Data Management & Security 8 are designed. The signal for a move or a hire not going ahead, the legal hold check and the cross-domain contract for revoking access are open (contract open question 6); the new code mgmt.not-ready.legal-hold-check-not-cleared is to be defined in errors.md. The graph's secondary mode has a role holder confirm a leaver's access is closed; that confirmation is not designed here."
+    open_note: "Only the order of steps from Shared Operations 14 and the triggers from Human Resources 2 and Data Management & Security 8 are designed. The signal for a move or a hire not going ahead, the legal hold check and the cross-domain contract for revoking access are open (contract open question 6); the new code `mgmt.not-ready.legal-hold-check-not-cleared` is to be defined in errors.md. The graph's secondary mode has a role holder confirm a leaver's access is closed; that confirmation is not designed here."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/check-joiner-setup"
     purpose: "Tell how far the setup of a new employee has got: device, company software and accounts."

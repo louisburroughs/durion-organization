@@ -119,7 +119,7 @@ operations:
         from: "tech:subdomain/onboarding-capability-assessment"
         personal_data: true
         required: always
-        note: "Recorded by the Technical Team, which does the assessment (Data Management & Security 18). The error code for missing consent is still to be added."
+        note: "Recorded by the Technical Team, which does the assessment (Data Management & Security 18). The error code for missing consent is `tech.not-ready.assessment-consent-not-recorded`."
     outputs:
       - fact: "The assessment"
         to: "tech:subdomain/onboarding-capability-assessment"

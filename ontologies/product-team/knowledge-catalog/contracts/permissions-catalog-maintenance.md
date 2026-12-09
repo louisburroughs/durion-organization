@@ -73,7 +73,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | The Contract and tool curator declines a proposed change | `pt.declined.permissions-change-not-accepted` (*new*) | The record is unchanged | Correct the proposal and propose it again |
 | An operation has no entry in the record | `pt.not-ready.operation-permission-entry-missing` (*new*) | The operation is reported, not treated as needing no permission (guarantee 3) | Derive and propose its entry |
 | The record is to be used to grant access, or a filtered tool list is offered as access control | `pt.not-permitted.permission-record-grants-no-access` (*new*) | No access is granted by the record (guarantee 5) | Enforce authorization when the operation runs; grants follow the access policy |
-| An access capability names a permission the record does not hold | pt.not-ready.access-capability-permission-not-recorded (*to be defined*, survey knock-on) | The access capability does not stand (guarantee 7) | Record the permission first, or correct the bundle |
+| An access capability names a permission the record does not hold | `pt.not-ready.access-capability-permission-not-recorded` | The access capability does not stand (guarantee 7) | Record the permission first, or correct the bundle |
 | The record is to be handed to Product engineering and no route is agreed | `pt.undecided.permissions-record-route-to-product-engineering` (*new*) | The record stays in Contracts & MCP tool catalog | Stop and raise the open question (open question 2) |
 
 ## Rules enforced

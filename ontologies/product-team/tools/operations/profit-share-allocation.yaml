@@ -111,7 +111,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 5: changing an agreed split after bonuses are paid or funds committed. Settled (steward survey, Finance 1, 2 and 4): the split is a consensus decision each period, a shared stake does not stop it, the team decision record holds it, and a correction before payment that changes it needs the team's consensus. Nothing goes toward Bonus payout while consensus fails (Human Resources 13; Team Management 2); a member with a particular stake stands aside (Management other 18), whose code pt.not-permitted.member-with-stake-stands-aside is to be added to errors.md before it is listed here. No context-map row yet carries it to the team decision record (contract open question 4)."
+    open_note: "Contract open question 5: changing an agreed split after bonuses are paid or funds committed. Settled (steward survey, Finance 1, 2 and 4): the split is a consensus decision each period, a shared stake does not stop it, the team decision record holds it, and a correction before payment that changes it needs the team's consensus. Nothing goes toward Bonus payout while consensus fails (Human Resources 13; Team Management 2); a member with a particular stake stands aside (Management other 18), whose code `pt.not-permitted.member-with-stake-stands-aside` is defined in errors.md and not yet listed here. No context-map row yet carries it to the team decision record (contract open question 4)."
 
   - id: "pt:operation/profit-share-allocation/read-split"
     purpose: "Read the team's split of its profit share for a period, and whether it is agreed."

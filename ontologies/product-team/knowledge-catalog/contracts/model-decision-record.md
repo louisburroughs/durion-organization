@@ -64,7 +64,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | A drafted record is to stand, or be filed, and has not been confirmed | `pt.not-ready.model-decision-record-not-confirmed` (*new*) | Nothing stands or is filed (guarantee 2) | Have the people who made the choice confirm it |
 | The people who made the choice say the draft does not state their reasons | `pt.declined.model-decision-record-wording-not-accepted` (*new*) | The draft does not stand (guarantee 2) | Correct the draft and propose it again |
 | The record is to be treated as approved meaning, or to record a model in the catalog | `pt.not-permitted.catalog-record-outside-change-control` | Nothing in the catalog changes (guarantee 3) | Take the agreed model to Catalog stewardship & change control |
-| An architecture decision is offered to be recorded here | pt.not-permitted.adr-recorded-outside-adr-set (*to be defined*, survey knock-on) | Nothing is recorded here; a link to the ADR may be added (guarantee 5) | Record it in Product engineering's ADR set and link it |
+| An architecture decision is offered to be recorded here | `pt.not-permitted.adr-recorded-outside-adr-set` | Nothing is recorded here; a link to the ADR may be added (guarantee 5) | Record it in Product engineering's ADR set and link it |
 | A record is to be revisited, superseded or confirmed by someone other than the people who made the choice | `pt.undecided.model-decision-record-superseding` (*new*) | The record stands as it is | Stop and raise the open question (open question 3) |
 
 ## Rules enforced

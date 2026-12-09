@@ -63,30 +63,30 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| Risk & Compliance 1 | Management | `mgmt.not-permitted.emergency-binding-decision-not-by-founder-role` | A binding emergency decision is offered by someone other than the CEO or the CTO (by the emergency's domain); it does not bind. |
-| Risk & Compliance 1 | Management | `mgmt.undecided.emergency-declaring-authority` (meaning update) | The emergency touches both the CEO's and the CTO's domains and who decides is not decided. |
-| Risk & Compliance 1 | Management | `mgmt.undecided.emergency-closure` (retire after `enterprise-risk-to-brand` is updated) | Closing is now decided (Enterprise risk). It is still used in that cross-domain contract. |
-| Risk & Compliance 2 | Management | `mgmt.declined.emergency-already-open` | A second referral of a situation already open joins that case rather than opening a new one. |
-| Risk & Compliance 5 | Management | `mgmt.not-ready.team-risk-report-not-received` | A team's approved report for the cycle has not arrived (no "no risk" report either). |
-| Risk & Compliance 5 | Management | `mgmt.declined.team-risk-report-already-received` | A second report for the same cycle from the same team. |
-| Risk & Compliance 7 | Management | `mgmt.not-permitted.fact-identifies-a-person` | A fact sent to Risk & Compliance identifies a person, or a group is too small to hide one. It is refused, with the reason. |
-| Risk & Compliance 7 | Management | Retire `mgmt.undecided.personal-data-in-exercise-findings` and `mgmt.undecided.incident-facts-identifying-a-person` | Now decided. |
-| Risk & Compliance 8 | Management | `mgmt.declined.remediation-disagreement-to-governance` | A disagreement over a fix that does not meet a legal obligation is passed to Governance. |
-| Risk & Compliance 8 | Management | Retire `mgmt.undecided.fix-disagreement-with-operating-domain` and `mgmt.undecided.failed-retest-not-defined` | Now decided. |
-| Risk & Compliance 8, 9 | Management | `mgmt.undecided.audit-and-control-testing-split` (meaning update) | The outside auditor's result stands. Only certification versus control testing remains. |
-| Risk & Compliance 10 | Management | Retire `mgmt.undecided.health-and-safety-report-route`, `mgmt.not-ready.health-and-safety-report-not-approved` and `mgmt.declined.health-and-safety-report-not-accepted` | The report goes through Regulatory filings and inspections. Check each code's other users first. |
-| Risk & Compliance 10 | Management | `mgmt.undecided.delivery-to-regulator-from-history` (meaning update or retire) | Regulator relationship management keeps the record only. One row in its contract still cites the code. |
-| Risk & Compliance 10, 11 | Management | Retire `mgmt.undecided.personal-data-for-an-inquiry` | Now decided: a privacy review only when personal data is found. |
-| Risk & Compliance 10 | Management | `mgmt.undecided.legal-hold-release-not-defined` (meaning update) | Release is decided for inquiries (Compliance requests it at closure). It stays open for disputes, where the code is still used. |
-| Risk & Compliance 13 | Management | Retire `mgmt.undecided.agency-penalty-or-settlement-authority` | Now decided by the delegated limits. |
-| Risk & Compliance 13 | Management | `mgmt.undecided.settlement-decision-authority` and `mgmt.undecided.claim-pursuit-decision-authority` (meaning update) | The delegated limit is not set, or the CEO's decision is not yet on Governance's list. |
-| Risk & Compliance 13 | Management | `mgmt.undecided.settlement-signature-route` (meaning update) | Only signature within limits is open; above a limit, the settlement is signed in Governance. |
-| Risk & Compliance 13 | Management | `mgmt.not-ready.settlement-awaits-ceo-decision` | A settlement or pursuit above a limit has no CEO decision yet. |
-| Risk & Compliance 13 | Management | `mgmt.not-ready.service-credit-not-decided` | A settlement includes a service credit that Customer success & accounts has not decided. |
-| Risk & Compliance 14 | Management | Retire `mgmt.undecided.inquiry-counsel-instruction` and `mgmt.undecided.counsel-bought-through-procurement` | Now decided. |
-| Risk & Compliance 14 | Management | `mgmt.undecided.insurer-control-of-defence` (meaning update) | The policy's consent terms for an insured claim are not recorded, so they cannot be checked. |
-| Risk & Compliance 14 | Management | `mgmt.not-ready.insurer-consent-not-checked` | Counsel or a settlement for an insured claim has not been through the consent check. |
-| Risk & Compliance 12 | Management | Check `mgmt.undecided.supplier-checks-before-choice` | It was removed from sanctions-and-export-screening. It may still be used by vendor sourcing. |
+| Risk & Compliance 1 | Management | `mgmt.not-permitted.emergency-binding-decision-not-by-founder-role` | A binding emergency decision is offered by someone other than the CEO or the CTO (by the emergency's domain); it does not bind. (applied) |
+| Risk & Compliance 1 | Management | `mgmt.undecided.emergency-declaring-authority` (meaning update) | The emergency touches both the CEO's and the CTO's domains and who decides is not decided. (applied) |
+| Risk & Compliance 1 | Management | `mgmt.undecided.emergency-closure` (retire after `enterprise-risk-to-brand` is updated) | Closing is now decided (Enterprise risk). It is still used in that cross-domain contract. (not applied: still used outside errors.md, so kept: undecided.emergency-closure) |
+| Risk & Compliance 2 | Management | `mgmt.declined.emergency-already-open` | A second referral of a situation already open joins that case rather than opening a new one. (applied) |
+| Risk & Compliance 5 | Management | `mgmt.not-ready.team-risk-report-not-received` | A team's approved report for the cycle has not arrived (no "no risk" report either). (applied) |
+| Risk & Compliance 5 | Management | `mgmt.declined.team-risk-report-already-received` | A second report for the same cycle from the same team. (applied) |
+| Risk & Compliance 7 | Management | `mgmt.not-permitted.fact-identifies-a-person` | A fact sent to Risk & Compliance identifies a person, or a group is too small to hide one. It is refused, with the reason. (applied) |
+| Risk & Compliance 7 | Management | Retire `mgmt.undecided.personal-data-in-exercise-findings` and `mgmt.undecided.incident-facts-identifying-a-person` | Now decided. (not applied: still used outside errors.md, so kept: undecided.incident-facts-identifying-a-person; the others in the row are retired or not defined) |
+| Risk & Compliance 8 | Management | `mgmt.declined.remediation-disagreement-to-governance` | A disagreement over a fix that does not meet a legal obligation is passed to Governance. (applied) |
+| Risk & Compliance 8 | Management | Retire `mgmt.undecided.fix-disagreement-with-operating-domain` and `mgmt.undecided.failed-retest-not-defined` | Now decided. (applied) |
+| Risk & Compliance 8, 9 | Management | `mgmt.undecided.audit-and-control-testing-split` (meaning update) | The outside auditor's result stands. Only certification versus control testing remains. (applied) |
+| Risk & Compliance 10 | Management | Retire `mgmt.undecided.health-and-safety-report-route`, `mgmt.not-ready.health-and-safety-report-not-approved` and `mgmt.declined.health-and-safety-report-not-accepted` | The report goes through Regulatory filings and inspections. Check each code's other users first. (applied) |
+| Risk & Compliance 10 | Management | `mgmt.undecided.delivery-to-regulator-from-history` (meaning update or retire) | Regulator relationship management keeps the record only. One row in its contract still cites the code. (applied) |
+| Risk & Compliance 10, 11 | Management | Retire `mgmt.undecided.personal-data-for-an-inquiry` | Now decided: a privacy review only when personal data is found. (not applied: still used outside errors.md, so kept: undecided.personal-data-for-an-inquiry) |
+| Risk & Compliance 10 | Management | `mgmt.undecided.legal-hold-release-not-defined` (meaning update) | Release is decided for inquiries (Compliance requests it at closure). It stays open for disputes, where the code is still used. (applied) |
+| Risk & Compliance 13 | Management | Retire `mgmt.undecided.agency-penalty-or-settlement-authority` | Now decided by the delegated limits. (applied) |
+| Risk & Compliance 13 | Management | `mgmt.undecided.settlement-decision-authority` and `mgmt.undecided.claim-pursuit-decision-authority` (meaning update) | The delegated limit is not set, or the CEO's decision is not yet on Governance's list. (applied) |
+| Risk & Compliance 13 | Management | `mgmt.undecided.settlement-signature-route` (meaning update) | Only signature within limits is open; above a limit, the settlement is signed in Governance. (applied) |
+| Risk & Compliance 13 | Management | `mgmt.not-ready.settlement-awaits-ceo-decision` | A settlement or pursuit above a limit has no CEO decision yet. (applied) |
+| Risk & Compliance 13 | Management | `mgmt.not-ready.service-credit-not-decided` | A settlement includes a service credit that Customer success & accounts has not decided. (applied) |
+| Risk & Compliance 14 | Management | Retire `mgmt.undecided.inquiry-counsel-instruction` and `mgmt.undecided.counsel-bought-through-procurement` | Now decided. (not applied: still used outside errors.md, so kept: undecided.counsel-bought-through-procurement; the others in the row are retired or not defined) |
+| Risk & Compliance 14 | Management | `mgmt.undecided.insurer-control-of-defence` (meaning update) | The policy's consent terms for an insured claim are not recorded, so they cannot be checked. (applied) |
+| Risk & Compliance 14 | Management | `mgmt.not-ready.insurer-consent-not-checked` | Counsel or a settlement for an insured claim has not been through the consent check. (applied) |
+| Risk & Compliance 12 | Management | Check `mgmt.undecided.supplier-checks-before-choice` | It was removed from sanctions-and-export-screening. It may still be used by vendor sourcing. (not applied: still used in management/knowledge-catalog/policies/trade-compliance-programme-and-screening-sit-in-compliance.md, so kept) |
 
 ## Context-map links implied
 

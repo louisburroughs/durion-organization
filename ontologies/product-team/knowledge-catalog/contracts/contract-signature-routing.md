@@ -65,7 +65,7 @@ Promises the Product Team that each customer contract with agreed terms is sent 
 
 ## Error behaviour
 
-`bss.undecided.delegated-limit-values`, `mgmt.declined.contract-within-delegated-limit` and `mgmt.declined.contract-returned-with-reasons` exist; the codes with the prefix `pt` are new with this contract. `pt.not-ready.screening-not-cleared` and `pt.declined.prospect-blocked-by-screening` are new with the steward-survey decisions and are to be added to `errors.md`.
+`bss.undecided.delegated-limit-values`, `mgmt.declined.contract-within-delegated-limit` and `mgmt.declined.contract-returned-with-reasons` exist; the codes with the prefix `pt` are new with this contract. `pt.not-ready.screening-not-cleared` and `pt.declined.prospect-blocked-by-screening` are new with the steward-survey decisions and are defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

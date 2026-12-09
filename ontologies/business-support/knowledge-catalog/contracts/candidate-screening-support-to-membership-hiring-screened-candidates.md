@@ -71,7 +71,7 @@ This is a **service the team requests**. It is never a routine approval gate (co
 | The team has no open role | `bss.not-ready.role-not-open` | Opens the vacancy within corporate hiring procedures, then asks again |
 | The request asks Business Support to select or reject | `bss.declined.selection-stays-with-team` | Decides itself, by consensus |
 | The request asks for a background check | `bss.declined.background-check-not-in-screening` | Nothing: it sits in Human Resources after selection |
-| The request asks for a reference check | To be defined (proposed: bss.declined.reference-check-not-in-screening) | Makes any reference check itself, as part of its selection (Management 4) |
+| The request asks for a reference check | `bss.declined.reference-check-not-in-screening` | Makes any reference check itself, as part of its selection (Management 4) |
 | No criteria are agreed | `bss.undecided.screening-criteria` | Raises the open question |
 | The team challenges a result | `bss.undecided.screening-result-challenge` | Decides as it sees fit; raises the open question |
 

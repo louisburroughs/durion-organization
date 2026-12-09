@@ -60,7 +60,7 @@ Promises the Product Team that every lead handed to sales is either qualified or
 
 ## Error behaviour
 
-All codes below with the prefix `pt` are new with this contract. `pt.declined.prospect-blocked-by-screening` and `pt.not-ready.capacity-commitment-not-agreed` are new with the steward-survey decisions and are to be added to `errors.md`.
+All codes below with the prefix `pt` are new with this contract. `pt.declined.prospect-blocked-by-screening` and `pt.not-ready.capacity-commitment-not-agreed` are new with the steward-survey decisions and are defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

@@ -37,7 +37,7 @@ operations:
         from: "bss:subdomain/marketing-methods-training"
         personal_data: false
         required: always
-        note: "Also from bss:subdomain/business-analytics-methods-training. Only from an approved method library review; a declined or pending review keeps the last published level (Marketing & Analytics Enablement 13). The code for an unapproved review is not yet in errors.md (contract open question 9)."
+        note: "Also from bss:subdomain/business-analytics-methods-training. Only from an approved method library review; a declined or pending review keeps the last published level (Marketing & Analytics Enablement 13). Its code is `bss.not-ready.method-library-review-not-approved`."
       - fact: "Performance and demand evidence"
         from: "bss:role/service-demand-analyst"
         personal_data: false

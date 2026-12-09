@@ -63,7 +63,7 @@ Promises a person who uses the corporation's devices, software and services, her
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A resolution, a hand-over or a check is asked for a support request that does not exist | `mgmt.not-found.support-request-not-found` | Nothing is changed | Checks what was asked; has the person make the request |
-| An AI resolution would have an effect that cannot be undone or that reaches outside, and no person has confirmed it | mgmt.not-ready.person-confirmation-needed (new, to be defined in errors.md) | Nothing takes effect (guarantee 8) | Puts the effect to the Workplace support agent |
+| An AI resolution would have an effect that cannot be undone or that reaches outside, and no person has confirmed it | `mgmt.not-ready.person-confirmation-needed` | Nothing takes effect (guarantee 8) | Puts the effect to the Workplace support agent |
 | The limits set for AI are needed and the approved support offering does not state them | `mgmt.undecided.support-limits-not-set` | Open; a person takes the request meanwhile (guarantee 4) | Stops and raises the open question (entry, open question 1) |
 | The request cannot be resolved without administrative access | `mgmt.not-ready.administrative-access-needed` | The request is passed to the Workplace technology administrator and stays open (guarantee 3) | Waits for the Workplace technology administrator |
 | The person asks support to grant, change or remove access | `mgmt.not-permitted.access-granted-in-identity-access-management` | No access is changed (guarantee 6) | Asks Identity & access management (Business Support Team). Open: how the request reaches it from support |

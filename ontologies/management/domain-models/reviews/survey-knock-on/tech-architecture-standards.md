@@ -59,25 +59,25 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, Arc
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| A&S 1 | tech | retire `tech.undecided.business-decision-record-not-defined` | No longer used. |
-| A&S 2 | tech | retire `tech.undecided.product-team-decision-records-route` | No longer used. |
-| A&S 3 | tech | retire `tech.undecided.adr-without-business-decision` | No longer used. |
-| A&S 4 | tech | retire `tech.undecided.agent-requirements-drafting-handoff` | No longer used. |
-| A&S 5 | mgmt | retire `mgmt.undecided.standards-publication-boundary-with-technical-team` once Management's own files drop it | No longer used in Technical files. `mgmt:catalog/contract/standards-publication-and-versioning` and its tool design still use it. |
-| A&S 7 | tech | retire `tech.undecided.licence-record-authority-not-decided` | No longer used. |
-| A&S 8 | tech | retire `tech.undecided.intake-licence-basis-not-defined`, `tech.undecided.intake-request-from-outside-the-team` | No longer used. |
-| A&S 13 | tech | retire `tech.undecided.vendor-failure-outside-component-watch`, `tech.undecided.recommendation-change-approver-not-defined`, `tech.undecided.vendor-replacement-decision-not-defined` | No longer used. |
-| A&S 13 | tech | widen `tech.not-ready.recommendation-change-not-approved` | Its source contract should also name `tech:catalog/contract/shared-vendor-selection`: a reselection with no changed recommendation approved in Build-or-buy evaluation. |
-| A&S 9 | tech | keep `tech.undecided.adoption-confirmation-source` | No longer used by the register. `innovation-adoption-register` (Experimentation & Innovation) still uses it. |
-| A&S 12 | tech | retire `tech.undecided.reference-architecture-retirement-not-defined` | No longer used. |
-| A&S 10 | tech | narrow `tech.undecided.component-release-scope` | Covers only items the decision does not name (for example the design system) and which approval operation carries the one billing approval. |
-| A&S 11 | tech | narrow `tech.undecided.observability-pattern-workability-criteria` | Drop "or whether the Observability tooling engineer's view is needed first". |
-| A&S 2 | tech | `tech.declined.product-team-decision-not-linked-here` (proposed) | A Product Team's architecture decision is asked to be linked in Business decision traceability. |
-| A&S 2 | tech | `tech.not-ready.product-team-records-not-shared` (proposed) | Decision input to standards is asked to read a Product Team's records that the team has not shared. |
-| A&S 3 | tech | `tech.not-ready.no-business-decision-reason-missing` (proposed) | An architecture decision is marked "no business decision" without a reason. |
-| A&S 5 | tech | `tech.declined.approved-text-published-by-standards` (proposed) | Technical standards is asked to publish the approved text of a standard. |
-| A&S 10 | tech | `tech.declined.tooling-released-by-building-domain` (proposed) | Component maintenance and release is asked to release tooling that products do not embed. |
-| A&S 11 | tech | `tech.not-ready.observability-tooling-engineer-not-consulted` (proposed) | A pattern is put for approval before the Observability tooling engineer has been consulted. |
+| A&S 1 | tech | retire `tech.undecided.business-decision-record-not-defined` | No longer used. (not applied: tech.undecided.business-decision-record-not-defined is still used in architecture-decision-recording.md, competency-questions.md) |
+| A&S 2 | tech | retire `tech.undecided.product-team-decision-records-route` | No longer used. (not applied: tech.undecided.product-team-decision-records-route is still used in steward-survey-sources.md, architecture-decision-recording.md, competency-questions.md) |
+| A&S 3 | tech | retire `tech.undecided.adr-without-business-decision` | No longer used. (not applied: tech.undecided.adr-without-business-decision is still used in steward-survey-sources.md, architecture-decision-recording.md, competency-questions.md) |
+| A&S 4 | tech | retire `tech.undecided.agent-requirements-drafting-handoff` | No longer used. (not applied: tech.undecided.agent-requirements-drafting-handoff is still used in competency-questions.md) |
+| A&S 5 | mgmt | retire `mgmt.undecided.standards-publication-boundary-with-technical-team` once Management's own files drop it | No longer used in Technical files. `mgmt:catalog/contract/standards-publication-and-versioning` and its tool design still use it. (not applied: still used outside errors.md, so kept: undecided.standards-publication-boundary-with-technical-team) |
+| A&S 7 | tech | retire `tech.undecided.licence-record-authority-not-decided` | No longer used. (not applied: tech.undecided.licence-record-authority-not-decided is still used in competency-questions.md, build-or-buy-decision.md) |
+| A&S 8 | tech | retire `tech.undecided.intake-licence-basis-not-defined`, `tech.undecided.intake-request-from-outside-the-team` | No longer used. (applied, in part; not applied: tech.undecided.intake-licence-basis-not-defined is still used in competency-questions.md) |
+| A&S 13 | tech | retire `tech.undecided.vendor-failure-outside-component-watch`, `tech.undecided.recommendation-change-approver-not-defined`, `tech.undecided.vendor-replacement-decision-not-defined` | No longer used. (applied, in part; not applied: tech.undecided.vendor-failure-outside-component-watch is still used in competency-questions.md; tech.undecided.vendor-replacement-decision-not-defined is still used in competency-questions.md) |
+| A&S 13 | tech | widen `tech.not-ready.recommendation-change-not-approved` | Its source contract should also name `tech:catalog/contract/shared-vendor-selection`: a reselection with no changed recommendation approved in Build-or-buy evaluation. (applied) |
+| A&S 9 | tech | keep `tech.undecided.adoption-confirmation-source` | No longer used by the register. `innovation-adoption-register` (Experimentation & Innovation) still uses it. (applied) |
+| A&S 12 | tech | retire `tech.undecided.reference-architecture-retirement-not-defined` | No longer used. (not applied: tech.undecided.reference-architecture-retirement-not-defined is still used in competency-questions.md) |
+| A&S 10 | tech | narrow `tech.undecided.component-release-scope` | Covers only items the decision does not name (for example the design system) and which approval operation carries the one billing approval. (applied) |
+| A&S 11 | tech | narrow `tech.undecided.observability-pattern-workability-criteria` | Drop "or whether the Observability tooling engineer's view is needed first". (applied) |
+| A&S 2 | tech | `tech.declined.product-team-decision-not-linked-here` (proposed) | A Product Team's architecture decision is asked to be linked in Business decision traceability. (applied) |
+| A&S 2 | tech | `tech.not-ready.product-team-records-not-shared` (proposed) | Decision input to standards is asked to read a Product Team's records that the team has not shared. (applied) |
+| A&S 3 | tech | `tech.not-ready.no-business-decision-reason-missing` (proposed) | An architecture decision is marked "no business decision" without a reason. (applied) |
+| A&S 5 | tech | `tech.declined.approved-text-published-by-standards` (proposed) | Technical standards is asked to publish the approved text of a standard. (applied) |
+| A&S 10 | tech | `tech.declined.tooling-released-by-building-domain` (proposed) | Component maintenance and release is asked to release tooling that products do not embed. (applied) |
+| A&S 11 | tech | `tech.not-ready.observability-tooling-engineer-not-consulted` (proposed) | A pattern is put for approval before the Observability tooling engineer has been consulted. (applied) |
 
 ## Context-map links implied
 
@@ -161,4 +161,4 @@ Paths are under `ontologies/technical/`. All files keep `status: draft`. No shel
 | tech-knowledge-engineering | KE 4, KE 10 | adr-method-and-templates, business-decision-traceability, decision-input-to-standards, recommendation-and-adoption-register | Already carried: ADR side of the agreed link with Specification & contract methods; ontology quality tooling is a component in the one register. |
 | tech-knowledge-engineering | A&S 4, A&S 18 | not addressed to this domain | Their Pass 2 rows record this domain's own pass 1 changes in their files. |
 
-Left over from this pass: the error code `tech.undecided.accessibility-practice-for-help-content` is no longer used in the accessibility files and can be retired in stage B once `grep` finds no other use. `tech.undecided.proven-in-use-not-defined` is narrowed to patterns that are not portability patterns; no new code was added.
+Left over from this pass: the error code `tech.undecided.accessibility-practice-for-help-content` is no longer used in the accessibility files and can be retired in stage B once `grep` finds no other use. `tech.undecided.proven-in-use-not-defined` is narrowed to patterns that are not portability patterns; no new code was added. (applied, in part; not applied: tech.undecided.accessibility-practice-for-help-content is still used in competency-questions.md)

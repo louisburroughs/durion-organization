@@ -127,7 +127,7 @@ operations:
       moment: before_effect
       what_is_approved: "The training arrangement for the member, before it commits budget or the member's time."
     open: true
-    open_note: "The Mentor approves; a paid arrangement is checked against the team's agreed budget (Talent Development 8). Open: the purchase route and limit and how the arrangement reaches Payables (output to 'open'; contract open questions 2 and 3). The code for a cost outside an agreed line (tech.not-ready.training-outside-agreed-budget-line) is still to be added to the error vocabulary."
+    open_note: "The Mentor approves; a paid arrangement is checked against the team's agreed budget (Talent Development 8). Open: the purchase route and limit and how the arrangement reaches Payables (output to 'open'; contract open questions 2 and 3). The code for a cost outside an agreed line (`tech.not-ready.training-outside-agreed-budget-line`) is in the error vocabulary."
 
   - id: "tech:operation/external-training-and-certification/record-training-completion"
     purpose: "Note that a member completed an approved course or obtained the certification, for application in experiments."

@@ -65,7 +65,7 @@ All codes are *new* except `pt.not-found.rag-source-not-found` and `pt.undecided
 | A piece of evidence has no known provenance | `pt.not-ready.evidence-provenance-missing` | It is not handed over (guarantee 2) | Find where it came from, then prepare it again |
 | An evidence package is looked for and none was handed over | `pt.not-found.evidence-package-not-found` | Nothing is changed | Check which package or which rule is meant |
 | The handoff is asked to approve the meaning the evidence supports | `pt.not-permitted.evidence-handoff-approves-no-meaning` | Nothing is approved (guarantee 3) | Take the meaning to Meaning approval |
-| The provenance of practitioner evidence would name a practitioner | pt.not-permitted.practitioner-named-in-provenance (*to be defined*, survey knock-on) | The practitioner is not named in what is handed over (guarantee 7) | Replace the name with the pseudonymous research record |
+| The provenance of practitioner evidence would name a practitioner | `pt.not-permitted.practitioner-named-in-provenance` | The practitioner is not named in what is handed over (guarantee 7) | Replace the name with the pseudonymous research record |
 | Evidence already handed over rests on a source later withdrawn | `pt.undecided.catalog-entries-on-withdrawn-source` | The package is unchanged here | Stop and raise the open question with the Catalog steward (open question 2) |
 
 ## Rules enforced

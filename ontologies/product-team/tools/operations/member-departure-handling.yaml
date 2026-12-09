@@ -97,6 +97,7 @@ operations:
       - "pt.not-permitted.employment-side-outside-the-team"
       - "pt.not-permitted.access-and-devices-outside-membership-hiring"
       - "pt.not-permitted.tmlu-content-stays-in-team"
+      - "pt.not-ready.departure-not-notified"
     permission: "pt:permission/member-departure-handling/receive-departure-notice"
     callers:
       roles:
@@ -196,7 +197,7 @@ events:
 
 open_questions:
   - "No event is written for the notice to Product succession & continuity: no context-map row and no cross-domain contract carries it (contract open question 1). The team sends no leaver signal (steward survey, Management 15)."
-  - "Employment & separation's notice of a departure other than a resignation is named as an input fact of receive-departure-notice, not a consumed event: no context-map row or cross-domain contract carries it yet. The new error pt.not-ready.departure-not-notified (contract) is not yet in errors.md and is not listed on the operation."
+  - "Employment & separation's notice of a departure other than a resignation is named as an input fact of receive-departure-notice, not a consumed event: no context-map row or cross-domain contract carries it yet. The new error `pt.not-ready.departure-not-notified` (contract) is defined in errors.md and is listed on receive-departure-notice."
   - "No operation withdraws a resignation: the handling is open (contract open question 5)."
   - "No operation records that the person is no longer a member of the team: where the team's membership is recorded, and whether this capability records it, are open (contract open question 6)."
   - "The graph's secondary mode is deterministic ('Passing the resignation on is a fixed step'); no such rule is recorded, so no command is designed to run without a person."

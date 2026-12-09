@@ -188,7 +188,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 4: who confirms readiness; no context-map row carries the confirmation to Product portfolio management. What shows readiness for a transfer is settled (Product Evolution 14; precondition 3); its proposed error code is not yet in errors.md."
+    open_note: "Contract open questions 2 and 4: who confirms readiness; no context-map row carries the confirmation to Product portfolio management. What shows readiness for a transfer is settled (Product Evolution 14; precondition 3); its error code, `pt.not-ready.transfer-handover-conditions-not-met`, is defined in errors.md."
 
   - id: "pt:operation/product-handover/read-product-handover"
     purpose: "Read whether a product has been handed over, to which kind of receiver, and whether the handover is confirmed."

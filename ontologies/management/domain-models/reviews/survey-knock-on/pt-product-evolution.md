@@ -55,24 +55,24 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| PE 12 | Product Team | pt.not-ready.contract-ending-notice-not-signed | A contract is to be ended in a retirement without its signed notice |
-| PE 10 | Product Team | pt.not-ready.retirement-harvest-not-done | Switch-off or disposal is ordered before the harvest is done |
-| PE 6 | Product Team | pt.not-ready.innovation-trial-not-funded | A trial has no funding from the R&D share or operating budget; retires pt.undecided.innovation-trial-funding-source (also used by Finance's r-d-fund-allocation) |
-| PE 7 | Product Team | pt.not-permitted.new-product-idea-not-from-innovation | A referral is asked for an idea that did not come from Local innovation; retires pt.undecided.new-product-idea-origin-undefined |
-| PE 7 | Product Team | pt.declined.new-product-idea-declined-with-reasons | New product & ontology proposals declines a referred idea, with reasons |
-| PE 9 | Product Team | pt.not-ready.opportunity-customer-evidence-missing | An assessment has no evidence of customer needs; pt.not-ready.new-product-idea-not-referred is replaced by the existing pt.not-ready.new-product-idea-not-taken-up (update its "Raised by") |
-| PE 3 | Product Team | pt.declined.declared-mandatory-change-not-a-roadmap-item | A declared mandatory change is not handed on as an ordinary roadmap item |
-| PE 18 | Product Team | pt.not-permitted.kaizen-walk-not-reviewed-here | A kaizen walk is brought to Improvement outcome review |
-| PE 3 | Product Team | pt.not-ready.imposed-change-not-assessed | An imposed change is re-prioritized without Product engineering's assessment |
-| PE 14 | Product Team | pt.not-ready.transfer-handover-conditions-not-met | A transfer's handover is to be confirmed and one of the four conditions is missing |
-| PE 15 | Product Team | pt.not-permitted.handover-grants-no-access | The handover is asked to grant or revoke access itself |
-| PE 10 | Product Team | Retire pt.undecided.retirement-harvest-scope-undefined | No longer raised by innovation-sharing |
-| PE 11 | Product Team | Update "Raised by" of pt.undecided.team-side-without-members | No longer raised by product-handover or key-dependency-tracking |
-| SG13 (Management; pass 2) | Product Team | pt.not-ready.venture-ip-assignment-not-executed | A venture hand-over is asked for while an assignment of IP from outside Durion that the venture needs is not executed (raised by authorized-venture-handover) |
-| E&I 14 (Technical; pass 2) | Product Team | pt.not-permitted.local-innovation-trial-outside-sandbox | A trial is to run outside the Product Team's own sandbox, or to use customer data Business Support's privacy rules do not allow; retires pt.undecided.local-innovation-trial-environment-undefined (no other user) |
-| Finance 6 (pass 2) | Product Team | Retire pt.undecided.roadmap-handover-to-budget-not-agreed | No longer raised by roadmap-prioritization (its only user) |
-| Management 7 (pass 2) | Product Team | Update "Raised by" of pt.undecided.decision-revisiting | No longer raised by roadmap-prioritization (now `pt.not-ready.roadmap-order-not-agreed`) |
-| Finance 9 (pass 2) | Product Team | Update "Raised by" of pt.undecided.funding-request-route-not-defined | No longer raised by product-results-reporting or the product-results cross-domain contract; retire if no other file uses it (pt-finance's notes list it) |
+| PE 12 | Product Team | pt.not-ready.contract-ending-notice-not-signed | A contract is to be ended in a retirement without its signed notice (applied) |
+| PE 10 | Product Team | pt.not-ready.retirement-harvest-not-done | Switch-off or disposal is ordered before the harvest is done (applied) |
+| PE 6 | Product Team | pt.not-ready.innovation-trial-not-funded | A trial has no funding from the R&D share or operating budget; retires pt.undecided.innovation-trial-funding-source (also used by Finance's r-d-fund-allocation) (applied) |
+| PE 7 | Product Team | pt.not-permitted.new-product-idea-not-from-innovation | A referral is asked for an idea that did not come from Local innovation; retires pt.undecided.new-product-idea-origin-undefined (applied) |
+| PE 7 | Product Team | pt.declined.new-product-idea-declined-with-reasons | New product & ontology proposals declines a referred idea, with reasons (applied) |
+| PE 9 | Product Team | pt.not-ready.opportunity-customer-evidence-missing | An assessment has no evidence of customer needs; pt.not-ready.new-product-idea-not-referred is replaced by the existing pt.not-ready.new-product-idea-not-taken-up (update its "Raised by") (applied) |
+| PE 3 | Product Team | pt.declined.declared-mandatory-change-not-a-roadmap-item | A declared mandatory change is not handed on as an ordinary roadmap item (applied) |
+| PE 18 | Product Team | pt.not-permitted.kaizen-walk-not-reviewed-here | A kaizen walk is brought to Improvement outcome review (applied) |
+| PE 3 | Product Team | pt.not-ready.imposed-change-not-assessed | An imposed change is re-prioritized without Product engineering's assessment (applied) |
+| PE 14 | Product Team | pt.not-ready.transfer-handover-conditions-not-met | A transfer's handover is to be confirmed and one of the four conditions is missing (applied) |
+| PE 15 | Product Team | pt.not-permitted.handover-grants-no-access | The handover is asked to grant or revoke access itself (applied) |
+| PE 10 | Product Team | Retire pt.undecided.retirement-harvest-scope-undefined | No longer raised by innovation-sharing (applied) |
+| PE 11 | Product Team | Update "Raised by" of pt.undecided.team-side-without-members | No longer raised by product-handover or key-dependency-tracking (applied) |
+| SG13 (Management; pass 2) | Product Team | pt.not-ready.venture-ip-assignment-not-executed | A venture hand-over is asked for while an assignment of IP from outside Durion that the venture needs is not executed (raised by authorized-venture-handover) (applied) |
+| E&I 14 (Technical; pass 2) | Product Team | pt.not-permitted.local-innovation-trial-outside-sandbox | A trial is to run outside the Product Team's own sandbox, or to use customer data Business Support's privacy rules do not allow; retires pt.undecided.local-innovation-trial-environment-undefined (no other user) (applied) |
+| Finance 6 (pass 2) | Product Team | Retire pt.undecided.roadmap-handover-to-budget-not-agreed | No longer raised by roadmap-prioritization (its only user) (applied) |
+| Management 7 (pass 2) | Product Team | Update "Raised by" of pt.undecided.decision-revisiting | No longer raised by roadmap-prioritization (now `pt.not-ready.roadmap-order-not-agreed`) (applied) |
+| Finance 9 (pass 2) | Product Team | Update "Raised by" of pt.undecided.funding-request-route-not-defined | No longer raised by product-results-reporting or the product-results cross-domain contract; retire if no other file uses it (pt-finance's notes list it) (applied) |
 
 ## Context-map links implied
 

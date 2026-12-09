@@ -77,10 +77,10 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| Finance 8 | Product Team | `pt.not-ready.actuals-not-received` | Actuals for the period have not come back from the books, so the variance cannot be worked out |
-| Finance 11 | Product Team | `pt.not-ready.above-limit-item-not-decided` | A budget item or purchase is above the published limit and the Management Team has not decided it (used by operating-budget-planning and product-purchasing; would replace `bss.undecided.purchase-above-outside-buying-limit` there) |
-| Finance 12 | Product Team | `pt.declined.vendor-contract-returned-unsigned` | The signature route returned the contract unsigned; no vendor is engaged |
-| Finance 1, 4, 8, 9, 13, 15 | Product Team | Candidates to retire once no other file uses them: `pt.not-ready.bonus-allocations-not-agreed`, `pt.undecided.vendor-exit-plan-approval-route`, `pt.undecided.revenue-and-credit-actuals-source-undefined`, `pt.undecided.funding-request-route-not-defined`, `pt.undecided.separate-contract-with-shared-vendor` | Settled by the decisions; competency questions and product-results-reporting may still cite some |
+| Finance 8 | Product Team | `pt.not-ready.actuals-not-received` | Actuals for the period have not come back from the books, so the variance cannot be worked out (applied) |
+| Finance 11 | Product Team | `pt.not-ready.above-limit-item-not-decided` | A budget item or purchase is above the published limit and the Management Team has not decided it (used by operating-budget-planning and product-purchasing; would replace `bss.undecided.purchase-above-outside-buying-limit` there) (applied) |
+| Finance 12 | Product Team | `pt.declined.vendor-contract-returned-unsigned` | The signature route returned the contract unsigned; no vendor is engaged (applied) |
+| Finance 1, 4, 8, 9, 13, 15 | Product Team | Candidates to retire once no other file uses them: `pt.not-ready.bonus-allocations-not-agreed`, `pt.undecided.vendor-exit-plan-approval-route`, `pt.undecided.revenue-and-credit-actuals-source-undefined`, `pt.undecided.funding-request-route-not-defined`, `pt.undecided.separate-contract-with-shared-vendor` | Settled by the decisions; competency questions and product-results-reporting may still cite some (applied; `pt.not-ready.bonus-allocations-not-agreed` has no row in errors.md, so there was nothing to retire there) |
 
 ## Context-map links implied
 

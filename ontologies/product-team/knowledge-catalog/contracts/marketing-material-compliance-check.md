@@ -52,7 +52,7 @@ New codes are listed as "Code needed" until they are in the team's `contracts/er
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A piece is to be released or used and has not passed the check | Code needed: pt.not-ready.marketing-material-compliance-not-checked | It is not released or used (guarantee 2) | Check the piece, or change it and check it again |
+| A piece is to be released or used and has not passed the check | `pt.not-ready.marketing-material-compliance-not-checked` | It is not released or used (guarantee 2) | Check the piece, or change it and check it again |
 | Business Support is asked to check the team's material | `bss.declined.team-marketing-not-approved-by-business-support` | The team's material stays its own (guarantee 1) | Check it within the team, using the guidance |
 | It must be known which advertising and marketing-consent rules a piece must meet for a channel or jurisdiction | `pt.undecided.marketing-compliance-check-before-release` | No piece is presented as having passed a check against rules nobody has stated | Stop and raise the open question (open question 2). Who checks is settled (Marketing & Analytics Enablement 8) |
 

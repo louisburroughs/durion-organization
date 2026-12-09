@@ -82,9 +82,9 @@ No input or output is a fact about a person. Needs drawn from support requests a
 | It is asked to decide the configuration or the data of the HR/payroll system, the finance system or the billing service | `mgmt.not-permitted.system-configuration-or-data-change` (existing) | Nothing is decided here (guarantee 5) | Asks the subdomain that owns the system's configuration and data |
 | The needs conflict with each other or with the security policies | `mgmt.undecided.system-needs-in-conflict` | Open | Stops and raises the open question (entry, Exceptions) |
 | The requirements do not fit the funding the plan was agreed with | `mgmt.undecided.system-requirements-beyond-plan-funding` | Open | Stops and raises the open question (entry, open question 7) |
-| The requirements are to pass to sourcing and the owning function has not accepted them | mgmt.not-ready.owning-function-acceptance-not-given (new, to be defined in errors.md) | Nothing passes to sourcing (guarantee 6) | Puts the requirements to the owning function |
-| The requirements are to pass to sourcing and the security and data check has not been made | mgmt.not-ready.security-and-data-check-not-made (new, to be defined in errors.md) | Nothing passes to sourcing (guarantee 6) | Has the check made |
-| The plan changes, or no longer calls for the system, after the requirements are stated | mgmt.withdrawn.plan-changed-sourcing-stopped (new, to be defined in errors.md) | Sourcing for the system stops (guarantee 7) | Restates the requirements against the changed plan, if it still calls for the system |
+| The requirements are to pass to sourcing and the owning function has not accepted them | `mgmt.not-ready.owning-function-acceptance-not-given` | Nothing passes to sourcing (guarantee 6) | Puts the requirements to the owning function |
+| The requirements are to pass to sourcing and the security and data check has not been made | `mgmt.not-ready.security-and-data-check-not-made` | Nothing passes to sourcing (guarantee 6) | Has the check made |
+| The plan changes, or no longer calls for the system, after the requirements are stated | `mgmt.withdrawn.plan-changed-sourcing-stopped` | Sourcing for the system stops (guarantee 7) | Restates the requirements against the changed plan, if it still calls for the system |
 
 ## Rules enforced
 

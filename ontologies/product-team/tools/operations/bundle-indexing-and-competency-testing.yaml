@@ -260,7 +260,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the recorded results and the gaps they show are right."
     open: true
-    open_note: "Decided 7 December 2026 (Product Ontology 10): a first build must pass its competency tests before the bundle becomes the working source; otherwise results are findings. Still open: the missing row from DevOps, and whether a partly answered question is a gap (contract open questions 3 and 6); the code for a first build that has not passed is still to be defined."
+    open_note: "Decided 7 December 2026 (Product Ontology 10): a first build must pass its competency tests before the bundle becomes the working source; otherwise results are findings. Still open: the missing row from DevOps, and whether a partly answered question is a gap (contract open questions 3 and 6); the code for a first build that has not passed, `pt.not-ready.first-build-competency-tests-not-passed`, is defined in errors.md."
 
 open_questions:
   - "Decided 7 December 2026 (Product Ontology 10 and 11): a failed check or an unanswered competency question is a finding gathered into the pre-release report, blocking only under an approved standard or an adopted check; a first build must pass its competency tests."

@@ -60,7 +60,7 @@ Promises the team, and Sales & customer contracts which sells the plans, that ea
 
 ## Error behaviour
 
-`pt.not-found.customer-contract-not-in-register`, `pt.not-ready.register-entry-not-confirmed` and `pt.undecided.register-entry-content` exist; `pt.not-ready.prices-and-plans-not-agreed` is defined with the Price setting contract; `pt.not-ready.plan-service-levels-not-confirmed` is new with the steward-survey decisions and is to be added to `errors.md`; the other codes are new with this contract.
+`pt.not-found.customer-contract-not-in-register`, `pt.not-ready.register-entry-not-confirmed` and `pt.undecided.register-entry-content` exist; `pt.not-ready.prices-and-plans-not-agreed` is defined with the Price setting contract; `pt.not-ready.plan-service-levels-not-confirmed` is new with the steward-survey decisions and is defined in `errors.md`; the other codes are new with this contract.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

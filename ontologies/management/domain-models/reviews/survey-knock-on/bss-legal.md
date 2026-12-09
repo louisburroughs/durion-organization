@@ -106,8 +106,8 @@ Decisions are from `ontologies/business-support/domain-models/decisions-steward-
 | Legal 1 | Business Support | Retire `bss.undecided.delegated-signature-authority-holder` | Decided: a Contract support role on Governance's list signs within the limit |
 | Legal 9, 11 | Business Support | Retire `bss.undecided.contract-ending-outside-product-ending` | Decided: endings outside a product ending are supported |
 | Legal 6, 14 | Business Support | Retire `bss.undecided.required-legal-training` | Decided: training is required only where the law requires it, and Compliance publishes it |
-| Legal 14 | Management | Retire `mgmt.undecided.register-and-advisory-view-differ` | Decided: the register is the single source, and there is no advisory view |
-| Legal 16 | Management | Retire `mgmt.undecided.ip-record-holder` | Decided: the record is kept in Intellectual property support |
+| Legal 14 | Management | Retire `mgmt.undecided.register-and-advisory-view-differ` | Decided: the register is the single source, and there is no advisory view (not applied: still used outside errors.md, so kept: undecided.register-and-advisory-view-differ) |
+| Legal 16 | Management | Retire `mgmt.undecided.ip-record-holder` | Decided: the record is kept in Intellectual property support (not applied: still used outside errors.md, so kept: undecided.ip-record-holder) |
 | Legal 14 | Business Support | Rename `bss.not-ready.obligation-view-change-not-approved` to drop "view" (for example `bss.not-ready.obligation-change-not-approved`). Operation ids in `tools/operations/legal-obligation-tracking.yaml` that still say "view" would follow | There is no Legal obligations view any more. Not renamed in this pass, because errors.md may not be edited |
 
 ## Context-map links implied

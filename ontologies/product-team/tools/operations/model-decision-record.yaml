@@ -68,7 +68,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted record states the reasons of the people who made the choice."
     open: false
-    open_note: "Decided 7 December 2026 (Product Ontology 3): modeling and boundary choices and each business rule's decision (as a Domain Decision Record) are in scope; ADRs stay in Product engineering's ADR set, linked both ways. An error code for an ADR offered for recording here is still to be defined."
+    open_note: "Decided 7 December 2026 (Product Ontology 3): modeling and boundary choices and each business rule's decision (as a Domain Decision Record) are in scope; ADRs stay in Product engineering's ADR set, linked both ways. The error code for an ADR offered for recording here is `pt.not-permitted.adr-recorded-outside-adr-set`, defined in errors.md."
 
   - id: "pt:operation/model-decision-record/approve-record"
     purpose: "Confirm that a drafted record states the reasons of the people who made the choice, so that it stands and is filed with the agreed model."

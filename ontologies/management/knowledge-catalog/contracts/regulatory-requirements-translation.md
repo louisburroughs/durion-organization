@@ -69,7 +69,7 @@ No fact about a person is an input or an output.
 | --- | --- | --- | --- |
 | A requirement to translate is not in what Compliance has published or handed over | `mgmt.not-found.obligation-not-in-register` (existing) | Nothing is drafted (guarantee 4) | Ask Compliance to identify and publish it |
 | A draft is to pass to publication without the Management Team's approval | `mgmt.not-ready.standard-not-approved` (existing) | Nothing passes to publication (guarantee 2) | Take the draft to approval |
-| An approval is asked for without the CTO's agreement | mgmt.not-ready.cto-agreement-not-given (new, to be defined in errors.md) | Nothing passes to publication (guarantee 2) | Take the draft to the CTO |
+| An approval is asked for without the CTO's agreement | `mgmt.not-ready.cto-agreement-not-given` | Nothing passes to publication (guarantee 2) | Take the draft to the CTO |
 | The Management Team declines a draft | `mgmt.declined.working-standard-draft-not-accepted` (new) | Nothing passes to publication; no finding is recorded | Change the draft and put it forward again |
 | Coverage is asked for a requirement Standards has not translated or assessed | `mgmt.not-found.requirement-translation-not-recorded` (new) | Nothing is returned; the absence is not a finding that no standard meets it | Hand the requirement to Standards for translation |
 | The requirement reaches Standards before the obligation is published in versioned form | `mgmt.not-ready.obligations-version-not-approved` (existing; replaces `mgmt.undecided.translation-before-obligation-publication`, Risk & Compliance 12) | No draft is made or approved (guarantee 8) | Wait for Compliance to publish the obligation |

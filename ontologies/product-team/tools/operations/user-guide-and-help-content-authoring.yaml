@@ -132,7 +132,7 @@ operations:
       moment: before_effect
       what_is_approved: "The draft guide or piece of help content, before it is published."
     open: true
-    open_note: "Contract open questions 1 and 6: the legal accessibility standard and the disclosure gate. The channel and where accessibility is checked are settled (steward survey, Shared Operations other 19; Customer Experience 11; Go-to-Market 11); proposed code pt.not-ready.help-content-accessibility-not-checked is not yet in errors.md."
+    open_note: "Contract open questions 1 and 6: the legal accessibility standard and the disclosure gate. The channel and where accessibility is checked are settled (steward survey, Shared Operations other 19; Customer Experience 11; Go-to-Market 11); code `pt.not-ready.help-content-accessibility-not-checked` is defined in errors.md."
 
   - id: "pt:operation/user-guide-and-help-content-authoring/notify-content-published"
     purpose: "Tell Customer support that approved help content has been published and what it now says."

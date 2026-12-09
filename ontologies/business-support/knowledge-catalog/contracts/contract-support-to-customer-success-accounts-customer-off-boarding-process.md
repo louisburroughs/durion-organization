@@ -64,7 +64,7 @@ Both kinds, by part (decided 7 December 2026, Legal 13): the data rules, legal h
 | --- | --- | --- |
 | The process is asked for and none is published | `bss.not-found.no-off-boarding-process-published` | Asks Contract support; prepares no case on an assumed process |
 | The team asks for its off-boarding to be carried out, approved or refused | `bss.declined.off-boarding-carried-out-by-the-product-team` | Carries it out and decides itself |
-| The team departs from a binding part of the process (a data rule, a legal hold or a contract obligation) | Code needed: see the survey knock-on notes for `bss-legal` (replacing `bss.undecided.departure-from-off-boarding-process`) | Follows the binding part; departs only from the rest, recording its reason |
+| The team departs from a binding part of the process (a data rule, a legal hold or a contract obligation) | `bss.not-permitted.departure-from-binding-off-boarding-part` (replaces `bss.undecided.departure-from-off-boarding-process`) | Follows the binding part; departs only from the rest, recording its reason |
 | Feedback is to come back | `bss.undecided.contract-support-handover-message` | Stops and raises the open question |
 
 ## Links

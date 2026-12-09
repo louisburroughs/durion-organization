@@ -95,7 +95,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: false
-    open_note: "Decided 7 December 2026 (Product Ontology 10): a fault is a finding weighed under the team's decision rights, blocking only under an approved standard or a check the team adopted. The code for a failed blocking check is still to be defined."
+    open_note: "Decided 7 December 2026 (Product Ontology 10): a fault is a finding weighed under the team's decision rights, blocking only under an approved standard or a check the team adopted. The code for a failed blocking check, `pt.declined.blocking-check-failed`, is defined in errors.md."
 
   - id: "pt:operation/catalog-change-control/approve-catalog-update"
     purpose: "Approve a prepared catalog update, so the change is recorded in the catalog."

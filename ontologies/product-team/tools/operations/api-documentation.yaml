@@ -106,7 +106,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: false
-    open_note: "Decided 7 December 2026 (Product Ontology 8 and 10): stale means out of step with the capability contract or the OpenAPI document, and is reported, not rejected. An error code for a stale input is still to be defined."
+    open_note: "Decided 7 December 2026 (Product Ontology 8 and 10): stale means out of step with the capability contract or the OpenAPI document, and is reported, not rejected. The error code for a stale input is `pt.not-ready.generation-input-stale`, defined in errors.md."
 
   - id: "pt:operation/api-documentation/record-explanatory-text"
     purpose: "Write an operation's explanatory text with AI, within set limits, for review afterwards."

@@ -129,7 +129,7 @@ operations:
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: false
         required: always
-        note: "The revision must fit the published competencies before it is approved (Human Resources 12). The code for a revision that does not fit is still to be added. No context-map row carries them."
+        note: "The revision must fit the published competencies before it is approved (Human Resources 12). The code for a revision that does not fit is `tech.not-ready.skills-framework-does-not-fit-competencies`. No context-map row carries them."
     outputs:
       - fact: "The technical skills framework, as approved"
         to: "tech:subdomain/onboarding-capability-assessment"

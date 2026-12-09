@@ -79,8 +79,8 @@ Who in the team makes the request is a parked role question (Management domain m
 | The Technical Team's advice is not in | `mgmt.not-ready.exception-advice-not-received` | Waits for the decision |
 | The standard named is not an approved, published standard | `mgmt.not-found.standard-not-published` | Checks which standard is meant; an unpublished standard does not bind it |
 | The exception is refused | `mgmt.declined.exception-refused` | Meets the approved standard |
-| The shortfall is against a Business Support security policy | mgmt.not-permitted.security-policy-exception-outside-standards (new, to be defined in errors.md) | Asks Business Support's Security policy & risk for an exception (Shared Operations 3) |
-| The shortfall is against a legal obligation | mgmt.not-permitted.legal-obligation-not-excepted (new, to be defined in errors.md) | Meets the obligation; it cannot be excepted (Shared Operations 3) |
+| The shortfall is against a Business Support security policy | `mgmt.not-permitted.security-policy-exception-outside-standards` | Asks Business Support's Security policy & risk for an exception (Shared Operations 3) |
+| The shortfall is against a legal obligation | `mgmt.not-permitted.legal-obligation-not-excepted` | Meets the obligation; it cannot be excepted (Shared Operations 3) |
 
 ## Links
 

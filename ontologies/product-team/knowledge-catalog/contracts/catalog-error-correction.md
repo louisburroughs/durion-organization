@@ -82,7 +82,7 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | The Catalog steward declines the drafted correction | `pt.declined.entry-correction-not-accepted` (new) | The correction does not stand (guarantee 1) | Change the draft and put it again |
 | A drafted correction is looked for and none exists | `pt.not-found.entry-correction-not-found` (new) | Nothing is changed | Check which correction is meant |
 | A notice is to be issued and when the wrong version was in force has not been established | `pt.not-ready.error-period-not-established` (new) | No notice is issued (precondition 4) | Have the version in force established from Catalog version history |
-| A correction is asked and Data governance's approved assessment is not to hand | pt.not-ready.data-governance-assessment-not-approved (*to be defined*, survey knock-on) | Nothing is drafted (precondition 5) | Obtain the approved assessment from Data governance |
+| A correction is asked and Data governance's approved assessment is not to hand | `pt.not-ready.data-governance-assessment-not-approved` | Nothing is drafted (precondition 5) | Obtain the approved assessment from Data governance |
 | The wrong version is to be changed or removed rather than superseded | `pt.not-permitted.catalog-history-not-rewritten` (existing) | The wrong version stays (guarantee 2) | Correct by a new version |
 | The capability is asked to regenerate a contract or tool, correct an answer, help content or code, or halt or restore the agent | `pt.not-permitted.correction-changes-nothing-relying` (new) | Nothing is changed here (guarantee 5) | Take it where it sits: Contracts & MCP tool catalog, Customer support, Customer onboarding & education, Product engineering, or Production AI agent oversight in SRE |
 

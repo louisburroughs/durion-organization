@@ -55,7 +55,7 @@ Promises Marketing that insights on which positioning, materials and campaigns w
 
 ## Error behaviour
 
-`pt.not-ready.analytics-data-not-prepared`, `pt.undecided.customer-data-use-in-analysis`, `pt.undecided.analysis-findings-handover-not-agreed` and `pt.declined.analysis-findings-are-not-a-decision` exist; `pt.not-ready.analysis-method-not-recorded` is new with the steward-survey decisions and is to be added to `errors.md`; the other codes are new with this contract.
+`pt.not-ready.analytics-data-not-prepared`, `pt.undecided.customer-data-use-in-analysis`, `pt.undecided.analysis-findings-handover-not-agreed` and `pt.declined.analysis-findings-are-not-a-decision` exist; `pt.not-ready.analysis-method-not-recorded` is new with the steward-survey decisions and is defined in `errors.md`; the other codes are new with this contract.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

@@ -160,7 +160,7 @@ operations:
       moment: before_effect
       what_is_approved: "The review result for the service and period."
     open: true
-    open_note: "Improvements are proposals the providing team adopts or declines, and lasting shortfalls feed an agreement change (Shared Operations 11). What makes a shortfall lasting, the context-map row to the providing team, and publication to Product Teams are open (contract open questions 2 and 4). The providing team's answer to a proposal is an input at the next review, not a command here; the new code mgmt.not-permitted.review-improvement-binds-providing-team is to be defined in errors.md."
+    open_note: "Improvements are proposals the providing team adopts or declines, and lasting shortfalls feed an agreement change (Shared Operations 11). What makes a shortfall lasting, the context-map row to the providing team, and publication to Product Teams are open (contract open questions 2 and 4). The providing team's answer to a proposal is an input at the next review, not a command here; the new code `mgmt.not-permitted.review-improvement-binds-providing-team` is to be defined in errors.md."
 
   - id: "mgmt:operation/service-performance-review/decline-review"
     purpose: "Decline a drafted review, so that no result is recorded for it."

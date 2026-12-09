@@ -210,6 +210,6 @@ events: []
 open_questions:
   - "No event is defined: the assessment arrives from Onboarding & capability assessment inside Talent Development, whose subdomains may share a model, and Mentor capacity monitoring is in the same subdomain."
   - "No operation ends or changes a pairing or releases a mentor: only the first match is specified (contract open question 6)."
-  - "A Product Team's request for a mentor is an input fact (Talent Development 10); no context-map row or cross-domain contract carries it yet, and the code to add for a match not requested (tech.declined.mentoring-not-requested-by-product-team) is not yet in the error vocabulary (contract open question 4)."
+  - "A Product Team's request for a mentor is an input fact (Talent Development 10); no context-map row or cross-domain contract carries it yet, and the code for a match not requested (`tech.declined.mentoring-not-requested-by-product-team`) is in the error vocabulary (contract open question 4)."
   - "No role exists in a graph for the person in development, so the person's acceptance is an input fact with no caller."
   - "No review of the personal-data flags by Data Management & Security has been done."

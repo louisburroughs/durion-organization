@@ -65,7 +65,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 | An operation is looked for and is not documented | `pt.not-found.api-operation-not-found` (*new*) | Nothing is changed | Check which operation is meant |
 | The documentation tooling cannot be run | `pt.provider-unavailable.api-documentation-tooling-unavailable` (*new*) | Nothing is published as current | Restore the tooling and generate again |
 | The implementation and its contract differ | `pt.undecided.api-documentation-differs-from-contract` (*new*) | The documentation is not given as in step; nothing is assumed about which is right | Stop and raise the open question (open question 2) |
-| An operation's documentation is out of step with its capability contract or the OpenAPI document | pt.not-ready.generation-input-stale (*to be defined*, survey knock-on) | Reported as a finding; nothing is rejected unless a blocking check applies (guarantee 7) | Bring it into step, or weigh the finding at the release decision |
+| An operation's documentation is out of step with its capability contract or the OpenAPI document | `pt.not-ready.generation-input-stale` | Reported as a finding; nothing is rejected unless a blocking check applies (guarantee 7) | Bring it into step, or weigh the finding at the release decision |
 
 ## Rules enforced
 

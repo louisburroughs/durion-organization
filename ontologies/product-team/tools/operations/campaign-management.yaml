@@ -151,7 +151,7 @@ operations:
       moment: before_effect
       what_is_approved: "The campaign plan and its spend, before anything is sent or spent."
     open: false
-    open_note: "Settled (Marketing & Analytics Enablement 8): the Product marketer approves within the approach the team agreed by consensus; the plan needs no consensus of its own. The code for a plan outside the agreed approach is still to be added to errors.md."
+    open_note: "Settled (Marketing & Analytics Enablement 8): the Product marketer approves within the approach the team agreed by consensus; the plan needs no consensus of its own. The code for a plan outside the agreed approach, `pt.not-ready.marketing-approach-not-agreed`, is defined in errors.md."
 
   - id: "pt:operation/campaign-management/hand-over-campaign"
     purpose: "Run the approved campaign through the channels and agencies in the plan, within the approved spend."

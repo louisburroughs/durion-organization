@@ -150,7 +150,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: false
-    open_note: "Decided 7 December 2026 (Product Ontology 1): the first model by the team's consensus, ordinary entries under the team's decision rights. Error codes for missing decision rights and a first model not agreed are still to be defined (survey knock-on notes)."
+    open_note: "Decided 7 December 2026 (Product Ontology 1): the first model by the team's consensus, ordinary entries under the team's decision rights. The error codes for missing decision rights (`pt.not-ready.decision-rights-not-agreed`) and a first model not agreed (`pt.not-ready.first-model-not-agreed-by-team`) are defined in errors.md."
 
   - id: "pt:operation/meaning-approval/decline-proposed-entry"
     purpose: "Decline a proposed entry; it is not part of the approved catalog and earlier meaning is unchanged."

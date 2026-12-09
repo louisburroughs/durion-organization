@@ -99,7 +99,7 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 | CA 2 | Business Support | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | Widen: also facts about an engagement told to a team, outcomes, whether the people settled, and "not the applicable step" notices. Add the capabilities now raising it to "Raised by" |
 | CA 3 | Business Support | `bss.not-ready.conflict-coaching-not-requested` | Widen: also a request made on another person's behalf |
 | CA 3 | Business Support | `bss.not-ready.individual-coaching-not-requested` | Widen: also a request by the team or its TMLU steward on a member's behalf |
-| CA 12 | Product Team | `pt.declined.consensus-not-reached` | Add `bss:capability/tmlu-commitment-negotiation-support` and the cross-domain TMLU contract to "Raised by" |
+| CA 12 | Product Team | `pt.declined.consensus-not-reached` | Add `bss:capability/tmlu-commitment-negotiation-support` and the cross-domain TMLU contract to "Raised by" (applied) |
 | CA 13 | Business Support | `bss.undecided.tmlu-facilitation-for-team-without-link` | Widen: covers the Management Team's own members and needs identification, reviews and procedure guidance |
 | CA 7 | Business Support | `bss.undecided.tmlu-review-due-date-not-known` | Narrow: no dates given by the team and no interval set |
 | CA 9 | Business Support | `bss.not-ready.no-walk-due-or-improvement-offered` | Reword: no team has offered an improvement or asked for a walk |
@@ -111,7 +111,7 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 | CA 7 | Business Support | `bss.undecided.tmlu-procedure-unusual-case` | Retire: settled |
 | CA 9 | Business Support | `bss.undecided.walk-cadence`, `bss.undecided.walk-participation-required` | Retire: settled |
 | CA 12 | Business Support | `bss.undecided.tmlu-negotiation-without-agreement` | Retire: settled |
-| CA 13 | Management | `mgmt.undecided.management-tmlu-not-ratified` | Retire, or remove Coaching & Advice capabilities from "Raised by" |
+| CA 13 | Management | `mgmt.undecided.management-tmlu-not-ratified` | Retire, or remove Coaching & Advice capabilities from "Raised by" (not applied: still used outside errors.md, so kept: undecided.management-tmlu-not-ratified) |
 | CA 8 | Business Support | `bss.undecided.earlier-steps-before-tmlu-commitment-coaching`, `bss.undecided.tmlu-commitment-coaching-outcome-told`, `bss.undecided.tmlu-commitment-coaching-for-team-without-link` | Retire with the folded capability's files |
 | Service Management 1 (pass 2) | Business Support | `bss.undecided.outside-coaching-buyer-and-budget`, `bss.undecided.outside-coaching-for-capacity-shortfall` | Retire: settled; no catalog or tool file uses them any more |
 | Service Management 2, 3 (pass 2) | Business Support | `bss.provider-unavailable.outside-coaching-provider-not-delivered`; `bss.not-permitted.coaching-content-behind-confidentiality-wall` | First: reword "what follows" to "the matter returns to the choice of remedy". Second: add `bss:capability/external-coach-engagement` to "Raised by" (more than the agreed need to a provider, more than process history back) |

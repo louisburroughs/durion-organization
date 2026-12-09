@@ -63,7 +63,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a graduate hire is is open (contract open question 3). The code for a graduate not admitted (tech.not-ready.person-not-admitted-by-team) is still to be added to the error vocabulary."
+    open_note: "What a graduate hire is is open (contract open question 3). The code for a graduate not admitted (`tech.not-ready.person-not-admitted-by-team`) is in the error vocabulary."
 
   - id: "tech:operation/graduate-intake/record-intake-arrangements"
     purpose: "Record which Onboarding guide is assigned to a received graduate hire and that an initial assessment is scheduled."
