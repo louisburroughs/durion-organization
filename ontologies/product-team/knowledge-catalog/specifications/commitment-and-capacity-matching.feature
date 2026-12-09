@@ -20,9 +20,9 @@ Feature: Commitment and capacity matching
     Given a member whose commitments are recorded in the team's own TMLU records
     And a match of planned work to one of the member's commitments has been proposed
     When the member accepts the match
-    And the Work coordinator approves it
     Then the planned work is matched to the member's commitment
     And the match is available for planning and tracking the team's work
+    # Conflict 9 (OUTCOME.md): the member's agreement is the approval; the Work coordinator's approval is optional recording.
 
   Scenario: A proposed match does not stand until the member has accepted it
     Given a match of planned work to a member's commitment has been proposed

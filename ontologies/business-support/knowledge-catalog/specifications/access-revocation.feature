@@ -74,11 +74,27 @@ Feature: Access revocation
     And no signal from Joiner and leaver setup is waited for
 
   Scenario: The team's handover comes before revocation
-    Given a person is leaving or moving
+    Given a person is moving, or is leaving and the departure is not yet effective
     And the team's handover of the person's work is not yet done
     When revocation is asked for
     Then the person's access is not yet removed
     And revocation runs once the handover is done
+
+  # Conflict 2 (OUTCOME.md).
+  Scenario: A departure that is already effective is not held back by an unfinished handover
+    Given a person's departure has taken effect
+    And the team's handover of the person's work is not done
+    When access revocation runs for the person
+    Then the person's access is revoked at once
+    And neither the handover nor the legal hold check delays it
+    And the handover continues from preserved records and break-glass custody
+
+  # Conflict 1 (OUTCOME.md).
+  Scenario: Identity & access management receives the signal from one sender
+    Given Human Resources publishes the fact that a person leaves, moves or will not be hired
+    When the fact reaches Joiner and leaver setup in Workplace technology & support
+    Then Joiner and leaver setup sends the one signal to Identity & access management
+    And no second signal for the same fact comes from Human Resources directly
 
   Scenario: Shared secrets are changed at revocation
     Given the person knew shared secrets that the team named in its handover

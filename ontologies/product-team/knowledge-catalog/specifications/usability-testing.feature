@@ -4,7 +4,8 @@
 # capability: pt:capability/usability-testing
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, candidate mode and its reason, roles),
 #          ontologies/product-team/domain-models/journey-map.md (feature delivery, stage 4),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14, Product Development 15)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14, Product Development 15),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 24)
 # rules: pt:catalog/policy/team-designs-its-own-product
 # Not covered, because undecided: who may take part and how they are recruited; which safeguards Research
 # privacy safeguards sets and the retention period; a shortfall of participants or a withdrawal.
@@ -48,8 +49,21 @@ Feature: Usability testing
   Scenario: Session material is kept in the product research repository under its safeguards
     Given a usability session has produced recordings or notes about participants
     When the session material is kept
-    Then it is kept in the product research repository with restricted access, the participant's consent and its own retention
+    Then it is kept in the Product Team's product research repository, held by Product design & UX, with restricted access and the participant's consent
     And under the safeguards of Research privacy safeguards
+    And its retention is set under the schedule of Records management & retention
+
+  # OUTCOME.md, conflict 24.
+  Scenario: Only aggregates leave the product research repository
+    Given usability session material is kept in the product research repository
+    When something from it is shared outside the repository
+    Then only aggregates leave it
+
+  # OUTCOME.md, conflict 24.
+  Scenario: Session material is never kept in a shared, central or Technical Team store
+    Given usability session material holds personal data
+    When a shared, central or Technical Team store is to receive it
+    Then it is not placed there
 
   # Product Team decisions-steward-survey.md, Product Development 15.
   Scenario: Session material never goes into a sandbox

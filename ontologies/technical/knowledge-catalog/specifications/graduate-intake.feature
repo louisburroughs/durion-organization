@@ -18,7 +18,7 @@
 Feature: Graduate intake
 
   Scenario: A graduate hire admitted by the Technical Team is received into onboarding
-    Given the Management Team has proposed the placement of a graduate hire in the Technical Team as an employee
+    Given the role holder has decided the placement of a graduate hire in the Technical Team as an employee
     And the Technical Team has admitted the graduate hire by consensus
     When the Onboarding guide receives the graduate hire
     Then the graduate hire has entered onboarding
@@ -32,11 +32,17 @@ Feature: Graduate intake
     And the hiring of the graduate is left to corporate hiring procedures
 
   Scenario: A graduate not admitted by the team is not received
-    Given the placement of a graduate hire in the Technical Team has been proposed
+    Given the placement of a graduate hire in the Technical Team has been decided
     And the Technical Team has not admitted the graduate hire by consensus
     When the graduate is put to graduate intake
     Then the graduate is not received into onboarding
     And graduate intake takes no part in identifying whom to place
+
+  Scenario: A hiring university is not a research partner
+    Given graduates are hired from a university with which no research partnership is recorded
+    When graduate intake gives feedback on how the graduates fared
+    Then Research partnership coordination is not used
+    And the feedback is drawn from Talent Development's own facts
 
   Scenario: Nothing goes to a research partner without an agreed partnership and a research agreement
     Given feedback on how graduates fared is to be given to a research partner

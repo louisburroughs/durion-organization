@@ -27,6 +27,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 16)
 ---
 
 # Operating budget planning: capability contract
@@ -147,4 +149,4 @@ Removed by the decision of 5 December 2026 (the need is not agreed by a consensu
 10. **How the binding result is held to:** where the result is recorded, for how long a result of "fits" stands, and where it is noticed that a vacancy was opened without one. Not recorded; nobody approves or confirms the check (common contract, open question 11).
 11. Guarantee 6 rests on a recorded decision only; whether it is to be written as a policy or an invariant in a catalog is not decided.
 12. **Which capability holds the one limit check** against the value published in the service catalog (Finance 11) is not recorded, and the limits themselves are not defined. Needs agreement from `mgmt-strategy-governance` and `bss-service-management`.
-13. **No context-map row or cross-domain contract** carries the agreed budget to Accounting & financial reporting (Finance 8) or a funding request to Product portfolio management (Finance 9) yet; both are listed for the context-map cartographer.
+13. **No context-map row or cross-domain contract** carries the agreed budget to Accounting & financial reporting (Finance 8) or a funding request to Product portfolio management (Finance 9) yet; both are listed for the context-map cartographer. Settled (conflict 6): the books are the one register of the agreed budget, and Payables reads it there. Settled (conflict 16): the funding request is handed off to Product portfolio management and is not a stage of the budget-revision journey.

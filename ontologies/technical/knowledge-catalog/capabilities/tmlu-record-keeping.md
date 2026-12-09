@@ -27,6 +27,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
 ---
 
 # TMLU record keeping
@@ -81,7 +82,7 @@ The team's TMLU records are current: an agreed TMLU is held as the member's TMLU
 Settled by a source:
 
 - **The record is the team's.** "The team keeps its own TMLU records" (Technical domain map); "Each team keeps its own. The Management Team holds the original copy for cases that lead to termination" (Business Support domain map, Decisions from review, "Who keeps TMLU records?"). Business Support's TMLU facilitation holds none ([TMLU facilitation supports the process and holds no TMLU record](../../../business-support/knowledge-catalog/policies/tmlu-facilitation-holds-no-tmlu-record.md)).
-- **Nothing is recorded as a member's TMLU before it is agreed.** Nothing stands as the member's TMLU on the negotiation alone ([TMLU negotiation contract](../contracts/tmlu-negotiation.md), guarantee 2). The agreement is that of those affected (the member and affected colleagues); whole-team consensus is kept for a dispute (Technical decisions from the steward survey, Team Management 1).
+- **Nothing is recorded as a member's TMLU before it is agreed.** Nothing stands as the member's TMLU on the negotiation alone ([TMLU negotiation contract](../contracts/tmlu-negotiation.md), guarantee 2). The agreement is that of those affected (the member and affected colleagues); whole-team consensus is kept for a dispute (Technical decisions from the steward survey, Team Management 1). "Affected" is the member and the colleagues the TMLU affects; the team sets who they are in its own practice. Without that agreement nothing is recorded; the matter then goes to facilitation (Business Support's Coaching & Advice), then escalation (conflict 20).
 - **First TMLUs before the procedures are in force.** The team may agree and record first TMLUs now; a TMLU agreed now stands and is reviewed against the procedures at its next review (Team Management 9).
 - **Retention and legal holds reach these records, and the team carries them out.** "Everything Durion holds: ... and the records each team keeps itself. Records management & retention sets the rules and whoever holds the record carries them out" (Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"). A legal hold on the team's TMLU records needs no approval from the TMLU steward (Business Support decisions from the steward survey, Coaching & Advice 12).
 - **Originals for termination cases are Governance's.** "Governance, which also holds the original TMLUs for termination cases" (Management domain map, Decisions from review, "Who owns the TMLU procedures?"). Custody of an original passes to Governance only when a termination case opens, and the team keeps a copy (Team Management 10).

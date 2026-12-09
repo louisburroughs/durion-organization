@@ -16,6 +16,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
 ---
 
 # Member selection

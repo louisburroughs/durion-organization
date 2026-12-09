@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/ip-recording
 graph_nodes: [bss:capability/ip-recording]
-sources: [bss:catalog/capability/ip-recording, bss:catalog/specification/ip-recording, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, pt:catalog/policy/reference-material-rights-not-assumed, bss:catalog/capability/licence-clearance-recording, mgmt:catalog/contract/ip-ownership-and-assignment-approval, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 16)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)"]
+sources: [bss:catalog/capability/ip-recording, bss:catalog/specification/ip-recording, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, pt:catalog/policy/reference-material-rights-not-assumed, bss:catalog/capability/licence-clearance-recording, mgmt:catalog/contract/ip-ownership-and-assignment-approval, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 16)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)"]
 ---
 
 # IP recording: capability contract
@@ -98,7 +98,7 @@ No edge is reported to `pt:capability/ontology-bundle-setup`, `pt:capability/res
 
 ## Open questions
 
-1. *Closed by Legal 16:* the one record is kept here, for Product portfolio management. The Management Team's capability and `mgmt.undecided.ip-record-holder` are to be brought into line (survey knock-on notes).
+1. *Closed by Legal 16 and conflict 11:* Product portfolio management owns the IP and approves registrations and assignments; the one record is kept here, in Intellectual property support, for it; there is no second register. The Management Team's capability and `mgmt.undecided.ip-record-holder` are to be brought into line (survey knock-on notes).
 2. *Partly closed by Product Ontology 15:* a product's ontology bundle is recorded by notice after the inventory. By what route the notice reaches Intellectual property support is still open (entry, open questions 2 and 5).
 3. *Closed by Product Ontology 15:* recording follows the inventory (precondition 5).
 4. What an origin holds, and whether it may name a person (entry, open question 6).

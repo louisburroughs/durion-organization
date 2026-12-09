@@ -13,6 +13,7 @@ sources:
   - pt:catalog/capability/customer-discovery-research
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 24)
 ---
 
 # Usability testing
@@ -54,7 +55,7 @@ Settled by the graph's candidate mode:
 
 - **A person observes the sessions.** AI helps plan, transcribe and summarise; it does not run sessions with users on its own, and a summary is not a finding until the Product designer records it.
 - **Tested before build when a user workflow changes.** Any design that changes a user workflow is usability-tested before it is built; otherwise testing is the team's choice (Product Development 14).
-- **Session material stays in the research repository.** Usability session material, which is personal data, is kept in the product research repository with restricted access, the participant's consent and its own retention, under Research privacy safeguards (`pt:capability/research-privacy-safeguards`); it never goes into a sandbox, and anything else needs an exception in Security policy & risk (Product Development 15; needs agreement from `bss-data-management-security`).
+- **Session material stays in the research repository.** Usability session material, which is personal data, is kept in the Product Team's own product research repository, held by Product design & UX, with restricted access, the participant's consent and only aggregates leaving it, under Research privacy safeguards (`pt:capability/research-privacy-safeguards`), which names the store once; retention is set under Records management & retention's schedule (Data Management & Security's rule). It never goes into a sandbox, a shared or central store or a Technical Team store, and anything else needs an exception in Security policy & risk (Product Development 15; conflict 24, decided 9 December 2026).
 
 Not settled; each is an open question:
 

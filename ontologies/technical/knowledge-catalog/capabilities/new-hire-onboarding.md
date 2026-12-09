@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/new-hire-intake
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
 ---

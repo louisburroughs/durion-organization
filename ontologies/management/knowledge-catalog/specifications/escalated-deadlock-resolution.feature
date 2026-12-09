@@ -6,7 +6,9 @@
 #          ontologies/management/domain-models/context-map.md (Product Teams, Business Support Team and
 #          Technical Team rows to Governance),
 #          ontologies/business-support/domain-models/domain-map.md (Decisions from review, "What is shared on escalation?"),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, 6, 7, other 17)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, 6, 7, other 17),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4)
 # rules: mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance,
 #        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
 # Not covered, because undecided: the criteria for persistent deadlock beyond failed facilitation and how
@@ -37,15 +39,30 @@ Feature: Escalated deadlock resolution
     When the steps already taken are put together
     Then the team supplies the steps Business Support never saw, such as direct discussion
 
-  Scenario: A matter is taken up only after direct discussion and consensus facilitation
+  Scenario: Only Coaching & Advice keeps the fact of a suitability check, and it is shown on escalation only
+    Given Coaching & Advice has made a mediation suitability check for a team
+    When the decision is escalated to the Management Team
+    Then the fact shows the team, the date and the result, which may be "not the applicable step"
+    And no person, content or reasons are shown
+    And neither the team nor the Management Team keeps a copy of it
+
+  Scenario: A matter is taken up only after consensus facilitation
     Given a team has not reached consensus on a decision
-    And direct discussion or Business Support's consensus facilitation has not been tried on it
+    And Business Support's consensus facilitation has not been tried on it
     When the decision is brought to the Management Team
     Then the decision is not taken up for resolution
     And the decision stays undecided in the team
 
+  Scenario: Direct discussion is asked about and never blocks an escalation
+    Given Business Support's consensus facilitation has been tried and consensus is still not reached
+    And the team has not told Governance that it held direct discussion
+    When a member escalates the decision
+    Then Governance asks the team about direct discussion and records the answer as information
+    And Business Support does not verify direct discussion
+    And the escalation is not blocked or delayed for want of it
+
   Scenario: Any member may escalate once facilitation has failed
-    Given a team has tried direct discussion and Business Support's consensus facilitation on a decision
+    Given a team has tried Business Support's consensus facilitation on a decision
     And consensus is still not reached
     When one member of the team escalates the decision
     Then the escalation is taken up without a consensus of the team to escalate
@@ -57,7 +74,7 @@ Feature: Escalated deadlock resolution
     And it is not handled as an escalated deadlock
 
   Scenario: A service complaint between teams uses the same route
-    Given a service complaint between two teams has not been resolved after direct discussion and consensus facilitation
+    Given a service complaint between two teams has not been resolved after consensus facilitation
     When a member of either team escalates it
     Then it is resolved as an escalated deadlock
 

@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 24)
 ---
 
 # Usability testing: capability contract

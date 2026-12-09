@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
 ---
 
 # Budget tracking and variance: capability contract

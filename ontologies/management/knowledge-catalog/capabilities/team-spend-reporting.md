@@ -56,7 +56,8 @@ Each team has its spend reported back to it against its budget (domain map, Paya
 
 Settled by a recorded decision:
 
-- Business Support's Financial Advisory receives the same report as the team (Finance & Investor Relations 1). Anyone else who asks is not given it on that decision.
+- Payables sends the report to the team only. Business Support's Financial Advisory sees it when the team shares it with its request for advice; there is no standing feed to Financial Advisory (Finance & Investor Relations 1 as reworded by conflict 5). Anyone else who asks is not given it on that decision.
+- The team's agreed budget is registered once, in Accounting & financial reporting; this capability reads it there and holds no copy of it (conflict 6).
 
 Not settled; each is an open question:
 
@@ -87,9 +88,9 @@ Not settled; each is an open question:
 ## Open questions
 
 1. **Supplier spend: settled.** One spend report holds supplier spend, expenses and card spend (Finance & Investor Relations 1, 7 December 2026). The three context-map rows still say "expense and company-card spend" and need updating; the graph has Team purchase payment only `precedes` this capability.
-2. **Where the team's budget comes from: settled.** Each team's agreed budget is written to the books the Management Team keeps, so spend is reported against it; the team still owns and changes its budget by consensus (Product Team Finance 8; Business Support Team Management 11; Technical Talent Development other 16). The report reads it from the books. Still open: what is reported for a team that has not yet registered an agreed budget.
+2. **Where the team's budget comes from: settled.** Each team's agreed budget is registered once in the books the Management Team keeps (Accounting & financial reporting), so spend is reported against it; the team still owns and changes its budget by consensus (Product Team Finance 8; Business Support Team Management 11; Technical Talent Development other 16; conflict 6). The report reads it from the books; Payables holds no register of its own. Still open: what is reported for a team that has not yet registered an agreed budget.
 3. **The schedule and the period.** How often a report is issued, which period it covers, and whether spend of a period that is not closed may be reported.
-4. **Who may read a team's report besides that team: settled for Financial Advisory.** Payables sends the report to the team and to Financial Advisory (Finance & Investor Relations 1). No context-map row carries it to Financial Advisory yet; which Financial Advisory subdomain receives it (Pricing, budgeting & expense advisory is the likely one) is to be confirmed when the row is added.
+4. **Who may read a team's report besides that team: settled for Financial Advisory (conflict 5).** Payables sends the report to the team only; the team shares it with Financial Advisory when it requests advice. No standing Payables-to-Pricing, budgeting & expense advisory row is drawn, so no row is needed.
 5. **Personal data: partly settled.** The report passes on only aggregates or the minimum needed, and Finance records carry no more personal data than a payment or a fraud finding needs (Finance & Investor Relations other 17). Whether the minimum for a spend report ever includes who claimed or spent is not stated; the flags stay set until Data Management & Security (Business Support) reviews them.
 6. **The Management Team's own report.** The graph names the Management Team's Team budget & profit-share allocation subdomain as a destination; it sits in another domain (Team Management) and no context-map row carries the report there.
 7. **What the report shows beyond spend.** Whether it is grouped by kind of spend, by supplier or by budget line, and whether it marks spend beyond the budget, is not recorded. Nothing is recorded about what follows when spend goes beyond a team's budget; that would sit with the team.

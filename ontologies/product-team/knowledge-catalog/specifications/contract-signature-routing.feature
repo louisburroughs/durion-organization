@@ -11,7 +11,7 @@
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance,
 #        mgmt:catalog/policy/signing-authority-kept-in-governance
 # Not covered, because undecided: the value of the delegated signature limit and how a contract is measured
-# against it; which role holds the delegated authority; a customer who withdraws before signature; what
+# against it; whether a signing capability exists on Governance's side (Governance's call); a customer who withdraws before signature; what
 # follows a returned contract. See Open questions in capabilities/contract-signature-routing.md.
 Feature: Contract signature routing
 
@@ -32,11 +32,12 @@ Feature: Contract signature routing
     Then Contract signature routing sends it to Governance for signature
     And it is not signed in the team
 
-  Scenario: The check against the limit is made here, not in Business Support's Signature routing
-    Given Business Support's Signature routing has checked the draft of a customer contract
-    When it returns the draft to the team
-    Then the contract has not been checked against the delegated signature limit
-    And Contract signature routing makes that check
+  Scenario: The one check against the limit is Business Support's Signature routing, which this capability calls
+    Given a customer contract with agreed terms is to be routed for signature
+    When Contract signature routing needs to know whether the contract is within the delegated signature limit
+    Then it calls the one check in Business Support's Signature routing
+    And it makes no limit check of its own
+    And Signature routing routes the contract and approves nothing
 
   Scenario: No contract is signed while the trade-screening result is not clear
     Given the customer and the team have agreed the terms of a customer contract

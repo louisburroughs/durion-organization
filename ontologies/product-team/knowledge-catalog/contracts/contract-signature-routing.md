@@ -22,11 +22,12 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 ---
 
 # Contract signature routing: capability contract
 
-Promises the Product Team that each customer contract with agreed terms is sent the one way the delegated signature limit allows: for signature in Sales & customer contracts under the delegated authority when within the limit, to Governance when above it; and that the team learns the result. Promises the corporation that routing itself signs nothing, that no contract is signed before the customer's trade-screening result is clear, and that no contract above the limit is signed in the team. It states no law. The grouping of inputs and outputs is *Proposed*.
+Promises the Product Team that each customer contract with agreed terms is sent the one way the delegated signature limit allows: for signature by a Contract support role on Governance's list of delegated signatories when within the limit (the result comes back to Sales & customer contracts), to Governance when above it, with the limit tested by the one check in Business Support's Signature routing; and that the team learns the result. Promises the corporation that routing itself signs nothing, that no contract is signed before the customer's trade-screening result is clear, and that no contract above the limit is signed in the team. It states no law. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -34,9 +35,9 @@ Promises the Product Team that each customer contract with agreed terms is sent 
 | --- | --- | --- | --- | --- |
 | The contract for signature | The final contract, carrying the terms agreed with the customer | Sales & customer contracts (the agreed terms); Contract support (Business Support Team; the approved draft, checked by Signature routing and returned, context-map row "contract drafts for deals") | Open: yes where the customer or a named signatory is a person | always |
 | The customer's trade-screening result | Clear, pending or blocked, as recorded by Customer screening referral | Sales & customer contracts (Customer screening referral) | yes where the customer is a person | always |
-| The delegated signature limit | The limit as published | Service catalog & service levels (Business Support Team publishes it; Governance sets it). Open: no value is defined | no | always |
+| The result of the one delegated-limit check | Within or above the published limit, as returned by `bss:capability/signature-routing` (conflict 10) | Business Support Team (Signature routing; the limit is published by the service catalog and set by Governance). Open: no value is defined | no | always |
 | The measure of the contract against the limit | What about the contract is compared with the limit | Open (entry, open question 1) | no | always |
-| The result of the signature | Signed, and by whose signature; or returned with reasons | Sales & customer contracts (the delegated authority; the role holding it is not named); Governance (Management Team; context-map row "limits, contract signature, escalations") | yes: who signed | to end |
+| The result of the signature | Signed, and by whose signature; or returned with reasons | A Contract support role on Governance's list of delegated signatories, for a contract within the limit (conflict 10); Governance (Management Team; context-map row "limits, contract signature, escalations") | yes: who signed | to end |
 
 ## Outputs
 

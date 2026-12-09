@@ -54,14 +54,14 @@ Promises a Product Team's members that planned work is matched to a member's com
 
 ## Guarantees
 
-1. Planned work is matched to a member's commitment only once the member has accepted the match and the Work coordinator has approved it ("Planned work is matched to a commitment the member accepts"). Whether both are needed is Open (open question 4).
+1. Planned work is matched to a member's commitment only once the member has accepted the match (and, for a cover arrangement, the covering member); the member's agreement is the approval, and a disagreement goes to the team ("Planned work is matched to a commitment the member accepts"; conflict 9, `OUTCOME.md`).
 2. The matches are available for planning and tracking the team's work (same scenario).
-3. A proposed match the member has not accepted does not stand, and the matches already accepted and approved stand ("A proposed match does not stand until the member has accepted it").
+3. A proposed match the member has not accepted does not stand, and the matches already accepted stand ("A proposed match does not stand until the member has accepted it").
 4. Planned work that no member's recorded commitment covers is shown to the Work coordinator as unmatched, and no commitment is matched to it ("Planned work that no commitment covers is shown as unmatched").
 5. It never changes a member's TMLU or the allocation of responsibilities ("Matching changes no TMLU and no allocation").
 6. It keeps no TMLU record and copies no content of a TMLU: the commitments are read from the team's own TMLU records ([`team-keeps-its-own-tmlu-records`](../policies/team-keeps-its-own-tmlu-records.md), points 1 and 4; no scenario, see open question 9).
 7. It states no cost and sets no budget: what it yields for the budget feeds Revenue and cost forecasting, never Operating budget planning directly, and nothing it matches commits spend until the agreed budget holds it (steward survey, Finance 6 and 7; no scenario). What exactly passes is open (open question 1).
-8. The matches are not agreed by consensus: they stand on the member's acceptance and the Work coordinator's approval, as plans that shape spending stand on the accountable role's approval; only the budget and any change to it are agreed by consensus (steward survey, Finance 7; no scenario).
+8. The matches are not agreed by consensus: they stand on the member's agreement. The Work coordinator's approval is optional recording only and overrides no member's agreement. Finance 7 (plans that shape spending stand on the accountable role's approval) applies only where a match changes spending; only the budget and any change to it are agreed by consensus (conflict 9, `OUTCOME.md`; steward survey, Finance 7; no scenario).
 
 ## Error behaviour
 
@@ -73,7 +73,7 @@ Codes with the prefix `pt` belong in the Product Team's [`errors.md`](errors.md)
 | The member has no commitments recorded in the team's TMLU records | `pt.not-ready.commitments-not-recorded` | Nothing is matched to the member | Have the member's TMLU negotiated and recorded (TMLU negotiation) |
 | A match is to be approved and none has been proposed | `pt.not-ready.commitment-match-not-proposed` | Nothing is matched | Propose the match first |
 | A match is to stand or be approved and the member whose commitment it is has not accepted it | `pt.not-ready.commitment-match-not-accepted-by-member` | That work is not matched to the member; the others stand (guarantee 3) | Put the proposed match to the member |
-| A match is to stand and the Work coordinator has not approved it | `pt.not-ready.commitment-match-not-approved` | That work is not matched | Put the accepted match to the Work coordinator |
+| A match is to stand and the Work coordinator has not approved it | `pt.not-ready.commitment-match-not-approved` | No longer raised (conflict 9): the match stands on the member's agreement and the coordinator's approval is optional recording | None; the code is not used by this contract |
 | Matches are looked for and none is recorded for the planned work | `pt.not-found.commitment-match-not-found` | Nothing is returned | Have the matches proposed |
 | The matching is used to change a member's TMLU or the allocation of responsibilities | `pt.declined.tmlu-not-changed-by-matching` | The TMLU and the allocation are unchanged (guarantee 5) | TMLU negotiation or TMLU review for commitments; Responsibility allocation for responsibilities |
 | Planned work is unmatched and something is to follow from that; no rule says what | `pt.undecided.unmatched-work-not-defined` | The work stays shown as unmatched | Stop and raise the open question (open question 3) |
@@ -113,7 +113,7 @@ Not reported: an edge to `pt:capability/revenue-and-cost-forecasting`, `pt:capab
 1. Settled in part: what the matching yields feeds Revenue and cost forecasting, not the budget directly (steward survey, Finance 6). Still open: what exactly passes (the people the planned work needs, their cost, or a check of capacity), from which role, and over which link. The last error row waits on it. How people are costed is already open in [`operating-budget-planning`](operating-budget-planning.md) (open question 3) and needs agreement from `pt-finance`, `mgmt-human-resources` and `mgmt-finance-investor-relations`.
 2. What a member's capacity is, how it is measured and where it is read from.
 3. What follows for planned work that no member's commitment covers.
-4. Whether the member's acceptance is the approval the mode asks for, or the Work coordinator also approves, and on what grounds an approval could be withheld from a match the member accepted. Guarantee 1 takes both, as a proposal; guarantee 8 reads Finance 7 (plans stand on the accountable role's approval) as keeping the Work coordinator's approval. The Technical Team decided for its own matching that the member's agreement is the approval (Technical steward survey, Team Management 4); whether the Product Team follows it is not decided.
+4. Settled (conflict 9, `OUTCOME.md`, 9 December 2026): the member's agreement is the approval, as in the Technical Team (Technical steward survey, Team Management 4); the Work coordinator's approval is optional recording. Which role records a match is still open (question 7).
 5. What an AI agent may read of a TMLU to compare.
 6. How notice of a leave or a long absence reaches the team for planning (`mgmt:journey/leave-request`, stage 3); no context-map row carries it.
 7. Where a match is recorded, and for how long.

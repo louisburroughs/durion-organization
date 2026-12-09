@@ -54,10 +54,10 @@ Identity & access management "grants, reviews and revokes access under the acces
 
 ## Preconditions
 
-1. For a leaver, a move or a hire that does not go ahead: Joiner and leaver setup has signalled it (Data Management & Security 8; scenario "Joiner and leaver setup triggers revocation for a leaver, a move and a hire that does not go ahead"). For a move, the journey places this stage after the update of role, pay and agreement (stage 2) and of the record and payroll (stage 4). For a review finding or a system retirement: the finding or the retirement is recorded ("Review findings and system retirement use revocation directly").
+1. For a leaver, a move or a hire that does not go ahead: Joiner and leaver setup, the one sender to Identity & access management, has signalled it (Data Management & Security 8; conflict 1; scenario "Joiner and leaver setup triggers revocation for a leaver, a move and a hire that does not go ahead"). For a move, the journey places this stage after the update of role, pay and agreement (stage 2) and of the record and payroll (stage 4). For a review finding or a system retirement: the finding or the retirement is recorded ("Review findings and system retirement use revocation directly").
 2. The access policy sets the access for the employee's role in the new team (`bss:catalog/policy/access-follows-access-policy`; scenario "An employee who has moved keeps no access the access policy does not set for the new team", Given). Not yet true: no access policy is written (entry, open question 3).
 3. Identity & access management holds which access the employee's identity has (graph description of `bss:capability/identity-lifecycle-management`; scenario "An employee who has moved keeps no access the access policy does not set for the new team", Given).
-4. For a leaver or a move: the team's handover is done (Data Management & Security 8; scenario "The team's handover comes before revocation").
+4. For a leaver or a move: the team's handover is done, unless the departure is already effective (Data Management & Security 8; conflict 2; scenarios "The team's handover comes before revocation" and "A departure that is already effective is not held back by an unfinished handover").
 
 ## Guarantees
 
@@ -68,7 +68,7 @@ Identity & access management "grants, reviews and revokes access under the acces
 5. No account is closed here; access is removed from what the accounts may reach ("The employee's accounts are not closed by access revocation").
 6. What was removed and what was left in place can be read afterwards in Identity & access management (Outputs; *Proposed* shape, no scenario covers it).
 7. For a leaver, a move or a hire that does not go ahead, revocation runs on Joiner and leaver setup's signal; for a review finding or a system retirement it runs directly ("Joiner and leaver setup triggers revocation ..."; "Review findings and system retirement use revocation directly"; Data Management & Security 8).
-8. For a leaver or a move, no access is removed before the team's handover is done ("The team's handover comes before revocation").
+8. For a move, or a leaver whose departure is not yet effective, no access is removed before the team's handover is done ("The team's handover comes before revocation"). Once the departure is effective, access is revoked whether or not the handover is done, which then continues from preserved records and break-glass custody ("A departure that is already effective is not held back by an unfinished handover"; conflict 2).
 9. Shared secrets the team named in its handover are changed at revocation ("Shared secrets are changed at revocation"; Data Management & Security 9).
 10. Revocation reallocates no responsibility and records no membership change: the team does both, by consensus and in Membership & hiring ("Responsibilities and membership stay with the team"; Data Management & Security 8).
 11. On a transfer, the former team's access is revoked only when the overlap ends, after the new team's access is granted in Access provisioning ("On a transfer, the former team's access is revoked after the overlap"; Product Team steward survey, Product Evolution 15).
@@ -80,7 +80,7 @@ Identity & access management "grants, reviews and revokes access under the acces
 | --- | --- | --- | --- |
 | Joiner and leaver setup has not signalled the leaver, move or hire that does not go ahead | `bss.not-ready.team-move-not-confirmed` | Nothing is removed | Asks again once the signal has come |
 | The context-map row that carries Joiner and leaver setup's signal is not yet in place | `bss.undecided.team-move-signal-not-defined` | Nothing is removed on an assumed message | Raises the open question (entry, open question 1); the trigger itself is decided |
-| Revocation is asked for a leaver or a move before the team's handover is done | `bss.not-ready.handover-not-done` (*new*) | Nothing is removed (guarantee 8) | Waits for the team's handover |
+| Revocation is asked for a move, or a leaver whose departure is not yet effective, before the team's handover is done | `bss.not-ready.handover-not-done` (*new*) | Nothing is removed (guarantee 8) | Waits for the team's handover |
 | No access policy sets the access for the role in the new team | `bss.undecided.access-policy-not-defined` (existing) | Nothing is removed by rule | Stops and raises the open question with Security policy & risk (entry, open question 3) |
 | The removal would run before the new team's access is granted, or the reverse, and the order matters to the caller | `bss.undecided.access-change-order-on-move` | Open | Stops and raises the open question (entry, open question 5) |
 | The move is a member exchange and it is not known whether access is to be removed | `bss.undecided.access-on-member-exchange` | Open | Stops and raises the open question (entry, open question 6) |

@@ -15,6 +15,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 9)
 ---
 
 # Commitment matching
@@ -59,7 +61,8 @@ Settled by a source:
 - **What an AI agent compares is a proposal.** The comparison "is analysis AI can do" (graph mode reason); the mode is AI-led and human-approved, so nothing stands until a person approves it. The operating model, as evidence only, proposes "restricted AI access for gap/dependency analysis" and says "AI must not make consequential personnel decisions".
 - **A member's commitments need to change.** A TMLU is negotiated in TMLU negotiation and reviewed in TMLU review (separate capabilities); this capability changes no TMLU and no allocation. `tech:journey/team-work-planning-cycle` hands to "Reviewing and revising TMLUs (this domain), when commitments change".
 - **The commitments stay in the team's own records.** "The team keeps its own TMLU records" (Technical domain map, Responsibilities & TMLUs).
-- **A placed person the team has not admitted.** A person the Management Team places is a member only once the Technical Team has admitted the person by consensus; nothing is matched before then (Talent Development 7).
+- **A placed person the team has not admitted.** A person the Management Team places is a member only once the Technical Team has admitted the person by consensus (admission to the team, with no comparison of candidates); nothing is matched before then (Talent Development 7; conflict 7).
+- **Where a match changes spending.** A match or cover arrangement stands on the member's agreement (and the covering member's); a disagreement goes to the team. The accountable role's approval is optional recording, not a gate. Only where a match changes spending does the Product Team's Finance 7 apply (pointer only; it is `pt-finance`'s rule, not restated here). Which role records the match stays parked (conflict 9).
 
 Not settled: see Open questions.
 

@@ -57,7 +57,7 @@ operations:
         to: "pt:role/delivery-engineer"
         personal_data: false
     preconditions: []
-    guarantees: [2]
+    guarantees: [2, 8]
     errors:
       - "pt.not-found.release-not-found"
       - "pt.not-ready.release-not-approved-for-deployment"

@@ -21,10 +21,10 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/graduate-intake/record-graduate-received"
-    purpose: "Record that a graduate hire whose placement was proposed and whom the Technical Team admitted has been received for onboarding."
+    purpose: "Record that a graduate hire whose placement the role holder decided and whom the Technical Team admitted by consensus (no comparison) has been received for onboarding."
     kind: command
     when_to_use: >-
-      Use it when the Management Team has proposed a graduate hire's placement in the Technical Team and
+      Use it when the role holder has decided a graduate hire's placement in the Technical Team and
       the team has admitted the graduate by consensus. Both are input facts, not requests to approve.
     when_not_to_use: >-
       Do not use it for a person who is not yet employed or not handed to the team, or to identify whom

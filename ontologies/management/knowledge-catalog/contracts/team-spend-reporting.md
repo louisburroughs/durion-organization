@@ -21,11 +21,13 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
 ---
 
 # Team spend reporting: capability contract
 
-Promises each team that the supplier, expense and company-card spend that belongs to it is reported back to it against its budget in one report, in agreement with the team's books, as information only, and that Business Support's Financial Advisory receives the same report (Finance & Investor Relations 1). It never approves, refuses or changes a team's budget or spending, and never changes the books. Written for `bss:journey/budget-planning-advice`, stage 2; the capability's other journeys were not examined (capability entry, "Used by").
+Promises each team that the supplier, expense and company-card spend that belongs to it is reported back to it against its budget in one report, in agreement with the team's books, as information only, and that the report goes to the team alone, which may share it with Business Support's Financial Advisory when it requests advice (Finance & Investor Relations 1 as reworded by conflict 5). It never approves, refuses or changes a team's budget or spending, and never changes the books. Written for `bss:journey/budget-planning-advice`, stage 2; the capability's other journeys were not examined (capability entry, "Used by").
 
 ## Inputs
 
@@ -33,7 +35,7 @@ Promises each team that the supplier, expense and company-card spend that belong
 | --- | --- | --- | --- | --- |
 | The team's accounts in the books | That the team has its own accounts (domain map: "per-team and consolidated accounts") | Accounting & financial reporting (same domain) | no | always |
 | The team's recorded spend | Supplier, expense and company-card spend that belongs to the team, as recorded in its books (Finance & Investor Relations 1) | Accounting & financial reporting (same domain); the spend arises in Payables | Only the minimum needed (Finance & Investor Relations other 17); flagged yes until Data Management & Security reviews it (entry, open question 5). Held in Payables and in the books | when a report is issued |
-| The team's budget | The agreed budget the spend is set against, as registered in the team's books (Finance 8; Team Management 11; Talent Development other 16) | Accounting & financial reporting (same domain; registered by `mgmt:capability/team-and-consolidated-bookkeeping`) | no | when a report is issued |
+| The team's budget | The agreed budget the spend is set against, as registered once in the team's books (Finance 8; Team Management 11; Talent Development other 16; conflict 6). Read there; Payables holds no copy | Accounting & financial reporting (same domain; registered by `mgmt:capability/team-and-consolidated-bookkeeping`) | no | when a report is issued |
 | The period the report covers | Open (entry, open question 3) | Open | no | always |
 | A team's wish to read its spend report | That the team the report is about reads it; an input fact, not a request that is approved | The team's own budget subdomain (Team budget & P&L in a Product Team); candidate role Team finance steward | no | when a report is read |
 

@@ -20,6 +20,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 16)
 ---
 
 # Operating budget planning
@@ -69,7 +71,7 @@ Drawn from the triggers of the journeys that use the capability (candidates):
 ## Ends when
 
 - The team has agreed the operating budget, or a revised budget, by consensus, and the decision is recorded by the team. Only the budget and any change to it are agreed by consensus; the plans that shape spending (a capacity plan, a revenue expectation, a results report, a work match, a credit or refund within limits) stand on their accountable role's approval, and nothing commits spend until the agreed budget holds it (Finance 7).
-- Team budget & P&L has sent the agreed budget to Accounting & financial reporting (Management Team) as an agreed message, so that the books hold it (Finance 8).
+- Team budget & P&L has sent the agreed budget to Accounting & financial reporting (Management Team) as an agreed message, so that the books hold it (Finance 8). The books are the one register of the budget: Payables reads it there and holds none (conflict 6).
 - In "Hiring a team member": the team knows whether the planned hire fits its operating budget. The check is the team's own: a check, not an approval, and there is no confirmation of the budget by any role, any other team or the Management Team (decision of 5 December 2026). On a result of "fits" the journey moves to the consensus to open, and the opening of, the vacancy within corporate hiring procedures (stage 3). On a result of "does not fit" the journey does not move to stage 3: the vacancy cannot be opened until the hire fits the existing budget (decision of 5 December 2026).
 
 ## Exceptions
@@ -133,7 +135,7 @@ Other teams' journeys (from their graphs):
 
 1. **The corporate personnel and budget procedures a hire must fit are not defined** (domain map open question 3; the gap on stage 2 of "Hiring a team member"). Until they are, what "the hire fits the budget" must mean to the Management Team is unknown, and no scenario is written for it.
 2. Settled; no longer open: a result of "does not fit" stops the vacancy, which cannot be opened until the hire fits the existing budget, whether or not an alternative is taken (decision of 5 December 2026, Management domain map, Decisions from review). What is still open is in questions 11 to 13.
-3. Settled (Finance 9): extra funding is a separate funding request to Product portfolio management, which decides with Capital planning. Which Management Team capability takes the request is not in the graph.
+3. Settled (Finance 9): extra funding is a separate funding request to Product portfolio management, which decides with Capital planning. Which Management Team capability takes the request is not in the graph. Settled (conflict 16): the funding request is handed off to Product portfolio management and is not a stage of the budget-revision journey; the Management Team's own-budget capabilities (`team-spending-decisions`) and `trade-off-reporting` do not return to a Product Team stage.
 4. **How a planned hire is costed.** Whether the cost is the published base pay for the role, and whether it includes benefits, employer payroll taxes and equipment, is not recorded. The figures sit with the Management Team (Human Resources; Finance & Investor Relations).
 5. **Whether the budget check in the hiring journey needs its own consensus decision.** Settled in part by the decisions of 5 December 2026: the check is self-managed by the team, a check and not an approval, and the only consensus before selection is the consensus to open the vacancy (stage 3). The hire must fit the existing budget, and changing the budget by consensus first so that the hire fits was not chosen; whether anything of this question remains (a hire that "changes the budget") is for the steward.
 6. Settled (Finance 8): Team budget & P&L sends the agreed budget to Accounting & financial reporting as an agreed message. The context-map row and its cross-domain contract are not written yet.

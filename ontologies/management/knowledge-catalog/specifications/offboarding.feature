@@ -9,7 +9,8 @@
 #          ontologies/management/domain-models/journey-map.md (collective-separation, stage 8),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2, 4;
 #          Shared Operations 14; Strategy & Governance 8),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 1, 2)
 # rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/employment-and-payroll-records-kept
 # Not covered, because undecided: from whom a death reaches offboarding; equipment
 # that is not returned; a close-out with pay, benefits or equipment outstanding; what the leaver
@@ -55,7 +56,7 @@ Feature: Offboarding
     When offboarding starts for that person
     Then offboarding hands the final pay to Payroll & benefits
     And final pay is handed over once only, by offboarding
-    And the leaver signal is given, which triggers joiner-and-leaver setup, device recovery and access revocation
+    And the leaver signal is given to joiner-and-leaver setup, which sends the one signal to Identity & access management
 
     Examples:
       | way of leaving                               |
@@ -82,10 +83,12 @@ Feature: Offboarding
     Then the person has first been asked for exit feedback, which the person may decline
     And no exit feedback is collected as part of offboarding itself
 
-  Scenario: Access is revoked at once and closures wait for the legal hold check
+  Scenario: Access is revoked when the departure takes effect and closures wait for the legal hold check
     Given an employee is leaving
-    When offboarding gives the leaver signal
+    And the handover of the person's work is not finished
+    When the departure takes effect
     Then the person's access is revoked at once
+    And neither the handover nor the hold check delays the revocation
     And no account is closed, licence released or device wiped until the legal hold check clears
     And a sole-held account first goes into break-glass custody in Workplace technology & support
 
