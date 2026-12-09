@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
 ---
 
 # Corporate purchasing: capability contract
@@ -77,6 +78,7 @@ Promises a Management Team subdomain that needs something bought for the corpora
 13. Benefits, well-being and outplacement providers that Organizational well-being chooses are sourced, contracted and held here, and engaged in advance, not at the time of a departure (Human Resources 4 and 18; "Outside providers chosen by Human Resources are engaged in advance").
 14. Outside counsel that Disputes & claims instructs, for a dispute or an inquiry, is engaged through this capability (Risk & Compliance 14; "Outside counsel is engaged for Disputes & claims").
 15. The outside auditor Governance chooses is ordered here; the choice is not made here (Strategy & Governance 8; "The outside auditor Governance chooses is ordered here").
+16. Financing counsel is engaged through this capability as a purchase of an outside service, always, and one Finance & Investor Relations subdomain is named and recorded on each engagement as the instructing subdomain: New investor relations (a raise from new investors), Capital planning (a credit facility or other planned capital with no investor audience) or Existing investor relations (matters with existing shareholders); Finance & Investor Relations decides which applies. Finance & Investor Relations decides what counsel is needed; Procurement does not choose the legal strategy or see privileged content; Legal advises and does not instruct; the vendor checks apply in proportion and an urgent engagement is not gated. A financing that becomes a dispute is handed to Disputes & claims, and one that becomes a regulator inquiry is led by Compliance, the instructing subdomain supplying facts and records (conflict 26; open point 5; "Financing counsel is engaged through corporate purchasing and names one instructing subdomain").
 
 ## Error behaviour
 
@@ -93,6 +95,7 @@ Promises a Management Team subdomain that needs something bought for the corpora
 | Payment is asked for and the requester has not confirmed receipt | `mgmt.not-ready.receipt-not-confirmed` | Nothing is payable (guarantee 8) | The requester confirms receipt |
 | It is needed whether a purchase is routine or larger | `mgmt.undecided.purchase-without-confirmed-budget` | No order is prepared without a recorded capital decision (guarantee 7) | Stops and raises the parked question (#659) |
 | The purchase may need a contract and a signature first, and the delegated signature limits are not defined | `mgmt.undecided.purchase-contract-and-signature` | Open | Stops and raises the open question |
+| Financing counsel is to be engaged and no instructing Finance & Investor Relations subdomain is named on the engagement | `mgmt.not-ready.purchase-need-not-stated` | No order is prepared (guarantee 16) | Finance & Investor Relations names the one instructing subdomain, and states the need |
 | It is asked whether the purchase is within the limit for outside buying, or what happens above it | `mgmt.undecided.outside-buying-limit-not-defined` | The order still needs the Corporate buyer's approval (guarantee 2) | Stops and raises the open question with Governance |
 | The supplier does not confirm the order, or cannot deliver | `mgmt.provider-unavailable.supplier-order-not-confirmed` | Open | Open (entry, open question 7) |
 | The need is withdrawn | `mgmt.withdrawn.purchase-need-withdrawn` | Before the order is placed: no order is placed. After: Open | Open (entry, open question 7) |

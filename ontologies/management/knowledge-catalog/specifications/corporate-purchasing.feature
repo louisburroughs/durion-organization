@@ -110,6 +110,30 @@ Feature: Corporate purchasing
     When the counsel is to be engaged
     Then the engagement goes through corporate purchasing
 
+  Scenario: Financing counsel is engaged through corporate purchasing with one named instructing subdomain
+    Given a financing needs outside counsel
+    And Finance & Investor Relations has named one instructing subdomain for the engagement, by the matter
+    When the counsel is to be engaged
+    Then the engagement goes through corporate purchasing
+    And the named subdomain is recorded on the engagement
+    And Legal advises and does not instruct
+    And Procurement does not choose the legal strategy or see privileged content
+
+  Scenario: A financing engagement with no named instructing subdomain is not ordered
+    Given a financing needs outside counsel
+    And no instructing subdomain is named on the engagement
+    When the counsel is to be engaged
+    Then no order is prepared
+    And Finance & Investor Relations is asked to name one subdomain
+
+  Scenario: A financing that becomes a dispute or a regulator inquiry leaves the engagement route
+    Given financing counsel is engaged for a financing
+    When the financing becomes a dispute
+    Then it is handed to Disputes & claims
+    When the financing becomes a regulator inquiry
+    Then Compliance leads it
+    And the instructing subdomain supplies facts and records
+
   Scenario: The outside auditor Governance chooses is ordered here
     Given Governance has chosen the outside auditor
     When the engagement is to be ordered

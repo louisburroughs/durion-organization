@@ -108,4 +108,4 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 2. How the disclosure gate applies to a covenant report, and by what link the report reaches it (entry, open question 3). Precondition 3 states the map's rule; nothing says how it is met.
 3. What follows a covenant at risk or not met, and whether it is financial exposure for Enterprise risk (entry, open question 4).
 4. The figures from Accounting & financial reporting and the output to the forecast stay inside Finance & Investor Relations, which may share a model; no cross-domain contract is needed for them.
-5. Outside legal counsel supports the facility documents (Finance & Investor Relations 2); the route by which counsel is instructed is not recorded (entry, open question 7).
+5. Outside legal counsel supports the facility documents (Finance & Investor Relations 2); counsel is engaged through Corporate purchasing and instructed by Capital planning for a facility with no investor audience, and Legal advises and does not instruct (point 5; entry, open question 7).

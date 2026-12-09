@@ -25,8 +25,9 @@ operations:
       found and asked what they offer.
     when_not_to_use: >-
       Do not use it for a Product Team's own purchase, or for a vendor every product depends on that
-      the Technical Team has not evaluated and recommended (conflict 22: Procurement selects only among
-      vendors the Technical Team has evaluated). It chooses nobody and commits nothing, and it never carries a fact about a person.
+      the Technical Team has not evaluated and recommended (conflict 22 and open point 4: the Technical
+      Team's choice binds on technical fit, and Procurement confirms the vendor checks and contracts with
+      the vendor). It chooses nobody and commits nothing, and it never carries a fact about a person.
     inputs:
       - fact: "The need for a purchase"
         from: "open"

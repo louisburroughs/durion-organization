@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
 ---
 
 # Term sheet negotiation: capability contract
@@ -36,7 +37,7 @@ Promises the corporation that a term sheet is agreed with a prospective investor
 | The capital plan and the funding need | What the terms are assessed against (context map: "Funding needs") | Capital planning (same domain); Treasurer | no | always |
 | The assessment of the terms against the capital plan | The Treasurer's assessment (graph, candidate role edge) | Capital planning (same domain); Treasurer | no | always, before a term sheet is agreed |
 | That the person agreeing may bind the company | The answer to a check of signing authority (yes / no) | Governance (signing authority register). Open: no row carries it to New investor relations, and nothing records who may sign financing documents (entry, open question 1) | yes (it is about a person; held in Governance) | always, before a term sheet is agreed |
-| Legal support of the term sheet and financing documents | That outside legal counsel has supported them (Finance & Investor Relations 2) | External party: outside legal counsel. Open: the route by which counsel is instructed | no | always, before a term sheet is agreed |
+| Legal support of the term sheet and financing documents | That outside legal counsel has supported them (Finance & Investor Relations 2) | External party: outside legal counsel, engaged through Corporate purchasing and instructed by New investor relations for a raise from new investors (point 5) | no | always, before a term sheet is agreed |
 | The Management Team's agreement of the terms | That the Management Team agreed them by consensus (Finance & Investor Relations 2) | Consensus decisions & escalation (Team Management) | no | always, before a term sheet is agreed |
 | The board's approval of the terms | That the board approved them, brought back through Board reporting (Finance & Investor Relations 2) | Governance (Board reporting) | no | always, before a term sheet is agreed |
 | That the term sheet has cleared the compliance gate | The gate's result for the document (Finance & Investor Relations 14) | Compliance (Outbound disclosure compliance check) and Governance | no | always, before a term sheet goes to the investor |
@@ -119,7 +120,7 @@ No edge is reported to Signing authority register (`mgmt:capability/signing-auth
 ## Open questions
 
 1. Precondition 4 has no link that carries it to New investor relations and no recorded content for financing documents (entry, open question 1).
-2. Legal support is settled (outside legal counsel, Finance & Investor Relations 2); the route by which counsel is instructed is not recorded, and `mgmt.undecided.legal-support-for-financing-documents` is no longer raised here.
+2. Legal support is settled (outside legal counsel, Finance & Investor Relations 2); counsel is engaged through Corporate purchasing and instructed by New investor relations for a raise from new investors, and Legal advises and does not instruct (point 5), and `mgmt.undecided.legal-support-for-financing-documents` is no longer raised here.
 3. Approval is settled (Management Team consensus, then the board, Finance & Investor Relations 2); `mgmt.undecided.term-sheet-approval-authority` is no longer raised here. No context-map row carries the matter from New investor relations to Board reporting, or the compliance gate's result to New investor relations.
 4. Terms that do not fit the capital plan (entry, open question 4).
 5. The edge to Offering filings is `precedes` only; if the steward confirms a filing can be made only on an agreed term sheet it becomes `requires`.
