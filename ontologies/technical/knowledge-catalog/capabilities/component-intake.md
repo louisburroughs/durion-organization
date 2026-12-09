@@ -14,6 +14,8 @@ sources:
   - tech:catalog/capability/build-or-buy-evaluation
   - tech:catalog/capability/component-maintenance-and-release
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-045)
 ---
 
 # Component intake
@@ -61,7 +63,7 @@ Settled by the graph (candidate) or a recorded decision:
 - **Provided, not run.** The Technical Team "runs nothing in production" (Technical domain map, purpose; scope decision "Production operations": "None"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). Taking a component in puts it in no product.
 - **Intake binds no team.** "Adoption is driven by demonstrated value. Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose, "Demonstrate, don't police").
 - **Intake is not a release.** A component in the set is released by [Component maintenance and release](component-maintenance-and-release.md), whose contract needs the component to be in the maintained reusable set first (`tech.not-found.component-not-in-reusable-set`).
-- **A sourced or built component needs a licence record and a standing outcome.** Without both it is not taken in (steward survey, Architecture & Standards 8).
+- **A sourced or built component needs a licence record and a standing outcome.** Without both it is not taken in (steward survey, Architecture & Standards 8). A packaged innovation entering the maintained set needs a licence record too (tech-045, 9 December 2026).
 - **A withdrawn outcome removes nothing automatically.** It stops pending intake and starts a review of components already in the set; products embed them, so removing one without review would break adopters (same decision).
 
 Not settled; each is an open question:
@@ -97,7 +99,7 @@ None. A component is software; nothing about a person is needed to take it in.
 ## Open questions
 
 1. **Intake criteria.** The mode reason names "intake criteria". Two are decided for a sourced or built component: a licence record and a standing build-or-buy outcome (steward survey, Architecture & Standards 8). Others (conformance to approved standards and security policies, the effort to maintain the component) are not recorded. Decided (tech-045, 9 December 2026): a packaged innovation entering the maintained set needs a licence record too, in Licence clearance record keeping, like any other component.
-2. **Licence basis before intake.** Decided (steward survey, Architecture & Standards 8): intake requires a licence record; the `precedes` edges from Licence clearance record keeping and Build-or-buy evaluation become `requires` (survey knock-on notes). Which capability holds the review of components already in the set after a withdrawal is not named (Component maintenance and release or Component advisory and withdrawal are the nearest; neither is recorded).
+2. **Licence basis before intake.** Decided (steward survey, Architecture & Standards 8): intake requires a licence record; the `precedes` edges from Licence clearance record keeping and Build-or-buy evaluation become `requires` (survey knock-on notes). Decided (tech-044, 9 December 2026): Build-or-buy evaluation holds the review of components already in the set after its own outcome is withdrawn; Component advisory and withdrawal stays limited to a fault in a shared component.
 3. **A declined candidate.** Whether a declined sourced component goes back to Component sourcing, or a declined packaged innovation back to Packaging & dissemination, is not recorded.
 4. **Use from Business Support's journey.** Decided (steward survey, Architecture & Standards 8): intake leaves stage 1 of `bss:journey/open-source-licence-clearance` (graph change listed in the survey knock-on notes; needs agreement from `bss-legal`).
 5. **Whether intake makes a recommendation.** In `tech:journey/build-or-buy-decision` intake and the register are in the same stage; in `tech:journey/innovation-packaging-and-release` take-on comes before recording in the register. Whether every component taken in is thereby recommended is not recorded.
