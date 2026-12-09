@@ -43,3 +43,8 @@ The Board chose to **widen `tech:capability/product-team-innovation-intake`** to
 The Board chose **B**: the Technical party to the service-agreements row is `tech:subdomain/packaging-dissemination`, through `tech:capability/technical-service-offering`, as a single contact point, with one cross-domain contract naming that capability as the Technical side. Condition kept (`mgmt-shared-operations`): the agreement names the subdomain that provides each service. Business Support's side stays `bss:subdomain/service-catalog-service-levels`.
 
 All 20 choices are answered.
+
+## The final set and the items not put to teams
+
+- The Board confirmed all 176 answers in `FINAL-SET.md` (answer A). They are recorded in each team's `decisions-steward-survey.md`, section "The open register (9 December 2026)".
+- The 84 items not put to teams (41 policy content, 36 role, 7 evidence) are kept as a named open list for later (answer A): listed in `FINAL-SET.md` and `README.md`, left open in the apply, and each listed in the Management domain map's open questions.
