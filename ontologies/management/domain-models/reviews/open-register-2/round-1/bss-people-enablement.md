@@ -1,0 +1,19 @@
+---
+id: mgmt:domain-model/review/open-register-2/round-1/bss-people-enablement
+status: draft
+owner: Business Support Team
+---
+
+# Round 1: bss-people-enablement
+
+Items from the table "Agent to T item ids for round 1" in `README.md`: bss2-040, bss2-042, bss2-047. All answers are proposals for the consensus round.
+
+| Id | Response (Answer / Already settled / Not a team question / Stand aside) | The answer, the decision, or the kind | Reason and sources |
+| --- | --- | --- | --- |
+| bss2-040 | Answer | New option D (**Proposal**). Glossary wording for "training gap" in the Business Support glossary: "A need for people-practice training, shown by feedback from teams or screeners on the materials, that the current in-house people-practice materials do not cover; it is stated by the people-practice trainer and names no member." Once this wording is in the glossary, `bss.undecided.training-gap-not-defined` is retired from `bss:catalog/contract/people-practice-materials-feedback`. Not A or C, because a member's assessed need is assessment content. | Option A would bring an individual's assessment into Business Support. Conflict 23 / People Enablement 17 (`ontologies/business-support/domain-models/decisions-steward-survey.md`) keep assessments in the team that makes them. The contract's guarantee 1 says the feedback names no member, and its output "Stated training gap" (`ontologies/business-support/knowledge-catalog/contracts/people-practice-materials-feedback.md`) already describes the gap as what is asked for and in-house material does not cover. People Enablement 6 and 7 put gap identification in the materials feedback work. The Technical Team's members' assessed needs stay with `tech:capability/learning-effectiveness-review` (open register bss-038, FINAL-SET). Needs agreement from `tech-talent-development`. |
+| bss2-042 | Answer | B: no cross-domain contract and no context-map row from `tech:capability/learning-effectiveness-review` to `bss:capability/people-practice-materials-feedback`. Members' feedback stays in the Technical Team. A team's feedback on the materials, the Technical Team's included, comes in on the existing two-way row "people-practice training". To carry it, widen `bss:catalog/contract/people-practice-training-materials-to-membership-hiring-training` with a "team feedback on the materials" input (closing open question 2 of the feedback contract). | Open register bss-038 (`../open-register/FINAL-SET.md`; guarantee 4 of the feedback contract) decided that the Technical Team collects its own members' feedback. Conflict 23 / People Enablement 17 keep member-level content in the team. People Enablement 6 makes the "people-practice training" row two-way for team feedback. Needs agreement from `tech-talent-development`. |
+| bss2-047 | Answer | C: `bss.not-ready.materials-release-under-revision` is returned as a notice, not a refusal, on every read of a release marked "under revision". The operation `read-current-materials` in `tools/operations/hiring-and-interviewing-training.yaml` and `tools/operations/onboarding-and-feedback-materials.yaml` lists the code as a notice. The read succeeds and returns the release with its mark. Set the code's "Retry?" column in `errors.md` to "no" and its "caller does next" to "Uses the release knowing it is under revision, or waits for the revised release." | People Enablement 5 (decisions-steward-survey.md). Guarantee 6 of `contracts/hiring-and-interviewing-training.md` and guarantee 7 of `contracts/onboarding-and-feedback-materials.md` say a release under revision "stays available until the revised release is approved". Refusing it (A, or B for a decision) would break that guarantee and gate the teams, against the rule that Business Support enables rather than gates. |
+
+## Cross-team conflicts
+
+None with a recorded position. On bss2-040 and bss2-042, `tech-talent-development` has not yet recorded its position for this round.
