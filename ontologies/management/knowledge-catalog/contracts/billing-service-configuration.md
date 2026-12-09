@@ -72,6 +72,7 @@ The data in the billing service (customers' identities and payment records) is n
 7. Nothing here holds or changes the contract with the billing provider (entry, Exceptions; no scenario).
 8. No new plan goes live without its sales tax treatment, and no sales tax difference is corrected before Tax & statutory filings has decided it (Finance & Investor Relations 13).
 9. Billing for a product being wound down ends only after its unused prepayments are refunded (Finance & Investor Relations 7).
+10. No cap on an unattended first fee is required. If the owner of billing sets one, it is a single optional value held in this configuration, a person confirms any charge above it, and no figure is recorded here; it is an exception threshold, not a second pricing limit (point 3).
 
 ## Error behaviour
 

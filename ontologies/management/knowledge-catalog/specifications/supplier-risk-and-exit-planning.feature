@@ -88,6 +88,19 @@ Feature: Supplier risk and exit planning
     Then no supplier risk assessment or exit plan is prepared in Procurement
     And the Product Team manages its own vendor
 
+  Scenario: A Product Team's own vendor contract needs no Procurement supplier risk result
+    Given a Product Team signs a vendor contract of its own, within the team's limits
+    When Signature routing checks the results on record for that route
+    Then it checks only that the results that apply to that route are on record, without judging them
+    And no Procurement supplier risk result is required
+
+  Scenario: Procurement Advisory gives a team supplier-risk guidance on request
+    Given a Product Team asks Procurement Advisory for supplier-risk guidance on its own vendor
+    When the guidance and a checklist are given
+    Then the team makes and keeps its own result
+    And nobody outside the team approves it
+    And the risk of the team's vendor reaches Enterprise risk through the team's own risk report
+
   Scenario: Supplier-risk findings feed the Technical Team's watch
     Given a supplier risk finding concerns the vendor of a shared component
     When the finding is made in Procurement
