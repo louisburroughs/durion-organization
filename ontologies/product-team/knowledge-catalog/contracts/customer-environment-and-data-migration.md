@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)
 ---
 
 # Customer environment and data migration: capability contract
@@ -109,7 +110,7 @@ Edges within `pt:journey/team-vendor-exit` only. Report only; proposed, not in a
 
 Question 1 is for the steward; the rest are parked.
 
-1. **What the capability does at a vendor exit** (stage 4, "Return of data and closure of the contract"): whether recovering the team's data from a leaving vendor and moving it to the replacement is this capability with a wider meaning, another capability, or one that does not exist yet. Would change the stage's capability or this capability's description, and add scenarios.
+1. **What the capability does at a vendor exit** (stage 4, "Return of data and closure of the contract"): *partly settled* (open register, bss-037 and pt-046): recovering the team's data from a leaving vendor is the capability Vendor data recovery (DevOps), not this one widened; whether this capability moves the recovered data into the replacement is not decided. Would change the stage's capability or this capability's description, and add scenarios.
 2. **Data handling rules for migrated customer data** (classification, privacy): not linked. No law is stated.
 3. **Customer user accounts:** Identity & access management or the Product Team alone.
 4. **What the Delivery engineer approves**, and whether the Onboarding specialist's view is a condition.
