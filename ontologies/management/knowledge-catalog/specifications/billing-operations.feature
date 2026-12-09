@@ -43,6 +43,22 @@ Feature: Billing operations
     And the fee is not left owing on customer credit
     And the failed payment is passed on for follow-up
 
+  Scenario: A first fee within the approved offering is collected with no person present
+    Given a customer starts a subscription within the approved offering
+    When the first fee is collected by card on file or prepayment
+    Then no person confirms the fee
+    And no separate cap is applied
+
+  Scenario: A start outside the approved offering goes to a person
+    Given a customer starts a subscription outside the approved offering
+    When the first fee is to be collected
+    Then the charge is held for a person to confirm
+
+  Scenario: A charge above the optional cap is held for a person
+    Given the owner of billing has set a cap in billing service configuration
+    When a charge above the cap is to be collected
+    Then the charge is held for a person to confirm
+
   Scenario: Sales tax on a billed fee is handled by the billing provider
     Given a fee is invoiced through the standard billing service
     When sales tax applies to the fee
