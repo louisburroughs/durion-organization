@@ -18,17 +18,18 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)
 ---
 
 # IP ownership and assignment approval: capability contract
 
-Promises Business Support's Intellectual property support that an assignment or registration it has prepared ends in one decision of the Management Team, approved or declined with the decline recorded, and promises the company that no intellectual property is assigned on anything less than that approval and the signature of a listed signatory. The IP register is kept here.
+Promises Business Support's Intellectual property support that an assignment or registration it has prepared ends in one decision of the Management Team, approved or declined with the decline recorded, and promises the company that no intellectual property is assigned on anything less than that approval and the signature of a listed signatory. The IP is owned here; the one IP record is kept in Intellectual property support for Product portfolio management, and there is no second register (conflict 11).
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The prepared IP assignment or registration | An assignment of intellectual property into or out of Durion, or a registration, prepared for approval with Legal's advice on what to register (context maps: "IP assignments for approval"; Strategy & Governance 13) | Intellectual property support (Business Support); IP recorder (candidate role) | yes, where the other party is a person: the identity of the party the IP moves from or to; held in the IP register here | always |
+| The prepared IP assignment or registration | An assignment of intellectual property into or out of Durion, or a registration, prepared for approval with Legal's advice on what to register (context maps: "IP assignments for approval"; Strategy & Governance 13) | Intellectual property support (Business Support); IP recorder (candidate role) | yes, where the other party is a person: the identity of the party the IP moves from or to; held in the one IP record kept in Intellectual property support | always |
 | For a sale's assignment: the decision to sell and the draft IP clauses | That the sale is decided, and the IP clauses as drafted (Strategy & Governance 13) | Product sale and spin-off (Product portfolio management); outside counsel's drafts through Governance | no | for an assignment in a sale |
 | The technical assets the assignment covers | Which technical assets are covered | Chief technology officer (candidate contributing role) | no | Open: when it is needed (entry, open question 7) |
 | The result of the check | What a check of the prepared assignment found | Product portfolio management (this capability) | no | always, before the decision. Open: what is checked |

@@ -23,6 +23,8 @@ sources:
   - mgmt:catalog/capability/team-spend-reporting
   - mgmt:catalog/specification/team-spend-reporting
   - mgmt:catalog/policy/spend-reported-back-to-each-team
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
 ---
 
 # Spend against budget to a Product Team: cross-domain contract

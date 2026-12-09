@@ -10,8 +10,6 @@ id: "pt:tools/operations/contract-signature-routing"
 status: draft
 steward: TBD
 version: 0.1.0
-sources:
-  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 
 capability: "pt:capability/contract-signature-routing"
 contract: "pt:catalog/contract/contract-signature-routing"

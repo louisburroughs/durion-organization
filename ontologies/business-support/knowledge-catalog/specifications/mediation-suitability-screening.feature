@@ -46,8 +46,16 @@ Feature: Conflict coaching suitability check
     When somebody outside the engagement asks what was said or whether a complaint was raised
     Then nothing that was said is passed on
 
-  Scenario: Nothing of the check is recorded for the process history
-    Given the Conflict coach has judged that conflict coaching is not the applicable step
-    When the matter later escalates to the Management Team
-    Then nothing is recorded for the process history that conflict coaching was not the applicable step
-    And the Management Team learns only which steps took place
+  Scenario: Only the fact of the check is kept, with no person or content
+    Given the Conflict coach has made a check
+    When Coaching & Advice keeps the check for the process history
+    Then it keeps that a check was made, on which team and date, and its result
+    And the result may be that conflict coaching was not the applicable step
+    And no person, no content and no reasons are kept
+    And the team and the Management Team keep nothing of it
+
+  Scenario: The fact of a check is shown on escalation only
+    Given Coaching & Advice has kept the fact of a check
+    When the matter escalates to the Management Team and the Management Team asks which steps have been taken
+    Then the fact is shown in the list of steps
+    And without an escalation it is shown to nobody

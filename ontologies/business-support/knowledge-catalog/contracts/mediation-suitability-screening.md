@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/mediation-suitability-screening
 graph_nodes: [bss:capability/mediation-suitability-screening]
-sources: [bss:catalog/capability/mediation-suitability-screening, bss:catalog/specification/mediation-suitability-screening, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/disagreement-mediation, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3)]
+sources: [bss:catalog/capability/mediation-suitability-screening, bss:catalog/specification/mediation-suitability-screening, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/disagreement-mediation, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3)]
 ---
 
 # Conflict coaching suitability check: capability contract

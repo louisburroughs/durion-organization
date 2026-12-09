@@ -169,7 +169,7 @@ operations:
     purpose: "On a departure, a move between teams or a hire that does not go ahead, ask for the person's access to be revoked (for a leaver, at once), put any account only the leaver held into break-glass custody, and hold closing, releasing and wiping until the legal hold check clears."
     kind: command
     when_to_use: >-
-      Use it on the leaver signal from Offboarding, after the team's handover; when a person moves
+      Use it on the leaver signal from Offboarding, when the departure takes effect (the team's handover is planned to finish before then and does not delay it; conflict 2); when a person moves
       between teams; or when a hire does not go ahead after the setup has started.
     when_not_to_use: >-
       It closes no account, releases no licence and wipes no device: those wait for the legal hold
@@ -203,7 +203,7 @@ operations:
         to: "mgmt:capability/break-glass-access-custody"
         personal_data: false
     preconditions: []
-    guarantees: [6, 7, 8]
+    guarantees: [6, 7, 8, 9, 10, 11]
     errors:
       - "mgmt.not-ready.no-leaver-signal"
     permission: "mgmt:permission/joiner-and-leaver-setup/request-leaver-access-revocation"

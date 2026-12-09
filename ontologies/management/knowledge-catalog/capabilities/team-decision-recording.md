@@ -46,29 +46,28 @@ The facilitator is accountable for the record being kept, not for the content of
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft the decision and its reasoning from the discussion; members confirm each record says what they decided."
+Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft the decision and its reasoning from the discussion; members confirm each record says what they decided." With the narrowing, the drafting and confirming of an own outcome belong to Consensus decision-making; here AI helps with entering received decisions and corrections, which a person approves (mode to be reviewed, open question 13).
 
 ## Starts when
 
-The Management Team has reached a decision of its own by consensus (Consensus decision-making, `mgmt:capability/consensus-decision-making`). In `mgmt:journey/people-strategy-and-workforce-planning` this is stage 5, "Agreement of the strategy and plan by the Management Team".
+The team's own consensus outcome exists (Consensus decision-making, `mgmt:capability/consensus-decision-making`): it is then the entry. In `mgmt:journey/people-strategy-and-workforce-planning` this is stage 5, "Agreement of the strategy and plan by the Management Team". Or a binding decision has been received from outside the team, or an entry needs correcting, or the team has reached consensus to reopen a decision.
 
 ## Ends when
 
-The decision and its reasoning are in the team's record, in wording the members have confirmed says what they decided, and members and later work can rely on it. The record is then kept under the retention schedule until it may be disposed of.
+The entry is in the team's record with a stable id, shown as the team's consensus outcome or as received, and members and later work can rely on it. The record is then kept under the retention schedule until it may be disposed of.
 
 ## Exceptions
 
 Settled by the sources:
 
-- **No consensus.** A matter the team has not reached consensus on is not recorded as a decision the team reached (domain map, Consensus decisions & escalation; common consensus contract, guarantees 1 and 3).
-- **Wording not confirmed.** A drafted record does not stand as the team's record until the members have confirmed it says what they decided (graph, mode reason; candidate).
+- **No consensus.** A matter the team has not reached consensus on is not shown as a decision the team reached (domain map, Consensus decisions & escalation; common consensus contract, guarantees 1 and 3).
+- **Reopening.** A decision is reopened only by the team's consensus (conflict 8, A).
 - **Legal hold.** The retention schedule and legal holds reach "the records each team keeps itself", and "whoever holds the record carries them out" (domain map, Decisions from review). The decision record is not disposed of while a hold covers it.
 
 Not settled; each is an open question:
 
 - How the outcome of a deadlock is recorded when the CEO or the CTO decides it, and how a decision on Governance's list of CEO and CTO decisions is recorded.
 - Whether a decision that names a person, or that concerns people's employment, is recorded here, and with what.
-- How a recorded decision is revisited, changed or replaced.
 - How long the decision record is kept.
 
 ## Rules it depends on
