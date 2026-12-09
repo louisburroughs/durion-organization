@@ -35,7 +35,7 @@ Promises the corporation that a card chargeback or payment dispute raised throug
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A chargeback or payment dispute | That the billing provider reports one on a customer's payment | Billing service provider (external party, through Revenue collection & billing operations' anti-corruption layer) | yes, where the customer is an individual | always |
-| The facts of the customer's account and service | The evidence for the response | The Product Team concerned (graph). Open: no context-map row; who supplies it is a parked role question (entry, open question 2) | yes, may name the customer or a contact | for a response |
+| The facts of the customer's account and service | The evidence for the response | Sales & customer contracts (Product Team), by its evidence-supply step drawn from the contract register (Go-to-Market 16). Open: no context-map row; which role supplies it is a parked role question (entry, open question 2) | yes, may name the customer or a contact | for a response |
 | That the billing provider hands the chargeback back | The hand-back that makes it a legal claim | Billing service provider | yes, as above | for a hand-over to Disputes & claims |
 | The provider's decision on the chargeback | Won or accepted | Billing service provider | yes, as above | to record the outcome |
 | A role holder's approval of a large chargeback or of a hand-over | The approval the graph's mode reason names | Billing operations specialist | no | Open: the limits are not set; whether a hand-over needs it is open (entry, open questions 3 and 4) |
@@ -62,11 +62,11 @@ Promises the corporation that a card chargeback or payment dispute raised throug
 
 1. A chargeback not handed back stays in Revenue collection & billing operations and is not handed to Disputes & claims ("A chargeback the billing provider has not handed back stays here").
 2. A chargeback the billing provider hands back is handed to Disputes & claims with the evidence gathered for it, and is no longer handled as routine here ("A chargeback handed back by the billing provider goes to Disputes & claims as a legal claim"). Lawsuit and claim intake records it as a claim on the hand-back alone (Go-to-Market 17).
-7. Evidence for a response is asked of Sales & customer contracts, drawn from the contract register ("Chargeback evidence is asked of Sales & customer contracts"; Go-to-Market 16).
 3. The response to a routine chargeback goes through the billing provider, and its outcome is recorded here ("A routine chargeback is answered through the billing provider and its outcome recorded").
 4. Reversed revenue and dispute costs are passed to Accounting & financial reporting; nothing in the books is changed here ("The outcome reaches the books, which are not changed here"; books policy).
 5. No service credit or refund is issued for a chargeback ("A chargeback is not issued as a refund"; [Refund and credit issuance](../capabilities/refund-and-credit-issuance.md), Exceptions).
-6. Asking a Product Team for evidence is a request for facts, never an approval gate on the team (context-map design rule; no scenario).
+6. Asking a Product Team for evidence is a request for facts, never an approval gate on the team (context-map design rule; "Chargeback evidence is asked of Sales & customer contracts").
+7. Evidence for a response is asked of Sales & customer contracts, drawn from the contract register ("Chargeback evidence is asked of Sales & customer contracts"; Go-to-Market 16).
 
 ## Error behaviour
 

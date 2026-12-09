@@ -55,10 +55,12 @@ Promises outside audiences, and the corporation, that what is said in Durion's n
 4. A communication under a product brand is not made here; it stays with the Product Team (policy, point 2). No scenario.
 5. In a declared emergency the approved outside message reaches the Product Team, and delivery to the team's own customers stays the team's ("In a declared emergency the Product Team delivers the approved outside message to its own customers").
 6. The communication decides nothing about its matter: it does not decide, sign or close a sale. No scenario.
+7. A notice about a company-level transaction or a product sale may be prepared during negotiation and is sent only after signature; nothing is announced before signature (Strategy & Governance 9).
+8. The disclosure gate gives one decision in Disclosure policy, with Compliance's check as an input, and the communication is released only on it (Strategy & Governance 10).
 
 ## Error behaviour
 
-Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); all below are new with this contract.
+Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); all below are new with this contract. `mgmt.not-ready.transaction-not-signed-before-announcement` is added by Strategy & Governance 9 and replaces `mgmt.undecided.sale-announcement-timing`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -70,7 +72,7 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | No rule says who approves this kind of message | `mgmt.undecided.communication-approver-by-kind` | Nothing is released | Stops and raises the open question (entry, open question 1) |
 | The channel or the audience for the release is needed and not decided | `mgmt.undecided.communication-channel-and-audience` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
 | A released communication is to be corrected or withdrawn | `mgmt.undecided.communication-correction-or-withdrawal` | The communication stays as released | Stops and raises the open question (entry, open question 5) |
-| A sale or spin-off is to be announced and no rule says whether it may be before signature or closing | `mgmt.undecided.sale-announcement-timing` | Nothing is released on an assumption | Stops and raises the open question (entry, open question 2) |
+| A notice about a transaction or a product sale is to be sent before signature | `mgmt.not-ready.transaction-not-signed-before-announcement` | Nothing is released before signature (guarantee 7) | Waits for signature; the notice can be prepared meanwhile |
 | A communication is asked about and none is recorded | `mgmt.not-found.communication-not-found` | Nothing is returned | Checks whether the matter was brought |
 
 ## Rules enforced
@@ -87,7 +89,7 @@ Edges inside `mgmt:journey/product-sale-or-spin-off`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Corporate communications | requires | Disclosure policy (`mgmt:capability/disclosure-policy`) | Precondition 3: a communication is released only when it has passed the disclosure gate, whose Governance half is the check against the disclosure policy (both in stage 7) |
-| Product sale and spin-off (`mgmt:capability/product-sale-and-spin-off`) | precedes | Corporate communications | The sale is decided and led from stage 1; it is announced in stage 7. Not `requires`: whether the announcement rests on the decision, the signature or the closing is open |
+| Product sale and spin-off (`mgmt:capability/product-sale-and-spin-off`) | precedes | Corporate communications | The sale is decided and led from stage 1; it is announced in stage 7, after signature (Strategy & Governance 9). The graph's edge to the signature is in the graph notes of the Strategy & Governance pass 1 |
 
 The edge from Above-limit contract signature (precedes) is in that capability's contract.
 

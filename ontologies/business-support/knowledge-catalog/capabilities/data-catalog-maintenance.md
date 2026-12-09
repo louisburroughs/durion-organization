@@ -14,6 +14,7 @@ sources:
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/capability/records-production
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
 ---
 
 # Data catalog maintenance
@@ -61,6 +62,7 @@ Settled by a recorded source:
 - **The catalog collects, hands over and grants nothing.** Records are found, collected and handed over only in Records production, with the Records manager's approval of each hand-over; a restricted repository is reached only with access granted in Identity & access management ([Records production](records-production.md); [policy](../policies/access-follows-access-policy.md)). *Proposed* wording: the graph description gives the catalog no other part.
 - **The retention schedule and legal holds still reach the data the catalog describes**, carried out by whoever holds it ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)). The catalog places, lifts and disposes of nothing.
 - **Each fact has one owning record; the other only refers to it** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 17). The data catalog owns business data assets; the Technical Team's registry owns models and lists data assets by reference. Where two records disagree, the owner's side changes, and the Data steward approves catalog changes. Licence and decision records need agreement from `bss-legal`, `tech-architecture-standards` and `tech-knowledge-engineering`. Whether the Data steward's approval covers every entry (which would contradict the entry above and the graph's AI-autonomous mode) or only changes that settle a disagreement is open (open question 9).
+- **Neither the catalog nor the Shared semantic model registry changes the other automatically** (Technical steward survey, Knowledge Engineering 5, decided 7 December 2026): a comparison lists the differences, the retirement of a data asset in the catalog triggers the comparison, and the model's governing team is told. The registry's side of the comparison is `tech-knowledge-engineering`'s.
 
 Not settled; each is an open question:
 

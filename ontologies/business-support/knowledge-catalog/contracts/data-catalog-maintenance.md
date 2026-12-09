@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
 ---
 
 # Data catalog maintenance: capability contract
@@ -61,6 +62,7 @@ No data asset, record or personal data is written into this ontology repository.
 6. The catalog places, lifts and disposes of nothing; the retention schedule and legal holds go on reaching the data it describes, carried out by whoever holds it (entry, Exceptions; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`). *Proposed* shape; no scenario covers it.
 7. Each fact has one owning record and any other record only refers to it: the catalog owns business data assets; the Technical Team's registry owns models and lists data assets by reference to the catalog ("Each fact has one owning record"; Data Management & Security 17).
 8. Where the catalog and another record disagree, the owning record's side changes and the other is brought to refer to it; a change to the catalog made to settle a disagreement is approved by the Data steward ("Where two records disagree, the owner's side changes"; Data Management & Security 17). How this sits with guarantee 1 and the graph's AI-autonomous mode is open (open question 8).
+9. The catalog does not change the registry automatically, and the registry does not change the catalog; the retirement of a data asset triggers a comparison that lists the differences, and the model's governing team is told ("A data asset's retirement triggers a comparison with the registry"; Knowledge Engineering 5).
 
 ## Error behaviour
 

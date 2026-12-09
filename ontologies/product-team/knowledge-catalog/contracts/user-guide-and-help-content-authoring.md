@@ -68,6 +68,8 @@ Promises Customer support, the team's launch readiness check and, through public
 7. Approved content is published from one source, both to the support desk's help centre and as in-product help, and to any further channel the team has added; the two never hold different versions ("Approved help content is published from one source to the help centre and in-product help"; Shared Operations other 19, answered by Customer Experience).
 8. No content is approved without an accessibility check made here, using Product design & UX's Accessibility design and the Technical Team's accessibility practice guidance ("Help content is checked for accessibility when it is approved"; Customer Experience 11; Go-to-Market 11).
 
+9. When Help content currency finds content affected by a catalog change ahead of behaviour, this capability rewrites it, approved in step with the catalog; it is published at release, and reverts on a rollback ("Content found lagging is rewritten here and published at release"; steward survey, Product Ontology 14).
+
 It promises nothing about which accessibility standard binds in law, about the disclosure gate, or about content already published from a corrected entry (open questions 1, 6 and 8).
 
 ## Error behaviour
