@@ -12,7 +12,8 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 12)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 12),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
 # Roles named here are candidate roles from the graph; none is agreed.
@@ -63,6 +64,14 @@ Feature: Signature routing
     When the contract is put forward for signature routing
     Then the check confirms only that the supplier risk result is on record
     And it does not judge the result
+
+  Scenario: A Product Team's own vendor contract within its limits needs no Procurement supplier risk result
+    Given a Product Team's own vendor contract, within the team's limits
+    And the vendor is not one every product depends on
+    When the contract is put forward for signature routing
+    Then the check confirms only that the results that apply to that route are on record
+    And it neither asks for a supplier risk result from Procurement nor stops for the lack of one
+    And it does not judge any result the team made and keeps itself
 
   Scenario: A sale's terminations and assignments go straight to Management Team signature
     Given a termination or an assignment prepared for a product's sale

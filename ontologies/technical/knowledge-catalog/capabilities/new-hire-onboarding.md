@@ -15,6 +15,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
 ---
@@ -55,7 +56,7 @@ Whether onboarding ends there or only when a development plan and a mentor are i
 
 Settled by a recorded decision (Technical steward survey, 7 December 2026):
 
-- A person whose placement the role holder has decided (no further selection) but whom the Technical Team has not admitted by consensus, with no comparison, is not onboarded and is not a member (Talent Development 7; conflict 7). How a declined placement returns stays open (Management, Employment & separation). Needs agreement from `tech-team-management` and `mgmt-human-resources`.
+- A person whose placement the role holder has decided (no further selection) but whom the Technical Team has not admitted by consensus, with no comparison, is not onboarded and is not a member (Talent Development 7; conflict 7). Decided 9 December 2026 (open point P1): a declined placement returns to `mgmt:capability/technical-team-placement` (Talent acquisition) as an uncompleted placement; the role holder decides again, and the person's employment is unchanged. No applicant record is created and the person is not put on a Technical journey. For a developing employee proposed by themselves or their team, the person is told of the decline and their own team's route continues as before.
 - A hire the Technical Team selected itself in its own hiring skips placement and is onboarded on the team's own selection (Management steward survey, Human Resources 8). The same decision says a placed person needs no further team selection; whether admission by consensus is such a selection is left to the steward.
 - Lab access is not granted here: it is granted in Identity & access management on a request made as part of Sandbox provisioning, and the person joins an existing sandbox (Talent Development other 14). Needs agreement from `bss-data-management-security`.
 

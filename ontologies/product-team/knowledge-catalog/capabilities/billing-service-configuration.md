@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 ---
 
 # Billing service configuration (Product Team)
@@ -56,7 +57,7 @@ Settled by a recorded rule, a decision, or resting on the candidate mode:
 - A proposed hand-over goes nowhere until the Pricing steward approves it; a declined proposal is not sent (mode; candidate).
 - The team does not configure the billing service itself; Revenue collection & billing operations configures what is handed over and does not re-check the price (steward survey, Go-to-Market 5). A re-check of the price would be an approval gate, which the context-map rules exclude.
 - A changed price or plan does not reach existing customers at once: they keep their terms until renewal, and Customer success & accounts moves them then (steward survey, Go-to-Market 14).
-- The approved offering is what is handed over and configured: the price, the plan and the self-service first fee. A first fee the paying customer starts, within that offering, runs unattended; a person confirms any irreversible or outward effect beyond it, such as a refund, a write-off or a charge outside the plan. This is the rule of Management decision SO 15 (conflict 15). A cap on amounts is optional and none is chosen.
+- The approved offering is what is handed over and configured: the price, the plan and the self-service first fee. A first fee the paying customer starts, within that offering, runs unattended; a person confirms any irreversible or outward effect beyond it, such as a refund, a write-off or a charge outside the plan. This is the rule of Management decision SO 15 (conflict 15). No separate cap is required: the approved offering bounds a first fee, and a start outside the approved offering goes to a person. If the owner of billing sets a cap, it is one optional value in `mgmt:capability/billing-service-configuration` (Revenue collection & billing operations), and a person confirms any charge above it; it is an exception threshold, not a second pricing limit, and the team's own price and plan decisions stay within the one team pricing limit. No figure is recorded (open points, point 3).
 
 Not settled; each is an open question:
 
@@ -91,5 +92,5 @@ Not settled; each is an open question:
 4. What is done when a configuration is found wrong after customers were billed: credits and refunds are decided in Customer success & accounts and issued by central billing; nothing links a configuration error to them.
 5. When the secondary mode (deterministic) applies, that is, which hand-overs need no approval.
 6. What law applies to how a price is charged and shown, and to sales tax on a plan (US states, which are not listed; then Canada). Not in the RAG; no rule is stated.
-7. Whether a card charge with no person present is an "outward" effect is for `mgmt-finance-investor-relations`, not decided here. No cap on amounts is set (conflict 15: optional, no figure).
+7. Whether a card charge with no person present is an "outward" effect is for `mgmt-finance-investor-relations`, not decided here. Settled (open points, point 3): no separate cap on a first fee is required; the approved offering bounds it, a start outside the offering goes to a person, and an optional cap, if the owner of billing sets one, is one value in `mgmt:capability/billing-service-configuration` with a person confirming any charge above it. No figure is recorded.
 8. No context-map row carries the hand-over from Pricing & subscriptions to Revenue collection & billing operations; the only row between them is "billing data".

@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 ---
 
 # Subscription order handling
@@ -36,7 +37,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Pricing steward (`pt:role/pricing-steward`).
 - Contributing: Customer success partner (`pt:role/customer-success-partner`): "Renewal and expansion changes and the ending of subscriptions at off-boarding"; Delivery engineer (`pt:role/delivery-engineer`): "Passage of orders through the embedded billing integration"; Retirement coordinator (`pt:role/retirement-coordinator`): "Ending of subscriptions on product retirement".
-- A self-service order, and its first fee by card or prepayment, run with no person from Durion present (steward survey, Go-to-Market 4), within the approved offering (price, plan and self-service first fee) and under Management decision SO 15 (conflict 15): a person confirms any irreversible or outward effect beyond it, such as a refund, a write-off or a charge outside the plan. A cap on amounts is optional; none is set.
+- A self-service order, and its first fee by card or prepayment, run with no person from Durion present (steward survey, Go-to-Market 4), within the approved offering (price, plan and self-service first fee) and under Management decision SO 15 (conflict 15): a person confirms any irreversible or outward effect beyond it, such as a refund, a write-off or a charge outside the plan. No separate cap is required: the approved offering bounds the first fee, and a start outside the approved offering goes to a person. If the owner of billing sets a cap (one optional value in `mgmt:capability/billing-service-configuration`), a person confirms any charge above it; it is an exception threshold, not a second pricing limit. No figure is recorded (open points, point 3).
 
 ## How it is done
 

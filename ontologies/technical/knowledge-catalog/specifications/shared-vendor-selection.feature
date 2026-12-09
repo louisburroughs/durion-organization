@@ -10,7 +10,8 @@
 #          ontologies/technical/domain-models/context-map.md (Management Team, "Selection of vendors every
 #          product depends on"),
 #          ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
 # rules: tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement,
 #        mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Not covered, because undecided: what makes a vendor one every product depends on; who besides the
@@ -48,11 +49,12 @@ Feature: Shared vendor selection
     And the choice is handed over to Procurement for contracting
     And the contract with the earlier vendor stays held in Procurement until it is closed there
 
-  Scenario: Procurement selects only among vendors the Technical Team has evaluated
+  Scenario: Procurement confirms the vendor checks and contracts with the recommended vendor
     Given the Technical Team has recommended a vendor for a component every product depends on
-    When Procurement selects the vendor to contract
-    Then the vendor is one the Technical Team has evaluated
+    When Procurement confirms that the supplier risk assessment and exit plan are met and contracts with the vendor
+    Then the vendor is the one the Technical Team recommended
     And the Technical Team's choice binds on technical fit
+    And Procurement's confirmation is of the checks, not of the Technical Team's choice
     And the supplier risk assessment and exit plan are conditions of signing
 
   Scenario: A vendor that fails the vendor checks returns to the Technical Team

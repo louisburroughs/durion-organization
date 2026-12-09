@@ -25,6 +25,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 17)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
 ---
 
 # Graduate intake: capability contract
@@ -69,7 +70,7 @@ Promises a graduate hire whose placement in the Technical Team the role holder d
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A graduate is put to intake who has not been handed to the Technical Team as an employee | `tech.not-ready.person-not-handed-over` (existing code) | The graduate is not received (guarantee 3) | Waits for the hand-over from Talent acquisition; hiring stays within corporate procedures |
-| The graduate's placement has been decided and the Technical Team has not admitted the graduate by consensus | `tech.not-ready.person-not-admitted-by-team` | The graduate is not received (guarantee 5) | Leaves the admission to the team's consensus in Membership & hiring |
+| The graduate's placement has been decided and the Technical Team has not admitted the graduate by consensus | `tech.not-ready.person-not-admitted-by-team` | The graduate is not received (guarantee 5) | Leaves the admission to the team's consensus in Membership & hiring; if the team declines, the placement returns to `mgmt:capability/technical-team-placement` as an uncompleted placement (open point P1) and nothing starts here |
 | Feedback on a graduate is to go to a research partner and the Management Team has not agreed the partnership, or no research agreement is in place | `tech.not-ready.research-partnership-not-agreed` | Nothing is told (guarantee 6) | Leaves the partnership to Research partnership coordination and the Management Team's agreement |
 | A new hire is put to intake and it is in doubt whether the person is a graduate hire | `tech.undecided.graduate-hire-not-defined` | Nothing is recorded under graduate intake; New-hire onboarding is not affected | Stops and raises the open question (entry, open question 4) |
 | Intake is to be recorded as ended and no Onboarding guide is assigned or no initial assessment is scheduled | `tech.not-ready.guide-or-initial-assessment-not-arranged` | The graduate hire is not passed on as received (guarantees 1 and 2) | Assigns a guide, or schedules the assessment with the Capability assessor |
@@ -107,7 +108,7 @@ No edge to Member selection (Technical Team), Employee record keeping, Employmen
 
 ## Open questions
 
-1. *Closed (Talent Development 7):* intake comes after the role holder decides the placement and the team admits the person by consensus, with no comparison (conflict 7; how a declined placement returns stays open, Management, Employment & separation); it takes no part in stage 1 identification. The Management graph still has it in stage 1.
+1. *Closed (Talent Development 7):* intake comes after the role holder decides the placement and the team admits the person by consensus, with no comparison (conflict 7; a declined placement returns to `mgmt:capability/technical-team-placement` as an uncompleted placement and starts nothing here: open point P1, 9 December 2026); it takes no part in stage 1 identification. The Management graph still has it in stage 1.
 2. *Closed (Talent Development 7):* the team admits by consensus. Still open: which capability in Membership & hiring records the admission, for `tech-team-management` to name.
 3. What a graduate hire is, and where the fact comes from (entry, open question 4): precondition 3 and the second input are open.
 4. The external-party row (entry, open questions 2 and 5): partly settled. A university is a separate kind of party handled here (Experimentation & Innovation 11); feedback is given from Talent Development's facts, and to a research partner only after Management agreement and a research agreement (Talent Development 11; needs agreement from `mgmt-strategy-governance`). What may be shared about a named graduate stays open; `tech.undecided.graduate-source-exchange-not-defined` stands in for that only. No law is stated; evidence is needed for the US (federal and the states involved, not listed) and Canada.

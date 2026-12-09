@@ -14,6 +14,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
 ---
 
 # Offering filings
@@ -94,7 +95,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. **Settled (Finance & Investor Relations 14, 7 December 2026):** New investor relations submits offering filings after outside counsel prepares them and the compliance gate clears them; every outward raise document passes the gate; Compliance takes over any regulator inquiry. Stage 6 drops Regulatory filings and inspections unless another notice falls due (a graph change, listed in the knock-on notes).
 2. Which filings an offering needs, with which regulators, and by when. No source in the RAG; the states where investors are located are not listed.
-3. **Route settled (conflict 26, confirmed 9 December 2026):** counsel for financing documents and offering filings is engaged through Corporate purchasing (Procurement), instructed by Finance & Investor Relations, with the checks in proportion and urgent engagements not gated; Business Support's Legal supports the terms. Risk & Compliance's route for disputes and inquiries is unchanged; Compliance leads regulator inquiries; a financing that becomes a dispute passes to Disputes & claims. No role id is added. Still open: which Finance & Investor Relations subdomain instructs (New investor relations or Capital planning); the context map still links External legal counsel to Governance, Compliance and Disputes & claims only.
+3. **Route settled (conflict 26, confirmed 9 December 2026):** counsel for financing documents and offering filings is engaged through Corporate purchasing (Procurement), instructed by Finance & Investor Relations, with the checks in proportion and urgent engagements not gated; Business Support's Legal supports the terms. Risk & Compliance's route for disputes and inquiries is unchanged; Compliance leads regulator inquiries; a financing that becomes a dispute passes to Disputes & claims. No role id is added. **Instructing subdomain settled (point 5, confirmed 9 December 2026):** by the matter, one instructing subdomain is named and recorded for each engagement, and Finance & Investor Relations decides which applies. For an offering to new investors it is New investor relations; a matter spanning two subdomains still has one named. Legal advises and does not instruct. The context map still links External legal counsel to Governance, Compliance and Disputes & claims only (a context-map change, listed in the notes).
 4. **Settled (Finance & Investor Relations 15):** an investor is committed once the financing documents are signed; the handover follows the receipt of the capital (stage 8 after 7); filing timing follows the law, not the receipt; if capital falls short the investor stays with New investor relations.
 5. What is handed over, and what the investor record holds.
 6. Whether a filing names persons, and which safeguards then apply.

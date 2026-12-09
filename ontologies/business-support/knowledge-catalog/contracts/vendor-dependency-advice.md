@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 ---
 
 # Vendor dependency advice: capability contract
@@ -68,6 +69,8 @@ Promises a Product Team that asks for it advice on a vendor its product depends 
 6. No advice on a fallback source or a way out is prepared for a vendor every product depends on; the team is told that its supplier risk and exit planning sit in Procurement (Management Team). Scenario: "A vendor every product depends on is not advised on as a team vendor".
 7. Where the advice follows a vendor incident, it draws on the summary of the incident's outcome and the notification decision and never on the incident record. Scenario: "Advice after a vendor incident draws on a summary, not the incident record"; Procurement Advisory 10.
 8. What crosses to the team is advice only, never a draft plan: the team's dependency assessment and exit plan are drafted and approved in Team vendor exit planning (`pt:capability/team-vendor-exit-planning`), and the decision on what to prepare (stage 5 of `bss:journey/vendor-dependency-preparation`) is the team's. Advice on the way out from a vendor already failing is Renewal and exit advice's. Scenario: "The team decides what to prepare; the advice plans nothing and ends nothing". Product Team decisions-steward-survey.md, Finance 15.
+
+9. For a team's own vendor, a Procurement supplier risk result is not needed and nobody outside the team approves the team's result; on the team's request the capability gives supplier-risk guidance and a checklist as advice, and the team makes and keeps its own result. Scenario: "A team asks for supplier-risk guidance on its own vendor". OUTCOME.md, point 2.
 
 It promises nothing about what makes a vendor one the product cannot run without (Open question 6).
 

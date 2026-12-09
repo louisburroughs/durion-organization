@@ -141,7 +141,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a selection holds beyond the vendor chosen, and so what is handed over, is open (contract open question 8). Decided (OUTCOME.md, conflict 22): what is handed over is the Technical Team's recommendation; Procurement selects only among vendors the Technical Team has evaluated, and a vendor that fails the supplier risk assessment or exit plan returns to the Technical Team (contract guarantee 8)."
+    open_note: "What a selection holds beyond the vendor chosen, and so what is handed over, is open (contract open question 8). Decided (OUTCOME.md, conflict 22): what is handed over is the Technical Team's recommendation; Procurement confirms the vendor checks (not the Technical Team's choice) and contracts with the vendor (open point P4), and a vendor that fails the supplier risk assessment or exit plan returns to the Technical Team (contract guarantee 8)."
 
   - id: "tech:operation/shared-vendor-selection/read-vendor-selection"
     purpose: "Read which vendor has been selected for a component every product depends on."

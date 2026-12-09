@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 ---
 
 # Team vendor exit planning
@@ -37,7 +38,7 @@ The graph relates the capability to five subdomains outside its own:
 - **Vendor management** (Business Support Team): vendor-management advice, over the context-map row "Purchasing & outside services | sourcing and vendor advice | Into the Product Team".
 - **Procurement** (Management Team): "the vendors every product depends on, with their supplier risk and exit planning". The context-map row "Purchasing & outside services | Contracts with vendors every product depends on | Into the Product Team" carries the contracts; no row carries supplier risk or exit plans either way (open question 4).
 - **SRE** (Product Team, Product Development domain): "source of which vendor services the product's reliability depends on". No context-map row carries it (open question 4).
-- **Enterprise risk** (Management Team): "destination of supplier risk the team reports". No context-map row carries it (open question 4).
+- **Enterprise risk** (Management Team): "destination of supplier risk the team reports". Decided 9 December 2026 (open point 2): a team vendor's risk reaches Enterprise risk through the team's own risk report; the team makes and keeps its own supplier risk result, with Procurement Advisory's guidance and checklist on request, and nobody outside the team approves it. No context-map row carries the report yet (open question 4).
 - **Automation & agent tooling** (Technical Team): "watch on AI model providers; notice to the team when a model changes or is ending" (domain map, Decisions from review, "Who watches the risk from AI agents and from the AI model providers they depend on?"). The notice goes to Product engineering, which passes it to Purchasing & outside services and to SRE inside the team; each Product Team records the AI models it depends on with the components it ships (steward survey, Finance other 18). No context-map row inside the team yet carries the notice from Product engineering to this subdomain (open question 4).
 
 The vendors themselves are external parties ("Outside service providers | Purchasing & outside services | services within limits | Two-way"), met through an anti-corruption layer.

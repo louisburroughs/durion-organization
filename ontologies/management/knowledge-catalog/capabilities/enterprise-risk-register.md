@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/contract/capital-planning-to-enterprise-risk-financial-exposure
   - mgmt:catalog/contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
   - mgmt:catalog/contract/team-failure-determination
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 ---
 
 # Enterprise risk register
@@ -75,6 +76,7 @@ No catalog rule governs this capability yet. It rests on:
 
 - `mgmt:journey/portfolio-review-cycle`, stage 2, "Collection of risk signals".
 - `mgmt:journey/enterprise-risk-reporting-cycle`, stages 1 and 2; `mgmt:journey/risk-treatment`, stage 1.
+- A Product Team's own vendor contract, within the team's limits, needs no Procurement supplier risk result; that vendor's risk reaches the register through the team's own risk report. Enterprise risk produces no per-vendor result and, if Procurement records one for a team vendor on request, takes it only as an input to the aggregate view (decided 9 December 2026, open point 2). A Compliance screening of a team vendor on request (Risk & Compliance 12) is separate from supplier risk.
 - Also, per the journey maps, wherever a domain or team reports a risk: people risk, fraud risk, supplier and continuity risk, insurance, declared emergencies, the customer data loss report and the AI agent risk report (Management); security risk and team risk (Business Support); technical risk and team risk (Technical Team); financial risk, delivery risk and product risk (Product Team).
 
 ## Specification

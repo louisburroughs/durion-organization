@@ -7,7 +7,8 @@
 #          ontologies/management/domain-models/journey-map.md (Placing a person in the Technical Team),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8, Human Resources 9),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
 # rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: who proposes a developing employee and with whose consent; what the placement changes in the
 # employment record, the agreement and pay; a placement that is withdrawn; whether a placement may be
@@ -54,6 +55,22 @@ Feature: Technical Team placement
     Then the person is not put through the Technical Team's own selection
     And the Technical Team admits the person by consensus, as admission to the team
     And admission carries no comparison
+
+  Scenario: A declined placement returns for a new decision
+    Given a person has been placed in the Technical Team by a role holder's decision
+    When the Technical Team declines to admit the person
+    Then the placement returns to Technical Team placement as an uncompleted placement
+    And the People and pay framework steward decides again: another placement, or the person stays where they are
+    And the person's employment is unchanged
+    And the Technical Team's decline is recorded with a team-level reason and no comparison of people
+    And no applicant record is created
+    And the person is not put on a Technical Team journey
+
+  Scenario: A further placement into the same team is a new admission
+    Given the Technical Team has declined a placement of a person
+    When a further placement of the person into the same team is asked for
+    Then the Technical Team admits or declines by a new consensus, not as an appeal
+    And the Technical Team decides whether and when a further placement may be asked
 
   Scenario: A hire the Technical Team selected itself skips placement
     Given the Technical Team has selected a person through its own hiring

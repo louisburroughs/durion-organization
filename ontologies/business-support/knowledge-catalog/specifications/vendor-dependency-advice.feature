@@ -59,6 +59,13 @@ Feature: Vendor dependency advice
     Then no advice on a fallback source or a way out is prepared for that vendor
     And the team is told that supplier risk and exit planning for that vendor sit in Procurement, in the Management Team
 
+  Scenario: A team asks for supplier-risk guidance on its own vendor
+    Given the vendor the team asks about is the team's own and not one every product depends on
+    When the team asks the Business Support Team for supplier-risk guidance on that vendor
+    Then the team receives supplier-risk guidance and a checklist as advice
+    And the team makes and keeps its own supplier risk result
+    And no Procurement result is required and nobody outside the team approves the team's result
+
   Scenario: Advice after a vendor incident draws on a summary, not the incident record
     Given the team's vendor has had a security or data incident
     And a summary of the incident's outcome and the notification decision has been passed on

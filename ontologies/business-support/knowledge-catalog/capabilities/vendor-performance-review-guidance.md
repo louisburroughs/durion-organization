@@ -17,6 +17,7 @@ sources:
   - pt:catalog/contract/team-vendor-management
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 ---
 
 # Vendor performance review guidance
@@ -67,6 +68,8 @@ Settled by a recorded source:
 - **The capability is asked to review, rate or judge the vendor, or to agree actions with it.** It does not. The review against what was agreed and the agreement of actions with the vendor are the team's own (`bss:journey/vendor-performance-review`, stages 2 and 4, Team vendor management).
 - **The vendor is Business Support's own outside training provider.** The People-practice trainer reviews it in Training provider review (People-practice training & materials), and decides fit and buys the programme from the Business Support Team's agreed budget within the Management Team's limits. This capability gives guidance only when the trainer asks; the review is never held here and never waits on it (People Enablement 8 and 9).
 - **The review turns on what the signed contract obliges the vendor to do.** A reading of the contract is Contract obligation advice, in Contract support, given by the third-party expert service and approved by the Contract counsel (policy `legal-advice-from-third-party-expert-service`; `bss:journey/vendor-performance-review`, stage 2). This capability gives no reading of its own.
+
+- **The review touches the supplier risk of a team's own vendor.** On request the guidance includes supplier-risk guidance and a checklist for the team's own vendor, as optional advice. The team makes and keeps its own result; no Procurement result is required for the team's own vendor contract and nobody outside the team approves it (open-point decision 2, 9 December 2026, `ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md`). Procurement (Management Team) produces the result only for the corporation's own purchases and the vendors every product depends on.
 
 Not settled; each is an open question:
 

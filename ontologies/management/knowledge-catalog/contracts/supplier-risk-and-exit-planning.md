@@ -24,6 +24,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 12)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
 ---
 
 # Supplier risk and exit planning: capability contract
@@ -55,8 +57,8 @@ Promises the Management Team and every team that depends on a vendor that a supp
 
 ## Preconditions
 
-1. The vendor is identified. For a vendor every product depends on, the Technical Team has recommended it and Procurement has selected it among the vendors the Technical Team evaluated ("The risk of losing a vendor every product depends on is assessed and accepted"; conflict 22); for a corporate vendor, it has been chosen or is managed in Procurement (entry, "Starts when").
-2. The vendor is not a Product Team's own (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2; "A Product Team's own vendor is not assessed in Procurement").
+1. The vendor is identified. For a vendor every product depends on, the Technical Team has recommended it and its choice binds on technical fit, and Procurement confirms the vendor checks and contracts with the vendor ("The risk of losing a vendor every product depends on is assessed and accepted"; conflict 22; open point 4); for a corporate vendor, it has been chosen or is managed in Procurement (entry, "Starts when").
+2. The vendor is the corporation's own or one every product depends on, and not a Product Team's own (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2; "A Product Team's own vendor is not assessed in Procurement"; open point 2).
 3. For an exit plan to be prepared: a supplier risk assessment has been accepted for the vendor ("An exit plan is prepared for a vendor Durion depends on"). *Proposed shape:* the order comes from the scenario, not from a recorded rule.
 4. For an assessment or plan to stand for a vendor every product depends on: the CTO has agreed (Shared Operations 5; "Without the CTO's agreement nothing stands for a vendor every product depends on").
 5. For an assessment to be accepted: the risk is within the risk appetite (Shared Operations 5; "A risk above the appetite is not accepted").

@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 ---
 
 # Billing service configuration
@@ -60,7 +61,7 @@ Settled by a map, a decision or a catalog entry:
 - The contract and the relationship with the billing provider are not held here; they sit in Procurement (Decisions from review, shared vendor).
 - Prices and plans are the Product Team's to set within the pricing limit: configuration does not weigh, approve or refuse a team's agreed prices (Product Team domain map, Pricing & subscriptions; an interface to a Product Team is never a routine approval gate).
 - Sales tax is handled by the billing provider (domain map, Tax & statutory filings).
-- Configuration changes stay approved by a role holder (mode above). Collecting a customer-started first fee within the approved offering runs unattended in billing operations once configured; Shared Operations 15 is named here: a person confirms any irreversible or outward effect beyond that (conflict 15). A cap on unattended charge amounts is optional and has no figure.
+- Configuration changes stay approved by a role holder (mode above). Collecting a customer-started first fee within the approved offering runs unattended in billing operations once configured; Shared Operations 15 is named here: a person confirms any irreversible or outward effect beyond that (conflict 15). No separate cap is required: the approved offering bounds the first fee, and a start outside it goes to a person (point 3, confirmed 9 December 2026). If the owner of billing sets a cap on unattended charge amounts, it is one optional value held in this capability's configuration, a person confirms any charge above it, and no figure is recorded here. It is an exception threshold, not a second pricing limit.
 
 Not settled; each is an open question:
 

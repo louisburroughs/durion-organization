@@ -26,6 +26,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 ---
 
 # Outside service contracting: capability contract
@@ -72,6 +73,7 @@ Promises a Product Team, and those who draft and sign for it, that the team's re
 7. The team reads Procurement's list of shared vendors first and considers a shared vendor that covers the need first, but is not bound to it; a shared vendor's contract stays with Procurement (scenario "Shared vendors are considered first but do not bind the team"; Finance 13; needs agreement from `mgmt-shared-operations`).
 8. The contract is tested against the delegated signature limit only by the one check in Contract support's signature routing, which this capability calls and keeps no check of its own; the check reads the value published in the service catalog, and routing above the limit is not an approval; above the limit the team may plan the contract and the Management Team decides it (scenario "A contract is tested by the one check of the limit"; Finance 11; Legal 1; Service Management 7).
 9. Hosting or a provider that Product engineering chose as an architecture choice is contracted for here, with the chosen provider; the choice is Product engineering's and the purchase this subdomain's (scenario "Hosting or a provider chosen in Product engineering is bought here"; Product Development 16).
+10. A team's own vendor contract, within the team's limits, needs no supplier risk result from Procurement; Signature routing checks only that the results that apply to that route are on record, without judging them. The supplier risk condition covers the corporation's own purchases and the vendors every product depends on, whose result Procurement produces (`mgmt:capability/supplier-risk-and-exit-planning`). On request Procurement Advisory gives the team guidance and a checklist; the team makes and keeps its own result, nobody outside the team approves it, and the team vendor's risk reaches Enterprise risk through the team's own risk report (scenarios "A team's own vendor within its limits needs no supplier risk result from Procurement" and "The team makes and keeps its own supplier risk result"; decided 9 December 2026, open point 2).
 
 It promises nothing about the provider's performance, or about payment: the Management Team's Payables pays (domain map).
 

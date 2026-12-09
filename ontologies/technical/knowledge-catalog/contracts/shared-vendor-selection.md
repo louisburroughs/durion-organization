@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
 ---
 
 # Shared vendor selection: capability contract
@@ -63,7 +64,7 @@ Promises Procurement, and every team whose product will depend on the vendor, th
 5. When a vendor must be replaced, the replacement is selected and handed over in the same way, and reselecting closes no contract: the earlier contract stays held in Procurement until it is closed there ("A replacement vendor is selected when the vendor of a shared component must be replaced"). Under Architecture & Standards 15 the new contract is signed before any product switches over, and the old one ends only when every product has switched or has an agreed fallback; each team approves its own release by consensus. None of that is done here.
 6. A Product Team's own outside service provider is never selected here ("A Product Team's own outside service provider is not selected here"; `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2).
 7. The selected vendor's service is made known for integration in Reusable frameworks & components (first scenario; context-map row "sourced or built components").
-8. The Technical Team's choice binds on technical fit. Procurement selects only among vendors the Technical Team has evaluated, holds the contract and signs; the supplier risk assessment and exit plan stay conditions of signing, and a vendor that fails them, or a different vendor Procurement wants, goes back to the Technical Team. Nothing is contracted that skips the vendor checks (decided 9 December 2026, conflict 22; "Procurement selects only among vendors the Technical Team has evaluated" and "A vendor that fails the vendor checks returns to the Technical Team"). The verb on Procurement's step is not decided.
+8. The Technical Team's choice binds on technical fit. Procurement confirms that the vendor checks (supplier risk assessment and exit plan) are met and contracts with the vendor: it holds the contract and signs, and Legal drafts. Its confirmation is of the checks, not of the Technical Team's choice. The supplier risk assessment and exit plan stay conditions of signing, and a vendor that fails them, or a different vendor Procurement wants, goes back to the Technical Team. Nothing is contracted that skips the vendor checks (decided 9 December 2026, conflict 22 and open point P4; "Procurement confirms the vendor checks and contracts with the recommended vendor" and "A vendor that fails the vendor checks returns to the Technical Team"). This applies to vendors every product depends on, not to a Product Team's own vendor choices.
 
 ## Error behaviour
 

@@ -11,6 +11,9 @@
 # Decided 9 December 2026 (conflict 10; ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md): this capability
 #          requires bss:capability/signature-routing for the one check and has none of its own; the signer is a Contract support
 #          role on Governance's list of delegated signatories.
+# Decided 9 December 2026 (open point 2; ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md):
+#          a team's own vendor contract within its limits needs no Procurement supplier risk result; Signature routing checks only
+#          that the results that apply to the route are on record, without judging them; the team makes and keeps its own result.
 # Not specified because undecided: whether engaging a provider or accepting
 #          terms needs the team's consensus; what follows when a commitment does not fit the budget; whether a team
 #          may hold a separate contract of its own with a shared vendor; renewals, terminations and notices.
@@ -82,6 +85,23 @@ Feature: Outside service contracting
     Given Product engineering has chosen hosting or a provider as an architecture choice
     When the choice needs a contract with the provider
     Then the Team purchasing coordinator asks for the contract here with the chosen provider
+
+  # Decision: open point 2. Needs agreement from mgmt-shared-operations.
+  Scenario: A team's own vendor within its limits needs no supplier risk result from Procurement
+    Given the provider is not a vendor every product depends on
+    And the contract is within the team's limits
+    When the contract is passed on for signature
+    Then no supplier risk result from Procurement is required
+    And Signature routing checks only that the results that apply to this route are on record
+    And Signature routing does not judge those results
+
+  # Decision: open point 2.
+  Scenario: The team makes and keeps its own supplier risk result
+    Given the team asks Procurement Advisory for supplier-risk guidance on its own vendor
+    When Procurement Advisory gives guidance and a checklist
+    Then the team makes and keeps its own supplier risk result
+    And nobody outside the team approves it
+    And the risk of the team vendor reaches Enterprise risk through the team's own risk report
 
   # Rule: bss contract contract-drafting, guarantee 6; bss policies/procurement-advice-is-advisory
   Scenario: Contract support leaves the deal with the team

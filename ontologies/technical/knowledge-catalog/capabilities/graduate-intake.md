@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 17)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
 ---
 
 # Graduate intake
@@ -75,7 +76,7 @@ Settled by a recorded decision or a catalog rule:
 
 Settled by the Technical steward survey, 7 December 2026:
 
-- **A graduate the team has not admitted is not received.** The role holder decides the placement and needs no further selection; the team then admits the person by consensus, "admission to the team", with no vacancy, applicant record, screening or comparison (Talent Development 7; conflict 7). How a declined placement returns stays open (Management, Employment & separation). Needs agreement from `tech-team-management` and `mgmt-human-resources`.
+- **A graduate the team has not admitted is not received.** The role holder decides the placement and needs no further selection; the team then admits the person by consensus, "admission to the team", with no vacancy, applicant record, screening or comparison (Talent Development 7; conflict 7). - **A declined placement starts nothing here.** Decided 9 December 2026 (open point P1): a declined placement returns to `mgmt:capability/technical-team-placement` (Talent acquisition) as an uncompleted placement; the role holder decides again, another placement or the person stays where they are. The person's employment is unchanged and Employment & separation holds the record only. No applicant record is created, and the person is not put on a Technical journey, so graduate intake and onboarding do not start. The Technical Team records the decline with a team-level reason and no comparison of people. A further placement into the same team is a new admission consensus, not an appeal; the Technical Team decides whether and when one may be asked.
 - **Nothing goes to a research partner without an agreed partnership and a research agreement;** feedback comes from Talent Development's facts (Talent Development 11). Needs agreement from `mgmt-strategy-governance`.
 - **Research partnership coordination is used in stage 4 of `tech:journey/graduate-intake` only where a recorded research partnership exists;** feedback to that partner needs Management agreement and a research agreement. A university graduates are hired from is not treated as a research partner (conflict 17; Experimentation & Innovation 11, Talent Development 11).
 
@@ -120,7 +121,7 @@ No law is stated here. Which rules bear on what an employer and a university or 
 
 1. *Closed (Talent Development 7):* intake takes no part in stage 1 of `mgmt:journey/technical-team-placement`; it receives after the role holder decides the placement and the team admits the person by consensus, with no comparison (conflict 7).
 2. **What crosses from universities.** Partly settled: a university graduates are hired from is a separate kind of party, and the relationship is handled in Talent Development (Experimentation & Innovation 11). Whether the row means a source of candidates (which would then reach Talent acquisition or Membership & hiring) or facts about a person is not recorded. No Management context-map row names universities.
-3. *Closed (Talent Development 7):* the role holder decides the placement and the Technical Team admits by consensus, with no comparison (conflict 7). Still open: how a declined placement returns (Management, Employment & separation), and which capability in Membership & hiring records the admission. Needs agreement from `tech-team-management` and `mgmt-human-resources`.
+3. *Closed (Talent Development 7):* the role holder decides the placement and the Technical Team admits by consensus, with no comparison (conflict 7). *Closed (open point P1, 9 December 2026):* a declined placement returns to `mgmt:capability/technical-team-placement` as an uncompleted placement (see Exceptions). Still open: which capability in Membership & hiring records the admission, for `tech-team-management` to name.
 4. **What a graduate hire is,** and how intake differs from the receipt of any other placed new hire. The placement contract passes on only whether the person is a new hire or a developing employee; nothing says a new hire is marked as a graduate.
 5. **Feedback on graduates.** Partly settled (Talent Development 11): feedback is given from Talent Development's facts, and to a research partner only after Management agreement and a research agreement; Research partnership coordination leaves stage 4 of `tech:journey/graduate-intake` unless a recorded research partnership exists (Experimentation & Innovation 11). What may be shared about a named graduate stays open.
 6. **What an intake record holds and which steps are deterministic.** The Technical Team keeps no personnel records in this repository, and the employment record stays with the Management Team; what the team itself may record about an incoming graduate is not stated.

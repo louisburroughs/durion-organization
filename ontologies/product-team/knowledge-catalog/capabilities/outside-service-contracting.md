@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 ---
 
 # Outside service contracting
@@ -75,6 +76,7 @@ Agreeing terms is not signing. The provider becomes a team vendor only once the 
 ## Exceptions
 
 - **The provider is a vendor every product depends on.** Procurement publishes which vendors are shared and holds their contracts (context-map row "Contracts with vendors every product depends on", Into the Product Team; [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md)). The team reads that list first and considers shared vendors first, but is not bound to them (Finance 13). A shared vendor's contract stays with Procurement.
+- **Supplier risk applies to shared vendors, not to the team's own vendor** (decided 9 December 2026, open point 2). The supplier risk condition covers the corporation's own purchases and the vendors every product depends on; Procurement (`mgmt:capability/supplier-risk-and-exit-planning`) produces its result. A team's own vendor contract, within the team's limits, needs no Procurement result. Signature routing checks only that the results that apply to that route are on record, without judging them, and no Product Team subdomain produces or judges a supplier risk result. On request, Procurement Advisory gives the team supplier-risk guidance and a checklist; the team makes and keeps its own result, and nobody outside the team approves it. The risk of a team vendor reaches Enterprise risk through the team's own risk report.
 - **The delegated limits have no values.** A contract cannot yet be tested against them (`CLAUDE.md`, Known gaps; open question 1). When they have, the contract is tested by the one check of each limit against the value published in the service catalog, which this capability calls; above a limit the team may plan the contract, and the Management Team decides it (Finance 11).
 - **The contract is returned unsigned, with reasons.** The provider is not a team vendor; the team may change the terms and pass the contract on again, or withdraw (Finance 12).
 - **Contract support's view differs from the team's.** Drafting and negotiation support decide nothing about the deal: whether to enter it, with whom and on what commercial terms stays with the team (`bss:catalog/contract/contract-drafting`, guarantee 6; [`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)).

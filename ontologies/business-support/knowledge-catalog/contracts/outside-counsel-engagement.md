@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/outside-counsel-engagement
 graph_nodes: [bss:capability/outside-counsel-engagement]
-sources: [bss:catalog/capability/outside-counsel-engagement, bss:catalog/specification/outside-counsel-engagement, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2)"]
+sources: [bss:catalog/capability/outside-counsel-engagement, bss:catalog/specification/outside-counsel-engagement, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)"]
 ---
 
 # Outside counsel engagement: capability contract
@@ -51,6 +51,8 @@ Promises whoever needs expertise the Legal domain does not hold that an external
 6. It pays nobody and sets, changes or waives no limit: payment sits in the Management Team's Payables and the limits are the Management Team's (entry, "Ends when" and Exceptions; no scenario of its own).
 7. In a capacity shortfall outside counsel may take more of the work, but never stands in for the Business Support roles: a person holding a Business Support role still instructs it and approves its work, and cover for that role is the team's own capacity planning (Legal 17; scenario "In a capacity shortfall outside counsel takes more of the work and never stands in for the roles").
 8. In a capacity shortfall, a firm that does not deliver returns the matter to the team's choice of remedy (stage 3 of `bss:journey/capacity-shortfall-response`); no advice is written in its place (Service Management 2; scenario "A firm that does not deliver returns the matter to the choice of remedy").
+
+9. Counsel for a financing is never instructed here; the need is referred to Finance & Investor Relations, where one named subdomain instructs it through Corporate purchasing, and Legal advises that subdomain on request without instructing (open point 5; scenario "Counsel for a financing is not instructed here").
 
 ## Error behaviour
 

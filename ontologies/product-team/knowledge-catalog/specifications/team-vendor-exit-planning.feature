@@ -9,7 +9,9 @@
 # the graph's accountable role, and the steward survey decisions Finance 15 (the team drafts and approves its own plan;
 # Business Support advises only) and Finance 7 (plans stand on the accountable role's approval).
 # Not specified because undecided: what the plan holds when the product ends and no vendor is replaced;
-#          who carries out the exit; what a dependency assessment tests; how supplier risk reaches Enterprise risk.
+#          who carries out the exit; what a dependency assessment tests.
+# Decided 9 December 2026 (open point 2; ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md):
+#          a team vendor's risk reaches Enterprise risk through the team's own risk report; the team keeps its own supplier risk result.
 Feature: Team vendor exit planning
   Assessing how far the product depends on each of the team's own vendors and
   preparing how to replace one, including a second source and the return of data.

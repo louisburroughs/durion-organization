@@ -6,7 +6,8 @@
 #          ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stages 5 and 6),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5, 6, 14),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 # rules: pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit, pt:catalog/invariant/consensus-not-voting
 # Not covered, because undecided: a configuration found wrong after customers were billed.
 # See Open questions in capabilities/billing-service-configuration.md.
@@ -47,6 +48,18 @@ Feature: Billing service configuration (Product Team)
     And the paying customer starts a first fee within that offering
     When the first fee is collected
     Then no person needs to confirm it
+
+  Scenario: A start outside the approved offering goes to a person
+    Given the approved offering is configured in the billing service
+    When a customer starts a first fee outside that offering
+    Then it is not charged unattended
+    And a person confirms it
+
+  Scenario: A charge above an optional cap is confirmed by a person
+    Given the owner of billing has set an optional cap in the Management Team's billing service configuration
+    When a charge above the cap is to be made
+    Then a person confirms it before it takes effect
+    And the cap is an exception threshold and not a second pricing limit
 
   Scenario: An effect beyond the approved offering is confirmed by a person
     Given the approved offering is configured in the billing service

@@ -38,6 +38,21 @@ Feature: Graduate intake
     Then the graduate is not received into onboarding
     And graduate intake takes no part in identifying whom to place
 
+  Scenario: A declined placement starts nothing in graduate intake
+    Given the placement of a graduate hire in the Technical Team has been decided
+    And the Technical Team has declined the placement by consensus, with a team-level reason and no comparison of people
+    When the placement returns to Technical Team placement as an uncompleted placement
+    Then graduate intake and onboarding do not start
+    And no applicant record is created for the person
+    And the person's employment is unchanged
+
+  Scenario: A further placement into the same team is a new admission consensus
+    Given the Technical Team has declined a placement of a graduate hire
+    When a further placement of the person into the Technical Team is proposed
+    Then the Technical Team reaches a new admission consensus
+    And the earlier decline is not appealed
+    And the Technical Team decides whether and when a further placement may be asked
+
   Scenario: A hiring university is not a research partner
     Given graduates are hired from a university with which no research partnership is recorded
     When graduate intake gives feedback on how the graduates fared

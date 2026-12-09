@@ -18,6 +18,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 ---
 
 # Billing operations
@@ -57,7 +58,7 @@ Settled by a map, a decision or a catalog entry:
 - There is no customer credit: a fee is paid by card on file or by prepayment, and non-payment stops service (same policy, point 4). The stop itself is another capability.
 - Billing sets no price, changes no plan or agreed term and refuses no order (Product Team's cross-domain contract for billing data, Permitted interactions).
 - Sales tax on a billed fee is handled by the billing provider (same policy, point 5).
-- A first fee the paying customer starts, within the approved offering, by card on file or prepayment, is collected with no person present (Go-to-Market 4 and 5, confirmed by conflict 15). Shared Operations 15 (AI acts with a person where an effect is irreversible or outward) is named here: a person confirms any irreversible or outward effect beyond that first fee, such as a discretionary credit, a refund outside the rule or a write-off. Those sit in other capabilities (refund and credit issuance, supplier payment). A cap on the amount of an unattended charge is optional and has no figure.
+- A first fee the paying customer starts, within the approved offering, by card on file or prepayment, is collected with no person present (Go-to-Market 4 and 5, confirmed by conflict 15). Shared Operations 15 (AI acts with a person where an effect is irreversible or outward) is named here: a person confirms any irreversible or outward effect beyond that first fee, such as a discretionary credit, a refund outside the rule or a write-off. Those sit in other capabilities (refund and credit issuance, supplier payment). No separate cap is required: the approved offering bounds the first fee, and a start outside the approved offering goes to a person (point 3, confirmed 9 December 2026). If the owner of billing sets a cap, it is one optional value in billing service configuration, a person confirms any charge above it, and no figure is recorded. The cap is an exception threshold, not a second pricing limit.
 
 Not settled; each is an open question:
 

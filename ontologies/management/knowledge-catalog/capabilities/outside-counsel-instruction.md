@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
 ---
 
 # Outside counsel instruction
@@ -57,11 +58,11 @@ Settled by the sources:
 - Counsel's invoices are paid in Payables, not here (graph edge; journey stage 9).
 - There is one outside counsel relationship for the corporation; Disputes & claims instructs counsel within it and sets up none of its own (steward survey, Business Support, People Enablement 17 and Legal 17). Whether that means one firm is not stated.
 
-- Counsel for a financing (financing documents, offering filings) is not instructed here: it is engaged through Corporate purchasing, instructed by Finance & Investor Relations, and this capability is unchanged. A financing that becomes a dispute passes to Disputes & claims, and Compliance leads any regulator inquiry (decided 9 December 2026, conflict 26; no role id added).
+- Counsel for a financing (financing documents, offering filings) is not instructed here: it is engaged through Corporate purchasing, instructed by Finance & Investor Relations, and this capability is unchanged. A financing that becomes a dispute is handed to Disputes & claims; one that becomes a regulator inquiry is led by Compliance, with the instructing subdomain supplying facts and records (decided 9 December 2026, conflict 26; no role id added).
+- Which Finance & Investor Relations subdomain instructs financing counsel is decided by the matter (decided 9 December 2026, open point 5): New investor relations for a raise from new investors, Capital planning for a credit facility or other planned capital with no investor audience, Existing investor relations for matters with existing shareholders. Finance & Investor Relations decides which applies, and one instructing subdomain is named and recorded for each engagement, so a financing that becomes a dispute has one clear point to hand over from. Legal advises and does not instruct. Disputes & claims does not reinstruct financing counsel unless the dispute takes the matter over; its own instructions under Risk & Compliance 14 are unchanged.
 
 Not settled; each is an open question:
 
-- Which subdomain of Finance & Investor Relations instructs financing counsel (conflict 26, stays open).
 - Whether the engagement of counsel is always bought through Procurement, and how the need reaches Procurement (no context-map row; policy open question).
 - Who signs the engagement with the firm, and against which delegated limit (the limits have no values).
 - Whether the insurer chooses or approves counsel (gap in `mgmt:journey/insurance-claim`, stage 3).

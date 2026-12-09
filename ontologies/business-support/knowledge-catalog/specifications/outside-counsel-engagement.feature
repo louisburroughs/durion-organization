@@ -10,7 +10,8 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
 # rules: none linked as enforced; bss:catalog/policy/legal-advice-from-third-party-expert-service is related
 #        (whether an external law firm is that service is open).
 # Roles named here are candidate roles from the graph; none is agreed.
@@ -38,6 +39,13 @@ Feature: Outside counsel engagement
     When outside counsel engagement is asked for
     Then no external law firm is instructed through this capability
     And the need is referred to the Management Team's Disputes & claims, where such counsel is instructed
+
+  Scenario: Counsel for a financing is not instructed here
+    Given the need is for counsel on a financing, such as a raise from new investors or a credit facility
+    When outside counsel engagement is asked for
+    Then no external law firm is instructed through this capability
+    And the need is referred to Finance & Investor Relations, where one named subdomain instructs the counsel through Corporate purchasing
+    And Legal advises that subdomain on request and does not instruct the counsel
 
   Scenario: In a capacity shortfall outside counsel follows the team's choice of remedy
     Given demand for the Legal domain's services exceeds Business Support's capacity

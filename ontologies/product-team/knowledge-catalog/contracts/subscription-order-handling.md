@@ -25,6 +25,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 ---
 
 # Subscription order handling: capability contract
@@ -72,7 +73,7 @@ Promises a customer that an order taken on a signed contract becomes an active s
 7. An order is taken only on a signed contract in the register, and payment terms are set after it is taken ("An order is taken on a signed contract in the register").
 8. A failed activation leaves the order taken and not active; the customer is still won and Customer success & accounts is told ("A failed activation leaves the order taken and the customer won").
 9. No subscription is activated and no self-service sign-up is billed until the trade-screening result is clear ("No subscription is activated or billed before a clear screening result").
-10. A self-service order and its first fee by card or prepayment run with no person from Durion present ("A self-service first fee runs with no person present"; steward survey, Go-to-Market 4), within the approved offering; a person confirms any irreversible or outward effect beyond it (conflict 15).
+10. A self-service order and its first fee by card or prepayment run with no person from Durion present ("A self-service first fee runs with no person present"; steward survey, Go-to-Market 4), within the approved offering; a person confirms any irreversible or outward effect beyond it (conflict 15). No separate cap is required: a start outside the approved offering goes to a person, and if the owner of billing sets an optional cap (`mgmt:capability/billing-service-configuration`), a person confirms any charge above it; the cap is an exception threshold, not a second pricing limit, and no figure is recorded (open points, point 3).
 11. A self-service upgrade within the plan's rules is carried out here without passing through Account expansion; a negotiated expansion changes the subscription only once it is signed and its setup agreed ("A self-service upgrade within the plan's rules comes straight to order handling"; "A negotiated expansion changes the subscription only once its setup is agreed").
 12. A changed price or plan does not change an existing customer's subscription before its renewal; at renewal the subscription is changed when Customer success & accounts moves the customer ("Existing customers keep their terms until renewal"; steward survey, Go-to-Market 14).
 
