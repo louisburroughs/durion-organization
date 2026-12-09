@@ -95,7 +95,7 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: conditional
-        note: "From Recommended component watch, for a review; the changed recommendation is approved here (steward survey, Architecture & Standards 13)."
+        note: "From Recommended component watch, for a review; the changed recommendation is approved here (steward survey, Architecture & Standards 13). A vendor returned by Procurement for a failed check is reviewed here too: confirm the same vendor after a remedy or approve a changed recommendation, which goes back on the existing selection row (L4, 9 December 2026)."
     outputs:
       - fact: "The build-or-buy outcome"
         to: "tech:subdomain/component-sourcing-build-or-buy"

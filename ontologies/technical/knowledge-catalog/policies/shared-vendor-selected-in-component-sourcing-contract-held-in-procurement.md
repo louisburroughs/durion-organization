@@ -38,7 +38,7 @@ Draft. A policy, not an invariant: a choice about how Durion divides the work be
 
 - What makes a vendor one "every product depends on". Neither decision defines it; the only example given is the billing provider.
 - Who in the Technical Team must agree a selection, and whether anyone outside it must (the Management graph has a technical judgement by the Chief technology officer on the holding side).
-- What follows when a selected vendor does not pass the checks made after selection (security requirements, screening, supplier risk) or cannot be contracted.
+- A vendor that passes the checks but will not sign on acceptable terms (parked as an open question in the Management domain map). What follows when a vendor fails the checks is decided (9 December 2026, L4): it returns to the Technical Team, the recommendation stands as "returned: checks failed" until Build-or-buy evaluation confirms or changes it (`ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md`, L4).
 - Who decides that a vendor must be replaced (Management journey map, *Exiting or replacing a critical vendor*, stage 4, gap: "Who decides to exit a shared vendor is not set").
 
 ## Governs
