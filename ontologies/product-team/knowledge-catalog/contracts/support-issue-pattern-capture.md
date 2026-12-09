@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
 ---
 
 # Support issue pattern capture: capability contract
@@ -40,7 +41,7 @@ Promises Customer feedback & discovery, the Customer insight steward and the Sup
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Support issue patterns | Each recurring question or complaint, how often it recurs and the requests it was seen in | Customer feedback & discovery; Customer insight steward (context map, section 1, "questions & complaints"; same domain) | Open (open question 2); held in Customer support |
-| Recurring questions not answered from the approved catalog | The patterns marked as questions support could not answer from the approved catalog | Customer feedback & discovery (as above). For competency testing in Catalog stewardship & change control: Open, no context-map row (open question 1) | Open (open question 2) |
+| Recurring questions not answered from the approved catalog | The patterns marked as questions support could not answer from the approved catalog | Customer feedback & discovery (as above). Also Catalog stewardship & change control, as support gaps for the pre-release report that it gathers for Release planning (steward survey, Product Ontology 11). Open: no context-map row carries it, and competency testing's use of them (open question 1) | Open (open question 2) |
 
 ## Preconditions
 
@@ -53,6 +54,7 @@ Promises Customer feedback & discovery, the Customer insight steward and the Sup
 2. Patterns are recorded without a person approving each one first, and are open to review in Customer feedback & discovery ("Patterns are recorded without waiting for a person"; graph mode reason). Which role reviews, and when, is Open (open question 3).
 3. A recurring question that Customer support could not answer from the approved catalog is marked as such in its pattern ("A recurring question support could not answer from the approved catalog is marked as a gap"; guide 8, step 21, point 6).
 4. A pattern is never given as an answer to a customer, a change to the catalog, a stated need or a decision on the roadmap ("A pattern is evidence, not a stated need, a decision or a rule"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`; `pt:catalog/invariant/consensus-not-voting`).
+5. A recurring question that Customer support could not answer from the approved catalog is sent to Catalog stewardship & change control as a gap, for the one pre-release report it gathers for Release planning ("A recurring unanswered question is sent as a gap for the pre-release report"; steward survey, Product Ontology 11). Reporting that no support input was received is Catalog stewardship & change control's, as a separate gap.
 
 It promises nothing about how patterns reach competency testing, whether a pattern may name a person, what counts as recurring, or how long patterns are kept (open questions 1, 2, 5 and 7).
 
@@ -96,7 +98,7 @@ Edges within `pt:journey/pre-release-ontology-check` only.
 
 ## Open questions
 
-1. How recurring or unanswered questions reach competency testing in Catalog stewardship & change control (and a suspected catalog error, in *Correcting a wrong catalog entry*, stage 1): no context-map row runs from Customer support to that subdomain.
+1. Settled as to what goes (steward survey, Product Ontology 11): a recurring unanswered question is sent to Catalog stewardship & change control as a gap for the pre-release report (guarantee 5). Still open: the context-map row that carries it, how competency testing uses the questions, and how a suspected catalog error reaches that subdomain (*Correcting a wrong catalog entry*, stage 1).
 2. Whether a pattern, or an unanswered question taken from it, may carry a customer's or a customer contact's details. No privacy requirement is published and no law is stated (US federal and state law, states not listed; Canada federal and provincial; no source in the RAG).
 3. Which role reviews the recorded patterns in Customer feedback & discovery, and when; the mode reason names no role.
 4. The form of recorded patterns, which the Customer insight steward agrees; none is recorded.

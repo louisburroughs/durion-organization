@@ -33,8 +33,8 @@ operations:
       until it is approved.
     when_not_to_use: >-
       Do not use it to check or approve a team's design or content, or to set a requirement on teams:
-      a requirement goes the standards path. Do not use it for help content, or as meeting a legal
-      duty, while those questions are open.
+      a requirement goes the standards path. Do not use it as meeting a legal
+      duty while that question is open.
     inputs:
       - fact: "Drafted accessibility practice"
         from: "tech:subdomain/design-systems-ux-practices"

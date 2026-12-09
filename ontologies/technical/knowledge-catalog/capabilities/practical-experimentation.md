@@ -12,6 +12,7 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 ---
 
 # Practical experimentation
@@ -56,6 +57,7 @@ Settled by a domain map, a context map or a catalog rule:
 - **Nothing of an experiment runs in production.** Experiments run in the Technical Team's own tools-development sandboxes ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1; context-map link "sandboxes for experiments").
 - **A person chooses what an experiment proves and reads its results.** AI may build and run much of it (graph mode reason; candidate). Findings drafted with AI help are not findings until a person holding the Technology researcher role confirms them.
 - **Only results that hold up go on.** Promising results pass to Generalization & validation; nothing is offered to another team as tried (context-map link "promising results"; design principle 3, "Generalize at the boundary").
+- **A learning member joins an experiment only when its researcher agrees to host.** The researcher running the experiment agrees to host a learning member; the mentor is matched first and the member and mentor agree the plan in Development planning (steward survey decision, Talent Development 8; learning through experiments).
 - **Findings are not a recommendation and buy nothing.** A recommendation is recorded in the one register in Reusable frameworks & components ([policy](../policies/one-register-of-recommendations-and-adoptions.md)); the build-or-buy judgement is made in Component sourcing (`tech:journey/agent-framework-recommendation`, stage 4). Adoption is driven by demonstrated value; only Standards-approved standards bind (domain map, purpose).
 
 Not settled; each is an open question:

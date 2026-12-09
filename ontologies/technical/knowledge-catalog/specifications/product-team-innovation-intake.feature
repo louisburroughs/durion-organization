@@ -11,7 +11,8 @@
 #          discovered; Setting the research agenda),
 #          ontologies/product-team/domain-models/journey-map.md (Retiring a product, stage 8),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # The first scenario covers a Product Team retiring its product (pt:journey/product-retirement, stage 8)
 # as it covers any other Product Team: nothing recorded makes the harvest a different outcome.
@@ -58,3 +59,9 @@ Feature: Product Team innovation intake
     When the team has run a local trial in its own sandbox, or has run none
     Then the innovation is received either way
     And when a trial was run, its result is recorded with the received innovation as the shared write-up carries it
+
+  Scenario: A post-incident finding is not received through intake
+    Given a lesson has come out of an incident
+    When the lesson is put forward to product team innovation intake
+    Then it is not recorded as a received innovation
+    And it goes directly into incident practice guidance as an input

@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/product-purchasing
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13); ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
 # Roles are candidates from the graph. No amount or limit value is stated because none is recorded.
 # Decided 7 December 2026 (steward survey, Finance 7, 11 and 13): nothing commits spend until the agreed budget holds it;
 #          one check of each limit against the service catalog, above it the Management Team decides; shared vendors first.
@@ -56,6 +56,14 @@ Feature: Product purchasing
     Then the team may keep the purchase in its plan
     And no order is placed until the Management Team has decided the purchase, as for signature
     And no second check of the same limit is made here
+
+  # Decision: Procurement Advisory 3 (Business Support)
+  Scenario: A corrected quote comparison reaches the team after ordering
+    Given the Business Support Team gave the Product Team a quote comparison
+    And the team has already placed an order
+    When the comparison is found wrong and corrected
+    Then the team is told of the correction
+    And the team decides what follows
 
   # Decision: Finance 13. Needs agreement from mgmt-shared-operations.
   Scenario: Shared vendors are considered first but do not bind the team's purchase

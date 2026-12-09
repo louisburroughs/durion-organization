@@ -50,7 +50,8 @@ Promises the Product Team, and whoever needs to know what a product ships, that 
 1. After each build the inventory records the third-party and open-source components and versions the product ships, generated from the code with no judgement (scenario "The inventory is generated from the product's code when it is built"; graph mode reason).
 2. A component added, upgraded or removed is shown as changed once the product is next built (scenario "The inventory shows a component once the product is built with it").
 3. What the product ships is answered from the team's own inventory; neither the Technical Team's register of recommendations and adoptions nor a licence clearance record is used in its place (scenario "No other record stands in for the team's inventory"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 3).
-4. It gives no licence advice, records no licence clearance and decides nothing about whether a component may be used (`bss:catalog/contract/open-source-licence-advice`; capability entry, Exceptions; no scenario).
+4. Adopters of a shared component are found from the team's own inventory: Security operations & incident response asks whether the product ships the component, and the answer comes from the inventory (scenario "Adopters of a shared component are found from the team's own inventory"; Data Management & Security 6).
+5. It gives no licence advice, records no licence clearance and decides nothing about whether a component may be used (`bss:catalog/contract/open-source-licence-advice`; capability entry, Exceptions; no scenario).
 
 It promises nothing about whether licence advice must be on record before a component ships, or about who outside the team may read the inventory (open questions 1 and 2).
 
@@ -98,7 +99,7 @@ Edges within `bss:journey/open-source-licence-clearance` only.
 Question 1 is for the steward; the rest are parked.
 
 1. Whether a component may be shipped before licence advice is on record. Would add a scenario and a precondition, and could change the order of stages 1 and 4.
-2. No context-map row carries the inventory to Security operations & incident response or the Technical Team's register, nor a request for licence advice to Intellectual property support.
+2. Security operations & incident response finds adopters from the inventory (settled, Data Management & Security 6; its context-map row is still to be added). No context-map row carries the inventory to the Technical Team's register, nor a request for licence advice to Intellectual property support.
 3. Which Technical Team tooling generates the inventory, and on which row it reaches the team.
 4. What an entry holds beyond component and version (for instance licence or clearance status).
 5. How long the inventory is kept: the retention schedule sets no period.

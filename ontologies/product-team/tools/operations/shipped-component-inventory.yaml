@@ -46,7 +46,7 @@ operations:
         to: "pt:subdomain/product-engineering"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 4]
+    guarantees: [1, 2, 5]
     errors:
       - "pt.not-ready.component-inventory-tooling-not-available"
       - "pt.undecided.licence-advice-before-shipping"
@@ -81,7 +81,7 @@ operations:
         to: "pt:subdomain/product-engineering"
         personal_data: false
     preconditions: []
-    guarantees: [3]
+    guarantees: [3, 4]
     errors:
       - "pt.not-ready.shipped-component-inventory-not-generated"
       - "pt.not-found.shipped-component-not-found"
@@ -94,7 +94,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: no row carries the answer to Security operations & incident response or the Technical Team's register."
+    open_note: "Contract open question 2: the answer to Security operations & incident response is settled (Data Management & Security 6; context-map row still to be added); no row carries it to the Technical Team's register."
 
   - id: "pt:operation/shipped-component-inventory/read-shipped-component-inventory"
     purpose: "Read the whole inventory of components and versions the product ships."

@@ -55,7 +55,6 @@ Not settled; each is an open question:
 
 - No policy is in force, and material is brought to the gate.
 - Which material must pass the gate.
-- The two halves of the gate disagree (Governance clears, Compliance does not, or the reverse).
 - Material has left the company without passing the gate.
 - The policy changes while cleared material has not yet been released.
 
@@ -82,8 +81,8 @@ Not settled; each is an open question:
 
 1. The content of the disclosure policy: what may leave, to whom, and who is counted as outside. Nothing is recorded.
 2. Whether defining the policy and checking material against it are one capability or two. The graph describes the first; the journeys use the capability for the second.
-3. How the policy is decided: by the Management Team's consensus, by a role, or with the board. The graph's accountable role is a candidate; no decision names the authority.
+3. Settled (Strategy & Governance 1): the policy is decided by the Management Team's consensus; it is not in the board's reserved set. The graph's accountable role is still a candidate.
 4. Which material must pass the gate (journey gap): a contract or due-diligence material sent to a buyer, a board pack (`mgmt.undecided.board-pack-disclosure-gate` exists), a covenant report, a Product Team's own messages to its customers, an internal announcement.
-5. How Governance's and Compliance's halves combine into one decision (journey gap), and which of them tells the submitter. For the steward: it changes the specification's outcome. Needs agreement from `mgmt-risk-compliance`.
+5. Settled (Strategy & Governance 10): there is one gate, in Disclosure policy, giving one decision with Compliance's check as an input; it tells the submitter. Deal material passes before it leaves, and a briefing or media answer a person gives needs nothing more. Needs agreement from `mgmt-risk-compliance`.
 6. In the sale journey: what may be said about a sale and when, given the transaction contracts' own terms and the buyer's interests. Nothing is recorded.
 7. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

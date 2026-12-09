@@ -21,6 +21,11 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
 ---
 
 # Product purchasing: capability contract
@@ -37,6 +42,10 @@ Promises a Product Team that nothing is ordered for its product until the accoun
 | The Management Team's decision on an above-limit purchase | Whether a purchase above the limit, which the team may plan, goes ahead (Finance 11) | Management Team, as for signature above the limit. Open: which subdomain decides it and by which route | no | when the purchase is above the limit |
 | The list of shared vendors | Which vendors every product depends on, published by Procurement (Finance 13) | Procurement (Management Team), row "Contracts with vendors every product depends on" | no | before a supplier is chosen |
 | Sourcing and vendor advice | Business Support's advice on options and suppliers; defined by `bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice` | Sourcing & purchasing advice (Business Support Team), row "sourcing and vendor advice" | no | when the team asked for it |
+| A quote-comparison correction notice | That a quote comparison the team relied on was found wrong, and the corrected comparison (Procurement Advisory 3) | Sourcing & purchasing advice (Business Support Team), row "sourcing and vendor advice" | no | whenever a comparison is corrected, even after the order is placed |
+| The hosting or provider chosen as an architecture choice | The hosting or provider Product engineering chose, to be bought here (Product Development 16) | Product engineering (`pt:capability/architecture-and-framework-selection`). Open: no context-map row yet | no | when the purchase is for hosting or a provider chosen there |
+| The vendor failure notice and the published vendor services | That a vendor has failed or is failing, and which vendor services the product relies on (Product Development 11) | SRE (Product Team). Open: no context-map row inside the team carries it | no | when a vendor fails |
+| Licence advice | Business Support's licence clearance advice on a component, recorded on receipt and authoritative on the licence; it is an input to the purchase, never a precondition (Architecture & Standards 7; needs agreement from `bss-legal`) | Legal (Business Support Team) and Component sourcing (Technical Team), by their two records. Open: no context-map row carries it to this subdomain | no | when the purchase is of a component the licence applies to |
 | The signed contract | That a contract with the provider has been signed | Open: defined by `pt:catalog/contract/outside-service-contracting` and Business Support's signature routing; which purchases need one is not recorded (question 5) | Open, as the need | Open |
 | The approval of the order | That the accountable role approves or declines the drafted order | Team purchasing coordinator. Open: whether the team's consensus is needed instead (question 1) | no | always, before an order is placed |
 
@@ -65,6 +74,8 @@ Promises a Product Team that nothing is ordered for its product until the accoun
 6. A purchase above the outside-buying limit may be planned, but no order is placed until the Management Team has decided it, as for signature; the limit is tested only by the one check against the value published in the service catalog (scenario "A purchase above the limit is planned and decided by the Management Team"; Finance 11).
 7. Nothing commits spend until the agreed budget holds it (scenario "A purchase that does not fit the team budget is not ordered"; Finance 7).
 8. The team reads Procurement's list of shared vendors and considers a shared vendor that covers the need first, but is not bound to it (scenario "Shared vendors are considered first but do not bind the team's purchase"; Finance 13).
+9. A corrected quote comparison reaches the team even after an order is placed, and the team decides what follows (scenario "A corrected quote comparison reaches the team after ordering"; Procurement Advisory 3).
+10. Procurement's spend overview, built from Payables' records, puts no new reporting duty on the team: the team reports nothing more because of it (no scenario; Shared Operations 8; needs agreement from `mgmt-shared-operations`).
 
 It promises nothing about the supplier's delivery or about signature of a contract.
 

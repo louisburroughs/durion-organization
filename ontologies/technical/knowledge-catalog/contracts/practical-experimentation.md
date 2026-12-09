@@ -16,6 +16,7 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 ---
 
 # Practical experimentation: capability contract
@@ -32,6 +33,7 @@ Promises the Technical Team that an experiment runs only in a ready tools-develo
 | The vendor and licence assessment | Whether the candidate's vendor and licence fit, as approved | Component sourcing (`tech:capability/vendor-and-licence-assessment`, stage 2). Open: whether the trial waits for it, and no context-map row (entry, open questions 1 and 5) | no | Open |
 | The trial of an agent framework | What the Agent tooling engineer tried with the framework as an experiment | Agent tooling engineer (`tech:role/agent-tooling-engineer`), contributing role in the graph. Open: division with Agent framework evaluation (entry, open question 4) | no | when the item is an agent framework or automation tool |
 | Data to work on | Data the trial needs | Open: which data may enter a sandbox (entry, open question 2) | Open | Open |
+| The researcher's agreement to host a learning member | That the Technology researcher running the experiment agrees to host a member whose plan includes joining it | Technology researcher (`tech:role/technology-researcher`); steward survey decision, Talent Development 8 | no | when a learning member is to join the experiment |
 
 ## Outputs
 

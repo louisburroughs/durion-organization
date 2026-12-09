@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/policy-non-conformance-handling
 graph_nodes: [bss:capability/policy-non-conformance-handling]
-sources: [bss:catalog/capability/policy-non-conformance-handling, bss:catalog/specification/policy-non-conformance-handling, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/contract/security-risk-assessment, bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)"]
+sources: [bss:catalog/capability/policy-non-conformance-handling, bss:catalog/specification/policy-non-conformance-handling, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/contract/security-risk-assessment, bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)", "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)"]
 ---
 
 # Policy non-conformance handling: capability contract
@@ -50,6 +50,7 @@ Promises a team that cannot yet meet a published security or privacy policy that
 5. The team carries out the agreed path; this capability helps and follows up, carries out none of the team's work and is not a routine approval gate (scenario "A team's shortfall is recorded and a path to meeting the policy is agreed with the team"; graph, Product Development "carrying out of the agreed path"; context map, Conformist row).
 6. A team's acceptance of a security risk is recorded only when it is within the risk appetite, in writing, time-limited and allowed by the policy; a risk above the appetite is accepted by nobody and the shortfall stays open ("The owning team accepts a security risk only within the appetite, in writing and for a limited time"; Data Management & Security 11).
 7. An agreed path that is not followed goes to consensus facilitation, then Governance; the policy keeps binding throughout ("An agreed path that is not followed goes to consensus facilitation, then Governance"; Data Management & Security 11).
+8. A team's request for an exception to a security policy is taken here as an exception request while the published policy applies; a legal obligation is not excepted here (scenario "A team that cannot meet a security policy asks for an exception, and a legal obligation is not excepted"; Shared Operations 3).
 
 ## Error behaviour
 

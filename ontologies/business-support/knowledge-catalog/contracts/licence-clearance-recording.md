@@ -45,6 +45,7 @@ Promises a team that asked for licence advice on a component that the third-part
 3. Only the service's advice is recorded. Where it gave none, no record is made and nothing is recorded in its place; no judgement is added to the advice (scenarios "No clearance is recorded where the service gave no advice" and "Licence advice is recorded as a clearance when it is received"; `bss:catalog/policy/legal-advice-from-third-party-expert-service`).
 4. A record approves and refuses nothing, and changes neither a Product Team's record of the components its product ships nor the Technical Team's register of what it has recommended and who adopted it (scenario "A clearance record approves nothing and changes no other record").
 5. No record is disposed of while a legal hold covers it, or before the period the retention schedule sets has passed (scenario "A legal hold keeps a clearance record"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
+6. This record is made on receipt of the advice and is authoritative on the licence for a component; the Technical Team's component licence record holds the sourcing decision and points to it. The two are linked by component and neither changes the other (Procurement Advisory 6; Architecture & Standards 7 and 8; scenario "The two licence records are linked by component, and this one is authoritative on the licence").
 
 ## Error behaviour
 
@@ -60,7 +61,6 @@ Four codes exist in `errors.md`; the others are new and proposed in this run.
 | The period for the record has not passed | `bss.not-ready.retention-period-not-passed` (existing) | The record is kept (guarantee 5) | Waits |
 | The retention schedule sets no period for clearance records | `bss.undecided.licence-clearance-record-retention-period` | The record is kept | Stops and raises the open question (entry, open question 5) |
 | A notice of a legal hold, or the schedule, is to reach Intellectual property support and no hand-over is defined | `bss.undecided.legal-hold-notice-handover-message` (existing) | The record is kept | Stops and raises the open question |
-| It must be known whether this record or the Technical Team's licence clearance record is authoritative for a component | `bss.undecided.authoritative-licence-clearance-record` | Open | Stops and raises the open question (entry, open question 2) |
 | The team's decision on the component is to be recorded | `bss.undecided.team-decision-in-licence-clearance-record` | Only the advice is recorded | Stops and raises the open question (entry, open question 3) |
 | A role other than the team that asked looks for a record | `bss.undecided.licence-clearance-record-access` | Nothing is shown | Stops and raises the open question (entry, open question 4) |
 | A record is to cross to a Product Team's or the Technical Team's subdomain and no agreed message carries it | `bss.undecided.licence-advice-handover-message` (existing) | Nothing crosses | Stops and raises the open question (entry, open question 4) |
@@ -81,7 +81,7 @@ Only edges to capabilities of `tech:journey/build-or-buy-decision`.
 | `bss:capability/licence-clearance-recording` | requires | `bss:capability/open-source-licence-advice` | Precondition 1 holds only because the advice was given and passed on (graph description; Open-source licence advice contract, "Keeping the advice as a record of clearance ... sits in" this capability) |
 | `bss:capability/open-source-licence-advice` | triggers | `bss:capability/licence-clearance-recording` | "Each piece of licence advice is logged automatically as it is received" (graph mode_reason) |
 
-No edge is reported to `tech:capability/licence-clearance-record-keeping` (same stage 5; whether the two are one record or two is a recorded gap), to `bss:capability/contract-drafting` or `mgmt:capability/vendor-sourcing-and-selection` (stage 4; no source makes a clearance depend on a contract), or to `tech:capability/component-intake` (stage 6; no source says intake reads the clearance).
+The edge to `tech:capability/licence-clearance-record-keeping` is now decided as `bss:capability/licence-clearance-recording` precedes it (the recording is made on receipt; Architecture & Standards 7 and 8), replacing the `parallel_with` edge; it is listed for the graph in the survey knock-on notes and not written here. No edge is reported to `bss:capability/contract-drafting` or `mgmt:capability/vendor-sourcing-and-selection` (stage 4; no source makes a clearance depend on a contract), or to `tech:capability/component-intake` (stage 6; no source says intake reads the clearance).
 
 ## Links
 
@@ -93,7 +93,7 @@ No edge is reported to `tech:capability/licence-clearance-record-keeping` (same 
 
 ## Open questions
 
-1. One record or two with `tech:capability/licence-clearance-record-keeping`, and which is authoritative (entry, open question 2).
+1. *Closed by Procurement Advisory 6 and Architecture & Standards 7 and 8:* two records, this one authoritative on the licence (guarantee 6). Which message carries the Technical Team's pointer to this record is not recorded (entry, open question 2).
 2. Whether the team's decision is part of the record (entry, open question 3).
 3. Who may read a record, and on which link it reaches a Product Team or the Technical Team (entry, open question 4).
 4. The retention period for clearance records, and how the schedule and legal holds reach Intellectual property support (entry, open question 5).

@@ -31,7 +31,8 @@ operations:
       an AI agent may help prepare it.
     when_not_to_use: >-
       Do not use it for something the Technical Team found itself, which goes to Technology scouting,
-      or for reusable knowledge that is not an innovation. It approves nothing in the Product Team,
+      or for a post-incident finding, which goes directly into Incident practice guidance
+      (Delivery Practices & Tooling 3). It approves nothing in the Product Team,
       restates nothing in general terms and takes in no customer data or personal data.
     inputs:
       - fact: "The shared innovation"
@@ -66,7 +67,7 @@ operations:
         to: "tech:subdomain/technology-research-experiments"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5, 6]
+    guarantees: [1, 2, 3, 5, 6, 7]
     errors:
       - "tech.not-ready.innovation-not-shared"
       - "tech.undecided.innovation-source-not-a-product-team"

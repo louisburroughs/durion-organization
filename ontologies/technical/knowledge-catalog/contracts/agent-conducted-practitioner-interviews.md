@@ -84,7 +84,7 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | A team asks for the method and no version has been published to Product Teams | `tech.not-ready.domain-agent-method-not-published` (existing) | Nothing is given in its place (precondition 4) | Waits for, or asks for, a published version |
 | The capability is asked to run a session for a team, recruit practitioners, obtain consent, hold or dispose of research records, approve or stop a team's research, or require a team to use the method | `tech.declined.outside-agent-conducted-practitioner-interviews` | None of it is done here (guarantee 4) | The team runs its research and holds its records (Practitioner interviews and observation, Research privacy safeguards); Standards for anything binding |
 | The method is to let an agent conduct a session with no person present | `tech.undecided.unattended-agent-session-not-decided` | No version says so; the relationship stays with the Practitioner researcher (guarantee 5) | Stops and raises the open question (entry, open question 1) |
-| A version is to be offered for teams to choose before it has been piloted, and whether a pilot must come first is not decided | `tech.undecided.agent-interview-method-pilot-before-offer-not-decided` | Nothing is described as piloted that was not | Stops and raises the open question (entry, open question 2) |
+| A new version is to be offered for teams to choose before its pilot has been judged and the judgement recorded | `tech.not-ready.agent-interview-method-not-piloted` (new, proposed) | It is not offered; a version offered earlier stands (guarantee 7) | Has the pilot run in a willing team's research and judged against criteria written beforehand (Research method piloting) |
 | The method is to say how or when an agent obtains a practitioner's consent | `tech.undecided.consent-recording-not-defined` (existing) | The method carries the safeguard's ask for consent and says no more | Stops and raises the open question (entry, open question 3) |
 | The method depends on a US state or Canadian province that is not recorded | `bss.undecided.privacy-jurisdictions-in-scope` (existing, Business Support) | No jurisdiction is chosen (guarantee 1) | Stops and raises the open question (entry, open question 4) |
 
@@ -118,7 +118,7 @@ Edges to other capabilities of `pt:journey/practitioner-research-round` only. Re
 ## Open questions
 
 1. Whether an agent may conduct a session with no person present (entry, open question 1).
-2. Whether a version must be piloted before teams may choose it (entry, open question 2).
+2. Decided: a new version is piloted before it is offered (decisions-steward-survey, Knowledge Engineering 8). Open: what counts as a new version against a revised one, and the journey's stage 2 names no pilot (entry, open question 2).
 3. How consent is obtained and recorded (entry, open question 3).
 4. Which jurisdictions' law applies; no source in the RAG (entry, open question 4).
 5. The order of safeguards and choice of method in this journey (entry, open question 5).

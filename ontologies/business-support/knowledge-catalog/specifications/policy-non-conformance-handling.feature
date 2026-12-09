@@ -8,7 +8,8 @@
 #          cannot yet meet a security or privacy policy),
 #          ontologies/business-support/knowledge-graph/graph.yaml,
 #          ontologies/business-support/knowledge-catalog/glossary.md ("Draft security policy"),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team,
 #        bss:catalog/policy/privacy-requirements-published-once-for-every-team
 # Roles named here are candidate roles from the graph; none is agreed.
@@ -59,6 +60,13 @@ Feature: Policy non-conformance handling
     When the owning team accepts the risk instead of fixing it
     Then the acceptance is recorded in Security policy & risk only if it is within the risk appetite, in writing and time-limited
     And a risk above the risk appetite is accepted by nobody and the shortfall stays open
+
+  Scenario: A team that cannot meet a security policy asks for an exception, and a legal obligation is not excepted
+    Given a team cannot meet a published security policy
+    When the team asks Security policy & risk for an exception
+    Then the request is taken as an exception request in Security policy & risk
+    And the published policy applies to the team meanwhile
+    But a legal obligation is not excepted here
 
   Scenario: An agreed path that is not followed goes to consensus facilitation, then Governance
     Given a path to meeting a published security policy has been agreed with a team

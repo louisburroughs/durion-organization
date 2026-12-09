@@ -20,6 +20,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
 ---
 
 # Certification and external audits: capability contract
@@ -30,7 +31,7 @@ Promises the Management Team, and every team whose work a certification covers, 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The decision to seek a certification | That Durion seeks a given certification | Open: who decides is not set (journey *Gaining and keeping a certification*, stage 1 gap) | no | when a certification is first sought |
+| The decision to seek a certification | That Durion seeks a given certification | The Management Team, on Standards' proposal (Risk & Compliance 9) | no | when a certification is first sought |
 | The audit that falls due | That a surveillance or renewal audit of a certification Durion holds is due | Standards & certification bodies (external party, through an anti-corruption layer); Standards | no | when an audit of a held certification is due |
 | The certification body engaged | Which outside body certifies Durion for the certification | Procurement, which chooses and buys it and holds the contract (Shared Operations 7) | no | always, before an audit is handed over |
 | The audit evidence | What shows that the certification's requirements are met. From the workplace systems and asset register (Workplace technology administrator, same domain); technical input (Chief technology officer); records (Business Support's records production; Open: no context-map row); readiness results (Compliance's control testing; Open: no context-map row) | Open as noted | Open: whether evidence may show a person (entry, open question 8) | when an audit is handed over |
@@ -42,7 +43,7 @@ Promises the Management Team, and every team whose work a certification covers, 
 | --- | --- | --- | --- |
 | The audit handed over, with the reviewed evidence | That an audit and its evidence went to the certification body | Standards & certification bodies (external party, through an anti-corruption layer) | Open, as for the evidence |
 | The certification status | Which certifications stand as gained or kept, on the body's outcome | Standards (held). Open: who else receives it | no |
-| The findings, for follow-up | What the certification body found to correct | Compliance, for control remediation follow-up (Shared Operations 3). Open: no context-map row carries it yet (entry, open question 4) | Open, as for the evidence |
+| The findings, for follow-up | What the certification body found to correct, and a refusal or a loss of a certification, as shortfalls | Compliance, for control remediation follow-up and a retest (Shared Operations 3; Risk & Compliance 9). Open: no context-map row carries it yet (entry, open question 4) | Open, as for the evidence |
 
 ## Preconditions
 
