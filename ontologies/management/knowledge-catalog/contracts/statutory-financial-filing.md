@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 7)
 ---
 
 # Statutory financial filing: capability contract
@@ -67,7 +68,7 @@ Promises the corporation that a statutory financial filing prepared by the outsi
 5. No offering filing is made here; it is left to New investor relations ("An offering filing is not made as a statutory financial filing"; domain map).
 6. Nothing is answered to an authority's inquiry, assessment or audit from here, and no legal hold is requested except through Compliance (entry, Exceptions; domain map, Decisions from review; no scenario, covered by [Tax assessment handling](tax-assessment-handling.md)).
 7. No filing is made, or left unmade, on an assumption about what the law requires: which filings are due rests on Compliance's published rules and the outside filing service's expertise (entry, Rules it depends on; no scenario).
-8. Every statutory financial filing, tax registration included, is made here to the authority it is due to; payroll returns are not made here, they stay in Payroll & benefits ("Payroll returns are not made here"; Finance & Investor Relations 12).
+8. Every statutory financial filing, tax registration included, is made here to the authority it is due to; payroll returns are not made here, they stay in Payroll & benefits ("Payroll returns are not made here"; Finance & Investor Relations 12). Of the tax registrations, only payroll tax registration (withholding and state unemployment accounts) is done in Payroll & benefits; every other registration stays here (Human Resources 7).
 9. No filing that needs final figures is submitted before the board has approved the financial statements (Finance & Investor Relations 12).
 
 ## Error behaviour

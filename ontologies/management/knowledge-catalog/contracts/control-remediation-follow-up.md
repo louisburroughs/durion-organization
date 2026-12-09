@@ -19,6 +19,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
 ---
 
 # Control remediation follow-up: capability contract
@@ -31,7 +33,7 @@ Promises Enterprise risk that every shortfall found in a control is recorded and
 | --- | --- | --- | --- | --- |
 | A shortfall from control testing | That an approved test result shows a control does not work | Compliance (`mgmt:capability/control-testing`) | no | when testing finds one |
 | The findings of an inspection | What the regulator found | Compliance (`mgmt:capability/regulatory-filings-and-inspections`; that contract's outputs) | no | when an inspection finds a shortfall |
-| The findings of an audit | What the outside auditor found about a control, as given | Open: no context-map row carries the outside auditor's findings to Compliance as shortfalls (entry, open question 6) | no | when an audit finds a shortfall |
+| The findings of an audit | What the outside auditor found about a control, as given | Governance, which receives the outside auditor's findings (steward survey Strategy & Governance 8). No context-map row from Governance to Compliance yet (entry, open question 6) | no | when an audit finds a shortfall |
 | A certification finding, refusal or loss | A certification audit's finding, or a refusal or loss of a certification, as a shortfall | Standards, which deals with the certification body in its own journey (steward survey Risk & Compliance 9). No context-map row from Standards to Compliance yet | no | when certification finds a shortfall |
 | The operating domain's agreement | That the domain that operates the control agrees to the proposed fix | The domain that operates the control. Open: which domain and which role (entry, open question 1) | no | before a fix stands |
 | The approval or the decline | The Compliance officer's decision on a proposed fix | Compliance officer | no | before a fix stands |

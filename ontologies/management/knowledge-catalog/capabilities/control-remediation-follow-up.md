@@ -8,6 +8,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance)
   - ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance, "Obligations; control status"; Risk & Compliance shared kernel; Compliance to Standards, "Regulatory requirements"; External auditors rows)
   - ontologies/management/domain-models/journey-map.md
@@ -53,7 +55,8 @@ Settled by a recorded statement:
 - A shortfall stays open, and shows as control status in Enterprise risk, until the control is retested (graph description; graph edge "destination of open shortfalls as control status").
 - The retest is made in `mgmt:capability/control-testing`, not here (`mgmt:journey/control-testing-cycle`, stage 7).
 - A fix that meets a legal obligation binds the operating domain once approved; any other disagreement over a fix goes to Governance; a retest that still fails keeps the same shortfall open under a revised fix (steward survey Risk & Compliance 8, 7 December 2026).
-- Certification findings, a refusal or a loss reach Compliance from Standards as shortfalls that start remediation and a retest; Standards deals with the certification body (steward survey Risk & Compliance 9).
+- Certification findings, a refusal or a loss reach Compliance from Standards as shortfalls that start remediation and a retest; Standards deals with the certification body (steward survey Risk & Compliance 9; Shared Operations 3).
+- The outside auditor's findings reach Compliance from Governance, which receives them (steward survey Strategy & Governance 8).
 
 Not settled; each is an open question:
 
@@ -89,7 +92,7 @@ No catalog rule says how a shortfall is fixed or by when.
 3. Whether a fix has a time limit, and what follows when it is late or not made.
 4. *Decided 7 December 2026 (steward survey Risk & Compliance 8):* the same shortfall stays open under a revised fix.
 5. How a fix that requires a change to a working standard reaches Standards. The context map's only row from Compliance to Standards carries "Regulatory requirements". Needs agreement from `mgmt-shared-operations`.
-6. How shortfalls reach this capability from the outside auditor's findings (which the context map sends to Governance) and from a government inquiry: no context-map row carries them to Compliance as shortfalls. Inspection findings arrive inside Compliance (regulatory filings and inspections contract). *Decided for certification (steward survey Risk & Compliance 9):* Standards passes findings, a refusal or a loss to Compliance as shortfalls; the row from Standards to Compliance is not yet in the context map.
+6. How shortfalls reach this capability from a government inquiry: no context-map row carries them to Compliance as shortfalls. *Decided for the outside auditor's findings (steward survey Strategy & Governance 8):* Governance receives them and passes them to Compliance; the row from Governance to Compliance is not yet in the context map. Inspection findings arrive inside Compliance (regulatory filings and inspections contract). *Decided for certification (steward survey Risk & Compliance 9):* Standards passes findings, a refusal or a loss to Compliance as shortfalls; the row from Standards to Compliance is not yet in the context map.
 7. What the Compliance officer's approval of a fix tests, and whether recording a shortfall and closing it each need an approval of their own.
 8. *Decided (steward survey Risk & Compliance 7):* a shortfall names no person; named control-test evidence that law requires is kept and inspected inside Human Resources.
 9. Jurisdiction: whether any law (US federal, a US state, or Canada) sets a time limit or a reporting duty for remediating a finding of a regulator or an auditor is not in the RAG; listed as evidence needed, no law is stated here.

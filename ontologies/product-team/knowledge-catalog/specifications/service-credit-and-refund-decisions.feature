@@ -13,6 +13,8 @@
 # rules: pt:catalog/policy/team-decides-service-credits-and-refunds,
 #        pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit,
 #        bss:catalog/policy/financial-advice-is-advisory
+# decisions: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7);
+#            ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7, 10 and 11)
 # Not covered, because undecided: a credit or refund above the team pricing limit, and how one is counted against a
 # limit with no value; whether the decision is one role's or the team's by consensus; a credit or refund due at a
 # subscription's ending or a product's wind-down; a refund that is not issued, fails or is returned; how the cost

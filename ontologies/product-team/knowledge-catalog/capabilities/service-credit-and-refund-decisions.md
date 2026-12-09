@@ -20,6 +20,10 @@ sources:
   - bss:catalog/contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
   - mgmt:catalog/contract/refund-and-credit-issuance
   - pt:catalog/contract/budget-tracking-and-variance
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
 ---
 
 # Service credit and refund decisions
@@ -60,13 +64,15 @@ Settled by a recorded rule or decision:
 - The team does not set, change or waive the team pricing limit: Governance sets it ([pricing rule](../policies/prices-and-plans-within-the-team-pricing-limit.md), point 2).
 - What the signed contract and its promised service levels oblige is read from the customer contract register ([register rule](../policies/team-keeps-its-customer-contract-register.md)).
 - There is no customer credit in the sense of paying later: fees are paid by card on file or prepayment (domain map, Decisions from review, "Who decides customer credit and what happens on non-payment?"). A service credit is not that.
+- **The limit is checked once.** A credit or refund is checked by the one limit check against the value published in the service catalog; above the limit the team may plan it, but the Management Team decides it, as for signature (steward survey, Finance 11).
+- **An issued credit or refund is a cost from the books.** It reaches the team from the books as a cost that reduces net subscription profit; nothing commits spend until the agreed budget holds it (steward survey, Finance 7 and 10).
+- **At a product's wind-down**, unused prepayments are refunded by rule under the retirement decision and are not decided here; discretionary credits are still decided here until the team is gone, and by Product portfolio management after that (steward survey, Finance & Investor Relations 7).
 
 Not settled; each is an open question:
 
-- A credit or refund above the team pricing limit (gap in *Deciding a service credit or refund*, stage 4).
-- How a credit or refund is counted against a limit whose value and measure are not defined.
+- How a credit or refund is counted against a limit whose value and measure are not defined (what follows above the limit is settled: the Management Team decides).
 - Whether a decision is one role's or the team's by consensus.
-- A credit or refund due when a subscription ends or a product is retired, sold or spun off.
+- A credit or refund due when a single subscription ends or a product is sold or spun off (a wind-down is settled, above).
 - A refund that central billing cannot issue, or that fails or is returned.
 - A customer who disputes the decision.
 

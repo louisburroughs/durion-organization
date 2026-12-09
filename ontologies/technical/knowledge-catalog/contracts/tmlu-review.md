@@ -26,6 +26,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
 ---
 
 # TMLU review: capability contract
@@ -67,7 +68,7 @@ Promises a Technical Team member and the team that the member's TMLU is reviewed
 1. A review ends with a result reached by the people in the review conversation: the TMLU is confirmed, or a revision is needed ("A review after a change of responsibilities finds that the TMLU is to be revised"; "A review confirms a TMLU that still matches").
 2. Evidence gathered, by an AI agent or given by the Work coordinator, is not a review and gives no result ("Evidence that has been gathered is not a review").
 3. The review by itself makes nothing the member's TMLU: the current TMLU stands until an agreed TMLU replaces it in TMLU record keeping (first and second scenarios; `tech:catalog/contract/tmlu-record-keeping`, guarantee 2).
-4. Only a fact about the review leaves Responsibilities & TMLUs: that it was held and which result it had, never the content of the TMLU or what was said ("What is said in a review stays in the team's own records"; `pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 4, *Proposed* there).
+4. Only a fact about the review leaves Responsibilities & TMLUs: that it was held and which result it had, never the content of the TMLU or what was said ("What is said in a review stays in the team's own records"; `pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 4, *Proposed* there). Only the member, the affected colleagues and whoever holds the TMLU record in Responsibilities & TMLUs read the content of a TMLU or of the review (Talent Development other 12); no other member of the team does.
 5. The review decides no advancement and sets no role and no pay, and it changes no allocation of responsibilities (capability entry, Exceptions; `mgmt:catalog/policy/published-roles-and-base-pay`). No scenario (open question 10).
 6. Where Business Support's TMLU facilitator supports a review, Business Support holds no TMLU record and no record of the review (`bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`). No scenario: facilitation is not a stage of the advancement journey.
 7. After a raised shortfall the review takes evidence of delivered work from Project management, and if the recorded status behind it later proves wrong the review is reopened and the member told ("A review after a raised shortfall takes evidence of delivered work from Project management"; "Evidence later found wrong reopens the review"; Team Management 12).
@@ -134,7 +135,7 @@ No edge to `tech:capability/consensus-decision-making` (stage 2): whether the te
 5. Who takes part in the review conversation, who may ask for a review, and how its result is reached. For the TMLU procedures, which are not in a catalog.
 6. What follows when the member disagrees with the result, and when a review that shows commitments not met becomes a shortfall (`tech:journey/tmlu-commitment-shortfall`). A shortfall is raised by a member or the team, not by tracking (Team Management 12).
 7. The review interval: set by Management's TMLU procedures, not stated. Governance tells each team's Responsibilities & TMLUs of the procedures directly (Team Management 10); the context-map row is not yet added.
-8. What an AI agent may read to gather evidence, and who in the team may see the content of a member's TMLU (TMLU record keeping contract, open question 3).
+8. What an AI agent may read to gather evidence (TMLU record keeping contract, open question 3). Who in the team reads the content of a member's TMLU is settled: only the member, the affected colleagues and whoever holds the TMLU record in Responsibilities & TMLUs (Talent Development other 12; the role is parked, Management open question 7).
 9. No context-map row carries Business Support's review facilitation to the Technical Team (the Business Support map's row "TMLU negotiation & reviews" is with Product Teams only), the TMLU procedures from Governance, or a recognised advancement from Advancement & transfer pathways. The first two are decided (Team Management 9 and 10) and wait for pass 2; the third is open.
 10. Guarantees 5 and 6 have no scenario in the specification.
 11. Where the result of a review is recorded and for how long: the TMLU record keeping contract covers the TMLU itself; whether a review's result is part of the TMLU record, and under the same retention, is not stated.

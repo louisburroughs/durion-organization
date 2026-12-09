@@ -49,6 +49,9 @@ Promises every subdomain that prepares material for an outside audience one disc
 4. Material that exposes an internal plan or the portfolio model directly is held back with the reason ("Internal plans and the portfolio model are not exposed directly").
 5. What may be said to investors is what the policy in force allows ("What is said to investors follows the disclosure policy").
 6. The check changes nothing in the material and releases nothing: the material stays with the subdomain that prepared it, which releases it. No scenario.
+7. There is one disclosure gate: it gives one decision, in Disclosure policy, with Compliance's check against obligations as an input, and the submitter is told that decision (Strategy & Governance 10).
+8. Deal material passes the gate before it leaves the company (Strategy & Governance 10).
+9. A briefing or a media answer that a person gives needs no further clearance from this capability (Strategy & Governance 10).
 
 ## Error behaviour
 
@@ -62,7 +65,6 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | The material is not cleared under the policy | `mgmt.declined.material-not-cleared-under-disclosure-policy` | The material is held back with the reason and does not pass the gate | Changes the material and brings it again, or does not release it |
 | The material exposes an internal plan or the portfolio model directly | `mgmt.declined.internal-plan-or-portfolio-model-not-for-release` | The material is held back (guarantee 4) | Changes the material |
 | It cannot be told whether this kind of material must pass the gate | `mgmt.undecided.disclosure-gate-scope` | Nothing is assumed | Stops and raises the open question (entry, open question 4). For a board pack the existing `mgmt.undecided.board-pack-disclosure-gate` names the same gap |
-| Governance's and Compliance's halves of the gate are to be combined into one decision, or disagree | `mgmt.undecided.disclosure-gate-two-halves` | Governance's outcome stands as its half only | Stops and raises the open question (entry, open question 5) |
 | The policy changes while material cleared under the earlier one has not been released | `mgmt.undecided.disclosure-policy-changed-while-relied-on` | Open | Stops and raises the open question |
 | Material is found to have left the company without passing the gate | `mgmt.undecided.material-left-without-passing-gate` | Open | Stops and raises the open question |
 

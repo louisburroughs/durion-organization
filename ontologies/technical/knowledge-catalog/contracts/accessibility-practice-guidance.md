@@ -36,7 +36,7 @@ Promises every Product Team that accessibility practice offered by the Technical
 | The approval or the decline of the practice | The Design system steward's decision on the drafted practice | Design system steward (`tech:role/design-system-steward`) | no | always, before practice is offered |
 | The accessibility rules and standards the practice draws on | Which laws and standards apply, and where | Open: no capability watches accessibility law; Legal advice is needed (Technical journey map, gap at stage 1) | no | Open |
 | That the offered practice is asked for | A Product Team looks for the accessibility practice on offer | Product design & UX (Product Team); an input fact, not a request to approve | no | when a team asks |
-| That the offered practice is asked for help content | The Education content author looks for practice while checking help content | Open: Customer onboarding & education (Product Team); no context-map row carries it (entry, open question 1) | no | Open |
+| That the offered practice is asked for help content | The Education content author looks for practice while checking help content | Customer onboarding & education (Product Team), on the new context-map row decided in Customer Experience 11 (the row is added by the cartographers) | no | when a team asks |
 
 ## Outputs
 
@@ -45,6 +45,7 @@ Promises every Product Team that accessibility practice offered by the Technical
 | The drafted practice, awaiting approval | The draft | Design system steward | no |
 | Offered accessibility practice | Accessibility practice a Product Team may apply in its own design work | Product design & UX (Product Team), by the context-map row "design methods & systems" (entry, open question 3) | no |
 | That practice is offered to no team | That the draft was declined or is not approved | Design systems & UX practices | no |
+| Offered accessibility practice, for help content and training | The same practice, which covers help content and training | Customer onboarding & education (Product Team), on the new context-map row | no |
 | An accessibility requirement for the standards path | A requirement judged to be needed by every team, to be proposed as a standard | Standards proposer (`tech:role/standards-proposer`), in Technical standards | no |
 
 ## Preconditions
@@ -61,8 +62,9 @@ Promises every Product Team that accessibility practice offered by the Technical
 4. Offered practice binds no team: a team applies it where it helps, by its own choice (scenario "A Product Team applies offered practice where it helps ..."; `pt:catalog/policy/team-designs-its-own-product`; Technical domain map, purpose and Decisions from review, "Who approves technical standards?").
 5. A requirement meant to bind every team is passed to the Standards proposer for the standards path and is not made binding through this capability (scenario "An accessibility requirement meant to bind every team goes the standards path"; `tech:journey/design-and-accessibility-practice-update`, stage 3; graph note on the Standards proposer).
 6. The Technical Team makes no accessibility check for a team and approves no team's design or content (scenario "The Technical Team checks and approves nothing in a team's product"; Technical and Product Team domain maps, Decisions from review, "Who covers design and user experience?"; Technical domain map, purpose).
+7. Approved practice covers help content and training and is offered to Customer onboarding & education as to Product design & UX (scenario "Offered practice covers help content and training"; steward survey, Customer Experience 11).
 
-It promises nothing about help content and training, about which laws and standards the practice draws on or whether applying it meets any legal duty, about demonstration on a team's own work, about the one register, or about withdrawing superseded practice (entry, open questions 1, 2, 4, 5 and 7).
+It promises nothing about which laws and standards the practice draws on or whether applying it meets any legal duty, about demonstration on a team's own work, about the one register, or about withdrawing superseded practice (entry, open questions 2, 4, 5 and 7).
 
 ## Error behaviour
 
@@ -77,7 +79,6 @@ All `tech.` codes marked *new* are proposed in this run's notes. No scenario cov
 | The capability is asked to require a team to apply the practice, or to treat it as binding | `tech.declined.accessibility-practice-is-not-a-requirement` (*new*) | No team is required to apply it (guarantee 4); a requirement for every team goes to the Standards proposer (guarantee 5) | Looks to standards approved in Standards for requirements |
 | The Technical Team is asked to make a team's accessibility check, or to approve a team's design or content | `tech.declined.accessibility-checks-are-made-by-the-team` (*new*) | No check is made and nothing is approved here (guarantee 6) | The Product Team makes its own check |
 | The Technical Team is asked to design a team's feature | `tech.declined.products-are-designed-by-the-product-team` | Nothing is designed here (guarantee 6) | The Product Team designs its own feature in Product design & UX |
-| Practice is asked for, or drafted, for help content and training, and neither its scope nor the row it would travel on is recorded | `tech.undecided.accessibility-practice-for-help-content` (*new*) | Nothing is offered for help content on an assumption; practice already offered stays available | Stops and raises the open question (entry, open question 1) |
 | Practice is to be drafted or approved and the accessibility laws and standards it must draw on, and their jurisdictions, are not recorded | `tech.undecided.accessibility-rules-and-jurisdictions` (*new*) | Nothing is offered as meeting a legal duty on an assumption | Stops and raises the open question (entry, open question 2) |
 | Practice would involve testing with people, and the privacy requirements it must carry are not recorded | `tech.undecided.accessibility-practice-involving-users-privacy` (*new*) | Nothing is offered for it on an assumption | Stops and raises the open question (entry, open question 6) |
 
@@ -96,7 +97,7 @@ Edges to other capabilities of `pt:journey/help-content-update`. Report only; pr
 | --- | --- | --- | --- |
 | Accessibility practice guidance | parallel_with | Accessibility design (`pt:capability/accessibility-design`) | Both in stage 4; the team applies the practice where it helps (guarantee 4; `pt:catalog/policy/team-designs-its-own-product`), so no `requires` is shown |
 
-Not reported: an edge with User guide and help content authoring (stages 3 and 5), because whether the practice reaches help content is open (entry, open question 1).
+Not reported: an edge with User guide and help content authoring (stages 3 and 5); the practice now covers help content (guarantee 7), but no decision says whether the authoring requires or follows it.
 
 ## Links
 
@@ -108,7 +109,7 @@ Not reported: an edge with User guide and help content authoring (stages 3 and 5
 
 ## Open questions
 
-1. Whether the practice covers help content and training, and by which row it reaches Customer onboarding & education (entry, open question 1; for the steward). Needs agreement from `pt-customer-experience`.
+1. Settled (Customer Experience 11): the practice covers help content and training and reaches Customer onboarding & education by a new context-map row; the row is for the cartographers to add (entry, open question 1).
 2. Which accessibility laws and standards the practice draws on, US federal and state first, then Canada (entry, open question 2); not in the RAG.
 3. Whether accessibility practice is added to the "design methods & systems" cross-domain contract or needs its own row (entry, open question 3).
 4. Demonstration on a team's own design or content, and how a team asks (entry, open question 4).

@@ -16,6 +16,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md (Retiring a product, stages 6 to 9; Sharing a local innovation with the Technical Team)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
 ---
 
 # Product Team innovation intake
@@ -73,11 +75,13 @@ Settled by a domain map, a context map or a catalog rule:
 
 Not settled; each is an open question:
 
-- The harvest of a retiring product holds reusable knowledge that is not an innovation, for example the product's ontology or a semantic model (Open questions 3).
+- **A retirement's harvest comes before records are disposed of and the product is switched off, and covers innovations and reusable knowledge (the ontology, lessons); the Technical Team receives it through innovation intake or the Shared semantic model registry** (steward survey decision, Product Evolution 10). Which of the two takes which kind, and what else a harvest may hold, is not decided (Open questions 3).
 - The origin team no longer exists when the investigation needs the conversation with it (Open questions 5).
 - What is shared holds customer data or personal data, or the records it rests on were disposed of in stage 6 of the retirement (Open questions 6).
 - The origin team withdraws what it shared (Open questions 7).
-- Something like an innovation arrives from a team that is not a Product Team, or what arrives is a post-incident finding (Open questions 8).
+- Something like an innovation arrives from a team that is not a Product Team (Open questions 8).
+
+Settled: **a post-incident finding does not come through intake.** A lesson from an incident goes directly into Incident practice guidance as an input, and Product Team innovation intake leaves the incident-learning journeys (steward survey decision, Delivery Practices & Tooling 3).
 
 ## Rules it depends on
 
@@ -99,7 +103,7 @@ No rule was written for this capability. The operating model gives the lifecycle
 - `tech:journey/ontology-method-development`, stage 1, Identification of the method gap.
 - `tech:journey/generator-language-validation`, stage 1, Intake of the generator and its origin.
 - `tech:journey/agent-framework-recommendation`, stage 1, Scouting and intake of the candidate.
-- `tech:journey/agent-incident-learning`, stage 2, and `tech:journey/incident-practice-learning`, stage 3. Both stages carry a gap: no capability or agreed message carries post-incident findings from a Product Team to the Technical Team, and "the innovation intake is the nearest route". The specification and contract promise nothing for those stages (Open questions 8).
+- `tech:journey/agent-incident-learning`, stage 2, and `tech:journey/incident-practice-learning`, stage 3, until the graph is changed: intake leaves both (steward survey decision, Delivery Practices & Tooling 3; the graph change is listed in the survey knock-on notes). The specification and contract promise nothing for those stages.
 
 Only the first journey is taken through phases 5 to 8 in this run.
 

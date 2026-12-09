@@ -22,6 +22,7 @@ sources:
   - pt:catalog/capability/practitioner-interviews-and-observation
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 8)
 ---
 
 # Agent-conducted practitioner interviews
