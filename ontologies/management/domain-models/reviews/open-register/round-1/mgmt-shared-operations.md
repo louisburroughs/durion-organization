@@ -43,7 +43,7 @@ Round 1: answered alone, without the other agents' answers. Items are the rows o
 | Not a team question | 0 | none |
 | Stand aside | 1 | bss-039 |
 
-Of the 19 answers, 8 are labelled Proposal: mgmt-055, 060, 076, 098; tech-073; pt-085, and the structural parts of mgmt-074 and mgmt-082.
+Of the 19 answers, 6 are labelled Proposal in the table: mgmt-055, 060, 076, 098; tech-073; pt-085. The other 13 apply a recorded decision.
 
 ## Cross-team conflicts
 
