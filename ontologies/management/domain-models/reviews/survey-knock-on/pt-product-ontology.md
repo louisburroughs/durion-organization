@@ -43,26 +43,26 @@ All in `ontologies/product-team/knowledge-graph/graph.yaml` except where named. 
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| PO 1 | Product Team | `pt:capability/meaning-approval` `requires` `pt:capability/consensus-decision-making` (in place of `precedes`) |
-| PO 1 | Product Team | `pt:capability/meaning-approval` `requires` `pt:capability/ontology-bundle-setup` (the decision rights) |
-| PO 1 | Product Team | `pt:capability/agent-tool-exposure` `requires` `pt:capability/consensus-decision-making` |
-| PO 7 | Product Team | `pt:capability/agent-tool-exposure` `requires` `pt:capability/permissions-catalog-maintenance`; in `pt:journey/agent-tool-exposure-request`, stages 2 and 3 swapped (permissions first) and the stage 2 gap rewritten |
-| PO 2 | Product Team | `pt:capability/knowledge-graph-authoring` `requires` `pt:capability/meaning-approval` (in place of `precedes`) |
-| PO 2 | Product Team | In `pt:journey/initial-ontology-establishment`, the stage using `pt:capability/evidence-handoff` moved before the team's agreement of the model |
-| PO 4 | Product Team | `pt:capability/existing-knowledge-inventory` `triggers` `pt:capability/research-privacy-safeguards` |
-| PO 15 | Product Team, Business Support | `pt:capability/existing-knowledge-inventory` `precedes` `bss:capability/ip-recording`, replacing `pt:capability/ontology-bundle-setup` `parallel_with` `bss:capability/ip-recording`; in `pt:journey/existing-product-ontology-build`, IP recording moved after the inventory (not applied: business-support: the new edge is from a product-team node; note that `bss:capability/ip-recording` `precedes` `pt:capability/existing-knowledge-inventory` is still in this graph and points the other way) |
-| PO 5 | Product Team | In the practitioner research round journey, Research privacy safeguards (with consent recording) moved before the method choice, and the recruitment stage uses `pt:capability/practitioner-interviews-and-observation`; in the new-product start journey, the safeguards at stage 5 |
-| PO 3 | Product Team | `pt:capability/rule-classification-and-state-modeling` `triggers` `pt:capability/model-decision-record` (in place of `parallel_with`) |
-| PO 7, 19 | Product Team | `pt:capability/mcp-catalog-generation` `requires` `pt:capability/feature-implementation` (generated after implementation) |
-| PO 11 | Product Team | `pt:capability/support-issue-pattern-capture` `precedes` `pt:capability/catalog-change-control` |
-| PO 11 | Product Team | `pt:capability/catalog-change-control` `triggers` `pt:capability/release-planning-and-rollback`; the gap on stage 6 of `pt:journey/pre-release-ontology-check` closed, the stage using Catalog change control |
-| PO 11 | Product Team | `pt:capability/bundle-indexing-and-competency-testing` `precedes` `pt:capability/catalog-change-control` |
-| PO 12 | Product Team, Technical | `pt:capability/rule-correctness-review` `relates_to` `tech:capability/rule-correctness-review-method`; stage 2 of `pt:journey/catalog-error-correction` uses the review method, the correction method kept as optional coaching |
-| PO 13 | Product Team | `pt:capability/catalog-error-correction` `triggers` `pt:capability/support-request-handling` |
-| PO 13 | Product Team | A typed edge from `pt:capability/rule-correctness-review` and `pt:capability/catalog-error-correction` into the scope-change intake of Product roadmap & improvement (the capability to be named by `pt-product-evolution`) |
-| PO 14 | Product Team | `pt:capability/change-impact-tracing` `triggers` `pt:capability/help-content-currency` |
-| PO 16 | Product Team | `pt:capability/shared-model-registration` `precedes` `pt:capability/shared-asset-dependency-tracking` (order only; the earlier proposed `requires` withdrawn) |
-| PO 1, 2 | Product Team | The gaps on stage 4 of `pt:journey/meaning-approval` and stage 15 of `pt:journey/existing-product-ontology-build` closed (who approves; what agreement the model needs) |
+| PO 1 | Product Team | `pt:capability/meaning-approval` `requires` `pt:capability/consensus-decision-making` (in place of `precedes`) (applied) |
+| PO 1 | Product Team | `pt:capability/meaning-approval` `requires` `pt:capability/ontology-bundle-setup` (the decision rights) (applied) |
+| PO 1 | Product Team | `pt:capability/agent-tool-exposure` `requires` `pt:capability/consensus-decision-making` (applied) |
+| PO 7 | Product Team | `pt:capability/agent-tool-exposure` `requires` `pt:capability/permissions-catalog-maintenance`; in `pt:journey/agent-tool-exposure-request`, stages 2 and 3 swapped (permissions first) and the stage 2 gap rewritten (applied: edge present and stages 2 and 3 are swapped; no gap wording is given, so the stage 2 gap is unchanged) |
+| PO 2 | Product Team | `pt:capability/knowledge-graph-authoring` `requires` `pt:capability/meaning-approval` (in place of `precedes`) (applied) |
+| PO 2 | Product Team | In `pt:journey/initial-ontology-establishment`, the stage using `pt:capability/evidence-handoff` moved before the team's agreement of the model (not applied: moving the stage that uses evidence-handoff before the team agreement would put meaning approval before it, against Product Ontology 1; no exact stage change is named) |
+| PO 4 | Product Team | `pt:capability/existing-knowledge-inventory` `triggers` `pt:capability/research-privacy-safeguards` (applied) |
+| PO 15 | Product Team, Business Support | `pt:capability/existing-knowledge-inventory` `precedes` `bss:capability/ip-recording`, replacing `pt:capability/ontology-bundle-setup` `parallel_with` `bss:capability/ip-recording`; in `pt:journey/existing-product-ontology-build`, IP recording moved after the inventory (not applied: business-support: the new edge is from a product-team node; note that `bss:capability/ip-recording` `precedes` `pt:capability/existing-knowledge-inventory` is still in this graph and points the other way) (applied: the precedes edge is in and the bundle-setup parallel_with is gone; no stage is named for the moved IP recording, so the journey is unchanged) |
+| PO 5 | Product Team | In the practitioner research round journey, Research privacy safeguards (with consent recording) moved before the method choice, and the recruitment stage uses `pt:capability/practitioner-interviews-and-observation`; in the new-product start journey, the safeguards at stage 5 (applied) |
+| PO 3 | Product Team | `pt:capability/rule-classification-and-state-modeling` `triggers` `pt:capability/model-decision-record` (in place of `parallel_with`) (applied) |
+| PO 7, 19 | Product Team | `pt:capability/mcp-catalog-generation` `requires` `pt:capability/feature-implementation` (generated after implementation) (applied) |
+| PO 11 | Product Team | `pt:capability/support-issue-pattern-capture` `precedes` `pt:capability/catalog-change-control` (applied) |
+| PO 11 | Product Team | `pt:capability/catalog-change-control` `triggers` `pt:capability/release-planning-and-rollback`; the gap on stage 6 of `pt:journey/pre-release-ontology-check` closed, the stage using Catalog change control (applied) |
+| PO 11 | Product Team | `pt:capability/bundle-indexing-and-competency-testing` `precedes` `pt:capability/catalog-change-control` (applied) |
+| PO 12 | Product Team, Technical | `pt:capability/rule-correctness-review` `relates_to` `tech:capability/rule-correctness-review-method`; stage 2 of `pt:journey/catalog-error-correction` uses the review method, the correction method kept as optional coaching (applied) |
+| PO 13 | Product Team | `pt:capability/catalog-error-correction` `triggers` `pt:capability/support-request-handling` (applied) |
+| PO 13 | Product Team | A typed edge from `pt:capability/rule-correctness-review` and `pt:capability/catalog-error-correction` into the scope-change intake of Product roadmap & improvement (the capability to be named by `pt-product-evolution`) (applied: the capability named by the Product Evolution pass 2 row (scope-change-initiation); both triggers edges added) |
+| PO 14 | Product Team | `pt:capability/change-impact-tracing` `triggers` `pt:capability/help-content-currency` (applied) |
+| PO 16 | Product Team | `pt:capability/shared-model-registration` `precedes` `pt:capability/shared-asset-dependency-tracking` (order only; the earlier proposed `requires` withdrawn) (applied) |
+| PO 1, 2 | Product Team | The gaps on stage 4 of `pt:journey/meaning-approval` and stage 15 of `pt:journey/existing-product-ontology-build` closed (who approves; what agreement the model needs) (applied) |
 
 ## Error codes needed
 
@@ -132,11 +132,11 @@ Checked against `ontologies/product-team/domain-models/context-map.md`; none of 
 
 | Decision | Team | What to record |
 | --- | --- | --- |
-| PO 1 | Product Team | Product Ontology: decision rights are agreed once by consensus in Ontology bundle setup; the first model, the context map and agent tool exposures need team consensus; ordinary entries are approved in Catalog stewardship & change control under those rights |
-| PO 3 | Product Team | Model decision record holds modeling and boundary choices and each business rule's decision as a DDR; ADRs stay in Product engineering's ADR set |
-| PO 5 | Product Team | Recruitment and any incentive sit in Knowledge acquisition & practitioner research (Practitioner interviews and observation) |
-| PO 7 | Product Team | Contracts & MCP tool catalog's description: access capabilities (Permissions catalog maintenance) and the lexicon (MCP catalog generation) |
-| PO 11 | Product Team | Catalog stewardship & change control's description: it gathers all findings into one pre-release report for Release planning |
+| PO 1 | Product Team | Product Ontology: decision rights are agreed once by consensus in Ontology bundle setup; the first model, the context map and agent tool exposures need team consensus; ordinary entries are approved in Catalog stewardship & change control under those rights (applied) |
+| PO 3 | Product Team | Model decision record holds modeling and boundary choices and each business rule's decision as a DDR; ADRs stay in Product engineering's ADR set (applied) |
+| PO 5 | Product Team | Recruitment and any incentive sit in Knowledge acquisition & practitioner research (Practitioner interviews and observation) (applied) |
+| PO 7 | Product Team | Contracts & MCP tool catalog's description: access capabilities (Permissions catalog maintenance) and the lexicon (MCP catalog generation) (applied) |
+| PO 11 | Product Team | Catalog stewardship & change control's description: it gathers all findings into one pre-release report for Release planning (applied) |
 | PO 18 | Management, Technical | Product Teams' stewards are heard before a product-ontology guideline change goes to Standards; the route between Technical standards and Standards is theirs to record (not applied: the route is for `tech-architecture-standards` and `mgmt-shared-operations` to record, and the decision names no text in the domain map to change) |
 | PO 20 | Technical, Business Support | The Technical Team builds one agent action trail component and its reader; Business Support decides how agent activity reaches Security monitoring (not applied: business-support: names no domain map text that states an old position) |
 

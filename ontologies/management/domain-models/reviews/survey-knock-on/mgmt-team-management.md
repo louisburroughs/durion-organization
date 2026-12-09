@@ -81,7 +81,7 @@ Domain agent `mgmt-team-management`. Decisions: `ontologies/management/domain-mo
 | TM 13 | Management | Consensus journey hands a matter on the executive decision list to the named executive and ends (applied) |
 | TM 14 | Management | `mgmt:journey/mgmt-member-hiring`: founder-role case (board states need, defines vacancy, selects) as a recorded deviation (not applied: a deviation needs an exact kind, stage key and capability from the shape; the row names none) |
 | TM 15 | Management | Mode reasons of the need-identification fillers no longer to imply an approval of the need (applied: the need-identification filler `mgmt:capability/membership-needs-assessment` already states no approval) |
-| TM 17 | Product Team | `pt:journey/budget-revision` stage 4 uses only `mgmt:capability/capital-allocation`; `pt:journey/product-purchase-to-payment` stage 7 and `pt:journey/budget-tracking-and-variance` stage 1 use `mgmt:capability/team-spend-reporting` instead of Team spending decisions and Budget spend tracking |
+| TM 17 | Product Team | `pt:journey/budget-revision` stage 4 uses only `mgmt:capability/capital-allocation`; `pt:journey/product-purchase-to-payment` stage 7 and `pt:journey/budget-tracking-and-variance` stage 1 use `mgmt:capability/team-spend-reporting` instead of Team spending decisions and Budget spend tracking (applied: already so in the graph (stage 4 of budget-revision uses only capital-allocation; stage 7 and stage 1 use team-spend-reporting); the stage 4 gap text is unchanged) |
 
 ## Error codes needed
 

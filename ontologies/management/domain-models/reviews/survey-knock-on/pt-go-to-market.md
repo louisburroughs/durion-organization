@@ -45,29 +45,29 @@ Decisions 11, 17, 18 and 20 touch no Go-to-Market file: they are carried only in
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| 1 | Product Team (and Business Support) | `bss:capability/signature-routing` `precedes` `pt:capability/contract-signature-routing`, replacing `parallel_with` (applied: business-support) |
-| 1 | Product Team | `pt:journey/lead-to-signed-contract` stage 5: roles and gap (the within-limit signature is decided) |
-| 2 | Product Team | `pt:capability/contract-signature-routing` `requires` `pt:capability/customer-screening-referral` |
-| 2 | Product Team | `pt:capability/subscription-order-handling` `requires` `pt:capability/customer-screening-referral` |
-| 2 | Product Team | `pt:capability/customer-screening-referral`: description and mode reason ("before terms are agreed" no longer holds) |
-| 2, 4 | Product Team | Self-service sign-up journey, stage 2 gap |
-| 3 | Product Team | `pt:capability/subscription-order-handling` `requires` `pt:capability/customer-contract-register`, replacing `precedes` |
-| 3, 5 | Product Team | Remove `pt:capability/billing-service-configuration` `requires` `pt:capability/billing-integration-operation` |
-| 5 | Product Team | `pt:capability/subscription-order-handling` `requires` `mgmt:capability/billing-service-configuration`, replacing the `requires` on `pt:capability/billing-service-configuration` |
-| 5 | Product Team and Management | `mgmt:capability/billing-service-configuration` `requires` `pt:capability/billing-service-configuration`, replacing `parallel_with` (applied: Management graph) |
-| 5, 6 | Product Team | Relabel `pt:capability/billing-service-configuration` (for example "Agreed price and plan handover"); description and mode reason |
-| 6 | Product Team | Edge from the SRE capability that confirms plan service levels to `pt:capability/plan-and-subscription-design` (which capability is open) |
-| 7 | Product Team and Business Support | `bss:capability/delegated-limits-publication` `triggers` `pt:capability/price-setting`, replacing Price setting `requires` it (applied: business-support) |
-| 5, 6, 7, 14 | Product Team | `pt:journey/price-and-plan-change`: stage 4 `uses` `pt:capability/price-setting`; gaps on stages 4, 6 and 7 |
-| 8 | Product Team | `pt:capability/channel-performance-analysis` mode reason ("against agreed measures": baselines are starting values) |
-| 9 | Product Team | `pt:capability/usage-analysis` mode reason: routine insights reviewed afterwards, insights for a decision approved before use |
-| 10 | Product Team | `pt:journey/product-launch` stage 6 `uses` `pt:capability/product-launch-coordination` |
-| 10 | Product Team | `pt:capability/product-launch-coordination` `requires` `pt:capability/team-decision-record` |
-| 12 | Product Team | `pt:capability/product-brand-management` `requires` `pt:capability/team-decision-record`, replacing `precedes` |
-| 13 | Product Team | `pt:journey/marketing-campaign` stage 1 gap (funding before a profit share is decided) |
-| 15 | Product Team | `pt:capability/opportunity-management` `requires` `pt:capability/consensus-decision-making` for an expansion that commits capacity (or a conditional note) |
+| 1 | Product Team (and Business Support) | `bss:capability/signature-routing` `precedes` `pt:capability/contract-signature-routing`, replacing `parallel_with` (applied: business-support) (not applied: conflicts with Legal 1 and Service Management 7 (requires from contract-signature-routing to signature-routing) for the same pair; a steward must choose the edge type) |
+| 1 | Product Team | `pt:journey/lead-to-signed-contract` stage 5: roles and gap (the within-limit signature is decided) (not applied: names no roles or gap wording) |
+| 2 | Product Team | `pt:capability/contract-signature-routing` `requires` `pt:capability/customer-screening-referral` (applied) |
+| 2 | Product Team | `pt:capability/subscription-order-handling` `requires` `pt:capability/customer-screening-referral` (applied) |
+| 2 | Product Team | `pt:capability/customer-screening-referral`: description and mode reason ("before terms are agreed" no longer holds) (not applied: no wording given for the description or mode reason) |
+| 2, 4 | Product Team | Self-service sign-up journey, stage 2 gap (not applied: names no change to the gap) |
+| 3 | Product Team | `pt:capability/subscription-order-handling` `requires` `pt:capability/customer-contract-register`, replacing `precedes` (applied) |
+| 3, 5 | Product Team | Remove `pt:capability/billing-service-configuration` `requires` `pt:capability/billing-integration-operation` (applied) |
+| 5 | Product Team | `pt:capability/subscription-order-handling` `requires` `mgmt:capability/billing-service-configuration`, replacing the `requires` on `pt:capability/billing-service-configuration` (applied) |
+| 5 | Product Team and Management | `mgmt:capability/billing-service-configuration` `requires` `pt:capability/billing-service-configuration`, replacing `parallel_with` (applied: Management graph) (applied: the edge exists in the Management graph (it starts at a Management node)) |
+| 5, 6 | Product Team | Relabel `pt:capability/billing-service-configuration` (for example "Agreed price and plan handover"); description and mode reason (not applied: no label given ("for example")) |
+| 6 | Product Team | Edge from the SRE capability that confirms plan service levels to `pt:capability/plan-and-subscription-design` (which capability is open) (not applied: the capability is not named (open)) |
+| 7 | Product Team and Business Support | `bss:capability/delegated-limits-publication` `triggers` `pt:capability/price-setting`, replacing Price setting `requires` it (applied: business-support) (applied: Price setting no longer requires the publication; the triggers edge starts at a Business Support node and belongs to the Business Support graph) |
+| 5, 6, 7, 14 | Product Team | `pt:journey/price-and-plan-change`: stage 4 `uses` `pt:capability/price-setting`; gaps on stages 4, 6 and 7 (applied: stage 4 uses price-setting; gap wording for stages 4, 6 and 7 not given, gaps left as they are) |
+| 8 | Product Team | `pt:capability/channel-performance-analysis` mode reason ("against agreed measures": baselines are starting values) (not applied: no wording given for the mode reason) |
+| 9 | Product Team | `pt:capability/usage-analysis` mode reason: routine insights reviewed afterwards, insights for a decision approved before use (not applied: no wording given for the mode reason) |
+| 10 | Product Team | `pt:journey/product-launch` stage 6 `uses` `pt:capability/product-launch-coordination` (applied) |
+| 10 | Product Team | `pt:capability/product-launch-coordination` `requires` `pt:capability/team-decision-record` (applied) |
+| 12 | Product Team | `pt:capability/product-brand-management` `requires` `pt:capability/team-decision-record`, replacing `precedes` (applied) |
+| 13 | Product Team | `pt:journey/marketing-campaign` stage 1 gap (funding before a profit share is decided) (not applied: names no gap wording and the stage has no gap now) |
+| 15 | Product Team | `pt:capability/opportunity-management` `requires` `pt:capability/consensus-decision-making` for an expansion that commits capacity (or a conditional note) (applied) |
 | 16 | Management | `mgmt:journey/card-chargeback` stage 2 `uses` `pt:capability/customer-contract-register` (or a new evidence-supply capability in Sales & customer contracts, if the steward prefers one); stage 2 gap updated (applied: Management graph) |
-| BSS other 18 | Product Team | Reword the `relates_to` from `pt:capability/sales-target-setting` to `pt:subdomain/team-budget-pl` ("use of the targets in the budget and forecast"); `pt:journey/commercial-goal-setting` stage 5 hands over the forecast, not the targets |
+| BSS other 18 | Product Team | Reword the `relates_to` from `pt:capability/sales-target-setting` to `pt:subdomain/team-budget-pl` ("use of the targets in the budget and forecast"); `pt:journey/commercial-goal-setting` stage 5 hands over the forecast, not the targets (applied: the relates_to role has the wording; stage 5 wording not given, stage left unchanged) |
 
 ## Error codes needed
 
@@ -126,10 +126,10 @@ Decisions 11, 17, 18 and 20 touch no Go-to-Market file: they are carried only in
 
 | Decision | Team | Change |
 | --- | --- | --- |
-| 13 | Product Team | Open question 4 (funding campaigns before a profit share) is settled: the agreed operating budget may fund them; a purchase from the marketing fund is checked against the fund |
+| 13 | Product Team | Open question 4 (funding campaigns before a profit share) is settled: the agreed operating budget may fund them; a purchase from the marketing fund is checked against the fund (not applied: open question 4 here is a catalog open question; the domain map has none on funding campaigns) |
 | 16 | Management | Open question 7 (who in a Product Team supplies chargeback evidence) is settled as to where it sits (Sales & customer contracts, from the contract register); the role question stays parked (applied) |
-| 1 | Product Team | Sales & customer contracts row: the within-limit signature sits there under the delegated authority; above-limit contracts go to Governance |
-| BSS other 18 | Product Team | Go-to-Market to Finance: the only commercial hand-over to Team budget & P&L is the revenue expectation; no row for sales targets |
+| 1 | Product Team | Sales & customer contracts row: the within-limit signature sits there under the delegated authority; above-limit contracts go to Governance (applied: the Sales & customer contracts row already says so) |
+| BSS other 18 | Product Team | Go-to-Market to Finance: the only commercial hand-over to Team budget & P&L is the revenue expectation; no row for sales targets (not applied: names no domain-map text; it is a context-map row) |
 
 ## Other domains' files
 

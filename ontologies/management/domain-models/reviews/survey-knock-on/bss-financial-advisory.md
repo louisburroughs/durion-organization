@@ -99,7 +99,7 @@ Note on checks: this agent had no shell, so `validate_catalog.py` and `validate_
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| FA 2, 10 | Product Team | Open question 4 ("Profit definitions: ... cost allocation ... and funding for products that aren't yet profitable") is partly answered: no profit participation figure until a product has profit (FA 10), and an interim, provisional cost allocation is used until the method is agreed (FA 2). The question stays open for the definitions themselves |
+| FA 2, 10 | Product Team | Open question 4 ("Profit definitions: ... cost allocation ... and funding for products that aren't yet profitable") is partly answered: no profit participation figure until a product has profit (FA 10), and an interim, provisional cost allocation is used until the method is agreed (FA 2). The question stays open for the definitions themselves (applied) |
 
 ## Other domains' files
 
@@ -152,7 +152,7 @@ Further needs found in pass 2 (for the main session; the parallel stage-A agents
 
 | Decision | Needs |
 | --- | --- |
-| PT Finance 10 | Graph: with the `uses` removal that `pt-finance` lists, remove the edges around `bss:capability/credit-and-refund-advice` that exist only for `pt:journey/budget-tracking-and-variance` stage 2: `precedes` `pt:capability/budget-tracking-and-variance`; `parallel_with` `pt:capability/service-credit-and-refund-decisions` and `mgmt:capability/refund-and-credit-issuance`; `precedes` into it from `pt:capability/commercial-results-reporting`, `mgmt:capability/budget-spend-tracking`, `mgmt:capability/company-card-administration`, `mgmt:capability/employee-expense-reimbursement`, `bss:capability/team-usage-reporting` (check each against the capability's other journeys before removing) |
+| PT Finance 10 | Graph: with the `uses` removal that `pt-finance` lists, remove the edges around `bss:capability/credit-and-refund-advice` that exist only for `pt:journey/budget-tracking-and-variance` stage 2: `precedes` `pt:capability/budget-tracking-and-variance`; `parallel_with` `pt:capability/service-credit-and-refund-decisions` and `mgmt:capability/refund-and-credit-issuance`; `precedes` into it from `pt:capability/commercial-results-reporting`, `mgmt:capability/budget-spend-tracking`, `mgmt:capability/company-card-administration`, `mgmt:capability/employee-expense-reimbursement`, `bss:capability/team-usage-reporting` (check each against the capability's other journeys before removing) (applied: product-team (the two edges that start at Product Team nodes; the others start in other graphs)) |
 | PT Go-to-Market 7 | Graph: the gap on stage 5 of `bss:journey/pricing-advice` ("What happens when the team's preferred price falls outside the limit") is settled |
 | Mgmt FIR 10 | Graph: the gap on stage 4 of `bss:journey/cost-allocation-method-upkeep` (who agrees the method) is settled: Accounting & financial reporting sets it |
 | Mgmt FIR 1 vs BSS FA 7 | Cross-team conflict, left open for The Board: FIR 1 sends one spend report to the team **and to Financial Advisory** (already carried into `mgmt:capability/team-spend-reporting`, its policy, and a Payables to Pricing, budgeting & expense advisory context-map row in the Management notes); FA 7 says Financial Advisory reads nothing directly and no standing link from Payables is added. Would change a specification's outcome (`team-spend-reporting` guarantees 7 and 8; `budget-planning-advice` guarantee 8) and a context-map link. Neither side was changed in pass 2 |

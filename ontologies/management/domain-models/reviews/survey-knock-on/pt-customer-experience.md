@@ -63,18 +63,18 @@ Carried by `pt-customer-experience`. All files under `ontologies/product-team/`.
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| CE 1 | product-team | `pt:journey/customer-onboarding`: remove the gaps at stages 6 and 8 |
-| CE 2 | product-team | Replace `pt:capability/customer-onboarding parallel_with pt:capability/customer-training-delivery` with `precedes` |
-| CE 2 | product-team | `pt:journey/account-expansion`: split stage 5 into setup (customer-onboarding) and a new stage 6, training (customer-training-delivery) |
-| CE 2 | product-team | Add `pt:capability/account-expansion triggers pt:capability/customer-onboarding` |
-| CE 3 | product-team | `pt:journey/at-risk-account-recovery`: stage 3 uses customer-account-reviews (gap removed); stage 4 uses customer-account-reviews instead of account-health-monitoring; update the note on the customer-account-reviews `precedes` customer-training-delivery edge |
-| CE 4 | product-team | Change customer-account-reviews to support-request-handling from `precedes` to `triggers` |
-| CE 5 | product-team | `pt:journey/customer-complaint-resolution`: remove the stage 1 gap |
-| CE 7 | product-team | Add `pt:capability/feedback-loop-closure requires pt:capability/feedback-collection-and-consolidation` |
-| CE 8 | product-team | Add `pt:capability/customer-off-boarding governed_by` the Business Support privacy policy node (`bss:catalog/policy/privacy-requirements-published-once-for-every-team`), then backtick it in the contract's Rules enforced |
-| CE 9 | product-team | Possibly add `pt:capability/product-retirement-execution triggers pt:capability/customer-off-boarding` (to confirm with `pt-product-evolution`) |
-| CE 10 | product-team | Remove `pt:journey/product-launch` stage 4 use of user-guide-and-help-content-authoring (reached through release-education-readiness); review its `parallel_with` release-planning-and-rollback and `precedes` campaign-management edges |
-| CE 11 | product-team | `pt:journey/help-content-update`: remove the stage 4 gap |
+| CE 1 | product-team | `pt:journey/customer-onboarding`: remove the gaps at stages 6 and 8 (applied) |
+| CE 2 | product-team | Replace `pt:capability/customer-onboarding parallel_with pt:capability/customer-training-delivery` with `precedes` (applied) |
+| CE 2 | product-team | `pt:journey/account-expansion`: split stage 5 into setup (customer-onboarding) and a new stage 6, training (customer-training-delivery) (applied) |
+| CE 2 | product-team | Add `pt:capability/account-expansion triggers pt:capability/customer-onboarding` (applied) |
+| CE 3 | product-team | `pt:journey/at-risk-account-recovery`: stage 3 uses customer-account-reviews (gap removed); stage 4 uses customer-account-reviews instead of account-health-monitoring; update the note on the customer-account-reviews `precedes` customer-training-delivery edge (applied) |
+| CE 4 | product-team | Change customer-account-reviews to support-request-handling from `precedes` to `triggers` (applied) |
+| CE 5 | product-team | `pt:journey/customer-complaint-resolution`: remove the stage 1 gap (applied) |
+| CE 7 | product-team | Add `pt:capability/feedback-loop-closure requires pt:capability/feedback-collection-and-consolidation` (applied) |
+| CE 8 | product-team | Add `pt:capability/customer-off-boarding governed_by` the Business Support privacy policy node (`bss:catalog/policy/privacy-requirements-published-once-for-every-team`), then backtick it in the contract's Rules enforced (applied) |
+| CE 9 | product-team | Possibly add `pt:capability/product-retirement-execution triggers pt:capability/customer-off-boarding` (to confirm with `pt-product-evolution`) (applied) |
+| CE 10 | product-team | Remove `pt:journey/product-launch` stage 4 use of user-guide-and-help-content-authoring (reached through release-education-readiness); review its `parallel_with` release-planning-and-rollback and `precedes` campaign-management edges (applied: stage 4 use removed; the two named edges are only to be reviewed and no change to them is stated, so they stand) |
+| CE 11 | product-team | `pt:journey/help-content-update`: remove the stage 4 gap (applied) |
 
 ## Error codes needed
 
@@ -106,8 +106,8 @@ Carried by `pt-customer-experience`. All files under `ontologies/product-team/`.
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| CE 1, CE 2, CE 3, CE 5, CE 6, Shared Ops other 19 | Product Team | Any open questions on acceptance, expansion setup, at-risk recovery, complaints, AI limits in support and the help-content channel are closed, if listed |
-| CE 2 | Product Team | Customer onboarding & education is worded for "new customers"; setup now also covers expansions that need it |
+| CE 1, CE 2, CE 3, CE 5, CE 6, Shared Ops other 19 | Product Team | Any open questions on acceptance, expansion setup, at-risk recovery, complaints, AI limits in support and the help-content channel are closed, if listed (applied: no such open question is listed in the domain map; nothing to close) |
+| CE 2 | Product Team | Customer onboarding & education is worded for "new customers"; setup now also covers expansions that need it (applied) |
 
 ## Other domains' files
 

@@ -65,8 +65,8 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 
 | Decision | Team graph | Change (add/remove edge or node, exact ids) |
 | --- | --- | --- |
-| KE12 | Product Team | Add `uses` pt:journey/existing-product-ontology-build → tech:capability/domain-modeling-and-context-mapping-method at stage 8 |
-| KE12 | Product Team | Add `parallel_with` tech:capability/domain-modeling-and-context-mapping-method ↔ pt:capability/bounded-context-mapping |
+| KE12 | Product Team | Add `uses` pt:journey/existing-product-ontology-build → tech:capability/domain-modeling-and-context-mapping-method at stage 8 (applied) |
+| KE12 | Product Team | Add `parallel_with` tech:capability/domain-modeling-and-context-mapping-method ↔ pt:capability/bounded-context-mapping (applied) |
 | KE12 | Technical | Add `uses` tech:journey/product-technology-transfer-support → tech:capability/ontology-coverage-measurement at stage 5; stage 5 to state that it follows the transfer's release (applied in part: the use is added; not applied: the stage 5 wording "follows the transfer's release" (stage 5 is already named "Check of the product ontology after the transfer"; no new text given)) |
 | KE12 | Technical | Add `parallel_with` tech:capability/ontology-consistency-checking ↔ tech:capability/ontology-coverage-measurement (applied) |
 | KE4 | Technical | Remove gap at tech:journey/ontology-quality-tool-release, stage 6 (applied) |

@@ -38,27 +38,27 @@ Not carried, because the row only confirms what the files already say or belongs
 
 | Decision | Team graph | Change (add/remove edge or node, exact ids) |
 | --- | --- | --- |
-| Product Development 2 | product-team | Add `pt:capability/incident-response` `triggers` `bss:capability/security-incident-response`. |
-| Product Development 2 | product-team | Add `pt:capability/secure-coding` `requires` `bss:capability/security-incident-response`, for the hardening confirmation while the incident is open. |
-| Product Development 2 | product-team | Add a stage after the joint review in `pt:journey/security-incident-product-side` that uses `pt:capability/secure-coding` for the review fixes. Add `pt:capability/post-incident-review` `precedes` `pt:capability/secure-coding`. |
-| Product Development 1 | product-team | Add `pt:role/incident-coordinator` `relates_to` `pt:capability/release-planning-and-rollback`, since the coordinator decides a roll-back during an incident. |
-| Product Development 1 | product-team | Add `pt:capability/emergency-referral-and-response` `triggers` `pt:capability/incident-response`, carrying a declared emergency's binding decisions to the Incident coordinator. That this is the right Consensus decisions & escalation capability needs confirmation by `pt-management`. |
-| Product Development other 18, 5 | product-team | Add `pt:capability/production-ai-agent-oversight` `relates_to` `bss:capability/security-monitoring`, for agent activity. |
-| Product Development 7 | product-team | Add `pt:capability/feature-implementation` `requires` `pt:capability/automated-testing` (the tests pass before a change goes to DevOps). |
-| Product Development 9 | product-team | Add `pt:capability/customer-integration-building` `requires` `pt:capability/release-deployment`. |
-| Product Development 6 | product-team | New node `pt:capability/go-live-readiness-check`, label "Go-live readiness check", `part_of` `pt:subdomain/sre`. It `requires` `pt:capability/recovery-exercising` and `pt:capability/reliability-monitoring`. Use it at stage 6 of `pt:journey/production-environment-establishment`. |
-| Product Development 11 | product-team | New node `pt:capability/vendor-data-recovery`, label "Vendor data recovery", `part_of` `pt:subdomain/devops`. |
-| Product Development 11 | product-team | Add `pt:capability/reliability-monitoring` `triggers` `pt:capability/team-vendor-exit-planning` (failure notice). |
-| Product Development 12 | product-team | Add `pt:capability/production-infrastructure-operation` `requires` `pt:capability/customer-environment-closure`. |
-| Product Development 12 | product-team | Add `pt:capability/production-infrastructure-operation` `requires` `bss:capability/legal-hold-handling`. |
+| Product Development 2 | product-team | Add `pt:capability/incident-response` `triggers` `bss:capability/security-incident-response`. (applied) |
+| Product Development 2 | product-team | Add `pt:capability/secure-coding` `requires` `bss:capability/security-incident-response`, for the hardening confirmation while the incident is open. (applied) |
+| Product Development 2 | product-team | Add a stage after the joint review in `pt:journey/security-incident-product-side` that uses `pt:capability/secure-coding` for the review fixes. Add `pt:capability/post-incident-review` `precedes` `pt:capability/secure-coding`. (applied) |
+| Product Development 1 | product-team | Add `pt:role/incident-coordinator` `relates_to` `pt:capability/release-planning-and-rollback`, since the coordinator decides a roll-back during an incident. (applied) |
+| Product Development 1 | product-team | Add `pt:capability/emergency-referral-and-response` `triggers` `pt:capability/incident-response`, carrying a declared emergency's binding decisions to the Incident coordinator. That this is the right Consensus decisions & escalation capability needs confirmation by `pt-management`. (applied) |
+| Product Development other 18, 5 | product-team | Add `pt:capability/production-ai-agent-oversight` `relates_to` `bss:capability/security-monitoring`, for agent activity. (applied) |
+| Product Development 7 | product-team | Add `pt:capability/feature-implementation` `requires` `pt:capability/automated-testing` (the tests pass before a change goes to DevOps). (applied) |
+| Product Development 9 | product-team | Add `pt:capability/customer-integration-building` `requires` `pt:capability/release-deployment`. (applied) |
+| Product Development 6 | product-team | New node `pt:capability/go-live-readiness-check`, label "Go-live readiness check", `part_of` `pt:subdomain/sre`. It `requires` `pt:capability/recovery-exercising` and `pt:capability/reliability-monitoring`. Use it at stage 6 of `pt:journey/production-environment-establishment`. (applied) |
+| Product Development 11 | product-team | New node `pt:capability/vendor-data-recovery`, label "Vendor data recovery", `part_of` `pt:subdomain/devops`. (applied) |
+| Product Development 11 | product-team | Add `pt:capability/reliability-monitoring` `triggers` `pt:capability/team-vendor-exit-planning` (failure notice). (applied) |
+| Product Development 12 | product-team | Add `pt:capability/production-infrastructure-operation` `requires` `pt:capability/customer-environment-closure`. (applied) |
+| Product Development 12 | product-team | Add `pt:capability/production-infrastructure-operation` `requires` `bss:capability/legal-hold-handling`. (applied) |
 | Product Development 12 | business-support | Name `pt:role/product-engineer` beside the Site reliability engineer on stage 5 of `bss:journey/retention-and-disposal-cycle`. (applied) |
-| Product Development 13 | product-team | Add `pt:capability/product-design-system-upkeep` `requires` `pt:capability/accessibility-design`, `pt:capability/usability-testing` and `pt:capability/customer-experience-design`. |
-| Product Development 13 | product-team | Add `pt:capability/product-design-system-upkeep` `precedes` `pt:capability/work-planning`, in a new step before stage 5 of `pt:journey/design-system-upkeep`. |
-| Product Development 14 | product-team | Add `pt:capability/feature-implementation` `requires` `pt:capability/accessibility-design`. |
-| Product Development 14 | product-team | Change `pt:capability/usability-testing` → `pt:capability/feature-implementation` from `precedes` to `requires` (required for a change to a user workflow). |
-| Product Development 15 | product-team | Add `pt:capability/usability-testing` `requires` `pt:capability/research-privacy-safeguards`. |
-| Product Development 16 | product-team | Add `pt:capability/architecture-and-framework-selection` `precedes` `pt:capability/product-purchasing` and `pt:capability/outside-service-contracting`, for hosting and providers. |
-| Product Development 8 | product-team | Add `pt:capability/delivery-pipeline-operation` `relates_to` `pt:capability/catalog-change-control`, which reads the ontology results. That this is the right capability needs confirmation by `pt-product-ontology`. |
+| Product Development 13 | product-team | Add `pt:capability/product-design-system-upkeep` `requires` `pt:capability/accessibility-design`, `pt:capability/usability-testing` and `pt:capability/customer-experience-design`. (applied) |
+| Product Development 13 | product-team | Add `pt:capability/product-design-system-upkeep` `precedes` `pt:capability/work-planning`, in a new step before stage 5 of `pt:journey/design-system-upkeep`. (applied: the edge is in; no new step is named, so no stage was added) |
+| Product Development 14 | product-team | Add `pt:capability/feature-implementation` `requires` `pt:capability/accessibility-design`. (applied) |
+| Product Development 14 | product-team | Change `pt:capability/usability-testing` → `pt:capability/feature-implementation` from `precedes` to `requires` (required for a change to a user workflow). (applied) |
+| Product Development 15 | product-team | Add `pt:capability/usability-testing` `requires` `pt:capability/research-privacy-safeguards`. (applied) |
+| Product Development 16 | product-team | Add `pt:capability/architecture-and-framework-selection` `precedes` `pt:capability/product-purchasing` and `pt:capability/outside-service-contracting`, for hosting and providers. (applied) |
+| Product Development 8 | product-team | Add `pt:capability/delivery-pipeline-operation` `relates_to` `pt:capability/catalog-change-control`, which reads the ontology results. That this is the right capability needs confirmation by `pt-product-ontology`. (applied) |
 
 ## Error codes needed
 

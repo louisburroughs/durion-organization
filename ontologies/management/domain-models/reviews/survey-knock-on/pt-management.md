@@ -88,27 +88,27 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| Management 1, 3 | Product Team | `pt:capability/vacancy-definition` description: "asking for the vacancy to be opened" is the old position |
-| Management 6, 17 | Product Team | `pt:capability/work-planning` description: widen beyond roadmap items |
-| Management 11 | Product Team | `pt:capability/facilitation-and-mediation-requests` and `pt:role/team-governance-liaison`: "the team's agreed request" is the old position (any member may ask alone) |
-| Management 6 | Product Team | Add `pt:capability/team-process-improvement` requires `pt:capability/consensus-decision-making` |
-| Management 6 | Product Team | Add consensus `requires` edges for `pt:capability/profit-share-allocation`, `sales-channel-selection`, `new-venture-proposal` (owners to confirm) |
-| Management 3 | Product Team | Add `pt:capability/member-selection-and-hiring` triggers `bss:capability/applicant-record-keeping` |
-| Management 8 | Product Team | Replace consensus-decision-making precedes tmlu-record-keeping with `pt:capability/tmlu-record-keeping` requires `pt:capability/consensus-decision-making` |
-| Management 9 | Product Team | Add `pt:capability/tmlu-record-keeping` triggers `bss:capability/tmlu-commitment-negotiation-support` |
-| Management 10 | Product Team | Replace tmlu-review precedes member-removal-from-team with `pt:capability/member-removal-from-team` requires `pt:capability/tmlu-review` |
-| Management 12 | Product Team | Add `pt:capability/member-removal-from-team` triggers `pt:capability/tmlu-review` |
-| Management 10 | Product Team | Possible: `pt:capability/deadlock-escalation` precedes `pt:capability/tmlu-review` order for an unfulfilled commitment (not `requires`: other matters need no review) |
-| Management 11 | Product Team | Add `pt:capability/facilitation-and-mediation-requests` triggers `bss:capability/escalation-readiness-guidance` |
-| Management 13 | Product Team | `governed_by` `bss:policy/coaching-content-stays-behind-confidentiality-wall` from cross-team-improvement-sharing and team-process-improvement |
-| Management 12 | Product Team | `pt:journey/member-removal`: new raising stage (member-removal-from-team before tmlu-review) |
-| Management 8 | Product Team, Management, Business Support | Agreement and recording stages (consensus-decision-making, tmlu-record-keeping) in `mgmt:journey/product-team-rebuild`, `pt:journey/team-rebuild`, `bss:journey/tmlu-establishment-for-new-member`, `pt:journey/responsibility-reallocation`, `pt:journey/member-exchange`, `pt:journey/long-absence-cover` (applied: Management graph) (not applied: business-support: names no exact stage or capability to add for `bss:journey/tmlu-establishment-for-new-member`) |
-| Management 17 | Product Team | `pt:journey/support-service-review` uses work-planning at stage 4 |
+| Management 1, 3 | Product Team | `pt:capability/vacancy-definition` description: "asking for the vacancy to be opened" is the old position (not applied: gives no wording for the description) |
+| Management 6, 17 | Product Team | `pt:capability/work-planning` description: widen beyond roadmap items (not applied: gives no wording for the description) |
+| Management 11 | Product Team | `pt:capability/facilitation-and-mediation-requests` and `pt:role/team-governance-liaison`: "the team's agreed request" is the old position (any member may ask alone) (not applied: gives no wording for the description) |
+| Management 6 | Product Team | Add `pt:capability/team-process-improvement` requires `pt:capability/consensus-decision-making` (applied) |
+| Management 6 | Product Team | Add consensus `requires` edges for `pt:capability/profit-share-allocation`, `sales-channel-selection`, `new-venture-proposal` (owners to confirm) (applied) |
+| Management 3 | Product Team | Add `pt:capability/member-selection-and-hiring` triggers `bss:capability/applicant-record-keeping` (applied) |
+| Management 8 | Product Team | Replace consensus-decision-making precedes tmlu-record-keeping with `pt:capability/tmlu-record-keeping` requires `pt:capability/consensus-decision-making` (applied) |
+| Management 9 | Product Team | Add `pt:capability/tmlu-record-keeping` triggers `bss:capability/tmlu-commitment-negotiation-support` (applied) |
+| Management 10 | Product Team | Replace tmlu-review precedes member-removal-from-team with `pt:capability/member-removal-from-team` requires `pt:capability/tmlu-review` (applied) |
+| Management 12 | Product Team | Add `pt:capability/member-removal-from-team` triggers `pt:capability/tmlu-review` (applied) |
+| Management 10 | Product Team | Possible: `pt:capability/deadlock-escalation` precedes `pt:capability/tmlu-review` order for an unfulfilled commitment (not `requires`: other matters need no review) (not applied: only a possible edge, not decided) |
+| Management 11 | Product Team | Add `pt:capability/facilitation-and-mediation-requests` triggers `bss:capability/escalation-readiness-guidance` (applied) |
+| Management 13 | Product Team | `governed_by` `bss:policy/coaching-content-stays-behind-confidentiality-wall` from cross-team-improvement-sharing and team-process-improvement (applied) |
+| Management 12 | Product Team | `pt:journey/member-removal`: new raising stage (member-removal-from-team before tmlu-review) (applied) |
+| Management 8 | Product Team, Management, Business Support | Agreement and recording stages (consensus-decision-making, tmlu-record-keeping) in `mgmt:journey/product-team-rebuild`, `pt:journey/team-rebuild`, `bss:journey/tmlu-establishment-for-new-member`, `pt:journey/responsibility-reallocation`, `pt:journey/member-exchange`, `pt:journey/long-absence-cover` (applied: Management graph) (not applied: business-support: names no exact stage or capability to add for `bss:journey/tmlu-establishment-for-new-member`) (not applied: names no stage wording or position for the agreement and recording stages) |
+| Management 17 | Product Team | `pt:journey/support-service-review` uses work-planning at stage 4 (applied) |
 | Management 17 | Technical | `tech:journey/shared-vendor-reselection` uses `pt:capability/mandatory-change-planning` at stage 6 (applied) |
-| Management 15 | Product Team | `pt:capability/member-departure-handling`: relate to `mgmt:subdomain/employment-separation` as the source of departure notices; description to cover every departure |
+| Management 15 | Product Team | `pt:capability/member-departure-handling`: relate to `mgmt:subdomain/employment-separation` as the source of departure notices; description to cover every departure (applied: relates_to edge present; description wording not given) |
 | Management 15 | Business Support | `bss:journey/person-access-lifecycle` stage 5: whether it still uses member-departure-handling (the team sends no leaver signal) (not applied: a question (whether it still uses the capability), not an exact change) |
 | Management 16 | Management | `mgmt:journey/long-absence` stage 6 uses `pt:capability/long-absence-cover` (hand-back) (applied: Management graph) |
-| Management 16 | Product Team | Add `pt:capability/consensus-decision-making` precedes `pt:capability/long-absence-cover` (non-return) |
+| Management 16 | Product Team | Add `pt:capability/consensus-decision-making` precedes `pt:capability/long-absence-cover` (non-return) (applied) |
 
 ## Error codes needed
 
@@ -151,11 +151,11 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 
 | Decision | Team | Open question closed, or old text |
 | --- | --- | --- |
-| Management 7 | Product Team | Revisiting a recorded decision: closed (only by consensus) |
-| Management 8 | Product Team | How a TMLU is accepted and revised: closed (consensus with the member as a decider) |
-| Management 15 | Product Team | Subdomain row Membership & hiring "the team's side of a member's resignation": old text, now every departure |
-| Management 16 | Product Team | Responsibilities & TMLUs: add the hand-back on return and non-return to "reallocating responsibilities and planning cover in a member's long absence" |
-| Management other 18 | Product Team | Conflict-of-interest content in Consensus decisions & escalation: closed for a personal stake and a shared stake |
+| Management 7 | Product Team | Revisiting a recorded decision: closed (only by consensus) (applied: no such open question is listed in the domain map; nothing to close) |
+| Management 8 | Product Team | How a TMLU is accepted and revised: closed (consensus with the member as a decider) (applied: no such open question is listed in the domain map; nothing to close) |
+| Management 15 | Product Team | Subdomain row Membership & hiring "the team's side of a member's resignation": old text, now every departure (applied) |
+| Management 16 | Product Team | Responsibilities & TMLUs: add the hand-back on return and non-return to "reallocating responsibilities and planning cover in a member's long absence" (applied) |
+| Management other 18 | Product Team | Conflict-of-interest content in Consensus decisions & escalation: closed for a personal stake and a shared stake (applied: no such open question is listed in the domain map; nothing to close) |
 
 ## Other domains' files
 

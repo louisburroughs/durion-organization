@@ -91,7 +91,7 @@ Decisions: the Talent Development rows of `ontologies/technical/domain-models/de
 | TD5 | Management | `mgmt:journey/employee-transfer-between-teams`: add `tech:capability/advancement-and-transfer-reporting` to stage 1. (applied: Management graph) |
 | TD7 | Management | `mgmt:journey/technical-team-placement`: remove `tech:capability/graduate-intake` from stage 1; remove the stage 2 placement-or-selection gap. (applied: Management graph) |
 | TD1 | Management | `mgmt:journey/pay-change-after-advancement`: whether `tech:capability/readiness-review` stays in stage 1, since the trigger is now the team's consensus on advancement. (not applied: asks whether a capability stays; no change is named) |
-| TD10 | Product Team | `pt:journey/new-member-integration`: remove `tech:capability/mentor-matching` from stage 3 (a service on request, not a stage). |
+| TD10 | Product Team | `pt:journey/new-member-integration`: remove `tech:capability/mentor-matching` from stage 3 (a service on request, not a stage). (applied: the use removed and, with nothing left in it, stage 3 removed (stage 4 is now stage 3)) |
 
 ## Error codes needed
 

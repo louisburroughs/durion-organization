@@ -36,20 +36,20 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| PE 10 | Product Team | `pt:journey/product-retirement`: move the harvest stage before "Keeping or disposal of records" and the switch-off; add `pt:capability/innovation-capture` to the harvest stage |
-| PE 10 | Product Team | Remove `product-retirement-execution precedes innovation-sharing`; add `innovation-capture precedes innovation-sharing`, `innovation-sharing precedes pt:capability/production-infrastructure-operation` and `innovation-sharing precedes bss:capability/records-disposal` |
+| PE 10 | Product Team | `pt:journey/product-retirement`: move the harvest stage before "Keeping or disposal of records" and the switch-off; add `pt:capability/innovation-capture` to the harvest stage (applied) |
+| PE 10 | Product Team | Remove `product-retirement-execution precedes innovation-sharing`; add `innovation-capture precedes innovation-sharing`, `innovation-sharing precedes pt:capability/production-infrastructure-operation` and `innovation-sharing precedes bss:capability/records-disposal` (applied) |
 | PE 10 | Technical | Harvested ontology to `tech:capability/semantic-model-registration` (a `uses` stage in the retirement journey or a typed edge) (not applied: names no journey or edge (the retirement journey is not identified and the choice between a `uses` stage and a typed edge is left open)) (not applied: names no journey or edge (the retirement journey is not identified and the choice between a `uses` stage and a typed edge is left open)) |
-| PE 13 | Product Team | Add `product-retirement-execution triggers pt:capability/production-infrastructure-operation` |
+| PE 13 | Product Team | Add `product-retirement-execution triggers pt:capability/production-infrastructure-operation` (applied) |
 | PE 12 | Business Support | Replace `bss:capability/contract-ending-and-transfer-support precedes pt:capability/product-retirement-execution` by `product-retirement-execution requires contract-ending-and-transfer-support` (applied: business-support: the `precedes` edge is removed; the new `requires` edge sits in the product-team graph) |
-| PE 7 | Product Team | `opportunity-assessment requires new-product-idea-referral` and `proposed-ontology-drafting requires new-product-idea-referral` become `new-product-idea-referral precedes` each |
-| PE 2 | Product Team | Add `proposed-ontology-drafting requires pt:capability/strategic-domain-modeling` |
-| PE 18 | Product Team | Add `improvement-outcome-review requires roadmap-item-handoff`; update gap on stage 1 of the improvement-outcome-review journey (intended result settled) |
-| PE 3 | Product Team | Remove `change-impact-tracing precedes roadmap-prioritization`; stage 2 of `pt:journey/external-change-into-roadmap` to use a Product engineering assessment capability (not yet named) |
-| PE 14, 15 | Product Team | `product-handover requires product-continuity-planning` (replaces `parallel_with`), `requires catalog-version-history`, `requires on-call-and-operating-procedures`, `requires bss:capability/access-provisioning`; `bss:capability/access-revocation parallel_with product-handover`; remove product-handover from stage 1 of `pt:journey/product-transfer`; add the Business Support access capabilities to its stage 3 |
-| PE 6 | Product Team | Clear the funding gap on stage 2 of `pt:journey/local-innovation-sharing` |
-| PE 5 | Product Team | `pt:journey/local-innovation-sharing` ends at the hand-over to `tech:journey/innovation-generalization-and-validation`; revise its last stage |
+| PE 7 | Product Team | `opportunity-assessment requires new-product-idea-referral` and `proposed-ontology-drafting requires new-product-idea-referral` become `new-product-idea-referral precedes` each (applied) |
+| PE 2 | Product Team | Add `proposed-ontology-drafting requires pt:capability/strategic-domain-modeling` (applied) |
+| PE 18 | Product Team | Add `improvement-outcome-review requires roadmap-item-handoff`; update gap on stage 1 of the improvement-outcome-review journey (intended result settled) (applied) |
+| PE 3 | Product Team | Remove `change-impact-tracing precedes roadmap-prioritization`; stage 2 of `pt:journey/external-change-into-roadmap` to use a Product engineering assessment capability (not yet named) (applied: the edge removed; the Product engineering assessment capability is not named, so stage 2 is unchanged) |
+| PE 14, 15 | Product Team | `product-handover requires product-continuity-planning` (replaces `parallel_with`), `requires catalog-version-history`, `requires on-call-and-operating-procedures`, `requires bss:capability/access-provisioning`; `bss:capability/access-revocation parallel_with product-handover`; remove product-handover from stage 1 of `pt:journey/product-transfer`; add the Business Support access capabilities to its stage 3 (applied) |
+| PE 6 | Product Team | Clear the funding gap on stage 2 of `pt:journey/local-innovation-sharing` (applied) |
+| PE 5 | Product Team | `pt:journey/local-innovation-sharing` ends at the hand-over to `tech:journey/innovation-generalization-and-validation`; revise its last stage (not applied: names no exact change (which stages to remove or reword)) |
 | PE 5 | Technical | Gap on the report-back stage of `tech:journey/innovation-generalization-and-validation`: outcome and credit reported to Local innovation (not applied: names no capability for the report-back stage; the stage already carries its gap) (not applied: names no capability for the report-back stage; the stage already carries its gap) |
-| PE 11 | Product Team | Clear the gap on stage 3 of `pt:journey/product-cover-handover` (who hands over) |
+| PE 11 | Product Team | Clear the gap on stage 3 of `pt:journey/product-cover-handover` (who hands over) (applied) |
 
 ## Error codes needed
 
@@ -98,11 +98,11 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| PE 6 | Product Team | Any open question on how local innovation trials are funded is closed |
-| PE 1 | Product Team | Text implying every roadmap, continuity or innovation step needs consensus now states an old position: consensus at the periodic review and to submit a venture; steward and liaison act alone otherwise |
-| PE 2, 7 | Product Team | Where a proposed ontology is drafted and who may refer an idea: closed |
-| PE 11, 14 | Product Team | Who speaks for a depleted team; what transfer readiness means: closed |
-| PE 13 | Product Team | Where the retirement plan and switch-off sit: closed |
+| PE 6 | Product Team | Any open question on how local innovation trials are funded is closed (applied: no such open question is listed in the domain map; nothing to close) |
+| PE 1 | Product Team | Text implying every roadmap, continuity or innovation step needs consensus now states an old position: consensus at the periodic review and to submit a venture; steward and liaison act alone otherwise (applied: the domain map has no text that says every step needs consensus; nothing to correct) |
+| PE 2, 7 | Product Team | Where a proposed ontology is drafted and who may refer an idea: closed (applied: no such open question is listed in the domain map; nothing to close) |
+| PE 11, 14 | Product Team | Who speaks for a depleted team; what transfer readiness means: closed (applied: no such open question is listed in the domain map; nothing to close) |
+| PE 13 | Product Team | Where the retirement plan and switch-off sit: closed (applied: no such open question is listed in the domain map; nothing to close) |
 
 ## Other domains' files
 
@@ -164,11 +164,11 @@ Graph changes these imply (for the Product Team and Management knowledge steward
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| Customer Experience 9 | Product Team | Add `pt:capability/product-retirement-execution triggers pt:capability/customer-off-boarding` (also in pt-customer-experience's notes) |
-| Finance & Investor Relations 8 | Product Team / Management | Add `pt:capability/product-retirement-execution precedes mgmt:capability/company-card-administration` |
-| Strategy & Governance 13 | Product Team | Replace any `authorized-venture-handover precedes mgmt:capability/ip-ownership-and-assignment-approval` by `pt:capability/authorized-venture-handover requires mgmt:capability/ip-ownership-and-assignment-approval` |
-| Finance 9 | Product Team | Remove the six typed edges of product-results-reporting in `pt:journey/budget-revision` (from operating-budget-planning, consensus-decision-making, trade-off-reporting; to mgmt capital-allocation, mgmt team-spending-decisions, team-decision-record) (stage use already in pt-finance's notes) |
-| Finance 6 | Product Team | Replace `roadmap-prioritization parallel_with revenue-and-cost-forecasting` by `roadmap-prioritization precedes revenue-and-cost-forecasting` |
-| Management 6 | Product Team | Add `pt:capability/new-venture-proposal requires pt:capability/consensus-decision-making` |
-| Product Ontology 13 | Product Team | Add `pt:capability/catalog-error-correction triggers pt:capability/scope-change-initiation` and `pt:capability/rule-correctness-review triggers pt:capability/scope-change-initiation` |
+| Customer Experience 9 | Product Team | Add `pt:capability/product-retirement-execution triggers pt:capability/customer-off-boarding` (also in pt-customer-experience's notes) (applied) |
+| Finance & Investor Relations 8 | Product Team / Management | Add `pt:capability/product-retirement-execution precedes mgmt:capability/company-card-administration` (applied) |
+| Strategy & Governance 13 | Product Team | Replace any `authorized-venture-handover precedes mgmt:capability/ip-ownership-and-assignment-approval` by `pt:capability/authorized-venture-handover requires mgmt:capability/ip-ownership-and-assignment-approval` (applied) |
+| Finance 9 | Product Team | Remove the six typed edges of product-results-reporting in `pt:journey/budget-revision` (from operating-budget-planning, consensus-decision-making, trade-off-reporting; to mgmt capital-allocation, mgmt team-spending-decisions, team-decision-record) (stage use already in pt-finance's notes) (applied) |
+| Finance 6 | Product Team | Replace `roadmap-prioritization parallel_with revenue-and-cost-forecasting` by `roadmap-prioritization precedes revenue-and-cost-forecasting` (applied) |
+| Management 6 | Product Team | Add `pt:capability/new-venture-proposal requires pt:capability/consensus-decision-making` (applied) |
+| Product Ontology 13 | Product Team | Add `pt:capability/catalog-error-correction triggers pt:capability/scope-change-initiation` and `pt:capability/rule-correctness-review triggers pt:capability/scope-change-initiation` (applied) |
 | Experimentation & Innovation 2 | Technical / Product Team | Add `tech:capability/innovation-adoption-register triggers pt:capability/innovation-sharing` (applied: technical graph: the edge starts at a Technical node) |

@@ -53,24 +53,24 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| Finance 1, 2 | Product Team | `pt:journey/bonus-structure-and-payout`: stage 3 becomes the standing structure only and its gap is removed; stage 4 adds uses `pt:capability/bonus-structure-design` (allocations by rule) |
-| Finance 3 | Product Team | `pt:journey/bonus-structure-and-payout` stage 1: a Governance capability that sets the bonus rules (no id exists; see Open points) |
-| Finance 4 | Product Team | `pt:capability/bonus-structure-design` precedes `mgmt:capability/bonus-payout` becomes triggers |
-| Finance 6 | Product Team | Add `pt:capability/operating-budget-planning` requires `pt:capability/revenue-and-cost-forecasting` |
-| Finance 6 | Product Team | Remove `pt:capability/revenue-expectation-forecasting` precedes `pt:capability/operating-budget-planning` and `pt:capability/commitment-and-capacity-matching` precedes `pt:capability/operating-budget-planning`; add `pt:capability/commitment-and-capacity-matching` precedes `pt:capability/revenue-and-cost-forecasting` |
-| Finance 5 | Product Team | Add `pt:capability/operating-budget-planning` precedes `bss:capability/budget-and-limit-guidance` and `bss:capability/budget-planning-advice` |
-| Finance 5, 6, 8 | Product Team | `pt:journey/operating-budget-setting`: swap stages 3 and 4 (draft before advice); stage 2 also uses `pt:capability/revenue-and-cost-forecasting`; remove the stage 6 gap |
-| Finance 8 | Product Team | Add `pt:capability/operating-budget-planning` triggers `mgmt:capability/team-and-consolidated-bookkeeping` |
-| Finance 8 | Product Team | Add `pt:capability/budget-tracking-and-variance` requires `mgmt:capability/team-and-consolidated-bookkeeping` |
-| Finance 8 | Product Team | Add relates_to from `pt:capability/operating-budget-planning` and `pt:capability/budget-tracking-and-variance` to `mgmt:subdomain/accounting-financial-reporting` |
-| Finance 7 | Product Team | `pt:journey/revenue-and-cost-forecast`: remove uses of consensus decision-making at stage 5; outcome becomes "approved" |
-| Finance 9 | Product Team | `pt:journey/budget-revision` stage 4: replace `mgmt:capability/team-spending-decisions` with `mgmt:capability/investment-case-management`, remove `pt:capability/product-results-reporting` and the gap |
-| Finance 9 | Product Team | `pt:journey/budget-revision` stage 3: remove `pt:capability/trade-off-reporting`; add `pt:capability/budget-tracking-and-variance` (recording a deferral or refusal) |
-| Finance 10 | Product Team | `pt:journey/budget-tracking-and-variance` stage 2: remove `bss:capability/credit-and-refund-advice`; rename the stage to the issued credit or refund as a cost from the books |
-| Finance 12 | Product Team | `pt:journey/outside-service-contracting` stage 4: add uses `pt:capability/outside-service-contracting` (signature result received) |
-| Finance 12 | Product Team | Add `bss:capability/signature-routing` precedes `pt:capability/outside-service-contracting` and `mgmt:capability/above-limit-contract-signature` precedes `pt:capability/outside-service-contracting` |
-| Finance 12 | Product Team | Add `pt:capability/outside-service-contracting` precedes `pt:capability/team-vendor-management` |
-| Finance 15 | Product Team | `pt:journey/team-vendor-exit` stage 2: replace `bss:capability/vendor-dependency-advice` with `bss:capability/renewal-and-exit-advice`; change the `pt:capability/key-dependency-tracking` precedes `bss:capability/vendor-dependency-advice` edge to match |
+| Finance 1, 2 | Product Team | `pt:journey/bonus-structure-and-payout`: stage 3 becomes the standing structure only and its gap is removed; stage 4 adds uses `pt:capability/bonus-structure-design` (allocations by rule) (applied) |
+| Finance 3 | Product Team | `pt:journey/bonus-structure-and-payout` stage 1: a Governance capability that sets the bonus rules (no id exists; see Open points) (not applied: no Governance capability id exists for the bonus rules) |
+| Finance 4 | Product Team | `pt:capability/bonus-structure-design` precedes `mgmt:capability/bonus-payout` becomes triggers (applied) |
+| Finance 6 | Product Team | Add `pt:capability/operating-budget-planning` requires `pt:capability/revenue-and-cost-forecasting` (applied) |
+| Finance 6 | Product Team | Remove `pt:capability/revenue-expectation-forecasting` precedes `pt:capability/operating-budget-planning` and `pt:capability/commitment-and-capacity-matching` precedes `pt:capability/operating-budget-planning`; add `pt:capability/commitment-and-capacity-matching` precedes `pt:capability/revenue-and-cost-forecasting` (applied) |
+| Finance 5 | Product Team | Add `pt:capability/operating-budget-planning` precedes `bss:capability/budget-and-limit-guidance` and `bss:capability/budget-planning-advice` (applied) |
+| Finance 5, 6, 8 | Product Team | `pt:journey/operating-budget-setting`: swap stages 3 and 4 (draft before advice); stage 2 also uses `pt:capability/revenue-and-cost-forecasting`; remove the stage 6 gap (applied) |
+| Finance 8 | Product Team | Add `pt:capability/operating-budget-planning` triggers `mgmt:capability/team-and-consolidated-bookkeeping` (applied) |
+| Finance 8 | Product Team | Add `pt:capability/budget-tracking-and-variance` requires `mgmt:capability/team-and-consolidated-bookkeeping` (applied) |
+| Finance 8 | Product Team | Add relates_to from `pt:capability/operating-budget-planning` and `pt:capability/budget-tracking-and-variance` to `mgmt:subdomain/accounting-financial-reporting` (applied) |
+| Finance 7 | Product Team | `pt:journey/revenue-and-cost-forecast`: remove uses of consensus decision-making at stage 5; outcome becomes "approved" (applied) |
+| Finance 9 | Product Team | `pt:journey/budget-revision` stage 4: replace `mgmt:capability/team-spending-decisions` with `mgmt:capability/investment-case-management`, remove `pt:capability/product-results-reporting` and the gap (not applied: conflicts with Team Management 17 (stage 4 uses only capital-allocation) and with Finance 9 pass-2 note (the funding stage leaves the journey); product-results-reporting is already off stage 4) |
+| Finance 9 | Product Team | `pt:journey/budget-revision` stage 3: remove `pt:capability/trade-off-reporting`; add `pt:capability/budget-tracking-and-variance` (recording a deferral or refusal) (applied) |
+| Finance 10 | Product Team | `pt:journey/budget-tracking-and-variance` stage 2: remove `bss:capability/credit-and-refund-advice`; rename the stage to the issued credit or refund as a cost from the books (applied) |
+| Finance 12 | Product Team | `pt:journey/outside-service-contracting` stage 4: add uses `pt:capability/outside-service-contracting` (signature result received) (applied) |
+| Finance 12 | Product Team | Add `bss:capability/signature-routing` precedes `pt:capability/outside-service-contracting` and `mgmt:capability/above-limit-contract-signature` precedes `pt:capability/outside-service-contracting` (not applied: the above-limit-contract-signature edge is already present; the bss signature-routing precedes edge conflicts with Legal 1 and Service Management 7 (requires from the Product Team side) for the same pair) |
+| Finance 12 | Product Team | Add `pt:capability/outside-service-contracting` precedes `pt:capability/team-vendor-management` (applied) |
+| Finance 15 | Product Team | `pt:journey/team-vendor-exit` stage 2: replace `bss:capability/vendor-dependency-advice` with `bss:capability/renewal-and-exit-advice`; change the `pt:capability/key-dependency-tracking` precedes `bss:capability/vendor-dependency-advice` edge to match (applied) |
 | Finance 12 | Business Support | `bss:journey/recruiting-partner-engagement`: move `pt:capability/team-vendor-management` after the signature stage (applied) |
 
 ## Error codes needed
@@ -104,8 +104,8 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| Finance 11 | Product Team | Open question on limits: the check method is settled (one check against the service catalog; above it the Management Team decides); the values are still undefined |
-| Finance 9 | Product Team | Open question on the funding route: settled (funding request to Product portfolio management, with Capital planning) |
+| Finance 11 | Product Team | Open question on limits: the check method is settled (one check against the service catalog; above it the Management Team decides); the values are still undefined (applied) |
+| Finance 9 | Product Team | Open question on the funding route: settled (funding request to Product portfolio management, with Capital planning) (not applied: no open question on the funding route is listed in the domain map) |
 
 ## Other domains' files
 

@@ -41,7 +41,7 @@ Decisions are the rows "Strategy & Governance <n>" in `ontologies/management/dom
 | SG3 | mgmt | In `mgmt:journey/operating-rule-revision`, the drafting stage uses the capability that sets the rule, not operating-procedure-documentation, which is used at publication. (applied) |
 | SG5 | mgmt | Delegated-limit-setting requires the capability that sets the risk appetite (Enterprise risk). (not applied: no capability that sets the risk appetite exists in the graph; Risk appetite reporting only reports against it) |
 | SG13 | mgmt | Ip-ownership-and-assignment-approval requires product-sale-and-spin-off in `mgmt:journey/product-sale-or-spin-off`. (applied) |
-| SG13 | pt | `pt:capability/authorized-venture-handover` requires `mgmt:capability/ip-ownership-and-assignment-approval`. |
+| SG13 | pt | `pt:capability/authorized-venture-handover` requires `mgmt:capability/ip-ownership-and-assignment-approval`. (applied: the existing precedes edge replaced by requires) |
 | SG13 | bss | The filing capability in `bss:journey/ip-registration` requires `mgmt:capability/ip-ownership-and-assignment-approval`. (applied) |
 
 ## Error codes needed
