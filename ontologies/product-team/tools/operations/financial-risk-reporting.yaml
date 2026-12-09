@@ -210,14 +210,15 @@ operations:
     open_note: "Contract open questions 2 and 3: no context-map row carries the report outside the team, so only Product Team roles are callers."
 
   - id: "pt:operation/financial-risk-reporting/hand-over-financial-risk-report"
-    purpose: "Pass the team's approved financial risk report to Enterprise risk for the enterprise risk register."
+    purpose: "Pass the team's approved financial risk report to the team's risk report, which goes to Enterprise risk (L3)."
     kind: command
     when_to_use: >-
-      Use it once the report is approved and a link to Enterprise risk has
-      been agreed. Today no such link exists, so it can pass nothing.
+      Use it once the report is approved, so that it is an input to the
+      team's one risk report per cycle (Team risk reporting).
     when_not_to_use: >-
-      Never for a draft. It writes nothing to the enterprise risk register
-      itself and asks for no approval from the Management Team.
+      Never for a draft. It sends nothing to Enterprise risk by a route of
+      its own, writes nothing to the enterprise risk register and asks for
+      no approval from the Management Team.
     inputs:
       - fact: "The financial risk report"
         from: "pt:subdomain/team-budget-pl"
@@ -225,15 +226,14 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "The report, for the enterprise risk register"
-        to: "open"
+      - fact: "The report, as an input to the team's risk report"
+        to: "pt:subdomain/project-management"
         personal_data: false
     preconditions: [1, 2]
     guarantees: [1, 5]
     errors:
       - "pt.not-ready.financial-risk-report-not-approved"
       - "pt.not-found.financial-risk-report-not-found"
-      - "pt.undecided.financial-risk-report-handover-not-agreed"
     permission: "pt:permission/financial-risk-reporting/hand-over-financial-risk-report"
     callers:
       roles:
@@ -244,13 +244,13 @@ operations:
       required: true
       approver_role: "pt:role/team-finance-steward"
       moment: before_effect
-      what_is_approved: "That the approved report is passed outside the team."
-    open: true
-    open_note: "Contract open questions 2 and 3: no context-map row carries the report to Enterprise risk or to the portfolio review, so the destination is open and no event is written."
+      what_is_approved: "That the approved report is passed to the team's risk report."
+    open: false
+    open_note: ""
 
 events: []
 
 open_questions:
-  - "No event is written: no cross-domain contract exists for the report to Enterprise risk, because no context-map row carries it (contract open question 2)."
-  - "The graph destination is mgmt:subdomain/enterprise-risk; the hand-over's output is left open until both teams' context maps show the link."
+  - "No event is written: the report reaches Enterprise risk only inside the team's risk report (L3), assembled in Project management; the hand-over is inside the Product Team."
+  - "The portfolio review's collection of the report is still open (contract open question 3); the read operation keeps its undecided error for it."
   - "Whether the team's consensus is an input every report needs is open (contract open question 1); if it is, approval by one role is not enough and the design changes."

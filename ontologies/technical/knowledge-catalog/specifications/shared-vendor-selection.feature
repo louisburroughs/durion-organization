@@ -11,12 +11,13 @@
 #          product depends on"),
 #          ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 # rules: tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement,
 #        mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Not covered, because undecided: what makes a vendor one every product depends on; who besides the
-# Sourcing analyst must agree a selection; what follows when a selected vendor fails a later check or cannot
-# be contracted; who decides that a vendor must be replaced; what a Product Team contracting its own outside
+# Sourcing analyst must agree a selection; what follows when a vendor that passes the checks will not sign on
+# acceptable terms (parked in the Management domain map); who decides that a vendor must be replaced; what a Product Team contracting its own outside
 # service provider is told about selected vendors (pt:journey/outside-service-contracting, stage 1).
 # See Open questions in capabilities/shared-vendor-selection.md.
 Feature: Shared vendor selection

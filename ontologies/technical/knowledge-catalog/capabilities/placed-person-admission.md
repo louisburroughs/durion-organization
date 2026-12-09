@@ -61,7 +61,7 @@ Not settled; open:
 
 - How long decline records are kept (Records management & retention, with Data Management & Security).
 - Any limit or waiting period before a further ask (policy content for the Technical Team).
-- The first move for a person the team admits but for whom no mentor capacity is found: not recorded.
+- Where the record of a decline is kept (open question 3).
 
 ## Rules it depends on
 

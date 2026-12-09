@@ -112,7 +112,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **A condition of contracting.** Decided (Shared Operations 6): the supplier risk check runs while vendors are assessed and is a condition of signature; a failed check returns to selection.
+1. **A condition of contracting.** Decided (Shared Operations 6): the supplier risk check runs while vendors are assessed and is a condition of signature; a failed check returns to selection (for a vendor every product depends on, to the Technical Team, with the failed check and why: leftover L4).
 2. **Who decides to exit a shared vendor.** Decided (Shared Operations 5): the Management Team, by consensus, after Enterprise risk has checked the continuity plan against that vendor. An accepted exit plan is preparation only until then. Still open: how the risk appetite and the continuity check reach Procurement (no context-map row).
 3. What makes a vendor one the corporation or every product "depends on", and who determines it (the same question as shared vendor contract ownership, open question 2). For a corporate vendor, nothing says which vendors are assessed.
 4. What the risk of losing a vendor is measured against, how often an assessment is repeated, and what an exit plan must hold: nothing is recorded.
@@ -124,3 +124,4 @@ Not settled; each is an open question:
 10. Whether Product Teams are told of a shared vendor's risk assessment or exit plan before a mandatory cross-team change is announced. The context-map row to Product Teams from Procurement carries contracts only.
 11. Whether any law requires a risk assessment or an exit plan for a vendor (for example for a vendor that holds customers' personal data or payment data). No source is in the RAG; listed as evidence needed (US federal and the states involved, which are not listed; Canada).
 12. "Supplier" and "vendor" are used for the same parties (Management glossary, "Vendor").
+13. A vendor that passes the checks but will not sign on terms the corporation can accept is not a failed check and is not a reason to return. Parked as an open question in the Management domain map (leftover L4); no rule is recorded.
