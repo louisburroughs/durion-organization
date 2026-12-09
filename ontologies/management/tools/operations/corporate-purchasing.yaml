@@ -31,7 +31,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the subdomain that has the need. Workplace technology & support has a context-map row; Organizational well-being and Employment & separation (benefits, well-being and outplacement providers, engaged in advance, Human Resources 4 and 18), Disputes & claims (outside counsel, Risk & Compliance 14), Governance (the outside auditor it chooses, Strategy & Governance 8) and other domains have none (contract open question 1). Never a fact about a person."
+        note: "From the subdomain that has the need. Workplace technology & support has a context-map row; Organizational well-being and Employment & separation (benefits, well-being and outplacement providers, engaged in advance, Human Resources 4 and 18), Disputes & claims (outside counsel, Risk & Compliance 14), Governance (the outside auditor it chooses, Strategy & Governance 8), Finance & Investor Relations (financing counsel; one instructing subdomain named and recorded on the engagement, open point 5) and other domains have none (contract open question 1). Never a fact about a person."
       - fact: "The chosen supplier"
         from: "mgmt:subdomain/procurement"
         personal_data: false
@@ -61,7 +61,7 @@ operations:
         to: "mgmt:role/corporate-buyer"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [2, 5, 6, 7, 9, 10, 12, 13, 14, 15]
+    guarantees: [2, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16]
     errors:
       - "mgmt.not-ready.purchase-need-not-stated"
       - "mgmt.not-ready.supplier-not-chosen"

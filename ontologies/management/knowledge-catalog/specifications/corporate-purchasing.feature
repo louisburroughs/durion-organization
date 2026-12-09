@@ -12,7 +12,8 @@
 #          Finance & Investor Relations other 18; Human Resources 4 and 18; Risk & Compliance 14;
 #          Strategy & Governance 8),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The Corporate buyer's approval in these scenarios rests on the capability's candidate mode (AI-led and
 # human-approved; the graph: "committing the corporation's money needs a role holder's approval until buying
