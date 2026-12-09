@@ -15,6 +15,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 20)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
 ---
 
 # Team decision record
@@ -102,7 +103,7 @@ Whether an entry holds personal data depends on the decision. A bonus structure 
 4. Settled: **bonus allocations of named members** are not held here; the record holds only the structure and the split (steward survey, Finance 4, 7 December 2026).
 5. **No context-map row carries the retention schedule or a legal hold** from Records management & retention (Business Support Team) to Consensus decisions & escalation, in either team's context map.
 6. **No context-map row carries a recorded decision** from Consensus decisions & escalation to Profit participation allocation (Finance domain). The only row out of this subdomain inside the team is "team decisions" to Product roadmap & improvement.
-7. **One recording or two.** Whether the outcome recorded in Consensus decision-making and the entry here are one act or two is not settled (review notes, `../../domain-models/reviews/member-hiring-phase-8.md`; the same question is open in the Business Support Team).
+7. Settled: **one recording, not two.** A consensus outcome is the entry in this record, as part of Consensus decision-making, with no separate recording act after consensus (conflict 8, `OUTCOME.md`, answer A, 9 December 2026). This record stays as the home of every binding decision with a stable id, including received decisions, which are no consensus act.
 8. **Matters left undecided, escalated or returned with direction.** Settled for received decisions: the record holds the Management Team's binding decisions in a declared emergency, marked as received (steward survey, Management 7). Still open: whether it shows that a matter is undecided, was taken to the Management Team, or came back with direction.
 9. **A member's personal stake.** The journey's stage 3 carries the gap "How a member's own interest in a bonus allocation is handled is not stated beyond the conflict-of-interest rule." The rule comes from the Management Team (context map: "Code of conduct and conflict-of-interest rule", into the Product Team) and its content is not in a catalog. Whether the decision record shows a declared interest, or that a member stood aside, is not recorded.
 10. **"Within limits set by the Management Team."** The graph description names such decisions; no source says whether the entry must state the limit the decision was taken within, or whether anyone outside the team reads the record (the context map's row "limits, contract signature, escalations" does not say).

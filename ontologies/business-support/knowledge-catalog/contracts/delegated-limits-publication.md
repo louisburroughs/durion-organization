@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 ---
 
 # Delegated limits publication: capability contract
@@ -91,7 +92,7 @@ Edges inside `bss:journey/contract-request-to-signature` only.
 | Delegated limits publication | parallel_with | Signing authority register (`mgmt:capability/signing-authority-register`) | Both are read in stage 6; one says how far delegated authority reaches and the other who may sign, and neither contract takes the other's result as a precondition |
 | Delegated limits publication | precedes | Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`) | Stage 6 comes before stage 7. Not `requires`: that contract's precondition 1 rests on Delegated limit setting, not on publication |
 
-No edge to Contract signature routing (`pt:capability/contract-signature-routing`), which shares stage 6: it calls Signature routing for the limit check rather than reading the published limit itself (decisions-steward-survey.md, Service Management 7), so it needs no edge to this capability. Delegated limit setting (`mgmt:capability/delegated-limit-setting`) makes precondition 1 true but is not used by this journey, so no edge is reported.
+No edge to Contract signature routing (`pt:capability/contract-signature-routing`), which shares stage 6: it calls Signature routing (the edge from it, and from Outside service contracting, to Signature routing is `requires`; conflict 10) for the limit check rather than reading the published limit itself (decisions-steward-survey.md, Service Management 7), so it needs no edge to this capability. Delegated limit setting (`mgmt:capability/delegated-limit-setting`) makes precondition 1 true but is not used by this journey, so no edge is reported.
 
 ## Links
 

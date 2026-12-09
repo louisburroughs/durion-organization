@@ -3,6 +3,7 @@
 # steward: TBD
 # capability: pt:capability/release-deployment
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/technical/domain-models/journey-map.md; mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management; tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9); ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
+# sources (added): ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 14)
 # Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
 # "Approved release" rests on the graph's mode reason and on Product Development 9 (approved by the Product engineer).
 # Not specified because undecided: how a higher-risk release is agreed; what delivery

@@ -51,7 +51,7 @@ Candidate, from the graph: **mode** deterministic; **provider** in-house. Reason
 ## Starts when
 
 - A release has been approved for deployment (`pt:journey/production-release`, stage 4; `pt:journey/feature-delivery`, stage 7; `pt:journey/defect-resolution`, stage 5; `pt:journey/vulnerability-remediation`, stage 4).
-- In the reselection journey: a mandatory change to the replacement vendor has been declared and its date set by the Management Team (stage 5), the integration to the new vendor's service is ready (stage 4), and the team's release carrying the switch-over is approved.
+- In the reselection journey: a mandatory change to the replacement vendor has been declared and its date set by the Management Team (stage 5), the integration to the new vendor's service is ready (stage 4), the team has recorded its consensus to switch, and the Product engineer has approved the release carrying the switch-over.
 
 ## Ends when
 
@@ -64,6 +64,7 @@ Settled by a recorded decision or a catalog rule:
 
 - **The Technical Team deploys nothing.** It supplies the method and tooling for a mandatory change and runs nothing in production ([mandatory cross-team change policy](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), points 2 and 3; [shared vendor policy](../../../technical/knowledge-catalog/policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md), point 4).
 - **The change is tracked by the Management Team**, not here (same policies).
+- **A switch-over release needs two acts (conflict 14, decided 9 December 2026).** The team's recorded consensus to switch (its own decision whether and when, Architecture & Standards 15) is an input; the Product engineer's approval to deploy (Product Development 9) is a separate act. The Product engineer's approval cannot override a consensus not to switch, and the team's consensus does not replace the Product engineer's approval of the change bound for production. No Technical, Procurement or Standards approval of a product's release.
 - **A failed release is rolled back in Release planning and rollback**, with Incident response (`pt:journey/production-release`, stage 6), not here.
 
 Not settled; each is an open question:

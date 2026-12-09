@@ -20,6 +20,7 @@ sources:
   - tech:catalog/capability/knowledge-graph-and-catalog-method
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 20)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 18)
 ---
 
 # Ontology rule correction method
@@ -64,7 +65,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, secondary **deter
 
 ## Starts when
 
-- In `pt:journey/catalog-error-correction` (stage 2, "Confirmation against evidence"): a rule review, incident, support question or customer dispute has shown that an approved catalog entry may be wrong (journey trigger and stage 1), and the Product Team takes up the method alongside its rule correctness review (`pt:capability/rule-correctness-review`, same stage). Written for this journey.
+- In `pt:journey/catalog-error-correction` (stage 2, "Confirmation against evidence"): a rule review, incident, support question or customer dispute has shown that an approved catalog entry may be wrong (journey trigger and stage 1), and the Product Team is offered the method after its rule correctness review (`pt:capability/rule-correctness-review`); using it is optional. Written for this journey.
 - In the Technical Team's own journeys: a governing team has found a shared model faulty and each adopting team corrects its catalog (`tech:journey/shared-model-fault-or-withdrawal`, stage 4); or a Product Team's catalog steward has found an accepted rule wrong that the method did not catch, and the methods are to be revised (`tech:journey/wrong-rule-lesson-feedback`, stages 1 and 3).
 
 ## Ends when

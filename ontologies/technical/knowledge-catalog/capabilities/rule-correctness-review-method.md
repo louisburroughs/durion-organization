@@ -21,6 +21,7 @@ sources:
   - tech:catalog/capability/ontology-rule-correction-method
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 20)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 18)
 ---
 
 # Rule correctness review method
@@ -81,7 +82,7 @@ Settled by a domain map, a context map, a recorded decision, the guidelines or a
 - **Correcting is not this method.** A rule found wrong is corrected with the method from Ontology engineering methods (graph relation; `tech:capability/ontology-rule-correction-method`).
 - **A team's case is shared only by its choice.** Whether the team shares a case is the Product Team's choice (`tech:journey/wrong-rule-lesson-feedback`, stage 2, gap).
 - **It governs a review, and a team may review without it.** The method governs a rule review in Catalog stewardship & change control; the team picks rules by the method's criteria, and may review without the method, recording that it did (decided 7 December 2026, Product Team survey decisions, Product Ontology 12).
-- **It is the method at confirmation when a team corrects a catalog error.** A Product Team correcting a catalog error uses this method at confirmation (stage 2 of `pt:journey/catalog-error-correction`), and then the ontology rule correction method for the correction and tracing; the Product Team stays accountable for its catalog (decided 7 December 2026, Management survey decisions, Shared Operations other 20).
+- **It is the method at confirmation when a team corrects a catalog error.** A Product Team correcting a catalog error uses this method at confirmation (stage 2 of `pt:journey/catalog-error-correction`), and is then offered the ontology rule correction method (optional coaching, not a blocking check) for the correction and tracing; this review method is the required one; the Product Team stays accountable for its catalog (decided 7 December 2026, Management survey decisions, Shared Operations other 20; confirmed 9 December 2026, conflict 18).
 
 Not settled; each is an open question:
 

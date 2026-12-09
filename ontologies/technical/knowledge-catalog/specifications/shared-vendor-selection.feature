@@ -9,7 +9,8 @@
 #          owns the relationship with a vendor every product depends on, such as the billing provider?"),
 #          ontologies/technical/domain-models/context-map.md (Management Team, "Selection of vendors every
 #          product depends on"),
-#          ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component)
+#          ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
 # rules: tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement,
 #        mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Not covered, because undecided: what makes a vendor one every product depends on; who besides the
@@ -46,6 +47,20 @@ Feature: Shared vendor selection
     Then the reselection is recorded in Component sourcing
     And the choice is handed over to Procurement for contracting
     And the contract with the earlier vendor stays held in Procurement until it is closed there
+
+  Scenario: Procurement selects only among vendors the Technical Team has evaluated
+    Given the Technical Team has recommended a vendor for a component every product depends on
+    When Procurement selects the vendor to contract
+    Then the vendor is one the Technical Team has evaluated
+    And the Technical Team's choice binds on technical fit
+    And the supplier risk assessment and exit plan are conditions of signing
+
+  Scenario: A vendor that fails the vendor checks returns to the Technical Team
+    Given Procurement wants a different vendor, or the recommended vendor fails the supplier risk assessment or exit plan
+    When Procurement returns the matter
+    Then it goes back to the Technical Team
+    And no vendor is contracted that skips the vendor checks
+    And Procurement does not choose a vendor the Technical Team has not evaluated
 
   Scenario: A Product Team's own outside service provider is not selected here
     Given a Product Team engages an outside service provider for its own product
