@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-071)
 ---
 
 # Risk appetite reporting: capability contract
@@ -28,7 +30,7 @@ Promises Governance that what it receives as the risk appetite reporting is the 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The risk appetite | What Governance has set. Open: its form and how it arrives (entry, open question 1) | Governance | no | always |
+| The risk appetite | What Governance has set: drafted by `mgmt:capability/risk-appetite-setting` and approved by the board (open register, mgmt-066). Open: its form and how it arrives (entry, open question 1) | Governance | no | always |
 | The enterprise risk picture | The risks in the enterprise risk register, as assessed and ranked | Enterprise risk (`mgmt:capability/enterprise-risk-register`, `mgmt:capability/risk-assessment-and-treatment`) | no; people risk in aggregate only | always |
 | Control status | The state of the controls behind the position | Compliance (context map, "Obligations; control status") | no | Open: whether always |
 | Financial exposure | A funding gap or commitment an approved cash forecast shows | Capital planning, through the register (cross-domain contract `capital-planning-to-enterprise-risk-financial-exposure`) | no | when reported |

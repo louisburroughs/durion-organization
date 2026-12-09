@@ -19,6 +19,7 @@ sources:
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-075)
 ---
 
 # Service performance review
@@ -102,7 +103,7 @@ Recorded in the maps, not yet as catalog entries: Shared Operations to the Busin
 ## Open questions
 
 1. **Reports into Shared services management.** No context-map row carries service level performance reports, usage reports or satisfaction results from Business Support's Service Management domain to Shared services management; Business Support has the same question as `bss.undecided.service-level-performance-report-readers` and in `mgmt:catalog/contract/shared-services-management-to-service-catalog-service-levels-service-agreements`, open question 5.
-2. **A poor review.** Decided (Shared Operations 11): improvements are proposals, declines are recorded for follow-up, and lasting shortfalls feed an agreement change. What makes a shortfall lasting is not recorded.
+2. **A poor review.** Decided (Shared Operations 11): improvements are proposals, declines are recorded for follow-up, and lasting shortfalls feed an agreement change. What makes a shortfall lasting is not recorded. Decided 9 December 2026 (mgmt-075): the improvements go from Shared services management to the providing team's side as proposals, to Business Support's `bss:subdomain/service-catalog-service-levels` and, for the Technical Team, to the subdomain that provides the reviewed service (for the services in the Technical service-agreements row, Packaging & dissemination is the single contact point and the agreement names the providing subdomain: mgmt-076); the providing team's adoption or decline comes back and is recorded for follow-up. This is the existing two-way "Service review reports and proposed improvements" rows with those subdomains named.
 3. **When a review is due.** The review period or review point, and what counts as a pattern of complaints from Product Teams, are not defined; Business Support's report period is also open (`bss:catalog/contract/service-level-performance-reporting`, open question 2).
 4. **Technical Team services.** Decided (Shared Operations 10) that they are reviewed on simple measures. No capability measures them yet (journey gap, stage 2), and which measures is not recorded.
 5. **Who hears the result.** Whether the result goes to Product Teams (journey gap, stage 5), and over which row it reaches Business Support's Service catalog & service levels or Team Management and the Technical Team's Team Management for improvement actions.

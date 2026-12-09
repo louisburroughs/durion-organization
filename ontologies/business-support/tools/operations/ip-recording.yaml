@@ -185,6 +185,38 @@ operations:
     open: true
     open_note: "How often entries are reviewed and what follows a wrong entry are open (contract open question 5)."
 
+  - id: "bss:operation/ip-recording/read-ip-record-for-product-portfolio-management"
+    purpose: "Read Durion's one IP record for Product portfolio management, which owns the IP and approves assignments."
+    kind: query
+    when_to_use: >-
+      Use it when Product portfolio management needs the recorded assets, their origin and
+      their third-party material, for example before it approves an assignment.
+    when_not_to_use: >-
+      It never changes the record and keeps no second register. It does not say who owns an
+      asset in law or whether it may be used.
+    inputs:
+      - fact: "The IP record entry"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The IP record entry"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [5, 7, 9]
+    errors:
+      - "bss.not-found.ip-asset-not-in-record"
+    permission: "bss:permission/ip-recording/read-ip-record-for-product-portfolio-management"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added from the open register (bss-093) now that the context-map row 'Durion's one IP record, kept for Product portfolio management' is drawn. Which Management role reads it is a candidate (mgmt:role/portfolio-steward); who else may read it is open (contract open question 6). No cross-domain contract is written for the row."
+
 events: []
 
 open_questions:

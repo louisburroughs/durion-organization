@@ -62,7 +62,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a plan definition holds is open (contract open question 1). Settled: SRE confirms a plan's service levels before the team agrees it (steward survey, Go-to-Market 6); which SRE capability is open."
+    open_note: "What a plan definition holds is open (contract open question 1). Settled: SRE confirms a plan's service levels before the team agrees it (steward survey, Go-to-Market 6); the confirmation is given by `pt:capability/plan-service-level-confirmation` in SRE (open register pt-052)."
 
   - id: "pt:operation/plan-and-subscription-design/publish-agreed-plans"
     purpose: "Make the plans the team has agreed stand as the product's plans, for pricing, sales and billing setup."

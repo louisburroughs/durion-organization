@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
 ---
 
 # Conflict-of-interest rule setting
@@ -56,6 +57,7 @@ Settled by a recorded decision or a map:
 
 - A team applies the rule and does not set it; a change a team wants comes to Governance as a change need ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 1 and 2; journey trigger).
 - **What the rule requires** ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 4 to 8): a member with a personal stake declares it and stands aside; only a stake particular to one member counts; a decision every decider shares in goes ahead with every stake declared; anyone may raise a stake, and the handling is judged and recorded only if the stake is disputed; a disputed stake goes to Governance's intake, or to complaint intake in Employment & separation when the person works in Governance (steward survey decisions: Product Team Management other 18 and Finance 2; Management Team Management 9 and 10).
+- **Stakes in a removal, a TMLU and a selection** (open register pt-099, 9 December 2026): a candidate stands aside from the decision on their own selection; the member whose removal is decided declares the stake, stands aside and is heard first; a member's own TMLU is not a stake to stand aside from, because the member takes part as a party to it (this part stays a Proposal, and no member is barred from a TMLU they are party to). The wording of `pt.undecided.personal-stake-in-decision` is "A member declares a stake particular to them and stands aside; a stake every decider shares is declared and does not stop the decision". The rule is recorded (Product Team Management other 18 and Finance 2; Management Team Management 10); statements in the register and in the hiring notes that it is "not recorded anywhere" are out of date.
 - **Applying it to a case is the deciding team's.** The deciding team applies the check before a deadlock decision or an investigation; this capability sets the rule and checks no case (Strategy & Governance 3).
 - **Who decides the rule.** The Management Team agrees a change by consensus; the rule is not in the board's reserved set (Strategy & Governance 1 and 3).
 

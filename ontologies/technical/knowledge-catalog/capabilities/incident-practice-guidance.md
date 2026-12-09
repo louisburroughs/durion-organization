@@ -20,6 +20,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-076)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
 ---
 
 # Incident practice guidance
@@ -34,8 +36,8 @@ Subdomain **Reliability & observability practices** (`tech:subdomain/reliability
 
 The graph relates the capability to three subdomains in other teams:
 
-- **SRE** (Product Team), "handling of the product's incidents". The row from this subdomain to SRE and DevOps becomes "reliability and observability practices & tooling" and carries incident practice (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`); the two context maps still word it "observability practices & tooling" until they are updated.
-- **Security operations & incident response** (Business Support Team), "security incident response". No context-map row links it to this subdomain (open question 5).
+- **SRE** (Product Team), "handling of the product's incidents". The row from this subdomain to SRE becomes "reliability and observability practices & tooling" and carries incident practice (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`); its Product Team end is SRE only and it is two-way (open register, tech-074), so a lesson comes back on it; the two context maps may still word it "observability practices & tooling" until they are updated.
+- **Security operations & incident response** (Business Support Team), "security incident response". *Decided* (open register, tech-076, 9 December 2026): a row from Reliability & observability practices to Security operations & incident response carries the security-event format as a published constraint from Business Support (its content owned by Security policy & risk and Security operations), and a practice, offered here, naming where a security cause passes to Security operations. Technical tooling forwards no security event at run time; each holder's own observability forwards them. The Technical Team never decides whether a cause is a security incident; triage stays in Security operations & incident response. The cartographer draws the row in both maps.
 - **Data governance & stewardship** (Business Support Team), "lead for Business Support's help when customer data is lost or corrupted without a security breach". No context-map row links it to this subdomain (open question 5).
 
 The interface to Product Teams is an **open host service**: "Tooling the teams run themselves" (Technical context map, domain coupling).
@@ -70,7 +72,7 @@ Settled by a recorded decision or a catalog rule:
 - **Provided, not run.** The Technical Team runs nothing in production; Product Teams build, deploy and run their own products (Technical domain map, purpose and scope decisions "DevOps, CI/CD & reliability" and "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). "The Technical Team runs nothing for the team" (Product Team context map, section 4). So it handles, commands and reviews no incident, and decides nothing in one.
 - **Offered, not required.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; Decisions from review, "Who approves technical standards?"). An offered practice binds no team.
 - **A drafted practice is not an offered one.** A person decides whether what AI drafts is offered (graph mode and reason; candidate).
-- **Security incidents.** Where security is involved, a product incident is handled jointly with Business Support's Security operations & incident response ([policy](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md), point 1). An incident practice offered here does not change that.
+- **Security incidents.** Where security is involved, a product incident is handled jointly with Business Support's Security operations & incident response ([policy](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md), point 1). An incident practice offered here does not change that. A practice names where a security cause passes to Security operations & incident response; it does not decide whether a cause is a security incident (open register, tech-076).
 - **Runbooks** sit in Reliability practice guidance; this capability points to them (decision, Delivery Practices & Tooling 2).
 - **Route to the Product Teams.** Incident practice reaches SRE and DevOps on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1).
 - **Lessons from incidents** come in here directly as an input, not through Product Team innovation intake (decision, Delivery Practices & Tooling 3).

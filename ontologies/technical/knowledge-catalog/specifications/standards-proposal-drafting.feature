@@ -11,7 +11,8 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4;
 #          Experimentation & Innovation 7),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1 and 2),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 18)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 18),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team; others recorded in domain maps only
 #        (see "Rules it depends on" in the entry)
 # Not covered, because undecided: which capability holds the one intake for teams' requests; what a proposal

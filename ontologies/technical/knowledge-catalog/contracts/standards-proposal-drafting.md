@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
 ---
 
 # Standards proposal drafting: capability contract
@@ -38,7 +39,7 @@ Promises the Management Team's Standards subdomain that every proposed standard,
 | Recorded decisions that inform standards | Recurring or significant architecture decisions | Architecture decision practice (ADRs), same domain (row "decisions") | no | when the draft starts from them |
 | A team's request for a standard, a revision or a retirement | That a team asks for one, and why | The one intake in Technical standards (Experimentation & Innovation 7). Which capability holds the intake, and the row a request from another team travels on, are not named (entry, open question 2) | no | when the draft starts from a request |
 | Comments of the teams the proposal would bind | What each team says about the draft; for a product ontology guideline, what Product Teams' stewards say. A comment approves nothing | The teams concerned; Product Teams' stewards for a guideline (Shared Operations 2; Product Ontology 18; Experimentation & Innovation 7). No context-map row carries them yet | no | before a draft is submitted |
-| A drafted product ontology guideline proposal | A proposed product ontology guideline drafted by the specialist subdomain | Knowledge Engineering (steward survey, Architecture & Standards 4; no context-map row yet) | no | for a product ontology guideline |
+| A drafted product ontology guideline proposal | A proposed product ontology guideline drafted by the specialist subdomain | Knowledge Engineering: `tech:capability/product-ontology-guideline-drafting` hands its draft to this capability (steward survey, Architecture & Standards 4; tech-043, 9 December 2026), on the row Ontology engineering methods to Technical standards (customer-supplier; Technical map only) | no | for a product ontology guideline |
 | The approved standard concerned | The standard and version in force | Standards (`mgmt:capability/standards-publication-and-versioning`) | no | for a revision or a retirement |
 | Security and privacy policies built into the draft | The policies the standard must meet, as Security policy incorporation applies them | Technical standards (`tech:capability/security-policy-incorporation`), from Business Support (row "security policies") | no | when a policy applies to what the standard covers |
 | The Standards proposer's decision | Approval of the draft as the Technical Team's proposal, or a decline | Standards proposer (`tech:role/standards-proposer`) | no | always, before anything is submitted |

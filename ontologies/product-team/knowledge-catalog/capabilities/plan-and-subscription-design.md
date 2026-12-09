@@ -58,7 +58,7 @@ Settled by a recorded rule or decision:
 
 Not settled; each is an open question:
 
-- What SRE's confirmation consists of and which SRE capability gives it.
+- What SRE's confirmation consists of in detail (its capability is `pt:capability/plan-service-level-confirmation`, open register pt-052; it rests on the team's recorded targets where there are no measurements).
 - The team cannot reach consensus on the plans: the general route applies ([Consensus decision-making](consensus-decision-making.md)).
 
 ## Rules it depends on
@@ -84,7 +84,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. What a plan definition must hold, and what a "service level" or "guarantee" in a plan consists of. Neither is defined (the same gap as the register's "promised service level").
-2. Settled in part (steward survey, Go-to-Market 6): SRE confirms that a plan's service levels can be kept before the team agrees it. Which SRE capability gives the confirmation is not named, and no context-map row carries it from SRE to Pricing & subscriptions.
+2. Settled (steward survey, Go-to-Market 6; open register pt-052): SRE confirms that a plan's service levels can be kept before the team agrees it, through the new candidate `pt:capability/plan-service-level-confirmation`; this capability `requires` it and no SRE to Pricing & subscriptions row is drawn.
 3. Settled (steward survey, Go-to-Market 6): every plan is agreed by the team's consensus.
 4. Settled (steward survey, Go-to-Market 14): customers on a changed or withdrawn plan keep their terms until renewal; Customer success & accounts tells them and moves them then, and Subscription order handling makes the change.
 5. Whether a service level may be promised to one customer beyond what its plan offers (Customer terms negotiation, open question 7).

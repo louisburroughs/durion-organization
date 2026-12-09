@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-079)
 ---
 
 # Leave administration: capability contract
@@ -47,7 +48,7 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | The leave record | Leave requested, taken and remaining for the employee | Payroll & benefits; held there | yes |
 | What the leave means for pay and benefits | Leave taken in a pay period, for application to pay and benefits. Open: its content (entry, open question 8) | Payroll processing and benefits administration (Payroll & benefits) | yes |
 | The remaining leave balance at separation | The balance up to the end of employment, for the settlement of final pay. Open: whether it is paid (entry, open question 1) | Payroll processing (Payroll & benefits); Employment & separation (graph: "settlement of leave balances at separation") | yes |
-| Notice of a long absence and of the return to the member's team | That the member is away from a date, and that the member has returned; fact only, never the reason (steward survey Human Resources 16). No context-map row carries it | Responsibilities & TMLUs of the member's own team | yes |
+| Notice of a long absence, of the return and of a non-return to the member's team | That the member is away from a date, that the member has returned, and that the member has not returned; fact only, never the reason (steward survey Human Resources 16; open register mgmt-079: Payroll & benefits (leave administration) sends the non-return notice, and Employment & separation only records the non-return). No context-map row carries it | Responsibilities & TMLUs of the member's own team | yes |
 | The facts of an incident, for Compliance | De-identified facts (steward survey Human Resources 16) | Compliance | no |
 | A request for an accommodation on return | That an accommodation is needed | Organizational well-being (steward survey Human Resources 16) | yes |
 | That the person has not returned from a long absence | A fact about the employee | Employment & separation, which records the non-return (steward survey Human Resources 16) | yes |
@@ -121,4 +122,4 @@ Promises an employee that their leave requested, taken and remaining is recorded
 4. Five hand-overs cross a team boundary with no context-map row: the notice of a long absence to Responsibilities & TMLUs in each of the four teams, and the notice of leave for planning to each team's work coordination (`mgmt:journey/leave-request`, stage 3). Reported, not invented.
 5. Payroll processing's contract covers only the set-up of a new employee, so it has no input for leave taken or for the balance at separation; the `precedes` edge is reported from this side only.
 6. The Technical Team's contract for responsibility cover planning names its input as "never the reason"; nothing on the Management side decides what the notice holds.
-7. The team is also to be told when a member does not return, never the reason; on a non-return the team's cover stands until it reallocates by consensus (Product Team Management 16). Whether that notice goes from leave administration or from Employment & separation, where the non-return is recorded, is not settled, so no output is written for it here.
+7. Settled (open register mgmt-079, Option A): the team is told when a member does not return, fact only, never the reason, by Payroll & benefits (leave administration), at the start of a long absence and at return; Employment & separation only records the non-return. The row Employment & separation to Responsibilities & TMLUs that `pt-management` proposed is not drawn. On a non-return the team's cover stands until it reallocates by consensus (Product Team Management 16). A change to Human Resources 16 would need The Board's answer.

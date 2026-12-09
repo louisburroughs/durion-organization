@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)
 ---
 
 # Capability assessment
@@ -58,7 +59,7 @@ Settled by a recorded decision (Technical steward survey, 7 December 2026):
 
 Settled by a recorded decision (Business Support steward survey, 7 December 2026, Data Management & Security 18):
 
-- The Technical Team records the person's consent before the assessment is recorded, and keeps the assessment's personal data in its own restricted store under the retention schedule, with sensitivity set by Business Support's data classification. A privacy referral to Privacy & data protection runs alongside the assessment and does not stop it. Where the restricted store sits needs agreement from `bss-data-management-security`.
+- The Technical Team records the person's consent before the assessment is recorded, and keeps the assessment's personal data in its own restricted store under the retention schedule, with sensitivity set by Business Support's data classification. A privacy referral to Privacy & data protection runs alongside the assessment and does not stop it. Where the restricted store sits is decided (bss-061, Board choice, Option C for the Technical Team): assessments are held in Onboarding & capability assessment, development plans in Mentoring & skill growth and readiness findings in Advancement & transfer pathways; one context-map row for the privacy referral runs from Onboarding & capability assessment. Condition for all: every restricted store has a named holder under the retention schedule (the holder is not named here).
 
 Settled by the catalog:
 

@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-075)
 ---
 
 # Service performance review: capability contract
@@ -120,6 +121,6 @@ Only capabilities of `mgmt:journey/service-performance-review`, and only what th
 ## Open questions
 
 1. No context-map row carries the reports in or the review result out (entry, open questions 1 and 5). For the steward: it decides whether stage 3 can be reached at all from Business Support's reports.
-2. Decided (Shared Operations 11): improvements are proposals the providing team adopts or declines by its own consensus, a decline is recorded for follow-up, lasting shortfalls feed an agreement change, and reports cross on their own context-map row. Still open: what makes a shortfall "lasting", and the row itself.
+2. Decided (Shared Operations 11): improvements are proposals the providing team adopts or declines by its own consensus, a decline is recorded for follow-up, lasting shortfalls feed an agreement change, and reports cross on their own context-map row. Still open: what makes a shortfall "lasting". The row is decided (mgmt-075, 9 December 2026): the existing two-way "Service review reports and proposed improvements" rows run from Shared services management to Business Support's Service catalog & service levels and to the Technical subdomain that provides the reviewed service, improvements out as proposals, adoption or decline back and recorded for follow-up.
 3. Decided (Shared Operations 10): Technical Team services are reviewed on simple measures. Which measures, and who reports them, is not recorded.
 4. When a review falls due (open question 3), publication to Product Teams (open question 5), a review with no satisfaction result (open question 6), what the review compares (open question 7) and the Service catalog owner's part (open question 8).
