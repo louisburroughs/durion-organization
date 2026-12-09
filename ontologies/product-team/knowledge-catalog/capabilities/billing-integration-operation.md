@@ -15,11 +15,12 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 20)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
 ---
 
 # Billing integration operation
 
-Embedding the standard billing service in the product and keeping the integration running. Billing is Durion's own work with the one standard billing service the Technical Team sources, embedded here, with revenue collected centrally (Product Evolution 20). In the journey "Winning a customer" (stage 7) it only keeps the integration running: Subscription order handling, in Pricing & subscriptions, activates the subscription and puts it in place in the standard billing service (Go-to-Market 3). When Revenue collection & billing operations sets a stop or a resumption of a customer's service, the integration applies it automatically and reports back (Finance & Investor Relations 5).
+Embedding the standard billing service in the product and keeping the integration running. Billing is Durion's own work with the one standard billing service the Technical Team sources, a bought product, embedded here, with revenue collected centrally (Product Evolution 20; Coaching & Advice 15). Revenue collection & billing operations carries out a non-payment stop in the billing service; this capability applies it in the product. In the journey "Winning a customer" (stage 7) it only keeps the integration running: Subscription order handling, in Pricing & subscriptions, activates the subscription and puts it in place in the standard billing service (Go-to-Market 3). When Revenue collection & billing operations sets a stop or a resumption of a customer's service, the integration applies it automatically and reports back (Finance & Investor Relations 5).
 
 This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
 

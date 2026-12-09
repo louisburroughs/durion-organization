@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
 ---
 
 # Release deployment

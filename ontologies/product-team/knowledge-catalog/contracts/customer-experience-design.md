@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)
 ---
 
 # Customer experience design: capability contract
@@ -44,7 +45,7 @@ Promises the team that a customer experience design and improvement plan stand a
 ## Preconditions
 
 1. A customer experience design and improvement plan have been drafted, before they are recorded as agreed (scenario "A drafted design does not stand until the team agrees it by consensus").
-2. The team has an agreed customer experience design, before an interface change is aligned with it (scenario "An interface change is aligned with the agreed customer experience"). What happens when it has none is open (open question 3).
+2. The team has an agreed customer experience design, before an interface change is aligned with it (scenario "An interface change is aligned with the agreed customer experience"). When it has none, the alignment is recorded as not applicable (scenario "With no agreed customer experience design the alignment is not applicable"; steward survey, Product Development 13).
 3. The product's design system or interface has been updated, before it is aligned (same scenario; made by `pt:capability/product-design-system-upkeep`).
 
 ## Guarantees
@@ -55,8 +56,10 @@ Promises the team that a customer experience design and improvement plan stand a
 4. An alignment of an interface change is recorded by the Customer success partner and the Product designer, with any differences found (scenario "An interface change is aligned with the agreed customer experience").
 5. It never designs or changes the product's interface or design system; that sits in Product design & UX (same scenario; policy statement 1).
 6. No AI agent records a design as agreed, or records an alignment, with no person present (graph mode and reason). No scenario.
+7. A clash between an interface change and the agreed customer experience design is settled by the team's consensus; the difference stays recorded until then ("A clash with the agreed customer experience is settled by the team's consensus"; steward survey, Product Development 13).
+8. With no agreed customer experience design the alignment is recorded as not applicable, and nothing is held back on that account ("With no agreed customer experience design the alignment is not applicable"; Product Development 13).
 
-It promises nothing about what follows a difference found in an alignment (open question 1).
+It promises nothing about what a team's consensus on a clash decides, or whether rollout waits meanwhile (open question 1).
 
 ## Error behaviour
 
@@ -66,8 +69,6 @@ It promises nothing about what follows a difference found in an alignment (open 
 | A design or plan is to be recorded as agreed, or carried, and the team has not agreed it by consensus | `pt.not-ready.customer-experience-design-not-agreed` | It is not the team's design and is not carried (guarantee 2) | Bring it to the team's consensus decision |
 | A vote or tie-breaker is proposed to settle the design | `pt.declined.vote-or-tie-breaker` | The design is not agreed | Return to seeking consensus |
 | The interface change to align is not found | `pt.not-found.design-not-found` | Nothing is aligned | Check which change is meant (Product design system upkeep) |
-| An interface change is to be aligned and the team has no agreed customer experience design | `pt.undecided.alignment-without-agreed-customer-experience-design` | Nothing is aligned; the change is neither held nor released on an assumption | Stop and raise the open question (open question 3) |
-| The alignment finds a difference between the interface change and the agreed design | `pt.undecided.customer-experience-misalignment` | The difference stays recorded; neither side is changed and rollout is neither held nor released on an assumption | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 

@@ -38,6 +38,13 @@ Feature: Release deployment
     When its hand-back or its completion is asked for
     Then it is not handed back and not reported as carried out
 
+  # Technical decisions-steward-survey.md, Delivery Practices & Tooling 5.
+  Scenario: For a contract change the documentation and permissions checks run before deployment
+    Given a contract change has been built and its documentation updated
+    When the release is to be deployed
+    Then the Documentation and permissions checks have run in the team's own pipeline after the documentation update
+    And they ran before the deployment
+
   # Journey tech:journey/shared-vendor-reselection, stage 6. Rules: mgmt policies/mandatory-cross-team-change-declared-in-shared-services-management (points 2 and 3); tech policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement (point 4).
   Scenario: The team switches its own product to a replacement vendor's integration
     Given the Management Team has declared a mandatory change to a replacement vendor for a shared component, with its date

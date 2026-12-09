@@ -52,7 +52,6 @@ operations:
     errors:
       - "mgmt.undecided.team-cannot-run-product-not-defined"
       - "mgmt.undecided.cover-people-source-not-agreed"
-      - "mgmt.undecided.technical-team-member-as-cover"
       - "mgmt.not-found.no-person-available-for-cover"
     permission: "mgmt:permission/product-cover-arrangement/list-available-people"
     callers:
@@ -97,7 +96,6 @@ operations:
     guarantees: [1, 3, 4, 6]
     errors:
       - "mgmt.undecided.team-cannot-run-product-not-defined"
-      - "mgmt.undecided.cover-as-response-to-failing-team"
       - "mgmt.not-permitted.technical-team-runs-product-in-production"
       - "mgmt.not-ready.cover-not-agreed"
       - "mgmt.withdrawn.cover-person-declined"

@@ -364,17 +364,17 @@ nodes:
     sources: ["tech:catalog/capability/portability-pattern-capture", "tech:catalog/contract/portability-pattern-capture"]
   - id: tech:capability/cross-team-migration-method
     type: Capability
-    label: "Cross-team migration method"
-    description: "Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider."
+    label: Cross-team migration method
+    description: Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider.
     props:
       status: candidate
       basis: map
       mode: ai-assisted
       provider: in-house
-      mode_reason: "A method every team must follow by a fixed date carries high stakes and accountability; a person leads with AI help."
-
-  # Capabilities of Tools-development sandboxes
-    sources: ["tech:catalog/capability/cross-team-migration-method", "tech:catalog/contract/cross-team-migration-method"]
+      mode_reason: The method is offered; only the change by the fixed date binds. It carries high stakes and accountability; a person leads with AI help.
+    sources:
+    - tech:catalog/capability/cross-team-migration-method
+    - tech:catalog/contract/cross-team-migration-method
   - id: tech:capability/sandbox-provisioning
     type: Capability
     label: "Sandbox provisioning"
@@ -16513,11 +16513,6 @@ edges:
     props:
       stage: 2
   - from: tech:journey/delivery-tooling-fault-response
-    to: tech:capability/adopter-fault-notification
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/delivery-tooling-fault-response
     to: tech:capability/pipeline-tooling-provision
     type: uses
     props:
@@ -16604,11 +16599,6 @@ edges:
       stage: 1
   - from: tech:journey/technology-scouting-to-experiment
     to: tech:capability/model-provider-watch
-    type: uses
-    props:
-      stage: 1
-  - from: tech:journey/technology-scouting-to-experiment
-    to: tech:capability/mcp-specification-tracking
     type: uses
     props:
       stage: 1
@@ -18062,11 +18052,6 @@ edges:
     type: uses
     props:
       stage: 2
-  - from: tech:journey/ontology-quality-tool-fault
-    to: tech:capability/adopter-fault-notification
-    type: uses
-    props:
-      stage: 3
   - from: tech:journey/ontology-quality-tool-fault
     to: pt:capability/catalog-change-control
     type: uses
@@ -22189,12 +22174,6 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/cross-team-migration-method"
       note: "Stage 5 (publication of the method) before stage 6; mere order, whether the method binds is undecided"
-  - from: tech:capability/technology-transfer-experiments
-    to: tech:capability/cross-team-migration-method
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/knowledge-catalog/contracts/technology-transfer-experiments.md; tech:journey/mandatory-change-method-supply stage 3"
-      note: "Both in stage 3, 'Development and trial of the method'; not requires because whether a method for a mandatory change must be tried before it is supplied is open"
   - from: tech:capability/shared-vendor-selection
     to: tech:capability/technology-transfer-experiments
     type: precedes
@@ -24075,12 +24054,6 @@ edges:
     props:
       basis: "Technical context map row 'Reference architectures & patterns | Technical standards | proven patterns'; tech:catalog/contract/pattern-catalog-curation, Outputs"
       note: "Both in stage 7; a catalogued pattern is offered to Technical standards as a candidate for a proposed standard. Not requires: a draft may start from other candidates."
-  - from: tech:capability/adoption-support
-    to: tech:capability/standards-proposal-drafting
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md, Packaging and releasing a validated innovation"
-      note: "Order only: stage 6 before stage 7 of tech:journey/innovation-packaging-and-release."
   - from: tech:contract/technical-standards-to-standards-proposed-and-approved-standards
     to: pt:term/approved-standard
     type: relates_to
@@ -25299,3 +25272,45 @@ edges:
     type: precedes
     props:
       basis: ontologies/technical/domain-models/decisions-steward-survey.md (DPT 4)
+  - from: tech:capability/cross-team-migration-method
+    to: tech:capability/technology-transfer-experiments
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (E&I 8)
+  - from: tech:capability/adoption-support
+    to: tech:capability/pattern-catalog-curation
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (E&I 7)
+  - from: tech:capability/portability-pattern-capture
+    to: tech:capability/innovation-generalization
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (E&I 10)
+  - from: tech:journey/research-agenda-cycle
+    to: bss:capability/consensus-facilitation
+    type: uses
+    props:
+      stage: 4
+      optional: true
+  - from: tech:journey/research-agenda-cycle
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: uses
+    props:
+      stage: 4
+      optional: true
+  - from: tech:capability/adopter-fault-notification
+    to: bss:subdomain/security-operations-incident-response
+    type: relates_to
+    props:
+      role: destination of security-relevant findings, once, to Vulnerability tracking
+  - from: tech:capability/innovation-adoption-register
+    to: pt:subdomain/local-innovation
+    type: relates_to
+    props:
+      role: destination of the adoption report to the origin team
+  - from: tech:capability/innovation-adoption-register
+    to: pt:capability/innovation-sharing
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (E&I 2, 14)

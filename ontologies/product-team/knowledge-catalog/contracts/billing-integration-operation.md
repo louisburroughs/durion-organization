@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 20)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
 ---
 
 # Billing integration operation: capability contract
@@ -75,7 +76,7 @@ Codes are proposed in the notes for the team's `contracts/errors.md`. No scenari
 No catalog policy or invariant covers this capability yet.
 
 - Guarantees 2 and 3 rest on the Product Team domain map (Pricing & subscriptions), on Decisions from review ("Who decides customer credit and what happens on non-payment?", "Who stops and resumes service on non-payment, and who tells the customer?", "Which Product Team subdomain decides a service credit or refund for a customer?"), on Product Evolution 20 and on Finance & Investor Relations 5 (Management `decisions-steward-survey.md`).
-- Guarantee 1 rests on Go-to-Market 3.
+- Guarantee 1 rests on Go-to-Market 3. Guarantees 2 and 3 also rest on Coaching & Advice 15 (the billing service is a bought product; Pricing & subscriptions puts subscriptions in place; Revenue collection & billing operations carries out a non-payment stop in the billing service).
 - Precondition 3 and guarantee 4 rest on the candidate mode in the graph, not on a catalog rule.
 
 ## Related capabilities
