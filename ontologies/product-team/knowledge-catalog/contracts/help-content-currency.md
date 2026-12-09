@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
 ---
 
 # Help content currency: capability contract
@@ -62,8 +63,11 @@ Promises the Education content author, Customer support and, through them, the p
 3. An approved update brings the content in step, and it is no longer recorded as lagging ("An approved update brings lagging content in step").
 4. An update that is not approved, or is declined, does not stand; the content stays as it was and is still recorded as lagging ("An update that is not approved does not stand").
 5. Content is never brought ahead of the catalog: an update uses only meaning from the approved catalog, describes no behaviour the catalog does not yet state, and changes the meaning of no entry ("Help content is not brought ahead of the catalog"; cross-domain contract, Permitted interactions; `pt:catalog/policy/catalog-updated-before-behavior-changes`, statement 1).
+6. When the catalog changes ahead of behaviour, this capability finds the affected content and User guide and help content authoring rewrites it ("Affected content is found here and rewritten in authoring"; steward survey, Product Ontology 14).
+7. A rewritten update is approved in step with the catalog and is published at release, not before ("A rewritten update is published at release"; Product Ontology 14).
+8. On a rollback the content reverts; the catalog reverts only if the meaning is withdrawn, which Catalog stewardship & change control decides ("On a rollback the content reverts"; Product Ontology 14).
 
-It promises nothing about publication or notice to support (User guide and help content authoring), the timing against a release, the legal accessibility standard, the disclosure gate, or telling customers who relied on wrong content (entry, open questions 1, 2 and 4 to 7).
+It promises nothing about publication or notice to support (User guide and help content authoring), the legal accessibility standard, the disclosure gate, or telling customers who relied on wrong content (entry, open questions 4 to 7).
 
 ## Error behaviour
 
@@ -78,8 +82,6 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A term or rule the update would use is not in the published language | `pt.not-found.published-language-entry-not-found` | The product is not described with it (guarantee 5) | Check whether the entry is approved |
 | The update would rest on an entry not yet approved, or describe behaviour the catalog does not yet state | `pt.not-ready.entry-not-approved-for-publishing` | Nothing is written ahead of the catalog (guarantee 5) | Wait for the catalog to change |
 | An impact report is asked for and none exists for the change | `pt.not-found.impact-report-not-found` | Nothing is returned; the check can still run on the change of the published language | Check which change is meant, or have it traced |
-| It must be known whether this capability or User guide and help content authoring redrafts lagging content | `pt.undecided.currency-and-authoring-boundary` (*new*) | Content is identified as lagging; no update is presented as the one that governs on an assumption | Stop and raise the open question (entry, open question 1) |
-| It must be known whether an approved update waits for the release of the changed behaviour | `pt.undecided.content-update-timing-against-release` (*new*) | Nothing is published on a guess | Stop and raise the open question (entry, open question 2) |
 | Notice of what a release changes is to reach Customer onboarding & education and no context-map row carries it | `pt.undecided.release-notice-to-education-not-agreed` | Open | Stop and raise the open question (entry, open question 3) |
 | It must be known which legal accessibility standard updated content must meet | `pt.undecided.help-content-accessibility-check` | No update is presented as meeting a legal standard; the guidance itself comes from the Technical Team (steward survey, Customer Experience 11) | Stop and raise the open question (entry, open question 4) |
 | It must be known whether updated content passes Governance's disclosure gate | `pt.undecided.help-content-disclosure-gate` | Nothing is published as having passed the gate | Stop and raise the open question (entry, open question 6) |
@@ -115,8 +117,8 @@ Edges within `pt:journey/catalog-first-behavior-change` only. Proposed; not in a
 
 ## Open questions
 
-1. Whether this capability or User guide and help content authoring redrafts lagging content; authoring is not used at stage 8 of `pt:journey/catalog-first-behavior-change`.
-2. Whether an approved update waits for the release of the changed behaviour to customers.
+1. Settled (steward survey, Product Ontology 14): this capability finds affected content and User guide and help content authoring rewrites it. Still open: authoring is not used at stage 8 of `pt:journey/catalog-first-behavior-change` in the graph.
+2. Settled (Product Ontology 14): an approved update is published at release; on a rollback the content reverts.
 3. Whether notice of what a release changes reaches this subdomain, and how; no context-map row.
 4. Partly settled (steward survey, Customer Experience 11): the Technical Team's accessibility practice guidance covers help content and training. Still open: the binding legal standard (US federal and state first, then Canada); not in the RAG.
 5. Settled (Shared Operations other 19, answered by Customer Experience): from one source to the help centre and as in-product help. Still open: no context-map row from Customer onboarding & education to Customers.

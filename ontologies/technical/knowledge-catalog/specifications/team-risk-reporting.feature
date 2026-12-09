@@ -8,7 +8,8 @@
 #          ontologies/management/domain-models/journey-map.md (Reporting the enterprise risk position),
 #          mgmt:catalog/contract/enterprise-risk-register (guarantees 2 and 4),
 #          tech:catalog/capability/technical-risk-reporting,
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
 # rules: none in a catalog (see "Rules it depends on" in the entry)
 # Not covered, because undecided: how the report is carried to Enterprise risk (no context-map row);
 # what a team risk is and how it is described; when reporting happens and whether a report is given
@@ -55,3 +56,11 @@ Feature: Team risk reporting
     When the gap is reported to Team risk reporting
     Then it is taken in as a risk to the team's work
     And Team risk reporting does not decide what gives way
+
+  Scenario: One approved report is given each cycle, saying no risk when there is none
+    Given a reporting period for enterprise risk has opened
+    And the team has found no risk to its work, commitments or budget
+    When the Work coordinator approves the report for the cycle
+    Then one approved report is given to the Management Team, in Enterprise risk
+    And it says "no risk"
+    And a report that finds risk carries the team's residual key-person dependency and continuity input, naming no member

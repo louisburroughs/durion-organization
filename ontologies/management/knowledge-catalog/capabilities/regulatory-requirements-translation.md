@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:catalog/capability/standards-publication-and-versioning
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
 ---
 
 # Regulatory requirements translation
@@ -44,7 +45,7 @@ So the work has two parts: a draft is made from the regulatory requirement (a wo
 
 Compliance hands Standards a regulatory requirement: a new or changed obligation, with its required controls, that bears on how products or shared services are built or run (context map, Compliance to Standards; `mgmt:journey/regulatory-requirement-to-standard`, trigger).
 
-In `mgmt:journey/obligation-adoption` it is used at stage 4, after the required controls are defined (stage 3) and before the obligation is published in versioned form (stage 5). The other journeys start it only after publication. Which holds is an open question (open question 1).
+In `mgmt:journey/obligation-adoption` it is used at stage 4, after the required controls are defined (stage 3) and before the obligation is published in versioned form (stage 5). The other journeys start it only after publication. Decided (Risk & Compliance 12): translation starts only after the obligation is published, so `mgmt:journey/obligation-adoption` is to place publication before translation (a graph change for the steward).
 
 ## Ends when
 
@@ -63,7 +64,7 @@ Settled by the sources:
 
 Not settled; each is an open question:
 
-- The requirement reaches Standards before the obligation is published in versioned form (`mgmt:journey/obligation-adoption`, stages 4 and 5).
+- The requirement reaches Standards before the obligation is published: translation does not start; it starts only after publication (Risk & Compliance 12).
 - The requirement depends on a US state or a Canadian province; the places involved are not listed.
 - A privacy, legal or marketing requirement reaches Standards from Business Support; no context-map row carries it.
 - An obligation changes and an approved working standard already rests on its earlier version.

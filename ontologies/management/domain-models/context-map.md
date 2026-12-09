@@ -252,6 +252,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Compliance | A request to screen a vendor at selection; the result back | Two-way |
 | Product Teams | Governance | Corporate bonus rules, for the team's profit participation allocation | Out to the team |
 | Product Teams | Accounting & financial reporting | Actuals for the team's budget, including issued credits and refunds as costs | Out to the team |
+| Product Teams | Accounting & financial reporting | The team's agreed budget, registered | Into the Management Team |
 | Product Teams | Revenue collection & billing operations | Agreed prices and plans, configured in central billing without re-checking the price | Into the Management Team |
 | Product Teams | Revenue collection & billing operations | A request for chargeback evidence; the evidence back | Two-way |
 | Product Teams | Revenue collection & billing operations | The stop or resumption to apply; the integration's report back | Two-way |
@@ -293,6 +294,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Organizational well-being | The aggregate-only policy for anonymised patterns out; coaching patterns, after a privacy check, back | Two-way |
 | Business Support Team | Accounting & financial reporting | Advice on the cost allocation method in; the method as set out back | Two-way |
 | Business Support Team | Accounting & financial reporting | The Business Support Team's own actuals from the books (payroll cost, supplier, expense, card spend) | Out to the team |
+| Business Support Team | Accounting & financial reporting | The agreed operating budget, as a fact the team owns | Into the Management Team |
 | Business Support Team | Team budget & profit-share allocation | The effect of a profit-rule or pricing-limit change, explained before the effective date | Into the Management Team |
 | Business Support Team | Disputes & claims | An obligation question that became a dispute, passed whole | Into the Management Team |
 | Business Support Team | Strategy | Market and competitor research methods | Into the Management Team |
@@ -307,6 +309,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Governance | A service agreement change or withdrawal the agreement owner does not accept, escalated; Governance's perspective back to both sides | Two-way |
 | Business Support Team | Governance | A first TMLU still not agreed after mediation, escalated; the outcome returns to the team | Two-way |
 | Business Support Team | Talent acquisition | The team's selected hire, handed over by the team only (the Product Team's route) | Into the Management Team |
+| Business Support Team | Talent acquisition | The selected person's applicant record (the receiving subdomain to be confirmed) | Into the Management Team |
 | Business Support Team | Talent acquisition | Requests for an unpublished role | Into the Management Team |
 | Business Support Team | Talent retention | Exit feedback in aggregate, for the team's Membership & hiring | Out to the team |
 | Business Support Team | Talent retention | An agreed move between teams, the member's agreement, a withdrawal | Into the Management Team |

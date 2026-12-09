@@ -12,6 +12,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/contract/records-disposal
   - bss:catalog/contract/legal-hold-handling
@@ -33,7 +34,7 @@ The graph relates the capability to:
 - **DevOps** (same domain): "deployment of the fixes and upgrades". Context-map row "Product engineering | DevOps | releases".
 - **Security operations & incident response** (Business Support Team): "notice to the team of which vulnerabilities to fix". No context-map row carries this notice into Product engineering; the only Business Support row on incidents lands in SRE ("SRE | incident handling | Two-way").
 - **Reusable frameworks & components** (Technical Team): "source of new releases of shared components". Rows "Product engineering | packaged reusable assets" and "frameworks, standard billing integration", into the Product Team.
-- **Automation & agent tooling** (Technical Team): "notice to the team when an AI model the product depends on changes or is ending". Row "Product engineering | Notice when an AI model provider changes a model or ends support", carried by `tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice`.
+- **Automation & agent tooling** (Technical Team): "notice to the team when an AI model the product depends on changes or is ending". Row "Product engineering | Notice when an AI model provider changes a model or ends support", carried by `tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice`. Product engineering passes the notice on to Purchasing & outside services and to SRE inside the team (Finance other 18).
 
 ## Roles
 

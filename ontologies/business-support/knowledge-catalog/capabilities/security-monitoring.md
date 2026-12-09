@@ -13,6 +13,9 @@ sources:
   - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 20)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
 ---
 
 # Security monitoring
@@ -55,7 +58,7 @@ Settled by a recorded source:
 - **Monitoring enforces policies; it sets none.** Policies are set in Security policy & risk (graph relation; context-map row "security policies").
 - **An alert is not yet an incident.** Whether an event is a security incident, and how severe, is decided in Security incident response; the criteria are not defined (gap in `bss:journey/security-incident-response`, stage 2).
 - **No emergency is declared here** ([policy](../policies/security-incidents-coordinated-below-declared-emergency.md)).
-- **What is watched, and how events arrive** (decided 7 December 2026, Data Management & Security 1): Security operations & incident response watches products, corporate systems and AI agent activity. Each holder sends agreed security events: the Technical Team's trail tooling records the trail, and the holder's own observability forwards security events. The holders keep running their own systems; only agreed messages cross. The context-map rows that carry the events are still to be added.
+- **What is watched, and how events arrive** (decided 7 December 2026, Data Management & Security 1): Security operations & incident response watches products, corporate systems and AI agent activity. Each holder sends agreed security events: the Technical Team's trail tooling records the trail, and the holder's own observability forwards security events. The holders keep running their own systems; only agreed messages cross. The context-map rows that carry the events are still to be added. Agent activity reaches monitoring from a Product Team's SRE, or by export from the Technical Team's Agent action observability; Business Support decides which of it reaches monitoring, and only agreed events do (Product Development 5; Product Ontology 20; Delivery Practices & Tooling 7).
 - **An alert starts triage, not incident response** (decided 7 December 2026, Data Management & Security 5): any alert starts triage in Security operations & incident response; incident response starts once triage confirms.
 
 Not settled; each is an open question:

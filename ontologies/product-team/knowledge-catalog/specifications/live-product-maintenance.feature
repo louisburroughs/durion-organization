@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/live-product-maintenance
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; bss:catalog/contract/records-disposal
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; bss:catalog/contract/records-disposal; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
 # Roles are candidates from the Product Team graph. No periods, times or thresholds are stated because none is recorded.
 # The Product engineer's approval rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # Not specified because undecided: which Product Team capability disposes of records a product holds; how the
@@ -25,6 +25,14 @@ Feature: Live product maintenance
     When the change is to reach production
     Then it is deployed through Release deployment in DevOps
     And Live product maintenance deploys nothing itself
+
+  # Product Team decisions-steward-survey.md, Finance other 18: a model change notice goes to Product engineering,
+  # which passes it to Purchasing & outside services and SRE inside the team.
+  Scenario: A model change notice is passed on to Purchasing & outside services and SRE
+    Given Automation & agent tooling has sent a notice that an AI model the product depends on changes or is ending
+    When the notice reaches Product engineering
+    Then Product engineering passes it on to Purchasing & outside services
+    And Product engineering passes it on to SRE
 
   # Journey bss:journey/retention-and-disposal-cycle, stage 5. Rule: bss policies/retention-schedule-and-legal-holds-reach-everything.
   Scenario: Records the product holds are disposed of only once their published period has passed and no hold covers them

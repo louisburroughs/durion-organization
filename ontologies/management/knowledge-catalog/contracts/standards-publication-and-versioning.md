@@ -53,6 +53,8 @@ Promises the Product Teams, the Technical Team and shared services that every st
 4. An approved retirement is published, with any successor it names ("An approved retirement is published").
 5. A standard shared services must meet passes to Shared services management ("Service standards pass to Shared services management"; context map, Standards to Shared services management).
 6. Publication changes no standard's content and approves nothing (entry, Where it sits).
+7. A reporting standard is published here only if it is needed for company-wide reporting and Standards has approved it; a reporting standard teams adopt by choice is not published here (Marketing & Analytics Enablement 10).
+8. Standards publishes the approved text; a proposal Standards does not approve is returned with its reason, and the Technical Team's advice for it is marked "returned" with that reason (Architecture & Standards 5).
 
 ## Error behaviour
 
@@ -60,10 +62,8 @@ Promises the Product Teams, the Technical Team and shared services that every st
 | --- | --- | --- | --- |
 | Publication is asked for a standard, change or retirement Standards has not approved | `mgmt.not-ready.standard-not-approved` (new) | Nothing is published (guarantee 2) | Takes it through Standards for approval |
 | A change or retirement is asked for a standard that is not published, or a standard is read that is not | `mgmt.not-found.standard-not-published` (new) | Nothing is published or shown | Checks which standard is meant |
-| A reporting standard reaches Standards and no rule says whether it is a Management-approved standard | `bss.undecided.reporting-standard-agreement-route` (existing, Business Support) | Nothing is published as a Management-approved standard | Stops and raises the open question (entry, open question 1) |
 | It must be decided whether a change is a new version, or how long teams have to move to it | `mgmt.undecided.standard-version-and-transition-rules` (new) | The change is not published on an assumed rule | Stops and raises the open question (entry, open question 4) |
 | A published standard is to go to Business Support and no context-map row carries it | `mgmt.undecided.standards-route-to-business-support` (new) | Open | Stops and raises the open question (entry, open question 2) |
-| Which part of publication sits here and which in the Technical Team's publication with guidance is needed | `mgmt.undecided.standards-publication-boundary-with-technical-team` (new) | Open | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -88,8 +88,8 @@ Only edges to capabilities of `bss:journey/reporting-standard-lifecycle`; each a
 
 ## Open questions
 
-1. Whether reporting standards are Management-approved standards (entry, open question 1).
+1. Who decides that a reporting standard is company-wide (entry, open question 1; the rest is decided, Marketing & Analytics Enablement 10).
 2. No context-map row from Standards to Business Support (entry, open question 2).
-3. The boundary with the Technical Team's publication with guidance (entry, open question 3).
+3. Decided (Architecture & Standards 5, guarantee 8): the boundary with the Technical Team's publication with guidance. `mgmt.undecided.standards-publication-boundary-with-technical-team` and `bss.undecided.reporting-standard-agreement-route` are no longer used here.
 4. Version and transition rules (entry, open question 4).
 5. Whether granted exceptions are published (entry, open question 5).

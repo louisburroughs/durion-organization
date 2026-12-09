@@ -18,6 +18,9 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 20)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
 ---
 
 # Security monitoring: capability contract
@@ -28,7 +31,7 @@ Promises the Security incident responder, and through Security incident response
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Security events | The agreed security events from Durion's products, corporate systems and AI agent activity | Each holder's own observability: Product Teams for their products and agents, Workplace technology & support for corporate systems and corporate agents; the Technical Team's trail tooling records the agent trail (decided, Data Management & Security 1). Which events are agreed, and the rows that carry them, are open (open question 1) | Open: yes where events tie activity to a person's account (open question 4) | always |
+| Security events | The agreed security events from Durion's products, corporate systems and AI agent activity | Each holder's own observability: Product Teams for their products and agents, Workplace technology & support for corporate systems and corporate agents; the Technical Team's trail tooling records the agent trail (decided, Data Management & Security 1). Agent activity comes from a Product Team's SRE, and the Technical Team's Agent action observability can export observed agent activity (Product Development 5; Delivery Practices & Tooling 7); Business Support decides which agent activity reaches monitoring, and only agreed events do (Product Ontology 20; AI Agent Engineering 6). Which events are agreed, and the rows that carry them, are open (open question 1) | Open: yes where events tie activity to a person's account (open question 4) | always |
 | The published security policies | The policies monitored against | Security policy & risk (graph relation; context-map row "security policies", same domain). None is written | no | always |
 | The monitoring limits | The detection rules and the limits AI triage applies | Security incident responder (mode reason) | no | always |
 

@@ -12,6 +12,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Changing the corporate brand)
   - ontologies/product-team/domain-models/journey-map.md (Positioning the product, stage 4)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
   - bss:catalog/contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
@@ -62,10 +63,8 @@ Settled by a recorded decision or a catalog rule:
 
 Not settled; each is an open question:
 
-- Who approves a change: a role holder (graph mode reason) or the Management Team by consensus (`mgmt:journey/corporate-brand-change`, stage 4).
 - How the corporate design system relates to the Technical Team's design system (gap in `mgmt:journey/corporate-brand-change`, stage 5).
 - Whether outside design help is bought through Procurement (gap in the same journey, stage 2).
-- How far Business Support's methods carry the corporate brand's usage rules (`bss.undecided.corporate-brand-in-marketing-methods`).
 
 ## Rules it depends on
 
@@ -89,7 +88,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Who approves a change to the corporate brand.** The graph's mode reason says "a role holder approves changes to the company's identity"; `mgmt:journey/corporate-brand-change` puts the decision in Consensus decision-making with the Chief executive officer and the Brand and communications steward. Which holds, and for which kinds of change. For the steward: it changes the specification's outcome.
+1. Settled (Strategy & Governance 10): a brand refresh is approved by the brand role, a new brand element by the Management Team's consensus.
 2. **Corporate and technical design systems.** How the corporate design system relates to the Technical Team's reusable design systems (journey gap); needs agreement from `tech-architecture-standards` (Design systems & UX practices).
 3. **Roll-out.** No context-map row carries the corporate brand (logos, design system, style guide) out to the other teams; `mgmt:journey/corporate-brand-change` publishes it through Internal corporate announcements.
 4. **Registration.** In `bss:journey/ip-registration`, stage 1, a registration may be proposed with this capability (for example of a logo); no context-map row carries a proposal from Brand & corporate communications to Business Support's IP work, and which IP Durion registers is not decided (Management journey gap, `mgmt:journey/ip-assignment-approval` stage 4). Durion's IP is owned in Product portfolio management.

@@ -92,7 +92,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Contract open question 1, including whether a method tried only in a sandbox counts."
+        note: "For a portability pattern: generalized beyond one team and used in at least one product (Experimentation & Innovation 10). Open for any other pattern (contract open question 1)."
     outputs:
       - fact: "A catalogued pattern"
         to: "tech:subdomain/reference-architectures-patterns"
@@ -100,8 +100,8 @@ operations:
       - fact: "A proven pattern as a candidate for a standard"
         to: "tech:subdomain/technical-standards"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 5]
+    preconditions: [1, 2, 3, 5]
+    guarantees: [1, 5, 6, 7, 8]
     errors:
       - "tech.not-found.catalog-pattern-draft-not-found"
       - "tech.not-ready.catalog-pattern-not-confirmed"
@@ -119,7 +119,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the pattern was proven in use and may enter the catalog."
     open: true
-    open_note: "Contract open question 1: what counts as proven in use."
+    open_note: "Contract open question 1: what counts as proven in use for a pattern that is not a portability pattern. A portability pattern is catalogued marked 'ontology check missing' until the measure is defined."
 
   - id: "tech:operation/pattern-catalog-curation/decline-catalog-pattern"
     purpose: "Decline a described pattern or revision, so that the catalog stays as it was."

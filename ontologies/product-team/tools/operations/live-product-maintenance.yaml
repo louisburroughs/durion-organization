@@ -37,6 +37,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When a defect or vulnerability is to be fixed. A notice from Security operations & incident response has no context-map row."
+      - fact: "A model change notice"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: conditional
+        note: "When an AI model the product depends on changes or is ending (Finance other 18)."
       - fact: "A drafted change to the live product"
         from: "pt:subdomain/product-engineering"
         personal_data: false
@@ -46,8 +51,14 @@ operations:
       - fact: "The drafted change, awaiting approval"
         to: "pt:role/product-engineer"
         personal_data: false
+      - fact: "The model change notice, passed on"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+      - fact: "The model change notice, passed on"
+        to: "pt:subdomain/sre"
+        personal_data: false
     preconditions: []
-    guarantees: [1, 2]
+    guarantees: [1, 2, 7]
     errors:
       - "pt.undecided.vulnerability-notice-handover-not-agreed"
     permission: "pt:permission/live-product-maintenance/propose-live-product-change"

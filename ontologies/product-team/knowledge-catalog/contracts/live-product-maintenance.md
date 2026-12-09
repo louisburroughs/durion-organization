@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
 ---
 
 # Live product maintenance: capability contract
@@ -31,6 +32,7 @@ Promises the Product Team, and whoever relies on the records a product holds bei
 | --- | --- | --- | --- | --- |
 | A drafted change to the live product | What a fix, patch or dependency upgrade changes in the released product | Product engineering; drafted by AI or the Product engineer (graph mode reason) | no | when the product is to change |
 | A defect or vulnerability signal | That the running product shows a defect or vulnerability | SRE; Site reliability engineer (graph contributing edge; row "SRE \| Product engineering \| fixes, sandbox environments"). Vulnerability notice from Security operations & incident response: Open, no context-map row (open question 5) | no. Whether a signal can identify a customer is not recorded | when a defect or vulnerability is to be fixed |
+| A model change notice | That an AI model the product depends on changes or is ending | Automation & agent tooling, Technical Team (`tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice`; Finance other 18) | no | when a model changes |
 | The approval | That the Product engineer approves or declines the drafted change or disposal | Product engineer | no | always, before a change or disposal takes effect |
 | The published retention period | How long a kind of record the product holds is kept | Records management & retention (`bss:capability/retention-schedule-management`). Open: no context-map row carries it to the team (open question 2). None is published | no | for a disposal |
 | Whether a legal hold covers the records | That a hold covers them, or that none does | Records management & retention (`bss:capability/legal-hold-handling`, guarantee 5). Open: no context-map row (open question 2) | no | for a disposal |
@@ -41,6 +43,7 @@ Promises the Product Team, and whoever relies on the records a product holds bei
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A release | An approved fix, patch or upgrade, ready for deployment | DevOps (row "Product engineering \| DevOps \| releases") | no |
+| The model change notice, passed on | That an AI model the product depends on changes or is ending | Purchasing & outside services and SRE, inside the team (Finance other 18) | no |
 | The disposal of records the product holds | That records past their published period, with no hold, have been disposed of in the product | Product engineering | Open: the records may hold customer personal data; the disposal states kinds of record, not content |
 | Evidence of disposal | That disposal took place, of which kinds of record, when | Records management & retention. Open: what it is and by what hand-over (open question 3) | no (kinds of record) |
 
@@ -59,6 +62,7 @@ Promises the Product Team, and whoever relies on the records a product holds bei
 4. No record is disposed of while a legal hold covers it (scenario "A legal hold keeps records the product holds"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
 5. No record is disposed of on an assumed period; the need for a period is raised with Records management & retention (scenario "Nothing the product holds is disposed of on an assumed period").
 6. It sets no retention period and places or lifts no legal hold (bss policy, point 1; capability entry, Exceptions; no scenario).
+7. A model change notice that reaches Product engineering is passed on to Purchasing & outside services and to SRE inside the team (scenario "A model change notice is passed on to Purchasing & outside services and SRE"; Finance other 18).
 
 It promises nothing about which records the product holds fall to this capability rather than another, what evidence is returned, or the order of fixes against planned work (open questions 1, 3 and 6).
 

@@ -11,8 +11,10 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          tech:catalog/contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 1)
-# Not covered, because undecided: what counts as proven in use, and whether a method tried only in a
-# sandbox counts; whether a pattern can be catalogued as preserving an ontology; other sources of proven
+# Decided in the steward survey (ontologies/technical/domain-models/decisions-steward-survey.md):
+# Experimentation & Innovation 7 and 10.
+# Not covered, because undecided: what counts as proven in use for a pattern that is not a portability
+# pattern; what the ontology measure is; whether a pattern can be catalogued as preserving an ontology; other sources of proven
 # patterns; whether the catalog reaches the Product Teams; when a pattern is refreshed. See Open
 # questions in capabilities/pattern-catalog-curation.md.
 Feature: Pattern catalog curation
@@ -39,6 +41,25 @@ Feature: Pattern catalog curation
     Given a portability pattern has been drafted and the Portability method steward has not approved it
     When it is put forward for the pattern catalog
     Then nothing is described or catalogued from it
+
+  Scenario: A portability pattern not yet used in a product does not enter the catalog
+    Given the Portability method steward has approved a portability pattern
+    And it has not been generalized beyond one team or used in a product
+    When it is put forward for the pattern catalog
+    Then it does not enter the catalog
+
+  Scenario: A portability pattern is catalogued marked ontology check missing
+    Given a portability pattern has been generalized beyond one team and used in at least one product
+    And the ontology measure is not yet defined
+    When the Reference architect confirms it
+    Then the pattern is in the catalog marked "ontology check missing"
+    And it is not catalogued as preserving an ontology
+
+  Scenario: A packaged innovation reaches a standard proposal only through the catalog
+    Given a packaged innovation has been offered as a candidate pattern
+    When it has not been catalogued as proven in use
+    Then it is not taken forward as a proposed standard
+    And once catalogued it may be taken forward through Technical standards
 
   Scenario: A catalogued pattern binds no team and is not a standard
     Given a pattern is in the pattern catalog

@@ -8,8 +8,8 @@
 #          stage 8; "Keeping help content in step with the product", stages 1 and 2);
 #          pt:catalog/contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge;
 #          pt:catalog/policy/catalog-updated-before-behavior-changes
-# Not specified because undecided: which capability redrafts lagging content; whether updated content waits for the
-#          release of the changed behaviour; the legal accessibility standard; the disclosure gate; whether customers
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
+# Not specified because undecided: the legal accessibility standard; the disclosure gate; whether customers
 #          who relied on wrong content are told. Publication (one source, help centre and in-product help) is specified
 #          in user-guide-and-help-content-authoring.feature (steward survey, Shared Operations other 19). See Open questions in
 #          capabilities/help-content-currency.md.
@@ -47,3 +47,20 @@ Feature: Help content currency
     When Customer onboarding & education takes up the report
     Then the content the report concerns is checked against the published language
     And content found to lag is identified as lagging
+
+  Scenario: Affected content is found here and rewritten in authoring
+    Given the catalog has changed ahead of the product's behaviour
+    When Help content currency has found the content the change affects
+    Then User guide and help content authoring rewrites that content from the published language
+
+  Scenario: A rewritten update is published at release
+    Given affected content has been rewritten
+    And the Education content author has approved the update in step with the catalog
+    When the release reaches customers
+    Then the update is published at the release and not before
+
+  Scenario: On a rollback the content reverts
+    Given an update to help content has been published at a release
+    When the release is rolled back
+    Then the content reverts to what it was before the release
+    And the catalog reverts only if its meaning is withdrawn

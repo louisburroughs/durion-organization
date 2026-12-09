@@ -92,4 +92,4 @@ How a team is given time to move to a new version is Open (open question 2).
 
 1. The two maps word the link differently ("Standards", other side "Product Teams"; "approved standards", Product engineering). Whether other Product Team subdomains (for example those that report to a reporting standard) receive standards on this link is not stated.
 2. How long a team has to move to a new version (Technical journey map, gap).
-3. The Technical Team's *Standards publication and guidance* also publishes to Product Teams, with help to meet a standard; the boundary is not stated.
+3. The Technical Team's *Standards publication and guidance* also publishes to Product Teams, with help to meet a standard. Decided (Architecture & Standards 5): Standards publishes the approved text and returns a proposal with its reason; the Technical Team publishes the guidance.

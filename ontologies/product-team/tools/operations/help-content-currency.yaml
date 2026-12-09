@@ -143,11 +143,10 @@ operations:
         to: "pt:role/education-content-author"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [5]
+    guarantees: [5, 6]
     errors:
       - "pt.not-found.published-language-entry-not-found"
       - "pt.not-ready.entry-not-approved-for-publishing"
-      - "pt.undecided.currency-and-authoring-boundary"
       - "pt.undecided.publication-outside-the-team"
     permission: "pt:permission/help-content-currency/propose-content-update"
     callers:
@@ -161,7 +160,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted update to lagging help content, before it stands."
     open: true
-    open_note: "Contract open question 1: whether this capability or User guide and help content authoring redrafts lagging content."
+    open_note: "Settled (steward survey, Product Ontology 14): this capability finds affected content and User guide and help content authoring rewrites it, so the draft this operation holds is the one authoring supplies. Whether the graph's mode reason (AI can redraft here) is changed is the graph's question."
 
   - id: "pt:operation/help-content-currency/approve-content-update"
     purpose: "Approve a drafted update after checking it, so that the content is in step; or decline it."

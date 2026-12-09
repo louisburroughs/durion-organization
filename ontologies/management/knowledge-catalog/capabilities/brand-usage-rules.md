@@ -11,6 +11,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Changing the corporate brand, stage 3)
   - ontologies/product-team/domain-models/journey-map.md (Positioning the product, stage 4)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - mgmt:catalog/capability/corporate-brand-stewardship
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
@@ -63,9 +65,6 @@ Settled by a recorded decision, a catalog rule or the graph:
 
 Not settled; each is an open question:
 
-- How far a shared marketing method or template carries the corporate brand's usage rules (gap in `bss:journey/marketing-method-lifecycle`, stage 4; `bss.undecided.corporate-brand-in-marketing-methods`).
-- What a finding that a use does not conform leads to: advice the team may act on, or a condition of publication.
-- Who approves a change to the rules: a role holder (graph mode reason) or the Management Team by consensus (`mgmt:journey/corporate-brand-change`, stage 4).
 - Where the line falls when one piece of material names both the corporation and a product (policy, open question 3).
 
 ## Rules it depends on

@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
 ---
 
 # Financial risk reporting: capability contract
@@ -116,5 +117,5 @@ Parked:
 
 4. **What counts as a financial risk, and when a reporting point comes round.**
 5. **Whether the report carries the team's response** as well as the risk.
-6. **The P&L as an input**: no row brings it to Team budget & P&L. Needs agreement from `bss-financial-advisory`.
+6. **The P&L as an input**: settled in part (Financial Advisory 3): "team P&L explained" lands in Team budget & P&L, and Profit participation allocation and Pricing & subscriptions read it there. The Product Team context-map row still ends in Profit participation allocation and is to be moved by the context-map cartographer.
 7. **Personal data** where a risk is read from people costs; Data Management & Security has not reviewed the flags.

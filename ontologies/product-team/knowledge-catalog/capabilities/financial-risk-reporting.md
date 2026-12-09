@@ -16,6 +16,7 @@ sources:
   - bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   - pt:catalog/contract/budget-tracking-and-variance
   - pt:catalog/contract/revenue-and-cost-forecasting
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
 ---
 
 # Financial risk reporting
@@ -103,4 +104,4 @@ No legal point is stated here. Whether any financial risk a team reports must be
 4. **What counts as a financial risk, and when a reporting point comes round.** No threshold, list or period is recorded.
 5. **What the report contains**: the risk alone, or also the team's response (the Product Team journey's outcome is "The risk and the team's response are recorded").
 6. **Personal data.** A risk read from people costs could show a member's own pay; whether a report may do so is not recorded.
-7. **The P&L as an input.** Business Support reports and explains the product P&L; the context-map row "team P&L explained, profit participation" goes to Profit participation allocation, not to Team budget & P&L.
+7. **The P&L as an input.** Business Support reports and explains the product P&L; it arrives as the one message "team P&L explained", which lands in Team budget & P&L (Financial Advisory 3). The context-map row still ends in Profit participation allocation until it is moved.

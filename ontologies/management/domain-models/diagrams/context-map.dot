@@ -216,13 +216,13 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   DC -> PT [label="service-credit decision requests ⇄\ndecisions, customer claims", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   CO -> PT [label="vendor screening\nat selection ⇄ result", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> PT [label="corporate bonus rules", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
-  AC -> PT [label="actuals, including\ncredits & refunds", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  AC -> PT [label="actuals, incl. credits & refunds\n⇄ agreed budget", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   RV -> PT [label="stops to apply, ended subscriptions, chargeback evidence\n⇄ prices & plans to configure, stop disputes, reports", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   PY -> PT [label="final invoices of ended vendors", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PM -> PT [label="objections to a rebuild ⇄ answers", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   WT -> BST [label="security events ⇄ privileged access register,\naccess policies, disposal & hold notices", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   OW -> BST [label="aggregate-only policy ⇄\ncoaching patterns", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  AC -> BST [label="own actuals, cost allocation\nmethod ⇄ advice on it", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  AC -> BST [label="own actuals, cost allocation\nmethod ⇄ advice on it, agreed budget", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   TMB -> BST [label="effect of a profit-rule or\npricing-limit change", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   DC -> BST [label="obligation questions that\nbecame disputes", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   ST -> BST [label="market & competitor\nresearch methods", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
@@ -230,7 +230,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   CO -> BST [label="employment obligations, screening\nresults ⇄ privacy review in inquiries", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   PY -> BST [label="spend reports for advice ⇄ confirmed\norders & card spend, training bought", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> BST [label="service agreement & first-TMLU\nescalations ⇄ perspective, outcome", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  TA -> BST [label="selected hires, requests\nfor an unpublished role", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  TA -> BST [label="selected hires, applicant record,\nrequests for an unpublished role", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   TR -> BST [label="exit feedback in aggregate ⇄\nagreed moves between teams", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   ES -> BST [label="coaching for a peer disagreement ⇄\nplaces offered in a collective measure", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   PB -> BST [label="fact of a long absence ⇄\nbonus allocations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];

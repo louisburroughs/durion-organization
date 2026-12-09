@@ -34,14 +34,12 @@ operations:
         to: "tech:subdomain/technical-standards"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 6]
+    guarantees: [1, 2, 3, 6, 7, 8]
     errors:
       - "mgmt.not-ready.standard-not-approved"
       - "mgmt.not-found.standard-not-published"
-      - "bss.undecided.reporting-standard-agreement-route"
       - "mgmt.undecided.standard-version-and-transition-rules"
       - "mgmt.undecided.standards-route-to-business-support"
-      - "mgmt.undecided.standards-publication-boundary-with-technical-team"
     permission: "mgmt:permission/standards-publication-and-versioning/publish-standard"
     callers:
       roles:
