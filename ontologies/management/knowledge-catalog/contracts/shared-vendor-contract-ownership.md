@@ -27,6 +27,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 ---
 
 # Shared vendor contract ownership: capability contract
@@ -68,7 +69,7 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 4. For the billing provider, the configuration and data of the standard billing service stay in Revenue collection & billing operations and staff accounts and access to the provider's console stay in Workplace technology & support; only the vendor relationship and the contract are here ("The billing provider's contract is held apart from the running of the billing service").
 5. A Product Team's own vendor contract is never held here ("A Product Team's own vendor contract is not held in Procurement").
 6. The contract is made known to the Product Teams on the row "Contracts with vendors every product depends on" (context map; no scenario, because what they receive is open).
-7. A vendor whose checks failed, or whose contract is unsigned, is not held as contracted; the matter returns to selection ("A vendor whose checks failed is not contracted"; Shared Operations 6).
+7. A vendor whose checks failed, or whose contract is unsigned, is not held as contracted; the matter returns to the Technical Team, with the failed check and why, nothing being contracted meanwhile (leftover L4; "A vendor whose checks failed is not contracted"; Shared Operations 6).
 8. The contract stays held until the Management Team has decided an exit by consensus, after Enterprise risk has checked the continuity plan ("The contract stays held until an exit is decided"; Shared Operations 5).
 9. The contract for anything used across teams is bought and held in Procurement; a provider account or vendor one Product Team uses alone stays that team's own (Procurement Advisory 4; Shared Operations 7).
 10. For an AI model provider used across teams, one shared contract is held here and each team has its own account under it; the Technical Team selects the provider, and which products depend on which model is recorded in the Technical Team's recommendation and adoption register, not here (AI & Agent Engineering 7; Coaching & Advice 19; "An AI model provider is held under one shared contract with an account per team").
@@ -91,7 +92,7 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 | The vendor fails to perform, or a matter may have become a claim, and no rule says when it is handed to Disputes & claims or how | `mgmt.undecided.vendor-issue-to-claim-handover` | Open | Stops and raises the open question (gap, *Resolving a vendor performance issue*, stage 4) |
 | The vendor is to be exited and the Management Team has not decided the exit | `mgmt.not-ready.vendor-exit-not-decided` | The contract stays held (guarantee 8) | Takes the exit to the Management Team's consensus, after Enterprise risk checks the continuity plan |
 | The vendor is to be exited and it is needed how Durion's data comes back | `mgmt.undecided.vendor-exit-data-return` (existing) | The contract stays held | Stops and raises the open question |
-| A contract is to be held for a vendor whose checks failed or were not made | `mgmt.not-ready.vendor-checks-not-passed` | Nothing is held as contracted (guarantee 7) | Returns the matter to selection |
+| A contract is to be held for a vendor whose checks failed or were not made | `mgmt.not-ready.vendor-checks-not-passed` | Nothing is held as contracted (guarantee 7) | Returns the vendor to the Technical Team, naming the failed check and why |
 
 ## Rules enforced
 

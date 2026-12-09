@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 ---
 
 # Shared vendor contract ownership
@@ -70,10 +71,10 @@ Open as a whole. For the filing: the signed contract is held in Procurement and 
 Settled by a recorded decision:
 
 - The vendor is a Product Team's own. Its contract is not held here: Product Teams manage their own vendors within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
-- The capability is asked to choose the vendor on technical fit or to draft the contract. Neither is done here: the Technical Team recommends the vendor and its choice binds on technical fit, and Business Support's Legal drafts. Procurement confirms that the vendor checks are met, holds the contract and signs; its confirmation is of the checks, not of the Technical Team's choice, and a vendor that fails them returns to the Technical Team (open point 4).
+- The capability is asked to choose the vendor on technical fit or to draft the contract. Neither is done here: the Technical Team recommends the vendor and its choice binds on technical fit, and Business Support's Legal drafts. Procurement confirms that the vendor checks are met, holds the contract and signs; its confirmation is of the checks, not of the Technical Team's choice, and a vendor that fails them returns to the Technical Team with the failed check and why, nothing being contracted meanwhile; its recommendation stands as "returned: checks failed" until Build-or-buy evaluation confirms it or approves a changed one (open point 4; leftover L4).
 - The capability is asked to configure the standard billing service, to hold its data, or to give staff access to the provider's console. None is done here (decision on the standard billing service).
 
-- The vendor's security, privacy, supplier-risk or sanctions check has failed, or the contract is unsigned: the matter returns to selection, and nothing is integrated or added to the reusable set before signature (Shared Operations 6).
+- The vendor's security, privacy, supplier-risk or sanctions check has failed, or the contract is unsigned: for a vendor every product depends on the matter returns to the Technical Team (a failed check, with the check and why; leftover L4), and nothing is integrated or added to the reusable set before signature (Shared Operations 6).
 - The vendor is to be exited: the Management Team decides by consensus, after Enterprise risk has checked the continuity plan; the contract stays held until that decision (Shared Operations 5).
 - A shared vendor is being replaced: the new contract is signed before any switch-over, and the old one ends only when every product has switched or has an agreed fallback; each team approves its own release by consensus (Technical decisions, Architecture & Standards 15).
 - A product ends: its end leaves the shared vendors' contracts untouched (Finance 13).

@@ -128,12 +128,13 @@ operations:
         to: "mgmt:subdomain/procurement"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3, 4, 5, 8]
+    guarantees: [2, 3, 4, 5, 8, 9]
     errors:
       - "tech.not-ready.vendor-selection-not-decided"
       - "tech.not-found.no-shared-vendor-selected"
       - "tech.declined.selection-holds-no-contract-and-runs-no-change"
       - "tech.withdrawn.vendor-selection-withdrawn"
+      - "tech.not-ready.vendor-selection-returned-checks-failed"
     permission: "tech:permission/shared-vendor-selection/hand-over-vendor-selection"
     callers:
       roles:

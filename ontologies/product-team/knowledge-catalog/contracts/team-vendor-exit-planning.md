@@ -27,6 +27,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
 ---
 
 # Team vendor exit planning: capability contract
@@ -54,7 +55,7 @@ Promises a Product Team, and those who rely on its preparation for losing or lea
 | --- | --- | --- | --- |
 | The vendor dependency assessment | How far the product depends on the team vendor | Purchasing & outside services; Team purchasing coordinator | no by kind; Open (question 8) |
 | The vendor exit plan | How the vendor would be replaced, with a second source and the return of data, and that it was approved | Purchasing & outside services; Team purchasing coordinator | Open (question 8) |
-| Supplier risk the team reports | The risk of losing the team vendor | Enterprise risk (Management Team; graph). Open: no context-map row carries it (question 4) | no |
+| Supplier risk the team reports | The risk of losing the team vendor, with the dependency and second-source view; kept as the team's own result and given as an input to the team's one risk report (L3) | Team risk reporting (`pt:capability/team-risk-reporting`, Project management), which sends the report to Enterprise risk; the financial part is read through `pt:capability/financial-risk-reporting`. Nothing goes to Enterprise risk by a route of its own | no |
 
 ## Preconditions
 
@@ -126,7 +127,7 @@ For the steward:
 
 Parked:
 
-4. **Hand-overs with no context-map row**: from SRE; to Enterprise risk; to and from Procurement; from Product engineering (the model notice it passes on, Finance other 18).
+4. **Hand-overs with no context-map row**: from SRE; to and from Procurement (the route to Enterprise risk is settled by L3: inside the team's risk report); from Product engineering (the model notice it passes on, Finance other 18).
 5. **What a dependency assessment tests**, and when a vendor counts as one the product depends on.
 6. **Whether a plan may be prepared before the provider is a team vendor.**
 7. **Whether the assessment and the plan belong to the team vendor record**, and so to the retention schedule and legal holds.

@@ -11,7 +11,7 @@ context_map_link:
   carries: "Selection of vendors every product depends on"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/component-sourcing-build-or-buy, mgmt:subdomain/procurement]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/shared-vendor-selection, tech:catalog/specification/shared-vendor-selection, tech:catalog/contract/shared-vendor-selection, tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement, mgmt:catalog/contract/shared-vendor-contract-ownership, mgmt:catalog/policy/corporate-buying-sits-in-procurement]
+sources: [ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4), ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/shared-vendor-selection, tech:catalog/specification/shared-vendor-selection, tech:catalog/contract/shared-vendor-selection, tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement, mgmt:catalog/contract/shared-vendor-contract-ownership, mgmt:catalog/policy/corporate-buying-sits-in-procurement]
 ---
 
 # Component sourcing (build or buy) to Procurement, selection of vendors every product depends on: cross-domain contract
@@ -89,7 +89,7 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 
 1. What makes a vendor one every product depends on. Neither side's decision defines it.
 2. What a selection holds beyond the vendor chosen (requirements, alternatives considered, licence basis, exit route), and what of it Procurement needs for contracting.
-3. How Procurement learns that a selection no longer stands, and what happens to drafting already under way.
-4. Whether anything comes back on this link: supplier risk findings, the outcome of screening, or a decision to exit, as the reason for a reselection. The row is one-way.
+3. Settled (L4, 9 December 2026): Procurement learns that a selection no longer stands, and the outcome after a return, on this row. What happens to drafting already under way is not decided.
+4. Settled in part (L4): a vendor that fails the checks returns on the existing row into the Technical Team. Still open: a decision to exit, and a vendor that passes the checks but will not sign on acceptable terms (parked as an open question in the Management domain map).
 5. Whether the Chief technology officer's technical judgement on the vendor's fit (Management graph, contributing role of contract ownership) is given before or after the selection, and whether it can undo one.
 6. Needs agreement from `mgmt-shared-operations`: the Management side is stated only as its context map and its contract of Shared vendor contract ownership state it.
