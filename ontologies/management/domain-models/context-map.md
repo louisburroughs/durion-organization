@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 99 links between the 28 subdomains across six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 105 links between the 28 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -99,7 +99,7 @@ Click the diagram to open it full size.
 | Employment & separation | Disputes & claims | A claim by an employee or former employee | Decided 7 December 2026 (Risk & Compliance 15) |
 | Accounting & financial reporting | Disputes & claims | A fraud finding that caused a loss | Decided 7 December 2026 (Risk & Compliance 15) |
 | Standards | Enterprise risk | Risk of an accepted exception or an open shortfall | Decided 7 December 2026 (Shared Operations 3) |
-| Enterprise risk | Procurement (both ways) | Risk appetite; continuity-plan check before an exit; accepted supplier risk assessment and a team vendor's risk back | Decided 7 December 2026 (Shared Operations 5 and 8) |
+| Enterprise risk | Procurement (both ways) | Risk appetite; continuity-plan check before an exit; accepted supplier risk assessment, for the corporation's own purchases and the vendors every product depends on (a team vendor's risk reaches Enterprise risk through the team's own risk report) | Decided 7 December 2026 (Shared Operations 5 and 8); reworded 9 December 2026 (open point 2) |
 | Procurement | Compliance (both ways) | Proposed supplier for sanctions screening; result back | Decided 7 December 2026 (Shared Operations 6) |
 | Payables | Procurement | Payment records, including teams' own purchases, for the spend overview | Decided 7 December 2026 (Shared Operations 8) |
 | Revenue collection & billing operations | Procurement | Billing provider performance matters | Decided 7 December 2026 (Shared Operations 8) |
@@ -119,6 +119,13 @@ Click the diagram to open it full size.
 | Existing investor relations | Compliance (both ways) | Material for the compliance gate, and the result back; regulator inquiries handed over | Decided 7 December 2026 (Finance & Investor Relations 14) |
 | Governance | Compliance | The outside auditor's findings | Decided 7 December 2026 (Strategy & Governance 8) |
 | Compliance | Shared services management | A change declared mandatory on a legal obligation, with its date, for publication and tracking | Decided 9 December 2026 (conflict 13) |
+| New investor relations | Procurement | Engagement of financing counsel as a corporate purchase, when this subdomain is the one named and recorded as instructing for the engagement (Finance & Investor Relations decides which applies; Legal advises and does not instruct) | Decided 9 December 2026 (open point 5) |
+| Capital planning | Procurement | Engagement of financing counsel as a corporate purchase, when this subdomain is the one named and recorded as instructing for the engagement (Finance & Investor Relations decides which applies; Legal advises and does not instruct) | Decided 9 December 2026 (open point 5) |
+| Existing investor relations | Procurement | Engagement of financing counsel as a corporate purchase, when this subdomain is the one named and recorded as instructing for the engagement (Finance & Investor Relations decides which applies; Legal advises and does not instruct) | Decided 9 December 2026 (open point 5) |
+| New investor relations | Disputes & claims | A financing that has become a dispute, handed over | Decided 9 December 2026 (open point 5) |
+| Capital planning | Disputes & claims | A financing that has become a dispute, handed over | Decided 9 December 2026 (open point 5) |
+| Existing investor relations | Disputes & claims | A financing that has become a dispute, handed over | Decided 9 December 2026 (open point 5) |
+| Capital planning | Compliance | A regulator inquiry on a financing, led by Compliance, with Capital planning supplying facts and records | Decided 9 December 2026 (open point 5) |
 
 ## 2. Domain integration: tight coupling or anti-corruption layer
 
@@ -158,7 +165,7 @@ Click the diagram to open it full size.
 
 ## 3. External parties and other Durion teams
 
-<a href="diagrams/context-map.svg"><img src="diagrams/context-map.svg" alt="Management Team context map: 25 external parties on the left with 42 interfaces, Management Team domains and subdomains in the centre, and on the right the other Durion teams with 139 interfaces (45 with the Product Teams, 60 with the Business Support Team, 34 with the Technical Team)" width="100%"></a>
+<a href="diagrams/context-map.svg"><img src="diagrams/context-map.svg" alt="Management Team context map: 25 external parties on the left with 42 interfaces, Management Team domains and subdomains in the centre, and on the right the other Durion teams with 143 interfaces (45 with the Product Teams, 63 with the Business Support Team, 35 with the Technical Team)" width="100%"></a>
 
 Click the diagram to open it full size. Blue arrows are external interfaces, and teal arrows are interfaces with the other Durion teams. Links between Management Team subdomains are in section 1.
 
@@ -247,7 +254,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Talent acquisition | Requests for an unpublished role | Into the Management Team |
 | Product Teams | Payroll & benefits | Fact of a long absence and of the return or non-return (never the reason), for the team's Responsibilities & TMLUs | Out to the team |
 | Product Teams | Enterprise risk | Notice of a loss that may be insured | Into the Management Team |
-| Product Teams | Enterprise risk | One approved risk report per cycle from the team's Team Management ("no risk" when none), with key-person dependency and continuity input; risk insight back | Two-way |
+| Product Teams | Enterprise risk | One approved risk report per cycle from the team's Team Management ("no risk" when none), with key-person dependency and continuity input, and a team vendor's risk (decided 9 December 2026, open point 2); risk insight back | Two-way |
 | Product Teams | Disputes & claims | A request for a service-credit decision in a settlement; the decision back | Two-way |
 | Product Teams | Disputes & claims | A customer dispute that has become a claim | Into the Management Team |
 | Product Teams | Compliance | A request to screen a vendor at selection; the result back | Two-way |
@@ -277,6 +284,9 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Compliance | Legal obligations: changes in the law in, for the obligations register; the obligations register, the single source, read back | Two-way |
 | Business Support Team | Compliance | Privacy obligations | Two-way |
 | Business Support Team | Disputes & claims | Legal advice and case support on disputes and litigation | Into the Management Team |
+| Business Support Team | New investor relations | Legal advice on financing documents, on request, when this is the named instructing subdomain; Legal does not instruct financing counsel (decided 9 December 2026, open point 5) | Into the Management Team |
+| Business Support Team | Capital planning | Legal advice on financing documents, on request, when this is the named instructing subdomain; Legal does not instruct financing counsel (decided 9 December 2026, open point 5) | Into the Management Team |
+| Business Support Team | Existing investor relations | Legal advice on financing documents, on request, when this is the named instructing subdomain; Legal does not instruct financing counsel (decided 9 December 2026, open point 5) | Into the Management Team |
 | Business Support Team | Procurement | Contract drafting for vendors every product depends on | Into the Management Team |
 | Business Support Team | Enterprise risk | Emergency referrals in (an unanswered security alert escalated among them); emergency declaration and coordination out | Two-way |
 | Business Support Team | Governance | Code of conduct and conflict-of-interest rule | Out to the team |
@@ -330,7 +340,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Technical Team | Talent acquisition | New hires and developing employees placed in the Technical Team | Out to the team |
 | Technical Team | Talent retention | Advancement and transfer outcomes, a persistent mentor shortfall among them; role-changing outcomes of onboarding and capability assessment, by name | Into the Management Team |
 | Technical Team | Standards | AI agent and backup-and-recovery requirements proposed for approval | Into the Management Team |
-| Technical Team | Procurement | Selection of vendors every product depends on | Into the Management Team |
+| Technical Team | Procurement | Recommendation of vendors every product depends on; its choice binds on technical fit, Procurement confirms the vendor checks and contracts with the vendor (decided 9 December 2026, open point 4) | Into the Management Team |
 | Technical Team | Enterprise risk | Emergency referrals in; emergency declaration and coordination out | Two-way |
 | Technical Team | Governance | Code of conduct and conflict-of-interest rule | Out to the team |
 | Technical Team | Payables | Supplier, expense and company-card spend reported against the team's budget | Out to the team |
@@ -340,6 +350,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Technical Team | Shared services management | The tooling for a mandatory change every team must make by a fixed date | Into the Management Team |
 | Technical Team | Governance | Any matter the Technical Team escalates when consensus is still not reached after facilitation (its hiring and research-agenda decisions among them); the outcome back to the team as direction, with notice that a matter has stalled | Two-way |
 | Technical Team | Talent acquisition | The team's selected hire, handed over by the team (the Product Team's route) | Into the Management Team |
+| Technical Team | Talent acquisition | A declined placement, returned as an uncompleted placement with a team-level reason and no comparison of people (decided 9 December 2026, open point 1) | Into the Management Team |
 | Technical Team | Talent acquisition | Requests for an unpublished role | Into the Management Team |
 | Technical Team | Talent acquisition | The skills framework, read to check its fit | Into the Management Team |
 | Technical Team | Talent acquisition | The published role and pay framework | Out to the team |
