@@ -24,7 +24,7 @@ The wording of each answer is the "Candidate wording for consent" in `round-1-co
 | 7 | A placed person and team selection | A: the role holder decides the placement; the Technical Team admits by consensus, no comparison | | How a declined placement returns |
 | 8 | Team decision recording | A: `mgmt:capability/team-decision-recording` kept and narrowed | | |
 | 9 | Matching approval | Candidate wording | pt-finance | |
-| 10 | Who signs within the limit | Candidate wording on the one check (`requires`); signer A as facilitated (a Contract support role on Governance's list; Sales receives the signed result) | pt-finance, bss-service-management on the signer | Governance says the choice of signer (A, B or C) is The Board's |
+| 10 | Who signs within the limit | Candidate wording on the one check (`requires`); signer A as facilitated (a Contract support role on Governance's list; Sales receives the signed result) | pt-finance, bss-service-management on the signer | The Board answered A on 9 December 2026 (the signer is a Contract support role on Governance's list) |
 | 11 | Where the IP register sits | Candidate wording | | |
 | 12 | Supplier risk as a condition of signature | Candidate wording; Enterprise risk does not assess individual vendors | | Whether it covers team vendors; who produces the result |
 | 13 | Who publishes mandatory cross-team changes | B: Compliance declares; Shared services management publishes, tracks and takes later-date requests | | |
