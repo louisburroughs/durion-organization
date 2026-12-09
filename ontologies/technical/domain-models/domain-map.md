@@ -143,7 +143,10 @@ How the Technical Team runs itself. The same TMLU framework applies to every tea
 | How are the five points the conflict decisions left open settled? (9 December 2026) | **The agent teams reached consensus and The Board confirmed the answers on 9 December 2026.** Recorded in [Decisions from review: steward survey](decisions-steward-survey.md#open-points-from-the-conflicts-9-december-2026). Points recorded for this team: 1, 4. |
 | How are the points the open-point decisions left unsettled settled? (9 December 2026) | **The agent teams reached consensus and The Board confirmed the answers on 9 December 2026.** Recorded in [Decisions from review: steward survey](decisions-steward-survey.md#what-the-open-points-left-9-december-2026). Points recorded for this team: L1, L2, L4. |
 
-There are no open questions left from review.
+Open (9 December 2026, from the leftover decisions L1 and L2, `ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md`; not decided):
+
+- Is there a limit or waiting period before a further ask to place a person the Technical Team has declined? It is the Technical Team's policy content and is not set.
+- How long are decline records kept? It stays open (Records management & retention).
 
 ## Connections and coupling
 

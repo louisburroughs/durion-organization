@@ -1586,6 +1586,18 @@ nodes:
       provider: in-house
       mode_reason: "Relationships with universities and incoming graduates need a person; intake records and scheduling can follow fixed rules."
     sources: ["tech:catalog/capability/graduate-intake", "tech:catalog/contract/graduate-intake"]
+  - id: tech:capability/placed-person-admission
+    type: Capability
+    label: "Placed person admission"
+    description: "Records the Technical Team's admission of a person placed with it by Talent acquisition, or its decline with a team-level reason and no comparison of people, and gives a decline to Technical team placement."
+    props:
+      status: candidate
+      basis: proposal
+      mode: human-only
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "Admission is a consensus decision the members must reach themselves; AI can help keep the record and prepare the hand-over but cannot consent or record an outcome on a member's behalf."
+    sources: ["tech:catalog/capability/placed-person-admission", "tech:catalog/contract/placed-person-admission"]
   - id: tech:capability/technical-skills-framework
     type: Capability
     label: "Technical skills framework"
@@ -25523,3 +25535,44 @@ edges:
     type: uses
     props:
       stage: 6
+  - from: tech:capability/placed-person-admission
+    to: tech:subdomain/membership-hiring
+    type: part_of
+  - from: tech:capability/placed-person-admission
+    to: tech:role/membership-coordinator
+    type: owned_by
+  - from: tech:role/consensus-facilitator
+    to: tech:capability/placed-person-admission
+    type: relates_to
+    props:
+      role: "Support for the team's consensus on an admission"
+  - from: tech:role/talent-pathway-steward
+    to: tech:capability/placed-person-admission
+    type: relates_to
+    props:
+      role: "Check of mentor capacity and staffing fit before the admission"
+  - from: tech:capability/placed-person-admission
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "destination of a decline; source of the placement"
+  - from: tech:capability/placed-person-admission
+    to: tech:capability/consensus-decision-making
+    type: requires
+  - from: tech:capability/placed-person-admission
+    to: tech:capability/graduate-intake
+    type: precedes
+  - from: tech:capability/placed-person-admission
+    to: tech:capability/graduate-intake
+    type: relates_to
+  - from: tech:capability/placed-person-admission
+    to: tech:capability/new-hire-onboarding
+    type: relates_to
+  - from: tech:capability/placed-person-admission
+    to: mgmt:capability/technical-team-placement
+    type: triggers
+  - from: tech:journey/graduate-and-developing-employee-placement
+    to: tech:capability/placed-person-admission
+    type: uses
+    props:
+      stage: 3

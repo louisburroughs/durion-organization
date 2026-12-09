@@ -1811,6 +1811,17 @@ nodes:
 
   # Capabilities of Profit participation allocation
     sources: ["pt:catalog/capability/financial-risk-reporting", "pt:catalog/contract/financial-risk-reporting"]
+  - id: pt:capability/team-risk-reporting
+    type: Capability
+    label: "Team risk reporting"
+    description: "Assembling the team's one risk report for each cycle ('no risk' when there is none), agreeing it by the team's consensus and sending it to the Management Team's Enterprise risk register."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can gather the team's financial, vendor and key-person risks and draft the report; the team agrees it by consensus before anything goes to Enterprise risk."
+    sources: ["pt:catalog/capability/team-risk-reporting", "pt:catalog/contract/team-risk-reporting"]
   - id: pt:capability/profit-share-allocation
     type: Capability
     label: "Profit share allocation"
@@ -7360,6 +7371,13 @@ nodes:
       status: draft
       kind: specification
     sources: ["pt:catalog/specification/financial-risk-reporting"]
+  - id: pt:specification/team-risk-reporting
+    type: Document
+    label: "Team risk reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/team-risk-reporting"]
   - id: pt:specification/lead-generation
     type: Document
     label: "Lead generation (specification)"
@@ -7509,6 +7527,14 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/financial-risk-reporting"]
+  - id: pt:contract/team-risk-reporting
+    type: Document
+    label: "Team risk reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/team-risk-reporting"]
   - id: pt:contract/lead-generation
     type: Document
     label: "Lead generation: capability contract"
@@ -26223,12 +26249,6 @@ edges:
     props:
       role: "shared-meaning"
   - from: pt:capability/financial-risk-reporting
-    to: mgmt:capability/enterprise-risk-register
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Reviewing the product portfolio, stages 1 and 2); gap in pt:journey/financial-risk-reporting stage 4"
-      note: "Stage 1 before stage 2. Not triggers: no agreed link carries a Product Team's financial risk report."
-  - from: pt:capability/financial-risk-reporting
     to: pt:capability/product-results-reporting
     type: parallel_with
     props:
@@ -30786,3 +30806,90 @@ edges:
   - from: pt:capability/marketing-material-compliance-check
     to: bss:policy/marketing-and-analytics-methods-and-training-only
     type: governed_by
+  - from: pt:capability/team-risk-reporting
+    to: pt:subdomain/project-management
+    type: part_of
+  - from: pt:capability/team-risk-reporting
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "destination of the team's one risk report per cycle"
+  - from: pt:capability/team-risk-reporting
+    to: pt:subdomain/team-budget-pl
+    type: relates_to
+    props:
+      role: "source of the team's financial risks"
+  - from: pt:capability/team-risk-reporting
+    to: pt:subdomain/purchasing-outside-services
+    type: relates_to
+    props:
+      role: "source of the team's own vendor risk result"
+  - from: pt:capability/team-risk-reporting
+    to: pt:subdomain/product-succession-continuity
+    type: relates_to
+    props:
+      role: "source of the residual key-person dependency and continuity input"
+  - from: pt:capability/team-risk-reporting
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "the team's agreement on the report"
+  - from: pt:capability/team-risk-reporting
+    to: pt:role/work-coordinator
+    type: owned_by
+  - from: pt:role/team-finance-steward
+    to: pt:capability/team-risk-reporting
+    type: relates_to
+    props:
+      role: "The team's financial risks"
+  - from: pt:role/team-purchasing-coordinator
+    to: pt:capability/team-risk-reporting
+    type: relates_to
+    props:
+      role: "The team's own vendor risk result"
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/team-risk-reporting
+    type: relates_to
+    props:
+      role: "The team's agreement on the report"
+  - from: pt:capability/team-risk-reporting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/team-risk-reporting
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: pt:capability/team-risk-reporting
+    to: pt:specification/team-risk-reporting
+    type: documented_by
+  - from: pt:capability/team-risk-reporting
+    to: pt:contract/team-risk-reporting
+    type: documented_by
+  - from: pt:capability/team-risk-reporting
+    to: mgmt:capability/enterprise-risk-register
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/team-risk-reporting; leftovers L3"
+      note: "Stage 1 before stage 2 of mgmt:journey/enterprise-risk-reporting-cycle. Not triggers or requires: the register draws risk from every domain and team."
+  - from: pt:capability/team-risk-reporting
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "pt:catalog/contract/team-risk-reporting precondition 3"
+  - from: pt:capability/financial-risk-reporting
+    to: pt:capability/team-risk-reporting
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/team-risk-reporting; leftovers L3"
+      note: "An input to the team's risk report."
+  - from: pt:capability/team-vendor-management
+    to: pt:capability/team-risk-reporting
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/team-risk-reporting; leftovers L3"
+      note: "An input to the team's risk report."
+  - from: pt:capability/team-vendor-exit-planning
+    to: pt:capability/team-risk-reporting
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/team-risk-reporting; leftovers L3"
+      note: "An input to the team's risk report."
